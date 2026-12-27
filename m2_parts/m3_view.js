@@ -655,7 +655,7 @@
         const p = project(ax, 0, az);
         let si = 0;
         try { si = Math.max(0, (typeof HAIR_STYLES !== 'undefined' ? HAIR_STYLES : ['short', 'bun', 'bob', 'spiky']).indexOf(s.profile && s.profile.style)); } catch (e) {}
-        cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: charFrameKey('staff:' + s.role + ':' + si, st.dir), baseKey: 'staff:' + s.role + ':' + si, dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, m54inside: dOver !== null });
+        cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: charFrameKey('staff:' + s.role + ':' + si, st.dir), baseKey: 'staff:' + s.role + ':' + si, dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, m54inside: dOver !== null, yLift: (dOver !== null ? 0.26 : 0) });
       }
       for (let i = 0; i < cdraw.length; i++) {
         const c = cdraw[i];
@@ -696,7 +696,7 @@
           drawShadow(o.sx, o.sy + 0.02 * cam.ppu, shW, 0.85);
           let bobPx = o.bob * cam.ppu;
           if (o.working) bobPx += Math.abs(Math.sin(t * 6.5 + o.sx * 0.03)) * 0.022 * cam.ppu;
-          blitKey(o.key, o.sx, o.sy - bobPx + yOff, sc, { rot: o.tilt });
+          blitKey(o.key, o.sx, o.sy - bobPx + yOff - (o.yLift || 0) * CEL * cam.ppu, sc, { rot: o.tilt });
           drawCharWork(o, t, dt);
           if (typeof window !== 'undefined' && window.__HA_M51_DRAW__) { try { window.__HA_M51_DRAW__.char({ ctx: ctx, project: project, cam: cam, t: t, sc: sc, o: o, sx: o.sx, sy: o.sy - bobPx + yOff, W: W, H: H }); } catch (eM51c) {} }
           // M3.5 — 걷는 동안 진행 방향을 가리키는 작은 발끝 먼지(속도 비례)
@@ -1897,7 +1897,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M5.4', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M5.4.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

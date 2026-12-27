@@ -155,9 +155,10 @@ def run_static(report):
     gi = (PROJ / '.gitignore').read_text(encoding='utf-8')
     i0 = html.find('window.__M54_ACTIVE__')
     chunk = html[i0:i0 + 80000] if i0 >= 0 else ''
+    m45 = (PROJ / 'm2_parts' / 'm45_extras.js').read_text(encoding='utf-8')
     st = {
-        'build_tag': 'BUILD=M5.4' in html and 'data-build-end="M5.4"' in html,
-        'diag_build': "\"__HA_DIAG__ = { build: 'M5.4'" in html or "__HA_DIAG__ = { build: 'M5.4'" in html,
+        'build_tag': 'BUILD=M5.4.1' in html and 'data-build-end="M5.4.1"' in html,
+        'diag_build': "build: 'M5.4.1'" in html,
         'has_m54_chunk': i0 >= 0,
         'has_api': 'window.__HA_M54__' in html and 'm54DrawBedScene' in html,
         'bed_branch_calls_m54': 'm54DrawBedScene(a, sp, breathe)' in m52,
@@ -166,11 +167,18 @@ def run_static(report):
         'gate_wrappers': 'm54GatedNow' in m54 and 'm53CutStepKey = function' in m54 and 'm46GuideModel = function' in m54,
         'cam_fit': 'fitTarget' in html and 'm54CamFull' in m54,
         'gitignore_backup': ('backup/' in gi),
+        # M5.4.1 — 침대 30종 실측 정밀표 · 얇은 헴(긴 드레이프 제거) · 손님 머리/가슴 실측 비율
+        'm541_bed_table_30': sum(1 for k in range(1, 31) if ('bed_%03d:' % k) in m54) >= 30 and 'M541_BED' in m54 and 'M541_GUEST' in m54 and 'M541_DEF' in m54,
+        'm541_thin_hem': 'drop = m54Clamp(g.yd - g.ys + 0.008, 0.025, 0.12)' in m54,
+        'm541_head_on_pillow': 'g.aHead, g.bLane, g.pl.t' in m54 and 'M541_GUEST.headRow' in m54,
+        'm541_round_sheet': 'g.sh === 1' in m54 and 'm54IsoEllipse(a, g, 1.0, 1.0, 0.735' in m54,
+        'm541_front_slot_clock_free': 'var offs = [-0.42, -0.20, -0.58' in m45,
+        'm541_front_ylift': 'yLift: (dOver !== null ? 0.26 : 0)' in html,
     }
     # 레이어 순서(드로우 호출 순서): 드레이프 → 시트 → 베개 → 손님 → 이불
     body0 = m54.find('function m54DrawBedScene(')
     body = m54[body0:] if body0 >= 0 else ''
-    names = ['m54DrawBedDrape(a, g, col)', 'm54DrawBedSheet(a, g, col)', 'm54DrawBedPillow(a, g, col, g.breathe)',
+    names = ['m54DrawBedDrape(a, g, col)', 'm54DrawBedSheet(a, g, col)', 'm54DrawBedPillow(a, g, p,',
              'm54DrawBedGuest(a, sp, g,', 'm54DrawBedBlanket(a, g, col, g.breathe)']
     seq = [body.find(n) for n in names]
     st['bed_layer_order'] = all(v >= 0 for v in seq) and seq == sorted(seq)
@@ -226,10 +234,28 @@ def _bed_assert(pg, item_id, rot, out):
     assert_true(dh < df, ('pillow at headboard side', dh, df))
     assert_true(g['aH'] < g['a0'] < g['aF'] and g['a1'] > g['a0'], ('blanket spans chest→foot', g))
     assert_true(g['b0'] < g['bLane'] < g['b1'], ('guest lane inside blanket width', g))
-    assert_true(g['pA1'] <= g['a0'] + 1e-6, ('pillow before blanket chest edge', g['pA1'], g['a0']))
+    pl = g['pl']
+    assert_true(pl['a1'] <= g['a0'] + 1e-6, ('pillow before blanket chest edge', pl['a1'], g['a0']))
     assert_true(g['alongZ'] is True, ('local along = z axis', g['alongZ']))
+    # ---- M5.4.1 클램프: 이불/베개가 실측 매트리스 안쪽에만 (프레임·바닥 밖 삐져나옴 0) ----
+    W = g['W']
+    assert_true(g['b0'] >= 0.05 and g['b1'] <= W - 0.05, ('blanket inside bed footprint width', item_id, g['b0'], g['b1'], W))
+    assert_true(g['a0'] >= 0.20 and g['a1'] <= 1.90, ('blanket inside bed footprint length', item_id, g['a0'], g['a1']))
+    assert_true(g['a1'] <= g['sa1'] + 0.07, ('blanket foot end within mattress/duvet end', item_id, g['a1'], g['sa1']))
+    assert_true(g['b0'] >= g['sb0'] - 0.03 and g['b1'] <= g['sb1'] + 0.03, ('blanket width within mattress', item_id, g['b0'], g['b1'], g['sb0'], g['sb1']))
+    assert_true(pl['a0'] >= g['sa0'] - 0.01 and pl['a1'] <= g['sa1'] + 0.01, ('pillow along within mattress', item_id, pl['a0'], pl['a1'], g['sa0'], g['sa1']))
+    assert_true(pl['b0'] >= g['sb0'] - 0.01 and pl['b1'] <= g['sb1'] + 0.01, ('pillow across within mattress', item_id, pl['b0'], pl['b1'], g['sb0'], g['sb1']))
+    assert_true(g['yd'] >= g['ys'] - 0.01, ('blanket not below mattress top', item_id, g['yd'], g['ys']))
+    dd = g['drapeDrop']
+    assert_true(dd <= 0.13 and dd <= (g['yd'] - g['ys']) + 0.02, ('thin hem only (no long drape)', item_id, dd, g['yd'] - g['ys']))
+    # ---- 손님 머리 중심 = 베개 눌림 중앙 (정확히 얹힘) ----
+    hd = ((p['headC']['x'] - p['dentC']['x']) ** 2 + (p['headC']['y'] - p['dentC']['y']) ** 2) ** 0.5
+    pd = ((p['pillowC']['x'] - p['dentC']['x']) ** 2 + (p['pillowC']['y'] - p['dentC']['y']) ** 2) ** 0.5
+    assert_true(hd <= 2.6, ('guest head center lands on pillow dent center', item_id, rot, round(hd, 2), p['headC'], p['dentC']))
+    assert_true(pd <= 0.6, ('dent centered on pillow center', item_id, rot, round(pd, 2), p['pillowC'], p['dentC']))
     out.append({'item': item_id, 'rot': rot, 'area': round(area, 1), 'dotAlong': round(dot_along, 4), 'dotAcross': round(dota, 4),
-                'tier': g['tier'], 'yTop': g['yTop'], 'pillowToHead': round(dh, 1), 'pillowToFoot': round(df, 1)})
+                'tier': g['tier'], 'ys': g['ys'], 'yd': g['yd'], 'a0': round(g['a0'], 3), 'a1': g['a1'], 'b0': g['b0'], 'b1': g['b1'],
+                'drapeDrop': dd, 'headOnDent': round(hd, 2), 'dentOnPillow': round(pd, 2), 'pillowToHead': round(dh, 1), 'pillowToFoot': round(df, 1)})
     return p, g
 
 
@@ -249,7 +275,10 @@ def run_view(b, URL, report):
     out = {'bed': [], 'front': {}, 'toast': {}, 'floats': {}}
 
     # ---------------- T1 침대 4방향 + 종류 ----------------
-    cases = [('bed_007', 0), ('bed_007', 1), ('bed_007', 2), ('bed_007', 3), ('bed_001', 1), ('bed_014', 0), ('bed_014', 2)]
+    # M5.4.1 — 1★ bed_001 · 2★ bed_007 · 3★ bed_014 모두 4방향(rot 0/1/2/3)
+    cases = [('bed_001', 0), ('bed_001', 1), ('bed_001', 2), ('bed_001', 3),
+             ('bed_007', 0), ('bed_007', 1), ('bed_007', 2), ('bed_007', 3),
+             ('bed_014', 0), ('bed_014', 1), ('bed_014', 2), ('bed_014', 3)]
     expected_tier = {'bed_001': 1, 'bed_007': 2, 'bed_014': 3}
     for item_id, rot in cases:
         sc = pg.evaluate(BED_SCENE_JS, [item_id, rot, rot * 11 + 2])
@@ -271,6 +300,18 @@ def run_view(b, URL, report):
             b2 = pg.evaluate("()=>__HA_M54__.bedStat().lastDraw.breathe")
             assert_true(b1 != b2, ('breathing volume changes over time', b1, b2))
             out['bed'][-1]['breathe'] = [b1, b2]
+    # ---- T1b 침대 30종 전수 rot 0 클램프/정렬 스윕 (그리기 에러 0) ----
+    sweep = []
+    for bi in range(1, 31):
+        item_id = 'bed_%03d' % bi
+        sc = pg.evaluate(BED_SCENE_JS, [item_id, 0, (bi * 3) % 12])
+        pg.wait_for_timeout(140)
+        pg.evaluate("()=>{ __HA_VIEW3D__.centerOnTile(18, 9); }")
+        pg.wait_for_timeout(120)
+        p, g = _bed_assert(pg, item_id, 0, sweep)
+        assert_true(pg.evaluate("()=>!window.__HA_M54_BEDERR__"), ('sweep no bed draw error', item_id, pg.evaluate("()=>window.__HA_M54_BEDERR__ || null")))
+    out['sweep30'] = sweep
+    print('[T1b sweep30]', len(sweep), 'beds PASS · sample', json.dumps(sweep[13], ensure_ascii=False))
     pal = pg.evaluate("()=>__HA_M54__.palettes")
     assert_true(len(pal) == 5, ('5 tier palettes', list(pal.keys())))
     tops = [pal[str(t)]['top'] for t in range(1, 6)]
@@ -305,6 +346,7 @@ def run_view(b, URL, report):
     assert_true(f['reception'][0]['x'] == 8 and f['reception'][0]['y'] == 10, ('starter reception spawn cell (8,10) behind desk', f['reception']))
     assert_true(f['desk']['x'] == 8 and f['desk']['y'] == 11, ('starter LOB01 spaced 1 cell from wall', f['desk']))
     assert_true(f['customerSideAvoided'] is True and f['orderOk'] is True, ('starter: inside & z-order', f))
+    assert_true(abs(f['reception'][0]['wx'] - 9.42) < 0.01 and abs(f['reception'][0]['wz'] - 11.08) < 0.02, ('starter slot clock-free along +0.42', f['reception']))
     assert_true(len(walls) >= 2 and walls[0] < f['drawOrder']['staff'] < f['drawOrder']['desk'],
                 ('starter z-order: wall → staff → desk', walls, f['drawOrder']))
     print('[T2 front starter]', json.dumps(f, ensure_ascii=False)[:400])
@@ -321,7 +363,9 @@ def run_view(b, URL, report):
     rec = f2['reception'][0]
     assert_true(rec['atDesk'] is True and rec['vslot'] is True, ('wall-hugging staff sits at inside slot', rec))
     assert_true(rec['x'] == 8 and rec['y'] == 11, ('existing save staff logical cell NOT force-moved', rec))
-    assert_true(abs(rec['wx'] - 9.0) < 0.01 and abs(rec['wz'] - 10.08) < 0.02, ('inside slot = desk center − back 0.42', rec))
+    # M5.4.1 — 안쪽 슬롯: 데스크 중심에서 뒤로 0.42 + 시계 장식(모델 x −0.61..0.01)을 피해 오른쪽(모델 x +0.42)
+    assert_true(abs(rec['wx'] - 9.42) < 0.01 and abs(rec['wz'] - 10.08) < 0.02, ('inside slot = desk center − back 0.42, along +0.42 (clock-free)', rec))
+    assert_true((rec['wx'] - (f2['desk']['x'] + 1.0)) > 0.15, ('staff slot clear of clock panel x range', rec, f2['desk']))
     assert_true(int(rec['wz']) == f2['desk']['y'], ('staff stands on desk row (not customer side)', rec, f2['desk']))
     assert_true(len(walls2) >= 2 and walls2[0] < f2['drawOrder']['staff'] < f2['drawOrder']['desk'],
                 ('wall-hug z-order: wall → staff → desk top', walls2, f2['drawOrder']))
@@ -658,8 +702,8 @@ def run_shots(b, URL, report):
         f0 = SHOTS + f'/_m54_sleep_part{k}.png'
         shot_pw(pg, f0)
         tmp_imgs.append(f0)
-    out['sleep'] = SHOTS + '/m54_sleep_closeup.png'
-    composite(tmp_imgs, out['sleep'], ['M5.4 sleep closeup - bed_001 (1star beige) x2', 'M5.4 sleep closeup - bed_014 (3star cream gold)'])
+    out['sleep'] = SHOTS + '/m541_sleep_closeup.png'
+    composite(tmp_imgs, out['sleep'], ['M5.4.1 sleep closeup - bed_001 (1star beige) x2', 'M5.4.1 sleep closeup - bed_014 (3star cream gold)'])
     out['sleepParts'] = tmp_imgs
     print('[D shot]', out['sleep'])
 
@@ -683,8 +727,8 @@ def run_shots(b, URL, report):
     pg.wait_for_timeout(560)
     f2 = SHOTS + '/_m54_front_part1.png'
     shot_pw(pg, f2)
-    out['front'] = SHOTS + '/m54_front_desk_inside.png'
-    composite([f1, f2], out['front'], ['M5.4 front desk - new starter (1-cell aisle)', 'legacy save (wall-hugging) - staff inside'])
+    out['front'] = SHOTS + '/m541_front_desk_inside.png'
+    composite([f1, f2], out['front'], ['M5.4.1 front desk - new starter (1-cell aisle)', 'legacy save (wall-hugging) - staff inside, clock-free slot'])
     out['frontParts'] = [f1, f2]
     print('[D shot]', out['front'])
     # 스크린샷 직후 상태도 확인
@@ -698,7 +742,7 @@ def run_shots(b, URL, report):
 
 
 def main():
-    report = {'build': 'M5.4', 'time': time.strftime('%Y-%m-%d %H:%M:%S')}
+    report = {'build': 'M5.4.1', 'time': time.strftime('%Y-%m-%d %H:%M:%S')}
     ok = True
     try:
         run_static(report)

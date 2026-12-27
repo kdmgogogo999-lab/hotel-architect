@@ -15,18 +15,57 @@
   function m54Num(n) { return Math.round(n).toLocaleString(); }
 
   /* ================================================================
-   * 1) 침대 와상 — 이불·베개 아이소메트릭 드로잉
+   * 1) 침대 와상 — 이불·베개 아이소메트릭 드로잉 (M5.4.1 정밀 보정)
    *    - m52DrawPose('bed') 가 m54DrawBedScene 을 우선 호출한다
-   *    - 레이어: 매트리스(베이크) → 베개 → 손님 머리/어깨 → 이불(옆 드레이프)
-   *              → 접힌 윗단 커프 → 대각선 주름 음영 · 하이라이트
+   *    - M541_BED: 30종 침대의 베이크 3D 모델 실측표 (단위=타일, along a=머리 0 → 발 2 / across b=폭)
+   *        ys  = 매트리스(시트) 윗면 높이 · yd = 이불 윗면 높이 · a1 = 이불 발치 끝
+   *        b0/b1 = 이불 좌우 폭 · sa0..sb1 = 매트리스 윗면(시트) 영역
+   *        pl  = 베개 [{a0,a1,b0,b1,t=윗면,b=밑면}] · gl = 좌석별 손님 머리 가로 위치
+   *        sh  = 1 원형 침대 · 2 해먹(처짐 곡면) · 3 이불 오버레이 생략(이층 벙커) · rad = 모서리 반경
+   *    - 이불·시트·베개·손님 머리를 모두 실측 매트리스 안쪽에만 놓는다 (프레임 밖 삐져나옴 0)
    * ================================================================ */
-  var M54_BED_TOP = {
-    bed_001: 0.11, bed_002: 0.43, bed_003: 0.50, bed_004: 0.30, bed_005: 0.23, bed_006: 0.26,
-    bed_007: 0.43, bed_008: 0.43, bed_009: 0.43, bed_010: 0.44, bed_011: 0.40, bed_012: 0.29,
-    bed_013: 0.43, bed_014: 0.43, bed_015: 0.43, bed_016: 0.42, bed_017: 0.43, bed_018: 0.43,
-    bed_019: 0.43, bed_020: 0.35, bed_021: 0.43, bed_022: 0.43, bed_023: 0.43, bed_024: 0.43,
-    bed_025: 0.43, bed_026: 0.42, bed_027: 0.50, bed_028: 0.43, bed_029: 0.43, bed_030: 0.39
+  var M541_BED = {
+    bed_001: { ys: 0.29, yd: 0.394, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.13, sa1: 1.87, sb0: 0.10, sb1: 0.90, pl: [{ a0: 0.26, a1: 0.54, b0: 0.26, b1: 0.74, t: 0.445, b: 0.29 }], gl: [0.5] },
+    bed_002: { ys: 0.34, yd: 0.46, a1: 1.62, b0: 0.22, b1: 0.78, sa0: 0.38, sa1: 1.62, sb0: 0.22, sb1: 0.78, pl: [{ a0: 0.45, a1: 0.67, b0: 0.29, b1: 0.71, t: 0.505, b: 0.435 }], gl: [0.5] },
+    bed_003: { ys: 0.50, yd: 0.52, a1: 1.74, b0: 0.24, b1: 0.76, sa0: 0.16, sa1: 1.74, sb0: 0.22, sb1: 0.78, pl: [{ a0: 0.40, a1: 0.64, b0: 0.30, b1: 0.70, t: 0.595, b: 0.525 }], gl: [0.5], sh: 2, curve: 0.66 },
+    bed_004: { ys: 0.805, yd: 0.812, a1: 1.86, b0: 0.10, b1: 0.90, sa0: 0.14, sa1: 1.86, sb0: 0.10, sb1: 0.90, pl: [{ a0: 0.25, a1: 0.51, b0: 0.21, b1: 0.79, t: 0.8675, b: 0.7925 }], gl: [0.5] },
+    bed_005: { ys: 0.21, yd: 0.236, a1: 1.83, b0: 0.14, b1: 0.86, sa0: 0.17, sa1: 1.83, sb0: 0.14, sb1: 0.86, pl: [{ a0: 0.19, a1: 0.45, b0: 0.25, b1: 0.75, t: 0.295, b: 0.205 }], gl: [0.5] },
+    bed_006: { ys: 0.18, yd: 0.276, a1: 1.84, b0: 0.11, b1: 0.89, sa0: 0.17, sa1: 1.83, sb0: 0.12, sb1: 0.88, pl: [{ a0: 0.29, a1: 0.47, b0: 0.24, b1: 0.76, t: 0.31, b: 0.14 }], gl: [0.5] },
+    bed_007: { ys: 0.38, yd: 0.478, a1: 1.87, b0: 0.10, b1: 0.90, sa0: 0.15, sa1: 1.85, sb0: 0.13, sb1: 0.87, pl: [{ a0: 0.27, a1: 0.53, b0: 0.162, b1: 0.838, t: 0.533, b: 0.367 }], gl: [0.5] },
+    bed_008: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_009: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_010: { ys: 0.35, yd: 0.456, a1: 1.85, b0: 0.12, b1: 0.88, sa0: 0.14, sa1: 1.88, sb0: 0.10, sb1: 0.90, pl: [{ a0: 0.25, a1: 0.55, b0: 0.13, b1: 0.47, t: 0.58, b: 0.46 }, { a0: 0.25, a1: 0.55, b0: 0.53, b1: 0.87, t: 0.58, b: 0.46 }], gl: [0.30, 0.70] },
+    bed_011: { ys: 0.392, yd: 0.398, a1: 1.80, b0: 0.10, b1: 0.90, sa0: 0.20, sa1: 1.80, sb0: 0.10, sb1: 0.90, pl: [{ a0: 0.31, a1: 0.61, b0: 0.12, b1: 0.88, t: 0.495, b: 0.385 }], gl: [0.5] },
+    bed_012: { ys: 0.17, yd: 0.415, a1: 1.83, b0: 0.13, b1: 0.87, sa0: 0.15, sa1: 1.85, sb0: 0.11, sb1: 0.89, pl: [{ a0: 0.31, a1: 0.57, b0: 0.25, b1: 0.75, t: 0.44, b: 0.32 }], gl: [0.5], nosheet: 1 },
+    bed_013: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 1.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 1.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2095, b1: 0.9535, t: 0.4625, b: 0.3775 }, { a0: 0.145, a1: 0.415, b0: 1.0465, b1: 1.7905, t: 0.4625, b: 0.3775 }], gl: [0.5815, 1.4185] },
+    bed_014: { ys: 0.40, yd: 0.492, a1: 1.63, b0: 0.10, b1: 0.90, sa0: 0.11, sa1: 1.57, sb0: 0.12, sb1: 0.88, pl: [{ a0: 0.216, a1: 0.464, b0: 0.162, b1: 0.838, t: 0.5556, b: 0.395 }], gl: [0.5] },
+    bed_015: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_016: { ys: 0.34, yd: 0.417, a1: 1.865, b0: 0.14, b1: 1.86, sa0: 0.13, sa1: 1.89, sb0: 0.15, sb1: 1.85, pl: [{ a0: 0.18, a1: 0.42, b0: 0.275, b1: 0.825, t: 0.48, b: 0.40 }, { a0: 0.18, a1: 0.42, b0: 1.175, b1: 1.725, t: 0.48, b: 0.40 }], gl: [0.55, 1.45] },
+    bed_017: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_018: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_019: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 1.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 1.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2095, b1: 0.9535, t: 0.4625, b: 0.3775 }, { a0: 0.145, a1: 0.415, b0: 1.0465, b1: 1.7905, t: 0.4625, b: 0.3775 }], gl: [0.5815, 1.4185] },
+    bed_020: { ys: 0.345, yd: 0.36, a1: 1.64, b0: 0.36, b1: 1.64, sa0: 0.26, sa1: 1.74, sb0: 0.26, sb1: 1.74, pl: [{ a0: 0.49, a1: 0.91, b0: 0.51, b1: 0.99, t: 0.47, b: 0.37 }, { a0: 0.49, a1: 0.91, b0: 1.01, b1: 1.49, t: 0.47, b: 0.37 }], gl: [0.75, 1.25], sh: 1, rad: 0.55 },
+    bed_021: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_022: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_023: { ys: 0.34, yd: 0.458, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_024: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_025: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 1.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 1.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2095, b1: 0.9535, t: 0.4625, b: 0.3775 }, { a0: 0.145, a1: 0.415, b0: 1.0465, b1: 1.7905, t: 0.4625, b: 0.3775 }], gl: [0.5815, 1.4185] },
+    bed_026: { ys: 0.382, yd: 0.426, a1: 1.86, b0: 0.12, b1: 1.88, sa0: 0.17, sa1: 1.87, sb0: 0.12, sb1: 1.88, pl: [{ a0: 0.16, a1: 0.40, b0: 0.256, b1: 0.926, t: 0.48, b: 0.40 }, { a0: 0.16, a1: 0.40, b0: 1.074, b1: 1.744, t: 0.48, b: 0.40 }], gl: [0.591, 1.409] },
+    bed_027: { ys: 0.50, yd: 0.52, a1: 1.82, b0: 0.24, b1: 0.76, sa0: 0.10, sa1: 1.82, sb0: 0.22, sb1: 0.78, pl: [{ a0: 0.30, a1: 0.54, b0: 0.30, b1: 0.70, t: 0.595, b: 0.525 }], gl: [0.5], sh: 2, curve: 0.76 },
+    bed_028: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 1.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 1.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2095, b1: 0.9535, t: 0.4625, b: 0.3775 }, { a0: 0.145, a1: 0.415, b0: 1.0465, b1: 1.7905, t: 0.4625, b: 0.3775 }], gl: [0.5815, 1.4185] },
+    bed_029: { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905, pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] },
+    bed_030: { ys: 0.30, yd: 0.392, a1: 1.87, b0: 0.11, b1: 1.89, sa0: 0.12, sa1: 1.88, sb0: 0.10, sb1: 1.90, pl: [{ a0: 0.21, a1: 0.47, b0: 0.256, b1: 0.926, t: 0.485, b: 0.395 }, { a0: 0.21, a1: 0.47, b0: 1.074, b1: 1.744, t: 0.485, b: 0.395 }], gl: [0.591, 1.409] }
   };
+  var M541_DEF = { ys: 0.34, yd: 0.441, a1: 1.85, b0: 0.08, b1: 0.92, sa0: 0.14, sa1: 1.88, sb0: 0.095, sb1: 0.905,
+    pl: [{ a0: 0.145, a1: 0.415, b0: 0.2334, b1: 0.7666, t: 0.4625, b: 0.3775 }], gl: [0.5] };
+  /* 손님 스프라이트 안에서 얼굴(머리) 중심·가슴선이 차지하는 세로 비율 (실측: 얼굴 0.48 · 가슴 0.66) */
+  var M541_GUEST = { headRow: 0.48, chestRow: 0.66, scale: 1.12 };
+  var M541_CEL = 0.7431448254773942;   /* meta.el(42°) cos — 화면에서 세로 낙차 비율 */
+  /* 이전 버전 호환: 침대별 이불 윗면 높이 표 */
+  function m54BedTopsCompat() {
+    var t = {}; for (var k in M541_BED) if (Object.prototype.hasOwnProperty.call(M541_BED, k)) t[k] = M541_BED[k].yd;
+    return t;
+  }
   /* 1★ 포근 베이지 · 2★ 소프트 블루 · 3★ 크림 골드 · 4★ 블러시 로즈 · 5★ 로열 아이보리 라벤더 */
   var M54_BLANKET_PAL = {
     1: { top: '#fdf0d8', mid: '#f4e0bf', low: '#e6caa0', deep: '#c7a273', cuff: '#fffbf1', line: '#ad8860', fold: '#d5b98d', hi: '#fffdf6' },
@@ -92,66 +131,80 @@
     var alongZ = (h0 >= w0);
     var L = alongZ ? h0 : w0, W = alongZ ? w0 : h0;
     var H = m54W2L(inst, sp.H.x, sp.H.z), F = m54W2L(inst, sp.F.x, sp.F.z);
-    var aH = alongZ ? H.z : H.x, aF = alongZ ? F.z : F.x, bLane = alongZ ? H.x : H.z;
+    var aH = alongZ ? H.z : H.x, aF = alongZ ? F.z : F.x;
     var base = m54BedBaseId(inst);
-    var yTop = (M54_BED_TOP[base] !== undefined) ? M54_BED_TOP[base] : 0.43;
+    var T = M541_BED[base] || M541_DEF;
     var tier = m54Clamp((def && def.tier) || 1, 1, 5);
-    var len = Math.max(0.8, aF - aH);
-    var a0 = m54Clamp(aH + len * 0.42, 0.50, L - 0.36);        /* 이불 윗단(가슴 아래) */
-    var a1 = L - 0.06;                                           /* 발끝 단 */
-    var b0 = 0.075, b1 = W - 0.075;                              /* 폭 가장자리 */
-    var pillW = Math.min(0.36, Math.max(0.22, (W - 0.20) / 2));
-    var pA0 = Math.max(0.04, aH - 0.13), pA1 = Math.min(a0 - 0.10, pA0 + 0.40);
-    return { inst: inst, w0: w0, h0: h0, alongZ: alongZ, L: L, W: W, aH: aH, aF: aF, bLane: bLane, base: base,
-      tier: tier, yTop: yTop, yG: yTop + 0.055, a0: a0, a1: a1, b0: b0, b1: b1, pillW: pillW, pA0: pA0, pA1: pA1,
+    var gl = (T.gl && T.gl.length) ? T.gl : [W / 2];
+    var seat = ((sp.seat || 0) % gl.length + gl.length) % gl.length;
+    var bLane = gl[seat];
+    var pls = T.pl || M541_DEF.pl;
+    var pl = pls[0], pb = 1e9;
+    for (var i = 0; i < pls.length; i++) {
+      var d = Math.abs((pls[i].b0 + pls[i].b1) / 2 - bLane);
+      if (d < pb) { pb = d; pl = pls[i]; }
+    }
+    var aHead = (pl.a0 + pl.a1) / 2;
+    /* 손님 스프라이트 실측 높이 → 가슴선(이불 윗단) */
+    var frg = null; try { frg = m52GuestFrame(sp.g, 2); } catch (e0) {}
+    var fh = (frg && frg.f) ? frg.f[4] : 96;
+    var dhw = fh * M541_GUEST.scale / 96;
+    var a0 = aHead + (M541_GUEST.chestRow - M541_GUEST.headRow) * dhw;
+    if (a0 < pl.a1 + 0.035) a0 = pl.a1 + 0.035;
+    if (a0 > T.a1 - 0.30) a0 = T.a1 - 0.30;
+    return { inst: inst, w0: w0, h0: h0, alongZ: alongZ, L: L, W: W, aH: aH, aF: aF, bLane: bLane, base: base, tier: tier, T: T,
+      ys: T.ys, yd: T.yd, sa0: T.sa0, sa1: T.sa1, sb0: T.sb0, sb1: T.sb1, a1: T.a1, b0: T.b0, b1: T.b1,
+      a0: a0, aHead: aHead, pl: pl, pls: pls, sh: T.sh || 0, rad: T.rad || 0, curve: T.curve || 0, dhw: dhw,
       pal: M54_BLANKET_PAL[tier], breathe: 0 };
   }
 
-  /* 이불 옆면 드레이프: 카메라 쪽으로 보이는 가장자리만 매트리스 옆으로 흘러내리게 */
+  /* 이불 옆 헴: 매트리스 윗면 경계에서 이불 두께만큼만 수직으로 떨어지는 얇은 말림 (프레임 관통 0) */
   function m54DrawBedDrape(a, g, col) {
     var ctx = a.ctx, ppu = a.cam.ppu;
-    var yTop = g.yTop + 0.018;
-    var drop = m54Clamp(g.yTop * 0.72, 0.085, 0.30);
+    if (g.sh === 1 || g.sh === 2) return;
+    var yTop = g.yd;
+    var drop = m54Clamp(g.yd - g.ys + 0.008, 0.025, 0.12);
+    var dpx = drop * M541_CEL * ppu;
+    var r = g.rad || Math.min(0.05, (g.b1 - g.b0) * 0.12);
     var edges = [
-      { al0: g.a0 + 0.03, al1: g.a1 - 0.03, ac0: g.b0 + 0.02, ac1: g.b0 + 0.02, dA: 0, dB: -1 },
-      { al0: g.a0 + 0.03, al1: g.a1 - 0.03, ac0: g.b1 - 0.02, ac1: g.b1 - 0.02, dA: 0, dB: 1 },
-      { al0: g.a1 - 0.02, al1: g.a1 - 0.02, ac0: g.b0 + 0.03, ac1: g.b1 - 0.03, dA: 1, dB: 0 }
+      { al0: g.a0 + r * 0.7, al1: g.a1 - r * 0.7, ac0: g.b0 + 0.010, ac1: g.b0 + 0.010, dB: -1, foot: false },
+      { al0: g.a0 + r * 0.7, al1: g.a1 - r * 0.7, ac0: g.b1 - 0.010, ac1: g.b1 - 0.010, dB: 1, foot: false },
+      { al0: g.a1 - 0.006, al1: g.a1 - 0.006, ac0: g.b0 + r * 0.7, ac1: g.b1 - r * 0.7, dB: 0, foot: true }
     ];
     for (var e = 0; e < edges.length; e++) {
       var ed = edges[e];
-      var dlx = g.alongZ ? ed.dB : ed.dA, dlz = g.alongZ ? ed.dA : ed.dB;
-      var wv = m52L2Wvec(g.inst, dlx, dlz);
+      var ldx = g.alongZ ? ed.dB : (ed.foot ? 1 : 0);
+      var ldz = g.alongZ ? (ed.foot ? 1 : 0) : ed.dB;
+      var wv = m52L2Wvec(g.inst, ldx, ldz);
       if (wv.x + wv.z < 0.15) continue;          /* 뒤쪽(카메라 반대) 면은 생략 */
-      var ol = Math.hypot(wv.x, wv.z) || 1, ox = wv.x / ol, oz = wv.z / ol;
       var segN = 6, topPts = [], botPts = [];
       for (var i = 0; i <= segN; i++) {
         var k = i / segN;
         var al = ed.al0 + (ed.al1 - ed.al0) * k, ac = ed.ac0 + (ed.ac1 - ed.ac0) * k;
-        topPts.push(m54BedPt(a, g, al, ac, yTop));
-        var lx = g.alongZ ? ac : al, lz = g.alongZ ? al : ac;
-        var w = m52L2W(g.inst, lx, lz);
-        var wave = Math.sin(k * Math.PI * 3.2 + e * 1.3) * 0.014;
-        botPts.push(a.project(w.x + ox * (0.05 + wave * 0.5), yTop - drop + wave + g.breathe * 0.004, w.z + oz * (0.05 + wave * 0.5)));
+        var pt = m54BedPt(a, g, al, ac, yTop);
+        topPts.push(pt);
+        var wvx = Math.sin(k * Math.PI * 3.1 + e * 1.3) * 0.011 * ppu;
+        botPts.push({ x: pt.x + wvx, y: pt.y + dpx * (0.88 + 0.12 * Math.cos(k * Math.PI * 3.1 + e)) });
       }
       var mTop = { x: (topPts[0].x + topPts[segN].x) / 2, y: (topPts[0].y + topPts[segN].y) / 2 };
       var mBot = { x: (botPts[0].x + botPts[segN].x) / 2, y: (botPts[0].y + botPts[segN].y) / 2 };
       var grad = ctx.createLinearGradient(mTop.x, mTop.y, mBot.x, mBot.y);
-      grad.addColorStop(0, col.mid); grad.addColorStop(0.5, col.low); grad.addColorStop(1, col.deep);
+      grad.addColorStop(0, col.mid); grad.addColorStop(0.55, col.low); grad.addColorStop(1, col.deep);
       ctx.save();
       ctx.beginPath(); ctx.moveTo(topPts[0].x, topPts[0].y);
       for (var t1 = 1; t1 <= segN; t1++) ctx.lineTo(topPts[t1].x, topPts[t1].y);
       for (var t2 = segN; t2 >= 0; t2--) ctx.lineTo(botPts[t2].x, botPts[t2].y);
       ctx.closePath();
       ctx.fillStyle = grad; ctx.fill();
-      /* 흘러내리는 주름 2~3줄 */
-      ctx.strokeStyle = col.line; ctx.globalAlpha = 0.26; ctx.lineWidth = Math.max(1, ppu * 0.011); ctx.lineCap = 'round';
-      for (var f = 1; f < segN; f++) {
+      /* 얇은 주름 1~2줄 */
+      ctx.strokeStyle = col.line; ctx.globalAlpha = 0.22; ctx.lineWidth = Math.max(1, ppu * 0.010); ctx.lineCap = 'round';
+      for (var f = 2; f < segN; f += 2) {
         var t3 = topPts[f], b3 = botPts[f];
-        ctx.beginPath(); ctx.moveTo(t3.x + (b3.x - t3.x) * 0.10, t3.y + (b3.y - t3.y) * 0.10);
-        ctx.lineTo(t3.x + (b3.x - t3.x) * 0.88, t3.y + (b3.y - t3.y) * 0.88); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(t3.x + (b3.x - t3.x) * 0.18, t3.y + (b3.y - t3.y) * 0.18);
+        ctx.lineTo(t3.x + (b3.x - t3.x) * 0.86, t3.y + (b3.y - t3.y) * 0.86); ctx.stroke();
       }
       /* 밑단 헴 하이라이트 */
-      ctx.globalAlpha = 0.45; ctx.strokeStyle = col.cuff; ctx.lineWidth = Math.max(1, ppu * 0.013);
+      ctx.globalAlpha = 0.40; ctx.strokeStyle = col.cuff; ctx.lineWidth = Math.max(1, ppu * 0.012);
       ctx.beginPath(); ctx.moveTo(botPts[0].x, botPts[0].y - 1);
       for (var t4 = 1; t4 <= segN; t4++) ctx.lineTo(botPts[t4].x, botPts[t4].y - 1);
       ctx.stroke();
@@ -159,95 +212,109 @@
     }
   }
 
-  /* 매트리스 위 호텔 화이트 시트 (머리~가슴) — 침대 스프라이트의 베게·이불을 정갈하게 덮는다 */
+  /* 매트리스 위 호텔 화이트 시트 (머리~가슴) — 실측 매트리스 영역 안쪽에만 */
   function m54DrawBedSheet(a, g, col) {
-    var ctx = a.ctx, ppu = a.cam.ppu;
-    var yS = g.yTop + 0.022;
-    var loc = m54RoundRectLocal(0.015, g.a0 + 0.075, g.b0 - 0.005, g.b1 + 0.005, 0.09, 3);
-    var pts = m54MapLocal(a, g, loc, yS, null);
+    var ctx = a.ctx, ppu = a.cam.ppu, T = g.T;
+    if (g.sh === 2 || (T && T.nosheet)) return;
+    var yS = g.ys + 0.006;
     ctx.save();
+    if (g.sh === 1) {
+      var ep = m54IsoEllipse(a, g, 1.0, 1.0, 0.735, 0.735, yS, 28);
+      m54PathPts(ctx, ep);
+      var e0 = m54BedPt(a, g, 0.30, 0.30, yS), e1 = m54BedPt(a, g, 1.70, 1.70, yS);
+      var eg = ctx.createLinearGradient(e0.x, e0.y, e1.x, e1.y);
+      eg.addColorStop(0, '#fffdf9'); eg.addColorStop(0.55, '#fbf4e8'); eg.addColorStop(1, '#f3e8d5');
+      ctx.fillStyle = eg; ctx.fill();
+      ctx.strokeStyle = col.line; ctx.globalAlpha = 0.28; ctx.lineWidth = Math.max(1, ppu * 0.011); ctx.stroke();
+      ctx.restore(); return;
+    }
+    var aE = Math.min(g.sa1, g.a0 + 0.08);
+    var loc = m54RoundRectLocal(g.sa0, aE, g.sb0, g.sb1, 0.05, 3);
+    var pts = m54MapLocal(a, g, loc, yS, null);
     m54PathPts(ctx, pts);
-    var s0 = m54BedPt(a, g, 0.02, g.bLane - g.pillW, yS), s1 = m54BedPt(a, g, g.a0 + 0.07, g.bLane + g.pillW, yS);
+    var s0 = m54BedPt(a, g, g.sa0, g.sb0, yS), s1 = m54BedPt(a, g, aE, g.sb1, yS);
     var gr = ctx.createLinearGradient(s0.x, s0.y, s1.x, s1.y);
     gr.addColorStop(0, '#fffdf9'); gr.addColorStop(0.55, '#fbf4e8'); gr.addColorStop(1, '#f3e8d5');
     ctx.fillStyle = gr; ctx.fill();
     ctx.save(); ctx.clip();
-    ctx.lineJoin = 'round'; ctx.strokeStyle = col.deep; ctx.globalAlpha = 0.16; ctx.lineWidth = Math.max(3, ppu * 0.05);
+    ctx.lineJoin = 'round'; ctx.strokeStyle = col.deep; ctx.globalAlpha = 0.14; ctx.lineWidth = Math.max(3, ppu * 0.045);
     m54PathPts(ctx, pts); ctx.stroke();
     ctx.restore();
-    ctx.strokeStyle = col.line; ctx.globalAlpha = 0.30; ctx.lineWidth = Math.max(1, ppu * 0.011); ctx.stroke();
+    ctx.strokeStyle = col.line; ctx.globalAlpha = 0.28; ctx.lineWidth = Math.max(1, ppu * 0.011); ctx.stroke();
     ctx.restore();
   }
 
-  /* 베개: 납작한 아이소 베개 + 머리 아래 부드러운 중앙 눌림 음영 */
-  function m54DrawBedPillow(a, g, col, breathe) {
-    var ctx = a.ctx, ppu = a.cam.ppu;
-    var cAl = (g.pA0 + g.pA1) / 2, halfA = (g.pA1 - g.pA0) / 2, halfB = g.pillW;
-    var yP = g.yTop + 0.085 + breathe * 0.004;
-    /* 로컬 (al, ac) → 슈퍼타원(둥근 베개) 점들 */
-    function pillowLoc(wA, wB, sh) {
+  /* 베개: 실측 베개 영역에 맞춘 납작한 아이소 베개 + 머리 중심 아래 눌림 음영 */
+  function m54DrawBedPillow(a, g, p, dentA, dentB, breathe) {
+    var ctx = a.ctx, ppu = a.cam.ppu, col = g.pal;
+    var cAl = (p.a0 + p.a1) / 2, halfA = (p.a1 - p.a0) / 2, cAc = (p.b0 + p.b1) / 2, halfB = (p.b1 - p.b0) / 2;
+    var yP = p.t + 0.006 + breathe * 0.004;
+    var yB = Math.max(g.ys + 0.008, p.b);
+    function pillowLoc() {
       var N = 30, out = [];
       for (var i = 0; i < N; i++) {
         var ang = (i / N) * Math.PI * 2;
         var cx0 = Math.cos(ang), sy0 = Math.sin(ang);
-        var ex = Math.sign(cx0) * Math.pow(Math.abs(cx0), 0.5), ey = Math.sign(sy0) * Math.pow(Math.abs(sy0), 0.5);
-        out.push([cAl + ey * Math.max(0.02, halfA - (sh || 0)), g.bLane + ex * Math.max(0.02, halfB - (sh || 0))]);
+        var ex = (cx0 < 0 ? -1 : 1) * Math.pow(Math.abs(cx0), 0.5), ey = (sy0 < 0 ? -1 : 1) * Math.pow(Math.abs(sy0), 0.5);
+        out.push([cAl + ey * Math.max(0.02, halfA - 0.005), cAc + ex * Math.max(0.02, halfB - 0.005)]);
       }
       return out;
     }
     ctx.save();
-    /* 매트리스 위 접촉 그림자 (아이소 타원) */
-    m54PathPts(ctx, m54IsoEllipse(a, g, cAl + 0.025, g.bLane, halfA * 1.06 + 0.02, halfB * 1.04 + 0.02, g.yTop + 0.02, 18));
-    ctx.fillStyle = 'rgba(108,80,50,0.22)'; ctx.fill();
-    /* 베개 두께(옆면) */
-    m54PathPts(ctx, m54MapLocal(a, g, pillowLoc(0, 0, 0.02), yP - 0.055, null));
-    ctx.fillStyle = col.low; ctx.fill();
-    ctx.strokeStyle = col.line; ctx.globalAlpha = 0.35; ctx.lineWidth = Math.max(1, ppu * 0.01); ctx.stroke();
-    ctx.globalAlpha = 1;
+    /* 매트리스 위 접촉 그림자 */
+    m54PathPts(ctx, m54IsoEllipse(a, g, cAl + 0.02, cAc, halfA * 1.05 + 0.015, halfB * 1.04 + 0.015, g.ys + 0.012, 18));
+    ctx.fillStyle = 'rgba(108,80,50,0.20)'; ctx.fill();
+    /* 베개 두께(옆면) — 밑면→중간→윗면 3겹으로 둥근 볼륨 (한 겹 slab처럼 보이지 않게) */
+    var thick = yP - yB;
+    if (thick > 0.02) {
+      m54PathPts(ctx, m54MapLocal(a, g, pillowLoc(), yB, null));
+      ctx.fillStyle = col.deep; ctx.globalAlpha = 0.50; ctx.fill(); ctx.globalAlpha = 1;
+      m54PathPts(ctx, m54MapLocal(a, g, pillowLoc(), yB + thick * 0.45, null));
+      ctx.fillStyle = col.low; ctx.fill();
+      ctx.strokeStyle = col.line; ctx.globalAlpha = 0.26; ctx.lineWidth = Math.max(1, ppu * 0.01); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
     /* 베개 윗면 */
-    var topLoc = pillowLoc(0, 0, 0);
-    var topPts = m54MapLocal(a, g, topLoc, yP, null);
-    m54PathPts(ctx, topPts);
-    var c0 = m54BedPt(a, g, g.pA0, g.bLane - halfB, yP), c1 = m54BedPt(a, g, g.pA1, g.bLane + halfB, yP);
+    m54PathPts(ctx, m54MapLocal(a, g, pillowLoc(), yP, null));
+    var c0 = m54BedPt(a, g, p.a0, p.b0, yP), c1 = m54BedPt(a, g, p.a1, p.b1, yP);
     var gr = ctx.createLinearGradient(c0.x, c0.y, c1.x, c1.y);
-    gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.55, col.cuff); gr.addColorStop(1, col.top);
+    gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.62, col.cuff); gr.addColorStop(1, col.mid);
     ctx.fillStyle = gr; ctx.fill();
-    ctx.strokeStyle = col.line; ctx.globalAlpha = 0.55; ctx.lineWidth = Math.max(1, ppu * 0.013); ctx.stroke();
+    ctx.strokeStyle = col.line; ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(1, ppu * 0.012); ctx.stroke();
     ctx.globalAlpha = 1;
-    /* 머리 아래 중앙 눌림 음영 (동심 아이소 타원 2겹) */
-    m54PathPts(ctx, m54IsoEllipse(a, g, g.aH + 0.05, g.bLane, halfA * 0.72, halfB * 0.62, yP + 0.004, 16));
-    ctx.fillStyle = 'rgba(150,118,82,0.11)'; ctx.fill();
-    m54PathPts(ctx, m54IsoEllipse(a, g, g.aH + 0.05, g.bLane, halfA * 0.44, halfB * 0.38, yP + 0.004, 14));
-    ctx.fillStyle = 'rgba(132,100,66,0.10)'; ctx.fill();
-    /* 베개 윗면 하이라이트 (머리 반대쪽 가장자리) */
-    ctx.strokeStyle = col.hi; ctx.globalAlpha = 0.85; ctx.lineWidth = Math.max(1.2, ppu * 0.016); ctx.lineCap = 'round';
+    /* 머리 아래 눌림 음영 (머리 중심 = dentA · dentB) */
+    m54PathPts(ctx, m54IsoEllipse(a, g, dentA, dentB, halfA * 0.66, halfB * 0.58, yP + 0.004, 16));
+    ctx.fillStyle = 'rgba(150,118,82,0.12)'; ctx.fill();
+    m54PathPts(ctx, m54IsoEllipse(a, g, dentA, dentB, halfA * 0.40, halfB * 0.34, yP + 0.004, 14));
+    ctx.fillStyle = 'rgba(132,100,66,0.11)'; ctx.fill();
+    /* 윗면 하이라이트 (발쪽 가장자리) */
+    ctx.strokeStyle = col.hi; ctx.globalAlpha = 0.8; ctx.lineWidth = Math.max(1.2, ppu * 0.015); ctx.lineCap = 'round';
     ctx.beginPath();
     for (var i2 = 0; i2 <= 8; i2++) {
       var kk = i2 / 8;
-      var hp = m54BedPt(a, g, g.pA1 - 0.03, g.bLane - halfB * 0.78 + halfB * 1.56 * kk, yP + 0.012);
+      var hp = m54BedPt(a, g, p.a1 - 0.025, p.b0 + halfB * 0.4 + halfB * 1.2 * kk, yP + 0.010);
       if (i2 === 0) ctx.moveTo(hp.x, hp.y); else ctx.lineTo(hp.x, hp.y);
     }
     ctx.stroke();
     ctx.restore();
   }
 
-  /* 손님: 베개 위에 머리·어깨까지 보이게 눕힌 스프라이트 (가슴 아래는 이불이 덮음) */
+  /* 손님: 머리 중심을 베개 눌림 중앙에 정확히 얹고, 상반신만 이불 위로 보이게 눕힌 스프라이트 */
   function m54DrawBedGuest(a, sp, g, opt) {
     var ctx = a.ctx, ppu = a.cam.ppu, sc = ppu / 96;
     var fr = m52GuestFrame(sp.g, 2); if (!m52Has(fr)) return null;
     var im = fr.im, f = fr.f;
     var ek = m52Clamp(sp.phaseT / 0.38, 0, 1); ek = 1 - Math.pow(1 - ek, 2);
-    var k = ((opt && opt.scale) || 1.12) * (0.88 + 0.12 * ek);
+    var k = ((opt && opt.scale) || M541_GUEST.scale) * (0.88 + 0.12 * ek);
     var sc2 = sc * k;
     var dw = f[3] * sc2, dh = f[4] * sc2;
-    var yG = g.yG;
-    var pH = a.project(sp.H.x, yG, sp.H.z);
-    var pF = a.project(sp.F.x, yG, sp.F.z);
     var breath = (opt && opt.breath) || 0;
-    /* 머리를 베개 위로 살짝 당겨: 중심을 H 쪽으로 0.12타일 이동 */
-    var dpx = pH.x - pF.x, dpy = pH.y - pF.y, dpl = Math.hypot(dpx, dpy) || 1;
-    var mid = { x: (pH.x + pF.x) / 2 + dpx / dpl * 0.20 * ppu, y: (pH.y + pF.y) / 2 + dpy / dpl * 0.20 * ppu };
-    var theta = Math.atan2(pH.y - pF.y, pH.x - pF.x) + Math.PI / 2;
+    var pHd = m54BedPt(a, g, g.aHead, g.bLane, g.pl.t + 0.02);
+    var pFt = m54BedPt(a, g, g.aF, g.bLane, g.yd);
+    var vx = pFt.x - pHd.x, vy = pFt.y - pHd.y; var vl = Math.hypot(vx, vy) || 1; vx /= vl; vy /= vl;
+    var off = (0.48 - M541_GUEST.headRow) * dh;          /* 머리 중심 → 스프라이트 중심 */
+    var mid = { x: pHd.x + vx * off, y: pHd.y + vy * off };
+    var theta = Math.atan2(-vx, vy);                      /* 스프라이트 +y(아래) = 머리→발 화면 방향 */
     var bobPx = breath * ppu * 0.9;
     ctx.save();
     ctx.translate(mid.x, mid.y + (1 - ek) * 3); ctx.rotate(theta);
@@ -257,76 +324,85 @@
     return { theta: theta, dw: dw, dh: dh, mid: mid };
   }
 
-  /* 이불 윗면 + 접힌 커프 + 대각선 주름 음영 + 하이라이트 */
+  /* 이불 윗면 + 접힌 커프 + 대각선 주름 음영 + 하이라이트 (실측 이불 영역 안쪽에만) */
   function m54DrawBedBlanket(a, g, col, breathe) {
     var ctx = a.ctx, ppu = a.cam.ppu;
-    var yT = g.yTop + 0.04 + breathe * 0.006;
-    var a0 = g.a0 - breathe * 0.007, a1 = g.a1, b0 = g.b0, b1 = g.b1;
-    var cw = m54Clamp((a1 - a0) * 0.24, 0.13, 0.20);            /* 접힌 커프 폭 */
-    var rad = 0.11;
-
+    var yT = g.yd + breathe * 0.004;
+    var a0 = g.a0 - breathe * 0.006, a1 = g.a1, b0 = g.b0, b1 = g.b1;
+    var cw = m54Clamp((a1 - a0) * 0.22, 0.12, 0.17);            /* 접힌 커프 폭 */
+    var rad = g.rad || Math.min(0.05, (b1 - b0) * 0.12);
+    var curve = (g.sh === 2);
+    function wy(al) {
+      if (!curve) return yT;
+      var c = g.curve || 0.66; var tt = m54Clamp((al - 1) / c, -1, 1);
+      return 0.66 - (1 - tt * tt) * 0.2 + 0.042 + breathe * 0.004;
+    }
+    function mapPts(loc) {
+      var out = [];
+      for (var i = 0; i < loc.length; i++) out.push(m54BedPt(a, g, loc[i][0], loc[i][1], wy(loc[i][0])));
+      return out;
+    }
     /* 1) 이불 윗면 (둥근 모서리 + 살짝 물결) */
     var loc = m54RoundRectLocal(a0, a1, b0, b1, rad, 4);
     var pts = [];
     for (var i = 0; i < loc.length; i++) {
-      var wv = Math.sin(loc[i][0] * 5.2 + loc[i][1] * 3.1) * 0.006;
-      pts.push(m54BedPt(a, g, loc[i][0] + wv, loc[i][1] + wv * 0.7, yT));
+      var wv = Math.sin(loc[i][0] * 5.2 + loc[i][1] * 3.1) * 0.004;
+      pts.push(m54BedPt(a, g, loc[i][0] + wv, loc[i][1] + wv * 0.7, wy(loc[i][0])));
     }
     ctx.save();
     m54PathPts(ctx, pts);
-    var g0 = m54BedPt(a, g, a0, b0, yT), g1 = m54BedPt(a, g, a1, b1, yT);
+    var g0 = m54BedPt(a, g, a0, b0, wy(a0)), g1 = m54BedPt(a, g, a1, b1, wy(a1));
     var grad = ctx.createLinearGradient(g0.x, g0.y, g1.x, g1.y);
     grad.addColorStop(0, col.top); grad.addColorStop(0.5, col.mid); grad.addColorStop(1, col.low);
     ctx.fillStyle = grad; ctx.fill();
 
     /* 윗면 안쪽: 부드러운 볼륨 음영 + 대각선 주름 (clip) */
     ctx.save(); ctx.clip();
-    /* 가장자리 안쪽 그림자 (도톰한 볼륨) */
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = col.deep; ctx.globalAlpha = 0.22; ctx.lineWidth = Math.max(4, ppu * 0.075);
+    ctx.strokeStyle = col.deep; ctx.globalAlpha = 0.20; ctx.lineWidth = Math.max(4, ppu * 0.070);
     m54PathPts(ctx, pts); ctx.stroke();
     ctx.globalAlpha = 1;
-    /* 대각선 주름 음영 3줄 + 하이라이트 */
     for (var d = 0; d < 3; d++) {
       var k0 = 0.22 + d * 0.26;
-      var q0 = m54BedPt(a, g, a0 + (a1 - a0) * k0, b0 + 0.06, yT);
-      var q1 = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.13), b1 - 0.06, yT);
-      var qm = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.065), (b0 + b1) / 2 + 0.18, yT);
-      ctx.strokeStyle = col.fold; ctx.globalAlpha = 0.40; ctx.lineWidth = Math.max(2, ppu * 0.036); ctx.lineCap = 'round';
+      var q0 = m54BedPt(a, g, a0 + (a1 - a0) * k0, b0 + 0.06, wy(a0 + (a1 - a0) * k0));
+      var q1 = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.13), b1 - 0.06, wy(a0 + (a1 - a0) * (k0 + 0.13)));
+      var qm = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.065), (b0 + b1) / 2 + 0.10 * (b1 - b0), wy(a0 + (a1 - a0) * (k0 + 0.065)));
+      ctx.strokeStyle = col.fold; ctx.globalAlpha = 0.38; ctx.lineWidth = Math.max(2, ppu * 0.034); ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(q0.x, q0.y); ctx.quadraticCurveTo(qm.x, qm.y, q1.x, q1.y); ctx.stroke();
-      var h0 = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.03), b0 + 0.10, yT);
-      var h1 = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.16), b1 - 0.10, yT);
-      var hm = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.095), (b0 + b1) / 2 + 0.16, yT);
-      ctx.strokeStyle = col.hi; ctx.globalAlpha = 0.34; ctx.lineWidth = Math.max(1.4, ppu * 0.022);
+      var h0 = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.03), b0 + 0.10, wy(a0 + (a1 - a0) * (k0 + 0.03)));
+      var h1 = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.16), b1 - 0.10, wy(a0 + (a1 - a0) * (k0 + 0.16)));
+      var hm = m54BedPt(a, g, a0 + (a1 - a0) * (k0 + 0.095), (b0 + b1) / 2 + 0.09 * (b1 - b0), wy(a0 + (a1 - a0) * (k0 + 0.095)));
+      ctx.strokeStyle = col.hi; ctx.globalAlpha = 0.32; ctx.lineWidth = Math.max(1.4, ppu * 0.022);
       ctx.beginPath(); ctx.moveTo(h0.x, h0.y); ctx.quadraticCurveTo(hm.x, hm.y, h1.x, h1.y); ctx.stroke();
     }
     ctx.restore();
 
     /* 2) 접힌 윗단 커프 (turn-down cuff) — 이불 밖으로 살짝 도톰하게 접힌 흰 단 */
-    var yC = yT + 0.026 + breathe * 0.004;
-    var cLoc = m54RoundRectLocal(a0 - 0.015, a0 + cw, b0 - 0.012, b1 + 0.012, 0.065, 3);
+    var yC = 0.017 + breathe * 0.004;
+    var cLoc = m54RoundRectLocal(a0 - 0.012, a0 + cw, b0 + 0.004, b1 - 0.004, Math.min(rad, 0.05), 3);
+    function cuffPt(a2, c2, dy) { return m54BedPt(a, g, a2, c2, wy(a2) + yC + dy); }
     /* 커프 아래 드리운 그림자 */
     ctx.save();
-    ctx.globalAlpha = 0.30; ctx.fillStyle = col.deep;
+    ctx.globalAlpha = 0.28; ctx.fillStyle = col.deep;
     var shPts = [];
-    for (var s1 = 0; s1 < cLoc.length; s1++) shPts.push(m54BedPt(a, g, cLoc[s1][0] + 0.035, cLoc[s1][1], yT + 0.008));
+    for (var s1 = 0; s1 < cLoc.length; s1++) shPts.push(cuffPt(cLoc[s1][0] + 0.03, cLoc[s1][1], -0.016));
     m54PathPts(ctx, shPts); ctx.fill();
     ctx.restore();
     /* 커프 윗면 */
     var cPts = [];
-    for (var c1 = 0; c1 < cLoc.length; c1++) cPts.push(m54BedPt(a, g, cLoc[c1][0], cLoc[c1][1], yC));
+    for (var c1 = 0; c1 < cLoc.length; c1++) cPts.push(cuffPt(cLoc[c1][0], cLoc[c1][1], 0));
     m54PathPts(ctx, cPts);
-    var cg0 = m54BedPt(a, g, a0, b0, yC), cg1 = m54BedPt(a, g, a0 + cw, b1, yC);
+    var cg0 = m54BedPt(a, g, a0, b0, wy(a0) + yC), cg1 = m54BedPt(a, g, a0 + cw, b1, wy(a0 + cw) + yC);
     var cgrad = ctx.createLinearGradient(cg0.x, cg0.y, cg1.x, cg1.y);
     cgrad.addColorStop(0, '#ffffff'); cgrad.addColorStop(0.55, col.cuff); cgrad.addColorStop(1, col.top);
     ctx.fillStyle = cgrad; ctx.fill();
-    ctx.strokeStyle = col.line; ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(1, ppu * 0.013); ctx.stroke();
+    ctx.strokeStyle = col.line; ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(1, ppu * 0.012); ctx.stroke();
     ctx.globalAlpha = 1;
     /* 커프 윗단 하이라이트 */
-    ctx.strokeStyle = col.hi; ctx.globalAlpha = 0.9; ctx.lineWidth = Math.max(1.3, ppu * 0.02); ctx.lineCap = 'round';
+    ctx.strokeStyle = col.hi; ctx.globalAlpha = 0.9; ctx.lineWidth = Math.max(1.3, ppu * 0.018); ctx.lineCap = 'round';
     ctx.beginPath();
     for (var i2 = 0; i2 <= 8; i2++) {
-      var hlx = m54BedPt(a, g, a0 + 0.012, b0 + (b1 - b0) * (i2 / 8), yC + 0.014);
+      var hlx = m54BedPt(a, g, a0 + 0.008, b0 + (b1 - b0) * (i2 / 8), wy(a0 + 0.008) + yC + 0.012);
       if (i2 === 0) ctx.moveTo(hlx.x, hlx.y); else ctx.lineTo(hlx.x, hlx.y);
     }
     ctx.stroke();
@@ -344,14 +420,18 @@
       m54BedStat.scenes++;
       m54BedStat.byRot[g.inst.uid] = (m54BedStat.byRot[g.inst.uid] || 0) + 1;
       m54BedStat.lastBase = g.base; m54BedStat.lastTier = g.tier;
-      m54BedStat.lastDraw = { uid: g.inst.uid, rot: (g.inst.rot || 0) % 4, alongZ: g.alongZ, tier: g.tier, breathe: Math.round((breathe || 0) * 1000) / 1000 };
+      m54BedStat.lastDraw = { uid: g.inst.uid, rot: (g.inst.rot || 0) % 4, alongZ: g.alongZ, tier: g.tier, breathe: Math.round((breathe || 0) * 1000) / 1000,
+        a0: Math.round(g.a0 * 1000) / 1000, a1: g.a1, b0: g.b0, b1: g.b1, sh: g.sh };
       g.breathe = breathe || 0;
       var col = g.pal;
-      if (!fr.drawn[g.inst.uid]) { m54DrawBedDrape(a, g, col); fr.drawn[g.inst.uid] = true; }
+      if (!fr.drawn[g.inst.uid]) { if (g.sh !== 2 && g.sh !== 3) m54DrawBedDrape(a, g, col); fr.drawn[g.inst.uid] = true; }
       m54DrawBedSheet(a, g, col);
-      m54DrawBedPillow(a, g, col, g.breathe);
-      m54DrawBedGuest(a, sp, g, { breath: g.breathe, scale: 1.12 });
-      m54DrawBedBlanket(a, g, col, g.breathe);
+      for (var i = 0; i < g.pls.length; i++) {
+        var p = g.pls[i]; var isSeat = (p === g.pl);
+        m54DrawBedPillow(a, g, p, isSeat ? g.aHead : (p.a0 + p.a1) / 2, isSeat ? g.bLane : (p.b0 + p.b1) / 2, g.breathe);
+      }
+      m54DrawBedGuest(a, sp, g, { breath: g.breathe, scale: M541_GUEST.scale });
+      if (g.sh !== 3) m54DrawBedBlanket(a, g, col, g.breathe);
     } catch (e) { try { window.__HA_M54_BEDERR__ = String(e && e.stack || e); } catch (e2) {} }
   }
 
@@ -655,19 +735,22 @@
    * 7) 공개 API (QA · 진단)
    * ================================================================ */
   window.__HA_M54__ = {
-    build: 'M5.4',
-    bedTops: M54_BED_TOP,
+    build: 'M5.4.1',
+    bedTops: m54BedTopsCompat(),
+    bedTable: M541_BED,
+    guestMetrics: M541_GUEST,
     palettes: M54_BLANKET_PAL,
     bedStat: function () { return JSON.parse(JSON.stringify(m54BedStat)); },
     resetBedStat: function () { m54BedStat = { scenes: 0, byRot: {}, err: null }; return true; },
     bedGeo: function (sp) {
       try {
         var g = m54BedGeo(sp);
-        return { base: g.base, tier: g.tier, yTop: g.yTop, yG: g.yG, alongZ: g.alongZ, L: g.L, W: g.W, aH: g.aH, aF: g.aF, bLane: g.bLane,
-          a0: g.a0, a1: g.a1, b0: g.b0, b1: g.b1, pillW: g.pillW, pA0: g.pA0, pA1: g.pA1 };
+        return { base: g.base, tier: g.tier, ys: g.ys, yd: g.yd, yTop: g.yd, alongZ: g.alongZ, L: g.L, W: g.W, aH: g.aH, aF: g.aF, bLane: g.bLane,
+          aHead: g.aHead, a0: g.a0, a1: g.a1, b0: g.b0, b1: g.b1, sa0: g.sa0, sa1: g.sa1, sb0: g.sb0, sb1: g.sb1, sh: g.sh, dhw: g.dhw,
+          pl: { a0: g.pl.a0, a1: g.pl.a1, b0: g.pl.b0, b1: g.pl.b1, t: g.pl.t, b: g.pl.b }, gl: g.T.gl };
       } catch (e) { return null; }
     },
-    /* 현재 살아 있는 수면 포즈(베드)의 기하 + 화면 좌표(이불 윗면 4모서리·베개 중심·커프) */
+    /* 현재 살아 있는 수면 포즈(베드)의 기하 + 화면 좌표(이불 윗면 4모서리·베개/눌림/머리 중심·커프) */
     bedProbe: function () {
       try {
         var t = (typeof performance !== 'undefined' && performance.now) ? performance.now() / 1000 : 0;
@@ -677,14 +760,18 @@
           var sp = fr.list[i]; if (sp.kind !== 'bed' || !sp.inst) continue;
           var g = m54BedGeo(sp);
           var P = function (al, ac, wy) { var p = m54BedPt({ project: function (x, y, z) { return v.project(x, y, z); } }, g, al, ac, wy); return { x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 }; };
-          var yT = g.yTop + 0.04;
+          var yT = g.yd;
           out.push({ gid: sp.gid, instUid: sp.inst.uid, itemId: sp.inst.itemId, rot: sp.inst.rot || 0, x: sp.inst.x, y: sp.inst.y,
-            geo: { base: g.base, tier: g.tier, alongZ: g.alongZ, yTop: g.yTop, aH: g.aH, aF: g.aF, bLane: g.bLane, a0: g.a0, a1: g.a1, b0: g.b0, b1: g.b1, pillW: g.pillW, pA0: g.pA0, pA1: g.pA1 },
+            geo: { base: g.base, tier: g.tier, alongZ: g.alongZ, L: g.L, W: g.W, ys: g.ys, yd: g.yd, yTop: g.yd, aH: g.aH, aF: g.aF, bLane: g.bLane, aHead: g.aHead,
+              a0: g.a0, a1: g.a1, b0: g.b0, b1: g.b1, sa0: g.sa0, sa1: g.sa1, sb0: g.sb0, sb1: g.sb1, sh: g.sh, dhw: g.dhw,
+              pl: { a0: g.pl.a0, a1: g.pl.a1, b0: g.pl.b0, b1: g.pl.b1, t: g.pl.t, b: g.pl.b }, drapeDrop: Math.round(m54Clamp(g.yd - g.ys + 0.008, 0.025, 0.12) * 1000) / 1000 },
             corners: [P(g.a0, g.b0, yT), P(g.a1, g.b0, yT), P(g.a1, g.b1, yT), P(g.a0, g.b1, yT)],
-            pillowC: P((g.pA0 + g.pA1) / 2, g.bLane, g.yTop + 0.085),
-            cuffC: P(g.a0 + 0.06, g.bLane, yT + 0.026),
-            headScr: (function () { var p = v.project(sp.H.x, g.yTop + 0.04, sp.H.z); return { x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 }; })(),
-            footScr: (function () { var p = v.project(sp.F.x, g.yTop + 0.04, sp.F.z); return { x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 }; })(),
+            pillowC: P((g.pl.a0 + g.pl.a1) / 2, (g.pl.b0 + g.pl.b1) / 2, g.pl.t),
+            dentC: P(g.aHead, g.bLane, g.pl.t),
+            headC: P(g.aHead, g.bLane, g.pl.t + 0.02),
+            cuffC: P(g.a0 + 0.06, g.bLane, yT + 0.022),
+            headScr: (function () { var p = v.project(sp.H.x, g.yd, sp.H.z); return { x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 }; })(),
+            footScr: (function () { var p = v.project(sp.F.x, g.yd, sp.F.z); return { x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 }; })(),
             headWorld: { x: sp.H.x, z: sp.H.z }, footWorld: { x: sp.F.x, z: sp.F.z } });
         }
         return out;

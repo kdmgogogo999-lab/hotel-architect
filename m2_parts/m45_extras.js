@@ -66,7 +66,9 @@
     try {
       var a = m45DeskSpanAcross(fd, front);
       var cx = fd.x + a.sz.w / 2, cz = fd.y + a.sz.h / 2;
-      var offs = [0, 0.42, -0.42, 0.78, -0.78, 1.08, -1.08];
+      /* M5.4.1 — 첫 자리는 카운터 시계 장식(모델 x −0.61..0.01)을 피해 오른쪽 빈 구간(모델 x +0.42)으로.
+         시계 패널은 직원 얼굴을 덮으므로 시계·모니터가 없는 구간에만 세운다. */
+      var offs = [-0.42, -0.20, -0.58, 0.25, 0.42, 0.0, 0.78, -0.78];
       var off = offs[idx % offs.length] || 0;
       var lim = Math.max(0, a.span / 2 - 0.42);
       if (off > lim) off = lim;
