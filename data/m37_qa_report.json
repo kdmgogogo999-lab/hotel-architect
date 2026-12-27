@@ -1,0 +1,302 @@
+{
+ "boot": {
+  "mode": "3d-iso",
+  "build": "M4.3",
+  "imgLoaded": 7,
+  "imgFailed": 0,
+  "atlases": 7,
+  "frames": 1665
+ },
+ "diagHonest": {
+  "title": "M4.3 진단 정보",
+  "phrase": "3D 모델 기반 2.5D 아이소메트릭"
+ },
+ "staffTab": [
+  {
+   "tool": "hire:reception",
+   "txt": "🛎️ | 프런트 | 1명 · 288원"
+  },
+  {
+   "tool": "hire:cleaner",
+   "txt": "🧹 | 청소 | 1명 · 240원"
+  },
+  {
+   "tool": "hire:builder",
+   "txt": "👷 | 인부 | 1명 · 256원"
+  },
+  {
+   "tool": "hire:repair",
+   "txt": "🔧 | 수리공 | 0명 · 180원"
+  },
+  {
+   "tool": "hire:server",
+   "txt": "🍽️ | 서버 | 0명 · 170원"
+  },
+  {
+   "tool": "staff:recruit",
+   "txt": "📣 | 구인광고 | 블라인드 3명"
+  },
+  {
+   "tool": "staff:fa",
+   "txt": "🤝 | FA 시장 | 매각·스카우트"
+  }
+ ],
+ "recruitRefresh": {
+  "paidCash": 4850,
+  "before": [
+   "ad28",
+   "ad06",
+   "ad20"
+  ],
+  "after": [
+   "ad14",
+   "ad10",
+   "ad30"
+  ],
+  "freeText": "🔄 무료 갱신 30초 후"
+ },
+ "recruitHire": {
+  "hired": {
+   "id": "s_15",
+   "role": "reception",
+   "nick": "베테랑",
+   "skill": 4,
+   "stats": {
+    "cook": 24,
+    "kind": 78,
+    "clean": 31,
+    "repair": 19,
+    "manage": 45
+   }
+  },
+  "nickLabel": "프런트 · 몽글이",
+  "revealTitle": "🎉 블라인드 이력서 공개 — 하늘",
+  "joinToast": "🎉 프런트 · 몽글이 합류! 첫 근무를 기다려요"
+ },
+ "firstWorkBubble": {
+  "seen": {
+   "bubble": "🛎️ 어서 오세요! 웃는 얼굴로 맞이할게요!",
+   "bubbleT": 3.8,
+   "state": "idle"
+  },
+  "iters": 8,
+  "pendingAfter": [],
+  "bubbleAfter": "🛎️ 어서 오세요! 웃는 얼굴로 맞이할게요!",
+  "stateAfter": "idle"
+ },
+ "reloadPersist": {
+  "id": "s_15",
+  "nick": "몽글이",
+  "stats": {
+   "cook": 24,
+   "kind": 78,
+   "clean": 31,
+   "repair": 19,
+   "manage": 45
+  },
+  "role": "reception",
+  "label": "프런트 · 몽글이"
+ },
+ "nextGoalReview": {
+  "key": "m37review:dance:3",
+  "msg": "⭐ 리뷰 해결: 댄스 스테이지 짓기",
+  "btn": "🕺 바로 짓기"
+ },
+ "jumpBuild": {
+  "modalOpen": false,
+  "mode": "zone",
+  "tool": "zone:pool",
+  "toast": "🏊 수영장 구역을 드래그해 칠하고 풀장 가구를 놓아요!"
+ },
+ "poolBuilt": {
+  "z": "z_17",
+  "doorOK": true,
+  "inst": "POL01",
+  "state": "ready",
+  "valid": true,
+  "zstatus": "valid",
+  "reasons": [],
+  "builtBefore": true,
+  "builtAfter": true,
+  "repBefore": 45.934016,
+  "repAfter": 57.9472128,
+  "toast": "🎉 🏊 수영장 완성! 불만 리뷰 1건 → 칭찬 전환 · 방문객 +10% · 명성 UP",
+  "poolRevs": [
+   {
+    "mood": "good",
+    "converted": true,
+    "stars": 4,
+    "text": "수영장 생기고 나서 호텔이 휴양지 같아졌어요. 물도 깨끗해요!"
+   },
+   {
+    "mood": "good",
+    "converted": false,
+    "stars": 5,
+    "text": "수영장 생기고 나서 호텔이 휴양지 같아졌어요. 물도 깨끗해요!"
+   },
+   {
+    "mood": "good",
+    "converted": false,
+    "stars": 5,
+    "text": "낮에 수영하고 쉬니까 제대로 놀러 온 기분이에요."
+   }
+  ],
+  "facCount": 1
+ },
+ "prioritySample": {
+  "before": {
+   "key": "m37review:dance:5",
+   "msg": "⭐ 리뷰 해결: 댄스 스테이지 짓기"
+  },
+  "after": {
+   "key": "m37review:dance:5",
+   "msg": "⭐ 리뷰 해결: 댄스 스테이지 짓기",
+   "btn": "🕺 바로 짓기"
+  }
+ },
+ "afterPool": {
+  "sum": "🏆 시설 보너스: 방문 속도 +10% · 수용 인원 +0 · 지은 시설 1/5",
+  "poolRow": "🏊수영장 ✓ 운영 중 · 방문 +10%“낮에 수영하고 쉬니까 제대로 놀러 온 기분이에요.”",
+  "nextBefore": {
+   "key": "m37review:dance:5",
+   "msg": "⭐ 리뷰 해결: 댄스 스테이지 짓기"
+  },
+  "next": {
+   "key": "m37review:dance:5",
+   "msg": "⭐ 리뷰 해결: 댄스 스테이지 짓기",
+   "btn": "🕺 바로 짓기"
+  }
+ },
+ "facilityReviews": [
+  {
+   "fac": "bar",
+   "mood": "bad",
+   "text": "분위기는 좋은데 저녁에 즐길 거리가 부족해요."
+  },
+  {
+   "fac": "pool",
+   "mood": "good",
+   "text": "수영장 생기고 나서 호텔이 휴양지 같아졌어요. 물도 깨끗해요!"
+  },
+  {
+   "fac": "dance",
+   "mood": "bad",
+   "text": "음악은 좋은데 춤출 스테이지가 없네요."
+  },
+  {
+   "fac": "pool",
+   "mood": "good",
+   "text": "수영장 생기고 나서 호텔이 휴양지 같아졌어요. 물도 깨끗해요!"
+  },
+  {
+   "fac": "pool",
+   "mood": "good",
+   "text": "낮에 수영하고 쉬니까 제대로 놀러 온 기분이에요."
+  }
+ ],
+ "errors390": [],
+ "cleanShot": {
+  "t": 1.98,
+  "bubbles": 1,
+  "labels": 9,
+  "drops": 0,
+  "sample": {
+   "labels": [
+    {
+     "text": "🛎️ 로비 1",
+     "x0": 151.22003981,
+     "y0": 83.33797281369817,
+     "x1": 206.71999403363282,
+     "y1": 100.83797281369817,
+     "clamped": false
+    },
+    {
+     "text": "🚪 중앙 복도",
+     "x0": 135.66369065,
+     "y0": 10.473367390571752,
+     "x1": 205.91366013242188,
+     "y1": 27.973367390571752,
+     "clamped": false
+    },
+    {
+     "text": "🛏️ 고시원 1 ★",
+     "x0": 197.88908729,
+     "y0": 30,
+     "x1": 276.5454746191016,
+     "y1": 47.5,
+     "clamped": true
+    },
+    {
+     "text": "🛏️ 고시원 2 ★",
+     "x0": 257.34361267089844,
+     "y0": 52.110284775215426,
+     "x1": 336,
+     "y1": 69.61028477521543,
+     "clamped": true
+    },
+    {
+     "text": "입구",
+     "x0": 87.55099233,
+     "y0": 123.63722439251146,
+     "x1": 117.55099233,
+     "y1": 140.63722439251146,
+     "clamped": false
+    },
+    {
+     "text": "체크인할게요",
+     "x0": 75.06722117569208,
+     "y0": 104.13978875080048,
+     "x1": 141.06722117569208,
+     "y1": 121.13978875080048,
+     "clamped": true
+    },
+    {
+     "text": "프런트",
+     "x0": 116.66369065,
+     "y0": 86.2076263248934,
+     "x1": 150.66369065,
+     "y1": 102.2076263248934,
+     "clamped": true
+    },
+    {
+     "text": "청소",
+     "x0": 120.66369065,
+     "y0": 137.2076263248934,
+     "x1": 146.66369065,
+     "y1": 153.2076263248934,
+     "clamped": true
+    },
+    {
+     "text": "인부",
+     "x0": 120.66369065,
+     "y0": 68.2076263248934,
+     "x1": 146.66369065,
+     "y1": 84.2076263248934,
+     "clamped": true
+    }
+   ],
+   "bubbles": [
+    {
+     "kind": "guest",
+     "id": "g_14",
+     "text": "체크인할게요",
+     "x": 108,
+     "y": 113
+    }
+   ],
+   "safeRight": 336
+  }
+ },
+ "clean384": {
+  "pairOverlaps": [],
+  "outOfSafe": [],
+  "obstacleHits": [],
+  "maxBubbles": 1,
+  "overlapsFlag": 0,
+  "maxDrops": 1,
+  "frames": 26,
+  "labelsMax": 9
+ },
+ "errors384": [],
+ "ok": true
+}

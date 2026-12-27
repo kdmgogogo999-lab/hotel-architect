@@ -1,0 +1,202 @@
+{
+  "empty_3day": {
+    "day": 4,
+    "staff": 0,
+    "wages": [
+      0,
+      0,
+      0
+    ],
+    "cash_before": 7062,
+    "cash_after": 7062
+  },
+  "cull_at_boot": {
+    "objects": 71,
+    "culled": 43,
+    "tiles": 600,
+    "drawn": 71
+  },
+  "onboarding": {
+    "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      7
+    ],
+    "final_toast": "🏨 호텔 문 열 준비 끝! ★★★",
+    "hint_btn": "👷 인부 고용 160원",
+    "hint_toast": "📐 주문 완료! 👷 인부를 고용하면 공사가 시작돼요"
+  },
+  "cash_no_gain": {
+    "gains": 0,
+    "item_delta": -45,
+    "road_delta": 0,
+    "no_zone_delta": 0,
+    "zone_cancel_delta": 0
+  },
+  "fail_place_no_charge": {
+    "cash_delta": 0,
+    "toast": "다른 가구가 있는 칸이에요"
+  },
+  "touch_projection": [
+    {
+      "zoom_req": 0.7,
+      "ppu": 33.6,
+      "tile": [
+        10,
+        10
+      ],
+      "sx": 200.9,
+      "sy": 285.6,
+      "after": {
+        "id": "COM02",
+        "x": 10,
+        "y": 10,
+        "state": "pending_build"
+      },
+      "paid": 90,
+      "expect_price": 90,
+      "misplaced": false
+    },
+    {
+      "zoom_req": 1.0,
+      "ppu": 48,
+      "tile": [
+        10,
+        8
+      ],
+      "sx": 188.5,
+      "sy": 296.5,
+      "after": {
+        "id": "COM02",
+        "x": 10,
+        "y": 8,
+        "state": "pending_build"
+      },
+      "paid": 90,
+      "expect_price": 90,
+      "misplaced": false
+    },
+    {
+      "zoom_req": 1.5,
+      "ppu": 72,
+      "tile": [
+        11,
+        10
+      ],
+      "sx": 191.3,
+      "sy": 324.4,
+      "after": {
+        "id": "COM02",
+        "x": 11,
+        "y": 10,
+        "state": "pending_build"
+      },
+      "paid": 90,
+      "expect_price": 90,
+      "misplaced": false
+    }
+  ],
+  "two_finger_no_place": {
+    "instances_delta": 0,
+    "cash_delta": 0
+  },
+  "label_clamp_390": {
+    "clamped": 1,
+    "labels_inside": true,
+    "width": 390
+  },
+  "label_clamp_360": {
+    "clamped": 1,
+    "labels_inside": true,
+    "width": 360
+  },
+  "select_glow": {
+    "uid": "i_7",
+    "item": "bed_001",
+    "glowFrames_delta": 24
+  },
+  "tint": {
+    "morning": {
+      "hour": 8.5,
+      "r": 175.7,
+      "g": 171.6,
+      "b": 118.5,
+      "n": 7334
+    },
+    "noon": {
+      "hour": 12,
+      "r": 168.5,
+      "g": 166.3,
+      "b": 114.7,
+      "n": 7334
+    },
+    "sunset": {
+      "hour": 17.9,
+      "r": 224.4,
+      "g": 172.3,
+      "b": 94.7,
+      "n": 7334
+    },
+    "night": {
+      "hour": 21.5,
+      "r": 101.5,
+      "g": 99.7,
+      "b": 113.1,
+      "n": 7334
+    }
+  },
+  "atlas_memory": {
+    "rows": [
+      {
+        "file": "m3_atlas_0.webp",
+        "w": 2048,
+        "h": 1864,
+        "compressed_bytes": 353392,
+        "decoded_bytes": 15269888,
+        "decoded_mb": 14.56
+      },
+      {
+        "file": "m3_atlas_1.webp",
+        "w": 2048,
+        "h": 2013,
+        "compressed_bytes": 443434,
+        "decoded_bytes": 16490496,
+        "decoded_mb": 15.73
+      },
+      {
+        "file": "m3_atlas_2.webp",
+        "w": 2048,
+        "h": 1935,
+        "compressed_bytes": 433540,
+        "decoded_bytes": 15851520,
+        "decoded_mb": 15.12
+      },
+      {
+        "file": "m3_atlas_3.webp",
+        "w": 2048,
+        "h": 1191,
+        "compressed_bytes": 329068,
+        "decoded_bytes": 9756672,
+        "decoded_mb": 9.3
+      },
+      {
+        "file": "m3_atlas_shadow.webp",
+        "w": 128,
+        "h": 76,
+        "compressed_bytes": 2516,
+        "decoded_bytes": 38912,
+        "decoded_mb": 0.04
+      }
+    ],
+    "total_compressed_bytes": 1561950,
+    "total_decoded_bytes": 57407488,
+    "total_compressed_kb": 1525.3,
+    "total_decoded_mb": 54.75
+  },
+  "page_bytes": 320125
+}

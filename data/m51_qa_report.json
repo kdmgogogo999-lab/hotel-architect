@@ -1,0 +1,493 @@
+{
+ "A_static": {
+  "build_tag": true,
+  "has_api": true,
+  "has_keys": true,
+  "has_menu_54": true,
+  "has_showcase": true,
+  "has_impact": true,
+  "has_dashboard": true,
+  "has_rarity": true,
+  "has_quotes": true,
+  "external_asset_refs": 0
+ },
+ "B2_step2": {
+  "showcase": {
+   "active": true,
+   "kind": "room",
+   "label": "✨ 객실 완성!",
+   "duration": 3000,
+   "chimeCount": 1
+  },
+  "nextBtn": {
+   "text": "다음 안내 ›",
+   "vis": true,
+   "rect": {
+    "x0": 292.40625,
+    "y0": 676.34375,
+    "x1": 374,
+    "y1": 710.34375,
+    "w": 81.59375,
+    "h": 34
+   }
+  },
+  "impact": {
+   "kind": "install",
+   "label": "✨ 객실 완성!",
+   "cx": 7.5,
+   "cz": 5.5,
+   "r": 2.05,
+   "particles": 14,
+   "ring": true,
+   "at": 1798348222750,
+   "seed": 1
+  },
+  "skipStep3": 3
+ },
+ "B2_step3": {
+  "duration": 3000,
+  "elapsedAtCheck": 373,
+  "naturalEnd": true
+ },
+ "B2_step4_5": {
+  "upgradeShowcase": "upgrade",
+  "complete": {
+   "tutDone": true,
+   "active": false,
+   "up": true
+  }
+ },
+ "B2_errors": [],
+ "B1_api": {
+  "build": "M5.1",
+  "dishes": 54,
+  "cats": 6,
+  "starCounts": {
+   "1": 12,
+   "2": 12,
+   "3": 12,
+   "4": 9,
+   "5": 9
+  },
+  "cook": [
+   8,
+   6,
+   4,
+   4
+  ],
+  "eat": [
+   5,
+   3,
+   1
+  ],
+  "q": [
+   "super",
+   "tasty",
+   "normal"
+  ],
+  "extra": [
+   0.15,
+   0.3,
+   0.5,
+   0.15,
+   0.25
+  ],
+  "deliver": [
+   3,
+   3.6,
+   5
+  ]
+ },
+ "B5_unlocks": {
+  "20": {
+   "stat": 22,
+   "star": 1,
+   "count": 12,
+   "total": 54
+  },
+  "35": {
+   "stat": 35,
+   "star": 2,
+   "count": 24,
+   "total": 54
+  },
+  "55": {
+   "stat": 55,
+   "star": 3,
+   "count": 36,
+   "total": 54
+  },
+  "75": {
+   "stat": 75,
+   "star": 4,
+   "count": 45,
+   "total": 54
+  },
+  "90": {
+   "stat": 90,
+   "star": 5,
+   "count": 54,
+   "total": 54
+  }
+ },
+ "B3_loop_shot": {
+  "orders": [
+   [
+    "deliver",
+    "d42",
+    null
+   ],
+   [
+    "eat",
+    "d44",
+    "tasty"
+   ]
+  ],
+  "tables": [
+   {
+    "uid": "i_25",
+    "base": "RES01",
+    "cloth": true,
+    "dishes": []
+   },
+   {
+    "uid": "i_24",
+    "base": "RES01",
+    "cloth": true,
+    "dishes": [
+     "d44"
+    ]
+   },
+   {
+    "uid": "i_27",
+    "base": "RES01",
+    "cloth": true,
+    "dishes": []
+   },
+   {
+    "uid": "i_26",
+    "base": "RES01",
+    "cloth": true,
+    "dishes": []
+   },
+   {
+    "uid": "i_28",
+    "base": "RES01",
+    "cloth": true,
+    "dishes": []
+   }
+  ],
+  "carries": 1,
+  "serves": 6
+ },
+ "B3_loop": {
+  "phases": [
+   "walk",
+   "cook",
+   "deliver",
+   "eat",
+   "order",
+   "ready"
+  ],
+  "first": {
+   "at": 46.79999999999948,
+   "gid": "g_35",
+   "dishId": "d44",
+   "dishName": "부야베스",
+   "star": 4,
+   "dishStar": 4,
+   "quality": "normal",
+   "fee": 47,
+   "substitute": false,
+   "orders": 1
+  },
+  "extra": {
+   "at": 105.09999999999617,
+   "gid": "g_74",
+   "orders": 2
+  },
+  "week": {
+   "week": 1,
+   "served": 7,
+   "rev": 328,
+   "topCount": [
+    {
+     "id": "d44",
+     "name": "부야베스",
+     "star": 4,
+     "cat": 4,
+     "n": 2,
+     "rev": 100
+    },
+    {
+     "id": "d43",
+     "name": "아보카도퀴노아샐러드",
+     "star": 4,
+     "cat": 4,
+     "n": 1,
+     "rev": 50
+    },
+    {
+     "id": "d50",
+     "name": "딸기쇼트케이크",
+     "star": 3,
+     "cat": 5,
+     "n": 1,
+     "rev": 50
+    }
+   ],
+   "topRev": [
+    {
+     "id": "d44",
+     "name": "부야베스",
+     "star": 4,
+     "cat": 4,
+     "n": 2,
+     "rev": 100
+    },
+    {
+     "id": "d43",
+     "name": "아보카도퀴노아샐러드",
+     "star": 4,
+     "cat": 4,
+     "n": 1,
+     "rev": 50
+    },
+    {
+     "id": "d50",
+     "name": "딸기쇼트케이크",
+     "star": 3,
+     "cat": 5,
+     "n": 1,
+     "rev": 50
+    }
+   ]
+  },
+  "maxOrders": 2,
+  "serves": 7
+ },
+ "B4_wait": {
+  "imp": {
+   "kind": "imp",
+   "who": "guest",
+   "text": "배꼽시계가 먼저 울려요…",
+   "at": 217.70000000001525
+  },
+  "at25": {
+   "waitT": 25.7,
+   "sat": 55,
+   "sat0": 60
+  },
+  "cancel": {
+   "dbg": {
+    "at": 227.70000000001752,
+    "gid": "g_126",
+    "waitT": 30,
+    "satisfaction": 40,
+    "fame": 49,
+    "dishId": null
+   },
+   "fame": 49,
+   "sat": 40,
+   "quotes": [
+    "super",
+    "super",
+    "imp",
+    "fail"
+   ]
+  }
+ },
+ "B6_budget": {
+  "basic": {
+   "level": "basic",
+   "stock": 22,
+   "totalSpent": 80,
+   "lastCost": 40,
+   "lastDay": 3
+  },
+  "premium": {
+   "level": "premium",
+   "stock": 30,
+   "totalSpent": 150,
+   "lastCost": 70,
+   "lastDay": 4
+  },
+  "save": {
+   "level": "save",
+   "stock": 24,
+   "totalSpent": 170,
+   "lastCost": 20,
+   "lastDay": 5
+  }
+ },
+ "B6_substitute": {
+  "at": 529.0499999999918,
+  "gid": "g_228",
+  "dishId": "d02",
+  "dishName": "오믈렛",
+  "star": 1,
+  "dishStar": 1,
+  "quality": "normal",
+  "fee": 22,
+  "substitute": true,
+  "orders": 1
+ },
+ "B6_dashboard": {
+  "menuBtn": "📜 메뉴판 보기 (36 / 54 해금)",
+  "rows": 6,
+  "budgetBtns": [
+   "save",
+   "basic",
+   "premium"
+  ]
+ },
+ "B5_menu": {
+  "title": "📜 요리 메뉴판 (36 / 54 해금)",
+  "all": 54,
+  "on": 36,
+  "off": 18,
+  "cats": 6,
+  "svg": 54,
+  "lockedTxt": "🔒 요리 4★ (스탯 70+)",
+  "unlockedTxt": "★☆☆☆☆ 16원",
+  "back": true
+ },
+ "B7_rarity": {
+  "1": {
+   "tier": "silver",
+   "particles": 6,
+   "beams": 0,
+   "aura": 0,
+   "badge": 0,
+   "notes": 1,
+   "shimmer": false
+  },
+  "2": {
+   "tier": "silver",
+   "particles": 6,
+   "beams": 0,
+   "aura": 0,
+   "badge": 0,
+   "notes": 1,
+   "shimmer": false
+  },
+  "3": {
+   "tier": "gold",
+   "particles": 14,
+   "beams": 3,
+   "aura": 0,
+   "badge": 0,
+   "notes": 2,
+   "shimmer": false
+  },
+  "4": {
+   "tier": "rosegold",
+   "particles": 24,
+   "beams": 0,
+   "aura": 0,
+   "badge": 0,
+   "notes": 3,
+   "shimmer": true
+  },
+  "5": {
+   "tier": "legendary",
+   "particles": 40,
+   "beams": 6,
+   "aura": 1,
+   "badge": 1,
+   "notes": 5,
+   "shimmer": true
+  }
+ },
+ "B7_hire": {
+  "candidate": {
+   "star": 5,
+   "spId": "kkum_whale",
+   "cand": true,
+   "shimmer": true,
+   "rar": {
+    "star": 5,
+    "tier": "legendary",
+    "cls": "legendary",
+    "dome": "무지개",
+    "particles": 40,
+    "beams": 6,
+    "aura": 1,
+    "badge": 1,
+    "shimmer": true,
+    "notes": 5,
+    "chime": true,
+    "chimeAt": 1798348406370,
+    "lastAt": 1798348406370,
+    "chimeCount": 6
+   },
+   "domCls": "m50-rf on tier-legendary star-5",
+   "p": 40,
+   "badge": "✨ LEGENDARY!"
+  },
+  "burst": {
+   "star": 5,
+   "x": 7,
+   "y": 14,
+   "rings": 3,
+   "particles": 36,
+   "at": 1798348409749,
+   "seed": 6
+  },
+  "hiredStar": 5
+ },
+ "B8_persist": {
+  "newKeys": [
+   "ha_m40_mode",
+   "ha_m48_vis_324d255d-761d-679e",
+   "ha_m50_bell",
+   "ha_m50_cut",
+   "ha_m50_labels",
+   "ha_m51_budget",
+   "ha_m51_state",
+   "ha_m51_week"
+  ],
+  "served": 12,
+  "budgetLevel": "basic",
+  "fame": 50
+ },
+ "B_errors": [],
+ "C_mini": {
+  "showcase": {
+   "next": {
+    "x0": 311.65625,
+    "y0": 219.75,
+    "x1": 378,
+    "y1": 247.75
+   },
+   "vp": {
+    "x0": 0,
+    "y0": 63,
+    "x1": 384,
+    "y1": 253.75
+   },
+   "guideHidden": true,
+   "active": true
+  },
+  "dash": {
+   "docSW": 384,
+   "vw": 384,
+   "bodySW": 326,
+   "bodyCW": 326,
+   "rootSW": 384,
+   "rootCW": 384,
+   "dash": true
+  },
+  "menu": {
+   "docSW": 384,
+   "vw": 384,
+   "bodySW": 326,
+   "bodyCW": 326,
+   "gridSW": 312,
+   "gridCW": 312,
+   "all": 54
+  }
+ },
+ "C_errors": [],
+ "build": "M5.1"
+}

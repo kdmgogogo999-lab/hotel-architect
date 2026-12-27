@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "file": "m3_atlas_0.webp",
+      "w": 2048,
+      "h": 1864,
+      "compressed_bytes": 353392,
+      "decoded_bytes": 15269888,
+      "decoded_mb": 14.56
+    },
+    {
+      "file": "m3_atlas_1.webp",
+      "w": 2048,
+      "h": 2013,
+      "compressed_bytes": 443434,
+      "decoded_bytes": 16490496,
+      "decoded_mb": 15.73
+    },
+    {
+      "file": "m3_atlas_2.webp",
+      "w": 2048,
+      "h": 1935,
+      "compressed_bytes": 433540,
+      "decoded_bytes": 15851520,
+      "decoded_mb": 15.12
+    },
+    {
+      "file": "m3_atlas_3.webp",
+      "w": 2048,
+      "h": 1191,
+      "compressed_bytes": 329068,
+      "decoded_bytes": 9756672,
+      "decoded_mb": 9.3
+    },
+    {
+      "file": "m3_atlas_shadow.webp",
+      "w": 128,
+      "h": 76,
+      "compressed_bytes": 2516,
+      "decoded_bytes": 38912,
+      "decoded_mb": 0.04
+    }
+  ],
+  "total_compressed_bytes": 1561950,
+  "total_decoded_bytes": 57407488,
+  "total_compressed_kb": 1525.3,
+  "total_decoded_mb": 54.75
+}

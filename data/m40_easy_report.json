@@ -1,0 +1,528 @@
+{
+ "A1_boot": {
+  "mode": "3d-iso",
+  "build": "M4.4",
+  "diagBuild": "M4.4",
+  "easy": true,
+  "barHidden": false,
+  "dockCls": "dock m40-easy-on",
+  "btns": [
+   {
+    "k": "room",
+    "t": "＋ | 방 붙이기 | 237원",
+    "h": 57
+   },
+   {
+    "k": "up",
+    "t": "⬆ | 객실 업그레이드 | 2★ · 차액 79원",
+    "h": 57
+   },
+   {
+    "k": "cor",
+    "t": "＋ | 복도 확장 | 490원",
+    "h": 57
+   },
+   {
+    "k": "staff",
+    "t": "👷 | 직원 | 3명 근무 중",
+    "h": 57
+   }
+  ],
+  "chips": [
+   {
+    "k": "edit",
+    "t": "🛠️ 직접 꾸미기"
+   }
+  ],
+  "tabsDisplay": "none",
+  "stripDisplay": "none",
+  "barW": 362,
+  "docW": 390
+ },
+ "A2_addRoom": {
+  "quote": {
+   "x1": 6,
+   "y1": 4,
+   "x2": 8,
+   "y2": 6,
+   "door": {
+    "x": 7,
+    "y": 7
+   },
+   "cost": 237,
+   "side": "up",
+   "tutorial": true
+  },
+  "after": {
+   "cash": 2763,
+   "cashBefore": 3000,
+   "zonesBefore": 4,
+   "zones": 5,
+   "zone": {
+    "id": "z_14",
+    "r": [
+     6,
+     4,
+     8,
+     6
+    ],
+    "st": "invalid",
+    "rc": [
+     "missing_furniture"
+    ]
+   },
+   "door77": true,
+   "door77pd": true,
+   "beds": [
+    {
+     "x": 6,
+     "y": 5,
+     "rot": 1,
+     "st": "pending_build",
+     "cost": 67
+    }
+   ],
+   "toast": "🛏️ 3×3 객실 완성! 바닥+벽+문+침대 · 237원↩ 되돌리기",
+   "inspectorOpen": false
+  },
+  "built": {
+   "goals": 1,
+   "checkins": 1,
+   "zoneSt": "valid",
+   "bedSt": "ready",
+   "elapsed": 5,
+   "modal": true,
+   "modalTitle": "🎉 목표 달성!"
+  }
+ },
+ "A3_upgrade": {
+  "before": {
+   "item": "bed_001",
+   "x": 2,
+   "y": 4,
+   "tier": 1,
+   "next": "bed_007",
+   "nextTier": 2,
+   "diff": 79,
+   "locked": false,
+   "cash": 2791
+  },
+  "after": {
+   "item": "bed_007",
+   "cash": 2712,
+   "toast": "⬆️ 원목 싱글침대 (1★ → 2★) · 차액 79원",
+   "st": {
+    "rooms": 1,
+    "upgrades": 1,
+    "corridorExt": 0,
+    "corridorNew": 0,
+    "staffOpens": 0,
+    "hires": 0,
+    "offlineShown": 0,
+    "offlineClaimed": 0,
+    "claims": 0,
+    "toggles": 0
+   }
+  },
+  "second": {
+   "beds": [
+    "bed_007@2,4",
+    "bed_007@10,4",
+    "bed_001@6,5"
+   ],
+   "upgrades": 2
+  }
+ },
+ "A4_corridor": {
+  "quote": {
+   "x1": 13,
+   "y1": 8,
+   "x2": 17,
+   "y2": 9,
+   "cost": 490,
+   "dir": "right",
+   "walls": 12
+  },
+  "after": {
+   "cash": 2143,
+   "cashBefore": 2633,
+   "corridors": [
+    {
+     "id": "z_2",
+     "r": [
+      2,
+      8,
+      17,
+      9
+     ],
+     "st": "valid",
+     "rc": [],
+     "cells": 32
+    }
+   ],
+   "carpet": 10,
+   "wall13": false,
+   "wall1313": false,
+   "newQuote": {
+    "x1": 11,
+    "y1": 11,
+    "x2": 13,
+    "y2": 13,
+    "cost": 377,
+    "door": {
+     "x": 12,
+     "y": 10
+    }
+   },
+   "zones": 5,
+   "toast": "🚪 복도 +5칸 확장! 이제 이 옆에 방을 붙일 수 있어요 · 490원",
+   "inspectorOpen": false
+  }
+ },
+ "A5_staff": {
+  "modal": {
+   "title": "👷 직원 빠른 고용",
+   "open": true,
+   "rows": [
+    "🛎️ 프런트 1명 · 체크인 처리 · 체크인 대기 시간 ↓ 288원",
+    "🧹 청소 1명 · 더러워진 침대·가구를 청소 240원",
+    "👷 인부 1명 · 설계도(고스트)를 실제로 시공 256원",
+    "🔧 수리공 0명 · 고장 난 가구를 수리 180원",
+    "🍽️ 서버 0명 · 레스토랑·바 주문을 서빙 170원"
+   ],
+   "extra": [
+    "recruit"
+   ],
+   "staff": 3,
+   "cash": 2143
+  },
+  "hired": {
+   "staff": 4,
+   "repair": 1,
+   "cash": 1963,
+   "title": "👷 직원 빠른 고용"
+  }
+ },
+ "A6_toggle": {
+  "edit": {
+   "easy": false,
+   "barHidden": true,
+   "tabs": "flex",
+   "strip": "grid",
+   "cards": [
+    "pan",
+    "wall",
+    "door",
+    "floor:wood",
+    "floor:carpet",
+    "floor:marble",
+    "floor:spa",
+    "floor:grass",
+    "demolish",
+    "autowall"
+   ],
+   "dockCls": "dock",
+   "back": true,
+   "backVisible": "block",
+   "toast": "🛠️ 직접 꾸미기 — 5탭으로 자유롭게 건축해요!"
+  },
+  "freeZoneTab": {
+   "cards": 11,
+   "easy": false,
+   "hasCorridorCard": true
+  },
+  "back": {
+   "easy": true,
+   "barHidden": false,
+   "tabs": "none",
+   "btn": "＋ | 방 붙이기 | 377원",
+   "dockCls": "dock m40-easy-on"
+  }
+ },
+ "A7_short": {
+  "short": {
+   "roomCls": "m40-ebtn primary short",
+   "roomTxt": "＋ | 방 붙이기 | 377원",
+   "upCls": "m40-ebtn short",
+   "upTxt": "⬆ | 객실 업그레이드 | 2★ · 차액 79원",
+   "corCls": "m40-ebtn locked",
+   "corTxt": "＋ | 복도 확장 | 자리 없음"
+  },
+  "clicked": {
+   "zones": 5,
+   "toast": "코인이 부족해요 (방 붙이기 377원)",
+   "cash": 10
+  }
+ },
+ "A8_stage": {
+  "stage3": {
+   "stage": 3,
+   "chips": [
+    "fac",
+    "rev",
+    "fa",
+    "branch",
+    "edit"
+   ]
+  },
+  "facilities": {
+   "title": "✨ 새 시설 — 단계별 해금",
+   "rows": [
+    "🍽️ 레스토랑 테이블+조리 설비 필수 🛠️ 짓기",
+    "🍸 바 바카운터 필수 🛠️ 짓기",
+    "🏊 수영장 풀장(몽글 파도풀 등) 필수 🛠️ 짓기",
+    "🕺 댄스 스테이지 무대·플로어 필수 🛠️ 짓기",
+    "♨️ 스파 🔒 4단계 마사지베드·족욕탕·사우나 필수 (셀프서비스) 4단계",
+    "🏋️ 헬스장 🔒 4단계 운동 기구 필수 (셀프서비스) 4단계"
+   ],
+   "locked": 2,
+   "btns": [
+    "restaurant",
+    "bar",
+    "pool",
+    "dance"
+   ]
+  },
+  "startZone": {
+   "modal": false,
+   "easy": false,
+   "mode": [
+    "zone"
+   ],
+   "tool": "zone:restaurant",
+   "toast": "🟩 레스토랑 구역을 칠할 자리를 드래그하세요! (🛋️ 필요한 가구는 가구 탭에서)",
+   "cards": 11
+  }
+ },
+ "A9_offline": {
+  "rates": {
+   "hourly": 324,
+   "state": {
+    "v": 1,
+    "lastSeenAt": 1798291444845,
+    "pending": 0,
+    "pendingAt": 0
+   },
+   "calc2h": {
+    "amt": 648,
+    "elapsedMs": 7200000,
+    "cappedMs": 7200000,
+    "cappedOut": false,
+    "hourly": 324,
+    "rooms": 2
+   },
+   "calc9h": {
+    "amt": 2592,
+    "elapsedMs": 32400000,
+    "cappedMs": 28800000,
+    "cappedOut": true,
+    "hourly": 324,
+    "rooms": 2
+   }
+  },
+  "short3min": {
+   "modal": false,
+   "pending": 0
+  },
+  "popup2h": {
+   "modal": true,
+   "title": "🌙 오프라인 방치 수익",
+   "txt": "🌙 | 쉬는 동안 호텔이 648원 벌었어요! | 2시간 동안 쉬었어요 · 객실 2실 · 시간당 324원 | 🛏️ 객실을 더 붙이거나 업그레이드하면 쉬는 동안 버는 돈도 커져요! | 💰 수익 받기 | 나중에 받기",
+   "claimBtn": "💰 수익 받기",
+   "later": true,
+   "pending": 648,
+   "lastSeen": 1798291445447,
+   "now": 1798291445449,
+   "cash": 3000
+  },
+  "claimed": {
+   "cash": 3648,
+   "pending": 0,
+   "modal": false,
+   "toast": "💰 오프라인 수익 648원을 받았어요!",
+   "total": 648,
+   "off": 648
+  },
+  "dup": {
+   "ret": 0,
+   "cash": 3648,
+   "modal": false
+  },
+  "cap9h": {
+   "pending": 2592,
+   "txt": "🌙 | 쉬는 동안 호텔이 2,592원 벌었어요! | 8시간 동안 쉬었어요 · 객실 2실 · 시간당 324원 · 최대 8시간 | 🛏️ 객실을 더 붙이거나 업그레이드하면 쉬는 동안 버는 돈도 커져요! | 💰 수익 받기 | 나중에 받기",
+   "modal": true
+  },
+  "later": {
+   "modal": false,
+   "pending": 2592,
+   "cash": 3648
+  },
+  "again": {
+   "modal": true,
+   "pending": 2592
+  },
+  "claimedCap": {
+   "cash": 6240,
+   "pending": 0
+  }
+ },
+ "A9_reload": {
+  "intro": {
+   "intro": true,
+   "modal": false,
+   "pending": 648
+  },
+  "enter": {
+   "modal": true,
+   "title": "🌙 오프라인 방치 수익",
+   "txt": "🌙 | 쉬는 동안 호텔이 648원 벌었어요! | 2시간 동안 쉬었어요 · 객실 2실 · 시간당 324원 | 🛏️ 객실을 더 붙이거나 업그레이드하면 쉬는 동안 버는 돈도 커져요! | 💰 수익 받기 | 나중에 받기",
+   "cash": 6268,
+   "pending": 648
+  },
+  "claimed": {
+   "cash": 6916,
+   "pending": 0,
+   "modal": false
+  },
+  "noPending": {
+   "modal": false,
+   "pending": 0
+  }
+ },
+ "A10_legacy": {
+  "quote": {
+   "hasCorr": false,
+   "q": {
+    "x1": 11,
+    "y1": 12,
+    "x2": 13,
+    "y2": 14,
+    "door": {
+     "x": 10,
+     "y": 12
+    },
+    "cost": 377,
+    "side": "right"
+   },
+   "cq": {
+    "cost": 80,
+    "x1": 5,
+    "y1": 8
+   }
+  },
+  "corridor": {
+   "cq": 80,
+   "corridors": [
+    {
+     "r": [
+      5,
+      8,
+      9,
+      9
+     ],
+     "st": "valid",
+     "rc": []
+    }
+   ],
+   "cash": 2920,
+   "toast": "🚪 복도 5×2 완성! 바닥+외벽 4칸 · 80원"
+  },
+  "addRoom": {
+   "r": [
+    6,
+    4,
+    8,
+    6
+   ],
+   "cost": 237,
+   "zones": 5
+  }
+ },
+ "errors390": [],
+ "B1_layout384": {
+  "vpH": 232,
+  "dockTop": 295,
+  "dockBottom": 369,
+  "dockH": 74,
+  "docW": 384,
+  "docH": 369,
+  "innerW": 384,
+  "innerH": 369,
+  "easy": true,
+  "barHidden": false,
+  "btns": [
+   {
+    "k": "room",
+    "w": 91,
+    "h": 41,
+    "l": 6,
+    "r": 97,
+    "sw": 89,
+    "cw": 89,
+    "sh": 39,
+    "ch": 39
+   },
+   {
+    "k": "up",
+    "w": 91,
+    "h": 41,
+    "l": 100,
+    "r": 191,
+    "sw": 89,
+    "cw": 89,
+    "sh": 39,
+    "ch": 39
+   },
+   {
+    "k": "cor",
+    "w": 91,
+    "h": 41,
+    "l": 194,
+    "r": 284,
+    "sw": 89,
+    "cw": 89,
+    "sh": 39,
+    "ch": 39
+   },
+   {
+    "k": "staff",
+    "w": 91,
+    "h": 41,
+    "l": 287,
+    "r": 378,
+    "sw": 89,
+    "cw": 89,
+    "sh": 39,
+    "ch": 39
+   }
+  ],
+  "footSW": 372,
+  "footCW": 372,
+  "chips": [
+   {
+    "k": "edit",
+    "w": 69,
+    "r": 378
+   }
+  ],
+  "tabs": "none",
+  "strip": "none"
+ },
+ "B2_labels384": {
+  "pairOverlaps": 0,
+  "outOfSafe": 0,
+  "obstacleHits": 0,
+  "maxBubbles": 1,
+  "overlapsFlag": 0,
+  "maxDrops": 0,
+  "frames": 28,
+  "labelsMax": 10
+ },
+ "B3_shot": {
+  "easy": true,
+  "bar": "＋ | 방 붙이기 | 237원 | ⬆ | 객실 업그레이드 | 2★ · 차액 79원 | ＋ | 복도 확장 | 490원 | 👷 | 직원 | 3명 근무 중 | 💡 버튼 하나로 뚝딱! 직접 만지려면 → | 🛠️ 직접 꾸미기"
+ },
+ "errors384": [],
+ "ok": true
+}

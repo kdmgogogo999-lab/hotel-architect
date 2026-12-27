@@ -1,0 +1,631 @@
+{
+  "viewports": {
+    "390": {
+      "base": {
+        "htmlTA": "manipulation",
+        "bodyTA": "manipulation",
+        "htmlOSX": "none",
+        "htmlOSY": "none",
+        "bodyOSX": "none",
+        "bodyOSY": "none",
+        "vpTA": "none",
+        "vpOSX": "none",
+        "vpOSY": "none",
+        "cvTA": "none",
+        "cvOSX": "none",
+        "inspTA": "pan-y",
+        "inspOSY": "contain"
+      },
+      "build": {
+        "stripSW": 362,
+        "stripCW": 362,
+        "cols": "5",
+        "cards": [
+          [
+            "pan",
+            14,
+            69.2,
+            51.1
+          ],
+          [
+            "wall",
+            87.2,
+            69.2,
+            51.1
+          ],
+          [
+            "door",
+            160.4,
+            69.2,
+            51.1
+          ],
+          [
+            "floor:wood",
+            233.6,
+            69.2,
+            51.1
+          ],
+          [
+            "floor:carpet",
+            306.8,
+            69.2,
+            51.1
+          ],
+          [
+            "floor:marble",
+            14,
+            69.2,
+            51.1
+          ],
+          [
+            "floor:spa",
+            87.2,
+            69.2,
+            51.1
+          ],
+          [
+            "floor:grass",
+            160.4,
+            69.2,
+            51.1
+          ],
+          [
+            "demolish",
+            233.6,
+            69.2,
+            51.1
+          ],
+          [
+            "autowall",
+            306.8,
+            69.2,
+            51.1
+          ]
+        ],
+        "dockPad": [
+          14,
+          14
+        ]
+      },
+      "zone": {
+        "stripSW": 362,
+        "stripCW": 362,
+        "cols": "4",
+        "locked": [
+          "zone:restaurant",
+          "zone:bar",
+          "zone:spa",
+          "zone:gym"
+        ],
+        "cards": [
+          [
+            "zone:room",
+            14,
+            87.5,
+            51.1
+          ],
+          [
+            "zone:lobby",
+            105.5,
+            87.5,
+            51.1
+          ],
+          [
+            "zone:restaurant",
+            197,
+            87.5,
+            51.1
+          ],
+          [
+            "zone:bar",
+            288.5,
+            87.5,
+            51.1
+          ],
+          [
+            "zone:spa",
+            14,
+            87.5,
+            51.1
+          ],
+          [
+            "zone:gym",
+            105.5,
+            87.5,
+            51.1
+          ],
+          [
+            "zone:backoffice",
+            197,
+            87.5,
+            51.1
+          ],
+          [
+            "zoneerase",
+            288.5,
+            87.5,
+            51.1
+          ]
+        ]
+      },
+      "item": {
+        "stripSW": 362,
+        "stripCW": 362,
+        "cards": [
+          [
+            "item:bed_001",
+            14,
+            118,
+            51.1
+          ],
+          [
+            "item:bed_007",
+            136,
+            118,
+            51.1
+          ],
+          [
+            "item:LOB01",
+            258,
+            118,
+            51.1
+          ],
+          [
+            "item:LOB06",
+            14,
+            118,
+            51.1
+          ],
+          [
+            "item:room_009",
+            136,
+            118,
+            51.1
+          ],
+          [
+            "itemsheet",
+            258,
+            118,
+            51.1
+          ]
+        ],
+        "sheet": {
+          "n": 108,
+          "sw": 344,
+          "cw": 344,
+          "sh": 2557,
+          "ch": 429,
+          "ta": "pan-y",
+          "osy": "contain",
+          "chips": 9,
+          "chipRows": 2
+        },
+        "sheet_bed_n": 30
+      },
+      "staff": {
+        "stripSW": 362,
+        "stripCW": 362,
+        "cards": [
+          [
+            "hire:reception",
+            14,
+            69.2,
+            51.1
+          ],
+          [
+            "hire:cleaner",
+            87.2,
+            69.2,
+            51.1
+          ],
+          [
+            "hire:builder",
+            160.4,
+            69.2,
+            51.1
+          ],
+          [
+            "hire:repair",
+            233.6,
+            69.2,
+            51.1
+          ],
+          [
+            "hire:server",
+            306.8,
+            69.2,
+            51.1
+          ]
+        ]
+      },
+      "ops": {
+        "stripSW": 362,
+        "stripCW": 362,
+        "modal": {
+          "shown": true,
+          "title": "🎯 몽글시티 목표 5단계",
+          "ta": "pan-y",
+          "osy": "contain",
+          "sw": 332,
+          "cw": 332
+        },
+        "cards": [
+          [
+            "ops:daily",
+            14,
+            87.5,
+            51.1
+          ],
+          [
+            "ops:reviews",
+            105.5,
+            87.5,
+            51.1
+          ],
+          [
+            "ops:goals",
+            197,
+            87.5,
+            51.1
+          ],
+          [
+            "ops:rep",
+            288.5,
+            87.5,
+            51.1
+          ],
+          [
+            "ops:stafflist",
+            14,
+            87.5,
+            51.1
+          ],
+          [
+            "ops:save",
+            105.5,
+            87.5,
+            51.1
+          ],
+          [
+            "ops:reset",
+            197,
+            87.5,
+            51.1
+          ],
+          [
+            "ops:empty",
+            288.5,
+            87.5,
+            51.1
+          ]
+        ]
+      }
+    },
+    "360": {
+      "base": {
+        "htmlTA": "manipulation",
+        "bodyTA": "manipulation",
+        "htmlOSX": "none",
+        "htmlOSY": "none",
+        "bodyOSX": "none",
+        "bodyOSY": "none",
+        "vpTA": "none",
+        "vpOSX": "none",
+        "vpOSY": "none",
+        "cvTA": "none",
+        "cvOSX": "none",
+        "inspTA": "pan-y",
+        "inspOSY": "contain"
+      },
+      "build": {
+        "stripSW": 332,
+        "stripCW": 332,
+        "cols": "5",
+        "cards": [
+          [
+            "pan",
+            14,
+            63.2,
+            48.1
+          ],
+          [
+            "wall",
+            81.2,
+            63.2,
+            48.1
+          ],
+          [
+            "door",
+            148.4,
+            63.2,
+            48.1
+          ],
+          [
+            "floor:wood",
+            215.6,
+            63.2,
+            48.1
+          ],
+          [
+            "floor:carpet",
+            282.8,
+            63.2,
+            48.1
+          ],
+          [
+            "floor:marble",
+            14,
+            63.2,
+            48.1
+          ],
+          [
+            "floor:spa",
+            81.2,
+            63.2,
+            48.1
+          ],
+          [
+            "floor:grass",
+            148.4,
+            63.2,
+            48.1
+          ],
+          [
+            "demolish",
+            215.6,
+            63.2,
+            48.1
+          ],
+          [
+            "autowall",
+            282.8,
+            63.2,
+            48.1
+          ]
+        ],
+        "dockPad": [
+          14,
+          14
+        ]
+      },
+      "zone": {
+        "stripSW": 332,
+        "stripCW": 332,
+        "cols": "4",
+        "locked": [
+          "zone:restaurant",
+          "zone:bar",
+          "zone:spa",
+          "zone:gym"
+        ],
+        "cards": [
+          [
+            "zone:room",
+            14,
+            80,
+            48.1
+          ],
+          [
+            "zone:lobby",
+            98,
+            80,
+            48.1
+          ],
+          [
+            "zone:restaurant",
+            182,
+            80,
+            48.1
+          ],
+          [
+            "zone:bar",
+            266,
+            80,
+            48.1
+          ],
+          [
+            "zone:spa",
+            14,
+            80,
+            48.1
+          ],
+          [
+            "zone:gym",
+            98,
+            80,
+            48.1
+          ],
+          [
+            "zone:backoffice",
+            182,
+            80,
+            48.1
+          ],
+          [
+            "zoneerase",
+            266,
+            80,
+            48.1
+          ]
+        ]
+      },
+      "item": {
+        "stripSW": 332,
+        "stripCW": 332,
+        "cards": [
+          [
+            "item:bed_001",
+            14,
+            108,
+            48.1
+          ],
+          [
+            "item:bed_007",
+            126,
+            108,
+            48.1
+          ],
+          [
+            "item:LOB01",
+            238,
+            108,
+            48.1
+          ],
+          [
+            "item:LOB06",
+            14,
+            108,
+            48.1
+          ],
+          [
+            "item:room_009",
+            126,
+            108,
+            48.1
+          ],
+          [
+            "itemsheet",
+            238,
+            108,
+            48.1
+          ]
+        ],
+        "sheet": {
+          "n": 108,
+          "sw": 314,
+          "cw": 314,
+          "sh": 2557,
+          "ch": 385,
+          "ta": "pan-y",
+          "osy": "contain",
+          "chips": 9,
+          "chipRows": 2
+        },
+        "sheet_bed_n": 30
+      },
+      "staff": {
+        "stripSW": 332,
+        "stripCW": 332,
+        "cards": [
+          [
+            "hire:reception",
+            14,
+            63.2,
+            48.1
+          ],
+          [
+            "hire:cleaner",
+            81.2,
+            63.2,
+            48.1
+          ],
+          [
+            "hire:builder",
+            148.4,
+            63.2,
+            48.1
+          ],
+          [
+            "hire:repair",
+            215.6,
+            63.2,
+            48.1
+          ],
+          [
+            "hire:server",
+            282.8,
+            63.2,
+            48.1
+          ]
+        ]
+      },
+      "ops": {
+        "stripSW": 332,
+        "stripCW": 332,
+        "modal": {
+          "shown": true,
+          "title": "🎯 몽글시티 목표 5단계",
+          "ta": "pan-y",
+          "osy": "contain",
+          "sw": 302,
+          "cw": 302
+        },
+        "cards": [
+          [
+            "ops:daily",
+            14,
+            80,
+            48.1
+          ],
+          [
+            "ops:reviews",
+            98,
+            80,
+            48.1
+          ],
+          [
+            "ops:goals",
+            182,
+            80,
+            48.1
+          ],
+          [
+            "ops:rep",
+            266,
+            80,
+            48.1
+          ],
+          [
+            "ops:stafflist",
+            14,
+            80,
+            48.1
+          ],
+          [
+            "ops:save",
+            98,
+            80,
+            48.1
+          ],
+          [
+            "ops:reset",
+            182,
+            80,
+            48.1
+          ],
+          [
+            "ops:empty",
+            266,
+            80,
+            48.1
+          ]
+        ]
+      }
+    }
+  },
+  "boot": {
+    "build": "M3.3",
+    "badge": "M3.3 · 3D ISO",
+    "fps": 58,
+    "guide": "1/5 · 🧳 첫 손님 맞이 — 체크인을 지켜봐요"
+  },
+  "touch_guard": {
+    "bubbled": 0,
+    "reachedCard": 0,
+    "hPrevented": true,
+    "hCancel": false,
+    "vPrevented": true,
+    "sVPrevented": false,
+    "sHPrevented": true
+  },
+  "perf": {
+    "fps": 58,
+    "frameCount": 1465,
+    "console_errors": 0
+  },
+  "touch_taps": {
+    "ok": true,
+    "toast": "🛏️ 빛나는 자리를 드래그해서 객실 구역을 칠해요",
+    "errors": 0
+  }
+}

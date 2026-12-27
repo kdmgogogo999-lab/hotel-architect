@@ -1,0 +1,1234 @@
+{
+ "A1_boot": {
+  "mode": "3d-iso",
+  "build": "M4.7",
+  "diagBuild": "M4.7",
+  "diagErrors": 0,
+  "api": true,
+  "apiKeys": [
+   "presets",
+   "presetQuote",
+   "bestSpot",
+   "startPreset",
+   "pickPresetTile",
+   "buildPreset",
+   "cancelPreset",
+   "presetState",
+   "openList",
+   "closeList",
+   "listOpen",
+   "itemPlan",
+   "itemGhost",
+   "placeItemAt",
+   "rotateItem",
+   "finishItem",
+   "last",
+   "stats",
+   "ghost",
+   "plan",
+   "hint",
+   "cam",
+   "tileAt"
+  ],
+  "end": {
+   "buildEnd": "M4.7"
+  }
+ },
+ "A2_wall_drag": {
+  "ghost3": {
+   "show": true,
+   "ok": true,
+   "kind": "wall",
+   "cells": [
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "label": "🧱 벽 3칸 · 60원"
+  },
+  "ghost5": {
+   "show": true,
+   "ok": true,
+   "kind": "wall",
+   "cells": [
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "label": "🧱 벽 5칸 · 100원"
+  },
+  "result": {
+   "cash": 4900,
+   "walls": 5,
+   "toast": "🧱 벽 5칸 세움 · 100원↩ 되돌리기"
+  },
+  "dx": 0,
+  "dy": 0.0
+ },
+ "A3_zone_drag": {
+  "ghost": {
+   "show": true,
+   "ok": true,
+   "kind": "zone",
+   "cells": [
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     7
+    ]
+   ],
+   "label": "🛏️ 객실 5×3 · 15칸"
+  },
+  "zone": {
+   "t": "room",
+   "r": [
+    5,
+    5,
+    9,
+    7
+   ],
+   "cells": 15
+  },
+  "dx": 0,
+  "dy": 0.0
+ },
+ "A4_pinch": {
+  "ppuT": [
+   40,
+   120
+  ],
+  "g0": [
+   8,
+   8
+  ],
+  "g1": [
+   7.822874015177712,
+   7.469320623991165
+  ],
+  "out": {
+   "c0": 120,
+   "c1": 45
+  }
+ },
+ "A5_cancel": {
+  "dragOut": {
+   "ghost": null,
+   "walls": 0,
+   "cash": 5000
+  },
+  "cancelBtn": {
+   "btn": {
+    "hidden": false,
+    "w": 55.5625,
+    "h": 30,
+    "inVp": true
+   },
+   "ghost": {
+    "ghost": null,
+    "hidden": true
+   },
+   "walls": 0
+  }
+ },
+ "A6_item": {
+  "dirs": [
+   {
+    "itemId": "bed_007",
+    "x": 5,
+    "y": 3,
+    "rot": 0,
+    "autoRot": true,
+    "snapDist": 0,
+    "attach": 0,
+    "count": 1,
+    "uid": "i_3"
+   },
+   {
+    "itemId": "bed_007",
+    "x": 9,
+    "y": 7,
+    "rot": 2,
+    "autoRot": true,
+    "snapDist": 0,
+    "attach": 0,
+    "count": 2,
+    "uid": "i_6"
+   },
+   {
+    "itemId": "bed_007",
+    "x": 11,
+    "y": 6,
+    "rot": 1,
+    "autoRot": true,
+    "snapDist": 0,
+    "attach": 0,
+    "count": 3,
+    "uid": "i_9"
+   },
+   {
+    "itemId": "bed_007",
+    "x": 3,
+    "y": 5,
+    "rot": 3,
+    "autoRot": true,
+    "snapDist": 0,
+    "attach": 0,
+    "count": 4,
+    "uid": "i_12"
+   }
+  ],
+  "attach": [
+   {
+    "id": "bed_007",
+    "x": 5,
+    "y": 3,
+    "rot": 0,
+    "touch": 1
+   },
+   {
+    "id": "bed_007",
+    "x": 9,
+    "y": 7,
+    "rot": 2,
+    "touch": 1
+   },
+   {
+    "id": "bed_007",
+    "x": 11,
+    "y": 6,
+    "rot": 1,
+    "touch": 1
+   },
+   {
+    "id": "bed_007",
+    "x": 3,
+    "y": 5,
+    "rot": 3,
+    "touch": 1
+   }
+  ],
+  "snapOccupied": {
+   "last": {
+    "itemId": "bed_007",
+    "x": 4,
+    "y": 3,
+    "rot": 0,
+    "autoRot": true,
+    "snapDist": 1,
+    "attach": 0,
+    "count": 5,
+    "uid": "i_15"
+   },
+   "n": 5
+  },
+  "snapWall": {
+   "last": {
+    "itemId": "bed_007",
+    "x": 7,
+    "y": 3,
+    "rot": 0,
+    "autoRot": true,
+    "snapDist": 1,
+    "attach": 0,
+    "count": 6,
+    "uid": "i_18"
+   },
+   "n": 6,
+   "inRoom": true
+  },
+  "done": {
+   "tool": "pan",
+   "barHidden": true,
+   "toast": "✅ 배치 완료 · 6개 놓았어요",
+   "stats": {
+    "strokes": 2,
+    "cellsPainted": 5,
+    "cellTaps": 0,
+    "itemPlaced": 6,
+    "presetsBuilt": 0,
+    "pinches": 2,
+    "cancels": 4
+   }
+  }
+ },
+ "A7_oneshot_room": {
+  "preview": {
+   "key": "room1",
+   "rect": {
+    "x1": 6,
+    "y1": 4,
+    "x2": 8,
+    "y2": 6
+   },
+   "ok": true,
+   "total": 357,
+   "reason": "",
+   "autoSpot": true,
+   "w": 3,
+   "h": 3,
+   "rot": false
+  },
+  "built": {
+   "t": "room",
+   "r": [
+    6,
+    4,
+    8,
+    6
+   ],
+   "st": "valid",
+   "rc": []
+  },
+  "inst": [
+   {
+    "id": "bed_001",
+    "x": 6,
+    "y": 4,
+    "rot": 0,
+    "st": "ready",
+    "paid": 67
+   },
+   {
+    "id": "room_009",
+    "x": 7,
+    "y": 4,
+    "rot": 0,
+    "st": "ready",
+    "paid": 50
+   },
+   {
+    "id": "room_011",
+    "x": 8,
+    "y": 4,
+    "rot": 0,
+    "st": "ready",
+    "paid": 50
+   },
+   {
+    "id": "room_005",
+    "x": 8,
+    "y": 5,
+    "rot": 1,
+    "st": "ready",
+    "paid": 20
+   }
+  ],
+  "door": true,
+  "cashDelta": -357,
+  "undo": {
+   "ok": true,
+   "kind": "preset",
+   "dCash": -357,
+   "dCapex": 357,
+   "dRefunds": 0,
+   "tiles": 10,
+   "instAdded": 4,
+   "instRemoved": 0,
+   "zonesAdded": 1,
+   "zonesRemoved": 0
+  }
+ },
+ "A8_restaurant": {
+  "preview": {
+   "key": "restaurant",
+   "rect": {
+    "x1": 14,
+    "y1": 4,
+    "x2": 16,
+    "y2": 9
+   },
+   "ok": true,
+   "total": 2047,
+   "reason": "",
+   "autoSpot": true,
+   "w": 3,
+   "h": 6,
+   "rot": true
+  },
+  "built": {
+   "t": "restaurant",
+   "r": [
+    14,
+    4,
+    16,
+    9
+   ],
+   "st": "valid",
+   "rc": []
+  },
+  "inst": [
+   {
+    "id": "RES03",
+    "x": 14,
+    "y": 4,
+    "rot": 0,
+    "st": "ready"
+   },
+   {
+    "id": "RES04",
+    "x": 16,
+    "y": 4,
+    "rot": 0,
+    "st": "ready"
+   },
+   {
+    "id": "RES05",
+    "x": 14,
+    "y": 5,
+    "rot": 3,
+    "st": "ready"
+   },
+   {
+    "id": "RES01",
+    "x": 16,
+    "y": 5,
+    "rot": 1,
+    "st": "ready"
+   },
+   {
+    "id": "RES01",
+    "x": 14,
+    "y": 6,
+    "rot": 3,
+    "st": "ready"
+   },
+   {
+    "id": "RES01",
+    "x": 16,
+    "y": 6,
+    "rot": 1,
+    "st": "ready"
+   },
+   {
+    "id": "RES01",
+    "x": 14,
+    "y": 7,
+    "rot": 3,
+    "st": "ready"
+   },
+   {
+    "id": "RES01",
+    "x": 16,
+    "y": 7,
+    "rot": 1,
+    "st": "ready"
+   },
+   {
+    "id": "RES07",
+    "x": 14,
+    "y": 8,
+    "rot": 3,
+    "st": "ready"
+   },
+   {
+    "id": "RES08",
+    "x": 16,
+    "y": 8,
+    "rot": 1,
+    "st": "ready"
+   }
+  ],
+  "quoteTotal": 2047
+ },
+ "A9_all_presets": [
+  {
+   "key": "room1",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 357,
+   "built": true,
+   "type": "room",
+   "rect": [
+    6,
+    4,
+    8,
+    6
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -357,
+   "quoteTotal": 357,
+   "capex": 357,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "bed_001",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "room_009",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "room_011",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "room_005",
+     "st": "ready",
+     "rot": 1
+    }
+   ]
+  },
+  {
+   "key": "room2",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 486,
+   "built": true,
+   "type": "room",
+   "rect": [
+    6,
+    4,
+    8,
+    6
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -486,
+   "quoteTotal": 486,
+   "capex": 486,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "bed_007",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "room_009",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "room_011",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "room_010",
+     "st": "ready",
+     "rot": 1
+    },
+    {
+     "id": "room_005",
+     "st": "ready",
+     "rot": 2
+    }
+   ]
+  },
+  {
+   "key": "room3",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 824,
+   "built": true,
+   "type": "room",
+   "rect": [
+    6,
+    4,
+    8,
+    6
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -824,
+   "quoteTotal": 824,
+   "capex": 824,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "bed_014",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "room_009",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "room_011",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "room_015",
+     "st": "ready",
+     "rot": 1
+    },
+    {
+     "id": "room_014",
+     "st": "ready",
+     "rot": 2
+    }
+   ]
+  },
+  {
+   "key": "restaurant",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 2047,
+   "built": true,
+   "type": "restaurant",
+   "rect": [
+    14,
+    4,
+    16,
+    9
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -2047,
+   "quoteTotal": 2047,
+   "capex": 2047,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "RES03",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "RES04",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "RES05",
+     "st": "ready",
+     "rot": 3
+    },
+    {
+     "id": "RES01",
+     "st": "ready",
+     "rot": 1
+    },
+    {
+     "id": "RES01",
+     "st": "ready",
+     "rot": 3
+    },
+    {
+     "id": "RES01",
+     "st": "ready",
+     "rot": 1
+    },
+    {
+     "id": "RES01",
+     "st": "ready",
+     "rot": 3
+    },
+    {
+     "id": "RES01",
+     "st": "ready",
+     "rot": 1
+    },
+    {
+     "id": "RES07",
+     "st": "ready",
+     "rot": 3
+    },
+    {
+     "id": "RES08",
+     "st": "ready",
+     "rot": 1
+    }
+   ]
+  },
+  {
+   "key": "bar",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 1898,
+   "built": true,
+   "type": "bar",
+   "rect": [
+    14,
+    7,
+    17,
+    9
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -1898,
+   "quoteTotal": 1898,
+   "capex": 1898,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "BAR01",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "BAR02",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "BAR02",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "BAR03",
+     "st": "ready",
+     "rot": 3
+    },
+    {
+     "id": "BAR05",
+     "st": "ready",
+     "rot": 1
+    }
+   ]
+  },
+  {
+   "key": "spa",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 1607,
+   "built": true,
+   "type": "spa",
+   "rect": [
+    14,
+    7,
+    17,
+    9
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -1607,
+   "quoteTotal": 1607,
+   "capex": 1607,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "SPA02",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "SPA04",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "SPA05",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "SPA06",
+     "st": "ready",
+     "rot": 3
+    },
+    {
+     "id": "SPA07",
+     "st": "ready",
+     "rot": 1
+    }
+   ]
+  },
+  {
+   "key": "gym",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 1116,
+   "built": true,
+   "type": "gym",
+   "rect": [
+    14,
+    7,
+    17,
+    9
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -1116,
+   "quoteTotal": 1116,
+   "capex": 1116,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "GYM02",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "GYM04",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "GYM05",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "GYM06",
+     "st": "ready",
+     "rot": 3
+    },
+    {
+     "id": "GYM07",
+     "st": "ready",
+     "rot": 1
+    }
+   ]
+  },
+  {
+   "key": "pool",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 1719,
+   "built": true,
+   "type": "pool",
+   "rect": [
+    14,
+    6,
+    17,
+    9
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -1719,
+   "quoteTotal": 1719,
+   "capex": 1719,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "POL01",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "POL03",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "SPA06",
+     "st": "ready",
+     "rot": 3
+    },
+    {
+     "id": "SPA07",
+     "st": "ready",
+     "rot": 1
+    }
+   ]
+  },
+  {
+   "key": "dance",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 1789,
+   "built": true,
+   "type": "dance",
+   "rect": [
+    14,
+    6,
+    17,
+    9
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -1789,
+   "quoteTotal": 1789,
+   "capex": 1789,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "DAN01",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "DAN02",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "DAN03",
+     "st": "ready",
+     "rot": 1
+    },
+    {
+     "id": "COM04",
+     "st": "ready",
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "key": "lobby",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 1389,
+   "built": true,
+   "type": "lobby",
+   "rect": [
+    14,
+    7,
+    17,
+    9
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -1389,
+   "quoteTotal": 1389,
+   "capex": 1389,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "LOB01",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "LOB03",
+     "st": "ready",
+     "rot": 0
+    },
+    {
+     "id": "LOB06",
+     "st": "ready",
+     "rot": 3
+    },
+    {
+     "id": "LOB05",
+     "st": "ready",
+     "rot": 1
+    }
+   ]
+  },
+  {
+   "key": "backoffice",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 365,
+   "built": true,
+   "type": "backoffice",
+   "rect": [
+    6,
+    5,
+    8,
+    6
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -365,
+   "quoteTotal": 365,
+   "capex": 365,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": [
+    {
+     "id": "COM04",
+     "st": "ready",
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "key": "corridor",
+   "autoSpot": true,
+   "autoOk": true,
+   "total": 505,
+   "built": true,
+   "type": "corridor",
+   "rect": [
+    11,
+    11,
+    15,
+    12
+   ],
+   "st": "valid",
+   "rc": [],
+   "cashDelta": -505,
+   "quoteTotal": 505,
+   "capex": 505,
+   "refunds": 0,
+   "doorAdj": 1,
+   "insts": []
+  }
+ ],
+ "A10_refund": [
+  {
+   "key": "room1",
+   "rect": {
+    "x1": 6,
+    "y1": 4,
+    "x2": 8,
+    "y2": 6
+   },
+   "c0": 60000,
+   "cEnd": 60000,
+   "midCash": 59643,
+   "midCap": 357,
+   "midRef": 0,
+   "capexDelta": 357,
+   "refundDelta": 357,
+   "wallsLeftInRing": 0,
+   "instLeftInRect": 0
+  },
+  {
+   "key": "restaurant",
+   "rect": {
+    "x1": 14,
+    "y1": 4,
+    "x2": 16,
+    "y2": 9
+   },
+   "c0": 60000,
+   "cEnd": 60000,
+   "midCash": 57953,
+   "midCap": 2047,
+   "midRef": 0,
+   "capexDelta": 2047,
+   "refundDelta": 2047,
+   "wallsLeftInRing": 0,
+   "instLeftInRect": 0
+  },
+  {
+   "key": "corridor",
+   "rect": {
+    "x1": 13,
+    "y1": 11,
+    "x2": 17,
+    "y2": 12
+   },
+   "c0": 60000,
+   "cEnd": 60000,
+   "midCash": 59415,
+   "midCap": 605,
+   "midRef": 20,
+   "capexDelta": 605,
+   "refundDelta": 605,
+   "wallsLeftInRing": 0,
+   "instLeftInRect": 0
+  }
+ ],
+ "errorsA": [],
+ "errorsB": [],
+ "B_layout_meta": [
+  {
+   "state": "full:m43_zone_tab_entry",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 36,
+   "viewport": "full"
+  },
+  {
+   "state": "full:m43_preset_preview",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 35,
+   "viewport": "full"
+  },
+  {
+   "state": "full:m46_free_zone_tools",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 35,
+   "viewport": "full"
+  },
+  {
+   "state": "full:m43_wall_dragging",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 31,
+   "viewport": "full"
+  },
+  {
+   "state": "full:m43_item_tool_bar",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 30,
+   "viewport": "full"
+  },
+  {
+   "state": "full:m43_pan_select",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 31,
+   "viewport": "full"
+  },
+  {
+   "viewport": "full",
+   "errors": 0
+  },
+  {
+   "state": "mini:m43_zone_tab_entry",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 36,
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m43_preset_preview",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 35,
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m46_free_zone_tools",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 35,
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m43_wall_dragging",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 31,
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m43_item_tool_bar",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 30,
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m43_pan_select",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 31,
+   "viewport": "mini"
+  },
+  {
+   "viewport": "mini",
+   "errors": 0
+  }
+ ],
+ "B_issues": [],
+ "C_saved": {
+  "keys": 39,
+  "kept": 38,
+  "appSaved": [
+   "ha_m40_off_47fc5506-e641-4fa8"
+  ],
+  "changed": [],
+  "total_chars": 120700,
+  "tilesSame": true,
+  "doors": 4,
+  "scan": 0,
+  "afterEnter": {
+   "zones": 5,
+   "instances": 6,
+   "staff": 3,
+   "doors": [
+    "3,7",
+    "11,7",
+    "7,10",
+    "7,14"
+   ],
+   "scan": 0,
+   "autoDelta": 0,
+   "capex": 0,
+   "intro": false
+  }
+ },
+ "errorsC": [],
+ "ok": true,
+ "all_errors": []
+}

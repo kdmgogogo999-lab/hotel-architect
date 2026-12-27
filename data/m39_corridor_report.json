@@ -1,0 +1,439 @@
+{
+ "boot": {
+  "mode": "3d-iso",
+  "build": "M4.4",
+  "imgLoaded": 7,
+  "imgFailed": 0,
+  "atlases": 7,
+  "frames": 1665,
+  "diagBuild": "M4.4"
+ },
+ "starter": {
+  "zones": [
+   {
+    "id": "z_1",
+    "type": "lobby",
+    "name": "로비 1",
+    "r": [
+     6,
+     11,
+     9,
+     13
+    ],
+    "status": "valid",
+    "rc": []
+   },
+   {
+    "id": "z_2",
+    "type": "corridor",
+    "name": "중앙 복도",
+    "r": [
+     2,
+     8,
+     12,
+     9
+    ],
+    "status": "valid",
+    "rc": []
+   },
+   {
+    "id": "z_3",
+    "type": "room",
+    "name": "고시원 1",
+    "r": [
+     2,
+     4,
+     4,
+     6
+    ],
+    "status": "valid",
+    "rc": []
+   },
+   {
+    "id": "z_4",
+    "type": "room",
+    "name": "고시원 2",
+    "r": [
+     10,
+     4,
+     12,
+     6
+    ],
+    "status": "valid",
+    "rc": []
+   }
+  ],
+  "doors": [
+   "3,7",
+   "11,7",
+   "7,10",
+   "7,14"
+  ],
+  "carpet": 22,
+  "czCells": 22,
+  "beds": [
+   {
+    "x": 2,
+    "y": 4,
+    "s": "ready",
+    "zone": "고시원 1"
+   },
+   {
+    "x": 10,
+    "y": 4,
+    "s": "ready",
+    "zone": "고시원 2"
+   }
+  ],
+  "staff": [
+   "reception",
+   "cleaner",
+   "builder"
+  ],
+  "inst": 6,
+  "cash": 3000,
+  "tutDone": true,
+  "tutSpot": {
+   "x1": 6,
+   "y1": 4,
+   "x2": 8,
+   "y2": 6,
+   "door": {
+    "x": 7,
+    "y": 7
+   }
+  },
+  "corridors": [
+   {
+    "id": "z_2",
+    "name": "중앙 복도",
+    "x1": 2,
+    "y1": 8,
+    "x2": 12,
+    "y2": 9,
+    "status": "valid",
+    "reasons": []
+   }
+  ],
+  "speedC": 1.2,
+  "speedL": 1,
+  "wall77": true,
+  "floorExtra": "grass"
+ },
+ "firstGuest": {
+  "checkins": 1,
+  "rev": 27,
+  "elapsed": 6
+ },
+ "zoneTab": {
+  "n": 11,
+  "hasCorridor": true,
+  "czTxt": "🚪 | 복도 | 이동 +20%",
+  "quickHidden": false,
+  "qbtns": [
+   {
+    "k": "qline",
+    "t": "🚪 복도 1줄 놓기 | 5×2 · 바닥+외벽 · 문 자동",
+    "act": false
+   },
+   {
+    "k": "qroom",
+    "t": "🛏️ 복도 옆 방 붙이기 | 3×3 객실 + 문 자동",
+    "act": false
+   },
+   {
+    "k": "doors",
+    "t": "🚪 문 자동 달기 | 연결됨 ✓",
+    "act": false
+   }
+  ],
+  "cardNames": [
+   "zone:room",
+   "zone:lobby",
+   "zone:corridor",
+   "zone:restaurant",
+   "zone:bar",
+   "zone:spa",
+   "zone:gym",
+   "zone:backoffice",
+   "zone:pool",
+   "zone:dance",
+   "zoneerase"
+  ]
+ },
+ "brushAndDoor": {
+  "brush": {
+   "corridors": [
+    {
+     "id": "z_2",
+     "n": "중앙 복도",
+     "r": [
+      2,
+      8,
+      12,
+      9
+     ],
+     "st": "valid",
+     "rc": []
+    },
+    {
+     "id": "z_15",
+     "n": "복도 2",
+     "r": [
+      14,
+      4,
+      15,
+      6
+     ],
+     "st": "invalid",
+     "rc": [
+      "no_door"
+     ]
+    }
+   ],
+   "cash": 2878,
+   "carpetPf": 6,
+   "quote": {
+    "spots": [
+     {
+      "x": 13,
+      "y": 5,
+      "zn": "고시원 2",
+      "cost": 35,
+      "refund": 0
+     }
+    ],
+    "cost": 35
+   }
+  },
+  "inspectorBtn": "🚪 문 자동 달기 (1곳 · 35원)",
+  "afterDoor": {
+   "door": true,
+   "wall": false,
+   "pd": true,
+   "st": "valid",
+   "rc": [],
+   "rm2": "valid",
+   "cash": 2843,
+   "toast": "🚪 문 자동 연결! 1곳 · 35원"
+  }
+ },
+ "corridorLine": {
+  "zone": {
+   "id": "z_16",
+   "n": "복도 3",
+   "r": [
+    11,
+    11,
+    15,
+    12
+   ],
+   "st": "valid",
+   "rc": []
+  },
+  "carpet": 10,
+  "door": [
+   10,
+   12
+  ],
+  "spend": 505
+ },
+ "roomNext": {
+  "quote": {
+   "ok": true,
+   "x1": 14,
+   "y1": 7,
+   "x2": 16,
+   "y2": 9,
+   "door": {
+    "x": 14,
+    "y": 10
+   },
+   "cost": 337,
+   "refund": 20,
+   "side": "up",
+   "cid": "z_16",
+   "cname": "복도 3"
+  },
+  "zone": {
+   "id": "z_17",
+   "n": "객실 3",
+   "r": [
+    14,
+    7,
+    16,
+    9
+   ],
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  "bed": {
+   "x": 14,
+   "y": 8,
+   "rot": 1,
+   "st": "pending_build",
+   "cost": 67
+  },
+  "built": {
+   "st": "valid",
+   "rc": [],
+   "bed": "ready",
+   "corridor": [
+    "valid",
+    "valid",
+    "valid"
+   ]
+  }
+ },
+ "speed": {
+  "staff": {
+   "nC": 36,
+   "nO": 52,
+   "avgC": 3.302,
+   "avgO": 2.683,
+   "bedState": "ready",
+   "ratio": 1.231
+  },
+  "guest": {
+   "nC": 25,
+   "nO": 50,
+   "avgC": 2.488,
+   "avgO": 2.216,
+   "ratio": 1.123,
+   "guestBuff": 80,
+   "staffBuff": 66,
+   "checkins": 1
+  }
+ },
+ "pathPreference": {
+  "roomZone": true,
+  "corridorZone": true,
+  "p0": [
+   "3,6",
+   "3,7",
+   "3,8",
+   "3,9"
+  ],
+  "p1": [
+   "4,5",
+   "5,5",
+   "5,6",
+   "5,7",
+   "5,8",
+   "5,9",
+   "4,9",
+   "3,9"
+  ],
+  "p2": [
+   "4,5",
+   "5,5",
+   "5,6",
+   "5,7",
+   "5,8",
+   "5,9",
+   "4,9",
+   "3,9"
+  ]
+ },
+ "refundInvariant": {
+  "c0": 5000,
+  "c1": 4495,
+  "c2": 4118,
+  "cEnd": 5000,
+  "spendLine": 505,
+  "spendRoom": 377,
+  "capex": 902,
+  "refund": 902,
+  "zones": [
+   "lobby",
+   "corridor",
+   "room",
+   "room"
+  ]
+ },
+ "reload": {
+  "savedCash": 59118,
+  "reloadCash": 59118,
+  "corridors": 2,
+  "zones": [
+   "lobby",
+   "corridor",
+   "room",
+   "room",
+   "corridor",
+   "room"
+  ],
+  "afterBuild": {
+   "zones": [
+    {
+     "t": "lobby",
+     "n": "로비 1",
+     "st": "valid"
+    },
+    {
+     "t": "corridor",
+     "n": "중앙 복도",
+     "st": "valid"
+    },
+    {
+     "t": "room",
+     "n": "고시원 1",
+     "st": "valid"
+    },
+    {
+     "t": "room",
+     "n": "고시원 2",
+     "st": "valid"
+    },
+    {
+     "t": "corridor",
+     "n": "복도 2",
+     "st": "valid"
+    },
+    {
+     "t": "room",
+     "n": "객실 3",
+     "st": "valid"
+    }
+   ],
+   "bed": "ready"
+  }
+ },
+ "errors390": [],
+ "viewport384ZoneTab": {
+  "cards": 11,
+  "rows": 2,
+  "cols": 6,
+  "viewH": 162,
+  "docW": 384,
+  "vw": 384,
+  "dockBottom": 369,
+  "quickHidden": false,
+  "qbtns": 3,
+  "hasCorridor": true
+ },
+ "labels384Starter": {
+  "pairOverlaps": 0,
+  "outOfSafe": 0,
+  "obstacleHits": 0,
+  "maxBubbles": 1,
+  "overlapsFlag": 0,
+  "maxDrops": 1,
+  "frames": 28,
+  "labelsMax": 11
+ },
+ "labels384Expanded": {
+  "pairOverlaps": 0,
+  "outOfSafe": 0,
+  "obstacleHits": 0,
+  "maxBubbles": 1,
+  "overlapsFlag": 0,
+  "maxDrops": 3,
+  "frames": 14,
+  "labelsMax": 12
+ },
+ "errors384": [],
+ "ok": true
+}

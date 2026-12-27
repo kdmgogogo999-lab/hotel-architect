@@ -1,0 +1,29 @@
+# Personal state backups / private user data (NEVER push to GitHub)
+backup/
+**/backup/
+*state*.txt
+*state*.json
+*before*.txt
+*after*.txt
+*predeploy*.txt
+*.secret
+.env
+
+# Python / OS / temp build cache
+__pycache__/
+*.pyc
+.DS_Store
+tmp/
+tmp3d/
+node_modules/
+*.log
+-e 
+# Large intermediate atlas PNGs
+bake_out/
+screenshots/m2*.png
+screenshots/m3*.png
+screenshots/gallery_*.png
+screenshots/shot_*.png
+screenshots/play_*.png
+screenshots/final_*.png
+screenshots/one_*.png

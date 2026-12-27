@@ -1,0 +1,687 @@
+{
+ "A_static": {
+  "build_tag": true,
+  "has_api": true,
+  "has_ops_card": true,
+  "has_staff_cards": true,
+  "has_keys": true,
+  "has_css": true,
+  "has_species": true,
+  "bell_entry_in_recruit": true,
+  "external_asset_refs": 0
+ },
+ "B1_boot": {
+  "intro": true,
+  "build": "M5.1",
+  "mode": "3d-iso",
+  "m50": true,
+  "sp": 14,
+  "chips": [
+   "전체",
+   "프런트",
+   "청소",
+   "요리",
+   "수리",
+   "바",
+   "경영"
+  ],
+  "lblBtn": {
+   "on": "0",
+   "hit": null,
+   "inSide": true
+  },
+  "lblOn": false,
+  "dex": {
+   "owned": {
+    "ddallang": {
+     "firstAt": 1798348837091,
+     "count": 1,
+     "via": "hire"
+    },
+    "soltheol_yang": {
+     "firstAt": 1798348837091,
+     "count": 1,
+     "via": "hire"
+    },
+    "nasa_mole": {
+     "firstAt": 1798348837092,
+     "count": 1,
+     "via": "hire"
+    }
+   },
+   "staff": {
+    "s_11": "ddallang",
+    "s_12": "soltheol_yang",
+    "s_13": "nasa_mole"
+   },
+   "miles": {}
+  },
+  "bell": {
+   "phase": "idle",
+   "star": 0,
+   "spId": null,
+   "spName": null,
+   "cost": 0,
+   "stats": null,
+   "pulls": 0,
+   "since4": 0,
+   "since5": 0,
+   "total5": 0,
+   "ceil4": 10,
+   "ceil5": 30,
+   "lastDingAt": 0,
+   "lastHire": null,
+   "lastRoll": null,
+   "modalOpen": false
+  }
+ },
+ "B2_clean_base": {
+  "floorDecor": [
+   {
+    "zone": "z_1",
+    "type": "lobby",
+    "kind": "welcome",
+    "color": "#fff6e4"
+   },
+   {
+    "zone": "z_2",
+    "type": "corridor",
+    "kind": "runner",
+    "color": "#d9b6a6"
+   },
+   {
+    "zone": "z_3",
+    "type": "room",
+    "grade": 1,
+    "kind": "rug",
+    "color": "#CFE8F5"
+   },
+   {
+    "zone": "z_4",
+    "type": "room",
+    "grade": 1,
+    "kind": "rug",
+    "color": "#CFE8F5"
+   },
+   {
+    "zone": "z_19",
+    "type": "room",
+    "grade": 1,
+    "kind": "rug",
+    "color": "#CFE8F5"
+   },
+   {
+    "zone": "z_26",
+    "type": "room",
+    "grade": 2,
+    "kind": "rug",
+    "color": "#FBD8C7"
+   },
+   {
+    "zone": "z_34",
+    "type": "room",
+    "grade": 3,
+    "kind": "rug",
+    "color": "#E2D4F4"
+   }
+  ],
+  "labels": [
+   "체크인할게요"
+  ],
+  "roomCols": [
+   "#CFE8F5",
+   "#E2D4F4",
+   "#FBD8C7"
+  ],
+  "zones": 7
+ },
+ "B2_alert": {
+  "pill": {
+   "al": [
+    {
+     "msg": "🔧 고장 1개 · 수리공 없음",
+     "warn": true,
+     "tx": 9.5,
+     "ty": 13.5,
+     "r": 0.75
+    },
+    {
+     "msg": "🧹 청소 대기 1개",
+     "warn": false,
+     "tx": 3,
+     "ty": 4.5,
+     "r": 1.25
+    }
+   ],
+   "pill": {
+    "text": "⚠ 2",
+    "n": "2"
+   },
+   "badges": 1,
+   "inner": "⚠ 2"
+  },
+  "pop": {
+   "rows": 2,
+   "text": "⚠ 확인할 일 2개 🔧 고장 1개 · 수리공 없음 › 🧹 청소 대기 1개 ›",
+   "x0": 8,
+   "y0": 115,
+   "x1": 326,
+   "y1": 206.859375,
+   "expanded": "true"
+  }
+ },
+ "B2_thought_cap": {
+  "thoughts": [
+   {
+    "id": "g_37",
+    "text": "첫 번째 생각"
+   }
+  ],
+  "labels": [
+   "💭 첫 번째 생각"
+  ]
+ },
+ "B2_zone_cards": {
+  "room1": {
+   "name": "객실 1★",
+   "sub": "3×3",
+   "emoji": "🛏️"
+  },
+  "room2": {
+   "name": "객실 2★",
+   "sub": "3×3",
+   "emoji": "🛏️"
+  },
+  "room3": {
+   "name": "객실 3★",
+   "sub": "3×3",
+   "emoji": "🛏️"
+  },
+  "restaurant": {
+   "name": "레스토랑",
+   "sub": "6×3↔",
+   "emoji": "🍽️"
+  },
+  "bar": {
+   "name": "바",
+   "sub": "4×3",
+   "emoji": "🍸"
+  },
+  "spa": {
+   "name": "스파",
+   "sub": "🔒 4단계",
+   "emoji": "♨️"
+  },
+  "gym": {
+   "name": "헬스장",
+   "sub": "🔒 4단계",
+   "emoji": "🏋️"
+  },
+  "pool": {
+   "name": "수영장",
+   "sub": "4×4",
+   "emoji": "🏊"
+  },
+  "dance": {
+   "name": "댄스",
+   "sub": "4×4",
+   "emoji": "🕺"
+  },
+  "lobby": {
+   "name": "로비",
+   "sub": "4×3",
+   "emoji": "🛎️"
+  },
+  "backoffice": {
+   "name": "백오피스",
+   "sub": "3×2",
+   "emoji": "🗂️"
+  },
+  "corridor": {
+   "name": "복도",
+   "sub": "5×2",
+   "emoji": "🚪"
+  }
+ },
+ "B2_label_toggle": {
+  "on": {
+   "on": true,
+   "btn": "1",
+   "d": null
+  },
+  "onLabels": 9,
+  "offLabels": 2,
+  "selLabel": "🧹 🛏️ 객실 5 ★★★"
+ },
+ "B2_clean_shot": {
+  "pill": "⚠ 2",
+  "labels": [
+   "⚠",
+   "🧹"
+  ],
+  "floorDecor": [
+   {
+    "zone": "z_1",
+    "type": "lobby",
+    "kind": "welcome",
+    "color": "#fff6e4"
+   },
+   {
+    "zone": "z_2",
+    "type": "corridor",
+    "kind": "runner",
+    "color": "#d9b6a6"
+   },
+   {
+    "zone": "z_3",
+    "type": "room",
+    "grade": 1,
+    "kind": "rug",
+    "color": "#CFE8F5"
+   },
+   {
+    "zone": "z_4",
+    "type": "room",
+    "grade": 1,
+    "kind": "rug",
+    "color": "#CFE8F5"
+   },
+   {
+    "zone": "z_19",
+    "type": "room",
+    "grade": 1,
+    "kind": "rug",
+    "color": "#CFE8F5"
+   },
+   {
+    "zone": "z_26",
+    "type": "room",
+    "grade": 2,
+    "kind": "rug",
+    "color": "#FBD8C7"
+   },
+   {
+    "zone": "z_34",
+    "type": "room",
+    "grade": 3,
+    "kind": "rug",
+    "color": "#E2D4F4"
+   }
+  ],
+  "ppu": 22
+ },
+ "B3_cutscene_auto": {
+  "key": "restaurant",
+  "banner": "🎉 레스토랑 그랜드 오픈!",
+  "emojis": 4,
+  "confetti": 26,
+  "duration": 5000,
+  "saved": {
+   "gx": 8,
+   "gz": 9.75,
+   "tx": 8.000000000000005,
+   "tz": 9.750000000000005,
+   "ppu": 22.000000000740325,
+   "ppuT": 22
+  },
+  "afterSkip": {
+   "cam": {
+    "gx": 8,
+    "gz": 9.75,
+    "tx": 8.849722967529297,
+    "tz": 9.560140148452396,
+    "ppu": 33.694649801233,
+    "ppuT": 22
+   },
+   "last": {
+    "key": "restaurant",
+    "zid": "z_58",
+    "reason": "auto",
+    "at": 1798348865214,
+    "skipped": true,
+    "ended": true,
+    "endedAt": 1798348866850,
+    "duration": 1636
+   }
+  }
+ },
+ "B3_cutscene_replay": {
+  "ops": {
+   "name": "그랜드 오픈 컷신",
+   "sub": "다시 보기"
+  },
+  "list": {
+   "rows": 6,
+   "play": [
+    "restaurant"
+   ],
+   "off": 5,
+   "head": "🎬 시설을 완성한 뒤 언제든 다시 볼 수 있어요 — 볼 때마다 지금 내 호텔의 실제 모습을 촬영해요!"
+  },
+  "mid": {
+   "gx": 16.4183437415607,
+   "gz": 8.118186244925804,
+   "tx": 16.26675864432413,
+   "tz": 8.15243612941534,
+   "ppu": 50.7499724697615,
+   "ppuT": 62
+  },
+  "last": {
+   "key": "restaurant",
+   "zid": "z_58",
+   "reason": "replay",
+   "at": 1798348870216,
+   "skipped": false,
+   "ended": true,
+   "endedAt": 1798348875644,
+   "duration": 5429
+  }
+ },
+ "B3_cutscene_shot": {
+  "camMid": {
+   "gx": 16.147328823274677,
+   "gz": 8.242768298243549,
+   "tx": 16.085469441412123,
+   "tz": 8.25321913658661,
+   "ppu": 45.464275533342764,
+   "ppuT": 54.00677929687132
+  },
+  "saved": {
+   "gx": 8,
+   "gz": 9.75,
+   "tx": 8.007388188658474,
+   "tz": 9.745933192672535,
+   "ppu": 22.249986626876623,
+   "ppuT": 22
+  }
+ },
+ "B4_bell_disclosure": {
+  "title": "🔔 황금 벨 스카우트",
+  "odds": "1★ 40%\n2★ 30%\n3★ 18%\n4★ 9%\n5★ 3%",
+  "ceil": "🛡️ 천장: 10회 연속 4★ 미만 → 다음 4★ 이상 보장 · 30회 5★ 미등장 → 다음 5★ 보장\n지금까지 0회 · 다음 4★까지 10회 · 다음 5★까지 30회",
+  "free": "💛 현금 결제 0원 · 호텔 코인 전용 · ‘다음에 만나기’는 무료"
+ },
+ "B4_reveal": {
+  "revealMs": 1194,
+  "state": {
+   "phase": "revealed",
+   "star": 4,
+   "spId": "lemon_raccoon",
+   "spName": "레몬너구리",
+   "cost": 430,
+   "stats": {
+    "cook": 66,
+    "kind": 74,
+    "clean": 32,
+    "repair": 16,
+    "manage": 32
+   },
+   "pulls": 1,
+   "since4": 0,
+   "since5": 1,
+   "total5": 0,
+   "ceil4": 10,
+   "ceil5": 29,
+   "lastDingAt": 1798348884587,
+   "lastHire": null,
+   "lastRoll": {
+    "star": 4,
+    "spId": "lemon_raccoon",
+    "cost": 430,
+    "pulls": 1
+   },
+   "modalOpen": true
+  },
+  "cand": {
+   "sp": "lemon_raccoon",
+   "star": "4",
+   "name": "레몬너구리",
+   "quote": "“저, 여기서 일하고 싶어요!”",
+   "statRows": 5,
+   "badge": "추천 역할: 🍽️ 바텐더",
+   "multi": "✨ 만능 멀티 포지션",
+   "cost": "430원",
+   "hireHit": true,
+   "passHit": true,
+   "hireDisabled": false
+  }
+ },
+ "B4_pass": {
+  "phase": "passed",
+  "modal": false,
+  "cash": 86274,
+  "staff": 3,
+  "pulls": 1
+ },
+ "B4_hire": {
+  "before": {
+   "cash": 86274,
+   "staff": 3,
+   "cost": 370,
+   "spId": "jeongu_owl",
+   "star": 3
+  },
+  "after": {
+   "cash": 86204,
+   "staff": 4,
+   "newStaff": {
+    "id": "s_61",
+    "role": "repair",
+    "nick": "전구부엉이",
+    "skill": 3,
+    "stats": {
+     "cook": 13,
+     "kind": 17,
+     "clean": 23,
+     "repair": 82,
+     "manage": 22
+    },
+    "wagePerDay": 26
+   },
+   "lastHire": {
+    "staffId": "s_61",
+    "spId": "jeongu_owl",
+    "star": 3,
+    "cost": 370,
+    "role": "repair"
+   },
+   "rewardCoin": 300,
+   "dexCount": 4
+  }
+ },
+ "B4_hire_new": {
+  "spId": "nasa_mole",
+  "cost": 210,
+  "ownedAfter": [
+   "nasa_mole"
+  ],
+  "staff": 5
+ },
+ "B4_odds_ceiling": {
+  "stats": {
+   "g4": true,
+   "g5": true,
+   "odds": [
+    0.4,
+    0.3,
+    0.18,
+    0.09,
+    0.03
+   ],
+   "hist": [
+    0.397,
+    0.306,
+    0.18,
+    0.088,
+    0.03
+   ],
+   "maxRun4": 10,
+   "maxRun5": 30
+  },
+  "integ": {
+   "r1": 4,
+   "s1": {
+    "since4": 0,
+    "since5": 2
+   },
+   "r2": 5,
+   "s2": {
+    "since4": 0,
+    "since5": 0,
+    "total5": 1
+   }
+  }
+ },
+ "B5_dex": {
+  "title": "📖 창작 동물 직원 도감 (3 / 14)",
+  "count": "3",
+  "owned": 3,
+  "unowned": 11,
+  "detail": {
+   "sp": "ddallang",
+   "text": "딸랑토끼 ★★☆☆☆ “체크인은 제가 맡을게요!” 추천 역할: 🛎️ 프런트 ✨ 만능 멀티 포지션 어떤 업무든 자유롭게 배치할 수 있어요. 추천 역할에 배치하면 효율이 더 좋아요. 수집 1명 · 프런트 · 채용",
+   "badge": "추천 역할: 🛎️ 프런트",
+   "multi": "✨ 만능 멀티 포지션"
+  },
+  "detailUnowned": {
+   "sp": "pocket_otter",
+   "text": "??? ★★★★☆ 💡 조끼 주머니에 열쇠가 가득해요 아직 만나지 못했어요 — 황금 벨 스카우트나 채용으로 만나면 도감에 등록돼요."
+  }
+ },
+ "B5_milestones": {
+  "c3": 300,
+  "k3": 8,
+  "m3": [
+   "3"
+  ],
+  "c7": 700,
+  "m7": [
+   "3",
+   "7"
+  ],
+  "c14": 1500,
+  "m14": [
+   "14",
+   "3",
+   "7"
+  ],
+  "ccount": 14
+ },
+ "B6_reload": {
+  "pre": {
+   "bell": 31,
+   "dex": 14,
+   "labels": false,
+   "cutSeen": [
+    "restaurant"
+   ],
+   "hotelKeys": [
+    "ha_m50_bell",
+    "ha_m50_cut",
+    "ha_m50_dex",
+    "ha_m50_labels"
+   ]
+  },
+  "post": {
+   "bell": 31,
+   "dex": 14,
+   "labels": false,
+   "cutSeen": [
+    "restaurant"
+   ],
+   "build": "M5.1"
+  }
+ },
+ "B_errors": [],
+ "C_mini": {
+  "labelBtn": {
+   "x0": 340,
+   "y0": 217,
+   "x1": 370,
+   "y1": 245,
+   "w": 30,
+   "h": 28
+  },
+  "alertPill": {
+   "x0": 8,
+   "y0": 68,
+   "x1": 42.5,
+   "y1": 87,
+   "text": "⚠ 1"
+  },
+  "dexModal": {
+   "x0": 14,
+   "y0": 25.828125,
+   "x1": 370,
+   "y1": 343.15625
+  },
+  "bellModal": {
+   "x0": 14,
+   "y0": 25.828125,
+   "x1": 370,
+   "y1": 343.15625
+  },
+  "cutSkip": {
+   "x0": 313.625,
+   "y0": 215.75,
+   "x1": 376,
+   "y1": 245.75,
+   "w": 62.375,
+   "h": 30
+  }
+ },
+ "C_errors": [],
+ "D_mongsil": {
+  "welcome": "welcome",
+  "celebrate": "celebrate",
+  "imgCount": 1
+ },
+ "D_step1": {
+  "speed": "2",
+  "step2": 2
+ },
+ "D_step2": {
+  "pre": {
+   "rooms": 2,
+   "cash": 6028,
+   "ppuT": 22
+  },
+  "post": {
+   "rooms": 3,
+   "cash": 5671,
+   "ppuT": 70
+  }
+ },
+ "D_step3": {
+  "noCash": {
+   "toast": "💰 코인이 부족해요 · 490원 더 필요해요",
+   "show": true,
+   "step": 3,
+   "zones": 5,
+   "cash": 0
+  },
+  "post": {
+   "zones": 5,
+   "corridorCells": 32,
+   "step": 4
+  }
+ },
+ "D_step4_5": {
+  "upgrade": {
+   "up": true,
+   "mode": "celebrate",
+   "step": 5,
+   "cash": 57282,
+   "sel": "#m46ActBtn",
+   "vis": true,
+   "hit": true
+  },
+  "done": {
+   "tutDone": true,
+   "celebrated": true,
+   "active": false
+  }
+ },
+ "D_errors": [],
+ "build": "M5.1"
+}

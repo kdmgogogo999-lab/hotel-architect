@@ -1,0 +1,505 @@
+{
+ "A0_atlas_static": {
+  "files": 7,
+  "bytes": 2529818,
+  "kb": 2470.5,
+  "frames": 1665,
+  "bed014_before": [
+   1,
+   621,
+   0,
+   196,
+   219,
+   94,
+   155
+  ],
+  "bed014_after": [
+   1,
+   621,
+   0,
+   196,
+   222,
+   94,
+   158
+  ],
+  "bed014_changed": true
+ },
+ "A1_boot": {
+  "mode": "3d-iso",
+  "build": "M5.1",
+  "diagBuild": "M5.1",
+  "diagErrors": 0,
+  "frames": 1665,
+  "atlases": 7,
+  "imgLoaded": 7,
+  "imgFailed": 0,
+  "copy": "M5.1",
+  "m46build": "M5.1",
+  "end": "M5.1",
+  "m48build": "M5.1",
+  "greetings": [
+   "💛 또 왔어요! 지난번 방 좋았어요",
+   "😊 단골이에요! 다시 만나 반가워요",
+   "🏨 여기 좋아서 또 오고 싶었어요"
+  ],
+  "maxLen": 20,
+  "visKey": "ha_m48_vis_288f9023-1d33-cfda",
+  "slotId": "288f9023-1d33-cfda"
+ },
+ "F1_first_checkin": {
+  "sec": 5.82,
+  "checkins": 1,
+  "guide_step": 2,
+  "cash": 6028
+ },
+ "E_regular_greeting": {
+  "e0": {
+   "counts": {
+    "102": 1
+   },
+   "key": "ha_m48_vis_288f9023-1d33-cfda",
+   "cooldown": 6000,
+   "stats": {
+    "shown": 0,
+    "skippedCooldown": 0
+   },
+   "last": null
+  },
+  "shown": {
+   "ck": 3,
+   "guests": [
+    {
+     "id": "g_19",
+     "st": "toRoom",
+     "k": 42,
+     "b": "💛 또 왔어요! 지난번 방 좋았어요",
+     "bt": 2.9
+    }
+   ],
+   "counts": {
+    "42": 2,
+    "102": 1
+   },
+   "stats": {
+    "shown": 1,
+    "skippedCooldown": 0
+   },
+   "last": {
+    "kindId": "42",
+    "visit": 2,
+    "text": "💛 또 왔어요! 지난번 방 좋았어요",
+    "at": 1798349051393,
+    "guestId": "g_19",
+    "shown": true
+   }
+  },
+  "pollution": {
+   "snapHas": false,
+   "idxHas": false,
+   "slotHas": false,
+   "visRaw": "{\"v\":1,\"c\":{\"42\":2,\"102\":1},\"total\":3,\"updatedAt\":1798349049293,\"pk\":3}"
+  },
+  "cooldown": {
+   "greeted": false,
+   "count": 3,
+   "stats": {
+    "shown": 1,
+    "skippedCooldown": 1
+   }
+  },
+  "first_and_tick": {
+   "first": {
+    "g": false,
+    "c": 1
+   },
+   "before": true,
+   "bubble": "💛 또 왔어요! 지난번 방 좋았어요",
+   "bt": 3,
+   "textOk": true
+  },
+  "deterministic": [
+   "💛 또 왔어요! 지난번 방 좋았어요",
+   "💛 또 왔어요! 지난번 방 좋았어요",
+   "💛 또 왔어요! 지난번 방 좋았어요",
+   "💛 또 왔어요! 지난번 방 좋았어요",
+   "💛 또 왔어요! 지난번 방 좋았어요",
+   "💛 또 왔어요! 지난번 방 좋았어요"
+  ],
+  "slot_isolate": {
+   "A": "288f9023-1d33-cfda",
+   "B": "7e347fa1-c4c0-8885",
+   "cA": {
+    "42": 4,
+    "77": 1,
+    "102": 1
+   },
+   "cB0": {},
+   "cB1": {
+    "42": 1
+   },
+   "cA2": {
+    "42": 4,
+    "77": 1,
+    "102": 1
+   },
+   "keyB": "ha_m48_vis_7e347fa1-c4c0-8885"
+  }
+ },
+ "errorsAE": [],
+ "B_hotel_switch": {
+  "slots": {
+   "A": {
+    "id": "760261fd-01da-7f3c",
+    "name": "나의 첫 호텔",
+    "cash": 1091,
+    "day": 11,
+    "walls": 64,
+    "inst": 6,
+    "zones": 4,
+    "counts": {}
+   },
+   "B": {
+    "id": "361d7b64-ed87-9535",
+    "cash": 2202,
+    "day": 22,
+    "walls": 64,
+    "counts": {
+     "9": 2
+    }
+   },
+   "C": {
+    "id": "528798fc-df74-cd2b",
+    "cash": 3313,
+    "day": 33,
+    "walls": 64,
+    "counts": {
+     "15": 1
+    }
+   }
+  },
+  "switches": [
+   {
+    "slot": "760261fd-01da-7f3c",
+    "name": "나의 첫 호텔",
+    "cash": 1091,
+    "day": 11,
+    "walls": 64,
+    "inst": 6,
+    "zones": 4,
+    "counts": {},
+    "keys": [
+     "ha_v4_slot_361d7b64-ed87-9535_A",
+     "ha_v4_slot_361d7b64-ed87-9535_B",
+     "ha_v4_slot_528798fc-df74-cd2b_A",
+     "ha_v4_slot_528798fc-df74-cd2b_B",
+     "ha_v4_slot_760261fd-01da-7f3c_A",
+     "ha_v4_slot_760261fd-01da-7f3c_B"
+    ],
+    "visKeys": [
+     "ha_m48_vis_361d7b64-ed87-9535",
+     "ha_m48_vis_528798fc-df74-cd2b"
+    ]
+   },
+   {
+    "slot": "361d7b64-ed87-9535",
+    "name": "M48 호텔B",
+    "cash": 2202,
+    "day": 22,
+    "walls": 64,
+    "inst": 6,
+    "zones": 4,
+    "counts": {
+     "9": 2
+    },
+    "keys": [
+     "ha_v4_slot_361d7b64-ed87-9535_A",
+     "ha_v4_slot_361d7b64-ed87-9535_B",
+     "ha_v4_slot_528798fc-df74-cd2b_A",
+     "ha_v4_slot_528798fc-df74-cd2b_B",
+     "ha_v4_slot_760261fd-01da-7f3c_A",
+     "ha_v4_slot_760261fd-01da-7f3c_B"
+    ],
+    "visKeys": [
+     "ha_m48_vis_361d7b64-ed87-9535",
+     "ha_m48_vis_528798fc-df74-cd2b"
+    ]
+   },
+   {
+    "slot": "528798fc-df74-cd2b",
+    "name": "M48 호텔C",
+    "cash": 3313,
+    "day": 33,
+    "walls": 64,
+    "inst": 6,
+    "zones": 4,
+    "counts": {
+     "15": 1
+    },
+    "keys": [
+     "ha_v4_slot_361d7b64-ed87-9535_A",
+     "ha_v4_slot_361d7b64-ed87-9535_B",
+     "ha_v4_slot_528798fc-df74-cd2b_A",
+     "ha_v4_slot_528798fc-df74-cd2b_B",
+     "ha_v4_slot_760261fd-01da-7f3c_A",
+     "ha_v4_slot_760261fd-01da-7f3c_B"
+    ],
+    "visKeys": [
+     "ha_m48_vis_361d7b64-ed87-9535",
+     "ha_m48_vis_528798fc-df74-cd2b"
+    ]
+   },
+   {
+    "slot": "760261fd-01da-7f3c",
+    "name": "나의 첫 호텔",
+    "cash": 1091,
+    "day": 11,
+    "walls": 64,
+    "inst": 6,
+    "zones": 4,
+    "counts": {},
+    "keys": [
+     "ha_v4_slot_361d7b64-ed87-9535_A",
+     "ha_v4_slot_361d7b64-ed87-9535_B",
+     "ha_v4_slot_528798fc-df74-cd2b_A",
+     "ha_v4_slot_528798fc-df74-cd2b_B",
+     "ha_v4_slot_760261fd-01da-7f3c_A",
+     "ha_v4_slot_760261fd-01da-7f3c_B"
+    ],
+    "visKeys": [
+     "ha_m48_vis_361d7b64-ed87-9535",
+     "ha_m48_vis_528798fc-df74-cd2b"
+    ]
+   },
+   {
+    "slot": "361d7b64-ed87-9535",
+    "name": "M48 호텔B",
+    "cash": 2202,
+    "day": 22,
+    "walls": 64,
+    "inst": 6,
+    "zones": 4,
+    "counts": {
+     "9": 2
+    },
+    "keys": [
+     "ha_v4_slot_361d7b64-ed87-9535_A",
+     "ha_v4_slot_361d7b64-ed87-9535_B",
+     "ha_v4_slot_528798fc-df74-cd2b_A",
+     "ha_v4_slot_528798fc-df74-cd2b_B",
+     "ha_v4_slot_760261fd-01da-7f3c_A",
+     "ha_v4_slot_760261fd-01da-7f3c_B"
+    ],
+    "visKeys": [
+     "ha_m48_vis_361d7b64-ed87-9535",
+     "ha_m48_vis_528798fc-df74-cd2b"
+    ]
+   }
+  ],
+  "after_reload": {
+   "slot": "361d7b64-ed87-9535",
+   "name": "M48 호텔B",
+   "cash": 2202,
+   "day": 22,
+   "walls": 64,
+   "inst": 6,
+   "zones": 4,
+   "counts": {
+    "9": 2
+   },
+   "keys": [
+    "ha_v4_slot_361d7b64-ed87-9535_A",
+    "ha_v4_slot_361d7b64-ed87-9535_B",
+    "ha_v4_slot_528798fc-df74-cd2b_A",
+    "ha_v4_slot_528798fc-df74-cd2b_B",
+    "ha_v4_slot_760261fd-01da-7f3c_A",
+    "ha_v4_slot_760261fd-01da-7f3c_B"
+   ],
+   "visKeys": [
+    "ha_m48_vis_361d7b64-ed87-9535",
+    "ha_m48_vis_528798fc-df74-cd2b"
+   ]
+  },
+  "buffers": {
+   "ha_v4_slot_760261fd-01da-7f3c_B": {
+    "cash": 1091,
+    "day": 11,
+    "m48": false
+   },
+   "ha_v4_slot_528798fc-df74-cd2b_A": {
+    "cash": 3313,
+    "day": 33,
+    "m48": false
+   },
+   "ha_v4_slot_760261fd-01da-7f3c_A": {
+    "cash": 1091,
+    "day": 11,
+    "m48": false
+   },
+   "ha_v4_slot_528798fc-df74-cd2b_B": {
+    "cash": 3313,
+    "day": 33,
+    "m48": false
+   },
+   "ha_v4_slot_361d7b64-ed87-9535_A": {
+    "cash": 2202,
+    "day": 22,
+    "m48": false
+   },
+   "ha_v4_slot_361d7b64-ed87-9535_B": {
+    "cash": 2202,
+    "day": 22,
+    "m48": false
+   }
+  },
+  "intro_after_reload": true
+ },
+ "C_quota": {
+  "mock_save": {
+   "r": false,
+   "threw": null,
+   "toast": "⚠️ 저장 공간이 부족해 저장되지 않았습니다",
+   "toastShow": true,
+   "cashMem": 777
+  },
+  "after_mock": {
+   "toast": "⚠️ 저장 공간이 부족해 저장되지 않았습니다",
+   "show": true,
+   "cashMem": 777,
+   "errs": 0,
+   "visUnderQuota": 1
+  },
+  "after_quota_reload": {
+   "slot": "361d7b64-ed87-9535",
+   "name": "M48 호텔B",
+   "cash": 2202,
+   "day": 22,
+   "walls": 64,
+   "inst": 6,
+   "zones": 4,
+   "counts": {
+    "9": 2,
+    "31": 1
+   },
+   "keys": [
+    "ha_v4_slot_361d7b64-ed87-9535_A",
+    "ha_v4_slot_361d7b64-ed87-9535_B",
+    "ha_v4_slot_528798fc-df74-cd2b_A",
+    "ha_v4_slot_528798fc-df74-cd2b_B",
+    "ha_v4_slot_760261fd-01da-7f3c_A",
+    "ha_v4_slot_760261fd-01da-7f3c_B"
+   ],
+   "visKeys": [
+    "ha_m48_vis_361d7b64-ed87-9535",
+    "ha_m48_vis_528798fc-df74-cd2b"
+   ]
+  },
+  "recover_save": {
+   "r": true,
+   "cash": 888
+  },
+  "after_recover_reload": {
+   "slot": "361d7b64-ed87-9535",
+   "name": "M48 호텔B",
+   "cash": 888,
+   "day": 44,
+   "walls": 64,
+   "inst": 6,
+   "zones": 4,
+   "counts": {
+    "9": 2,
+    "31": 1
+   },
+   "keys": [
+    "ha_v4_slot_361d7b64-ed87-9535_A",
+    "ha_v4_slot_361d7b64-ed87-9535_B",
+    "ha_v4_slot_528798fc-df74-cd2b_A",
+    "ha_v4_slot_528798fc-df74-cd2b_B",
+    "ha_v4_slot_760261fd-01da-7f3c_A",
+    "ha_v4_slot_760261fd-01da-7f3c_B"
+   ],
+   "visKeys": [
+    "ha_m48_vis_361d7b64-ed87-9535",
+    "ha_m48_vis_528798fc-df74-cd2b"
+   ]
+  }
+ },
+ "D_offline": {
+  "prepare": {
+   "cash0": 1000,
+   "pending": 2592,
+   "pendingCap": true,
+   "pendingElapsed": 28800000,
+   "calc8h": 2592
+  },
+  "claim1": {
+   "before": 1000,
+   "got": 2592,
+   "after": 3592,
+   "pending": 0,
+   "claimedTotal": 2592
+  },
+  "claim2": {
+   "got": 0,
+   "before": 3592,
+   "after": 3592
+  },
+  "after_reload": {
+   "pending": 0,
+   "claimedTotal": 2592,
+   "popup": false,
+   "cash": 3592
+  },
+  "slot_isolate": {
+   "idA": "361d7b64-ed87-9535",
+   "idB": "345a8613-2d3b-9138",
+   "recA": 2592,
+   "recB": {
+    "pending": 0,
+    "claimedTotal": 0
+   }
+  }
+ },
+ "errorsBCD": [],
+ "F2_small_screen": {
+  "built": {
+   "startPreset": null,
+   "ok": true,
+   "total": 824,
+   "rect": {
+    "x1": 6,
+    "y1": 4,
+    "x2": 8,
+    "y2": 6
+   },
+   "res": true,
+   "cash": 49176
+  },
+  "chars": {
+   "guests": 1,
+   "guestStates": [
+    "toFront"
+   ],
+   "staff": 3
+  },
+  "leg": {
+   "vp": [
+    384,
+    369
+   ],
+   "canvas": [
+    384,
+    232
+   ],
+   "guests": 1,
+   "staff": 3,
+   "modalAfterShot": false,
+   "diag": 0
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m48_play_384x369.png"
+ },
+ "errorsF2": [],
+ "F_screenshots": {
+  "canopy_compare": "/workspace/hotel-architect-project/screenshots/m48_canopy_compare.png",
+  "play_384x369": "/workspace/hotel-architect-project/screenshots/m48_play_384x369.png"
+ }
+}

@@ -1,0 +1,734 @@
+{
+ "A1_boot": {
+  "mode": "3d-iso",
+  "build": "M4.7",
+  "diagBuild": "M4.7",
+  "diagErrors": 0,
+  "api": true,
+  "apiKeys": [
+   "undoTimeoutMs",
+   "deleteInst",
+   "deleteTile",
+   "deleteZone",
+   "undo",
+   "refundOf",
+   "tileRefund",
+   "stats",
+   "last",
+   "undoState",
+   "undoBtn",
+   "selX",
+   "ctx",
+   "sel",
+   "sync",
+   "active",
+   "pushAdvanced"
+  ],
+  "end": {
+   "buildEnd": "M4.7"
+  },
+  "selXEl": true
+ },
+ "A2_select": {
+  "ctx": {
+   "hidden": false,
+   "text": "⬆️ 업그레이드 → 4★ 향기 디퓨저 컬렉션 차액 100원 🗑️ 삭제 +180원",
+   "del": "inst:i_15",
+   "delText": "🗑️ 삭제 +180원"
+  },
+  "selX": {
+   "hidden": false,
+   "x0": 212,
+   "y0": 337,
+   "x1": 244,
+   "y1": 369,
+   "w": 32,
+   "h": 32,
+   "uid": "i_15"
+  },
+  "near": {
+   "cx": 228,
+   "cy": 272,
+   "maxX": 225,
+   "minY": 272,
+   "dx": 3,
+   "dy": 0
+  },
+  "overlaps": []
+ },
+ "A3_delete_undo": {
+  "deleted": {
+   "instGone": true,
+   "n": 6,
+   "jobs": 0,
+   "cash": 3000,
+   "capex": 180,
+   "refunds": 180,
+   "toast": "🗑️ 대형화분 삭제 · +180원 환급↩ 되돌리기",
+   "undoBtn": {
+    "text": "↩ 되돌리기",
+    "w": 71,
+    "h": 28,
+    "x0": 238,
+    "y0": 88
+   },
+   "undoState": {
+    "kind": "delInst",
+    "dCash": 180,
+    "dCapex": 0,
+    "dRefunds": 180,
+    "tiles": 0,
+    "instAdded": 0,
+    "instRemoved": 1,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   },
+   "selX": {
+    "hidden": true,
+    "x0": 0,
+    "y0": 0,
+    "x1": 0,
+    "y1": 0,
+    "w": 0,
+    "h": 0,
+    "uid": "i_15"
+   },
+   "sel": null,
+   "last": {
+    "kind": "inst",
+    "uid": "i_15",
+    "itemId": "LOB06",
+    "name": "대형화분",
+    "x": 6,
+    "y": 12,
+    "refund": 180,
+    "via": "x",
+    "state": "ready"
+   }
+  },
+  "undone": {
+   "inst": {
+    "uid": "i_15",
+    "itemId": "LOB06",
+    "x": 6,
+    "y": 12,
+    "paidCost": 180,
+    "state": "ready"
+   },
+   "n": 7,
+   "cash": 2820,
+   "capex": 180,
+   "refunds": 0,
+   "toast": "↩ 되돌렸어요",
+   "last": {
+    "ok": true,
+    "kind": "delInst",
+    "dCash": 180,
+    "dCapex": 0,
+    "dRefunds": 180,
+    "tiles": 0,
+    "instAdded": 0,
+    "instRemoved": 1,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   },
+   "undoState": null
+  }
+ },
+ "A4_ctx_btn_expire": {
+  "deleted": {
+   "instGone": true,
+   "cash": 3000,
+   "refunds": 180,
+   "toast": "🗑️ 대형화분 삭제 · +180원 환급↩ 되돌리기",
+   "undoBtn": {
+    "text": "↩ 되돌리기",
+    "w": 71,
+    "h": 28,
+    "x0": 238,
+    "y0": 92
+   },
+   "undoState": {
+    "kind": "delInst",
+    "dCash": 180,
+    "dCapex": 0,
+    "dRefunds": 180,
+    "tiles": 0,
+    "instAdded": 0,
+    "instRemoved": 1,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   }
+  },
+  "expired": {
+   "undoBtn": null,
+   "undoState": null,
+   "show": false,
+   "toast": "🗑️ 대형화분 삭제 · +180원 환급",
+   "waited": 5657
+  }
+ },
+ "A5_starter_free": {
+  "select": {
+   "delTxt": "🗑️ 삭제",
+   "refund": 0,
+   "paidCost": 0,
+   "paidTxId": "tx_starter_g_6",
+   "cash": 3000,
+   "selX": {
+    "hidden": false,
+    "x0": 212,
+    "y0": 337,
+    "x1": 244,
+    "y1": 369,
+    "w": 32,
+    "h": 32,
+    "uid": "i_6"
+   },
+   "ctx": {
+    "hidden": false,
+    "text": "⬆️ 업그레이드 → 4★ 향기 디퓨저 컬렉션 차액 100원 🗑️ 삭제",
+    "del": "inst:i_6",
+    "delText": "🗑️ 삭제"
+   }
+  },
+  "deleted": {
+   "gone": true,
+   "cash": 3000,
+   "refunds": 0,
+   "toast": "🗑️ 대형화분 삭제 · 환급 0원↩ 되돌리기",
+   "undoState": {
+    "kind": "delInst",
+    "dCash": 0,
+    "dCapex": 0,
+    "dRefunds": 0,
+    "tiles": 0,
+    "instAdded": 0,
+    "instRemoved": 1,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   }
+  },
+  "undone": {
+   "back": true,
+   "cash": 3000
+  }
+ },
+ "A6_building_cancel": {
+  "place": {
+   "uid": "i_15",
+   "state": "pending_build",
+   "jobs": 1,
+   "cashDelta": -180,
+   "capexDelta": 180
+  },
+  "select": {
+   "sel": {
+    "kind": "inst",
+    "id": "i_15"
+   },
+   "ctx": {
+    "hidden": false,
+    "text": "⬆️ 업그레이드 → 4★ 향기 디퓨저 컬렉션 차액 100원 🗑️ 삭제 +180원",
+    "del": "inst:i_15",
+    "delText": "🗑️ 삭제 +180원"
+   },
+   "selX": {
+    "hidden": false,
+    "x0": 212,
+    "y0": 409,
+    "x1": 244,
+    "y1": 441,
+    "w": 32,
+    "h": 32,
+    "uid": "i_15"
+   }
+  },
+  "deleted": {
+   "gone": true,
+   "jobs": 0,
+   "cash": 3000,
+   "refunds": 180,
+   "toast": "🗑️ 대형화분 삭제 · +180원 환급↩ 되돌리기",
+   "undoState": {
+    "kind": "delInst",
+    "dCash": 180,
+    "dCapex": 0,
+    "dRefunds": 180,
+    "tiles": 0,
+    "instAdded": 0,
+    "instRemoved": 1,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   }
+  },
+  "undone": {
+   "back": true,
+   "state": "pending_build",
+   "jobs": [
+    "queued"
+   ],
+   "cash": 2820,
+   "refunds": 0
+  }
+ },
+ "A7_tile_zone": {
+  "wall_select": {
+   "sel": {
+    "kind": "tile",
+    "x": 5,
+    "y": 5
+   },
+   "ctx": {
+    "hidden": false,
+    "text": "🗑️ 철거 +20원 ↩ 취소",
+    "del": "tile:5,5",
+    "delText": "🗑️ 철거 +20원"
+   },
+   "selX": {
+    "hidden": true,
+    "x0": 0,
+    "y0": 0,
+    "x1": 0,
+    "y1": 0,
+    "w": 0,
+    "h": 0,
+    "uid": "i_15"
+   },
+   "cash": 4945
+  },
+  "cancel": {
+   "sel": null,
+   "ctx": {
+    "hidden": true,
+    "text": "",
+    "del": "",
+    "delText": ""
+   }
+  },
+  "wall_delete": {
+   "wall": false,
+   "cash": 4965,
+   "refunds": 20,
+   "toast": "🗑️ 벽 철거 · +20원 환급↩ 되돌리기",
+   "undoState": {
+    "kind": "delTile",
+    "dCash": 20,
+    "dCapex": 0,
+    "dRefunds": 20,
+    "tiles": 1,
+    "instAdded": 0,
+    "instRemoved": 0,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   },
+   "sel": null
+  },
+  "wall_undo": {
+   "wall": true,
+   "pw": true,
+   "cash": 4945,
+   "refunds": 0
+  },
+  "door_select": {
+   "sel": {
+    "kind": "tile",
+    "x": 6,
+    "y": 5
+   },
+   "ctx": {
+    "hidden": false,
+    "text": "🗑️ 철거 +35원 ↩ 취소",
+    "del": "tile:6,5",
+    "delText": "🗑️ 철거 +35원"
+   }
+  },
+  "door_delete": {
+   "door": false,
+   "cash": 4980,
+   "toast": "🗑️ 문 철거 · +35원 환급↩ 되돌리기"
+  },
+  "door_undo": {
+   "door": true,
+   "pd": true,
+   "cash": 4945
+  },
+  "zone_select": {
+   "sel": {
+    "kind": "zone",
+    "id": "z_1"
+   },
+   "ctx": {
+    "hidden": false,
+    "text": "🧱 벽+문 자동 완성 335원 🛋️ 방 가구 슬롯 🗑️ 철거 ↩ 취소",
+    "del": "zone:z_1",
+    "delText": "🗑️ 철거"
+   },
+   "zones": 1,
+   "zid": "z_1"
+  },
+  "zone_delete": {
+   "gone": true,
+   "zones": 0,
+   "toast": "🗑️ 객실 1 구역 삭제↩ 되돌리기",
+   "undoState": {
+    "kind": "delZone",
+    "dCash": 0,
+    "dCapex": 0,
+    "dRefunds": 0,
+    "tiles": 0,
+    "instAdded": 0,
+    "instRemoved": 0,
+    "zonesAdded": 0,
+    "zonesRemoved": 1
+   },
+   "sel": null
+  },
+  "zone_undo": {
+   "back": true,
+   "rect": [
+    10,
+    3,
+    12,
+    5
+   ],
+   "zones": 1
+  }
+ },
+ "A8_undo_toast": {
+  "wall_drag": {
+   "cash": 4940,
+   "walls": 3,
+   "toast": "🧱 벽 3칸 세움 · 60원↩ 되돌리기",
+   "undoBtn": {
+    "text": "↩ 되돌리기",
+    "w": 71,
+    "h": 28,
+    "x0": 212,
+    "y0": 111
+   },
+   "undoState": {
+    "kind": "paint",
+    "dCash": -60,
+    "dCapex": 60,
+    "dRefunds": 0,
+    "tiles": 3,
+    "instAdded": 0,
+    "instRemoved": 0,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   },
+   "last": {
+    "tool": "wall",
+    "kind": "paint",
+    "cells": 3,
+    "spent": 60,
+    "gained": 0,
+    "start": {
+     "x": 14,
+     "y": 8
+    },
+    "last": {
+     "x": 16,
+     "y": 8
+    }
+   }
+  },
+  "wall_undo": {
+   "cash": 5000,
+   "walls": 0,
+   "toast": "↩ 되돌렸어요"
+  },
+  "item_place": {
+   "cash": 2820,
+   "n": 7,
+   "toast": "🪴 대형화분 주문! · 180원↩ 되돌리기",
+   "undoBtn": {
+    "text": "↩ 되돌리기",
+    "w": 71,
+    "h": 28,
+    "x0": 224,
+    "y0": 92
+   },
+   "undoState": {
+    "kind": "place",
+    "dCash": -180,
+    "dCapex": 180,
+    "dRefunds": 0,
+    "tiles": 0,
+    "instAdded": 1,
+    "instRemoved": 0,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   }
+  },
+  "item_undo": {
+   "cash": 3000,
+   "n": 6,
+   "toast": "↩ 되돌렸어요"
+  }
+ },
+ "errorsA": [],
+ "errorsB": [],
+ "B_layout_meta": [
+  {
+   "state": "full:m44_easy_inst_selected",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 21,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "guidePill",
+    "ctxBar",
+    "m44SelX"
+   ],
+   "viewport": "full"
+  },
+  {
+   "state": "full:m44_easy_inst_panel_open",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 22,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "guidePill",
+    "ctxBar",
+    "m44SelX",
+    "inspectPanel"
+   ],
+   "viewport": "full"
+  },
+  {
+   "state": "full:m44_undo_toast",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 19,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "guidePill"
+   ],
+   "viewport": "full"
+  },
+  {
+   "state": "full:m44_tile_selected",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 31,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:roomTplBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "toast",
+    "ctxBar"
+   ],
+   "viewport": "full"
+  },
+  {
+   "state": "full:m44_zone_selected",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 33,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:roomTplBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "toast",
+    "ctxBar",
+    "alertStrip"
+   ],
+   "viewport": "full"
+  },
+  {
+   "state": "full:m44_free_inst_selected",
+   "vw": 384,
+   "vh": 824,
+   "ctrlCount": 33,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:roomTplBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "guidePill",
+    "ctxBar",
+    "m44SelX"
+   ],
+   "viewport": "full"
+  },
+  {
+   "viewport": "full",
+   "errors": 0
+  },
+  {
+   "state": "mini:m44_easy_inst_selected",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 19,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "ctxBar",
+    "m44SelX"
+   ],
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m44_easy_inst_panel_open",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 20,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "ctxBar",
+    "m44SelX",
+    "inspectPanel"
+   ],
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m44_undo_toast",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 19,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "guidePill"
+   ],
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m44_tile_selected",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 31,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:roomTplBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "toast",
+    "ctxBar"
+   ],
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m44_zone_selected",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 33,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:roomTplBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "toast",
+    "ctxBar",
+    "alertStrip"
+   ],
+   "viewport": "mini"
+  },
+  {
+   "state": "mini:m44_free_inst_selected",
+   "vw": 384,
+   "vh": 369,
+   "ctrlCount": 31,
+   "layers": [
+    "side:zoomInBtn",
+    "side:zoomOutBtn",
+    "side:centerBtn",
+    "side:roomTplBtn",
+    "side:m34HomeBtn",
+    "side:inspectToggle",
+    "ctxBar",
+    "m44SelX"
+   ],
+   "viewport": "mini"
+  },
+  {
+   "viewport": "mini",
+   "errors": 0
+  }
+ ],
+ "B_issues": [],
+ "C_saved_real": {
+  "keys": 42,
+  "kept": 41,
+  "appSaved": [
+   "ha_m40_off_31981d0f-3733-113a"
+  ],
+  "changed": [],
+  "total_chars": 143910,
+  "pickedInst": "i_41",
+  "select": {
+   "sel": {
+    "kind": "inst",
+    "id": "i_41"
+   },
+   "ctx": {
+    "hidden": false,
+    "text": "⬆️ 업그레이드 → 4★ 향기 디퓨저 컬렉션 차액 100원 🗑️ 삭제 +180원",
+    "del": "inst:i_41",
+    "delText": "🗑️ 삭제 +180원"
+   },
+   "delTxt": "🗑️ 삭제 +180원",
+   "upgradeTxt": "⬆️ 업그레이드 → 4★ 향기 디퓨저 컬렉션 차액 100원",
+   "refund": 180,
+   "selX": {
+    "hidden": false,
+    "x0": 212,
+    "y0": 337,
+    "x1": 244,
+    "y1": 369,
+    "w": 32,
+    "h": 32,
+    "uid": "i_41"
+   },
+   "guideShown": false
+  },
+  "overlaps": [],
+  "afterEnter": {
+   "zones": 5,
+   "instances": 10,
+   "staff": 3,
+   "easy": true,
+   "tool": "pan"
+  }
+ },
+ "errorsC": [],
+ "ok": true,
+ "all_errors": []
+}

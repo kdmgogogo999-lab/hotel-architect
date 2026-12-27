@@ -1,0 +1,583 @@
+{
+ "A_static": {
+  "build_tag": true,
+  "has_api": true,
+  "has_ops_card": true,
+  "has_finale_css": true,
+  "has_opening_css": true,
+  "svg_moods": true,
+  "webp_data_uris": 3,
+  "external_asset_refs": 0
+ },
+ "B_opening": {
+  "state": {
+   "shown": 3,
+   "complete": true,
+   "typing": false,
+   "vis": true
+  },
+  "geom": {
+   "vw": 384,
+   "vh": 824,
+   "docSW": 384,
+   "card": {
+    "x0": 24,
+    "y0": 227.75,
+    "x1": 360,
+    "y1": 596.25,
+    "w": 336,
+    "h": 368.5
+   },
+   "cardSW": 332,
+   "cardCW": 332,
+   "cardSH": 365,
+   "cardCH": 365,
+   "portrait": {
+    "x0": 136,
+    "y0": 261.75,
+    "x1": 248,
+    "y1": 373.75,
+    "w": 112,
+    "h": 112
+   },
+   "dialog": {
+    "x0": 43,
+    "y0": 406.75,
+    "x1": 341,
+    "y1": 495.25,
+    "w": 298,
+    "h": 88.5
+   },
+   "dots": {
+    "x0": 41,
+    "y0": 502.25,
+    "x1": 343,
+    "y1": 508.25,
+    "w": 302,
+    "h": 6
+   },
+   "start": {
+    "x0": 41,
+    "y0": 517.25,
+    "x1": 267,
+    "y1": 563.25,
+    "w": 226,
+    "h": 46
+   },
+   "skip": {
+    "x0": 273,
+    "y0": 517.25,
+    "x1": 343,
+    "y1": 563.25,
+    "w": 70,
+    "h": 46
+   },
+   "ribbon": {
+    "x0": 110.59375,
+    "y0": 228.75,
+    "x1": 273.40625,
+    "y1": 256.75,
+    "w": 162.8125,
+    "h": 28
+   },
+   "hitStart": true,
+   "hitSkip": true,
+   "lines": [
+    {
+     "text": "안녕하세요, 여기 몽실 지배인이에요, 사장님!",
+     "cls": "m49-line is-on",
+     "op": "1"
+    },
+    {
+     "text": "지금부터 이 작은 고시원은 사장님의 호텔이에요.",
+     "cls": "m49-line is-on",
+     "op": "1"
+    },
+    {
+     "text": "포근하고 반짝이는 최고의 호텔로 만들어 볼까요?",
+     "cls": "m49-line is-on is-cur",
+     "op": "1"
+    }
+   ],
+   "mood": "celebrate"
+  },
+  "imm": {
+   "r": "complete",
+   "typing": false,
+   "shown": 1,
+   "t0": "안녕하세요, 여기 몽실 지배인이에요, 사장님!",
+   "mood": null
+  }
+ },
+ "C_step_episode": {
+  "text": "첫 단골손님이 오늘 밤 방을 꼭 예약하고 싶대요!\n객실 세트부터 차근차근 지어 손님을 맞이해요.",
+  "tip": "💡 [2x]를 누르면 손님이 더 빨리 와요!",
+  "mood": "welcome",
+  "sel": ".spd-btn[data-spd=\"2\"]"
+ },
+ "C_e2e_full": {
+  "clicked": [
+   ".spd-btn[data-spd=\"2\"]",
+   ".spd-btn[data-spd=\"3\"]",
+   "#m40Easy [data-m40=\"room\"]",
+   "#m43BuildBtn",
+   "#m40Easy [data-m40=\"cor\"]",
+   "#m40Easy [data-m40=\"fac\"]",
+   "#modalBody [data-m40zone=\"restaurant\"]",
+   "#m43BuildBtn",
+   "#m40Easy [data-m40=\"up\"]",
+   "#m46ActBtn"
+  ],
+  "step_log": [
+   {
+    "step": 1,
+    "key": "welcome",
+    "sel": ".spd-btn[data-spd=\"2\"]",
+    "head": "1/5",
+    "text": "첫 단골손님이 오늘 밤 방을 꼭 예약하고 싶대요!\n객실 세트부터 차근차근 지어 손님을 맞이해요.",
+    "tip": "💡 [2x]를 누르면 손님이 더 빨리 와요!",
+    "mood": "welcome",
+    "moodSvg": "welcome"
+   },
+   {
+    "step": 1,
+    "key": "welcome",
+    "sel": ".spd-btn[data-spd=\"3\"]",
+    "head": "1/5",
+    "text": "첫 단골손님이 오늘 밤 방을 꼭 예약하고 싶대요!\n객실 세트부터 차근차근 지어 손님을 맞이해요.",
+    "tip": "💡 [3x]로 조금 더 빨리 볼까요?",
+    "mood": "welcome",
+    "moodSvg": "welcome"
+   },
+   {
+    "step": 1,
+    "key": "welcome",
+    "sel": null,
+    "head": "1/5",
+    "text": "첫 단골손님이 오늘 밤 방을 꼭 예약하고 싶대요!\n객실 세트부터 차근차근 지어 손님을 맞이해요.",
+    "tip": "💡 첫 손님이 로비로 오고 있어요.",
+    "mood": "welcome",
+    "moodSvg": "welcome"
+   },
+   {
+    "step": 2,
+    "key": "room",
+    "sel": "#m40Easy [data-m40=\"room\"]",
+    "head": "2/5",
+    "text": "손님이 조금 더 예쁘고 포근한 방을 원하신대요.\n파스텔 소품으로 방 분위기를 살짝 바꿔 볼까요?",
+    "tip": "👉 [＋ 방 붙이기]를 누르면 객실 3×3이 한 번에 지어져요.",
+    "mood": "surprise",
+    "moodSvg": "surprise"
+   },
+   {
+    "step": 2,
+    "key": "room",
+    "sel": "#m43BuildBtn",
+    "head": "2/5",
+    "text": "손님이 조금 더 예쁘고 포근한 방을 원하신대요.\n파스텔 소품으로 방 분위기를 살짝 바꿔 볼까요?",
+    "tip": "👉 [✅ 여기에 짓기]를 누르면 객실 완성! 다른 빈 칸을 탭하면 자리를 옮겨요.",
+    "mood": "surprise",
+    "moodSvg": "surprise"
+   },
+   {
+    "step": 3,
+    "key": "corridor",
+    "sel": "#m40Easy [data-m40=\"cor\"]",
+    "head": "3/5",
+    "text": "예약이 늘어나 로비가 북적북적해지고 있어요.\n복도를 넓혀 손님들이 편하게 오가게 해 주세요.",
+    "tip": "👉 [＋ 복도 확장]으로 복도를 5칸 늘려요.",
+    "mood": "welcome",
+    "moodSvg": "welcome"
+   },
+   {
+    "step": 4,
+    "key": "restaurant",
+    "sel": "#m40Easy [data-m40=\"fac\"]",
+    "head": "4/5",
+    "text": "조식 냄새를 맡은 손님들이 배고파하고 있어요.\n레스토랑을 지어 달콤한 디저트도 준비해 볼까요?",
+    "tip": "👉 [✨ 새 시설]을 눌러 레스토랑을 골라요.",
+    "mood": "surprise",
+    "moodSvg": "surprise"
+   },
+   {
+    "step": 4,
+    "key": "restaurant",
+    "sel": "#modalBody [data-m40zone=\"restaurant\"]",
+    "head": "4/5",
+    "text": "조식 냄새를 맡은 손님들이 배고파하고 있어요.\n레스토랑을 지어 달콤한 디저트도 준비해 볼까요?",
+    "tip": "👉 [🍽️ 레스토랑]의 [🛠️ 짓기]를 눌러요.",
+    "mood": "surprise",
+    "moodSvg": "surprise"
+   },
+   {
+    "step": 4,
+    "key": "restaurant",
+    "sel": "#m43BuildBtn",
+    "head": "4/5",
+    "text": "조식 냄새를 맡은 손님들이 배고파하고 있어요.\n레스토랑을 지어 달콤한 디저트도 준비해 볼까요?",
+    "tip": "👉 [✅ 여기에 짓기]로 식당 완성! [↻ 회전]도 돼요.",
+    "mood": "surprise",
+    "moodSvg": "surprise"
+   },
+   {
+    "step": 5,
+    "key": "upgrade",
+    "sel": "#m40Easy [data-m40=\"up\"]",
+    "head": "5/5",
+    "text": "첫날밤, 호텔 창마다 따뜻한 불빛이 반짝이고 있어요.\n사장님 덕분에 작은 고시원이 멋진 호텔이 됐어요.",
+    "tip": "👉 [⬆ 객실 업그레이드]를 누르면 원목 침대로 변해요.",
+    "mood": "celebrate",
+    "moodSvg": "celebrate"
+   }
+  ],
+  "reactions": [
+   {
+    "step": 1,
+    "emoji": "🛏️",
+    "who": "손님",
+    "reaction": "와, 침대가 구름처럼 포근하고 예뻐 보여요!",
+    "cheer": "첫 객실 완성! 사장님의 다정한 손길이 빛나네요.",
+    "at": 1798349093142
+   },
+   {
+    "step": 2,
+    "emoji": "📸",
+    "who": "손님",
+    "reaction": "사진 찍고 싶을 만큼 아기자기하고 예뻐요!",
+    "cheer": "업그레이드 성공! 방이 한층 더 사랑스러워졌어요.",
+    "at": 1798349093645
+   },
+   {
+    "step": 3,
+    "emoji": "🧳",
+    "who": "직원",
+    "reaction": "이제 짐을 들고 지나가기 훨씬 편해졌어요!",
+    "cheer": "복도 확장 완료! 호텔다운 여유와 품격이 생겼어요.",
+    "at": 1798349094108
+   },
+   {
+    "step": 4,
+    "emoji": "🥐",
+    "who": "요리사",
+    "reaction": "갓 구운 빵 냄새가 복도까지 솔솔 나요!",
+    "cheer": "레스토랑 완성! 맛있고 달콤한 행복이 가득해요.",
+    "at": 1798349095113
+   },
+   {
+    "step": 5,
+    "emoji": "🌙",
+    "who": "손님",
+    "reaction": "오늘 밤은 꿈속처럼 포근하게 잘 것 같아요!",
+    "cheer": "1층 완성 축하해요! 최고의 시작이에요, 사장님.",
+    "at": 1798349095587,
+    "finale": true
+   }
+  ],
+  "finale": {
+   "head": "🎉 1층 완성!",
+   "text": "오늘 밤은 꿈속처럼 포근하게 잘 것 같아요!\n1층 완성 축하해요! 최고의 시작이에요, 사장님.",
+   "bubble": {
+    "x0": 32,
+    "y0": 309,
+    "x1": 352,
+    "y1": 462.75,
+    "w": 320,
+    "h": 153.75
+   },
+   "rect": {
+    "x0": 260.9375,
+    "y0": 411.75,
+    "x1": 337,
+    "y1": 449.75,
+    "w": 76.0625,
+    "h": 38
+   }
+  },
+  "finish": {
+   "tutDone": true,
+   "st": {
+    "skipped": false,
+    "folded": false,
+    "upgraded": true,
+    "serverGift": true,
+    "done": true,
+    "celebrated": true,
+    "firstSale": true
+   },
+   "gs": {
+    "active": false,
+    "mode": null
+   }
+  }
+ },
+ "D_replay": {
+  "card": {
+   "found": true,
+   "txt": "🌸 스토리 튜토리얼 다시 보기"
+  },
+  "imm": {
+   "r": "complete",
+   "typing": false,
+   "shown": 1,
+   "t0": "안녕하세요, 여기 몽실 지배인이에요, 사장님!",
+   "mode": "replay",
+   "vis": true
+  },
+  "first": {
+   "mode": "replay",
+   "head": "다시보기 1/5",
+   "text": "첫 단골손님이 오늘 밤 방을 꼭 예약하고 싶대요!",
+   "active": true,
+   "replay": true,
+   "act": "다음 ▶",
+   "mood": "welcome"
+  },
+  "heads": [
+   {
+    "head": "다시보기 2/5",
+    "text": "손님이 조금 더 예쁘고 포근한 방을 원하신대요."
+   },
+   {
+    "head": "다시보기 3/5",
+    "text": "예약이 늘어나 로비가 북적북적해지고 있어요."
+   },
+   {
+    "head": "다시보기 4/5",
+    "text": "조식 냄새를 맡은 손님들이 배고파하고 있어요."
+   },
+   {
+    "head": "다시보기 5/5",
+    "text": "첫날밤, 호텔 창마다 따뜻한 불빛이 반짝이고 있어요."
+   },
+   "end"
+  ]
+ },
+ "F_no_popup_existing": {
+  "reload_continue": {
+   "vis": false,
+   "intro": false,
+   "cash": 4321,
+   "slot": "5af26c8c-7b7d-4947",
+   "zones": 6,
+   "tut": true
+  },
+  "old_save": {
+   "vis": false,
+   "intro": false,
+   "m49": {},
+   "opened": null
+  }
+ },
+ "F_new_hotel_opening": {
+  "opening": {
+   "visible": true,
+   "mode": "new",
+   "shown": 1,
+   "line": 0,
+   "typing": false,
+   "total": 3,
+   "complete": false,
+   "lines": [
+    "안녕하세요, 여기 몽실 지배인이에요, 사장님!",
+    "지금부터 이 작은 고시원은 사장님의 호텔이에요.",
+    "포근하고 반짝이는 최고의 호텔로 만들어 볼까요?"
+   ],
+   "opened": false
+  },
+  "snapHasM49": true
+ },
+ "errorsBCDF": [],
+ "G_mini": {
+  "opening": {
+   "vw": 384,
+   "vh": 369,
+   "docSW": 384,
+   "card": {
+    "x0": 24,
+    "y0": 56,
+    "x1": 360,
+    "y1": 313,
+    "w": 336,
+    "h": 257
+   },
+   "cardSW": 332,
+   "cardCW": 332,
+   "cardSH": 253,
+   "cardCH": 253,
+   "portrait": {
+    "x0": 160,
+    "y0": 84,
+    "x1": 224,
+    "y1": 148,
+    "w": 64,
+    "h": 64
+   },
+   "dialog": {
+    "x0": 39,
+    "y0": 173,
+    "x1": 345,
+    "y1": 235,
+    "w": 306,
+    "h": 62
+   },
+   "dots": {
+    "x0": 37,
+    "y0": 239,
+    "x1": 347,
+    "y1": 245,
+    "w": 310,
+    "h": 6
+   },
+   "start": {
+    "x0": 37,
+    "y0": 250,
+    "x1": 286,
+    "y1": 288,
+    "w": 249,
+    "h": 38
+   },
+   "skip": {
+    "x0": 291,
+    "y0": 250,
+    "x1": 347,
+    "y1": 288,
+    "w": 56,
+    "h": 38
+   },
+   "ribbon": {
+    "x0": 126.09375,
+    "y0": 57,
+    "x1": 257.90625,
+    "y1": 78,
+    "w": 131.8125,
+    "h": 21
+   },
+   "hitStart": true,
+   "hitSkip": true,
+   "lines": [
+    {
+     "text": "",
+     "cls": "m49-line is-on is-cur is-typing",
+     "op": "1"
+    },
+    {
+     "text": "",
+     "cls": "m49-line",
+     "op": "0"
+    },
+    {
+     "text": "",
+     "cls": "m49-line",
+     "op": "0"
+    }
+   ],
+   "mood": "welcome"
+  },
+  "opening_state": {
+   "shown": 3,
+   "complete": true,
+   "typing": false,
+   "t2": "포근하고 반짝이는 최고의 호텔로 만들어 볼까요?"
+  },
+  "step1": {
+   "text": "첫 단골손님이 오늘 밤 방을 꼭 예약하고 싶대요!\n객실 세트부터 차근차근 지어 손님을 맞이해요.",
+   "tip": "💡 [2x]를 누르면 손님이 더 빨리 와요!",
+   "bubble": {
+    "x0": 2,
+    "y0": 121,
+    "x1": 294,
+    "y1": 238.328125,
+    "w": 292,
+    "h": 117.328125
+   },
+   "here": {
+    "x0": 51,
+    "y0": 13.867647171020508,
+    "x1": 102.84375,
+    "y1": 32.867645263671875,
+    "w": 51.84375,
+    "h": 18.999998092651367
+   }
+  },
+  "reaction": {
+   "x0": 8,
+   "y0": 69,
+   "x1": 294,
+   "y1": 122.8125,
+   "w": 286,
+   "h": 53.8125,
+   "text": "📸 손님 사진 찍고 싶을 만큼 아기자기하고 예뻐요! 몽실 업그레이드 성공! 방이 한층 더 사랑스러워졌어요.",
+   "topbar": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 384,
+    "y1": 63
+   },
+   "dock": {
+    "x0": 0,
+    "y0": 295.046875,
+    "x1": 384,
+    "y1": 369
+   },
+   "side": {
+    "x0": 340,
+    "y0": 67,
+    "x1": 370,
+    "y1": 245
+   }
+  },
+  "finale": {
+   "bubble": {
+    "x0": 32,
+    "y0": 92,
+    "x1": 352,
+    "y1": 224.875,
+    "w": 320,
+    "h": 132.875
+   },
+   "text": "오늘 밤은 꿈속처럼 포근하게 잘 것 같아요!\n1층 완성 축하해요! 최고의 시작이에요, 사장님.",
+   "conf": {
+    "hidden": false,
+    "n": 14,
+    "rect": {
+     "x0": 34,
+     "y0": 94,
+     "x1": 350,
+     "y1": 222.875
+    }
+   },
+   "rect": {
+    "x0": 264.1875,
+    "y0": 179.875,
+    "x1": 337,
+    "y1": 211.875,
+    "w": 72.8125,
+    "h": 32
+   }
+  }
+ },
+ "errorsG": [],
+ "E_skip": {
+  "vis": false,
+  "st": {
+   "opened": true,
+   "openedAt": 1798349116956,
+   "openedCount": 1,
+   "lastResult": "skip",
+   "skippedOpen": true
+  },
+  "gs": {
+   "active": true,
+   "step": 1,
+   "skipped": false
+  }
+ },
+ "errorsE": [],
+ "screenshots": {
+  "opening": "/workspace/hotel-architect-project/screenshots/m49_opening_mongsil.png",
+  "step_episode": "/workspace/hotel-architect-project/screenshots/m49_step_episode.png",
+  "finale": "/workspace/hotel-architect-project/screenshots/m49_finale_card.png",
+  "mini_reaction": "/workspace/hotel-architect-project/screenshots/m49_mini_reaction_384x369.png",
+  "mini_finale": "/workspace/hotel-architect-project/screenshots/m49_finale_384x369.png"
+ }
+}

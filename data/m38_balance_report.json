@@ -1,0 +1,410 @@
+{
+ "tuning": {
+  "wagesBefore": {
+   "reception": 60,
+   "cleaner": 50,
+   "builder": 55,
+   "repair": 60,
+   "server": 50
+  },
+  "wagesAfter": {
+   "reception": 25,
+   "cleaner": 20,
+   "builder": 22,
+   "repair": 25,
+   "server": 22
+  },
+  "roomNightBaseBefore": [
+   22,
+   39,
+   70,
+   125,
+   225
+  ],
+  "roomNightBaseAfter": [
+   26,
+   42,
+   75,
+   130,
+   230
+  ],
+  "beforeFixBaseline": {
+   "note": "M3.7 빌드 · 같은 방식(고점유 k=1, 자연 유입) 30게임일 측정값 — 보정 전에는 고점유에서도 매일 적자",
+   "avgOcc": 0.781,
+   "revTotal": 3173,
+   "wagesTotal": 4959,
+   "maintTotal": 261,
+   "netTotal": -2047,
+   "cashStart": 3000,
+   "cashEnd": 947,
+   "checkins": 134
+  },
+  "m39ScenarioRecal": {
+   "note": "M3.9 스타터 변경(중앙 복도) 후 같은 픽스처로 재측정 — 시나리오 스로틀 k · 목표 점유율 재보정 (경제 수치는 불변)",
+   "kmul": {
+    "low": 6,
+    "mid": 4.5,
+    "high": 1.25
+   },
+   "targetOcc": {
+    "low": 0.2,
+    "mid": 0.3,
+    "high": 0.75
+   },
+   "fixtureNote": "정적 시나리오(수리공 없음)에서 3% 침대 고장이 방을 영구 무효화해 점유율이 왜곡되는 것을 막기 위해, 픽스처가 고장 침대를 즉시 더러움→청소로 복구한다"
+  }
+ },
+ "scenarios": {
+  "low": {
+   "label": "저점유 20%",
+   "targetOcc": 0.2,
+   "spawnThrottle": 6,
+   "speeds": {
+    "1x": {
+     "kmul": 6,
+     "tpf": 1,
+     "ticks": 72000,
+     "spawns": 67,
+     "day": 31,
+     "cash0": 3000,
+     "cash1": 2573,
+     "minCash": 2573,
+     "maxCash": 3086,
+     "checkins": 67,
+     "reviews": 66,
+     "goals": 0,
+     "staff": 3,
+     "avgOcc": 0.232,
+     "occSamples": 14400,
+     "revTotal": 1943,
+     "wagesTotal": 2100,
+     "maintTotal": 270,
+     "powerTotal": 0,
+     "netTotal": -427,
+     "worstDayNet": -21,
+     "bestDayNet": 7,
+     "negDays": 23,
+     "worstDayRev": 58,
+     "maxDayRev": 86,
+     "deficitStreak": 2,
+     "finite": true,
+     "expOk": true,
+     "repStars": 3.57,
+     "fixtureRepairs": 2,
+     "saveVerify": {
+      "buf": "B",
+      "bufOk": {
+       "A": true,
+       "B": true
+      },
+      "summary": {
+       "day": 31,
+       "cash": 2573
+      },
+      "staffN": 3,
+      "snapCash": 2573,
+      "snapDay": 31
+     },
+     "elapsedMs": 90,
+     "wallSec": 0.11
+    },
+    "3x": {
+     "kmul": 6,
+     "tpf": 3,
+     "ticks": 72000,
+     "spawns": 67,
+     "day": 31,
+     "cash0": 3000,
+     "cash1": 2573,
+     "minCash": 2573,
+     "maxCash": 3086,
+     "checkins": 67,
+     "reviews": 66,
+     "goals": 0,
+     "staff": 3,
+     "avgOcc": 0.232,
+     "occSamples": 14400,
+     "revTotal": 1943,
+     "wagesTotal": 2100,
+     "maintTotal": 270,
+     "powerTotal": 0,
+     "netTotal": -427,
+     "worstDayNet": -21,
+     "bestDayNet": 7,
+     "negDays": 23,
+     "worstDayRev": 58,
+     "maxDayRev": 86,
+     "deficitStreak": 2,
+     "finite": true,
+     "expOk": true,
+     "repStars": 3.57,
+     "fixtureRepairs": 2,
+     "saveVerify": {
+      "buf": "B",
+      "bufOk": {
+       "A": true,
+       "B": true
+      },
+      "summary": {
+       "day": 31,
+       "cash": 2573
+      },
+      "staffN": 3,
+      "snapCash": 2573,
+      "snapDay": 31
+     },
+     "elapsedMs": 71,
+     "wallSec": 0.1
+    }
+   },
+   "speedDiff": {
+    "cash": 0,
+    "rev": 0,
+    "net": 0,
+    "checkins": 0
+   },
+   "wageToRev": 1.081
+  },
+  "mid": {
+   "label": "중점유 30%",
+   "targetOcc": 0.3,
+   "spawnThrottle": 4.5,
+   "speeds": {
+    "1x": {
+     "kmul": 4.5,
+     "tpf": 1,
+     "ticks": 72000,
+     "spawns": 89,
+     "day": 31,
+     "cash0": 3000,
+     "cash1": 3210,
+     "minCash": 3000,
+     "maxCash": 3289,
+     "checkins": 89,
+     "reviews": 88,
+     "goals": 0,
+     "staff": 3,
+     "avgOcc": 0.308,
+     "occSamples": 14400,
+     "revTotal": 2580,
+     "wagesTotal": 2100,
+     "maintTotal": 270,
+     "powerTotal": 0,
+     "netTotal": 210,
+     "worstDayNet": -20,
+     "bestDayNet": 8,
+     "negDays": 1,
+     "worstDayRev": 59,
+     "maxDayRev": 87,
+     "deficitStreak": 0,
+     "finite": true,
+     "expOk": true,
+     "repStars": 3.57,
+     "fixtureRepairs": 3,
+     "saveVerify": {
+      "buf": "B",
+      "bufOk": {
+       "A": true,
+       "B": true
+      },
+      "summary": {
+       "day": 31,
+       "cash": 3210
+      },
+      "staffN": 3,
+      "snapCash": 3210,
+      "snapDay": 31
+     },
+     "elapsedMs": 74,
+     "wallSec": 0.1
+    },
+    "3x": {
+     "kmul": 4.5,
+     "tpf": 3,
+     "ticks": 72000,
+     "spawns": 89,
+     "day": 31,
+     "cash0": 3000,
+     "cash1": 3210,
+     "minCash": 3000,
+     "maxCash": 3289,
+     "checkins": 89,
+     "reviews": 88,
+     "goals": 0,
+     "staff": 3,
+     "avgOcc": 0.308,
+     "occSamples": 14400,
+     "revTotal": 2580,
+     "wagesTotal": 2100,
+     "maintTotal": 270,
+     "powerTotal": 0,
+     "netTotal": 210,
+     "worstDayNet": -20,
+     "bestDayNet": 8,
+     "negDays": 1,
+     "worstDayRev": 59,
+     "maxDayRev": 87,
+     "deficitStreak": 0,
+     "finite": true,
+     "expOk": true,
+     "repStars": 3.57,
+     "fixtureRepairs": 3,
+     "saveVerify": {
+      "buf": "B",
+      "bufOk": {
+       "A": true,
+       "B": true
+      },
+      "summary": {
+       "day": 31,
+       "cash": 3210
+      },
+      "staffN": 3,
+      "snapCash": 3210,
+      "snapDay": 31
+     },
+     "elapsedMs": 67,
+     "wallSec": 0.1
+    }
+   },
+   "speedDiff": {
+    "cash": 0,
+    "rev": 0,
+    "net": 0,
+    "checkins": 0
+   },
+   "wageToRev": 0.814
+  },
+  "high": {
+   "label": "고점유 75%",
+   "targetOcc": 0.75,
+   "spawnThrottle": 1.25,
+   "speeds": {
+    "1x": {
+     "kmul": 1.25,
+     "tpf": 1,
+     "ticks": 72000,
+     "spawns": 320,
+     "day": 31,
+     "cash0": 3000,
+     "cash1": 6834,
+     "minCash": 3000,
+     "maxCash": 6913,
+     "checkins": 214,
+     "reviews": 212,
+     "goals": 0,
+     "staff": 3,
+     "avgOcc": 0.732,
+     "occSamples": 14400,
+     "revTotal": 6204,
+     "wagesTotal": 2100,
+     "maintTotal": 270,
+     "powerTotal": 0,
+     "netTotal": 3834,
+     "worstDayNet": 95,
+     "bestDayNet": 153,
+     "negDays": 0,
+     "worstDayRev": 174,
+     "maxDayRev": 232,
+     "deficitStreak": 0,
+     "finite": true,
+     "expOk": true,
+     "repStars": 3.57,
+     "fixtureRepairs": 6,
+     "saveVerify": {
+      "buf": "B",
+      "bufOk": {
+       "A": true,
+       "B": true
+      },
+      "summary": {
+       "day": 31,
+       "cash": 6834
+      },
+      "staffN": 3,
+      "snapCash": 6834,
+      "snapDay": 31
+     },
+     "elapsedMs": 140,
+     "wallSec": 0.17
+    },
+    "3x": {
+     "kmul": 1.25,
+     "tpf": 3,
+     "ticks": 72000,
+     "spawns": 320,
+     "day": 31,
+     "cash0": 3000,
+     "cash1": 6834,
+     "minCash": 3000,
+     "maxCash": 6913,
+     "checkins": 214,
+     "reviews": 212,
+     "goals": 0,
+     "staff": 3,
+     "avgOcc": 0.732,
+     "occSamples": 14400,
+     "revTotal": 6204,
+     "wagesTotal": 2100,
+     "maintTotal": 270,
+     "powerTotal": 0,
+     "netTotal": 3834,
+     "worstDayNet": 95,
+     "bestDayNet": 153,
+     "negDays": 0,
+     "worstDayRev": 174,
+     "maxDayRev": 232,
+     "deficitStreak": 0,
+     "finite": true,
+     "expOk": true,
+     "repStars": 3.57,
+     "fixtureRepairs": 6,
+     "saveVerify": {
+      "buf": "B",
+      "bufOk": {
+       "A": true,
+       "B": true
+      },
+      "summary": {
+       "day": 31,
+       "cash": 6834
+      },
+      "staffN": 3,
+      "snapCash": 6834,
+      "snapDay": 31
+     },
+     "elapsedMs": 121,
+     "wallSec": 0.22
+    }
+   },
+   "speedDiff": {
+    "cash": 0,
+    "rev": 0,
+    "net": 0,
+    "checkins": 0
+   },
+   "wageToRev": 0.338
+  }
+ },
+ "slotIsolation": {
+  "sideSlotCash": 7777,
+  "sideSummary": {
+   "day": 1,
+   "cash": 7777
+  },
+  "reloadMatch": {
+   "day": 31,
+   "cash": 6834,
+   "checkins": 214,
+   "active": "나의 첫 호텔"
+  }
+ },
+ "deficitWarning": {
+  "lowScenarioDeficitStreak": 2,
+  "mid": 0,
+  "high": 0,
+  "rule": "history 마지막 3일 연속 net<0 → 일일 정산 모달에 운영비 역전 경고 + rollDay 뒤 2.3초 토스트"
+ },
+ "errors": [],
+ "ok": true
+}

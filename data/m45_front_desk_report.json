@@ -1,0 +1,646 @@
+{
+ "A1_boot": {
+  "mode": "3d-iso",
+  "build": "M4.7",
+  "diagBuild": "M4.7",
+  "diagErrors": 0,
+  "api": true,
+  "apiKeys": [
+   "frontVec",
+   "deskCandidates",
+   "deskPlan",
+   "reindex",
+   "reception",
+   "tickInfo",
+   "bgm",
+   "bgmMuteSync",
+   "bgmStart"
+  ],
+  "end": {
+   "buildEnd": "M4.7"
+  },
+  "bgmEl": {
+   "exists": true,
+   "loopAttr": true,
+   "loopProp": true,
+   "hasControls": false,
+   "vol": 0.32
+  },
+  "bgm": {
+   "exists": true,
+   "loop": true,
+   "paused": false,
+   "volume": 0.32,
+   "muted": false,
+   "started": true,
+   "unlocked": true,
+   "src": "127.0.0.1:33901/hotel_lobby_bgm_loop.mp3",
+   "readyState": 4
+  }
+ },
+ "A2_starter": {
+  "rec": [
+   {
+    "id": "s_11",
+    "name": "시온",
+    "x": 8,
+    "y": 12,
+    "target": [
+     8,
+     12
+    ],
+    "facing": [
+     0,
+     1
+    ],
+    "atDesk": true,
+    "pathLen": 0
+   }
+  ],
+  "plan": {
+   "uid": "i_5",
+   "front": [
+    0,
+    1
+   ],
+   "spots": [
+    [
+     8,
+     12
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     7,
+     11
+    ]
+   ]
+  },
+  "desk": [
+   8,
+   11,
+   0
+  ],
+  "staff0": [
+   8,
+   12
+  ],
+  "others": [
+   [
+    "cleaner",
+    7,
+    13
+   ],
+   [
+    "builder",
+    7,
+    13
+   ]
+  ]
+ },
+ "A3_walk": {
+  "start": [
+   7,
+   13
+  ],
+  "mid": {
+   "rec": [
+    {
+     "id": "s_11",
+     "name": "시온",
+     "x": 8,
+     "y": 12.87,
+     "target": [
+      8,
+      12
+     ],
+     "facing": [
+      0,
+      1
+     ],
+     "atDesk": false,
+     "pathLen": 1
+    }
+   ],
+   "dirs": [
+    {
+     "id": "s_11",
+     "dir": 3,
+     "tile": [
+      8,
+      12.87
+     ],
+     "moving": true
+    },
+    {
+     "id": "s_12",
+     "dir": 1,
+     "tile": [
+      7,
+      13
+     ],
+     "moving": false
+    },
+    {
+     "id": "s_13",
+     "dir": 1,
+     "tile": [
+      7,
+      13
+     ],
+     "moving": false
+    }
+   ]
+  },
+  "end": {
+   "rec": [
+    {
+     "id": "s_11",
+     "name": "시온",
+     "x": 8,
+     "y": 12,
+     "target": [
+      8,
+      12
+     ],
+     "facing": [
+      0,
+      1
+     ],
+     "atDesk": true,
+     "pathLen": 0
+    }
+   ],
+   "dirs": [
+    {
+     "id": "s_11",
+     "dir": 0,
+     "tile": [
+      8,
+      12
+     ],
+     "moving": false
+    },
+    {
+     "id": "s_12",
+     "dir": 1,
+     "tile": [
+      7,
+      13
+     ],
+     "moving": false
+    },
+    {
+     "id": "s_13",
+     "dir": 1,
+     "tile": [
+      7,
+      13
+     ],
+     "moving": false
+    }
+   ]
+  }
+ },
+ "A4_behind": {
+  "rot0": {
+   "rec": [
+    {
+     "id": "s_11",
+     "name": "시온",
+     "x": 8,
+     "y": 11,
+     "target": [
+      8,
+      11
+     ],
+     "facing": [
+      0,
+      1
+     ],
+     "atDesk": true,
+     "pathLen": 0
+    }
+   ],
+   "plan": {
+    "front": [
+     0,
+     1
+    ],
+    "spots": [
+     [
+      8,
+      11
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      7,
+      12
+     ]
+    ]
+   },
+   "dirs": [
+    {
+     "id": "s_11",
+     "dir": 0,
+     "tile": [
+      8,
+      11
+     ]
+    },
+    {
+     "id": "s_12",
+     "dir": 1,
+     "tile": [
+      7,
+      13
+     ]
+    },
+    {
+     "id": "s_13",
+     "dir": 1,
+     "tile": [
+      7,
+      13
+     ]
+    }
+   ]
+  },
+  "rot1": {
+   "rec": [
+    {
+     "id": "s_11",
+     "name": "시온",
+     "x": 7,
+     "y": 11,
+     "target": [
+      7,
+      11
+     ],
+     "facing": [
+      -1,
+      0
+     ],
+     "atDesk": true,
+     "pathLen": 0
+    }
+   ],
+   "plan": {
+    "front": [
+     -1,
+     0
+    ],
+    "spots": [
+     [
+      7,
+      11
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      6,
+      13
+     ]
+    ]
+   }
+  }
+ },
+ "A5_level": {
+  "maxLevel": 99,
+  "xpPer": 40,
+  "lv9": 9,
+  "lv10": 10,
+  "gain1": 9,
+  "statsAfter1": {
+   "cook": 29,
+   "kind": 68,
+   "clean": 29,
+   "repair": 29,
+   "manage": 29
+  },
+  "applied1": 10,
+  "gain2": 0,
+  "statsAfter2": {
+   "cook": 29,
+   "kind": 68,
+   "clean": 29,
+   "repair": 29,
+   "manage": 29
+  },
+  "lv11": 11,
+  "applied11": 11,
+  "stats11": {
+   "cook": 31,
+   "kind": 52,
+   "clean": 31,
+   "repair": 31,
+   "manage": 31
+  },
+  "toast11": "⬆️ 프런트 Lv.11 달성! 스탯 ↑ · \"오늘은 손님 이름을 더 많이 외웠어요!\"",
+  "lvCap": 99
+ },
+ "A6_bgm": {
+  "now": {
+   "exists": true,
+   "loop": true,
+   "paused": false,
+   "volume": 0.32,
+   "muted": false,
+   "started": true,
+   "unlocked": true,
+   "src": "127.0.0.1:33901/hotel_lobby_bgm_loop.mp3",
+   "readyState": 4
+  },
+  "muted": {
+   "exists": true,
+   "loop": true,
+   "paused": true,
+   "volume": 0.32,
+   "muted": true,
+   "started": true,
+   "unlocked": true,
+   "src": "127.0.0.1:33901/hotel_lobby_bgm_loop.mp3",
+   "readyState": 4
+  },
+  "unmuted": {
+   "exists": true,
+   "loop": true,
+   "paused": false,
+   "volume": 0.32,
+   "muted": false,
+   "started": true,
+   "unlocked": true,
+   "src": "127.0.0.1:33901/hotel_lobby_bgm_loop.mp3",
+   "readyState": 4
+  },
+  "hidden": {
+   "exists": true,
+   "loop": true,
+   "paused": true,
+   "volume": 0.32,
+   "muted": false,
+   "started": true,
+   "unlocked": true,
+   "src": "127.0.0.1:33901/hotel_lobby_bgm_loop.mp3",
+   "readyState": 4
+  },
+  "visible": {
+   "exists": true,
+   "loop": true,
+   "paused": false,
+   "volume": 0.32,
+   "muted": false,
+   "started": true,
+   "unlocked": true,
+   "src": "127.0.0.1:33901/hotel_lobby_bgm_loop.mp3",
+   "readyState": 4
+  }
+ },
+ "errorsA": [],
+ "B_saved_real": {
+  "keys": 45,
+  "kept": 44,
+  "appSaved": [
+   "ha_m40_off_f292290f-af56-3685"
+  ],
+  "changed": [],
+  "total_chars": 193745,
+  "staff": [
+   {
+    "id": "s_11",
+    "role": "reception",
+    "x": 8,
+    "y": 12,
+    "xp": 768,
+    "lv": 20,
+    "applied": 20,
+    "stats": {
+     "cook": 41,
+     "kind": 95,
+     "clean": 46,
+     "repair": 35,
+     "manage": 56
+    }
+   },
+   {
+    "id": "s_12",
+    "role": "cleaner",
+    "x": 6,
+    "y": 6,
+    "xp": 288,
+    "lv": 8,
+    "applied": 8,
+    "stats": {
+     "cook": 21,
+     "kind": 35,
+     "clean": 79,
+     "repair": 25,
+     "manage": 22
+    }
+   },
+   {
+    "id": "s_13",
+    "role": "builder",
+    "x": 7,
+    "y": 13,
+    "xp": 36,
+    "lv": 1,
+    "applied": 1,
+    "stats": {
+     "cook": 13,
+     "kind": 21,
+     "clean": 31,
+     "repair": 50,
+     "manage": 19
+    }
+   },
+   {
+    "id": "s_115",
+    "role": "reception",
+    "x": 9,
+    "y": 12,
+    "xp": 0,
+    "lv": 1,
+    "applied": 1,
+    "stats": {
+     "cook": 25,
+     "kind": 67,
+     "clean": 30,
+     "repair": 24,
+     "manage": 39
+    }
+   }
+  ],
+  "rec": [
+   {
+    "id": "s_11",
+    "name": "시온",
+    "x": 8,
+    "y": 12,
+    "target": [
+     8,
+     12
+    ],
+    "facing": [
+     0,
+     1
+    ],
+    "atDesk": true,
+    "pathLen": 0
+   },
+   {
+    "id": "s_115",
+    "name": "은결",
+    "x": 9,
+    "y": 12,
+    "target": [
+     9,
+     12
+    ],
+    "facing": [
+     0,
+     1
+    ],
+    "atDesk": true,
+    "pathLen": 0
+   }
+  ],
+  "afterEnter": {
+   "rec": [
+    {
+     "id": "s_11",
+     "name": "시온",
+     "x": 8,
+     "y": 12,
+     "target": [
+      8,
+      12
+     ],
+     "facing": [
+      0,
+      1
+     ],
+     "atDesk": true,
+     "pathLen": 0
+    },
+    {
+     "id": "s_115",
+     "name": "은결",
+     "x": 9,
+     "y": 12,
+     "target": [
+      9,
+      12
+     ],
+     "facing": [
+      0,
+      1
+     ],
+     "atDesk": true,
+     "pathLen": 0
+    }
+   ],
+   "dirs": [
+    {
+     "id": "s_11",
+     "dir": 0,
+     "tile": [
+      8,
+      12
+     ],
+     "key": "staff:reception:0:0"
+    },
+    {
+     "id": "s_12",
+     "dir": 1,
+     "tile": [
+      6,
+      6
+     ],
+     "key": "staff:cleaner:0:1"
+    },
+    {
+     "id": "s_13",
+     "dir": 1,
+     "tile": [
+      7,
+      13
+     ],
+     "key": "staff:builder:0:1"
+    },
+    {
+     "id": "s_115",
+     "dir": 0,
+     "tile": [
+      9,
+      12
+     ],
+     "key": "staff:reception:0:0"
+    }
+   ]
+  },
+  "reload": [
+   {
+    "id": "s_11",
+    "lv": 20,
+    "applied": 20,
+    "stats": {
+     "cook": 41,
+     "kind": 95,
+     "clean": 46,
+     "repair": 35,
+     "manage": 56
+    }
+   },
+   {
+    "id": "s_12",
+    "lv": 8,
+    "applied": 8,
+    "stats": {
+     "cook": 21,
+     "kind": 35,
+     "clean": 79,
+     "repair": 25,
+     "manage": 22
+    }
+   },
+   {
+    "id": "s_13",
+    "lv": 1,
+    "applied": 1,
+    "stats": {
+     "cook": 13,
+     "kind": 21,
+     "clean": 31,
+     "repair": 50,
+     "manage": 19
+    }
+   },
+   {
+    "id": "s_115",
+    "lv": 1,
+    "applied": 1,
+    "stats": {
+     "cook": 25,
+     "kind": 67,
+     "clean": 30,
+     "repair": 24,
+     "manage": 39
+    }
+   }
+  ]
+ },
+ "errorsB": [],
+ "ok": true
+}

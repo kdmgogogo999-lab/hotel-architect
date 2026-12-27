@@ -1,0 +1,200 @@
+{
+ "cycles1000": {
+  "elapsedSec": 0.19,
+  "cash0": 200000,
+  "cash1": 200000,
+  "diff": 0,
+  "itemCycles": 500,
+  "wallCycles": 500,
+  "fails": 0,
+  "capexDelta": 100000,
+  "refundDelta": 100000,
+  "revSame": true,
+  "rev": {
+   "room": 0,
+   "restaurant": 0,
+   "bar": 0,
+   "spa": 0,
+   "gym": 0,
+   "other": 0
+  },
+  "leftoverJobs": 0,
+  "leftoverInst": 6,
+  "log": [
+   {
+    "at": 200,
+    "cash": 200000,
+    "capex": 20000,
+    "refunds": 20000
+   },
+   {
+    "at": 400,
+    "cash": 200000,
+    "capex": 40000,
+    "refunds": 40000
+   },
+   {
+    "at": 600,
+    "cash": 200000,
+    "capex": 60000,
+    "refunds": 60000
+   },
+   {
+    "at": 800,
+    "cash": 200000,
+    "capex": 80000,
+    "refunds": 80000
+   },
+   {
+    "at": 1000,
+    "cash": 200000,
+    "capex": 100000,
+    "refunds": 100000
+   }
+  ]
+ },
+ "slots": {
+  "alive0Count": 1,
+  "A": {
+   "id": "21c8402a-7faa-62a0",
+   "name": "나의 첫 호텔"
+  },
+  "B": {
+   "id": "7e1dcefc-ab7b-b276",
+   "name": "스트레스 B",
+   "nameKey": "스트레스 b",
+   "createdAt": 1798356664380,
+   "updatedAt": 1798356664408,
+   "deletedAt": null,
+   "buf": "A",
+   "revision": 5,
+   "summary": {
+    "day": 1,
+    "cash": 2222
+   }
+  },
+  "C": {
+   "id": "197b9519-c12c-3acb",
+   "name": "스트레스 C",
+   "nameKey": "스트레스 c",
+   "createdAt": 1798356664386,
+   "updatedAt": 1798356664410,
+   "deletedAt": null,
+   "buf": "A",
+   "revision": 5,
+   "summary": {
+    "day": 1,
+    "cash": 3333
+   }
+  },
+  "rA1": {
+   "id": "21c8402a-7faa-62a0",
+   "name": "나의 첫 호텔",
+   "cash": 1111,
+   "staff": 3,
+   "zones": 4,
+   "inst": 6,
+   "day": 1
+  },
+  "rB1": {
+   "id": "7e1dcefc-ab7b-b276",
+   "name": "스트레스 B",
+   "cash": 2222,
+   "staff": 3,
+   "zones": 4,
+   "inst": 6,
+   "day": 1
+  },
+  "rC1": {
+   "id": "197b9519-c12c-3acb",
+   "name": "스트레스 C",
+   "cash": 3333,
+   "staff": 3,
+   "zones": 4,
+   "inst": 6,
+   "day": 1
+  },
+  "rA2": {
+   "id": "21c8402a-7faa-62a0",
+   "name": "나의 첫 호텔",
+   "cash": 1111,
+   "staff": 3,
+   "zones": 4,
+   "inst": 6,
+   "day": 1
+  },
+  "deleted": [
+   {
+    "name": "스트레스 B",
+    "daysLeft": 7,
+    "id": "7e1dcefc-ab7b-b276"
+   }
+  ],
+  "restored": true,
+  "rB2": {
+   "id": "7e1dcefc-ab7b-b276",
+   "name": "스트레스 B",
+   "cash": 2222,
+   "staff": 3,
+   "zones": 4,
+   "inst": 6,
+   "day": 1
+  },
+  "rC2": {
+   "id": "197b9519-c12c-3acb",
+   "name": "스트레스 C",
+   "cash": 3333,
+   "staff": 3,
+   "zones": 4,
+   "inst": 6,
+   "day": 1
+  },
+  "rA3": {
+   "id": "21c8402a-7faa-62a0",
+   "name": "나의 첫 호텔",
+   "cash": 1111,
+   "staff": 3,
+   "zones": 4,
+   "inst": 6,
+   "day": 1
+  },
+  "aliveNow": [
+   "나의 첫 호텔",
+   "스트레스 B",
+   "스트레스 C"
+  ],
+  "idxSlots": [
+   {
+    "name": "나의 첫 호텔",
+    "deleted": false
+   },
+   {
+    "name": "스트레스 B",
+    "deleted": false
+   },
+   {
+    "name": "스트레스 C",
+    "deleted": false
+   }
+  ],
+  "slotKeys": {
+   "A": true,
+   "B": true,
+   "C": true
+  }
+ },
+ "overlap384": {
+  "pairOverlaps": 0,
+  "outOfSafe": 0,
+  "obstacleHits": 0,
+  "maxBubbles": 1,
+  "overlapsFlag": 0,
+  "maxDrops": 0,
+  "frames": 28,
+  "labelsMax": 2,
+  "bubbleFrames": 10,
+  "toastFrames": 10
+ },
+ "errors": [],
+ "ok": true
+}

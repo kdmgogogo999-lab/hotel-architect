@@ -1,0 +1,116 @@
+{
+  "intro": {
+    "title": "몽글몽글 호텔 아키텍트",
+    "copyright": "© 2026 DM소프트 · K.D.M",
+    "slots": 1,
+    "mode": "3d-iso",
+    "build": "M3.4"
+  },
+  "monthly": {
+    "monthKey": "2026-12",
+    "item": "크리스마스 트리 벽난로",
+    "ledger": {
+      "2026-12": "mon_12"
+    },
+    "dupBlocked": true
+  },
+  "slots": {
+    "A": {
+      "name": "달빛 호텔",
+      "cash": 1111,
+      "day": 3
+    },
+    "B": {
+      "name": "햇살 호텔",
+      "cash": 2222,
+      "day": 7
+    },
+    "reloadIndependent": true,
+    "monthlyUnlock": true
+  },
+  "refund": {
+    "cycles": 30,
+    "noDrift": true,
+    "fullRefund": true,
+    "starterZero": {
+      "r": 0,
+      "delta": 0,
+      "paidCost": 0
+    },
+    "label": "🔨 철거 100% 환급"
+  },
+  "easyBuild": {
+    "template": "3x3 room created & valid",
+    "templateSpent": 437,
+    "autoWall": {
+      "cost": 335,
+      "walls": 15,
+      "newDoor": true
+    }
+  },
+  "upgrade": {
+    "fromTier": 1,
+    "toTier": 2,
+    "diffPaid": 30,
+    "costBasis": 50
+  },
+  "staff": {
+    "roles": [
+      "reception",
+      "cleaner",
+      "builder",
+      "repair",
+      "server"
+    ],
+    "stats": 5,
+    "nickLabel": "청소 · 미소",
+    "reward": {
+      "cash": 50,
+      "xpUp": true
+    },
+    "owner": true,
+    "roleChange": "reception",
+    "fired": true
+  },
+  "anim": {
+    "staffGaugeJobs": {
+      "clean": 3,
+      "front": 2
+    },
+    "guestGauges": {
+      "checkin": 2,
+      "inRoom": 3
+    },
+    "thoughts": [
+      "휴대폰 배터리가 버텨줄 텐데."
+    ],
+    "roomBadges": [
+      "🧹 청소 중"
+    ],
+    "waitClean": true,
+    "slowCleanReview": true,
+    "fps": 53
+  },
+  "migration": {
+    "legacyDone": true,
+    "legacyKeys": [
+      "ha_m1_save",
+      "ha_m1_saveA",
+      "ha_m1_saveB",
+      "ha_m3_guide",
+      "ha_v1_money"
+    ],
+    "restored": {
+      "cash": 7800,
+      "day": 5
+    },
+    "failKeepsDoneFalse": true,
+    "saveFailToast": "⚠️ 저장 공간이 부족해 저장되지 않았습니다"
+  },
+  "errors": {
+    "console": 0,
+    "diag": 0,
+    "fps": 53
+  },
+  "result": "ALL PASS"
+}

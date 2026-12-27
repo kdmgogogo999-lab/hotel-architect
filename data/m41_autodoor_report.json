@@ -1,0 +1,560 @@
+{
+ "A1_boot": {
+  "mode": "3d-iso",
+  "build": "M4.4",
+  "diagBuild": "M4.4",
+  "api": true,
+  "apiKeys": [
+   "zoneInfo",
+   "evalWall",
+   "pickWall",
+   "scan",
+   "snap",
+   "bootSnapshot",
+   "stats",
+   "lastToast",
+   "resetToast",
+   "toastCooldownMs",
+   "snapRadius"
+  ],
+  "cooldown": 3000,
+  "easy": true
+ },
+ "A2_zone_paint": {
+  "z": {
+   "id": "z_14",
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  "doors": [
+   "3,7",
+   "7,7",
+   "11,7",
+   "7,10",
+   "7,14"
+  ],
+  "d": 5,
+  "door77": true,
+  "pd77": true,
+  "pw77": false,
+  "wall77": false,
+  "cashDelta": -35,
+  "capexDelta": 35,
+  "refundDelta": 0,
+  "stDelta": 1,
+  "last": [
+   {
+    "zoneId": "z_14",
+    "zoneName": "객실 3",
+    "zoneType": "room",
+    "x": 7,
+    "y": 7,
+    "refund": 0,
+    "cost": 35,
+    "tier": 0
+   }
+  ],
+  "seen": {
+   "closed": true,
+   "doors": 1,
+   "walls": 11,
+   "open": 0,
+   "seenClosed": true
+  },
+  "toastNow": "🏨 몽글몽글 호텔에 오신 걸 환영해요!"
+ },
+ "A3_wall_close": {
+  "okLast": true,
+  "door155": true,
+  "wall155": false,
+  "pd155": true,
+  "pw155": false,
+  "doors": [
+   "15,5",
+   "3,7",
+   "11,7",
+   "7,10",
+   "7,14"
+  ],
+  "cashDelta": -255,
+  "capexDelta": 275,
+  "refundDelta": 20,
+  "autoDelta": 1,
+  "last": [
+   {
+    "zoneId": "z_14",
+    "zoneName": "객실 3",
+    "zoneType": "room",
+    "x": 15,
+    "y": 5,
+    "refund": 20,
+    "cost": 15,
+    "tier": 3
+   }
+  ],
+  "zone": {
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  }
+ },
+ "A4_priority": {
+  "z": {
+   "id": "z_14",
+   "st": "valid",
+   "rc": []
+  },
+  "open0": 6,
+  "closed0": false,
+  "evC": {
+   "tier": 0,
+   "score": 207.5
+  },
+  "evL": {
+   "tier": 1,
+   "score": 10000201.5
+  },
+  "door1210": true,
+  "wall1210": false,
+  "door1012": false,
+  "wall1012": true,
+  "doors": [
+   "3,7",
+   "11,7",
+   "7,10",
+   "12,10",
+   "7,14"
+  ]
+ },
+ "A5_blocked": {
+  "bed": {
+   "x": 15,
+   "y": 3,
+   "cells": [
+    "15,3",
+    "15,4"
+   ],
+   "st": "pending_build"
+  },
+  "evBlocked": null,
+  "evNext": {
+   "tier": 3,
+   "x": 16,
+   "y": 5
+  },
+  "pickBefore": null,
+  "door165": true,
+  "wall155": true,
+  "door155": false,
+  "doors": [
+   "16,5",
+   "3,7",
+   "11,7",
+   "7,10",
+   "7,14"
+  ],
+  "last": [
+   {
+    "zoneId": "z_14",
+    "zoneName": "객실 3",
+    "zoneType": "room",
+    "x": 16,
+    "y": 5,
+    "refund": 20,
+    "cost": 15,
+    "tier": 3
+   }
+  ]
+ },
+ "A6_dedupe": {
+  "scan1": 0,
+  "d1": 5,
+  "d2": 5,
+  "autoDelta": 0,
+  "zid": "z_14"
+ },
+ "A6b_reclose": {
+  "d1": true,
+  "rm": true,
+  "afterOpen": {
+   "closed": false,
+   "doors": 0,
+   "seenClosed": false
+  },
+  "door77again": true,
+  "pd": true,
+  "cashDelta": -35,
+  "capexDelta": 55,
+  "refundDelta": 20
+ },
+ "A7_autowall": {
+  "zoneAutoWall": {
+   "d": 1,
+   "doorAt": [
+    7,
+    7
+   ],
+   "walls": 15,
+   "cashDelta": -335,
+   "capexDelta": 355,
+   "refundDelta": 20,
+   "quoteChanges": 0,
+   "last": [
+    {
+     "zoneId": "z_1",
+     "zoneName": "객실 1",
+     "zoneType": "room",
+     "x": 7,
+     "y": 7,
+     "refund": 20,
+     "cost": 15,
+     "tier": 3
+    }
+   ],
+   "z": {
+    "st": "invalid",
+    "rc": [
+     "missing_furniture"
+    ]
+   }
+  },
+  "touchQuote": {
+   "ok": true,
+   "d": 1,
+   "doorAt": [
+    7,
+    7
+   ],
+   "scan": 0,
+   "autoDelta": 0,
+   "cash": 4665
+  }
+ },
+ "A8_toast": {
+  "part1": {
+   "t1": 1,
+   "t2": 1,
+   "door2": true
+  },
+  "part2": {
+   "t3": 1,
+   "last": {
+    "msg": "🚪 문이 알맞은 자리에 자동으로 달렸어요!",
+    "at": 1798291415204
+   }
+  }
+ },
+ "A9_snap_ui": {
+  "door67": true,
+  "pd67": true,
+  "door65": false,
+  "doors": [
+   "3,7",
+   "6,7",
+   "7,7",
+   "11,7",
+   "7,10",
+   "7,14"
+  ],
+  "cash": 4863,
+  "snap": {
+   "x": 6,
+   "y": 7,
+   "zoneId": "z_14",
+   "zoneName": "객실 3",
+   "dist": 2,
+   "refund": 0,
+   "cost": 35,
+   "tier": 0
+  },
+  "toast": "🚪 가구에 막힌 자리 대신 옆 벽에 문을 달았어요!↩ 되돌리기",
+  "st": {
+   "scans": 68,
+   "autoDoors": 11,
+   "snapDoors": 1,
+   "skippedBlocked": 0,
+   "skippedCash": 0,
+   "toasts": 9,
+   "doorRefunds": 100
+  },
+  "tool": "door",
+  "zst": "invalid"
+ },
+ "A9_snap_api": {
+  "blockedWall": {
+   "ok": true,
+   "door67": true,
+   "wall55": true,
+   "door55": false,
+   "snap": {
+    "x": 6,
+    "y": 7,
+    "zoneId": "z_14",
+    "zoneName": "객실 3",
+    "dist": 3,
+    "refund": 0,
+    "cost": 35,
+    "tier": 0
+   }
+  },
+  "unblocked": {
+   "ok": true,
+   "door83": true,
+   "snapDelta": 0
+  }
+ },
+ "A10_refund": {
+  "c0": 5000,
+  "cEnd": 5000,
+  "mid": {
+   "cash": 4745,
+   "capex": 275,
+   "refunds": 20,
+   "door": true
+  },
+  "dres": true,
+  "capexDelta": 275,
+  "refundDelta": 275,
+  "w0": 63,
+  "wallsLeft": 63,
+  "doorsLeft": 4,
+  "zone": {
+   "st": "invalid",
+   "rc": [
+    "no_door",
+    "missing_furniture"
+   ]
+  }
+ },
+ "A11_all_types": [
+  {
+   "t": "room",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  {
+   "t": "lobby",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  {
+   "t": "corridor",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "valid",
+   "rc": []
+  },
+  {
+   "t": "restaurant",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  {
+   "t": "bar",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  {
+   "t": "spa",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  {
+   "t": "gym",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  {
+   "t": "pool",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  {
+   "t": "dance",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "invalid",
+   "rc": [
+    "missing_furniture"
+   ]
+  },
+  {
+   "t": "backoffice",
+   "before": 0,
+   "doors": 1,
+   "at": [
+    7,
+    7
+   ],
+   "st": "valid",
+   "rc": []
+  }
+ ],
+ "errors390": [],
+ "A12_user_saved": {
+  "keys": 36,
+  "kept": 35,
+  "appSaved": [
+   "ha_m40_off_36760ea3-032f-b3e4"
+  ],
+  "changed": [],
+  "cash_at_intro": 902,
+  "cash_saved": 874,
+  "zones": [
+   {
+    "t": "lobby",
+    "r": [
+     6,
+     11,
+     9,
+     13
+    ],
+    "st": "valid",
+    "rc": []
+   },
+   {
+    "t": "corridor",
+    "r": [
+     2,
+     8,
+     12,
+     9
+    ],
+    "st": "valid",
+    "rc": []
+   },
+   {
+    "t": "room",
+    "r": [
+     2,
+     4,
+     4,
+     6
+    ],
+    "st": "valid",
+    "rc": []
+   },
+   {
+    "t": "room",
+    "r": [
+     10,
+     4,
+     12,
+     6
+    ],
+    "st": "invalid",
+    "rc": [
+     "missing_furniture"
+    ]
+   },
+   {
+    "t": "room",
+    "r": [
+     6,
+     4,
+     8,
+     6
+    ],
+    "st": "valid",
+    "rc": []
+   }
+  ],
+  "doors": 12,
+  "scan": 0,
+  "tilesSame": true,
+  "capex": 2183,
+  "md5_slotA": "b5eb92b2f1ac1f4acc8772536b6f907d",
+  "afterEnter": {
+   "zones": 5,
+   "instances": 7,
+   "staff": 3,
+   "doors": [
+    "7,0",
+    "8,0",
+    "7,1",
+    "8,1",
+    "7,2",
+    "8,2",
+    "8,3",
+    "3,7",
+    "7,7",
+    "11,7",
+    "7,10",
+    "7,14"
+   ],
+   "scan": 0,
+   "autoDelta": 0,
+   "capex": 2183,
+   "intro": false
+  }
+ },
+ "errors_saved": [],
+ "ok": true
+}

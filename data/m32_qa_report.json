@@ -1,0 +1,202 @@
+{
+  "start": {
+    "zones": [
+      {
+        "name": "로비 1",
+        "type": "lobby",
+        "status": "valid",
+        "grade": 2,
+        "reason": []
+      },
+      {
+        "name": "고시원 1",
+        "type": "room",
+        "status": "valid",
+        "grade": 1,
+        "reason": []
+      },
+      {
+        "name": "고시원 2",
+        "type": "room",
+        "status": "valid",
+        "grade": 1,
+        "reason": []
+      }
+    ],
+    "staff": [
+      "reception",
+      "cleaner",
+      "builder"
+    ],
+    "cash": 3000,
+    "inst": [
+      "LOB01",
+      "LOB06",
+      "bed_001",
+      "room_009",
+      "bed_001",
+      "room_009"
+    ],
+    "badge": "M3.3 · 3D ISO",
+    "ppu": 26.3,
+    "fps": 60
+  },
+  "labels_390": {
+    "count": 4,
+    "clamped": 0,
+    "widths": [
+      55.5,
+      78.7,
+      78.7,
+      30.0
+    ]
+  },
+  "first_checkin": {
+    "game_time": 6.1,
+    "checkins": 1,
+    "revenue": 23,
+    "cash": 3023,
+    "guest_state": "toRoom"
+  },
+  "pulse2": {
+    "pulseRoom": true,
+    "rec": {
+      "x1": 6,
+      "y1": 7,
+      "x2": 8,
+      "y2": 9,
+      "door": {
+        "x": 7,
+        "y": 10
+      }
+    },
+    "label": "🟩 여기에 고시원 방을 그려요"
+  },
+  "labels_360": {
+    "count": 5,
+    "clamped": 1,
+    "inside": true
+  },
+  "tutorial_flow": [
+    {
+      "after_zone": "2/5 · 🧱 빛나는 자리에 벽 두르기",
+      "pulseWall": 11
+    },
+    {
+      "walls_added": 11,
+      "door_cell": {
+        "x": 7,
+        "y": 10
+      }
+    },
+    {
+      "after_door": "3/5 · 🛌 원목 침대 이상 놓기"
+    },
+    {
+      "wood_bed_built": true,
+      "goal_modal": "🎉 목표 달성!",
+      "room3_grade": 1
+    },
+    {
+      "prop": "LOB06"
+    },
+    {
+      "final_toast": "🎉 작은 고시원이 어엿한 미니 호텔로 컸어요!",
+      "staff": [
+        "reception",
+        "cleaner",
+        "builder",
+        "repair"
+      ]
+    }
+  ],
+  "empty_reset": {
+    "after_reset": {
+      "zones": 0,
+      "inst": 0,
+      "staff": 0,
+      "cash": 7062,
+      "startMode": "empty",
+      "tutDone": true,
+      "guide": "1/7 · 🟩 로비 자리 정하기",
+      "guideShow": true,
+      "pulse": {
+        "rec": {
+          "x1": 6,
+          "y1": 7,
+          "x2": 8,
+          "y2": 9,
+          "door": {
+            "x": 7,
+            "y": 10
+          }
+        },
+        "pulseRoom": false,
+        "pulseWall": null,
+        "pulseDoor": false,
+        "doorCell": null
+      }
+    },
+    "after_reload": {
+      "zones": 0,
+      "inst": 0,
+      "staff": 0,
+      "startMode": "empty",
+      "mode": "3d-iso",
+      "build": "M3.3"
+    }
+  },
+  "goshiwon_reset": {
+    "after_reset": {
+      "zones": 3,
+      "inst": 6,
+      "staff": [
+        "reception",
+        "cleaner",
+        "builder"
+      ],
+      "cash": 3000,
+      "startMode": "goshiwon",
+      "tutDone": false,
+      "guide": "1/5 · 🧳 첫 손님 맞이 — 체크인을 지켜봐요",
+      "guideShow": true,
+      "step": {
+        "n": 1,
+        "msg": "1/5 · 🧳 첫 손님 맞이 — 체크인을 지켜봐요",
+        "btn": "입구 보기",
+        "act": "entry"
+      }
+    },
+    "skip_persisted": true,
+    "reset_shows_again": true
+  },
+  "legacy_migration": {
+    "zones": 3,
+    "staff": 3,
+    "cash": 3000,
+    "startMode": "goshiwon",
+    "tutDone": false,
+    "guide": "1/5 · 🧳 첫 손님 맞이 — 체크인을 지켜봐요",
+    "snapMode": "goshiwon"
+  },
+  "play_shot": {
+    "guests": [
+      {
+        "state": "toRoom",
+        "bubble": "💳 고시원 1 1★",
+        "paid": 23
+      }
+    ],
+    "checkins": 1,
+    "rev": 23,
+    "cash": 3023,
+    "ppu": 26.3,
+    "hour": 9.69,
+    "guide": "1/5 · 🧳 첫 손님 맞이 — 체크인을 지켜봐요"
+  },
+  "perf": {
+    "fps": 50,
+    "frameCount": 432,
+    "console_errors": 0
+  }
+}

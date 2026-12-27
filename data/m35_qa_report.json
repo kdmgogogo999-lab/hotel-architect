@@ -1,0 +1,176 @@
+{
+  "boot": {
+    "mode": "3d-iso",
+    "build": "M3.7",
+    "imgLoaded": 7,
+    "imgFailed": 0,
+    "atlases": 7,
+    "frames": 1665
+  },
+  "badgeHidden": {
+    "display": "none",
+    "vis": "visible",
+    "w": 0,
+    "h": 0,
+    "txt": "M3.7 · 3D ISO"
+  },
+  "trash": {
+    "deletedShown": [
+      "🏩 버릴 호텔 | 1일차 · 3,000원 · 7일 남음 · 복구 가능 | ♻️ 복구"
+    ],
+    "restored": [
+      "나의 첫 호텔",
+      "버릴 호텔"
+    ],
+    "purgedAfter8d": 1
+  },
+  "diagViaOps": {
+    "card": "ℹ️ 버전 · 진단 정보 M3.7",
+    "title": "M3.7 진단 정보"
+  },
+  "arch": {
+    "title": "🚪 입구 아치 · 호텔 대시보드",
+    "text": "🚶 오늘 입장 손님 | 0명 | 💰 오늘 매출 | 0원 | 🏨 1일차 · 지금 호텔 안 | 0명 · ★★★ | 호텔 이름 변경 | 이름 저장 |  | 입구 아치를 탭하면 언제든 이 대시보드가 열려요.",
+    "renamedTo": "아치 호텔"
+  },
+  "goalCard": {
+    "tutorial": {
+      "show": true,
+      "display": "flex",
+      "label": "🎯 다음 목표",
+      "txt": "1/5 · 🧳 첫 손님 맞이 — 체크인을 지켜봐요",
+      "btn": "입구 보기",
+      "visiblePills": 1
+    },
+    "normal": {
+      "show": true,
+      "txt": "🎯 객실 3실 완성 2/3",
+      "btn": "목표 보기",
+      "n": "goal0:객실 3실 완성:2/3",
+      "visiblePills": 1
+    },
+    "normalTap": {
+      "toast": "🎯 객실 3실 완성 2/3",
+      "mode": "build",
+      "tool": "pan",
+      "modal": true
+    }
+  },
+  "bedChain": {
+    "chain": [
+      {
+        "id": "bed_001",
+        "tier": 1
+      },
+      {
+        "id": "bed_007",
+        "tier": 2
+      },
+      {
+        "id": "bed_014",
+        "tier": 3
+      },
+      {
+        "id": "bed_021",
+        "tier": 4
+      },
+      {
+        "id": "bed_027",
+        "tier": 5
+      },
+      {
+        "id": "bed_030",
+        "tier": 5
+      }
+    ],
+    "diffs": [
+      79,
+      168,
+      358,
+      784,
+      312
+    ],
+    "maxed": true,
+    "finalTier": 5,
+    "paidCost": 1768
+  },
+  "errors390": {
+    "console": 0,
+    "diag": 0,
+    "fps": 10
+  },
+  "walk": {
+    "samples": 72,
+    "exactRatio": 0.861,
+    "dirsSeen": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "quadrants": [
+      "NE",
+      "NW",
+      "SE",
+      "SW"
+    ],
+    "intervalLag": 1,
+    "telemetry": {
+      "samples": 255,
+      "switches": 26,
+      "maxGap": 0.087,
+      "hist": [
+        22,
+        1,
+        26,
+        13,
+        149,
+        1,
+        39,
+        4
+      ]
+    },
+    "fps": 10
+  },
+  "walkSamples": true,
+  "walkAt": "384x369",
+  "viewport384": {
+    "mode": "3d-iso",
+    "build": "M3.7",
+    "view": [
+      384,
+      191
+    ],
+    "topbarH": 63,
+    "dockH": 115,
+    "sideBottom": 245,
+    "sideRight": 370,
+    "vpBottom": 254,
+    "vpRight": 384,
+    "guideInView": true,
+    "badgeDisplay": "none",
+    "cardMinH": 38,
+    "modeMinH": 26,
+    "dockBottom": 369,
+    "vh": 369,
+    "docScrollW": 384
+  },
+  "viewport384ops": {
+    "n": 9,
+    "last": "ops:diag",
+    "lastBottom": 365,
+    "vh": 369,
+    "cols": 5
+  },
+  "viewport384modal": {
+    "top": 135,
+    "bottom": 234,
+    "h": 99,
+    "vh": 369,
+    "open": true
+  },
+  "result": "ALL PASS"
+}

@@ -1,0 +1,557 @@
+{
+ "boot": {
+  "mode": "3d-iso",
+  "build": "M4.3",
+  "imgLoaded": 7,
+  "imgFailed": 0,
+  "atlases": 7,
+  "frames": 1665,
+  "diagBuild": "M4.3"
+ },
+ "diag": {
+  "title": "M4.3 진단 정보",
+  "hasBuild": true
+ },
+ "staffStrip": {
+  "n": 7,
+  "tools": [
+   "hire:reception",
+   "hire:cleaner",
+   "hire:builder",
+   "hire:repair",
+   "hire:server",
+   "staff:recruit",
+   "staff:fa"
+  ],
+  "last": "staff:fa",
+  "lastTxt": "🤝 | FA 시장 | 매각·스카우트",
+  "cols": 4,
+  "rows": 2
+ },
+ "faModal": {
+  "title": "🤝 FA 이적 시장 · 매각 & 스카우트",
+  "scouts": [
+   {
+    "cand": "fa_1_0_ad13",
+    "stars": "★★★☆☆",
+    "tag": "🛎️ 프론트 출신 · 합류: 프런트 · Lv.3",
+    "quote": "「호텔 프론트 경력, 컴플레인도 척척」",
+    "stats": 5,
+    "face": true,
+    "btn": "스카우트 660원",
+    "price": 660
+   },
+   {
+    "cand": "fa_1_1_ad24",
+    "stars": "★★★★☆",
+    "tag": "☕ 바리스타 출신 · 합류: 요리사 · Lv.4",
+    "quote": "「라떼아트 대회 입상자입니다」",
+    "stats": 5,
+    "face": true,
+    "btn": "스카우트 860원",
+    "price": 860
+   },
+   {
+    "cand": "fa_1_2_ad18",
+    "stars": "★★★☆☆",
+    "tag": "🧳 벨보이 출신 · 합류: 인부 · Lv.3",
+    "quote": "「호텔 벨보이 경력자입니다」",
+    "stats": 5,
+    "face": true,
+    "btn": "스카우트 600원",
+    "price": 600
+   }
+  ],
+  "rows": [
+   {
+    "id": "s_11",
+    "name": "🛎️ 프런트 Lv.1 숙련 3",
+    "value": "가치 380원",
+    "sell": "💰 즉시 매각 400원",
+    "sellPrice": 400,
+    "hasList": true,
+    "awards": "수상 없음"
+   },
+   {
+    "id": "s_12",
+    "name": "🧹 청소 Lv.1 숙련 3",
+    "value": "가치 350원",
+    "sell": "💰 즉시 매각 370원",
+    "sellPrice": 370,
+    "hasList": true,
+    "awards": "수상 없음"
+   },
+   {
+    "id": "s_13",
+    "name": "👷 인부 Lv.1 숙련 3",
+    "value": "가치 340원",
+    "sell": "💰 즉시 매각 380원",
+    "sellPrice": 380,
+    "hasList": true,
+    "awards": "수상 없음"
+   }
+  ],
+  "chips": [
+   "💰 3,000원",
+   "🤝 매각 누적 0원",
+   "🕵️ 스카우트 0명",
+   "👥 직원 3명"
+  ],
+  "modal": [
+   59,
+   785,
+   844
+  ]
+ },
+ "instantSale": {
+  "price": 380,
+  "buyer": "몽글 비치 호텔",
+  "afterCash": 3380,
+  "ledger": {
+   "earned": 380,
+   "spent": 0,
+   "sold": 1,
+   "bought": 0
+  }
+ },
+ "lastStaffGuard": {
+  "res": {
+   "ok": false,
+   "reason": "last_staff"
+  },
+  "listPrice": null,
+  "left": 1,
+  "guardBox": true,
+  "btns": [
+   true
+  ],
+  "toast": "👥 직원이 마지막 1명 남으면 매각할 수 없어요"
+ },
+ "scout": {
+  "cand": {
+   "id": "fa_1_0_ad13",
+   "adId": "ad13",
+   "job": "프론트",
+   "role": "reception",
+   "star": 3,
+   "name": "미소",
+   "head": "호텔 프론트 경력, 컴플레인도 척척",
+   "line": "화난 손님도 웃으며 돌아가게 만드는 게 특기예요.",
+   "nick": "경력자",
+   "stats": {
+    "cook": 21,
+    "kind": 65,
+    "clean": 27,
+    "repair": 15,
+    "manage": 35
+   },
+   "price": 660,
+   "wagePerDay": 26,
+   "xp": 80,
+   "profile": {
+    "skin": "#ffe2c6",
+    "hair": null,
+    "style": null,
+    "trait": ""
+   }
+  },
+  "staff": {
+   "id": "s_15",
+   "role": "reception",
+   "nick": "경력자",
+   "xp": 80,
+   "level": 3,
+   "stats": {
+    "cook": 21,
+    "kind": 65,
+    "clean": 27,
+    "repair": 15,
+    "manage": 35
+   },
+   "wage": 26,
+   "skill": 3,
+   "staff": 2,
+   "cash": 4340,
+   "hired": [
+    "fa_1_0_ad13"
+   ],
+   "boardN": 2,
+   "ledger": {
+    "earned": 750,
+    "spent": 660,
+    "sold": 2,
+    "bought": 1
+   },
+   "last": {
+    "staffId": "s_15",
+    "candId": "fa_1_0_ad13",
+    "price": 660,
+    "name": "하늘",
+    "nick": "경력자",
+    "level": 3
+   },
+   "toast": "🤝 경력자 미소 (프론트 출신 3★) 영입! Lv.3"
+  }
+ },
+ "listingAccept": {
+  "price": 570,
+  "ask": 680,
+  "after": {
+   "has": false,
+   "listed": 0,
+   "earn": 1320,
+   "sold": 3,
+   "toast": "🤝 프런트 · 경력자을(를) 570원에 FA 시장에서 매각했어요!"
+  }
+ },
+ "dayRollSale": {
+  "hired": "s_16",
+  "listedPrice": 480,
+  "days": 2,
+  "sold": true,
+  "listedLeft": 0,
+  "earn0": 1320,
+  "earn1": 1800,
+  "staff": 1,
+  "day": 3
+ },
+ "reloadFA": {
+  "earned": 1800,
+  "spent": 660,
+  "sold": 4,
+  "bought": 1
+ },
+ "branchModal": {
+  "title": "✈️ 지점 이적 · 2스테이지",
+  "targets": [
+   "보조 지점 1스테이지 | 1일차 · 💰4,321원 · 👥3명 | ✈️ 여기로 이적"
+  ],
+  "selected": {
+   "sel": true,
+   "themeOn": "city",
+   "tgoEnabled": [
+    true
+   ],
+   "newEnabled": true
+  }
+ },
+ "transferExisting": {
+  "clone": {
+   "id": "s_14",
+   "role": "reception",
+   "name": "시온",
+   "skill": 3,
+   "wagePerDay": 26,
+   "nick": "번개",
+   "xp": 130,
+   "gifts": 3,
+   "tips": 40,
+   "stats": {
+    "cook": 33,
+    "kind": 88,
+    "clean": 41,
+    "repair": 22,
+    "manage": 55
+   },
+   "awards": [
+    {
+     "key": "first",
+     "icon": "🎁",
+     "title": "첫 상 수상",
+     "day": 3
+    },
+    {
+     "key": "lv3",
+     "icon": "🌟",
+     "title": "Lv.3 달성",
+     "day": 3
+    }
+   ],
+   "m38From": null,
+   "profile": {
+    "skin": "#f7d2b4",
+    "hair": "#6b4423",
+    "style": "bun",
+    "trait": "접객 달인"
+   }
+  },
+  "targetStaffN": 4,
+  "buf": "B",
+  "keys": {
+   "A": true,
+   "B": true
+  },
+  "branch": {
+   "stage": 1,
+   "theme": null,
+   "name": "",
+   "from": "",
+   "transfersOut": 0,
+   "transfersIn": 1
+  },
+  "srcTransfersOut": 1
+ },
+ "newBranchResort": {
+  "slotId": "2f03946e-ced6-5ca0",
+  "name": "제2지점 리조트",
+  "cash": 3000,
+  "branch": {
+   "stage": 2,
+   "theme": "resort",
+   "name": "제2지점 리조트",
+   "from": "나의 첫 호텔",
+   "transfersOut": 0,
+   "transfersIn": 1
+  },
+  "clone": {
+   "id": "s_14",
+   "role": "cleaner",
+   "name": "은결",
+   "skill": 4,
+   "wagePerDay": 22,
+   "nick": "반짝",
+   "xp": 85,
+   "gifts": 1,
+   "tips": 12,
+   "stats": {
+    "cook": 12,
+    "kind": 30,
+    "clean": 81,
+    "repair": 18,
+    "manage": 15
+   },
+   "awards": [
+    {
+     "key": "first",
+     "icon": "🎁",
+     "title": "첫 상 수상",
+     "day": 3
+    },
+    {
+     "key": "lv3",
+     "icon": "🌟",
+     "title": "Lv.3 달성",
+     "day": 3
+    }
+   ],
+   "m38From": null,
+   "profile": {
+    "skin": "#e9bf9a",
+    "hair": "#8f5d38",
+    "style": "short",
+    "trait": "정리의 신"
+   }
+  },
+  "buf": "B",
+  "bufOk": {
+   "A": true,
+   "B": true
+  }
+ },
+ "themeBonus": {
+  "resortServiceFee": [
+   20,
+   22
+  ],
+  "cityRoomRate": [
+   27,
+   28
+  ],
+  "hanok": {
+   "id": "ecaab0d1-205f-719f",
+   "cash": 3600,
+   "branch": {
+    "stage": 2,
+    "theme": "hanok",
+    "name": "제2지점 한옥",
+    "from": "제2지점 리조트",
+    "transfersOut": 0,
+    "transfersIn": 0
+   },
+   "staffN": 3,
+   "day": 1
+  },
+  "hanokSpeedRatio": 1.08
+ },
+ "apiGuards": {
+  "same": {
+   "ok": false,
+   "reason": "same_slot"
+  },
+  "none": {
+   "ok": false,
+   "reason": "staff_not_found"
+  },
+  "srcStaff": 1
+ },
+ "reloadTransfer": {
+  "b1": {
+   "nick": "번개",
+   "xp": 130,
+   "level": 4,
+   "stats": {
+    "cook": 33,
+    "kind": 88,
+    "clean": 41,
+    "repair": 22,
+    "manage": 55
+   },
+   "awards": [
+    {
+     "key": "first",
+     "icon": "🎁",
+     "title": "첫 상 수상",
+     "day": 3
+    },
+    {
+     "key": "lv3",
+     "icon": "🌟",
+     "title": "Lv.3 달성",
+     "day": 3
+    }
+   ],
+   "gifts": 3,
+   "tips": 40,
+   "role": "reception",
+   "staffN": 4,
+   "branch": {
+    "stage": 1,
+    "theme": null,
+    "name": "",
+    "from": "",
+    "transfersOut": 0,
+    "transfersIn": 1
+   }
+  },
+  "b2": {
+   "nick": "반짝",
+   "xp": 85,
+   "level": 3,
+   "stats": {
+    "cook": 12,
+    "kind": 30,
+    "clean": 81,
+    "repair": 18,
+    "manage": 15
+   },
+   "awards": [
+    {
+     "key": "first",
+     "icon": "🎁",
+     "title": "첫 상 수상",
+     "day": 3
+    },
+    {
+     "key": "lv3",
+     "icon": "🌟",
+     "title": "Lv.3 달성",
+     "day": 3
+    }
+   ],
+   "role": "cleaner",
+   "staffN": 4,
+   "branch": {
+    "stage": 2,
+    "theme": "resort",
+    "name": "제2지점 리조트",
+    "from": "나의 첫 호텔",
+    "transfersOut": 0,
+    "transfersIn": 1
+   }
+  },
+  "resortFee": 22
+ },
+ "introBadges": {
+  "intro": {
+   "badges": [
+    "🏖️ 2지점",
+    "🏯 2지점"
+   ],
+   "btn": true,
+   "introOpen": true
+  },
+  "btnClick": {
+   "title": "✈️ 지점 이적 · 2스테이지",
+   "open": true,
+   "introHidden": true,
+   "sel": 1
+  }
+ },
+ "errors390": [],
+ "viewport384": {
+  "staff": {
+   "viewH": 191,
+   "rows": 2,
+   "cards": 7,
+   "docW": 384,
+   "vw": 384,
+   "dockBottom": 369
+  },
+  "faModal": {
+   "top": 26,
+   "bottom": 343,
+   "vh": 369,
+   "scrollable": true,
+   "scouts": 3
+  },
+  "ops": {
+   "cards": 10,
+   "rows": 2,
+   "viewH": 181
+  },
+  "branchModal": {
+   "top": 26,
+   "bottom": 343,
+   "vh": 369,
+   "lock": true
+  }
+ },
+ "errors384": [],
+ "first5min": {
+  "firstGuestRevenue": {
+   "gameTime": 6,
+   "elapsed": 5.7,
+   "roomRev": 27,
+   "checkins": 1,
+   "tutorial": "2/6 · 🛏️ 빛나는 자리에 고시원 방 칠하기"
+  },
+  "furniture": {
+   "gameTime": 12.3,
+   "bed": "bed_007",
+   "waited": 6.25,
+   "zoneStatus": "valid",
+   "nextStep": "4/6 · 🪴 화분·협탁 같은 편의시설 놓기"
+  },
+  "guestReaction": {
+   "found": {
+    "text": "알람아, 오늘은 나 찾지 마.",
+    "zoneId": "z_15",
+    "state": "inRoom",
+    "bedTier": 2
+   },
+   "inNewRoom": true,
+   "elapsed": 17.3,
+   "gameTime": 29.6,
+   "newRoomZone": "z_15"
+  },
+  "praise": {
+   "gameTime": 35.2,
+   "step": "5/6 · 🎁 직원에게 칭찬(상) 주거나 애칭 지어주기",
+   "awards": [
+    "first"
+   ],
+   "nextStep": "6/6 · 👷 인부·수리공 한 명 더 고용"
+  },
+  "nextGoal": {
+   "gameTime": 35.8,
+   "goal": {
+    "msg": "⚠ 「고시원 1」 마무리 — 필수 가구 없음",
+    "btn": "보러 가기"
+   },
+   "guide": "⚠ 「고시원 1」 마무리 — 필수 가구 없음",
+   "toast": "🎯 다음 목표: 「고시원 1」 마무리 — 필수 가구 없음"
+  }
+ },
+ "errorsFirst5": [],
+ "ok": true
+}

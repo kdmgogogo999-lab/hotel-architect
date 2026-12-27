@@ -1,0 +1,109 @@
+
+/* ===== M2 · 3D layers & camera controls ===== */
+#ha3dCanvas, #ha3dOverlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+#ha3dOverlay { pointer-events: none; }
+.side-tools { gap: 4px; }
+.side-tools .icon-btn { width: 38px; height: 38px; font-size: 16px; border-radius: 12px; }
+.side-tools .icon-btn.cam { width: 34px; height: 34px; font-size: 14px; border-radius: 11px; }
+.toprow .icon-btn { width: 32px; height: 32px; font-size: 14px; }
+.guide-pill { gap: 4px; font-size: 10.5px; }
+.guide-pill .gp-btn { padding: 5px 8px; min-height: 26px; font-size: 10px; }
+.guide-pill .gp-x { font-size: 10px; min-width: 44px; padding: 0 4px; font-weight: 700; }
+@media (max-width: 370px) {
+  .side-tools .icon-btn.cam { width: 30px; height: 30px; font-size: 13px; }
+  .guide-pill #guideText { max-width: 132px; }
+}
+
+/* ===== M2.1 · compact single-line alert strip =====
+   Was 3 stacked pills wrapped in the center of the hotel view. Now a slim, horizontally
+   scrollable strip tucked at the top-left just under the goal bar, never over the rooms. */
+.alert-strip {
+  top: 4px; left: 8px; right: 54px; transform: none;
+  max-width: none; flex-wrap: nowrap; justify-content: flex-start;
+  overflow-x: auto; overflow-y: hidden; gap: 4px;
+  padding: 1px 12px 1px 0;
+  pointer-events: auto; touch-action: pan-x;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
+}
+.alert-strip::-webkit-scrollbar { display: none; }
+.alert-strip .alert-badge {
+  flex: 0 0 auto; font-size: 10px; font-weight: 800; line-height: 1.3;
+  padding: 2px 8px; border-radius: 999px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+}
+
+/* ===== M2.1 · honest 3D diagnostic pill (2D fallback notice) ===== */
+.ha3d-diag {
+  position: absolute; left: 8px; bottom: 8px; z-index: 26;
+  max-width: calc(100% - 90px);
+  background: rgba(58, 42, 32, 0.86); color: #fff;
+  font-size: 10px; font-weight: 700; line-height: 1.35;
+  padding: 4px 9px; border-radius: 10px; pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  white-space: normal; word-break: break-word;
+}
+
+/* ===== M2.2 · always-visible diagnostic badge (1-line) + detail modal =====
+   Expanded at the top by default (boot / 2D fallback with a reason); collapses to a tiny
+   bottom-right pill "M2.2 · 3D OK" once 3D is confirmed. Tap → detail modal + copy button. */
+#haDiagBadge {
+  position: fixed; z-index: 9998;
+  left: 8px; right: 8px; top: max(6px, env(safe-area-inset-top));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px; font-weight: 800; line-height: 1.35;
+  padding: 5px 9px; border-radius: 10px;
+  background: rgba(58, 42, 32, 0.94); color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  white-space: normal; word-break: break-word;
+  pointer-events: auto; cursor: pointer;
+  user-select: text; -webkit-user-select: text;
+}
+#haDiagBadge[data-state="boot"] { background: rgba(58, 42, 32, 0.9); }
+#haDiagBadge[data-state="bad"] {
+  background: rgba(176, 48, 32, 0.97); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+#haDiagBadge[data-state="ok"] {
+  left: auto; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom));
+  width: auto; max-width: none;
+  font-size: 9px; font-weight: 800; letter-spacing: 0.2px;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(47, 158, 127, 0.86); color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); opacity: 0.8;
+}
+.ha-diag-extra { display: none; }
+#haDiagBadge[data-state="bad"] .ha-diag-extra {
+  display: block; margin-top: 3px; font-size: 10px; font-weight: 700;
+  color: #ffe9d9; line-height: 1.35;
+}
+#haDiagModal {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(20, 14, 10, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 12px;
+}
+#haDiagModal[hidden] { display: none; }
+#haDiagModal .ha-diag-card {
+  width: 100%; max-width: 560px; max-height: 82vh; overflow: auto;
+  background: #fffdf7; color: #2e2218; border-radius: 14px;
+  padding: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  font-size: 11px;
+}
+#haDiagModal h3 { margin: 0 0 6px; font-size: 13px; }
+#haDiagText {
+  white-space: pre-wrap; word-break: break-all;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px; line-height: 1.45; margin: 0 0 8px;
+  user-select: text; -webkit-user-select: text;
+}
+#haDiagModal .ha-diag-btns { display: flex; gap: 8px; justify-content: flex-end; }
+.ha-diag-hint { font-size: 9.5px; color: #7a6a5a; margin: 0 0 6px; }
+#haDiagModal button {
+  min-height: 40px; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid #d8c8b2; background: #fff; font-weight: 800; font-size: 12px; color: #3a2a20;
+}
+#haDiagCopy { background: #2f9e7f; border-color: #2f9e7f; color: #fff; }
+
+/* ===== M2.2 · alert chips are tappable (jump to problem + ring highlight) ===== */
+.alert-strip .alert-badge.jump { cursor: pointer; }
+.alert-strip .alert-badge.jump::after { content: ' ›'; opacity: 0.85; }
