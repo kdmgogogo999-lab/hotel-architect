@@ -15,7 +15,7 @@
   function m54Num(n) { return Math.round(n).toLocaleString(); }
 
   /* ================================================================
-   * 1) 침대 와상 — 이불·베개 아이소메트릭 드로잉 (M5.4.1 정밀 보정)
+   * 1) 침대 와상 — 이불·베개 아이소메트릭 드로잉 (M5.5 정밀 보정)
    *    - m52DrawPose('bed') 가 m54DrawBedScene 을 우선 호출한다
    *    - M541_BED: 30종 침대의 베이크 3D 모델 실측표 (단위=타일, along a=머리 0 → 발 2 / across b=폭)
    *        ys  = 매트리스(시트) 윗면 높이 · yd = 이불 윗면 높이 · a1 = 이불 발치 끝
@@ -735,7 +735,7 @@
    * 7) 공개 API (QA · 진단)
    * ================================================================ */
   window.__HA_M54__ = {
-    build: 'M5.4.1',
+    build: 'M5.5',
     bedTops: m54BedTopsCompat(),
     bedTable: M541_BED,
     guestMetrics: M541_GUEST,

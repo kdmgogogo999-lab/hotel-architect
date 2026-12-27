@@ -1056,6 +1056,8 @@
             m44PendingPre = null; m44PendingMeta = null; m44PendingToast = false;
           }
         } catch (e1) {}
+        /* M5.5 — 복도 자동 연결: 경계 벽 자동 개방·환급을 되돌리기 스냅샷(pre) 안에서 먼저 수행 */
+        try { if (window.__HA_M55_HOOK__ && window.__HA_M55_HOOK__.beforeApply) window.__HA_M55_HOOK__.beforeApply(p, rect); } catch (eM55p) {}
         var res = _m46OrigApplyPreset(p, rect);
         if (res) {
           /* 안쪽 paintZone 이 연 부분 배치 취소 → 프리셋 전체를 1스텝 되돌리기로 */
@@ -1067,6 +1069,7 @@
               var rec = m44DiffUndo(pre, post, { kind: 'preset', key: p.key, emoji: p.emoji || '✨', name: p.name || '세트' });
               if (rec) {
                 var msg = (p.emoji || '✨') + ' ' + (p.name || '세트') + ' 완성! · ' + Math.abs(rec.dCash).toLocaleString() + '원';
+                try { if (res && res.quote && res.quote.m55Connected) msg += ' · ✨ 복도 이어짐'; } catch (eM55m) {}
                 setTimeout(function () {
                   try {
                     if (m44ActiveUndo) return;
@@ -1323,7 +1326,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M5.4.1',
+      build: 'M5.5',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1425,6 +1428,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M5.4.1';
+      window.__HA_M46__.copyVersion = 'M5.5';
     }
   } catch (eEx47) {}

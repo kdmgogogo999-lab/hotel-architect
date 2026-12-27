@@ -1367,6 +1367,19 @@
             diamond(gc[0], gc[1], 1, 1, 0.058, 'rgba(' + gcol + ',0.30)', 'rgba(' + gcol + ',0.92)', 1.6);
           }
         }
+        /* M5.5 — 복도↔복도 자동 개방될 벽 구간: 반투명 점선 하이라이트 */
+        if (g.openCells && g.openCells.length) {
+          try {
+            ctx.save();
+            try { ctx.setLineDash([4, 3]); } catch (dashErr) {}
+            for (let oi = 0; oi < g.openCells.length; oi++) {
+              const oc = g.openCells[oi];
+              diamond(oc[0], oc[1], 1, 1, 0.082, 'rgba(255,196,46,0.36)', 'rgba(232,140,18,0.98)', 2.4);
+              diamond(oc[0] + 0.18, oc[1] + 0.18, 0.64, 0.64, 0.088, null, 'rgba(255,244,180,0.95)', 1.5);
+            }
+            ctx.restore();
+          } catch (ocErr) { try { ctx.restore(); } catch (eR) {} }
+        }
         if (g.item && g.item.id && ITEM_BY_ID[g.item.id]) {
           const ifp = footprintWorld(ITEM_BY_ID[g.item.id], g.item.rot, g.item.x, g.item.y);
           let ix0 = 99, iz0 = 99, ix1 = -99, iz1 = -99;
@@ -1897,7 +1910,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M5.4.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M5.5', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

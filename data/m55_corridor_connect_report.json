@@ -1,0 +1,720 @@
+{
+ "A_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "has_m55_chunk": true,
+  "has_hook": true,
+  "toast_msg_in_m46": true,
+  "ghost_open_dash": true,
+  "hint_text": true,
+  "no_external": true,
+  "restore_fn": true,
+  "validate_wrap": true,
+  "snapshot_persist": true,
+  "gitignore_backup": true
+ },
+ "boot": {
+  "mode": "3d-iso",
+  "build": "M5.5",
+  "diag": "M5.5",
+  "errs": 0,
+  "m55": true,
+  "api": [
+   "build",
+   "hint",
+   "toastCooldownMs",
+   "quote",
+   "quoteAt",
+   "bestSpot",
+   "links",
+   "state",
+   "last",
+   "lastToast",
+   "resetToast",
+   "resetStats",
+   "path",
+   "canWalkAt",
+   "zoneAt",
+   "corridorZones"
+  ]
+ },
+ "B_straight": {
+  "preview": {
+   "key": "corridor",
+   "rect": {
+    "x1": 15,
+    "y1": 7,
+    "x2": 19,
+    "y2": 8
+   },
+   "ok": true,
+   "total": 490,
+   "reason": "",
+   "autoSpot": true,
+   "w": 5,
+   "h": 2,
+   "rot": false
+  },
+  "ghostHint": "✨ 맞닿은 복도 벽이 자동으로 열려요",
+  "openCells": [
+   [
+    15,
+    7
+   ],
+   [
+    15,
+    8
+   ]
+  ],
+  "info": "🚪 복도 · ✨ 벽 자동 열림",
+  "chip": "✨ 맞닿은 복도 벽이 자동으로 열려요",
+  "built": {
+   "zones": [
+    {
+     "id": "z_2",
+     "name": "중앙 복도",
+     "r": [
+      2,
+      7,
+      14,
+      8
+     ],
+     "status": "valid",
+     "reasons": []
+    },
+    {
+     "id": "z_16",
+     "name": "복도 2",
+     "r": [
+      15,
+      7,
+      19,
+      8
+     ],
+     "status": "valid",
+     "reasons": []
+    }
+   ],
+   "walls": [
+    {
+     "wall": false,
+     "door": false,
+     "floor": "carpet"
+    },
+    {
+     "wall": false,
+     "door": false,
+     "floor": "carpet"
+    }
+   ],
+   "last": {
+    "key": "corridor",
+    "rect": {
+     "x1": 15,
+     "y1": 7,
+     "x2": 19,
+     "y2": 8
+    },
+    "quoteTotal": 490,
+    "cashDelta": -490,
+    "zoneId": "z_16",
+    "door": null,
+    "autoSpot": false
+   },
+   "undo": {
+    "kind": "preset",
+    "dCash": -490,
+    "dCapex": 490,
+    "dRefunds": 0,
+    "tiles": 22,
+    "instAdded": 0,
+    "instRemoved": 0,
+    "zonesAdded": 1,
+    "zonesRemoved": 0
+   },
+   "toast": "🚪 복도 세트 완성! · 490원 · ✨ 복도 이어짐 ↩ 되돌리기",
+   "m55": {
+    "quotes": 100,
+    "connectedQuotes": 10,
+    "connectedBuilds": 1,
+    "openCells": 2,
+    "openRefund": 0,
+    "restores": 0,
+    "restoreBlocked": 0,
+    "toasts": 1,
+    "toastSuppressed": 0,
+    "pathBlocked": 0,
+    "pruned": 0,
+    "rollbacks": 0
+   }
+  },
+  "links": [
+   {
+    "a": "z_2",
+    "b": "z_16",
+    "cells": [
+     [
+      15,
+      7,
+      14,
+      7
+     ],
+     [
+      15,
+      8,
+      14,
+      8
+     ]
+    ],
+    "at": 1
+   }
+  ],
+  "path": {
+   "staff": [
+    [
+     14,
+     7
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     16,
+     7
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     18,
+     7
+    ],
+    [
+     19,
+     7
+    ]
+   ],
+   "guest": [
+    [
+     14,
+     8
+    ],
+    [
+     15,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     17,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     19,
+     8
+    ]
+   ]
+  }
+ },
+ "C_paid_refund": {
+  "preview": {
+   "key": "corridor",
+   "rect": {
+    "x1": 20,
+    "y1": 7,
+    "x2": 24,
+    "y2": 8
+   },
+   "ok": true,
+   "total": 450,
+   "reason": "",
+   "autoSpot": true,
+   "w": 5,
+   "h": 2,
+   "rot": false
+  },
+  "openRefund": 40,
+  "walls": [
+   {
+    "wall": false,
+    "floor": "carpet"
+   },
+   {
+    "wall": false,
+    "floor": "carpet"
+   }
+  ],
+  "last": {
+   "key": "corridor",
+   "rect": {
+    "x1": 20,
+    "y1": 7,
+    "x2": 24,
+    "y2": 8
+   },
+   "quoteTotal": 450,
+   "cashDelta": -450,
+   "zoneId": "z_18",
+   "door": null,
+   "autoSpot": false
+  },
+  "capex": 490,
+  "refunds": 40,
+  "undo": {
+   "kind": "preset",
+   "dCash": -450,
+   "dCapex": 490,
+   "dRefunds": 40,
+   "tiles": 22,
+   "instAdded": 0,
+   "instRemoved": 0,
+   "zonesAdded": 1,
+   "zonesRemoved": 0
+  },
+  "m55": {
+   "quotes": 233,
+   "connectedQuotes": 31,
+   "connectedBuilds": 2,
+   "openCells": 4,
+   "openRefund": 40,
+   "restores": 0,
+   "restoreBlocked": 0,
+   "toasts": 1,
+   "toastSuppressed": 1,
+   "pathBlocked": 0,
+   "pruned": 0,
+   "rollbacks": 0
+  },
+  "toast": "🚪 복도 세트 완성! · 450원 · ✨ 복도 이어짐 ↩ 되돌리기",
+  "zones": [
+   {
+    "id": "z_2",
+    "name": "중앙 복도",
+    "r": [
+     2,
+     7,
+     14,
+     8
+    ],
+    "status": "valid",
+    "reasons": []
+   },
+   {
+    "id": "z_16",
+    "name": "복도 2",
+    "r": [
+     15,
+     7,
+     19,
+     8
+    ],
+    "status": "valid",
+    "reasons": []
+   },
+   {
+    "id": "z_18",
+    "name": "복도 3",
+    "r": [
+     20,
+     7,
+     24,
+     8
+    ],
+    "status": "valid",
+    "reasons": []
+   }
+  ]
+ },
+ "D_Lshape": {
+  "preview": {
+   "key": "corridor",
+   "rect": {
+    "x1": 11,
+    "y1": 9,
+    "x2": 15,
+    "y2": 10
+   },
+   "ok": true,
+   "total": 430,
+   "reason": "",
+   "autoSpot": false,
+   "w": 5,
+   "h": 2,
+   "rot": false
+  },
+  "openCells": [
+   [
+    11,
+    9
+   ],
+   [
+    12,
+    9
+   ],
+   [
+    13,
+    9
+   ],
+   [
+    14,
+    9
+   ],
+   [
+    15,
+    9
+   ]
+  ],
+  "opened": [
+   {
+    "c": [
+     11,
+     9
+    ],
+    "wall": false,
+    "floor": "carpet"
+   },
+   {
+    "c": [
+     12,
+     9
+    ],
+    "wall": false,
+    "floor": "carpet"
+   },
+   {
+    "c": [
+     13,
+     9
+    ],
+    "wall": false,
+    "floor": "carpet"
+   },
+   {
+    "c": [
+     14,
+     9
+    ],
+    "wall": false,
+    "floor": "carpet"
+   },
+   {
+    "c": [
+     15,
+     9
+    ],
+    "wall": false,
+    "floor": "carpet"
+   }
+  ],
+  "last": {
+   "key": "corridor",
+   "rect": {
+    "x1": 11,
+    "y1": 9,
+    "x2": 15,
+    "y2": 10
+   },
+   "quoteTotal": 430,
+   "cashDelta": -430,
+   "zoneId": "z_15",
+   "door": null,
+   "autoSpot": false
+  },
+  "undo": {
+   "kind": "preset",
+   "dCash": -430,
+   "dCapex": 430,
+   "dRefunds": 0,
+   "tiles": 19,
+   "instAdded": 0,
+   "instRemoved": 0,
+   "zonesAdded": 1,
+   "zonesRemoved": 0
+  },
+  "links": [
+   {
+    "a": "z_2",
+    "b": "z_15",
+    "cells": [
+     [
+      11,
+      9,
+      11,
+      8
+     ],
+     [
+      12,
+      9,
+      12,
+      8
+     ],
+     [
+      13,
+      9,
+      13,
+      8
+     ],
+     [
+      14,
+      9,
+      14,
+      8
+     ],
+     [
+      15,
+      9,
+      null,
+      null
+     ]
+    ],
+    "at": 1
+   }
+  ],
+  "removedWalls": [
+   "11,9",
+   "12,9",
+   "13,9",
+   "14,9",
+   "15,9"
+  ],
+  "addedWalls": [
+   "11,11",
+   "12,11",
+   "13,11",
+   "14,11",
+   "15,11",
+   "16,10",
+   "16,11",
+   "16,8",
+   "16,9"
+  ],
+  "roomZones": [
+   {
+    "id": "z_3",
+    "st": "valid",
+    "r": [
+     2,
+     3,
+     5,
+     5
+    ]
+   },
+   {
+    "id": "z_4",
+    "st": "valid",
+    "r": [
+     11,
+     3,
+     14,
+     5
+    ]
+   }
+  ]
+ },
+ "E_protect": {
+  "cases": [
+   {
+    "name": "roomWallNotCorridor",
+    "ok": false,
+    "reason": "벽·문이 있는 자리예요",
+    "connected": false,
+    "openCells": []
+   },
+   {
+    "name": "roomZoneInside",
+    "ok": false,
+    "reason": "가구가 있는 자리예요",
+    "connected": false,
+    "openCells": []
+   },
+   {
+    "name": "lobbyWallNotCorridor",
+    "ok": false,
+    "reason": "벽·문이 있는 자리예요",
+    "connected": false,
+    "openCells": []
+   },
+   {
+    "name": "outOfBounds",
+    "ok": false,
+    "reason": "부지 밖이에요",
+    "connected": false,
+    "openCells": []
+   },
+   {
+    "name": "roadTouch",
+    "ok": false,
+    "reason": "도로 위에는 지을 수 없어요",
+    "connected": false,
+    "openCells": []
+   },
+   {
+    "name": "lobbyRing",
+    "ok": false,
+    "reason": "가구가 있는 자리예요",
+    "connected": false,
+    "openCells": []
+   }
+  ],
+  "unchanged": true
+ },
+ "F_restore": {
+  "undo": {
+   "before": {
+    "cash": 60000,
+    "walls": [
+     true,
+     true
+    ],
+    "zones": 1
+   },
+   "mid": {
+    "cash": 59510,
+    "walls": [
+     false,
+     false
+    ]
+   },
+   "after": {
+    "cash": 60000,
+    "walls": [
+     true,
+     true
+    ],
+    "zones": 1
+   }
+  },
+  "restore": {
+   "walls": [
+    true,
+    true
+   ],
+   "toast": "🧱 복도 철거 · 노출된 경계에 벽 2칸 복원했어요 ↩ 되돌리기",
+   "restored": [
+    [
+     15,
+     7
+    ],
+    [
+     15,
+     8
+    ]
+   ],
+   "undoDelete": {
+    "walls": [
+     false,
+     false
+    ],
+    "zones": 2
+   },
+   "reDelete": [
+    true,
+    true
+   ]
+  },
+  "furnitureBlocked": {
+   "walls": [
+    false,
+    true
+   ],
+   "restore": {
+    "at": 1798374304583,
+    "zoneId": "z_15",
+    "restored": [
+     [
+      15,
+      8
+     ]
+    ],
+    "blocked": [
+     {
+      "x": 15,
+      "y": 7,
+      "why": "furniture"
+     }
+    ]
+   },
+   "toast": "⚠️ 복원 자리에 가구·사람이 있어 1칸은 그대로 둬요 · 벽 1칸 복원",
+   "furnKept": true
+  },
+  "personBlocked": {
+   "walls": [
+    true,
+    false
+   ],
+   "restore": {
+    "at": 1798374305361,
+    "zoneId": "z_15",
+    "restored": [
+     [
+      15,
+      7
+     ]
+    ],
+    "blocked": [
+     {
+      "x": 15,
+      "y": 8,
+      "why": "person"
+     }
+    ]
+   },
+   "toast": "⚠️ 복원 자리에 가구·사람이 있어 1칸은 그대로 둬요 · 벽 1칸 복원"
+  }
+ },
+ "G_persist": {
+  "saved": {
+   "ok": true,
+   "zoneId": "z_15",
+   "cash": 59510,
+   "walls": [
+    false,
+    false
+   ],
+   "links": 1
+  },
+  "loaded": {
+   "cash": 59510,
+   "zones": [
+    {
+     "id": "z_2",
+     "name": "중앙 복도",
+     "r": [
+      2,
+      7,
+      14,
+      8
+     ],
+     "status": "valid",
+     "reasons": []
+    },
+    {
+     "id": "z_15",
+     "name": "복도 2",
+     "r": [
+      15,
+      7,
+      19,
+      8
+     ],
+     "status": "valid",
+     "reasons": []
+    }
+   ],
+   "walls": [
+    false,
+    false
+   ],
+   "links": 1
+  }
+ },
+ "errors": []
+}
