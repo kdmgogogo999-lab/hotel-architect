@@ -15,12 +15,14 @@
  },
  "boot": {
   "mode": "3d-iso",
-  "build": "M5.5",
-  "diag": "M5.5",
+  "build": "M5.6",
+  "diag": "M5.6",
   "errs": 0,
   "m55": true,
   "api": [
    "build",
+   "isNoRefund",
+   "restoredCells",
    "hint",
    "toastCooldownMs",
    "quote",
@@ -83,7 +85,7 @@
      "reasons": []
     },
     {
-     "id": "z_16",
+     "id": "z_15",
      "name": "복도 2",
      "r": [
       15,
@@ -117,7 +119,7 @@
     },
     "quoteTotal": 490,
     "cashDelta": -490,
-    "zoneId": "z_16",
+    "zoneId": "z_15",
     "door": null,
     "autoSpot": false
    },
@@ -141,6 +143,10 @@
     "openRefund": 0,
     "restores": 0,
     "restoreBlocked": 0,
+    "restoredNoRefund": 0,
+    "refundBlocked": 0,
+    "evacuated": 0,
+    "rerouted": 0,
     "toasts": 1,
     "toastSuppressed": 0,
     "pathBlocked": 0,
@@ -151,7 +157,7 @@
   "links": [
    {
     "a": "z_2",
-    "b": "z_16",
+    "b": "z_15",
     "cells": [
      [
       15,
@@ -262,7 +268,7 @@
    },
    "quoteTotal": 450,
    "cashDelta": -450,
-   "zoneId": "z_18",
+   "zoneId": "z_17",
    "door": null,
    "autoSpot": false
   },
@@ -287,6 +293,10 @@
    "openRefund": 40,
    "restores": 0,
    "restoreBlocked": 0,
+   "restoredNoRefund": 0,
+   "refundBlocked": 0,
+   "evacuated": 0,
+   "rerouted": 0,
    "toasts": 1,
    "toastSuppressed": 1,
    "pathBlocked": 0,
@@ -308,7 +318,7 @@
     "reasons": []
    },
    {
-    "id": "z_16",
+    "id": "z_15",
     "name": "복도 2",
     "r": [
      15,
@@ -320,7 +330,7 @@
     "reasons": []
    },
    {
-    "id": "z_18",
+    "id": "z_17",
     "name": "복도 3",
     "r": [
      20,
@@ -626,7 +636,7 @@
     true
    ],
    "restore": {
-    "at": 1798374304583,
+    "at": 1798400770451,
     "zoneId": "z_15",
     "restored": [
      [
@@ -640,7 +650,8 @@
       "y": 7,
       "why": "furniture"
      }
-    ]
+    ],
+    "evacuated": []
    },
    "toast": "⚠️ 복원 자리에 가구·사람이 있어 1칸은 그대로 둬요 · 벽 1칸 복원",
    "furnKept": true
@@ -651,7 +662,7 @@
     false
    ],
    "restore": {
-    "at": 1798374305361,
+    "at": 1798400771297,
     "zoneId": "z_15",
     "restored": [
      [
@@ -664,6 +675,20 @@
       "x": 15,
       "y": 8,
       "why": "person"
+     }
+    ],
+    "evacuated": [
+     {
+      "who": "staff",
+      "id": "s_13",
+      "from": [
+       15,
+       8
+      ],
+      "to": [
+       14,
+       8
+      ]
      }
     ]
    },

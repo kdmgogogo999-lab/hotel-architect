@@ -1,0 +1,364 @@
+{
+ "A_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "has_m56_chunk": true,
+  "m56_bar_ids": true,
+  "m56_toggle_labels": true,
+  "m56_consts": true,
+  "m56_hint": true,
+  "m56_no_external": true,
+  "p0_norefund_marker": true,
+  "p0_restore_pw_false": true,
+  "p0_evacuate": true,
+  "preset_confirm_copy": true,
+  "m43_preset_single_pan": true,
+  "gitignore_backup": true
+ },
+ "boot": {
+  "mode": "3d-iso",
+  "build": "M5.6",
+  "diag": "M5.6",
+  "errs": 0,
+  "m56": true,
+  "api": [
+   "build",
+   "hint",
+   "touchLift",
+   "edgePx",
+   "edgeMax",
+   "state",
+   "continuous",
+   "setContinuous",
+   "toggleContinuous",
+   "confirm",
+   "cancel",
+   "ghost",
+   "setGhostTile",
+   "moveGhostTo",
+   "cam",
+   "stats",
+   "last",
+   "resetStats",
+   "reset"
+  ]
+ },
+ "B_single_wall": {
+  "ghost": {
+   "show": true,
+   "ok": true,
+   "kind": "wall",
+   "cells": [
+    [
+     16,
+     11
+    ]
+   ],
+   "label": "🧱 벽 1칸 · 20원",
+   "m56": true
+  },
+  "bar": {
+   "contText": "🔁 연속 OFF",
+   "confirmText": "✅ 확정 (20원)",
+   "cancelText": "✕ 취소"
+  },
+  "drag": {
+   "cam0": {
+    "gx": 16.5,
+    "gz": 10.6,
+    "tx": 16.5,
+    "tz": 10.6,
+    "ppu": 42,
+    "ppuT": 42
+   },
+   "cam1": {
+    "gx": 16.5,
+    "gz": 10.6,
+    "tx": 16.5,
+    "tz": 10.6,
+    "ppu": 42,
+    "ppuT": 42
+   }
+  },
+  "confirmed": {
+   "cash": 59980,
+   "undo": {
+    "kind": "paint",
+    "dCash": -20,
+    "dCapex": 20,
+    "dRefunds": 0,
+    "tiles": 1,
+    "instAdded": 0,
+    "instRemoved": 0,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   },
+   "toast": "🧱 벽 세움 · 20원 ↩ 되돌리기",
+   "tool": "pan"
+  }
+ },
+ "C_single_item": {
+  "ghost": "🛏️ 간이 매트 · 67원 ↻3",
+  "confirmed": {
+   "cash": 59933,
+   "newInst": {
+    "id": "bed_001",
+    "x": 2,
+    "y": 4
+   },
+   "undo": {
+    "kind": "place",
+    "dCash": -67,
+    "dCapex": 67,
+    "dRefunds": 0,
+    "tiles": 0,
+    "instAdded": 1,
+    "instRemoved": 0,
+    "zonesAdded": 0,
+    "zonesRemoved": 0
+   },
+   "toast": "🛏️ 간이 매트 주문! · 67원 ↩ 되돌리기"
+  }
+ },
+ "D_cancel": {
+  "active": false,
+  "tool": "pan",
+  "cancels": 1
+ },
+ "E_continuous": {
+  "default": false,
+  "on": true,
+  "cashAfter2": 59960,
+  "afterToolChange": false,
+  "afterTabChange": false,
+  "afterNewGame": false
+ },
+ "F_camera": {
+  "dragCamDelta": 0,
+  "pinchPpu": [
+   40,
+   90
+  ],
+  "pan2Gx": [
+   16.26378968323741,
+   15.754403341207784
+  ],
+  "offset": {
+   "expectLift": {
+    "x": 16,
+    "y": 10
+   },
+   "noLift": {
+    "x": 17,
+    "y": 11
+   },
+   "ghost": [
+    [
+     16,
+     10
+    ]
+   ],
+   "lift": 36,
+   "edgePx": 40,
+   "edgeMax": 200
+  }
+ },
+ "G_edge_pan": {
+  "edgeVx": 170,
+  "movedPx": 19.7,
+  "elapsed": 0.67,
+  "camGx": [
+   15,
+   15.649124026218502
+  ],
+  "camAtConfirmSame": true,
+  "camDelta": [
+   0.0,
+   0.0,
+   6.26021477394545e-05,
+   6.26021477394545e-05
+  ]
+ },
+ "H_p0_refund": {
+  "loop10": {
+   "cashHist": [
+    59060,
+    59060,
+    59060,
+    59060,
+    59060,
+    59060,
+    59060,
+    59060,
+    59060,
+    59060
+   ],
+   "setupCash": 59060,
+   "demolishRestored": {
+    "w0": [
+     true,
+     false
+    ],
+    "a": true,
+    "b": true,
+    "dCash": 0,
+    "dRef": 0
+   }
+  },
+  "undo10": {
+   "base": 59510,
+   "cashPairs": [
+    [
+     59060,
+     59510
+    ],
+    [
+     59060,
+     59510
+    ],
+    [
+     59060,
+     59510
+    ],
+    [
+     59060,
+     59510
+    ],
+    [
+     59060,
+     59510
+    ],
+    [
+     59060,
+     59510
+    ],
+    [
+     59060,
+     59510
+    ],
+    [
+     59060,
+     59510
+    ],
+    [
+     59060,
+     59510
+    ],
+    [
+     59060,
+     59510
+    ]
+   ]
+  },
+  "chain": {
+   "cash0": 58730,
+   "afterMidDelete": 58715,
+   "chain": [
+    58715,
+    58715,
+    58715,
+    58715,
+    58715
+   ],
+   "midLeft": [
+    {
+     "w": true,
+     "pw": false,
+     "nr": true
+    },
+    {
+     "w": true,
+     "pw": false,
+     "nr": true
+    }
+   ],
+   "midBottom": [
+    {
+     "w": true,
+     "pw": false,
+     "nr": true
+    },
+    {
+     "w": true,
+     "pw": false,
+     "nr": true
+    },
+    {
+     "w": true,
+     "pw": false,
+     "nr": true
+    },
+    {
+     "w": true,
+     "pw": false,
+     "nr": true
+    },
+    {
+     "w": true,
+     "pw": false,
+     "nr": true
+    }
+   ]
+  },
+  "guestEvac": {
+   "evacuated": [
+    {
+     "who": "guest",
+     "id": "g_18",
+     "from": [
+      22,
+      7
+     ],
+     "to": [
+      19,
+      7
+     ]
+    }
+   ],
+   "afterSim": [
+    {
+     "id": "g_18",
+     "state": "toFront",
+     "pos": [
+      10,
+      8
+     ],
+     "walk": true,
+     "finite": true,
+     "path": 8
+    }
+   ],
+   "errs": 0
+  }
+ },
+ "I_preset": {
+  "preview": {
+   "key": "corridor",
+   "rect": {
+    "x1": 15,
+    "y1": 7,
+    "x2": 19,
+    "y2": 8
+   },
+   "ok": true,
+   "total": 490,
+   "reason": "",
+   "autoSpot": true,
+   "w": 5,
+   "h": 2,
+   "rot": false
+  },
+  "bar": {
+   "hidden": false,
+   "confirm": "✅ 확정 (490원)",
+   "cancel": "✕ 취소",
+   "hasCont": false
+  },
+  "after": {
+   "tool": "pan",
+   "cash": 59510,
+   "toast": "🚪 복도 세트 완성! · 490원 · ✨ 복도 이어짐 ↩ 되돌리기"
+  }
+ },
+ "errors": []
+}

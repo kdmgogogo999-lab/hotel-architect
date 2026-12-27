@@ -414,7 +414,7 @@
       if (mode === 'zone' && !m46ZoneFree && m46FindVisible('#toolStrip [data-m43preset="room1"]')) return { sel: '#toolStrip [data-m43preset="room1"]', label: '' };
       if (mode !== 'zone' && m46FindVisible('.mode-btn[data-mode="zone"]')) return { sel: '.mode-btn[data-mode="zone"]', label: '' };
       var a1 = (m43Preset && m43Preset.preset && m43Preset.preset.zone === 'room') ? 'build' : 'room1';
-      return { sel: '#m46ActBtn', label: (a1 === 'build') ? '✅ 여기에 짓기' : '✅ 객실 세트 놓기', act: a1 };
+      return { sel: '#m46ActBtn', label: (a1 === 'build') ? '✅ 확정' : '✅ 객실 세트 놓기', act: a1 };
     }
     if (k === 'corridor') {
       if (easyOn && m46FindVisible('#m40Easy [data-m40="cor"]')) return { sel: '#m40Easy [data-m40="cor"]', label: '' };
@@ -427,7 +427,7 @@
       if (mode === 'zone' && !m46ZoneFree && m46FindVisible('#toolStrip [data-m43preset="restaurant"]')) return { sel: '#toolStrip [data-m43preset="restaurant"]', label: '' };
       if (mode !== 'zone' && m46FindVisible('.mode-btn[data-mode="zone"]')) return { sel: '.mode-btn[data-mode="zone"]', label: '' };
       var a2 = (m43Preset && m43Preset.preset && m43Preset.preset.zone === 'restaurant') ? 'build' : 'restaurant';
-      return { sel: '#m46ActBtn', label: (a2 === 'build') ? '✅ 여기에 짓기' : '🍽️ 식당 세트 놓기', act: a2 };
+      return { sel: '#m46ActBtn', label: (a2 === 'build') ? '✅ 확정' : '🍽️ 식당 세트 놓기', act: a2 };
     }
     if (k === 'upgrade') {
       if (easyOn && m46FindVisible('#m40Easy [data-m40="up"]')) return { sel: '#m40Easy [data-m40="up"]', label: '' };
@@ -447,7 +447,7 @@
     }
     if (k === 'room') {
       if (m43Preset && m43Preset.preset && m43Preset.preset.zone === 'room') {
-        return '여기! [✅ 여기에 짓기]를 누르면 객실 3×3 완성! 다른 빈 칸을 탭하면 자리를 옮겨요.';
+        return '여기! [✅ 확정]를 누르면 객실 3×3 완성! 다른 빈 칸을 탭하면 자리를 옮겨요.';
       }
       return '2/5 · [＋ 방 붙이기]를 누르면 객실 3×3이 한 번에 지어져요.';
     }
@@ -455,7 +455,7 @@
     if (k === 'restaurant') {
       if (m46AnyModalOpen()) return '여기! [🍽️ 레스토랑]의 [🛠️ 짓기]를 눌러요.';
       if (m43Preset && m43Preset.preset && m43Preset.preset.zone === 'restaurant') {
-        return '여기! [✅ 여기에 짓기]로 식당 완성! [↻ 회전]도 돼요.';
+        return '여기! [✅ 확정]로 식당 완성! [↻ 회전]도 돼요.';
       }
       return '4/5 · [✨ 새 시설] → [레스토랑 🛠️ 짓기]를 눌러요.';
     }
@@ -1326,7 +1326,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M5.5',
+      build: 'M5.6',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1428,6 +1428,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M5.5';
+      window.__HA_M46__.copyVersion = 'M5.6';
     }
   } catch (eEx47) {}

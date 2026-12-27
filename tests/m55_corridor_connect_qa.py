@@ -109,6 +109,7 @@ RESET_JS = """([cash]) => {
     __HA.newGoshiwonGame(); try { __HA_M49__.suppressPending(); } catch (e) {}
     try { __HA_M53__.cutStop(); } catch (e) {}
     const G = __HA.G; G.cash = cash; G.tutDone = true; G.goals.completed = 4; G.goals.achieved = [0,1,2,3,4];
+    G.spawnT = 999999; G.guests.length = 0;  /* 회귀 결정성: 실시간 손님 수입이 잔액 단언을 흔들지 않도록 차단 */
     G.m38ui = { previewed: true };
     try { __HA.refreshZones(); } catch (e) {}
     try { __HA_M46__.complete(); __HA_M46__.guide.ok(); } catch (e) {}
@@ -137,8 +138,8 @@ def run_static(report):
     m46 = (PROJ / 'm2_parts' / 'm46_extras.js').read_text(encoding='utf-8')
     gi = (PROJ / '.gitignore').read_text(encoding='utf-8')
     st = {
-        'build_tag': 'BUILD=M5.5' in html and 'data-build-end="M5.5"' in html,
-        'diag_build': "build: 'M5.5'" in html,
+        'build_tag': 'BUILD=M5.6' in html and 'data-build-end="M5.6"' in html,
+        'diag_build': "build: 'M5.6'" in html,
         'has_m55_chunk': 'window.__M55_ACTIVE__' in html and 'window.__HA_M55__' in html,
         'has_hook': '__HA_M55_HOOK__' in html and 'beforeApply' in html and '__HA_M55_HOOK__.beforeApply(p, rect)' in m46,
         'toast_msg_in_m46': '✨ 복도 이어짐' in m46,
@@ -500,7 +501,7 @@ def main():
         enter_game(pg, URL)
         boot = pg.evaluate("() => { const d = __HA_DEBUG__(); const g = window.__HA_DIAG__; return { mode: d.mode, build: d.build, diag: g.build, errs: (g.errors || []).length, m55: !!window.__HA_M55__, api: Object.keys(window.__HA_M55__ || {}) }; }")
         print('[boot]', json.dumps(boot, ensure_ascii=False)[:400])
-        assert_true(boot['mode'] == '3d-iso' and boot['build'] == 'M5.5' and boot['diag'] == 'M5.5' and boot['errs'] == 0, boot)
+        assert_true(boot['mode'] == '3d-iso' and boot['build'] == 'M5.6' and boot['diag'] == 'M5.6' and boot['errs'] == 0, boot)
         assert_true(boot['m55'] and 'quote' in boot['api'] and 'bestSpot' in boot['api'] and 'path' in boot['api'], boot)
         report['boot'] = boot
 

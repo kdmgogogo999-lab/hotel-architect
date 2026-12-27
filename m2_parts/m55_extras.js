@@ -17,7 +17,7 @@
   var M55_TOAST_CD_MS = 4000;
   var M55_HINT = '✨ 맞닿은 복도 벽이 자동으로 열려요';
   var M55_DONE = '✨ 복도가 이어졌어요';
-  var m55Stat = { quotes: 0, connectedQuotes: 0, connectedBuilds: 0, openCells: 0, openRefund: 0, restores: 0, restoreBlocked: 0, toasts: 0, toastSuppressed: 0, pathBlocked: 0, pruned: 0, rollbacks: 0 };
+  var m55Stat = { quotes: 0, connectedQuotes: 0, connectedBuilds: 0, openCells: 0, openRefund: 0, restores: 0, restoreBlocked: 0, restoredNoRefund: 0, refundBlocked: 0, evacuated: 0, rerouted: 0, toasts: 0, toastSuppressed: 0, pathBlocked: 0, pruned: 0, rollbacks: 0 };
   var m55Last = { quote: null, build: null, restore: null };
   var m55LastToast = null;
   var m55CtxPre = null;
@@ -32,6 +32,17 @@
     return G.m55;
   }
   function m55Deep(o) { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return null; } }
+  /* M5.6 P0 — 복도 철거로 복원된 벽은 '영구 환급 불가(noRefund)' 표시를 함께 남긴다(pw=false + G.m55.restored).
+     되돌리기·재연장·철거 반복에서도 환급 0원 보장(GPT #410 · 뮤즈 #411 무한 환급 루프 원천 차단). */
+  function m55IsNoRefund(x, y) {
+    try { return !!(G && G.m55 && G.m55.restored && G.m55.restored[m55Key(x, y)]); } catch (e) { return false; }
+  }
+  function m55SetNoRefund(x, y) {
+    try { var st = m55State(); if (!st.restored || typeof st.restored !== 'object') st.restored = {}; st.restored[m55Key(x, y)] = 1; } catch (e) {}
+  }
+  function m55ClearNoRefund(x, y) {
+    try { if (G && G.m55 && G.m55.restored && G.m55.restored[m55Key(x, y)]) { delete G.m55.restored[m55Key(x, y)]; } } catch (e) {}
+  }
 
   function m55CorridorZoneAt(x, y) {
     try {
@@ -138,7 +149,8 @@
           out.m55OpenCells.push([ox, oy]);
           out.m55OpenPairs.push({ x: ox, y: oy, ax: ax, ay: ay, zoneId: azid });
           var wt = G.tiles[oy][ox];
-          if (wt && wt.wall && wt.pw) out.m55OpenRefund += Math.floor(WALL_COST * DEMOLISH_REFUND);
+          if (wt && wt.wall && wt.pw && m55IsNoRefund(ox, oy)) m55Stat.refundBlocked++;
+          if (wt && wt.wall && wt.pw && !m55IsNoRefund(ox, oy)) out.m55OpenRefund += Math.floor(WALL_COST * DEMOLISH_REFUND);
         }
         for (var ozId2 in oldZoneMap) if (out.m55OldZones.indexOf(ozId2) === -1) out.m55OldZones.push(ozId2);
       }
@@ -369,7 +381,7 @@
             var pr = q.m55OpenPairs[i];
             var t = G.tiles[pr.y][pr.x];
             if (!t) continue;
-            var rf = (t.wall && t.pw) ? Math.floor(WALL_COST * DEMOLISH_REFUND) : 0;
+            var rf = (t.wall && t.pw && !m55IsNoRefund(pr.x, pr.y)) ? Math.floor(WALL_COST * DEMOLISH_REFUND) : 0;
             cells[m55Key(pr.x, pr.y)] = { x: pr.x, y: pr.y, ax: pr.ax, ay: pr.ay, zoneId: pr.zoneId, refund: rf,
               t: { floor: t.floor, wall: !!t.wall, door: !!t.door, pw: !!t.pw, pd: !!t.pd, pf: !!t.pf } };
           }
@@ -433,6 +445,8 @@
     m55Stat.connectedBuilds++;
     m55Stat.openCells += q0.m55OpenCells.length;
     m55Stat.openRefund += q0.m55OpenRefund || 0;
+    for (var ci = 0; ci < (q0.m55OpenCells || []).length; ci++) m55ClearNoRefund(q0.m55OpenCells[ci][0], q0.m55OpenCells[ci][1]);
+    for (var nwi = 0; nwi < (q0.newWalls || []).length; nwi++) m55ClearNoRefund(q0.newWalls[nwi][0], q0.newWalls[nwi][1]);
     m55Last.build = { at: Date.now(), zoneId: newZid, rect: q0.rect, openCells: q0.m55OpenCells.map(function (c) { return [c[0], c[1]]; }),
       openRefund: q0.m55OpenRefund || 0, total: q0.total, sharedEdges: q0.m55SharedEdges, oldZones: oldList, links: groups };
     try { addFloat((q0.rect.x1 + (q0.rect.x2 - q0.rect.x1 + 1) / 2) * TILE, q0.rect.y1 * TILE, '✨ 복도 연결!', '#3d8fd0'); } catch (eF) {}
@@ -576,12 +590,82 @@
     var who = m55PersonAt(x, y);
     if (who) { out.blocked.push({ x: x, y: y, why: 'person' }); return; }
     t.wall = true; t.door = false; t.pw = false; t.pd = false;
+    m55SetNoRefund(x, y);
+    m55Stat.restoredNoRefund++;
     out.restored.push([x, y]);
+  }
+  /* M5.6 — 복도 철거로 구역이 사라질 때 그 안에 있던 손님·직원을 안전한 바깥 칸으로 대피시키고,
+     복원된 벽을 지나는 예정 경로는 다시 찾는다(손님이 복도를 걷는 중 철거해도 고립·오류 0건). */
+  function m55InsideRect(z, x, y) { return !!z && x >= z.x1 && x <= z.x2 && y >= z.y1 && y <= z.y2; }
+  function m55NearestOutsideCell(z, x0, y0, actor) {
+    var best = null, bd = 1e9;
+    for (var y = 0; y < G.rows; y++) for (var x = 0; x < G.cols; x++) {
+      if (m55InsideRect(z, x, y)) continue;
+      if (G.tiles[y][x].floor === 'road') continue;
+      if (!canWalk(x, y, actor || null)) continue;
+      var d = Math.abs(x - x0) + Math.abs(y - y0);
+      if (!ZONE_AT.has(m55Key(x, y))) d += 1000;   /* 우선: 다른 통로·로비 등 구역 안 칸으로 */
+      if (d < bd) { bd = d; best = { x: x, y: y }; }
+    }
+    return best;
+  }
+  function m55EvacuateFromZone(z) {
+    var moved = [];
+    if (!z) return moved;
+    try {
+      if (G.guests) for (var i = 0; i < G.guests.length; i++) {
+        var g = G.guests[i]; if (!g) continue;
+        var gx = Math.floor(g.x), gy = Math.floor(g.y);
+        if (!m55InsideRect(z, gx, gy)) continue;
+        var spot = m55NearestOutsideCell(z, gx, gy, g); if (!spot) continue;
+        var dest = (g.path && g.path.length) ? g.path[g.path.length - 1] : null;
+        g.x = spot.x + 0.5; g.y = spot.y + 0.5;
+        var np = null;
+        if (dest && !m55InsideRect(z, dest.x, dest.y)) { try { np = bfsPath(spot.x, spot.y, dest.x, dest.y, g); } catch (e0) { np = null; } }
+        if (np) g.path = np; else if (g.path && g.path.length) g.path = [];
+        moved.push({ who: 'guest', id: g.id, from: [gx, gy], to: [spot.x, spot.y] });
+      }
+      if (G.staff) for (var j = 0; j < G.staff.length; j++) {
+        var s = G.staff[j]; if (!s) continue;
+        var sx = Math.floor(s.x), sy = Math.floor(s.y);
+        if (!m55InsideRect(z, sx, sy)) continue;
+        var sp = m55NearestOutsideCell(z, sx, sy, null); if (!sp) continue;
+        s.x = sp.x + 0.5; s.y = sp.y + 0.5;
+        s.path = []; s.state = 'idle'; s.bubble = ''; s.bubbleT = 0;
+        if (s.jobId) { try { var jj = jobById(s.jobId); if (jj) { jj.state = 'queued'; jj.assignedStaffId = null; } } catch (e1) {} s.jobId = null; }
+        moved.push({ who: 'staff', id: s.id, from: [sx, sy], to: [sp.x, sp.y] });
+      }
+    } catch (e) {}
+    return moved;
+  }
+  function m55RerouteCrossing(restSet) {
+    var n = 0;
+    try {
+      if (G.guests) for (var i = 0; i < G.guests.length; i++) {
+        var g = G.guests[i]; if (!g || !g.path || !g.path.length) continue;
+        var hit = false;
+        for (var pi = 0; pi < g.path.length; pi++) { if (restSet[g.path[pi].x + ',' + g.path[pi].y]) { hit = true; break; } }
+        if (!hit) continue;
+        var dest = g.path[g.path.length - 1];
+        var np = null; try { np = bfsPath(Math.floor(g.x), Math.floor(g.y), dest.x, dest.y, g); } catch (e0) { np = null; }
+        if (np && np.length) { g.path = np; n++; }
+      }
+      if (G.staff) for (var j = 0; j < G.staff.length; j++) {
+        var s = G.staff[j]; if (!s || !s.path || !s.path.length) continue;
+        var hit2 = false;
+        for (var pj = 0; pj < s.path.length; pj++) { if (restSet[s.path[pj].x + ',' + s.path[pj].y]) { hit2 = true; break; } }
+        if (!hit2) continue;
+        s.path = []; s.state = 'idle';
+        if (s.jobId) { try { var jj = jobById(s.jobId); if (jj) { jj.state = 'queued'; jj.assignedStaffId = null; } } catch (e1) {} s.jobId = null; }
+        n++;
+      }
+    } catch (e) {}
+    return n;
   }
   function m55OnZoneRemoved(z, zid) {
     var st = m55State();
     if (!st.links.length) return;
-    var out = { restored: [], blocked: [] };
+    var out = { restored: [], blocked: [] }; var removedZone = z;
     var keep = [];
     for (var i = 0; i < st.links.length; i++) {
       var L = st.links[i];
@@ -614,10 +698,18 @@
       keep.push(L);
     }
     st.links = keep;
+    var restSet = {};
+    for (var ri = 0; ri < out.restored.length; ri++) restSet[out.restored[ri][0] + ',' + out.restored[ri][1]] = 1;
+    var evacuated = [];
+    if (out.restored.length && removedZone) {
+      try { evacuated = m55EvacuateFromZone(removedZone); } catch (eEv) { evacuated = []; }
+      if (evacuated.length) m55Stat.evacuated += evacuated.length;
+      try { var rr = m55RerouteCrossing(restSet); if (rr) m55Stat.rerouted += rr; } catch (eRr) {}
+    }
     if (out.restored.length || out.blocked.length) {
       m55Stat.restores += out.restored.length;
       m55Stat.restoreBlocked += out.blocked.length;
-      m55Last.restore = { at: Date.now(), zoneId: zid, restored: out.restored.slice(), blocked: out.blocked.slice() };
+      m55Last.restore = { at: Date.now(), zoneId: zid, restored: out.restored.slice(), blocked: out.blocked.slice(), evacuated: evacuated.slice() };
       try { bumpTopology(); } catch (eB) {}
       try { saveState(true); } catch (eS) {}
       try {
@@ -659,10 +751,28 @@
     };
   } catch (eSnap55) {}
 
+  /* M5.6 P0 — 복원 벽을 플레이어가 다시 유료로 지으면(벽 칠하기·철거) noRefund 표시를 해제 */
+  try {
+    var __m55PrevPaintTileNr = paintTile;
+    paintTile = function (tx, ty, kind) {
+      var r = __m55PrevPaintTileNr.apply(this, arguments);
+      try { if (r && kind === 'wall') m55ClearNoRefund(tx, ty); } catch (e0) {}
+      return r;
+    };
+    var __m55PrevDemolishTileNr = demolishTile;
+    demolishTile = function (tx, ty) {
+      var r = __m55PrevDemolishTileNr.apply(this, arguments);
+      try { if (r) m55ClearNoRefund(tx, ty); } catch (e1) {}
+      return r;
+    };
+  } catch (eNrWrap55) {}
+
   /* ---------------- 8) 테스트 · 진단 API ---------------- */
   try {
     window.__HA_M55__ = {
-      build: 'M5.5',
+      build: 'M5.6',
+      isNoRefund: function (x, y) { return m55IsNoRefund(x, y); },
+      restoredCells: function () { try { return Object.keys((G.m55 && G.m55.restored) || {}).sort(); } catch (e) { return []; } },
       hint: M55_HINT,
       toastCooldownMs: M55_TOAST_CD_MS,
       quote: function (key, x1, y1) {

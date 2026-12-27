@@ -1676,3 +1676,27 @@ body.m40-easy #roomTplBtn { display: none !important; }
 }
 /* 컷신 중에는 관리인 안내(body 직속 #m46Guide) 숨김 — install 단계에서만 노출 */
 body.m53-cut-hide-guide #m46Guide { display: none !important; }
+
+/* ===== M5.6 · 단발 확정형 설치 바 (🔁 연속 토글 · ✅ 확정 · ✕ 취소) ===== */
+.m56-contbtn {
+  flex: 0 0 auto; min-height: 34px; padding: 0 8px; border-radius: 10px;
+  border: 1.5px solid #c9b48f; background: #fffaf0; color: #6a5136;
+  font-family: inherit; font-size: 10px; font-weight: 900; white-space: nowrap; cursor: pointer;
+  touch-action: manipulation;
+}
+.m56-contbtn.on {
+  border-color: #2f8f6f; background: linear-gradient(180deg, #47b08b, #2f8f6f); color: #fff;
+  box-shadow: 0 2px 0 #21694f;
+}
+.m56-contbtn:active { transform: translateY(1px); }
+.dock.m56-on #m39Quick { display: none !important; }
+.m43-bar .m43-xbtn { white-space: nowrap; }
+@media (max-height: 520px) {
+  .m56-contbtn { min-height: 30px; padding: 0 6px; font-size: 9px; border-radius: 9px; }
+  .m43-bar .m43-xbtn { padding: 0 6px; font-size: 10px; }
+}
+@media (max-width: 370px) {
+  .m56-contbtn { padding: 0 6px; font-size: 9px; }
+  .m43-bar .m43-buildbtn { padding: 0 7px; font-size: 10px; }
+  .m43-bar .m43-xbtn { min-width: 30px; padding: 0 5px; font-size: 10px; }
+}

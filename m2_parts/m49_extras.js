@@ -280,7 +280,7 @@
         return '💡 첫 손님이 로비로 오고 있어요.';
       }
       if (k === 'room') {
-        if (sel === '#m43BuildBtn') return '👉 [✅ 여기에 짓기]를 누르면 객실 완성! 다른 빈 칸을 탭하면 자리를 옮겨요.';
+        if (sel === '#m43BuildBtn') return '👉 [✅ 확정]를 누르면 객실 완성! 다른 빈 칸을 탭하면 자리를 옮겨요.';
         if (sel === '#m40Easy [data-m40="room"]') return '👉 [＋ 방 붙이기]를 누르면 객실 3×3이 한 번에 지어져요.';
         if (sel === '#toolStrip [data-m43preset="room1"]') return '👉 [객실 1★ 세트] 카드를 눌러요.';
         if (sel === '.mode-btn[data-mode="zone"]') return '👉 [구역] 탭에서 객실 세트를 골라요.';
@@ -292,7 +292,7 @@
       }
       if (k === 'restaurant') {
         if (sel === '#modalBody [data-m40zone="restaurant"]') return '👉 [🍽️ 레스토랑]의 [🛠️ 짓기]를 눌러요.';
-        if (sel === '#m43BuildBtn') return '👉 [✅ 여기에 짓기]로 식당 완성! [↻ 회전]도 돼요.';
+        if (sel === '#m43BuildBtn') return '👉 [✅ 확정]로 식당 완성! [↻ 회전]도 돼요.';
         if (sel === '#m40Easy [data-m40="fac"]') return '👉 [✨ 새 시설]을 눌러 레스토랑을 골라요.';
         if (sel === '#toolStrip [data-m43preset="restaurant"]') return '👉 [레스토랑 세트] 카드를 눌러요.';
         if (sel === '.mode-btn[data-mode="zone"]') return '👉 [구역] 탭에서 식당 세트를 골라요.';
@@ -592,7 +592,7 @@
 
     try {
       window.__HA_M49__ = {
-        build: 'M5.5',
+        build: 'M5.6',
         lines: function () { return M49_LINES.slice(); },
         moods: function () { return M49_LINE_MOODS.slice(); },
         story: function () { return JSON.parse(JSON.stringify(M49_STORY)); },
@@ -626,6 +626,6 @@
         resetGuideObserver: function () { m49LastObsKey = null; return true; },
         pending: function () { return !!m49PendingNew; }
       };
-      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M5.5'; } catch (eV) {}
+      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M5.6'; } catch (eV) {}
     } catch (eAPI) {}
   })();
