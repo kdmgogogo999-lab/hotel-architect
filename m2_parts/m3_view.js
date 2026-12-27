@@ -1405,6 +1405,14 @@
           if (st.wall || st.door || st.floor === 'road' || INST_AT.has(key2(c[0], c[1]))) { ok = false; break; }
         }
         if (ok && def.allowedZones[0] !== '*') { const zz = zoneAt(hoverTile.x, hoverTile.y); if (!zz || def.allowedZones.indexOf(zz.type) === -1) ok = false; }
+        // M5.3 — 배치 전 동선 막힘 · 객실 등급 검사: 빨간 고스트 + 🚫/🔒 라벨 (색약 배려 아이콘+문구)
+        let m53Label = '';
+        if (ok && typeof window !== 'undefined' && window.__HA_M53__ && window.__HA_M53__.ghostCheck) {
+          try {
+            const gc = window.__HA_M53__.ghostCheck(id, itemRot || 0, hoverTile.x, hoverTile.y);
+            if (gc && !gc.ok) { ok = false; m53Label = gc.label || ''; }
+          } catch (eM53g) {}
+        }
         for (let i = 0; i < fp.length; i++) {
           const c = fp[i];
           if (inBounds(c[0], c[1])) diamond(c[0], c[1], 1, 1, 0.045, ok ? 'rgba(61,159,214,0.26)' : 'rgba(214,85,69,0.28)', ok ? 'rgba(42,111,176,0.8)' : 'rgba(160,50,37,0.8)', 1.4);
@@ -1413,6 +1421,10 @@
         const p = project(hoverTile.x + sz.w / 2, 0, hoverTile.y + sz.h / 2);
         const f = FR[itemFrameKey(id, itemRot || 0)];
         if (f) blit(f, p.x, p.y, sc, { alpha: 0.58 });
+        if (m53Label) {
+          const lp = project(hoverTile.x + sz.w / 2, 0.75, hoverTile.y + sz.h / 2);
+          pill(m53Label, lp.x, lp.y - 10, { bg: 'rgba(150,44,32,0.94)', fg: '#fff', size: 10, border: 'rgba(255,170,150,0.95)' });
+        }
       }
       // floats from core (legacy 2D pixel space → tile coords)
       // M5.2 — 플로팅 수익 글자 Y 스태거: 겹치면 위로 한 줄씩 쌓아 비겹침
@@ -1858,7 +1870,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M5.2', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M5.3', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

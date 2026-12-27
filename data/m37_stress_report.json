@@ -1,6 +1,6 @@
 {
  "cycles1000": {
-  "elapsedSec": 0.19,
+  "elapsedSec": 0.24,
   "cash0": 200000,
   "cash1": 200000,
   "diff": 0,
@@ -56,15 +56,15 @@
  "slots": {
   "alive0Count": 1,
   "A": {
-   "id": "21c8402a-7faa-62a0",
+   "id": "7b4a0191-acc3-8745",
    "name": "나의 첫 호텔"
   },
   "B": {
-   "id": "7e1dcefc-ab7b-b276",
+   "id": "197eadc0-6ab3-2e2a",
    "name": "스트레스 B",
    "nameKey": "스트레스 b",
-   "createdAt": 1798356664380,
-   "updatedAt": 1798356664408,
+   "createdAt": 1798359962217,
+   "updatedAt": 1798359962240,
    "deletedAt": null,
    "buf": "A",
    "revision": 5,
@@ -74,11 +74,11 @@
    }
   },
   "C": {
-   "id": "197b9519-c12c-3acb",
+   "id": "14f89e1e-8183-b93f",
    "name": "스트레스 C",
    "nameKey": "스트레스 c",
-   "createdAt": 1798356664386,
-   "updatedAt": 1798356664410,
+   "createdAt": 1798359962222,
+   "updatedAt": 1798359962242,
    "deletedAt": null,
    "buf": "A",
    "revision": 5,
@@ -88,7 +88,7 @@
    }
   },
   "rA1": {
-   "id": "21c8402a-7faa-62a0",
+   "id": "7b4a0191-acc3-8745",
    "name": "나의 첫 호텔",
    "cash": 1111,
    "staff": 3,
@@ -97,7 +97,7 @@
    "day": 1
   },
   "rB1": {
-   "id": "7e1dcefc-ab7b-b276",
+   "id": "197eadc0-6ab3-2e2a",
    "name": "스트레스 B",
    "cash": 2222,
    "staff": 3,
@@ -106,7 +106,7 @@
    "day": 1
   },
   "rC1": {
-   "id": "197b9519-c12c-3acb",
+   "id": "14f89e1e-8183-b93f",
    "name": "스트레스 C",
    "cash": 3333,
    "staff": 3,
@@ -115,7 +115,7 @@
    "day": 1
   },
   "rA2": {
-   "id": "21c8402a-7faa-62a0",
+   "id": "7b4a0191-acc3-8745",
    "name": "나의 첫 호텔",
    "cash": 1111,
    "staff": 3,
@@ -127,12 +127,12 @@
    {
     "name": "스트레스 B",
     "daysLeft": 7,
-    "id": "7e1dcefc-ab7b-b276"
+    "id": "197eadc0-6ab3-2e2a"
    }
   ],
   "restored": true,
   "rB2": {
-   "id": "7e1dcefc-ab7b-b276",
+   "id": "197eadc0-6ab3-2e2a",
    "name": "스트레스 B",
    "cash": 2222,
    "staff": 3,
@@ -141,7 +141,7 @@
    "day": 1
   },
   "rC2": {
-   "id": "197b9519-c12c-3acb",
+   "id": "14f89e1e-8183-b93f",
    "name": "스트레스 C",
    "cash": 3333,
    "staff": 3,
@@ -150,7 +150,7 @@
    "day": 1
   },
   "rA3": {
-   "id": "21c8402a-7faa-62a0",
+   "id": "7b4a0191-acc3-8745",
    "name": "나의 첫 호텔",
    "cash": 1111,
    "staff": 3,

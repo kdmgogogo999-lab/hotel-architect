@@ -1596,3 +1596,83 @@ body.m40-easy #roomTplBtn { display: none !important; }
   .m52-sb-title { font-size: 9px; }
   .m52-sb-btn { min-height: 31px; padding: 0 7px; font-size: 9.5px; border-radius: 9px; }
 }
+
+/* ================= M5.3 — 동선 차단 고스트 · 객실 등급 잠금 · 땅 확장 버튼 · 첫 손님 컷신 ================= */
+/* 객실 등급 잠금: 가구 카드 🔒 + 시트 상단 안내 */
+.sheet-card.m53-gradelock { border-color: #d8b28e !important; background: #fbf4ea !important; }
+.sheet-card.m53-gradelock .sc-cost { color: #9a7b5e !important; }
+.m53-sheet-hint {
+  margin: 0 10px 6px; padding: 6px 10px; border-radius: 10px; font-size: 10.5px; font-weight: 800;
+  color: #6b4a2a; background: #fff4dd; border: 1px solid #e6c893; line-height: 1.35;
+}
+/* ⬆️ 방 업그레이드 바로가기 (등급 잠금 안내 시 6초 노출) */
+.m53-gradelock-btn {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 26;
+  min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #d89a2e; cursor: pointer;
+  background: linear-gradient(180deg, #ffe19a, #f3b73a); color: #5a3a10;
+  font-family: Jua, Pretendard, sans-serif; font-size: 12.5px; font-weight: 900; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(140, 95, 20, 0.34), inset 0 -2px 0 rgba(255,255,255,0.55);
+}
+.m53-gradelock-btn[hidden] { display: none !important; }
+.m53-gradelock-btn:active { transform: translateX(-50%) translateY(1px); }
+/* 첫 손님 컷신 오버레이 */
+.m53-cut { position: absolute; inset: 0; z-index: 25; pointer-events: none; }
+.m53-cut[hidden] { display: none !important; }
+.m53-cut-badge {
+  position: absolute; left: 8px; top: 8px;
+  padding: 4px 12px; border-radius: 999px; font-family: Jua, Pretendard, sans-serif; font-size: 13px; font-weight: 900;
+  color: #5a3a10; background: rgba(255,246,214,0.96); border: 1.5px solid #e2b04a;
+  box-shadow: 0 3px 10px rgba(120,80,20,0.25); white-space: nowrap; max-width: calc(100% - 100px); overflow: hidden; text-overflow: ellipsis;
+}
+.m53-cut-skip {
+  pointer-events: auto; position: absolute; left: 8px; top: 44px; z-index: 3;
+  min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1.5px solid #d8c7b5; cursor: pointer;
+  background: rgba(255,251,246,0.96); color: #6a5646; font-family: Pretendard, sans-serif; font-size: 10.5px; font-weight: 800;
+  box-shadow: 0 2px 6px rgba(90,60,30,0.18);
+}
+.m53-cut-skip[hidden] { display: none !important; }
+.m53-cut-card {
+  pointer-events: auto; position: absolute; left: 8px; right: 52px; bottom: 8px; z-index: 4;
+  padding: 9px 11px 10px; border-radius: 16px; background: rgba(255,250,241,0.98);
+  border: 1.5px solid #e6c893; box-shadow: 0 8px 20px rgba(90,60,30,0.28);
+  font-family: Pretendard, sans-serif; color: #4a3528;
+}
+.m53-cut-card[hidden] { display: none !important; }
+.m53-cut-head { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.m53-cut-ava { font-size: 16px; }
+.m53-cut-name { font-family: Jua, Pretendard, sans-serif; font-size: 12.5px; font-weight: 900; color: #6a4a2a; }
+.m53-cut-no { font-size: 10px; font-weight: 800; color: #a58a70; margin-left: auto; }
+.m53-cut-say { font-size: 12.5px; font-weight: 800; line-height: 1.35; margin-bottom: 7px; color: #3a2a20; }
+.m53-cut-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.m53-cut-btn {
+  flex: 1 1 auto; min-height: 40px; padding: 0 10px; border-radius: 12px; border: 1.5px solid #d9c39a;
+  background: #fffaf0; color: #5c4632; font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 2px 0 rgba(150,120,80,0.25);
+}
+.m53-cut-btn[hidden] { display: none !important; }
+.m53-cut-btn.primary { border-color: #3f82d0; background: linear-gradient(180deg, #5aa0ec, #3f82d0); color: #fff; box-shadow: 0 2px 0 #23518f; }
+.m53-cut-btn:active { transform: translateY(1px); box-shadow: none; }
+.m53-cut-tip {
+  position: absolute; left: 8px; bottom: 10px;
+  padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #5a4632;
+  background: rgba(255,251,243,0.9); border: 1px solid #e2d2bd; white-space: nowrap; max-width: calc(100% - 100px); overflow: hidden; text-overflow: ellipsis;
+}
+/* 컷신 중에는 가림 방지: 우측 툴바와 겹칠 수 있는 하단/상단 위젯은 잠시 숨김 */
+#viewport.m53-cut-on #guidePill, #viewport.m53-cut-on #hireHint, #viewport.m53-cut-on #m34CtxBar,
+#viewport.m53-cut-on #inspectPanel, #viewport.m53-cut-on #alertStrip, #viewport.m53-cut-on #m43Cancel, #viewport.m53-cut-on #m44SelX,
+#viewport.m53-cut-on .m53-gradelock-btn { visibility: hidden !important; }
+.m53-cut-tip[hidden] { display: none !important; }
+@media (max-height: 430px) {
+  .m53-cut-badge { font-size: 11px; padding: 3px 9px; top: 4px; }
+  .m53-cut-skip { min-height: 26px; font-size: 9.5px; padding: 0 8px; top: 30px; }
+  .m53-cut-card { padding: 6px 8px 7px; border-radius: 13px; bottom: 4px; }
+  .m53-cut-say { font-size: 11px; margin-bottom: 5px; }
+  .m53-cut-btn { min-height: 34px; font-size: 10.5px; }
+  .m53-gradelock-btn { min-height: 32px; font-size: 11px; bottom: 8px; padding: 0 11px; }
+}
+.m53-hint-btn {
+  margin-left: 6px; min-height: 26px; padding: 0 9px; border-radius: 999px; border: 1.5px solid #d89a2e;
+  background: linear-gradient(180deg, #ffe19a, #f3b73a); color: #5a3a10; font-family: inherit; font-size: 10.5px; font-weight: 900; cursor: pointer;
+}
+/* 컷신 중에는 관리인 안내(body 직속 #m46Guide) 숨김 — install 단계에서만 노출 */
+body.m53-cut-hide-guide #m46Guide { display: none !important; }

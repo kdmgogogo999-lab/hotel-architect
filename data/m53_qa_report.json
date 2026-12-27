@@ -1,0 +1,862 @@
+{
+ "at": "2026-12-27 17:24:45",
+ "build": "M5.3",
+ "A_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "has_m53_chunk": true,
+  "has_api": true,
+  "has_labels": true,
+  "has_toasts": true,
+  "has_scripts": true,
+  "has_validator": true,
+  "has_wraps": true,
+  "has_grade": true,
+  "has_expand_btn": true,
+  "has_cut_states": true,
+  "has_ghost_label": true,
+  "external_asset_refs": 0
+ },
+ "B_main": {
+  "validate": {
+   "normal": {
+    "uid": "i_15",
+    "dCash": 90,
+    "dInst": 1,
+    "dSave": 1,
+    "price": 90
+   },
+   "doubleSame": {
+    "r": null,
+    "dCash": 0,
+    "dInst": 0
+   },
+   "door": {
+    "r": null,
+    "last": {
+     "reason": "door",
+     "label": "문 앞 막힘",
+     "toast": "문 앞이 막혀 손님이 못 들어와요. 한 칸만 비워주세요!",
+     "info": {
+      "itemId": "COM02",
+      "x": 3,
+      "y": 7,
+      "rot": 0,
+      "src": "place"
+     },
+     "at": 5599.5999999996275,
+     "seq": 1
+    },
+    "toast": "🚫 문 앞이 막혀 손님이 못 들어와요. 한 칸만 비워주세요!",
+    "dCash": 0,
+    "dInst": 0,
+    "dSave": 0,
+    "dTx": 0
+   },
+   "doorGhost": {
+    "ok": false,
+    "label": "🚫 문 앞 막힘",
+    "reason": "door",
+    "toast": "문 앞이 막혀 손님이 못 들어와요. 한 칸만 비워주세요!"
+   },
+   "doorInner": {
+    "r": null,
+    "last": {
+     "reason": "door",
+     "label": "문 앞 막힘",
+     "toast": "문 앞이 막혀 손님이 못 들어와요. 한 칸만 비워주세요!",
+     "info": {
+      "itemId": "bed_001",
+      "x": 3,
+      "y": 5,
+      "rot": 1,
+      "src": "place"
+     },
+     "at": 5601,
+     "seq": 2
+    }
+   },
+   "path": {
+    "first": "i_18",
+    "second": null,
+    "last": {
+     "reason": "path",
+     "label": "길 끊김",
+     "toast": "여기 놓으면 길이 끊겨요. 복도는 살짝 열어둘게요!",
+     "info": {
+      "itemId": "COM02",
+      "x": 14,
+      "y": 4,
+      "rot": 0,
+      "src": "place"
+     },
+     "at": 5601.699999999255,
+     "seq": 3
+    },
+    "toast": "🚫 여기 놓으면 길이 끊겨요. 복도는 살짝 열어둘게요!",
+    "dCash": 0,
+    "dSave": 0,
+    "dInst": 0
+   },
+   "pathGhost": {
+    "ok": false,
+    "label": "🚫 길 끊김",
+    "reason": "path",
+    "toast": "여기 놓으면 길이 끊겨요. 복도는 살짝 열어둘게요!"
+   },
+   "pathRestored": {
+    "ok": true,
+    "last": {
+     "reason": "path",
+     "label": "길 끊김",
+     "toast": "여기 놓으면 길이 끊겨요. 복도는 살짝 열어둘게요!",
+     "info": {
+      "itemId": "COM02",
+      "x": 14,
+      "y": 4,
+      "rot": 0,
+      "src": "place"
+     },
+     "at": 5601.699999999255,
+     "seq": 3
+    }
+   },
+   "wallPath": {
+    "first": true,
+    "second": false,
+    "last": {
+     "reason": "path",
+     "label": "길 끊김",
+     "toast": "여기 놓으면 길이 끊겨요. 복도는 살짝 열어둘게요!",
+     "info": {
+      "kind": "wall",
+      "x": 14,
+      "y": 4,
+      "src": "wall"
+     },
+     "at": 5604.199999999255,
+     "seq": 4
+    },
+    "toast": "🚫 여기 놓으면 길이 끊겨요. 복도는 살짝 열어둘게요!",
+    "dCash": 0,
+    "dSave": 0
+   },
+   "use": {
+    "u1": true,
+    "u2": true,
+    "u3": null,
+    "last": {
+     "reason": "use",
+     "label": "사용할 길 없음",
+     "toast": "이 가구를 쓰러 갈 길이 없어져요. 앞쪽 한 칸만 비워주세요!",
+     "info": {
+      "itemId": "COM02",
+      "x": 3,
+      "y": 4,
+      "rot": 0,
+      "src": "place"
+     },
+     "at": 5605.39999999851,
+     "seq": 5
+    },
+    "toast": "🚫 이 가구를 쓰러 갈 길이 없어져요. 앞쪽 한 칸만 비워주세요!",
+    "dCash": 0,
+    "dSave": 0,
+    "dInst": 0
+   },
+   "useGhost": {
+    "ok": false,
+    "label": "🚫 사용할 길 없음",
+    "reason": "use",
+    "toast": "이 가구를 쓰러 갈 길이 없어져요. 앞쪽 한 칸만 비워주세요!"
+   },
+   "pocket": {
+    "ok": false,
+    "reason": "use",
+    "label": "사용할 길 없음",
+    "toast": "이 가구를 쓰러 갈 길이 없어져요. 앞쪽 한 칸만 비워주세요!",
+    "cells": [
+     [
+      20,
+      3
+     ],
+     [
+      21,
+      3
+     ]
+    ],
+    "uid": "pk",
+    "itemId": "LOB01"
+   },
+   "legacy": {
+    "doorCntBefore": 1,
+    "corBefore": "invalid",
+    "unrelatedOk": true,
+    "worsenBlocked": null,
+    "worsenLast": {
+     "reason": "door",
+     "label": "문 앞 막힘",
+     "toast": "문 앞이 막혀 손님이 못 들어와요. 한 칸만 비워주세요!",
+     "info": {
+      "itemId": "COM02",
+      "x": 7,
+      "y": 10,
+      "rot": 0,
+      "src": "place"
+     },
+     "at": 5608.0999999996275,
+     "seq": 6
+    },
+    "repair1": true,
+    "repair2": true,
+    "demolishOk": true,
+    "corAfter": "valid"
+   }
+  },
+  "rotation": {
+   "q63": {
+    "ok": true,
+    "reason": "",
+    "w": 6,
+    "h": 3
+   },
+   "start": {
+    "ok": true,
+    "w": 3,
+    "h": 6,
+    "rot": true
+   },
+   "toggled": {
+    "t": true,
+    "ok": true,
+    "w": 6,
+    "h": 3,
+    "rot": false,
+    "rect": {
+     "x1": 11,
+     "y1": 10,
+     "x2": 16,
+     "y2": 12
+    }
+   },
+   "qAfter": {
+    "ok": true,
+    "w": 6,
+    "h": 3,
+    "reason": ""
+   },
+   "build": {
+    "zoneId": "z_25",
+    "status": "valid",
+    "rect": [
+     11,
+     10,
+     16,
+     12
+    ],
+    "dCash": 4500,
+    "total": 4500
+   }
+  },
+  "gradeSheet": {
+   "hint": "🏠 고시원 1 · 1★ — 1★ 이하 가구만 놓을 수 있어요 (상위 등급은 🔒)",
+   "lockedCount": 48,
+   "locked": [
+    {
+     "tool": "item:bed_007",
+     "need": "2",
+     "meta": "🔒 객실 2★부터"
+    },
+    {
+     "tool": "item:bed_008",
+     "need": "2",
+     "meta": "🔒 객실 2★부터"
+    },
+    {
+     "tool": "item:bed_009",
+     "need": "2",
+     "meta": "🔒 객실 2★부터"
+    },
+    {
+     "tool": "item:bed_010",
+     "need": "2",
+     "meta": "🔒 객실 2★부터"
+    },
+    {
+     "tool": "item:bed_011",
+     "need": "2",
+     "meta": "🔒 객실 2★부터"
+    },
+    {
+     "tool": "item:bed_012",
+     "need": "2",
+     "meta": "🔒 객실 2★부터"
+    }
+   ]
+  },
+  "gradeTap": {
+   "toast": "🔒 객실 3★부터 놓을 수 있어요! 방을 먼저 업그레이드해 주세요",
+   "tool": "pan",
+   "hintHtml": "🔒 객실 3★부터 놓을 수 있어요! 방을 먼저 업그레이드해 주세요 <button type=\"button\" id=\"m53SheetUpBtn\" class=\"m53-hint-btn\">⬆️ 방 업그레이드</button>",
+   "upBtn": true,
+   "last": {
+    "reason": "grade",
+    "label": "객실 3★부터",
+    "info": {
+     "itemId": "bed_014",
+     "zoneId": "z_3",
+     "x": null,
+     "y": null,
+     "room": 1,
+     "need": 3,
+     "src": "place"
+    },
+    "at": 7231.299999998882,
+    "seq": 1
+   }
+  },
+  "gradeBlock": {
+   "r": null,
+   "dCash": 0,
+   "dInst": 0,
+   "dSave": 0,
+   "last": {
+    "reason": "grade",
+    "label": "객실 3★부터",
+    "info": {
+     "itemId": "bed_014",
+     "zoneId": "z_3",
+     "x": 4,
+     "y": 3,
+     "room": 1,
+     "need": 3,
+     "src": "place"
+    },
+    "at": 7946.199999999255,
+    "seq": 2
+   },
+   "toast": "🔒 객실 3★부터 놓을 수 있어요! 방을 먼저 업그레이드해 주세요",
+   "ghost": {
+    "ok": false,
+    "label": "🔒 객실 3★부터",
+    "reason": "grade",
+    "toast": null
+   },
+   "obst": [
+    [
+     "guidePill",
+     "flex",
+     "visible",
+     586,
+     622,
+     44,
+     340,
+     "1",
+     "guide-pill show"
+    ],
+    [
+     "toast",
+     "block",
+     "visible",
+     87,
+     202,
+     8,
+     88,
+     "1",
+     "toast show"
+    ],
+    [
+     "m34CtxBar",
+     "flex",
+     "visible",
+     530,
+     580,
+     18,
+     366,
+     "1",
+     "m34-ctxbar"
+    ],
+    [
+     "hireHint",
+     "none",
+     "visible",
+     0,
+     0,
+     0,
+     0,
+     "0",
+     "hire-hint"
+    ],
+    [
+     "inspectPanel",
+     "block",
+     "visible",
+     89,
+     495,
+     94,
+     330,
+     "1",
+     "inspect-panel show"
+    ],
+    [
+     "m46Bubble",
+     "hidden"
+    ],
+    [
+     "m43Bar",
+     "hidden"
+    ],
+    [
+     "m52SetBar",
+     "hidden"
+    ]
+   ],
+   "vp": [
+    81,
+    664,
+    0,
+    384
+   ],
+   "sheetHidden": true,
+   "sheetInfo": {
+    "hidden": true,
+    "disp": "none"
+   },
+   "shortcut": {
+    "exists": true,
+    "hidden": false,
+    "text": "⬆️ 방 업그레이드",
+    "rect": {
+     "x0": 129.8671875,
+     "y0": 621.8125,
+     "x1": 254.1328125,
+     "y1": 659.8125,
+     "w": 124.265625,
+     "h": 38
+    }
+   }
+  },
+  "gradeAllow": {
+   "oneStar": {
+    "id": "room_002",
+    "ok": "i_16",
+    "dCash": 20,
+    "last": {
+     "reason": "grade",
+     "label": "객실 3★부터",
+     "info": {
+      "itemId": "bed_014",
+      "zoneId": "z_3",
+      "x": 4,
+      "y": 3,
+      "room": 1,
+      "need": 3,
+      "src": "place"
+     },
+     "at": 7946.199999999255,
+     "seq": 2
+    }
+   },
+   "lobby": {
+    "ok": "i_19",
+    "lobbyGrade": 2,
+    "dCash": 360,
+    "last": {
+     "reason": "grade",
+     "label": "객실 3★부터",
+     "info": {
+      "itemId": "bed_014",
+      "zoneId": "z_3",
+      "x": 4,
+      "y": 3,
+      "room": 1,
+      "need": 3,
+      "src": "place"
+     },
+     "at": 7946.199999999255,
+     "seq": 2
+    }
+   }
+  },
+  "legacyHigh": {
+   "kept": true,
+   "itemId": "bed_014",
+   "tier": 3,
+   "roomGrade": 2,
+   "roomStatus": "valid",
+   "bedUid": "i_7"
+  },
+  "roomUpgrade": {
+   "beforeGrade": 1,
+   "upgraded": true,
+   "afterGrade": 2,
+   "bedTier": 2,
+   "dCash": 800,
+   "status": "valid"
+  },
+  "gradeAfterUp": {
+   "grade": 2,
+   "free1": [
+    4,
+    3
+   ],
+   "free2x": [
+    4,
+    3
+   ],
+   "it2": "room_007",
+   "ghost2": null,
+   "ghost3": {
+    "ok": false,
+    "label": "🔒 객실 3★부터",
+    "reason": "grade",
+    "toast": null
+   }
+  },
+  "expandBtn": {
+   "exists": true,
+   "id": "m53ExpandBtn",
+   "title": "땅 확장",
+   "aria": "땅 확장",
+   "text": "🗺️",
+   "visible": true,
+   "rect": {
+    "x0": 336,
+    "y0": 279,
+    "x1": 370,
+    "y1": 313,
+    "w": 34,
+    "h": 34
+   }
+  },
+  "expandModal": {
+   "show": true,
+   "title": "🗺️ 부지 확장",
+   "text": "현재 부지 26 × 16 · 누적 확장 0회 · 다음 확장 +6칸 = 500원 ➡️ 동쪽 (+6칸) 서·북 확장 시 가구·구역·입구가 함께 이동해요 500원 ⬅️ 서쪽 (+6칸) 서·북 확장 시 가구·구역·입구가 함께 이동해요 500원 ⬆️ 북쪽 (+6칸) 서·북 확장 시 가구·구역·입구가 함께 이동해요 500원"
+  },
+  "ghostShot": {
+   "hover": {
+    "ok": false,
+    "reason": "door",
+    "label": "🚫 문 앞 막힘",
+    "cells": [
+     [
+      3,
+      7
+     ]
+    ],
+    "at": 9651.599999999627
+   },
+   "click": {
+    "toast": "🚫 문 앞이 막혀 손님이 못 들어와요. 한 칸만 비워주세요!",
+    "last": {
+     "reason": "door",
+     "label": "문 앞 막힘",
+     "toast": "문 앞이 막혀 손님이 못 들어와요. 한 칸만 비워주세요!",
+     "info": {
+      "itemId": "COM02",
+      "x": 3,
+      "y": 7,
+      "rot": 0,
+      "src": "place"
+     },
+     "at": 9964.699999999255,
+     "seq": 1
+    },
+    "ghost": {
+     "ok": false,
+     "reason": "door",
+     "label": "🚫 문 앞 막힘",
+     "cells": [
+      [
+       3,
+       7
+      ]
+     ],
+     "at": 9963.099999999627
+    }
+   }
+  },
+  "gradeShot": {
+   "toast": "🎯 다음 목표: 전 존 운영 (7종) 2/7",
+   "ghost": {
+    "ok": false,
+    "reason": "grade",
+    "label": "🔒 객실 3★부터",
+    "cells": [
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "at": 12524.5
+   },
+   "sc": {
+    "exists": true,
+    "hidden": false,
+    "text": "⬆️ 방 업그레이드",
+    "rect": {
+     "x0": 129.8671875,
+     "y0": 582.8125,
+     "x1": 254.1328125,
+     "y1": 620.8125,
+     "w": 124.265625,
+     "h": 38
+    }
+   },
+   "gObj": {
+    "show": true,
+    "ok": false,
+    "kind": "item",
+    "cells": [
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "label": "🔒 객실 3★부터 · 패브릭 헤드보드 침대",
+    "item": {
+     "id": "bed_014",
+     "x": 2,
+     "y": 4,
+     "rot": 3
+    },
+    "m53": "grade"
+   },
+   "plan": {
+    "def": {
+     "id": "bed_014",
+     "name": "패브릭 헤드보드 침대",
+     "categoryId": "bed",
+     "tier": 3,
+     "themeTags": [
+      "독서"
+     ],
+     "description": "등 기대고 책 보기 딱 좋아.",
+     "footprint": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "rotatable": true,
+     "placement": "floor",
+     "price": 314,
+     "power": 0,
+     "comfort": 62,
+     "serviceTags": [
+      "bed"
+     ],
+     "zoneTags": [
+      "bed"
+     ],
+     "capacity": 1,
+     "unlockStage": 1,
+     "allowedZones": [
+      "room"
+     ],
+     "repFocus": "grade",
+     "emoji": "🛏️",
+     "color": "#9a8cc4",
+     "shape": "bed",
+     "role": "bed",
+     "cellCount": 2,
+     "maint": 4,
+     "access": [
+      [
+       1,
+       0
+      ],
+      [
+       -1,
+       0
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "assetId": "asset_bed_014",
+     "effects": {
+      "repFocus": "grade",
+      "sleep": true
+     },
+     "unlock": {
+      "hotelStars": 3
+     }
+    },
+    "id": "bed_014",
+    "rot": 3,
+    "x": 2,
+    "y": 4,
+    "cells": [
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "dist": 0,
+    "attach": 0,
+    "doorBlock": 0,
+    "facing": 0,
+    "score": 3,
+    "ok": true,
+    "autoRot": true,
+    "snapped": false,
+    "label": "🛏️ 패브릭 헤드보드 침대 · 314원"
+   },
+   "tool": "item:bed_014",
+   "sel": null
+  },
+  "errors": []
+ },
+ "C_mini": {
+  "btn": {
+   "exists": true,
+   "id": "m53ExpandBtn",
+   "title": "땅 확장",
+   "aria": "땅 확장",
+   "text": "🗺️",
+   "visible": true,
+   "rect": {
+    "x0": 346,
+    "y0": 171,
+    "x1": 370,
+    "y1": 195,
+    "w": 24,
+    "h": 24
+   }
+  },
+  "vp": {
+   "x0": 0,
+   "y0": 63,
+   "x1": 384,
+   "y1": 254
+  },
+  "hit": true,
+  "overlaps": [],
+  "sideOut": [],
+  "overflow": {
+   "sw": 384,
+   "iw": 384
+  }
+ },
+ "D_cutscene": {
+  "enterAt3xMs": 1181,
+  "skipDesire": {
+   "ok": true,
+   "state": "mongsil",
+   "skipped": 1
+  },
+  "manualTap": {
+   "taps": 1,
+   "state": "install",
+   "guideFolded": true,
+   "dCash": 0,
+   "dTx": 0,
+   "dCheckins": 0,
+   "cutTapsStat": 1
+  },
+  "watchMs": 2981,
+  "use": {
+   "useKind": "sleep",
+   "bubble": "💤 쿨쿨…",
+   "badge": "💤 쿨쿨…"
+  },
+  "done1": {
+   "seen": {
+    "1": 1798359926147
+   },
+   "c53": 0,
+   "convCount": 1,
+   "stats": {
+    "blockedDoor": 0,
+    "blockedPath": 0,
+    "blockedUse": 0,
+    "blockedGrade": 0,
+    "blockedWall": 0,
+    "blockedPreset": 0,
+    "blockedMove": 0,
+    "blockedRot": 0,
+    "blockedUpgrade": 0,
+    "previews": 0,
+    "savesBlocked": 0,
+    "cutStarts": 2,
+    "cutSkips": 1,
+    "cutDone": 1,
+    "cutTaps": 1,
+    "cutDupes": 0,
+    "cutConverts": 1
+   },
+   "guests": [
+    {
+     "id": "g_14",
+     "state": "toRoom",
+     "cut": false,
+     "conv": false
+    },
+    {
+     "id": "g_15",
+     "state": "inRoom",
+     "cut": false,
+     "conv": true
+    }
+   ]
+  },
+  "autoTap": {
+   "pre": {
+    "cash": 59600,
+    "cost": 490,
+    "corW": 13
+   },
+   "taps": 1,
+   "stateAfterTap": "watch",
+   "postCash": 59110,
+   "corW": 18,
+   "cutState": "watch"
+  },
+  "dup": {
+   "a": true,
+   "b": false,
+   "c": false,
+   "on": true,
+   "c53": 1,
+   "guestId": "c53_005624f006081f03_m53_1"
+  },
+  "errors": []
+ },
+ "E_shots": [
+  "m53_path_block_ghost.png",
+  "m53_room_grade_lock.png",
+  "m53_expand_button_and_cutscene.png"
+ ],
+ "elapsed_s": 63.2
+}
