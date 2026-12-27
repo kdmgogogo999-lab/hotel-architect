@@ -62,7 +62,7 @@
 - `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBbpGrx0JfEFHsA9UHimfl5s` → **"Its 126 saved values are kept"** · 새 seen `p4IerbzxtRaSaJRCLhanBBVvCRQGZ2EB0rEl0uqbagXg`
 - `mini-app pull` md5 `8cc91abebf91fb25cd854012109f3cad` = 로컬 빌드 index.html md5 (동일, 1,545KB)
 - 배포 직후 `state get`: 126키 총 1,020,048자 동일 · **126/126키 바이트 동일**(md5 `2a5fc30e3e892f6239398b154da0497f`, diff 0·소실 0) · `backup/m56_state_after_*.json`
-- GitHub `origin main` 커밋 `(pre-rewrite)` 푸시 완료 (`(pre-rewrite)..(pre-rewrite)`, `backup/` 제외).
+- GitHub `origin main` 푸시 완료 (`backup/` 제외).
 
 ## 6) 알려진 한계
 - `🔁 연속` 토글은 직접 배치 도구(벽·문·바닥·철거·가구·자유 구역)에만 적용 — 원샷 시설(프리셋)은 항상 단발 확정 후 pan 복귀(연속 토글 미표시).
