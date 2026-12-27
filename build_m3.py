@@ -22,10 +22,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M5.3', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M5.4', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M5.3 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M5.4 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -56,7 +56,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M5.3 · 3D ISO';
+      if (line) line.textContent = 'M5.4 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -246,8 +246,8 @@ function newGoshiwonGame() {
     G.instances.push(inst);
     return inst;
   };
-  putInst('LOB01', 8, 10, 0);     // 프런트데스크 (2×1)
-  putInst('LOB06', 9, 12, 0);     // 대형화분
+  putInst('LOB01', 8, 11, 0);     // 프런트데스크 (2×1) — M5.4: 벽에서 1칸 앞(뒤 (8,10),(9,10) 직원 통로 확보)
+  putInst('LOB06', 6, 10, 0);     // 대형화분
   putInst('bed_001', 2, 3, 1);    // 고시원 1 간이 매트 (세로 2×1)
   putInst('room_009', 5, 5, 0);   // 협탁
   putInst('bed_001', 11, 3, 1);   // 고시원 2 간이 매트
@@ -256,8 +256,8 @@ function newGoshiwonGame() {
   const startRoles = ['reception', 'cleaner', 'builder'];
   for (const role of startRoles) {
     const s = createStaff(role, { skill: 3, silent: true });
-    // M4.6 — 프런트 직원은 처음부터 데스크 직원석(LOB01 앞 인접 칸 (8,12), 뒤는 벽)에 스폰 (입구 앞 방치 방지)
-    if (role === 'reception') { s.x = 8; s.y = 11; } else { s.x = 7; s.y = 12; }
+    // M5.4 — 프런트 직원은 데스크 바로 뒤 직원 통로 칸(8,10)에 스폰 (벽 밀착 레이아웃에서도 손님 쪽 금지)
+    if (role === 'reception') { s.x = 8; s.y = 10; } else { s.x = 7; s.y = 12; }
     G.hireCounts[role] = 1;
   }
   reindexZones(); reindexInstances(); refreshZones();
@@ -340,7 +340,7 @@ NEW_M33_STRIP = r'''  function renderFilterBar() {
         cardHtml('ops:m46replay', '📖', '관리인 튜토리얼', '다시 보기', ''),
         cardHtml('ops:m49replay', '🌸', '스토리 튜토리얼', '다시 보기', ''),
         cardHtml('ops:m50cut', '🎬', '그랜드 오픈 컷신', '다시 보기', ''),
-        cardHtml('ops:diag', 'ℹ️', '버전 · 진단 정보', (function () { try { var D = window.__HA_DIAG__; return (D && D.errors && D.errors.length) ? ('⚠ 오류 ' + D.errors.length) : ((D && D.build) || 'M5.3'); } catch (eD) { return 'M5.3'; } })(), '')
+        cardHtml('ops:diag', 'ℹ️', '버전 · 진단 정보', (function () { try { var D = window.__HA_DIAG__; return (D && D.errors && D.errors.length) ? ('⚠ 오류 ' + D.errors.length) : ((D && D.build) || 'M5.4'); } catch (eD) { return 'M5.4'; } })(), '')
       ].join('');
     }
     strip.dataset.cols = String(cols);
@@ -471,9 +471,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M5.3 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M5.4 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M5.3 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M5.4 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -486,7 +486,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M5.3" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M5.4" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -554,10 +554,11 @@ def main():
     m51extras = read(PARTS / 'm51_extras.js')
     m52extras = read(PARTS / 'm52_extras.js')
     m53extras = read(PARTS / 'm53_extras.js')
+    m54extras = read(PARTS / 'm54_extras.js')
     marker = '  // ---------- 입력 ----------\n'
     if src.count(marker) != 1:
         raise SystemExit('[build] input marker count ' + str(src.count(marker)))
-    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + marker)
+    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + marker)
 
     # ---------- 4e. rename 2D render and add dispatcher ----------
     src = must_replace(src, '\n  function render() {\n    const w = viewport.clientWidth, h = viewport.clientHeight;\n    ctx.clearRect(0, 0, w, h);',

@@ -467,6 +467,8 @@
     var g = sp.g;
     if (sp.kind === 'bed') {
       var breathe = Math.sin(t * (Math.PI * 2 / 1.8) + m52NumId(g) * 0.37);
+      /* M5.4 — 아이소메트릭 이불·베개 드로잉(아틀라스 재굽기 0) */
+      if (typeof m54DrawBedScene === 'function') { m54DrawBedScene(a, sp, breathe); return; }
       var cols = m52BlanketCols(g.kindId);
       m52DrawLying(a, sp, { pillow: true, blanket: true, blanketCols: cols, breath: breathe, faceDir: 2 });
       return;

@@ -100,6 +100,7 @@
     function m50Lbl() { try { const M = (typeof window !== 'undefined') ? window.__HA_M50__ : null; return !!(M && M.labelsOn && M.labelsOn()); } catch (e) { return false; } }
     let lastGauges = [], lastThoughts = [], lastRoomBadges = [], lastStaffTags = [];
     let lastCull = { objects: 0, culled: 0, tiles: 0, drawn: 0 };
+    let lastDrawOrder = [];
     const SAFE_X = 6, SAFE_Y = 6;
     // M3.7 — 라벨/말풍선 겹침 정리용 상태
     let lastBubbles = [], lastDrops = 0, lastOverlaps = 0;
@@ -316,6 +317,14 @@
     }
     function centerOnTile(tx, ty) { cam.gx = tx; cam.gz = ty; clampTarget(); }
     function zoomStep(f) { if (f > 0) cam.ppuT = clamp(cam.ppuT / f, PPU_MIN, PPU_MAX); }
+    /* M5.4 — 전체 풀샷(fitView) 목표값: 카메라 상태를 바꾸지 않고 목표만 계산 */
+    function fitTarget() {
+      const sv = { gx: cam.gx, gz: cam.gz, ppuT: cam.ppuT };
+      centerCamera();
+      const out = { gx: cam.gx, gz: cam.gz, ppuT: cam.ppuT };
+      cam.gx = sv.gx; cam.gz = sv.gz; cam.ppuT = sv.ppuT;
+      return out;
+    }
     function focusTile(cx, cz, r) {
       cam.gx = cx; cam.gz = cz; clampTarget();
       if (cam.ppuT < 62) cam.ppuT = 62;
@@ -630,12 +639,23 @@
       }
       for (let i = 0; i < G.staff.length; i++) {
         const s = G.staff[i];
-        const st = charState(s.id, s.x, s.y, dt, s.facing);
+        /* M5.4 — 프런트 직원은 데스크 안쪽 슬롯(벽과 상판 사이)에 서서 상반신만 내민다: 시각 위치·깊이 덮어쓰기 */
+        let sx0 = s.x, sy0 = s.y, dOver = null;
+        try {
+          if (s.m45Desk && s.m45Desk.inside && typeof s.m45Desk.wx === 'number' && s.m45AtDesk) {
+            sx0 = s.m45Desk.wx - 0.5; sy0 = s.m45Desk.wz - 0.5;
+            if (typeof findFrontDesk === 'function') {
+              const fd0 = findFrontDesk();
+              if (fd0) { const pp0 = instPose(fd0); dOver = (pp0.ax + pp0.az) - 0.03; }
+            }
+          }
+        } catch (eM54sv) {}
+        const st = charState(s.id, sx0, sy0, dt, s.facing);
         const ax = st.vx + 0.5, az = st.vz + 0.5;
         const p = project(ax, 0, az);
         let si = 0;
         try { si = Math.max(0, (typeof HAIR_STYLES !== 'undefined' ? HAIR_STYLES : ['short', 'bun', 'bob', 'spiky']).indexOf(s.profile && s.profile.style)); } catch (e) {}
-        cdraw.push({ d: ax + az + 0.32, t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: charFrameKey('staff:' + s.role + ':' + si, st.dir), baseKey: 'staff:' + s.role + ':' + si, dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id });
+        cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: charFrameKey('staff:' + s.role + ':' + si, st.dir), baseKey: 'staff:' + s.role + ':' + si, dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, m54inside: dOver !== null });
       }
       for (let i = 0; i < cdraw.length; i++) {
         const c = cdraw[i];
@@ -654,8 +674,10 @@
 
       // draw sorted
       const yOff = 0;
+      lastDrawOrder = [];
       for (let i = 0; i < list.length; i++) {
         const o = list[i];
+        if (lastDrawOrder.length < 220) lastDrawOrder.push({ k: o.k, u: o.u, d: Math.round(o.d * 1000) / 1000, id: o.id || null });
         if (o.k === 'wall') {
           blitKey(o.key, o.sx, o.sy, sc, { syScale: wallScaleY });
         } else if (o.k === 'decor') {
@@ -1430,13 +1452,15 @@
       // M5.2 — 플로팅 수익 글자 Y 스태거: 겹치면 위로 한 줄씩 쌓아 비겹침
       {
         const placedF = [];
+        /* M5.4 — 라벨·게이지(placed)를 장애물로 시드: 플로팅 텍스트가 '프런트데스크' 같은 이름표와 겹치지 않고 위로 쌓인다 */
+        for (let pj = 0; pj < placed.length; pj++) { const r0 = placed[pj]; placedF.push({ x0: r0.x0 - 2, x1: r0.x1 + 2, y0: r0.y0 - 2, y1: r0.y1 + 2, seed: true }); }
         for (let i = 0; i < floats.length; i++) {
           const f = floats[i];
-          const p = project(f.x / TILE, 0.8, f.y / TILE);
+          const p = project(f.x / TILE, 0.95, f.y / TILE);
           ctx.font = 'bold 13px Pretendard, sans-serif';
           const tw = ctx.measureText(f.text).width;
           let py = p.y;
-          for (let tries = 0; tries < 8; tries++) {
+          for (let tries = 0; tries < 10; tries++) {
             let hit = false;
             for (let j = 0; j < placedF.length; j++) {
               const r = placedF[j];
@@ -1840,6 +1864,9 @@
       is3D: true, engine: 'M3-ISO',
       resize: resize, centerCamera: centerCamera, centerOnTile: centerOnTile, focusTile: focusTile, screenToTile: screenToTile,
       clearFocusFx: function () { focusFx = null; },
+      fitTarget: fitTarget,
+      drawOrder: function () { return lastDrawOrder.slice(); },
+      allLabels: function () { return lastLabels.slice(); },
       /* M5.2 — 포즈 드로잉용 프레임 조회 */
       frame: function (key) { const f = FR[key]; if (!f) return null; const im = imgs[f[0]]; if (!im || !im.complete || !im.naturalWidth) return null; return { im: im, f: f }; },
       charKey: function (base, dir) { return charFrameKey(base, dir); },
@@ -1870,7 +1897,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M5.3', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M5.4', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

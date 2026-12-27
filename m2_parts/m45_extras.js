@@ -19,6 +19,7 @@
     var r = ((rot || 0) % 4 + 4) % 4;
     return [[0, 1], [-1, 0], [0, -1], [1, 0]][r];
   }
+  /* M5.4 — 직원은 절대 손님 쪽(앞)에 서지 않는다: 후보는 '뒤 칸'과 '양 끝 칸'만 (앞 칸 fallback 제거) */
   function m45DeskCandidates(fd) {
     try {
       var cells = instCells(fd);
@@ -37,13 +38,12 @@
         var k = x + ',' + y;
         if (inSet[k] || seen[k]) return;
         seen[k] = 1;
-        tiers[tier].push({ k: k, x: x, y: y, d: Math.hypot((x + 0.5) - cx, (y + 0.5) - cy) });
+        tiers[tier].push({ k: k, x: x, y: y, back: (tier === 0), d: Math.hypot((x + 0.5) - cx, (y + 0.5) - cy) });
       }
       for (i = 0; i < cells.length; i++) {
         var c = cells[i];
-        push(0, c[0] + b[0], c[1] + b[1]);           // 1순위: 데스크 바로 뒤(직원석)
-        push(1, c[0] + f[0], c[1] + f[1]);           // 2순위: 뒤가 벽/가구로 막혔을 때 손님 쪽 인접 칸
-        push(2, c[0] + perp[0], c[1] + perp[1]);     // 3순위: 데스크 양 끝 칸
+        push(0, c[0] + b[0], c[1] + b[1]);           // 1순위: 데스크 바로 뒤(직원 통로/직원석)
+        push(2, c[0] + perp[0], c[1] + perp[1]);     // 2순위: 데스크 양 끝 칸 (뒤 통로가 있을 때만 보조)
         push(2, c[0] - perp[0], c[1] - perp[1]);
       }
       var out = [];
@@ -54,6 +54,28 @@
       return out;
     } catch (e) { return []; }
   }
+  /* 데스크 '안쪽 슬롯' — 벽과 상판 사이(데스크 중심에서 뒤로 0.42타일 · 손님 반대쪽).
+     통로가 있든 벽에 밀착이든 이 좌표에서 상반신만 내밀고 손님을 맞는다. */
+  function m45DeskSpanAcross(fd, front) {
+    var sz = instSize(fd);
+    var px = -front[1], pz = front[0];
+    var span = Math.abs(px) * sz.w + Math.abs(pz) * sz.h;
+    return { px: px, pz: pz, span: span, sz: sz };
+  }
+  function m45DeskSlot(fd, front, idx) {
+    try {
+      var a = m45DeskSpanAcross(fd, front);
+      var cx = fd.x + a.sz.w / 2, cz = fd.y + a.sz.h / 2;
+      var offs = [0, 0.42, -0.42, 0.78, -0.78, 1.08, -1.08];
+      var off = offs[idx % offs.length] || 0;
+      var lim = Math.max(0, a.span / 2 - 0.42);
+      if (off > lim) off = lim;
+      if (off < -lim) off = -lim;
+      var wx = cx - front[0] * 0.42 + a.px * off;
+      var wz = cz - front[1] * 0.42 + a.pz * off;
+      return { wx: wx, wz: wz, off: off };
+    } catch (e) { return { wx: fd.x + 0.5, wz: fd.y + 0.5, off: 0 }; }
+  }
   function m45DeskPlan() {
     try {
       if (typeof G === 'undefined' || !G || typeof findFrontDesk !== 'function') return null;
@@ -63,19 +85,46 @@
       var cands = m45DeskCandidates(fd);
       var z = zoneAt(fd.x, fd.y);
       var spots = [], seenK = {};
-      for (var pass = 0; pass < 2 && spots.length < 4; pass++) {
+      /* 먼저 '뒤 통로 칸'만 찾는다 — 뒤가 벽/가구로 막혔으면 양 끝 칸으로 도망치지 않고 안쪽 슬롯 상주 */
+      for (var pass = 0; pass < 2 && spots.length < 6; pass++) {
         for (var i = 0; i < cands.length; i++) {
           var c = cands[i];
+          if (!c.back) continue;
           if (seenK[c.k]) continue;
           if (!canWalk(c.x, c.y, null)) continue;
           var cz = zoneAt(c.x, c.y);
           var inLobby = !!(cz && cz.type === 'lobby' && (!z || cz.id === z.id));
           if (pass === 0 && !inLobby) continue;
           seenK[c.k] = 1;
-          spots.push({ x: c.x, y: c.y, k: c.k, inLobby: inLobby });
+          spots.push({ x: c.x, y: c.y, k: c.k, inLobby: inLobby, inside: false });
         }
       }
-      return { uid: fd.uid, front: [front[0], front[1]], spots: spots, desk: { x: fd.x, y: fd.y, rot: fd.rot || 0 } };
+      /* 뒤 통로가 있는 호텔: 두 번째 직원까지는 통로 칸, 그 이상만 데스크 양 끝 칸 */
+      if (spots.length) {
+        for (var i2 = 0; i2 < cands.length && spots.length < 3; i2++) {
+          var c2 = cands[i2];
+          if (c2.back || seenK[c2.k]) continue;
+          if (!canWalk(c2.x, c2.y, null)) continue;
+          var cz2 = zoneAt(c2.x, c2.y);
+          if (!(cz2 && cz2.type === 'lobby' && (!z || cz2.id === z.id))) continue;
+          seenK[c2.k] = 1;
+          spots.push({ x: c2.x, y: c2.y, k: c2.k, inLobby: true, inside: false });
+        }
+      }
+      var inside = false;
+      if (!spots.length) {
+        /* 벽 밀착 데스크(통로 없음): 가상 안쪽 슬롯으로 상주 — 손님 쪽으로 보내지 않는다 */
+        inside = true;
+        spots = [];
+        for (var sI = 0; sI < 4; sI++) {
+          var sl = m45DeskSlot(fd, front, sI);
+          spots.push({ k: 'in:' + sI, inside: true, x: Math.floor(fd.x + instSize(fd).w / 2), y: Math.floor(fd.y + instSize(fd).h / 2), wx: sl.wx, wz: sl.wz });
+        }
+      } else {
+        /* 통로가 있는 데스크도 시각 정지는 안쪽 슬롯(상판 바로 뒤)에서 — BFS 목표는 통로 칸 */
+        for (var sJ = 0; sJ < spots.length; sJ++) { var sl2 = m45DeskSlot(fd, front, sJ); spots[sJ].wx = sl2.wx; spots[sJ].wz = sl2.wz; }
+      }
+      return { uid: fd.uid, front: [front[0], front[1]], spots: spots, desk: { x: fd.x, y: fd.y, rot: fd.rot || 0 }, inside: inside };
     } catch (e) { return null; }
   }
   function m45ReceptionStaff() {
@@ -96,14 +145,22 @@
       }
       if (!rec.length) { m45Dbg.lastPlan = null; return; }
       var plan = m45DeskPlan();
-      m45Dbg.lastPlan = plan ? { uid: plan.uid, front: plan.front, spots: plan.spots.map(function (p) { return [p.x, p.y]; }) } : null;
+      m45Dbg.lastPlan = plan ? { uid: plan.uid, front: plan.front, inside: plan.inside, spots: plan.spots.map(function (p) { return [p.x, p.y]; }) } : null;
       for (var i = 0; i < rec.length; i++) {
         var s = rec[i];
         if (s.jobId) continue; // 다른 업무가 배정되면 그 로직 우선
         var spot = (plan && plan.spots[i]) ? plan.spots[i] : null;
         if (!spot) { s.m45Desk = null; s.facing = null; s.m45AtDesk = false; continue; }
-        s.m45Desk = { x: spot.x, y: spot.y, fx: plan.front[0], fy: plan.front[1] };
+        s.m45Desk = { x: spot.x, y: spot.y, fx: plan.front[0], fy: plan.front[1],
+          inside: true, vslot: !!spot.inside, wx: spot.wx, wz: spot.wz, slot: i };
         s.facing = { x: plan.front[0], y: plan.front[1] };
+        if (spot.inside) {
+          /* 벽 밀착 데스크: 걸어갈 칸이 없으므로 논리 위치는 그대로 두고 '안쪽 슬롯'에 상주 */
+          if (s.path && s.path.length) s.path = [];
+          if (!s.m45AtDesk) m45Dbg.arrivals++;
+          s.m45AtDesk = true;
+          continue;
+        }
         if (m45AtSpot(s, spot)) {
           if (s.path && s.path.length) s.path = [];
           s.x = spot.x; s.y = spot.y;

@@ -84,6 +84,8 @@
         alertEl ? ('A' + (alertEl.children ? alertEl.children.length : 0) + ':' + (alertEl.textContent || '').length) : 'A0',
         (inspect && inspect.classList && inspect.classList.contains('show')) ? ('I' + (inspect.textContent || '').length) : 'I0',
         (document.body && document.body.classList && document.body.classList.contains('m40-easy')) ? 'E1' : 'E0',
+        /* M5.4 — 가구 시트 열림 여부(토스트 회피 규칙 전환) */
+        (function () { var sb = document.getElementById('itemSheetBg'); return (sb && !sb.hidden) ? 'K1' : 'K0'; })(),
         'S' + stBtnN
       ].join('|');
       if (key === m42InputKey) return;
@@ -180,6 +182,8 @@
       if (alertOn) {
         alertBottom = alertEl.getBoundingClientRect().bottom - vr.top;
       }
+      var sheetOpen = false;
+      try { var sheetBg0 = document.getElementById('itemSheetBg'); sheetOpen = !!(sheetBg0 && !sheetBg0.hidden); } catch (eSh) {}
       if (toastOn) {
         /* M4.7 — 알림 칩(alert) 아래 + 구역 토글 필(zToggle) 아래 중 더 낮은 쪽 */
         var topBase = -1;
@@ -187,6 +191,12 @@
         if (ztOn) topBase = Math.max(topBase, ztBottomVp);
         if (topBase >= 0) m42Css(toastEl, 'top', Math.round(topBase + M42_GAP) + 'px');
         var tr = toastEl.getBoundingClientRect();
+        /* M5.4 — 가구 시트가 열려 있으면 점검 패널/우측 툴바 회피 규칙을 끄고 상단 전체 폭(시트 위)으로 */
+        if (sheetOpen) {
+          var swMax = Math.max(160, Math.round(vw - 24));
+          m42Css(toastEl, 'left', Math.round(vw / 2) + 'px');
+          m42Css(toastEl, 'maxWidth', swMax + 'px');
+        }
         var tTop = tr.top - vr.top, tBot = tr.bottom - vr.top;
         /* M4.4 — 점검 패널이 열려 있으면 토스트도 패널 왼쪽 띠로 비켜 배치 (겹침 0) */
         var tLimit = sideLeftVp;
@@ -196,8 +206,8 @@
           var iLeftEdge = vw - irRight - irW;
           if (iLeftEdge - M42_GAP < tLimit) tLimit = iLeftEdge - M42_GAP;
         }
-        var hitSide = stVis && (tr.right - vr.left) > sideLeftVp - 2 && tBot > sideTopVp && tTop < sideBottomVp;
-        if ((hitSide || (tLimit < vw - 1 && (tr.right - vr.left) > tLimit - 2))) {
+        var hitSide = !sheetOpen && stVis && (tr.right - vr.left) > sideLeftVp - 2 && tBot > sideTopVp && tTop < sideBottomVp;
+        if (!sheetOpen && (hitSide || (tLimit < vw - 1 && (tr.right - vr.left) > tLimit - 2))) {
           var tLeft = M42_PAD_X, tRight = Math.max(tLeft + 80, tLimit - M42_PAD_X);
           m42Css(toastEl, 'left', Math.round((tLeft + tRight) / 2) + 'px');
           m42Css(toastEl, 'maxWidth', Math.round(tRight - tLeft) + 'px');

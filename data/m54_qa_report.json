@@ -1,0 +1,459 @@
+{
+ "build": "M5.4",
+ "time": "2026-12-27 18:40:49",
+ "A_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "has_m54_chunk": true,
+  "has_api": true,
+  "bed_branch_calls_m54": true,
+  "bed_no_external": true,
+  "desk_slot_fn": true,
+  "gate_wrappers": true,
+  "cam_fit": true,
+  "gitignore_backup": true,
+  "bed_layer_order": true,
+  "old_2d_sticker_unused_for_bed": true
+ },
+ "B_view": {
+  "bed": [
+   {
+    "item": "bed_007",
+    "rot": 0,
+    "area": 4225.0,
+    "dotAlong": 1.0,
+    "dotAcross": 1.0,
+    "tier": 2,
+    "yTop": 0.43,
+    "pillowToHead": 6.0,
+    "pillowToFoot": 162.5
+   },
+   {
+    "item": "bed_007",
+    "rot": 1,
+    "area": 4222.1,
+    "dotAlong": 1.0,
+    "dotAcross": 1.0,
+    "tier": 2,
+    "yTop": 0.43,
+    "pillowToHead": 9.9,
+    "pillowToFoot": 158.1
+   },
+   {
+    "item": "bed_007",
+    "rot": 2,
+    "area": 4222.1,
+    "dotAlong": 1.0,
+    "dotAcross": 1.0,
+    "tier": 2,
+    "yTop": 0.43,
+    "pillowToHead": 9.9,
+    "pillowToFoot": 158.1
+   },
+   {
+    "item": "bed_007",
+    "rot": 3,
+    "area": 4225.0,
+    "dotAlong": 1.0,
+    "dotAcross": 1.0,
+    "tier": 2,
+    "yTop": 0.43,
+    "pillowToHead": 6.0,
+    "pillowToFoot": 162.5
+   },
+   {
+    "item": "bed_001",
+    "rot": 1,
+    "area": 4221.3,
+    "dotAlong": 1.0,
+    "dotAcross": 1.0,
+    "tier": 1,
+    "yTop": 0.11,
+    "pillowToHead": 9.9,
+    "pillowToFoot": 158.1,
+    "breathe": [
+     0.738,
+     0.982
+    ]
+   },
+   {
+    "item": "bed_014",
+    "rot": 0,
+    "area": 4225.0,
+    "dotAlong": 1.0,
+    "dotAcross": 1.0,
+    "tier": 3,
+    "yTop": 0.43,
+    "pillowToHead": 6.0,
+    "pillowToFoot": 162.5
+   },
+   {
+    "item": "bed_014",
+    "rot": 2,
+    "area": 4222.1,
+    "dotAlong": 1.0,
+    "dotAcross": 1.0,
+    "tier": 3,
+    "yTop": 0.43,
+    "pillowToHead": 9.9,
+    "pillowToFoot": 158.1
+   }
+  ],
+  "front": {
+   "starter": {
+    "front": {
+     "ok": true,
+     "desk": {
+      "uid": "i_5",
+      "x": 8,
+      "y": 11,
+      "rot": 0
+     },
+     "planInside": false,
+     "reception": [
+      {
+       "id": "s_11",
+       "x": 8,
+       "y": 10,
+       "atDesk": true,
+       "hasDesk": true,
+       "wx": 9,
+       "wz": 11.08,
+       "slot": 0,
+       "vslot": false
+      }
+     ],
+     "recCount": 1,
+     "orderOk": true,
+     "customerSideAvoided": true,
+     "drawOrder": {
+      "desk": 134,
+      "staff": 132,
+      "staffAll": [
+       {
+        "k": 132,
+        "id": "s_11",
+        "d": 20.47
+       }
+      ],
+      "total": 207
+     },
+     "planSpots": 3
+    },
+    "walls": [
+     115,
+     122,
+     126
+    ]
+   },
+   "wallHug": {
+    "front": {
+     "ok": true,
+     "desk": {
+      "uid": "i_5",
+      "x": 8,
+      "y": 10,
+      "rot": 0
+     },
+     "planInside": true,
+     "reception": [
+      {
+       "id": "s_11",
+       "x": 8,
+       "y": 11,
+       "atDesk": true,
+       "hasDesk": true,
+       "wx": 9,
+       "wz": 10.08,
+       "slot": 0,
+       "vslot": true
+      }
+     ],
+     "recCount": 1,
+     "orderOk": true,
+     "customerSideAvoided": true,
+     "drawOrder": {
+      "desk": 124,
+      "staff": 123,
+      "staffAll": [
+       {
+        "k": 123,
+        "id": "s_11",
+        "d": 19.47
+       }
+      ],
+      "total": 207
+     },
+     "planSpots": 4
+    },
+    "walls": [
+     114,
+     121,
+     127
+    ]
+   }
+  },
+  "toast": {},
+  "floats": {
+   "sel": {
+    "kind": "inst",
+    "id": "i_5"
+   },
+   "label": {
+    "text": "프런트데스크",
+    "rect": [
+     111,
+     195,
+     177,
+     212
+    ]
+   },
+   "items": [
+    {
+     "text": "팁 +1원",
+     "rect": [
+      194,
+      227,
+      244,
+      246
+     ],
+     "hitLabel": false
+    },
+    {
+     "text": "+150원",
+     "rect": [
+      141,
+      227,
+      189,
+      246
+     ],
+     "hitLabel": false
+    }
+   ]
+  },
+  "bedPalettes": {
+   "1": "#fdf0d8",
+   "2": "#eef6ff",
+   "3": "#fff8dd",
+   "4": "#fff0f1",
+   "5": "#f8f4ff"
+  },
+  "badge": {
+   "idle": {
+    "exists": true,
+    "text": "🛏️ 1/5 · 첫 손님",
+    "visible": false,
+    "cutOn": false,
+    "cutState": "idle",
+    "installActive": false,
+    "shouldShow": false
+   }
+  },
+  "errors": []
+ },
+ "C_gate_cam": {
+  "steps": [
+   {
+    "step": "room",
+    "cash": 3000,
+    "gated": false
+   },
+   {
+    "step": "corridor",
+    "cash": 2600,
+    "gated": false
+   },
+   {
+    "step": "restaurant",
+    "cash": 2110,
+    "gated": true
+   }
+  ],
+  "gated": {
+   "cost": 4500,
+   "cash": 2110,
+   "open": false,
+   "need": 2390,
+   "stepKey": "restaurant",
+   "waiting": true,
+   "gated": true,
+   "guideShown": false,
+   "guideText": "예약이 늘어나 로비가 북적북적해지고 있어요.\n복도를 넓혀 손님들이 편하게 오가게 해 주세요.",
+   "cutKey": null,
+   "tutDone": false,
+   "skipped": false,
+   "pulse": false,
+   "cutOn": false,
+   "cutStepKey": null,
+   "cutState": "idle"
+  },
+  "gatedWait": {
+   "cut": false,
+   "starts": 0,
+   "c53": 0
+  },
+  "forcedAbort": {
+   "started": true,
+   "cut": false,
+   "c53": 0
+  },
+  "startWhenEnough": {
+   "afterMs": 170,
+   "state": "enter",
+   "bubble": ""
+  },
+  "camAtStart": {
+   "mode": "focus",
+   "ppuT": 92,
+   "fullPpuT": 22,
+   "zoomsIn": 4,
+   "log": [
+    {
+     "k": "full",
+     "why": "showcase-end",
+     "ppuT": 22,
+     "gx": 8,
+     "gz": 9.25,
+     "t": 5862
+    },
+    {
+     "k": "zoomIn",
+     "why": "showcase",
+     "t": 6507
+    },
+    {
+     "k": "full",
+     "why": "showcase-end",
+     "ppuT": 22,
+     "gx": 10.5,
+     "gz": 9.25,
+     "t": 6796
+    },
+    {
+     "k": "zoomIn",
+     "why": "cut:enter:n4",
+     "t": 10355
+    }
+   ]
+  },
+  "mongsil": {
+   "card": true,
+   "cardText": "🛎️ 몽실 4/5 레스토랑을 열어 대접할까요? ✅ 바로 설치 🖐️ 직접 해볼래요",
+   "bubble": "배고파요, 맛있는 거 먹고 싶어요…"
+  },
+  "afterAuto": {
+   "state": "watch",
+   "on": true,
+   "cash": 0,
+   "restBuilt": "upgrade"
+  },
+  "finished": {
+   "on": false,
+   "seen4": true,
+   "starts": 2,
+   "c53": 0
+  },
+  "camAfterDone": {
+   "mode": "full",
+   "fullShot": true,
+   "ppu": 22.0,
+   "ppuT": 22,
+   "fullPpuT": 22,
+   "fulls": 4,
+   "log": [
+    {
+     "k": "zoomIn",
+     "why": "cut:enter:n4",
+     "t": 10355
+    },
+    {
+     "k": "zoomIn",
+     "why": "cut:watch:n4",
+     "t": 12572
+    },
+    {
+     "k": "zoomIn",
+     "why": "showcase",
+     "t": 12572
+    },
+    {
+     "k": "zoomIn",
+     "why": "cut:use:n4",
+     "t": 13373
+    },
+    {
+     "k": "full",
+     "why": "cut-end",
+     "ppuT": 22,
+     "gx": 11.5,
+     "gz": 9.25,
+     "t": 13739
+    }
+   ]
+  },
+  "camRezoom": {
+   "cutStep": "upgrade",
+   "mode": "focus",
+   "ppuT": 92,
+   "fullPpuT": 22,
+   "zoomsIn": 8
+  },
+  "badgeInstallIdle": {
+   "state": "install",
+   "exists": true,
+   "text": "🛠️ 설치하는 중…",
+   "visible": false,
+   "cutOn": true,
+   "cutState": "install",
+   "installActive": false,
+   "shouldShow": false
+  },
+  "badgeInstallActive": {
+   "exists": true,
+   "text": "🛠️ 설치하는 중…",
+   "visible": true,
+   "cutOn": true,
+   "cutState": "install",
+   "installActive": true,
+   "shouldShow": true
+  },
+  "badgeWatch": {
+   "exists": true,
+   "text": "✨ 완성! 잠깐 감상해요",
+   "visible": true,
+   "cutOn": true,
+   "cutState": "watch",
+   "installActive": false,
+   "shouldShow": true
+  },
+  "camCancel": {
+   "movingBefore": true,
+   "ppuBefore": 132,
+   "ppuTBefore": 22,
+   "mode": "manual",
+   "cancels": 1,
+   "ppuAfterCancel": 132,
+   "ppuTAfterCancel": 132,
+   "ppuAfter650": 132,
+   "ppuTAfter650": 132,
+   "fullPpuT": 22,
+   "modeAfter650": "manual"
+  },
+  "errors": []
+ },
+ "D_screenshots": {
+  "sleep": "/workspace/hotel-architect-project/screenshots/m54_sleep_closeup.png",
+  "sleepParts": [
+   "/workspace/hotel-architect-project/screenshots/_m54_sleep_part0.png",
+   "/workspace/hotel-architect-project/screenshots/_m54_sleep_part1.png"
+  ],
+  "front": "/workspace/hotel-architect-project/screenshots/m54_front_desk_inside.png",
+  "frontParts": [
+   "/workspace/hotel-architect-project/screenshots/_m54_front_part0.png",
+   "/workspace/hotel-architect-project/screenshots/_m54_front_part1.png"
+  ],
+  "frontAfterShot": true,
+  "errors": []
+ },
+ "ok": true
+}
