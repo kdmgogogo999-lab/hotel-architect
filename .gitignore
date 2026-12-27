@@ -8,6 +8,7 @@ backup/
 *predeploy*.txt
 *.secret
 .env
+data/*user_saved_values*.json
 
 # Python / OS / temp build cache
 __pycache__/
