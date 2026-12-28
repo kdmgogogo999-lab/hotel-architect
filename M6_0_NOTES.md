@@ -51,4 +51,13 @@
 - 빌드 스탬프: 부품 모듈 `build`·`copyVersion`·진단 모두 `M6.0` 통일(회귀 테스트의 빌드 라벨·기존 콩이 2D 하드코딩 갱신)
 
 ## 5) 배포 · GitHub · Release
-(배포 후 기록)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update` 완료 (`code: updated`, 9 files uploaded: index.html + 아틀라스 8장 + BGM, 126 saved values kept)
+  - `mini-app pull` md5 `438843aeb74748933f27992e2c451f4e` = 로컬 `index.html` md5 (`backup/m60_pulled_index.html`)
+  - (참고: update 경고 `clipboard_blocked` 1건 — 기존 페이지의 navigator.clipboard 사용분, 이번 변경과 무관)
+- 상태 보존: 배포 전 `backup/m60_state_predeploy_fulldump.json` (126키, md5 `521c40779afc1a0c87d1247f5da6a549`) ↔ 배포 후 `backup/m60_state_after_fulldump.json` (md5 `521c40779afc1a0c87d1247f5da6a549`) — **126/126 키 바이트 동일** (`backup/m60_state_compare.json`: identical true)
+- GitHub 커밋: `7f9b08c` (feat M6.0) → `origin main` 푸시 (개인정보·저장값·`backup/`·zip 미포함, 정적 grep 0건)
+  - 같은 커밋에 `M6_0_COUPLE_TWIN_QUEEN_PLAN.md`·`M6_1_MULTI_FLOOR_PLAN.md`·`data/m60_team_specs.md`·`data/m61_team_specs.md`·`data/expert_90_rubric.md` 포함
+- GitHub Release: **`v6.0.0`** — `hotel-architect-m600-runnable.zip` (3,480,104 bytes · sha256 `6b798f812121714d0e7edf7095b48fc08e97066b907f5cf492b73833b3a97622` · `index.html` + 아틀라스 8장(기존 7 + `m60_kong_atlas.webp`) + BGM) · 정적 개인정보 grep 0건 · 다운로드 HTTP 200 · sha256 일치
+  - Release 생성은 `gh api -X POST repos/.../releases`(id 500354190) · 에셋 업로드 id 956212504 — `gh release create` 가 기존 릴리스 확인 단계에서 403/404 오류를 내어 REST API 직접 호출로 생성
+- Release URL: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.0.0
+- 회귀 테스트 갱신(빌드 라벨 M5.9→M6.0 · 콩이 2D 하드코딩 → 3D): `tests/m59_seasons_qa.py`(has_kongi_34·A4 앵커 공식=귀 끝/요리사 머리 중앙·클램프 말풍선 꼬리 규칙·회귀 스크린샷명), `tests/m58_qa.py`(m58DrawKong 부재·__HA_M58_DRAW__ 제거 확인 반전·HUD M6.0 형식), `tests/m571_qa.py`·`tests/m57_team_fixes_qa.py`·`tests/m56_single_confirm_qa.py`·`tests/m55_corridor_connect_qa.py`(빌드 라벨)
