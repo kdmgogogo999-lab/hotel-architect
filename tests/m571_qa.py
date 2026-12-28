@@ -2,7 +2,7 @@
 """M5.8 QA — 팀 재검증 보완 (GPT #440 P1 · 뮤즈 #438 P1/P2)
 
 검증 항목 (WebGL 완전 차단 헤드리스 Chromium · 384×824)
- A  정적 검사: BUILD=M5.8 · 6종 핀치 스냅샷/복원 코드 · 라벨 버튼 OFF 대비 CSS ·
+ A  정적 검사: BUILD=M5.9 · 6종 핀치 스냅샷/복원 코드 · 라벨 버튼 OFF 대비 CSS ·
       확정 중 목표 알약 숨김 CSS · 말풍선 총합 상한 코드 · ROADMAP/README 최신화
  B  GPT #440 P1 — 6종(벽·문·바닥·가구·철거·구역) 고스트 핀치 복원 1→2→1→0:
       첫 pointerdown 이 고스트를 (4,4) 로 옮긴 뒤 2번째 손가락 → 핀치 전 (8,8) 로 정확히 복원,
@@ -128,8 +128,8 @@ def run_static(report):
     roadmap_p = PROJ / 'ROADMAP.md'
     roadmap = roadmap_p.read_text(encoding='utf-8') if roadmap_p.exists() else ''
     st = {
-        'build_tag': 'BUILD=M5.8' in html and 'data-build-end="M5.8"' in html,
-        'diag_build': "build: 'M5.8'" in html,
+        'build_tag': 'BUILD=M5.9' in html and 'data-build-end="M5.9"' in html,
+        'diag_build': "build: 'M5.9'" in html,
         'pinch_snapshot_all': ('m56PrePinchGhost = { kind: m56Sess.kind, x: m56Sess.x, y: m56Sess.y' in m56
                                and 'itemOverride:' in m56 and 'm56Sess.x = m56PrePinchGhost.x' in m56
                                and 'm56Sess.anchor = { x: m56PrePinchGhost.anchor.x' in m56),
@@ -137,8 +137,8 @@ def run_static(report):
                                and '#m50LabelBtn[data-on="0"]::after' in css and '#m50LabelBtn[data-on="1"]::before' in css),
         'goal_fold_css': ('#viewport.m571-confirm-on #guidePill' in css and 'm571ConfirmChrome' in m56),
         'bubble_total_cap': ('m571BubbleTotalCap' in view and 'm571ThoughtCap' in view and 'bubbleTotalCap' in view),
-        'roadmap_current': (roadmap_p.exists() and 'BUILD=M5.8' in roadmap and 'M5.8' in roadmap and 'M0 (현재)' not in roadmap),
-        'readme_current': 'BUILD=M5.8' in readme and 'tests/m571_qa.py' in readme,
+        'roadmap_current': (roadmap_p.exists() and 'BUILD=M5.9' in roadmap and 'M5.9' in roadmap and 'M0 (현재)' not in roadmap),
+        'readme_current': 'BUILD=M5.9' in readme and 'tests/m571_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'no_external': ('http://' not in m56 and 'https://' not in m56 and 'http://' not in view and 'https://' not in view),
     }
@@ -422,7 +422,7 @@ def main():
         enter_game(pg, URL)
         boot = pg.evaluate("() => { const d = __HA_DEBUG__(); const g = window.__HA_DIAG__; return { mode: d.mode, build: d.build, diag: g.build, errs: (g.errors || []).length, m55: !!window.__HA_M55__, m56: !!window.__HA_M56__ }; }")
         print('[boot]', json.dumps(boot, ensure_ascii=False)[:400])
-        assert_true(boot['mode'] == '3d-iso' and boot['build'] == 'M5.8' and boot['diag'] == 'M5.8' and boot['errs'] == 0, boot)
+        assert_true(boot['mode'] == '3d-iso' and boot['build'] == 'M5.9' and boot['diag'] == 'M5.9' and boot['errs'] == 0, boot)
         report['boot'] = boot
 
         scenario_B_pinch_six_kinds(pg, report, errs)

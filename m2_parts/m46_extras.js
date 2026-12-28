@@ -678,10 +678,20 @@
         window.__HA_M32_STATE__ = { rec: (typeof G32_REC !== 'undefined') ? G32_REC : null, pulseRoom: false, pulseWall: null, pulseDoor: false, doorCell: null };
         return;
       }
+      /* M5.9 P2 — 설치 감상 타임/컷신 연출 중에는 추천 자리 배지를 숨긴다 (방 완성 직후 잔존 배지 정리) */
+      try {
+        var _m59shw = (window.__HA_M51__ && window.__HA_M51__.isShowcasing && window.__HA_M51__.isShowcasing());
+        var _m59cut = !!(window.__HA_M53__ && window.__HA_M53__.cut && window.__HA_M53__.cut().on);
+        if (_m59shw || _m59cut) { window.__HA_M32_STATE__ = { rec: (typeof G32_REC !== 'undefined') ? G32_REC : null, pulseRoom: false, pulseWall: null, pulseDoor: false, doorCell: null }; return; }
+      } catch (eM59p) {}
       if (model.key === 'room' && !(m43Preset && m43Preset.preset && m43Preset.preset.zone === 'room')) {
         var b2 = m46Best('room1', false);
         var rec2 = b2 ? b2.rect : ((typeof G32_REC !== 'undefined') ? G32_REC : null);
-        if (rec2) window.__HA_M32_STATE__ = { rec: { x1: rec2.x1, y1: rec2.y1, x2: rec2.x2, y2: rec2.y2 }, pulseRoom: true, pulseWall: null, pulseDoor: false, doorCell: null, label: '🟩 여기에 객실 3×3 세트를 지어요' };
+        if (rec2) {
+          var _m59r1 = (typeof M46_BY_KEY !== 'undefined' && M46_BY_KEY.room1) ? M46_BY_KEY.room1 : null;
+          var _m59rw = _m59r1 ? _m59r1.w : 3, _m59rh = _m59r1 ? _m59r1.h : 3;
+          window.__HA_M32_STATE__ = { rec: { x1: rec2.x1, y1: rec2.y1, x2: rec2.x2, y2: rec2.y2 }, pulseRoom: true, pulseWall: null, pulseDoor: false, doorCell: null, label: '🟩 여기에 객실 ' + _m59rw + '×' + _m59rh + ' 세트를 지어요' };
+        }
         return;
       }
       if (model.key === 'restaurant' && !m46AnyModalOpen() && !(m43Preset && m43Preset.preset && m43Preset.preset.zone === 'restaurant')) {
@@ -1341,7 +1351,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M5.8',
+      build: 'M5.9',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1443,6 +1453,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M5.8';
+      window.__HA_M46__.copyVersion = 'M5.9';
     }
   } catch (eEx47) {}

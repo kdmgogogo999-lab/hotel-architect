@@ -22,10 +22,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M5.8', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M5.9', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M5.8 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M5.9 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -56,7 +56,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M5.8 · 3D ISO';
+      if (line) line.textContent = 'M5.9 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -338,7 +338,8 @@ NEW_M33_STRIP = r'''  function renderFilterBar() {
         cardHtml('ops:m46replay', '📖', '관리인 튜토리얼', '다시 보기', ''),
         cardHtml('ops:m49replay', '🌸', '스토리 튜토리얼', '다시 보기', ''),
         cardHtml('ops:m50cut', '🎬', '그랜드 오픈 컷신', '다시 보기', ''),
-        cardHtml('ops:diag', 'ℹ️', '버전 · 진단 정보', (function () { try { var D = window.__HA_DIAG__; return (D && D.errors && D.errors.length) ? ('⚠ 오류 ' + D.errors.length) : ((D && D.build) || 'M5.4'); } catch (eD) { return 'M5.4'; } })(), '')
+        cardHtml('ops:diag', 'ℹ️', '버전 · 진단 정보', (function () { try { var D = window.__HA_DIAG__; return (D && D.errors && D.errors.length) ? ('⚠ 오류 ' + D.errors.length) : ((D && D.build) || 'M5.4'); } catch (eD) { return 'M5.4'; } })(), ''),
+        cardHtml('ops:m59season', '🌸', '4계절 운영', (function () { try { var M = window.__HA_M59__; if (M && M.current) { var c = M.current(); return c.emoji + ' ' + c.name + ' · 전력×' + c.power.toFixed(2); } } catch (e59) {} return '수익·지출·입자'; })(), '')
       ].join('');
     }
     strip.dataset.cols = String(cols);
@@ -469,9 +470,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M5.8 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M5.9 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M5.8 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M5.9 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -484,7 +485,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M5.8" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M5.9" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -556,10 +557,11 @@ def main():
     m55extras = read(PARTS / 'm55_extras.js')
     m56extras = read(PARTS / 'm56_extras.js')
     m58extras = read(PARTS / 'm58_extras.js')
+    m59extras = read(PARTS / 'm59_seasons.js')
     marker = '  // ---------- 입력 ----------\n'
     if src.count(marker) != 1:
         raise SystemExit('[build] input marker count ' + str(src.count(marker)))
-    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + marker)
+    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + m59extras + '\n' + marker)
 
     # ---------- 4e. rename 2D render and add dispatcher ----------
     src = must_replace(src, '\n  function render() {\n    const w = viewport.clientWidth, h = viewport.clientHeight;\n    ctx.clearRect(0, 0, w, h);',
@@ -656,7 +658,7 @@ def main():
     if "cardHtml('ops:reset', '🏠', '작은 고시원'" not in src or "cardHtml('ops:empty', '🌱', '완전 빈 부지'" not in src:
         raise SystemExit('[build] M3.3 ops goshiwon/empty cards missing')
     src = must_replace(src, "      else if (op === 'reset') openResetModal();",
-                       "      else if (op === 'empty') openEmptyModal();\n      else if (op === 'reset') openGoshiwonModal();\n      else if (op === 'diag') { if (window.__HA_DIAG_OPEN__) window.__HA_DIAG_OPEN__(); }",
+                       "      else if (op === 'empty') openEmptyModal();\n      else if (op === 'reset') openGoshiwonModal();\n      else if (op === 'diag') { if (window.__HA_DIAG_OPEN__) window.__HA_DIAG_OPEN__(); }\n      else if (op === 'm59season') { try { if (window.__HA_M59__ && window.__HA_M59__.openPanel) window.__HA_M59__.openPanel(); } catch (e59) {} }",
                        label='ops empty/reset handlers')
     src = must_replace(src, "모든 건설·돈·손님 기록이 사라지고 시작 상태로 돌아갑니다.",
                        "모든 건설·돈·손님 기록이 사라지고 <b>빈 잔디 부지</b>에서 새로 시작합니다.", label='reset modal copy')

@@ -1840,3 +1840,46 @@ body.m53-cut-hide-guide #m46Guide { display: none !important; }
 /* M5.8 — 상단 HUD 알약 가로 여백 미세 축소 (손님 ⏳대기 표기 + 큰 금액에도 384px 예산 유지) */
 .toprow .pill { padding-left: 7px; padding-right: 7px; }
 .toprow .stats { gap: 4px; }
+
+/* ===== M5.9 — 4계절 배지 · 전환 배너 · 운영 패널 ===== */
+.pill.season { flex-shrink: 0; cursor: pointer; font-size: 10.5px; padding: 4px 7px; color: #6a5320; background: linear-gradient(180deg, #fffdf2, #f4efd6); border-color: #d9cc98; }
+.pill.season[data-m59season="spring"] { color: #b3425f; background: linear-gradient(180deg, #fff6f9, #ffe2eb); border-color: #f0bccd; }
+.pill.season[data-m59season="summer"] { color: #1f6a86; background: linear-gradient(180deg, #f2fbff, #d9f0fa); border-color: #a9d6e8; }
+.pill.season[data-m59season="autumn"] { color: #9a5417; background: linear-gradient(180deg, #fff8ee, #fbe4c8); border-color: #e8c08f; }
+.pill.season[data-m59season="winter"] { color: #375e88; background: linear-gradient(180deg, #f5faff, #e1eefa); border-color: #b5cfe6; }
+.m59-season-banner { position: absolute; left: 50%; transform: translateX(-50%); top: 30px; z-index: 24; max-width: calc(100% - 76px); padding: 7px 12px; border-radius: 15px; background: rgba(255, 252, 244, 0.97); border: 1.6px solid #e2a93a; box-shadow: 0 6px 18px rgba(60, 40, 20, 0.24); text-align: center; pointer-events: auto; cursor: pointer; animation: m59Pop 0.22s ease-out; }
+.m59-season-banner[hidden] { display: none; }
+.m59-season-banner .m59-sb-head { display: flex; gap: 5px; align-items: center; justify-content: center; font-weight: 800; font-size: 12.5px; color: #5a3d18; font-family: Jua, Pretendard, sans-serif; }
+.m59-season-banner.big .m59-sb-head { font-size: 15px; }
+.m59-season-banner .m59-sb-line { font-size: 10.5px; color: #6b4e2c; margin-top: 2px; line-height: 1.35; font-weight: 700; }
+.m59-season-banner.small { padding: 5px 11px; border-radius: 999px; }
+.m59-season-banner.small .m59-sb-line { display: none; }
+.m59-season-banner.s-spring { border-color: #e78fae; background: rgba(255, 248, 251, 0.97); }
+.m59-season-banner.s-summer { border-color: #e0b53a; background: rgba(255, 252, 236, 0.97); }
+.m59-season-banner.s-autumn { border-color: #c8753a; background: rgba(255, 248, 238, 0.97); }
+.m59-season-banner.s-winter { border-color: #7fa9cf; background: rgba(245, 251, 255, 0.97); }
+@keyframes m59Pop { 0% { opacity: 0; transform: translateX(-50%) scale(0.92); } 100% { opacity: 1; transform: translateX(-50%) scale(1); } }
+.m59-panel-head { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 12px; background: #fff8e9; border: 1px solid #e8d3ac; font-size: 11.5px; color: #4a3528; }
+.m59-panel-head small { color: #8b7560; font-weight: 700; font-size: 10px; }
+.m59-panel-emoji { font-size: 22px; line-height: 1; }
+.m59-panel-head.m59-p-spring { background: #fff3f7; border-color: #f0c2d1; }
+.m59-panel-head.m59-p-summer { background: #f0faff; border-color: #b6dcec; }
+.m59-panel-head.m59-p-autumn { background: #fff4e4; border-color: #e8c496; }
+.m59-panel-head.m59-p-winter { background: #f1f8ff; border-color: #bcd4e8; }
+.m59-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.m59-cell { background: #fffdf8; border: 1px solid #e6d6bb; border-radius: 10px; padding: 5px 7px; display: flex; flex-direction: column; gap: 1px; }
+.m59-cell.wide { grid-column: 1 / 3; }
+.m59-cell small { font-size: 9.5px; color: #8b7560; font-weight: 700; }
+.m59-cell b { font-size: 11.5px; color: #3a2a20; font-weight: 800; }
+.m59-note { font-size: 10px; color: #6b5a48; background: #fbf5e8; border-radius: 9px; padding: 5px 8px; margin-top: 4px; line-height: 1.4; }
+.m59-hvac b { font-weight: 800; }
+.m59-part-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.m59-part-btn { border: 1px solid #dcc9a8; background: #fffdf8; color: #4a3528; border-radius: 9px; padding: 6px 2px; font-size: 10.5px; font-weight: 800; cursor: pointer; min-height: 34px; }
+.m59-part-btn small { font-size: 8.5px; font-weight: 700; opacity: 0.7; }
+.m59-part-btn.active { background: linear-gradient(180deg, #6b4a32, #4f3523); color: #fff; border-color: #3f2a1b; }
+@media (max-width: 392px) {
+  .pill.season { font-size: 9.5px; padding: 3px 5px; }
+}
+@media (max-height: 520px) {
+  .pill.season { font-size: 9px; padding: 2px 5px; }
+}

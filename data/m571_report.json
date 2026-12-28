@@ -13,8 +13,8 @@
  },
  "boot": {
   "mode": "3d-iso",
-  "build": "M5.8",
-  "diag": "M5.8",
+  "build": "M5.9",
+  "diag": "M5.9",
   "errs": 0,
   "m55": true,
   "m56": true

@@ -504,9 +504,10 @@
       const gx0 = Math.max(-ring, minX), gx1 = Math.min(cols + ring, maxX);
       const gz0 = Math.max(-ring, minZ), gz1 = Math.min(rows + ring, maxZ);
 
-      // outer meadow backdrop
+      // outer meadow backdrop (M5.9 — 계절별 하늘·잔디 배경색)
+      const _m59bd = (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.backdrop) ? window.__HA_M59_DRAW__.backdrop() : null;
       const fillDark = ctx.createLinearGradient(0, 0, 0, H);
-      fillDark.addColorStop(0, '#b9dcae'); fillDark.addColorStop(1, '#a9d29f');
+      fillDark.addColorStop(0, _m59bd ? _m59bd[0] : '#b9dcae'); fillDark.addColorStop(1, _m59bd ? _m59bd[1] : '#a9d29f');
       ctx.fillStyle = fillDark; ctx.fillRect(0, 0, W, H);
 
       // floors: ring grass first, then lot tiles
@@ -528,6 +529,9 @@
           blitKey('fl:' + ft + ':' + r, p.x, p.y, sc);
         }
       }
+
+      // M5.9 — 4계절 잔디 오버레이 + 바닥 디테일 (꽃·낙엽 더미·발자국) — 객체보다 아래
+      try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.ground) window.__HA_M59_DRAW__.ground({ ctx: ctx, project: project, cam: cam, sc: sc, W: W, H: H, cols: cols, rows: rows, tc: tc, FL_NAMES: FL_NAMES, gx0: gx0, gx1: gx1, gz0: gz0, gz1: gz1 }); } catch (eM59g) {}
 
       // M3.1 — soft feathered lot rim + contact shadow / feather under the entrance arch
       drawSoftGround();
@@ -692,8 +696,12 @@
         if (o.k === 'wall') {
           blitKey(o.key, o.sx, o.sy, sc, { syScale: wallScaleY });
         } else if (o.k === 'decor') {
-          if (o.key === 'fence') blitKey('fence', o.sx, o.sy, sc, { flip: o.flip, sxScale: o.fxScale });
-          else blitKey(o.key, o.sx, o.sy, sc);
+          let _m59dec = false;
+          try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.decor) _m59dec = !!window.__HA_M59_DRAW__.decor({ ctx: ctx, o: o, sc: sc, t: t }); } catch (eM59d) {}
+          if (!_m59dec) {
+            if (o.key === 'fence') blitKey('fence', o.sx, o.sy, sc, { flip: o.flip, sxScale: o.fxScale });
+            else blitKey(o.key, o.sx, o.sy, sc);
+          }
         } else if (o.k === 'item') {
           drawInstance(o, t, dt, sc);
           if (typeof window !== 'undefined' && window.__HA_M51_DRAW__) { try { window.__HA_M51_DRAW__.item({ ctx: ctx, project: project, cam: cam, t: t, sc: sc, inst: o.inst, sx: o.sx, sy: o.sy, W: W, H: H }); } catch (eM51i) {} }
@@ -733,7 +741,11 @@
       // M3.1 — entrance arch/sign drawn on the topmost world layer so nothing hides behind it (Pickle #1 / Muse #311-1)
       {
         const ap = project(G.entry.x + 0.5, 0, G.entry.y + 0.5);
-        if (inViewRect(ap.x - 110, ap.y - 170, 220, 220, 80)) blitKey('arch', ap.x, ap.y, sc);
+        if (inViewRect(ap.x - 110, ap.y - 170, 220, 220, 80)) {
+          let _m59arch = false;
+          try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.decor) _m59arch = !!window.__HA_M59_DRAW__.decor({ ctx: ctx, o: { key: 'arch', sx: ap.x, sy: ap.y, u: 'arch' }, sc: sc, t: t }); } catch (eM59a) {}
+          if (!_m59arch) blitKey('arch', ap.x, ap.y, sc);
+        }
       }
     }
 
@@ -1645,7 +1657,9 @@
             drawn++;
           }
         }
-        // warm window glows on wall tiles that carry a window
+        // warm window glows on wall tiles that carry a window (M5.9 — 계절별 창문 불빛 색)
+        const _m59wc = (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.windowCol) ? window.__HA_M59_DRAW__.windowCol() : null;
+        const _wr = _m59wc ? _m59wc.rgb[0] : 255, _wg = _m59wc ? _m59wc.rgb[1] : 205, _wb = _m59wc ? _m59wc.rgb[2] : 120, _wm = _m59wc ? (_m59wc.mul || 1) : 1;
         if (tileCache) {
           const th = tileCache;
           for (let i = 0; i < th.walls.length && drawn < 48; i++) {
@@ -1655,11 +1669,11 @@
             if (x < cam.tx - 14 || x > cam.tx + 14 || y < cam.tz - 14 || y > cam.tz + 14) continue;
             const p = project(x + 0.5, 0.4, y + 0.5 + (w[3] & 1 ? 0.2 : -0.2));
             if (p.x < -30 || p.x > W + 30 || p.y < -30 || p.y > H + 30) continue;
-            const rad = Math.max(10, 0.85 * cam.ppu);
+            const rad = Math.max(10, 0.85 * cam.ppu * (0.9 + 0.1 * _wm));
             const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
-            g.addColorStop(0, 'rgba(255,205,120,' + (0.10 * deep).toFixed(3) + ')');
-            g.addColorStop(0.5, 'rgba(255,205,120,' + (0.042 * deep).toFixed(3) + ')');
-            g.addColorStop(1, 'rgba(255,205,120,0)');
+            g.addColorStop(0, 'rgba(' + _wr + ',' + _wg + ',' + _wb + ',' + (0.10 * deep * _wm).toFixed(3) + ')');
+            g.addColorStop(0.5, 'rgba(' + _wr + ',' + _wg + ',' + _wb + ',' + (0.042 * deep * _wm).toFixed(3) + ')');
+            g.addColorStop(1, 'rgba(' + _wr + ',' + _wg + ',' + _wb + ',0)');
             ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
             drawn++;
           }
@@ -1742,6 +1756,8 @@
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       drawGroundAndObjects(t, dt);
       applyTint(hour, t);
+      // M5.9 — 4계절 앰비언트 틴트(크로스페이드) + 날씨 입자 (라벨·버튼 오버레이보다 먼저 → UI 틴트 제외)
+      try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.weather) window.__HA_M59_DRAW__.weather({ ctx: ctx, project: project, cam: cam, t: t, dt: dt, W: W, H: H, hour: hour }); } catch (eM59w) {}
       drawOverlays(t, dt);
     }
 
@@ -1937,7 +1953,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M5.8', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M5.9', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

@@ -389,6 +389,8 @@
       m44ApplyUndo(rec);
       m44Stat.undos++;
       m44Last.undo = { ok: true, kind: (rec.meta || {}).kind || '', dCash: rec.dCash, dCapex: rec.dCapex, dRefunds: rec.dRefunds, tiles: rec.tiles.length, instAdded: rec.instAdded.length, instRemoved: rec.instRemoved.length, zonesAdded: rec.zonesAdded.length, zonesRemoved: rec.zonesRemoved.length, zonesChanged: (rec.zonesChanged || []).length };
+      /* M5.9 — 되돌리기로 거래가 취소되면 연결된 컷신·완성 배지·감상 타임 즉시 취소 */
+      try { if (typeof window.__HA_M59_UNDO_HOOK__ === 'function') window.__HA_M59_UNDO_HOOK__(rec); } catch (eM59u) {}
       try {
         if (rec.restoreSelUid && instByUid(rec.restoreSelUid)) selected = { kind: 'inst', id: rec.restoreSelUid };
         else if (selected && selected.kind === 'inst' && !instByUid(selected.id)) selected = null;

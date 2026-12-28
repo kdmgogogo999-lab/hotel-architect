@@ -1,0 +1,449 @@
+{
+  "build": "M5.9",
+  "A_static": {
+    "build_tag": true,
+    "diag_build": true,
+    "has_m59_api": true,
+    "has_m59_part": true,
+    "has_4seasons_hex": true,
+    "has_formulas": true,
+    "has_view_hooks": true,
+    "has_css": true,
+    "has_p0_cutscene_virtual": true,
+    "has_bubble_anchor": true,
+    "has_kongi_34": true,
+    "has_p2_label": true,
+    "has_dayclose_atomic": true,
+    "roadmap_m59": true,
+    "readme_m59": true,
+    "readme_clean": true,
+    "m59_no_external": true
+  },
+  "A1_p0": {
+    "cutscene": {
+      "cutOn": false,
+      "c53": 0,
+      "conv": 1,
+      "guest": {
+        "id": "g_10",
+        "state": "toExit",
+        "roomUid": null,
+        "reservedOnBed": -1
+      },
+      "bedReserved": [],
+      "bedState": "ready",
+      "hud": {
+        "op": 1,
+        "inRoom": 0,
+        "wait": 0,
+        "leaving": 1,
+        "eat": 0,
+        "roomIds": [],
+        "text": "🧳 0/1"
+      }
+    },
+    "hud_worst": {
+      "maxInRoom": 1,
+      "badText": [],
+      "dupRoom": 0,
+      "overCap": 0,
+      "sawWaitWithIn": true,
+      "texts": [
+        "🧳 0/1 ⏳1"
+      ]
+    },
+    "eatcheck": {
+      "before": {
+        "op": 1,
+        "inRoom": 1,
+        "wait": 3,
+        "leaving": 0,
+        "eat": 0,
+        "roomIds": [
+          "i_6"
+        ],
+        "text": "🧳 1/1 ⏳3"
+      },
+      "withEat": {
+        "op": 1,
+        "inRoom": 1,
+        "wait": 3,
+        "leaving": 0,
+        "eat": 1,
+        "roomIds": [
+          "i_6"
+        ],
+        "text": "🧳 1/1 ⏳3"
+      },
+      "withCut": {
+        "op": 1,
+        "inRoom": 1,
+        "wait": 3,
+        "leaving": 0,
+        "eat": 0,
+        "roomIds": [
+          "i_6"
+        ],
+        "text": "🧳 1/1 ⏳3"
+      }
+    }
+  },
+  "A2_undo_cancel": {
+    "before": {
+      "on": true,
+      "state": "watch",
+      "stepKey": "corridor",
+      "n": 3,
+      "guestId": "c53_53d3b7c7a726fdbf_m53_3",
+      "guestFound": true,
+      "guestConverted": false,
+      "guestState": "enter",
+      "guestBubble": "",
+      "elapsed": 0,
+      "totalElapsed": 0,
+      "taps": 0,
+      "skipped": 0,
+      "useKind": null,
+      "zoneId": "z_2",
+      "c53Count": 1,
+      "overlayVisible": true,
+      "cardVisible": false,
+      "cardText": "🛎️몽실✅ 바로 설치🖐️ 직접 해볼래요🎉 확인",
+      "badgeText": "✨ 완성! 잠깐 감상해요",
+      "skipVisible": true
+    },
+    "after": {
+      "on": false,
+      "overlayHidden": true,
+      "showcase": false
+    },
+    "cash": 5000,
+    "lastCancel": {
+      "at": 1798428377228,
+      "reason": "undo",
+      "stepKey": "corridor",
+      "n": 3
+    }
+  },
+  "A3_p2": {
+    "say": "객실 1/3 — 목표 3실! [＋ 방 붙이기]로 4×4 객실을 지어요 (400원)",
+    "step": {
+      "n": 2,
+      "key": "room"
+    },
+    "m32label": "🟩 여기에 객실 4×4 세트를 지어요",
+    "hiding": {
+      "show": true,
+      "m32": {
+        "pulseRoom": false,
+        "label": null
+      }
+    }
+  },
+  "A4_kongi": {
+    "kong": {
+      "id": "s_11",
+      "dir": 4,
+      "view": "3/4",
+      "mirror": 1,
+      "carrying": true,
+      "domeOpen": 0,
+      "x": 221,
+      "y": 319,
+      "ppu": 104,
+      "bodyV": 0.895,
+      "earsV": 1.045,
+      "bodyPx": 93.1,
+      "earsPx": 108.7,
+      "footShadow": true
+    },
+    "guest_px": 104,
+    "chef_px": 112.7,
+    "anchor_err_max": 0.5754657642644361,
+    "both": [
+      {
+        "who": "chef",
+        "speaker": "chef",
+        "lineKind": "cook",
+        "text": "지글지글, 오늘도 맛있게!",
+        "staffId": "s_10",
+        "role": "chef",
+        "anchor": {
+          "x": 414,
+          "y": 267
+        },
+        "rect": {
+          "x0": 183,
+          "y0": 231,
+          "x1": 328,
+          "y1": 253
+        },
+        "tail": {
+          "x": 318,
+          "tipX": 325,
+          "tipY": 265
+        },
+        "clampedRight": true,
+        "clampedBottom": true
+      },
+      {
+        "who": "kong",
+        "speaker": "kong",
+        "lineKind": "order",
+        "text": "주문 접수 완료! 금방 가져올게요!",
+        "staffId": "s_11",
+        "role": "server",
+        "anchor": {
+          "x": 398,
+          "y": 296
+        },
+        "rect": {
+          "x0": 147,
+          "y0": 260,
+          "x1": 328,
+          "y1": 282
+        },
+        "tail": {
+          "x": 318,
+          "tipX": 325,
+          "tipY": 294
+        },
+        "clampedRight": true,
+        "clampedBottom": true
+      }
+    ],
+    "shot": "/workspace/hotel-architect-project/screenshots/m59_kongi_fixed.png"
+  },
+  "B1_seasons": {
+    "seasons": {
+      "1": {
+        "idx": 0,
+        "key": "spring",
+        "name": "봄",
+        "emoji": "🌸"
+      },
+      "8": {
+        "idx": 1,
+        "key": "summer",
+        "name": "여름",
+        "emoji": "☀️"
+      },
+      "15": {
+        "idx": 2,
+        "key": "autumn",
+        "name": "가을",
+        "emoji": "🍁"
+      },
+      "22": {
+        "idx": 3,
+        "key": "winter",
+        "name": "겨울",
+        "emoji": "❄️"
+      },
+      "29": {
+        "idx": 0,
+        "key": "spring",
+        "name": "봄",
+        "emoji": "🌸"
+      }
+    },
+    "badges": {
+      "spring": {
+        "text": "🌸 봄",
+        "inside": true,
+        "overflow": 0
+      },
+      "summer": {
+        "text": "☀️ 여름",
+        "inside": true,
+        "overflow": 0
+      },
+      "autumn": {
+        "text": "🍁 가을",
+        "inside": true,
+        "overflow": 0
+      },
+      "winter": {
+        "text": "❄️ 겨울",
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    "transition1": {
+      "banner": "☀️ 여름이 찾아왔어요! 🛎️ 몽실: 햇살이 쨍쨍해요! 시원한 방으로 모실게요!",
+      "big": true,
+      "mongsil": "햇살이 쨍쨍해요! 시원한 방으로 모실게요!",
+      "reaction": "햇살은 뜨거운데 방은 시원해서 좋아요."
+    },
+    "transition2": {
+      "banner": "🍁 가을 시작",
+      "big": false
+    },
+    "particles": {
+      "on": {
+        "mode": "on",
+        "cap": 48,
+        "pool": 48
+      },
+      "low": {
+        "mode": "low",
+        "cap": 24,
+        "pool": 48
+      },
+      "min": {
+        "mode": "min",
+        "cap": 12,
+        "pool": 48
+      },
+      "off": {
+        "mode": "off",
+        "cap": 0,
+        "pool": 48
+      }
+    },
+    "renderDebug": {
+      "poolSize": 48,
+      "cap": 48,
+      "mode": "on",
+      "transition": {
+        "from": 2,
+        "to": 3
+      },
+      "err": null,
+      "tintCache": 9
+    }
+  },
+  "B2_economy": {
+    "preview": {
+      "3": {
+        "season": "spring",
+        "powerBase": 3,
+        "powerTarget": 2.9,
+        "hvacDiff": -0.1,
+        "deferred": 0
+      },
+      "8": {
+        "season": "summer",
+        "powerBase": 3,
+        "powerTarget": 4.1,
+        "hvacDiff": 1.1,
+        "deferred": 0
+      },
+      "22": {
+        "season": "winter",
+        "powerBase": 3,
+        "powerTarget": 4.7,
+        "hvacDiff": 1.7,
+        "deferred": 0
+      }
+    },
+    "dedup": {
+      "c0": 5000,
+      "c1": 4933.95,
+      "c2": 4933.95,
+      "dupCloses": 9,
+      "txn": "edde8270-ef03-3605:8:DAY_CLOSE"
+    },
+    "winter": {
+      "season": "winter",
+      "seasonName": "겨울",
+      "power": 4.7,
+      "powerBase": 3,
+      "hvacDiff": 1.7,
+      "maint": 15.8,
+      "maintBase": 15,
+      "expTotal": 67.4,
+      "net": -67.4,
+      "cash": 4933
+    },
+    "reserve900": {
+      "pv": {
+        "extraRaw": 2.4,
+        "chargedExtra": 0,
+        "deferred": 2.4,
+        "wantTotal": 65
+      },
+      "r": {
+        "seasonDeferred": 2.4,
+        "seasonChargedExtra": 0,
+        "seasonExtraRaw": 2.4,
+        "power": 3,
+        "powerBase": 3,
+        "wages": 47,
+        "expTotal": 65,
+        "cash": 85
+      },
+      "cash": 85
+    },
+    "spawnT": {
+      "summer": 8.31363636363636,
+      "winter": 10.773529411764704,
+      "spring": 8.71190476190476
+    },
+    "tip": {
+      "spring": 1,
+      "summer": 1.05,
+      "autumn": 1,
+      "winter": 1.05
+    },
+    "themeW1": {
+      "season": "summer",
+      "present": [
+        "restaurant",
+        "bar"
+      ],
+      "theme": [
+        "bar"
+      ],
+      "nom": {
+        "restaurant": 0.47,
+        "bar": 0.53
+      },
+      "raw": {
+        "restaurant": 1,
+        "bar": 1.15
+      }
+    },
+    "tipServe": {
+      "dCash": 3.15,
+      "dRev": 3.15
+    },
+    "lowWarn": {
+      "count": 1,
+      "last": {
+        "cost": 381,
+        "label": "퀸 우드침대",
+        "cashBefore": 1181,
+        "after": 800,
+        "need": 100,
+        "day": 8,
+        "at": 1798428409207
+      }
+    },
+    "opsCard": {
+      "hasCard": true,
+      "cardText": "🌸4계절 운영☀️ 여름 · 전력×1.35",
+      "hasHvac": true,
+      "hasParticles": true
+    }
+  },
+  "B3_visuals": {
+    "shots": {
+      "spring": "/workspace/hotel-architect-project/screenshots/m59_spring.png",
+      "summer": "/workspace/hotel-architect-project/screenshots/m59_summer.png",
+      "autumn": "/workspace/hotel-architect-project/screenshots/m59_autumn.png",
+      "winter": "/workspace/hotel-architect-project/screenshots/m59_winter.png"
+    },
+    "grid": "/workspace/hotel-architect-project/screenshots/m59_four_seasons_grid.png",
+    "pair": "/workspace/hotel-architect-project/screenshots/m59_seasons_spring_winter.png",
+    "mean_abs_diff_spring_winter": 29.99,
+    "renderDebug": {
+      "poolSize": 48,
+      "cap": 48,
+      "mode": "on",
+      "transition": null,
+      "err": null,
+      "tintCache": 9
+    }
+  }
+}

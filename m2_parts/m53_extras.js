@@ -1086,10 +1086,9 @@
           tbl = it; break;
         }
         if (tbl) {
-          if (tbl.reserved.indexOf(g.id) === -1) tbl.reserved.push(g.id);
-          tbl.state = 'in_use';
+          /* M5.9 P0 — 식당 연출은 렌더 전용: 실제 테이블 예약/상태/정산에 손대지 않는다 */
           g.state = 'm51'; g.serviceType = 'restaurant';
-          g.m51 = { phase: 'eat', tableUid: tbl.uid, seat: 0, cap: 2, orders: [], quality: 'super', eatT: 1, eatMax: 5 };
+          g.m51 = { phase: 'eat', tableUid: tbl.uid, seat: 0, cap: 2, orders: [], quality: 'super', eatT: 1, eatMax: 5, m53virt: true };
           g.roomUid = null; g.bubble = '😋 냠냠 맛있어요!'; g.bubbleT = 999;
           useKind = 'eat'; focus = tbl;
         }
@@ -1106,13 +1105,14 @@
           if (b.x < z.x1 || b.x > z.x2 || b.y < z.y1 || b.y > z.y2) continue;
           var bd = ITEM_BY_ID[b.itemId]; if (!bd || bd.zoneTags.indexOf('bed') === -1) continue;
           if (b.state === 'broken' || b.state === 'pending_build') continue;
+          /* M5.9 P0 — 빈 침대 우선 (이미 예약된 침대는 연출용으로도 피한다) */
+          if (b.reserved && b.reserved.length) { if (!bed) bed = b; continue; }
           bed = b; break;
         }
         if (bed) {
-          if (bed.reserved.indexOf(g.id) === -1) bed.reserved.push(g.id);
-          bed.state = 'in_use';
+          /* M5.9 P0 — 컷신 손님은 렌더 전용 가상 인물: 침대 예약·상태·정산을 건드리지 않는다 */
           g.state = 'inRoom'; g.roomUid = bed.uid; g.zoneId = z.id; g.stayZoneId = z.id; g.roomTier = z.grade || 1;
-          g.hadRoom = true; g.m51 = null; g.serviceUid = null;
+          g.m51 = null; g.serviceUid = null; g.m53virt = true;
           g.bubble = '💤 쿨쿨…'; g.bubbleT = 999;
           useKind = 'sleep'; focus = bed;
         }
@@ -1127,7 +1127,10 @@
     } catch (e) {}
   }
 
-  /* 임시 손님 → 정상 손님 1회 전환 (중복 0) */
+  /* 임시 손님 → 정상 손님 1회 전환 (중복 0)
+     * M5.9 P0 — 연출 손님은 실제 객실 손님으로 입실하지 않고 정상 손님으로 전환된 뒤 퇴장한다.
+     *   · 실제 손님 입실/예약/결제는 오직 freeRooms + guestCheckin 원자 경로로만.
+     *   · 혹시 이전 버전이 남긴 예약이 있으면 함께 해제한다. */
   function m53CutConvert() {
     try {
       var g = m53CutGuest(); if (!g) return null;
@@ -1138,27 +1141,41 @@
         var rs = G.instances[i].reserved;
         if (rs && rs.length) for (var j = 0; j < rs.length; j++) if (rs[j] === old) rs[j] = nid;
       }
-      g.id = nid; g.m53cut = false; g.m53converted = true; g.bubble = ''; g.bubbleT = 0;
-      if (g.state === 'inRoom') { g.timer = 25; g.timerMax = 25; }
-      else if (g.state === 'm51' || g.state === 'using') {
-        try {
-          if (g.m51 && g.m51.tableUid) {
-            var tb = instByUid(g.m51.tableUid);
-            if (tb) { var ix = tb.reserved.indexOf(nid); if (ix >= 0) tb.reserved.splice(ix, 1); if (!tb.reserved.length && tb.state === 'in_use') tb.state = 'ready'; }
-          }
-        } catch (e0) {}
-        g.m51 = null; g.serviceUid = null;
-        g.state = 'toExit';
-        try { g.path = pathToEntry(g); } catch (e1) { g.path = []; }
-        if (!g.path || !g.path.length) g.timer = 0.2;
-      } else {
-        g.state = 'toExit';
-        try { g.path = pathToEntry(g); } catch (e2) { g.path = []; }
-        if (!g.path || !g.path.length) g.timer = 0.2;
-      }
+      g.id = nid; g.m53cut = false; g.m53converted = true; g.m53virt = false; g.bubble = ''; g.bubbleT = 0;
+      try {
+        if (g.m51 && g.m51.tableUid) { var tb = instByUid(g.m51.tableUid); if (tb) { var ix = tb.reserved.indexOf(nid); if (ix >= 0) tb.reserved.splice(ix, 1); if (!tb.reserved.length && tb.state === 'in_use') tb.state = 'ready'; } }
+      } catch (e0) {}
+      try {
+        if (g.roomUid) { var bd = instByUid(g.roomUid); if (bd) { var jx = bd.reserved.indexOf(nid); if (jx >= 0) bd.reserved.splice(jx, 1); if (!bd.reserved.length && bd.state === 'in_use') bd.state = 'ready'; } }
+      } catch (e0b) {}
+      g.m51 = null; g.serviceUid = null; g.serviceType = null; g.serviceZoneId = null;
+      g.roomUid = null; g.zoneId = null; g.stayZoneId = null; g.hadRoom = false;
+      g.state = 'toExit';
+      try { g.path = pathToEntry(g); } catch (e1) { g.path = []; }
+      if (!g.path || !g.path.length) g.timer = 0.2;
       m53Stat.cutConverts++;
       return g;
     } catch (e) { return null; }
+  }
+
+  /* M5.9 A2 — 되돌리기(Undo)로 거래가 취소되면 연결된 컷신·'완성!' 배지·감상 타임을 즉시 취소 (seen은 기록하지 않아 나중에 다시 재생 가능) */
+  function m53CutCancel(reason) {
+    try {
+      if (!m53Cut.on) return false;
+      var g = m53CutGuest();
+      if (g) { m53Cut.guestId = g.id; try { m53CutConvert(); } catch (e0) {} }
+      m53Cut.on = false; m53Cut.state = 'idle';
+      m53Cut.cancelCdUntil = m53Ms() + 5000;
+      m53Cut.useKind = null;
+      var el = document.getElementById('m53Cut'); if (el) el.hidden = true;
+      try { var vpS = document.getElementById('viewport'); if (vpS && vpS.classList) vpS.classList.remove('m53-cut-on'); } catch (eVP) {}
+      try { if (document.body && document.body.classList) document.body.classList.remove('m53-cut-hide-guide'); } catch (eVB) {}
+      try { var gd = document.getElementById('m46Guide'); if (gd) gd.hidden = false; } catch (eGd) {}
+      try { if (typeof m46Refresh === 'function') m46Refresh(true); } catch (e1) {}
+      m53Stat.cutCancels = (m53Stat.cutCancels || 0) + 1;
+      try { window.__HA_M53_LAST_CANCEL__ = { at: Date.now(), reason: reason || '', stepKey: m53Cut.stepKey, n: m53Cut.n }; } catch (e2) {}
+      return true;
+    } catch (e) { return false; }
   }
 
   function m53CutStart(stepKey) {
@@ -1175,7 +1192,7 @@
       }
       m53Cut = { on: true, state: 'enter', stepKey: stepKey, n: scr.n, t0: m53Ms(), stateT0: m53Ms(),
         guestId: g.id, lockUntil: 0, taps: 0, autoZoneId: null, watchUntil: 0, useKind: null, skipped: 0, startAt: m53Ms(),
-        zoneSnap: m53ZoneIdMap() };
+        zoneSnap: m53ZoneIdMap(), cancelCdUntil: m53Cut.cancelCdUntil || 0 };
       m53Stat.cutStarts++;
       m53CutBuildDom();
       /* 입장 컷신: 입구 쪽 실시간 카메라 줌인 */
@@ -1306,6 +1323,8 @@
       if (!m53Cut.on) {
         if (now - m53CutLastCheck > 350) {
           m53CutLastCheck = now;
+          /* M5.9 A2 — 되돌리기로 취소된 직후에는 잠시 자동 재시작하지 않는다 */
+          if (now < (m53Cut.cancelCdUntil || 0)) return;
           /* 재접속 복원: c53_ 임시 손님이 남아 있으면 처리 */
           var stray = null;
           for (var si = 0; si < G.guests.length; si++) { var sg = G.guests[si]; if (sg && String(sg.id).indexOf('c53_') === 0) { stray = sg; break; } }
@@ -1430,7 +1449,7 @@
    * 7) 공개 API (테스트 · 진단)
    * ================================================================ */
   window.__HA_M53__ = {
-    build: 'M5.8',
+    build: 'M5.9',
     coreTags: M53_CORE_TAGS.slice(),
     labels: JSON.parse(JSON.stringify(M53_LABEL)),
     toasts: JSON.parse(JSON.stringify(M53_TOAST)),
@@ -1443,7 +1462,7 @@
     },
     lastBlock: function () { return m53LastBlock ? JSON.parse(JSON.stringify(m53LastBlock)) : null; },
     lastGhost: function () { return m53LastGhost ? JSON.parse(JSON.stringify(m53LastGhost)) : null; },
-    resetStats: function () { m53Stat = { blockedDoor: 0, blockedPath: 0, blockedUse: 0, blockedGrade: 0, blockedWall: 0, blockedPreset: 0, blockedMove: 0, blockedRot: 0, blockedUpgrade: 0, previews: 0, savesBlocked: 0, cutStarts: 0, cutSkips: 0, cutDone: 0, cutTaps: 0, cutDupes: 0, cutConverts: 0 }; m53LastBlock = null; m53LastGhost = null; return true; },
+    resetStats: function () { m53Stat = { blockedDoor: 0, blockedPath: 0, blockedUse: 0, blockedGrade: 0, blockedWall: 0, blockedPreset: 0, blockedMove: 0, blockedRot: 0, blockedUpgrade: 0, previews: 0, savesBlocked: 0, cutStarts: 0, cutSkips: 0, cutDone: 0, cutTaps: 0, cutDupes: 0, cutConverts: 0, cutCancels: 0 }; m53LastBlock = null; m53LastGhost = null; return true; },
     stats: function () { return JSON.parse(JSON.stringify(m53Stat)); },
     saveCalls: function () { return m53SaveCalls; },
     roomGrade: function (zoneId) { var z = zoneById(zoneId); return z ? m53RoomGrade(z) : null; },
@@ -1491,6 +1510,7 @@
     cutSkip: m53CutSkip,
     cutChoose: m53CutChoose,
     cutFinish: m53CutFinish,
+    cutCancel: m53CutCancel,
     cutStop: function () { m53CutStop(true); return true; },
     cutResetSeen: m53CutResetSlot,
     cutMarkSeen: m53CutMarkSeen,

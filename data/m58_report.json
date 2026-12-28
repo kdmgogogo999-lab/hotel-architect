@@ -18,10 +18,10 @@
   },
   "B_title_pause": {
     "t_paused": 0,
-    "pausedFrames": 298,
+    "pausedFrames": 299,
     "resumeCount": 1,
     "after": {
-      "t": 6.349999999999985,
+      "t": 6.699999999999984,
       "guests": 2
     }
   },
@@ -38,8 +38,8 @@
       "cash": 3000
     },
     "slots_unchanged": true,
-    "hud_text": "🧳 0/1 ⏳3",
-    "hud_title": "입실 0 / 운영 객실 1 · 대기 3명",
+    "hud_text": "🧳 0/1 ⏳2",
+    "hud_title": "입실 0 / 운영 객실 1 · 대기 2명",
     "shot": "/workspace/hotel-architect-project/screenshots/m58_starter_one_room.png"
   },
   "D_corridor_undo": {
@@ -216,11 +216,12 @@
       "claims": 4,
       "payments": 1,
       "stockDeduct": 1,
-      "createdAt": 30.150000000000293
+      "createdAt": 30.250000000000295
     },
     "states_seen": [
       "ORDERED",
       "COOKING",
+      "READY",
       "CLAIMED",
       "PAID"
     ],
@@ -237,6 +238,7 @@
     "says": [
       "주문 접수 완료! 금방 가져올게요!",
       "지글지글, 오늘도 맛있게!",
+      "조리 완료!",
       "주문 나왔어요! 픽업 부탁해요!",
       "뜨끈할 때 배달 중이에요~",
       "짜잔! 맛있게 드세요!",
@@ -244,17 +246,22 @@
       "지글지글, 오늘도 맛있게!"
     ],
     "kong": {
-      "drawn": 289,
+      "drawn": 309,
       "last": {
         "id": "s_11",
         "dir": 4,
-        "back": true,
+        "view": "3/4",
         "mirror": 1,
         "carrying": false,
         "domeOpen": 0.33,
         "x": 221,
-        "y": 318,
-        "ppu": 104
+        "y": 320,
+        "ppu": 104,
+        "bodyV": 0.895,
+        "earsV": 1.045,
+        "bodyPx": 93.1,
+        "earsPx": 108.7,
+        "footShadow": true
       }
     },
     "shot": "/workspace/hotel-architect-project/screenshots/m58_chef_inside_and_kongi.png",

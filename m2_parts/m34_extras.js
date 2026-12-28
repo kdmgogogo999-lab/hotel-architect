@@ -967,6 +967,8 @@
     else if (j.kind === 'clean') { xp = 9; tip = 1; }
     else if (j.kind === 'repair') { xp = 9; tip = 1; }
     if (tip > 0) {
+      /* M5.9 — 성공 팁만 계절 배수(봄1.00/여름1.05/가을1.00/겨울1.05) */
+      try { if (window.__HA_M59__ && window.__HA_M59__.tipMult) tip = Math.round(tip * window.__HA_M59__.tipMult() * 100) / 100; } catch (eM59t) {}
       worker.tips = (worker.tips || 0) + tip;
       G.cash += tip; G.daily.rev.other = (G.daily.rev.other || 0) + tip;
       addFloat((worker.x + 0.5) * TILE, worker.y * TILE, '팁 +' + tip + '원', '#2f9e7f');
@@ -979,9 +981,11 @@
     for (let i = 0; i < G.staff.length; i++) if (G.staff[i].role === 'reception') { s = G.staff[i]; break; }
     if (!s) return;
     m34EnsureStaff(s);
-    s.tips = (s.tips || 0) + 1;
-    G.cash += 1; G.daily.rev.other = (G.daily.rev.other || 0) + 1;
-    addFloat((s.x + 0.5) * TILE, s.y * TILE, '팁 +1원', '#2f9e7f');
+    let m59ctip = 1;
+    try { if (window.__HA_M59__ && window.__HA_M59__.tipMult) m59ctip = Math.round(1 * window.__HA_M59__.tipMult() * 100) / 100; } catch (eM59tc) {}
+    s.tips = (s.tips || 0) + m59ctip;
+    G.cash += m59ctip; G.daily.rev.other = (G.daily.rev.other || 0) + m59ctip;
+    addFloat((s.x + 0.5) * TILE, s.y * TILE, '팁 +' + m59ctip + '원', '#2f9e7f');
     m34AddXp(s, 6);
   }
   function m34GiveReward(s) {
