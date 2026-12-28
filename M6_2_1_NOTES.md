@@ -71,5 +71,5 @@
 ## 5. 배포 · 릴리스
 - **미니앱 배포**: `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4Ierb…` → `ok: updated` (페이지 + 9파일, 131 saved values kept). `mini-app pull` 로 내려받은 페이지 md5 `37b1be511b2e69debda1342567dd5a33` = 로컬 빌드와 바이트 동일(2,260,888 bytes).
 - **저장값 보존 131/131**: 배포 전 `backup/m621_state_predeploy_fulldump.json` ↔ 배포 후 `backup/m621_state_after_fulldump.json` — 누락 0 · 추가 0 · 변경 0 · 실값 525,309 bytes 동일, agg md5 `755db49d8820c83e6d5008a08649fb29` 양쪽 동일 (`backup/m621_state_compare.json`, `identical: true`).
-- **GitHub**: `kdmgogogo999-lab/hotel-architect` `origin main` 푸시 (noreply 작성자).
-- **Release `v6.2.1`**: `hotel-architect-m621-runnable.zip` 업로드 · HTTP 200 · 개인정보 0건 확인.
+- **GitHub**: `kdmgogogo999-lab/hotel-architect` `origin main` 푸시 (noreply 작성자) — 커밋 `1c6567b` (기능·QA·문서) + 이 노트 커밋.
+- **Release `v6.2.1`**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.2.1 (release id 501540099) · `hotel-architect-m621-runnable.zip` 3,603,220 bytes · sha256 `d540b6fd486f62dfd140b6a27d9d4dffbbc882f62178497de238254508ad7692` · 다운로드 HTTP 200·같은 해시 확인 · 개인정보 스캔 0건.
