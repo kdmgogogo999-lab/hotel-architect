@@ -52,7 +52,9 @@
 - 테스트: `tests/m59_seasons_qa.py` (A 정적 / A1 P0 / A2 P1 / A3 P2 / A4 콩이·말풍선 / B1 4계절 주기·배너·입자 / B2 경제·원자 정산 / B3 비주얼)
 - 빌드 스탬프: 부품 모듈의 `build`·`copyVersion`·진단 표기 모두 `M5.9`로 통일(회귀 테스트 하드코딩 빌드 라벨 M5.8→M5.9 갱신)
 
-## 5) 배포 체크
-- 배포 전 상태 덤프: `backup/m59_state_predeploy_fulldump.json` (126키, md5 `b1b72969cb62e2c305b3b5ef6391146b`)
-- 배포 후 `mini-app state get` → `backup/m59_state_after_fulldump.json` 비교 **126/126 키 바이트 동일**
-- GitHub `origin main` 푸시(개인정보/저장값/`backup/` 제외) + Release `v5.9.0` 자산 `hotel-architect-m590-runnable.zip`
+## 5) 배포 · GitHub · Release
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update` 완료 (`code: updated`, 126 saved values kept) · `mini-app pull` md5 `14ca67c3a482c1683bfdd8d609b58b44` = 로컬 `index.html` md5
+- 상태 보존: 직전 저장 덤프 `backup/m59_state_predeploy_fulldump.json` (126키, md5 `521c40779afc1a0c87d1247f5da6a549`) ↔ 배포 후 `backup/m59_state_after_fulldump.json` (md5 `521c40779afc1a0c87d1247f5da6a549`) — **126/126 키 바이트 동일** (`backup/m59_state_compare.json`)
+- GitHub 커밋: `c0529ce` (feat M5.9) → `origin main` 푸시 (개인정보·저장값·`backup/` 미포함, 정적 grep 0건)
+- GitHub Release: **`v5.9.0`** — `hotel-architect-m590-runnable.zip` (3,445,489 bytes · sha256 `4606312c17458d37c0804f748dc7b153554861ec15d392a44fd6080ae3342f83` · `index.html` 1,753,833B + 아틀라스 7장 + BGM) · 개인정보 grep 0건 · 다운로드 HTTP 200 · digest 일치
+- Release URL: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v5.9.0
