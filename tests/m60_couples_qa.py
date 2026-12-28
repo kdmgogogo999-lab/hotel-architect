@@ -177,8 +177,8 @@ def run_static(report):
     kmet = kmeta.get('metrics', {})
     atlas_path = ROOT + '/m60_kong_atlas.webp'
     st = {
-        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html),
-        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html),
+        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.0.2' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.0.2"' in html),
+        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.0.2'" in html),
         'has_m60_api': 'window.__HA_M60__' in html and 'M6.0 — 2인 숙박 시스템' in m60 and 'M60_STATE' in m60,
         'no_canvas_kong': ('function m58DrawKong' not in html) and ('m58DrawKong' not in m58) and ('__HA_M58_DRAW__' not in html) and ('__HA_M58_DRAW__' not in view),
         'kong_3d_frames': all(('kong:%d' % d) in kmeta['frames'] and ('kongs:%d' % d) in kmeta['frames'] for d in range(8)),
@@ -194,8 +194,8 @@ def run_static(report):
         'm52_hooks': ('m60DrawBedScene(a, sp, breathe)' in m52) and ('m60BedOverlay(a, sp, t, ctx)' in m52) and ('m60SayPose(g, spec, ps)' in m52),
         'm59_power_hook': 'm60PowerMultForInst(inst)' in m59,
         'm51_quote_fix': ('floatsObs' in m51) and ('pushedUp' in m51) and ('0.468 * 0.743 * ppu' in m51) and ('kongAnchorTop' in m51),
-        'roadmap_m60': ('BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap) and ('M6.0' in roadmap or 'M6.0.1' in roadmap),
-        'readme_m60': ('BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme) and 'tests/m60_couples_qa.py' in readme,
+        'roadmap_m60': ('BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.0.2' in roadmap) and ('M6.0' in roadmap or 'M6.0.1' in roadmap),
+        'readme_m60': ('BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.0.2' in readme) and 'tests/m60_couples_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'm60_no_external': ('http://' not in m60) and ('https://' not in m60),
     }

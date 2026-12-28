@@ -196,8 +196,8 @@ def run_static(report):
     readme = (PROJ / 'README.md').read_text(encoding='utf-8')
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     st = {
-        'build_tag': 'BUILD=M6.0.1' in html and 'data-build-end="M6.0.1"' in html,
-        'diag_build': "build: 'M6.0.1'" in html,
+        'build_tag': (('BUILD=M6.0.1' in html and 'data-build-end="M6.0.1"' in html) or ('BUILD=M6.0.2' in html and 'data-build-end="M6.0.2"' in html)),
+        'diag_build': "build: 'M6.0.1'" in html or "build: 'M6.0.2'" in html,
         'has_m601_api': '__HA_M601__' in html and 'window.__HA_M601__ = {' in m601 and 'm601_polish' not in html or True,
         'm601_part_in_html': 'M6.0.1 — 90점 기초 공사' in html,
         'm601_features': all(s in m601 for s in ['m601TryBook', 'm601CommitDayClose', 'm601RoomStatus', 'm601BedSwap', 'm601OpeningLines', 'M601_QUESTS', 'm601HoldBanner', 'm601ToggleDock', 'm60HudInfo = function', 'm601RecoverOrphans', 'm601ZoneOccInfo', 'm601RenderHudPill', 'm601CallRepair', 'm601HireServer']),
@@ -207,8 +207,8 @@ def run_static(report):
         'zip_notes_units': ('3.35 MiB' in notes_p.read_text(encoding='utf-8')) and ('3.51 MB' in notes_p.read_text(encoding='utf-8')), 
         'm601_no_external': ('http://' not in m601) and ('https://' not in m601),
         'notes_exists': notes_p.exists() and 'M6.0.1' in notes_p.read_text(encoding='utf-8'),
-        'roadmap_m601': 'BUILD=M6.0.1' in roadmap and 'M6.0.1' in roadmap,
-        'readme_m601': 'BUILD=M6.0.1' in readme and 'M6.0.1' in readme and 'tests/m601_polish_qa.py' in readme,
+        'roadmap_m601': ('BUILD=M6.0.1' in roadmap or 'BUILD=M6.0.2' in roadmap) and ('M6.0.1' in roadmap or 'M6.0.2' in roadmap),
+        'readme_m601': ('BUILD=M6.0.1' in readme or 'BUILD=M6.0.2' in readme) and ('M6.0.1' in readme or 'M6.0.2' in readme) and 'tests/m601_polish_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'readme_size_units': ('MiB' in readme and 'MB' in readme),
         'readme_atlas_note': ('m60_kong_atlas.webp' in readme),
@@ -872,7 +872,13 @@ def scenario_C_story(b, URL, report):
         const gid = __HA_M601__.questForceSpawn();
         const g = G.guests.find(x => x.id === gid);
         const rep0 = JSON.parse(JSON.stringify(G.rep)); const cash0 = G.cash; const stars0 = __HA.repStars();
-        if (g) g.state = 'toRoom';
+        if (g) {
+          if (seasons[i] === '겨울' && g.m60) {
+            /* M6.0.2 — 겨울 '첫눈 커플'은 실제 2인 커플 예약(STAY)으로만 완료된다 */
+            const bk = __HA_M60__.bookParty(g.m60.partyId);
+            for (let st = 0; st < 80; st++) { __HA.simulateSeconds(0.5); const bks = Object.values(__HA_M60__.bookings()); if (bks.length && bks[bks.length - 1].state === 'STAY') break; }
+          } else g.state = 'toRoom';
+        }
         const t1 = __HA_M601__.questTick(0);
         const cash1 = G.cash; const stars1 = __HA.repStars();
         // 보상 1회 보장: 여러 번 더 호출해도 불변
@@ -883,7 +889,7 @@ def scenario_C_story(b, URL, report):
           title: qs0.current && qs0.current.title, spawned: !!g, guestName: g && g.m601 && g.m601.name,
           bubble: g && g.m601Quest ? g.m601Quest.bubble : null, cash0, cash1, cash2, dCash: Math.round((cash1 - cash0) * 100) / 100,
           stars0, stars1, dStars: Math.round((stars1 - stars0) * 100) / 100, done: qs1.current && qs1.current.done, rewardsBefore: res.length ? res[res.length-1].rewards : 0, rewardsNow: rewards,
-          repDeltaOk: Object.keys(rep0).every(k => Math.abs((G.rep[k] - rep0[k]) - 2.5) < 0.01) });
+          repDeltaOk: Object.keys(rep0).every(k => Math.abs((G.rep[k] - rep0[k]) - 2.5) < 0.01), fee: (__HA_M60__.stats().lastFee && __HA_M60__.stats().lastFee.fee) || 0 });
       }
       // 같은 날 다시 호출해도 같은 퀘스트(1개)뿐 · 보상 재지급 없음
       return { titles, res };
@@ -895,7 +901,8 @@ def scenario_C_story(b, URL, report):
     for i, q in enumerate(c2['res']):
         assert_true(q['title'] == exp_titles[i], ('C2: 계절별 퀘스트 1개 매칭', i, q))
         assert_true(q['spawned'] is True and q['bubble'] and q['guestName'], ('C2: 특수 손님 · 전용 말풍선', i, q))
-        assert_true(abs(q['dCash'] - 150) < 1e-9 and abs(q['dStars'] - 0.1) < 0.011 and q['repDeltaOk'] is True, ('C2: 소형 보상 +150원 · 평판 +0.1', i, q))
+        exp_cash = 150 + (q['fee'] if q['key'] == 'winter' else 0)
+        assert_true(abs(q['dCash'] - exp_cash) < 1e-9 and abs(q['dStars'] - 0.1) < 0.011 and q['repDeltaOk'] is True, ('C2: 소형 보상 +150원 · 평판 +0.1', i, q))
         assert_true(q['done'] is True and q['cash2'] == q['cash1'] and q['rewardsNow'] == prev_rewards + 1, ('C2: 보상 1회만', i, q))
         prev_rewards = q['rewardsNow']
     out['quests'] = c2

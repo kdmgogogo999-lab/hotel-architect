@@ -128,8 +128,8 @@ def run_static(report):
     roadmap_p = PROJ / 'ROADMAP.md'
     roadmap = roadmap_p.read_text(encoding='utf-8') if roadmap_p.exists() else ''
     st = {
-        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html),
-        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html),
+        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.0.2' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.0.2"' in html),
+        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.0.2'" in html),
         'pinch_snapshot_all': ('m56PrePinchGhost = { kind: m56Sess.kind, x: m56Sess.x, y: m56Sess.y' in m56
                                and 'itemOverride:' in m56 and 'm56Sess.x = m56PrePinchGhost.x' in m56
                                and 'm56Sess.anchor = { x: m56PrePinchGhost.anchor.x' in m56),
@@ -137,8 +137,8 @@ def run_static(report):
                                and '#m50LabelBtn[data-on="0"]::after' in css and '#m50LabelBtn[data-on="1"]::before' in css),
         'goal_fold_css': ('#viewport.m571-confirm-on #guidePill' in css and 'm571ConfirmChrome' in m56),
         'bubble_total_cap': ('m571BubbleTotalCap' in view and 'm571ThoughtCap' in view and 'bubbleTotalCap' in view),
-        'roadmap_current': (roadmap_p.exists() and ('BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap) and ('M6.0' in roadmap or 'M6.0.1' in roadmap) and 'M0 (현재)' not in roadmap),
-        'readme_current': ('BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme) and 'tests/m571_qa.py' in readme,
+        'roadmap_current': (roadmap_p.exists() and ('BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.0.2' in roadmap) and ('M6.0' in roadmap or 'M6.0.1' in roadmap) and 'M0 (현재)' not in roadmap),
+        'readme_current': ('BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.0.2' in readme) and 'tests/m571_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'no_external': ('http://' not in m56 and 'https://' not in m56 and 'http://' not in view and 'https://' not in view),
     }
@@ -422,7 +422,7 @@ def main():
         enter_game(pg, URL)
         boot = pg.evaluate("() => { const d = __HA_DEBUG__(); const g = window.__HA_DIAG__; return { mode: d.mode, build: d.build, diag: g.build, errs: (g.errors || []).length, m55: !!window.__HA_M55__, m56: !!window.__HA_M56__ }; }")
         print('[boot]', json.dumps(boot, ensure_ascii=False)[:400])
-        assert_true(boot['mode'] == '3d-iso' and boot['build'] in ('M6.0', 'M6.0.1') and boot['diag'] in ('M6.0', 'M6.0.1') and boot['errs'] == 0, boot)
+        assert_true(boot['mode'] == '3d-iso' and boot['build'] in ('M6.0', 'M6.0.1', 'M6.0.2') and boot['diag'] in ('M6.0', 'M6.0.1', 'M6.0.2') and boot['errs'] == 0, boot)
         report['boot'] = boot
 
         scenario_B_pinch_six_kinds(pg, report, errs)

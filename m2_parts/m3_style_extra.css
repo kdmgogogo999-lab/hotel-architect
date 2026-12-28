@@ -1996,3 +1996,64 @@ body.m601-first5 .goal-chip { display: none !important; }
 .m49-tap-hint { color: #5c4632 !important; }
 .m46-mini { color: #5c3a28 !important; }
 .m46-x { color: #4a3626 !important; }
+
+/* E2. 객실 상태 카드 · 청소/청결 부족 안내 · 차액 근거 */
+.m602-hint { margin-top: 4px; font-size: 10px; font-weight: 800; line-height: 1.35; padding: 3px 7px; border-radius: 8px; background: #fff4e2; color: #6b4a16; border: 1px solid #e3c48b; }
+.m602-bs-basis { margin-top: 4px; font-size: 9px; line-height: 1.35; color: #4a3626; font-weight: 700; background: #fbf4e8; border-radius: 8px; padding: 3px 6px; }
+.m602-roomstat .m602-status.on { background: #e7f7ee; color: #1c6a4e; border-color: #b7dfc8; }
+.m602-roomstat .m602-status.clean { background: #fff4e2; color: #6b4a16; border-color: #e3c48b; }
+.m602-roomstat .m602-status.off { background: #fde9e4; color: #8a3324; border-color: #efb9ab; }
+
+/* F2. 하단 고정 3★ 침대 교체 바 (검사창 바깥·z-index 분리·hit-test 안전) */
+.m602-swapbar {
+  position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 26;
+  background: rgba(255, 252, 246, 0.985); border: 1.5px solid #d8b891; border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(45, 34, 24, 0.28); padding: 7px 8px 8px; color: #3a2a20;
+  touch-action: manipulation; pointer-events: auto;
+}
+.m602-swapbar[hidden] { display: none !important; }
+.m602-sb-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+.m602-sb-title { font-family: Jua, Pretendard, sans-serif; font-size: 13px; font-weight: 900; color: #4a3626; }
+.m602-sb-title small { font-family: Pretendard, sans-serif; font-size: 10px; font-weight: 800; color: #5c4632; margin-left: 3px; }
+.m602-sb-close { min-width: 34px; min-height: 34px; border: 1px solid #d8c7b5; background: #fffdf8; border-radius: 10px; color: #4a3626; font-weight: 900; font-size: 13px; cursor: pointer; }
+.m602-sb-row { display: flex; gap: 5px; }
+.m602-sb-btn { flex: 1; min-width: 0; min-height: 64px; border: 1.5px solid #d8c7b5; background: #fffdf8; border-radius: 12px; padding: 5px 4px; cursor: pointer; color: #3a2a20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; }
+.m602-sb-btn b { font-size: 12px; font-weight: 900; }
+.m602-sb-btn b small { font-size: 9px; font-weight: 800; color: #5c4632; }
+.m602-sb-btn em { font-style: normal; font-size: 10.5px; font-weight: 900; color: #7a3c1c; }
+.m602-sb-btn span { font-size: 8.5px; line-height: 1.22; font-weight: 700; color: #4a3626; word-break: keep-all; }
+.m602-sb-btn.on { border-color: #c9583f; background: #fdebe3; }
+.m602-sb-btn.blocked { background: #f6efe4; color: #4a3626; }
+.m602-sb-basis { margin-top: 5px; font-size: 9px; line-height: 1.35; font-weight: 700; color: #4a3626; }
+
+/* G2. 오프닝 컴팩트 비율 + 안내 글자 대비/가독성 + 하늘 얼굴 초상 */
+.m49-line { display: none; }
+.m49-line.is-on { display: block; }
+.m49-dialog { min-height: 0; }
+.m49-tap-hint { color: #4a3626 !important; font-size: 11px; font-weight: 800; margin-top: 8px; line-height: 1.35; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.78); border: 1px solid #ead6c6; display: inline-block; }
+.m49-skip { color: #4a3626 !important; border-color: #c9a58f !important; background: #fffdf8; }
+.m602-guestportrait, .m602-guestportrait svg { width: 100%; height: 100%; display: block; }
+@media (min-height: 600px) {
+  .m49-open-card { width: min(352px, 100%); padding: 30px 16px 14px; }
+  .m49-open-stage { gap: 4px; margin-top: 6px; }
+  .m49-open-portrait { width: 146px; height: 146px; }
+  .m49-open-name b { font-size: 20px; }
+  .m49-open-name small { font-size: 11px; }
+  .m49-dialog { margin-top: 10px; padding: 12px 14px; min-height: 74px; }
+  .m49-line { font-size: 14.5px; line-height: 1.55; }
+  .m49-dots { margin-top: 8px; }
+  .m49-open-acts { margin-top: 10px; gap: 7px; }
+  .m49-start { min-height: 52px; font-size: 18px; }
+  .m49-skip { min-height: 52px; font-size: 12px; padding: 0 14px; }
+  .m49-tap-hint { font-size: 11.5px; margin-top: 8px; }
+}
+@media (max-height: 430px) {
+  .m49-tap-hint { font-size: 9.5px; padding: 2px 8px; margin-top: 3px; }
+  .m49-dialog { min-height: 0; }
+  .m49-line { font-size: 10.5px; }
+  .m602-sb-btn { min-height: 52px; }
+  .m602-sb-btn span { display: none; }
+}
+
+/* M6.0.2 — 검사창 재렌더 시 브라우저 스크롤 앵커링으로 scrollTop 이 튀지 않게 고정 */
+.inspect-panel, #inspectBody { overflow-anchor: none; }

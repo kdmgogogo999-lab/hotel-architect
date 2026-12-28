@@ -40,7 +40,7 @@
             "key": "staff:s_10",
             "text": "조리 완료!",
             "merged": 2,
-            "at": 5092
+            "at": 5148
           }
         },
         "isActiveChef": true,
@@ -172,8 +172,8 @@
           "state": {
             "visible": true,
             "big": true,
-            "shownAt": 6096.79999999702,
-            "until": 8596.79999999702,
+            "shownAt": 6166.59999999986,
+            "until": 8666.59999999986,
             "season": 1,
             "seasonKey": "summer",
             "day": 8,
@@ -185,7 +185,7 @@
             "idx": 1,
             "day": 8,
             "big": true,
-            "at": 1798436841080,
+            "at": 1798440970432,
             "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
           },
           "rect": {
@@ -215,8 +215,8 @@
           "state": {
             "visible": true,
             "big": false,
-            "shownAt": 6100.29999999702,
-            "until": 8600.29999999702,
+            "shownAt": 6169.699999999953,
+            "until": 8669.699999999953,
             "season": 2,
             "seasonKey": "autumn",
             "day": 16,
@@ -228,7 +228,7 @@
             "idx": 2,
             "day": 16,
             "big": false,
-            "at": 1798436841084,
+            "at": 1798440970435,
             "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요."
           },
           "rect": {
@@ -371,8 +371,8 @@
       "cashAfter": 2342.54,
       "dayAfter": 2,
       "repCash": 2342.54,
-      "repTxn": "5c1b528f-56eb-01cf:1:DAY_CLOSE",
-      "txn": "5c1b528f-56eb-01cf:1:DAY_CLOSE",
+      "repTxn": "f1fc08db-fbba-f0f6:1:DAY_CLOSE",
+      "txn": "f1fc08db-fbba-f0f6:1:DAY_CLOSE",
       "revBefore": 6,
       "revAfter": 7,
       "snapDay": 2,
@@ -382,17 +382,17 @@
         "day": 1,
         "cash": 2342.54,
         "reportCash": 2342.54,
-        "txn": "5c1b528f-56eb-01cf:1:DAY_CLOSE"
+        "txn": "f1fc08db-fbba-f0f6:1:DAY_CLOSE"
       },
       "legacyKey": null,
       "lastClose": {
-        "txn": "5c1b528f-56eb-01cf:1:DAY_CLOSE",
+        "txn": "f1fc08db-fbba-f0f6:1:DAY_CLOSE",
         "day": 1,
         "ok": true,
         "cash": 2342.54,
         "saveRev": 3,
         "journal": true,
-        "at": 1798436847183
+        "at": 1798440976453
       },
       "cashCent": true,
       "repCashCent": true
@@ -402,7 +402,7 @@
         "day": 2,
         "cash": 2342.54,
         "journalKeys": [
-          "5c1b528f-56eb-01cf:1:DAY_CLOSE"
+          "f1fc08db-fbba-f0f6:1:DAY_CLOSE"
         ],
         "hasTxn": true,
         "repCash": 2342.54
@@ -432,7 +432,7 @@
         "day": 2,
         "cash": 5000,
         "journalKeys": [
-          "5c1b528f-56eb-01cf:1:DAY_CLOSE"
+          "f1fc08db-fbba-f0f6:1:DAY_CLOSE"
         ],
         "lastReportCash": 2342.54
       }
@@ -448,13 +448,24 @@
       "rs": {
         "zoneId": "z_3",
         "open": false,
+        "ready": false,
+        "status": "broken",
+        "statusLabel": "🔴 영업중지 · 🔧 침대 고장",
         "capacity": 0,
+        "capacityText": "정원 0명",
         "occupied": 0,
         "broken": 1,
         "clean": 100,
         "beds": 1,
         "usable": 0,
+        "dirty": 0,
+        "jobClean": 0,
         "brokenBed": true,
+        "missing": false,
+        "blocked": false,
+        "cleaning": false,
+        "lowClean": false,
+        "occupiedZone": false,
         "reason": "침대 고장 · 수리공 180원 부르기",
         "label": "침대 고장 · 수리공 180원 부르기"
       },
@@ -467,7 +478,7 @@
       },
       "hasRepairBtn": true,
       "hasStatus": true,
-      "htmlSnip": "bs-title\">🛏️ 3★ 침대 종류 <small>(동일 등급 직접 교체)</small></div><div class=\"m601-bs-row\"><button type=\"button\" class=\"m601-bs-btn\" data-m601bed=\"single\" data-zone=\"z_3\" title=\"교체 · 차액 +314원\"><b>싱글</b> <small>1×2</small><em>차액 +314원</em></button><button type=\"button\" class=\"m601-bs-btn on blocked\" data-m601bed=\"queen\" data-zone=\"z_3\" title=\"현재 침대예요\"><b>퀸</b> <small>2×2</small><em>사용 중</em></button><button type=\"button\" class=\"m601-bs-btn\" data-m601bed=\"twin\" data-zone=\"z_3\" title=\"교체 · 차액 +381원\"><b>트윈</b> <small>2×2</small><em>차액 +381원</em></button></div><div class=\"m601-bs-note\">현재: 퀸 · 빈 객실·접근 경로 사전 검증 후 교체</div></div>"
+      "htmlSnip": "a-zone=\"z_3\" title=\"교체 · 차액 +314원 · 314원 지불 = 새 싱글 314원 − 기존 환급 0원\"><b>싱글</b> <small>1×2</small><em>차액 +314원</em></button><button type=\"button\" class=\"m601-bs-btn on blocked\" data-m601bed=\"queen\" data-zone=\"z_3\" title=\"현재 침대예요\"><b>퀸</b> <small>2×2</small><em>사용 중</em></button><button type=\"button\" class=\"m601-bs-btn\" data-m601bed=\"twin\" data-zone=\"z_3\" title=\"교체 · 차액 +381원 · 381원 지불 = 새 트윈 381원 − 기존 환급 0원\"><b>트윈</b> <small>2×2</small><em>차액 +381원</em></button></div><div class=\"m601-bs-note\">현재: 퀸 · 빈 객실·접근 경로 사전 검증 후 교체</div><div class=\"m602-bs-basis\">환급 근거: 기존 침대는 스타터/선물 지급이라 환급 0원 · 새 침대는 카탈로그 가격 기준</div></div>"
     },
     "repair_flow": {
       "zid": "z_3",
@@ -486,13 +497,24 @@
       "rsAfter": {
         "zoneId": "z_3",
         "open": true,
+        "ready": true,
+        "status": "ready",
+        "statusLabel": "🟢 영업중 · 예약 가능",
         "capacity": 2,
+        "capacityText": "정원 2명(1팀)",
         "occupied": 0,
         "broken": 0,
         "clean": 100,
         "beds": 1,
         "usable": 1,
+        "dirty": 0,
+        "jobClean": 0,
         "brokenBed": false,
+        "missing": false,
+        "blocked": false,
+        "cleaning": false,
+        "lowClean": false,
+        "occupiedZone": false,
         "reason": "",
         "label": "영업중"
       }
@@ -605,17 +627,17 @@
       },
       "contrast": {
         ".m49-skip": {
-          "ratio": 10.58,
+          "ratio": 11.19,
           "visible": true,
           "text": "건너뛰기"
         },
         ".m49-line.is-on": {
-          "ratio": 11.29,
+          "ratio": 4.5,
           "visible": true,
-          "text": "이 호텔, 다시 열어보자!"
+          "text": "첫 팁 +3원 — 작은 팁 하나가 호"
         },
         ".m49-tap-hint": {
-          "ratio": 7.98,
+          "ratio": 10.28,
           "visible": true,
           "text": "준비됐어요! [좋아요, 시작해요!]를"
         }
@@ -649,7 +671,8 @@
           "done": true,
           "rewardsBefore": 0,
           "rewardsNow": 1,
-          "repDeltaOk": true
+          "repDeltaOk": true,
+          "fee": 0
         },
         {
           "season": "여름",
@@ -670,7 +693,8 @@
           "done": true,
           "rewardsBefore": null,
           "rewardsNow": 2,
-          "repDeltaOk": true
+          "repDeltaOk": true,
+          "fee": 0
         },
         {
           "season": "가을",
@@ -691,7 +715,8 @@
           "done": true,
           "rewardsBefore": null,
           "rewardsNow": 3,
-          "repDeltaOk": true
+          "repDeltaOk": true,
+          "fee": 0
         },
         {
           "season": "겨울",
@@ -703,16 +728,17 @@
           "guestName": "눈송",
           "bubble": "❄️ 첫눈이 오네요, 함께라서 더 좋아요!",
           "cash0": 9000,
-          "cash1": 9150,
-          "cash2": 9150,
-          "dCash": 150,
+          "cash1": 9600,
+          "cash2": 9600,
+          "dCash": 600,
           "stars0": 3,
           "stars1": 3.1,
           "dStars": 0.1,
           "done": true,
           "rewardsBefore": null,
           "rewardsNow": 4,
-          "repDeltaOk": true
+          "repDeltaOk": true,
+          "fee": 450
         }
       ]
     },

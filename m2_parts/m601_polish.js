@@ -159,6 +159,14 @@
     try {
       if (!aq || !aq.rec || aq.rec.done) return false;
       var q = aq.def, rec = aq.rec;
+      if (q.key === 'winter') {
+        /* M6.0.2 ❄️ 첫눈 커플 — 실제 2인 커플 파티(예약 완료)일 때만 달성한다 */
+        var wp = (guest && guest.m60 && guest.m60.partyId && typeof M60 !== 'undefined') ? M60.parties[guest.m60.partyId] : null;
+        if (!wp || wp.type !== 'couple' || !wp.memberIds || wp.memberIds.length < 2) return false;
+        if (!m601GuestById(wp.memberIds[0]) || !m601GuestById(wp.memberIds[1])) return false;
+        var wbk = (wp.bookingId && M60.bookings[wp.bookingId]) ? M60.bookings[wp.bookingId] : null;
+        if (!wbk || wbk.state === 'CANCELLED' || wbk.state === 'FAILED') return false;
+      }
       rec.done = true; rec.rewarded = true; rec.doneDay = G.day;
       try { if (typeof addRevenue === 'function') addRevenue('other', q.reward); else G.cash = m601Cent(G.cash + q.reward); } catch (e0) { G.cash = m601Cent(G.cash + q.reward); }
       G.cash = m601Cent(G.cash);
@@ -182,6 +190,25 @@
       if (!fr || !fr.length) return null;
       var cap = 99; try { cap = guestCap(); } catch (e0) {}
       if (G.guests.length >= cap) return null;
+      if (q.key === 'winter') {
+        /* M6.0.2 ❄️ 첫눈 커플: 실제 2인 커플 파티로만 스폰 (단일 손님으로는 절대 발동하지 않는다) */
+        if (typeof m60SpawnParty !== 'function') return null;
+        var cq = (typeof m60FindCandidates === 'function') ? m60FindCandidates('couple') : [];
+        if (!cq || !cq.length) return null;
+        if (G.guests.length + 2 > cap) return null;
+        var pair = m60SpawnParty('couple');
+        if (!pair || pair.length < 2) return null;
+        for (var cpi = 0; cpi < 2; cpi++) {
+          var cpg = pair[cpi];
+          cpg.m601 = { name: q.guestName, story: q.story, revisit: false, visitNo: 1, line: '', quest: q.key };
+          cpg.m601Quest = { qkey: aq ? aq.qkey : null, key: q.key, seasonIdx: q.seasonIdx, title: q.title, bubble: q.bubble, doneBubble: q.doneBubble, reward: q.reward, rep: q.rep, couple: true, member: cpi };
+          try { cpg.bubble = q.bubble; cpg.bubbleT = 3.4; } catch (eCP) {}
+        }
+        if (aq && aq.rec) { aq.rec.spawned = true; aq.rec.guestId = pair[0].id; aq.rec.memberIds = [pair[0].id, pair[1].id]; aq.rec.tries = (aq.rec.tries || 0) + 1; aq.rec.couple = true; }
+        M601.stats.questSpawns++;
+        m601Toast(q.emoji + ' 이번 계절 사건 퀘스트: ' + q.short + ' 도착!');
+        return pair[0];
+      }
       var ng = baseSpawn();
       if (!ng) return null;
       ng.m601 = { name: q.guestName, story: q.story, revisit: false, visitNo: 1, line: '', quest: q.key };
@@ -213,7 +240,15 @@
       if (rec.done) return { qkey: aq.qkey, done: true };
       if (rec.spawned && rec.guestId) {
         var g = m601GuestById(rec.guestId);
-        if (!g) { rec.spawned = false; rec.guestId = null; }
+        if (!g) { rec.spawned = false; rec.guestId = null; rec.memberIds = null; }
+        else if (q.key === 'winter') {
+          /* M6.0.2 ❄️ 첫눈 커플: 두 멤버가 실제 커플 예약으로 투숙(STAY)에 들어갔을 때만 완료 */
+          var wp2 = (g.m60 && g.m60.partyId && typeof M60 !== 'undefined') ? M60.parties[g.m60.partyId] : null;
+          var wbk2 = (wp2 && wp2.bookingId && M60.bookings[wp2.bookingId]) ? M60.bookings[wp2.bookingId] : null;
+          var pairOk = !!(wp2 && wp2.type === 'couple' && wp2.memberIds && wp2.memberIds.length >= 2 && m601GuestById(wp2.memberIds[0]) && m601GuestById(wp2.memberIds[1]));
+          if (pairOk && wbk2 && (wbk2.state === 'STAY' || wbk2.state === 'CHECKOUT')) { m601QuestComplete(aq, g); return { qkey: aq.qkey, done: true }; }
+          if (wp2 && wp2.state === 'FAILED') { rec.spawned = false; rec.guestId = null; rec.memberIds = null; }
+        }
         else if (g.state === 'toRoom' || g.state === 'inRoom') { m601QuestComplete(aq, g); return { qkey: aq.qkey, done: true }; }
       }
       if (!rec.spawned) {
@@ -1565,7 +1600,7 @@
   try {
     if (m601Win) {
       window.__HA_M601__ = {
-        build: 'M6.0.1',
+        build: 'M6.0.2',
         cent: m601Cent,
         stats: function () { return JSON.parse(JSON.stringify(M601.stats)); },
         ui: function () { return JSON.parse(JSON.stringify(M601.ui)); },

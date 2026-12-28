@@ -117,7 +117,7 @@
           try {
             var t = e && e.target;
             if (!t || !t.closest) return;
-            if (t.closest('#m49StartBtn')) { e.preventDefault(); m49OpeningFinish('start'); return; }
+            if (t.closest('#m49StartBtn')) { e.preventDefault(); m49StartNext(); return; }
             if (t.closest('#m49SkipBtn')) { e.preventDefault(); m49OpeningFinish('skip'); return; }
             m49OpeningTap();
           } catch (ex) {}
@@ -145,12 +145,15 @@
       try {
         for (var i = 0; i < 3; i++) {
           var le = document.getElementById('m49Line' + i);
-          if (le) le.className = (i <= idx) ? (i === idx ? 'm49-line is-on is-cur' : 'm49-line is-on') : 'm49-line';
+          /* M6.0.2 — 현재 컷 대사만 표시(이전 컷 대사 중복 노출 0) */
+          if (le) le.className = (i === idx) ? 'm49-line is-on is-cur' : 'm49-line';
           var dt = document.getElementById('m49Dot' + i);
           if (dt) dt.className = (i <= idx) ? 'on' : '';
         }
+        var btn = document.getElementById('m49StartBtn');
+        if (btn) btn.textContent = (idx < 2) ? '✦ 다음 대사 보기 ▸' : '✨ 좋아요, 시작해요!';
         var hint = document.getElementById('m49TapHint');
-        if (hint) hint.textContent = (idx < 2) ? '화면을 탭하면 다음 대사로 넘어가요 ▸' : '준비됐어요! [좋아요, 시작해요!]를 눌러 주세요';
+        if (hint) hint.textContent = (idx < 2) ? '버튼 또는 화면을 누르면 다음 대사로 넘어가요 ▸' : '준비됐어요! [좋아요, 시작해요!]를 눌러 주세요';
       } catch (e) {}
     }
     function m49TypeLine(idx) {
@@ -162,10 +165,12 @@
         m49Open.line = idx; m49Open.typing = true;
         for (var j = 0; j < 3; j++) {
           var lj = document.getElementById('m49Line' + j);
-          if (lj && j !== idx) lj.className = (j < idx) ? 'm49-line is-on' : 'm49-line';
+          if (lj && j !== idx) lj.className = 'm49-line';
           var dj = document.getElementById('m49Dot' + j);
-          if (dj) dj.className = (j < idx) ? 'on' : (j === idx ? 'on' : '');
+          if (dj) dj.className = (j <= idx) ? 'on' : '';
         }
+        var btnEarly = document.getElementById('m49StartBtn');
+        if (btnEarly) btnEarly.textContent = (idx < 2) ? '✦ 다음 대사 보기 ▸' : '✨ 좋아요, 시작해요!';
         el.className = 'm49-line is-on is-cur is-typing';
         el.textContent = '';
         var t0 = Date.now();
@@ -210,6 +215,14 @@
       } catch (e) {}
       return 'done';
     }
+    /* M6.0.2 — 첫 버튼도 컷 1→2→3 연속 감상: 마지막 컷 전에는 다음 컷으로(건너뛰기는 별도) */
+    function m49StartNext() {
+      try {
+        if (!m49Open.open) return false;
+        if (m49Open.shown < 3) return m49OpeningTap();
+        return m49OpeningFinish('start');
+      } catch (e) { return false; }
+    }
     function m49OpeningState() {
       return {
         visible: !!m49Open.open, mode: m49Open.mode || null, shown: m49Open.shown || 0, line: m49Open.line || 0,
@@ -235,6 +248,10 @@
         }
         m49SetOpenMood(M49_LINE_MOODS[0]);
         ov.hidden = false;
+        var btn0 = document.getElementById('m49StartBtn');
+        if (btn0) btn0.textContent = '✦ 다음 대사 보기 ▸';
+        var hint0 = document.getElementById('m49TapHint');
+        if (hint0) hint0.textContent = '버튼 또는 화면을 누르면 다음 대사로 넘어가요 ▸';
         m49TypeLine(0);
         try { AudioFX.play('ding'); } catch (e1) {}
         return true;
@@ -604,7 +621,7 @@
 
     try {
       window.__HA_M49__ = {
-        build: 'M6.0.1',
+        build: 'M6.0.2',
         lines: function () { return M49_LINES.slice(); },
         moods: function () { return M49_LINE_MOODS.slice(); },
         story: function () { return JSON.parse(JSON.stringify(M49_STORY)); },
@@ -638,6 +655,6 @@
         resetGuideObserver: function () { m49LastObsKey = null; return true; },
         pending: function () { return !!m49PendingNew; }
       };
-      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.0.1'; } catch (eV) {}
+      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.0.2'; } catch (eV) {}
     } catch (eAPI) {}
   })();

@@ -1,0 +1,710 @@
+{
+  "build": "M6.0.2",
+  "title": "M6.0.2 핫픽스 QA",
+  "static": {
+    "build_tag": true,
+    "diag_build": true,
+    "m602_part_in_html": true,
+    "m602_features": true,
+    "winter_couple_guard": true,
+    "opening_start_next": true,
+    "m602_no_external": true,
+    "notes_exists": true,
+    "roadmap_m602": true,
+    "readme_m602": true,
+    "readme_clean": true,
+    "readme_size_units": true
+  },
+  "P0_clean": {
+    "reload_recover": {
+      "65": {
+        "before": {
+          "zid": "z_3",
+          "rs0": {
+            "zoneId": "z_3",
+            "open": false,
+            "ready": false,
+            "status": "lowclean",
+            "statusLabel": "🧹 청결 부족 65%",
+            "capacity": 1,
+            "capacityText": "정원 1명",
+            "occupied": 0,
+            "broken": 0,
+            "clean": 65,
+            "beds": 1,
+            "usable": 1,
+            "dirty": 0,
+            "jobClean": 0,
+            "brokenBed": false,
+            "missing": false,
+            "blocked": false,
+            "cleaning": false,
+            "lowClean": true,
+            "occupiedZone": false,
+            "reason": "청결 부족",
+            "label": "🧹 청결 부족 65%"
+          },
+          "jobs0": 0
+        },
+        "afterLoad": {
+          "clean": 65,
+          "jobs": 1,
+          "rs": {
+            "zoneId": "z_3",
+            "open": false,
+            "ready": false,
+            "status": "cleaning",
+            "statusLabel": "🧹 청소 중",
+            "capacity": 1,
+            "capacityText": "정원 1명",
+            "occupied": 0,
+            "broken": 0,
+            "clean": 65,
+            "beds": 1,
+            "usable": 1,
+            "dirty": 0,
+            "jobClean": 1,
+            "brokenBed": false,
+            "missing": false,
+            "blocked": false,
+            "cleaning": true,
+            "lowClean": false,
+            "occupiedZone": false,
+            "reason": "청소 중",
+            "label": "🧹 청소 중"
+          },
+          "freeRooms": 0,
+          "m34": "CLEANING"
+        },
+        "recovered": {
+          "steps": 14,
+          "rs": {
+            "zoneId": "z_3",
+            "open": true,
+            "ready": true,
+            "status": "ready",
+            "statusLabel": "🟢 영업중 · 예약 가능",
+            "capacity": 1,
+            "capacityText": "정원 1명",
+            "occupied": 0,
+            "broken": 0,
+            "clean": 90,
+            "beds": 1,
+            "usable": 1,
+            "dirty": 0,
+            "jobClean": 0,
+            "brokenBed": false,
+            "missing": false,
+            "blocked": false,
+            "cleaning": false,
+            "lowClean": false,
+            "occupiedZone": false,
+            "reason": "",
+            "label": "영업중"
+          },
+          "freeRooms": 1,
+          "m34": "READY",
+          "valid": "valid",
+          "clean": 90
+        }
+      },
+      "50": {
+        "before": {
+          "zid": "z_3",
+          "rs0": {
+            "zoneId": "z_3",
+            "open": false,
+            "ready": false,
+            "status": "lowclean",
+            "statusLabel": "🧹 청결 부족 50%",
+            "capacity": 1,
+            "capacityText": "정원 1명",
+            "occupied": 0,
+            "broken": 0,
+            "clean": 50,
+            "beds": 1,
+            "usable": 1,
+            "dirty": 0,
+            "jobClean": 0,
+            "brokenBed": false,
+            "missing": false,
+            "blocked": false,
+            "cleaning": false,
+            "lowClean": true,
+            "occupiedZone": false,
+            "reason": "청결 부족",
+            "label": "🧹 청결 부족 50%"
+          },
+          "jobs0": 0
+        },
+        "afterLoad": {
+          "clean": 50,
+          "jobs": 1,
+          "rs": {
+            "zoneId": "z_3",
+            "open": false,
+            "ready": false,
+            "status": "cleaning",
+            "statusLabel": "🧹 청소 중",
+            "capacity": 1,
+            "capacityText": "정원 1명",
+            "occupied": 0,
+            "broken": 0,
+            "clean": 50,
+            "beds": 1,
+            "usable": 1,
+            "dirty": 0,
+            "jobClean": 1,
+            "brokenBed": false,
+            "missing": false,
+            "blocked": false,
+            "cleaning": true,
+            "lowClean": false,
+            "occupiedZone": false,
+            "reason": "청소 중",
+            "label": "🧹 청소 중"
+          },
+          "freeRooms": 0,
+          "m34": "CLEANING"
+        },
+        "recovered": {
+          "steps": 14,
+          "rs": {
+            "zoneId": "z_3",
+            "open": true,
+            "ready": true,
+            "status": "ready",
+            "statusLabel": "🟢 영업중 · 예약 가능",
+            "capacity": 1,
+            "capacityText": "정원 1명",
+            "occupied": 0,
+            "broken": 0,
+            "clean": 75,
+            "beds": 1,
+            "usable": 1,
+            "dirty": 0,
+            "jobClean": 0,
+            "brokenBed": false,
+            "missing": false,
+            "blocked": false,
+            "cleaning": false,
+            "lowClean": false,
+            "occupiedZone": false,
+            "reason": "",
+            "label": "영업중"
+          },
+          "freeRooms": 1,
+          "m34": "READY",
+          "valid": "valid",
+          "clean": 75
+        }
+      }
+    },
+    "cleaning_state": {
+      "zid": "z_3",
+      "rs": {
+        "zoneId": "z_3",
+        "open": false,
+        "ready": false,
+        "status": "cleaning",
+        "statusLabel": "🧹 청소 중",
+        "capacity": 1,
+        "capacityText": "정원 1명",
+        "occupied": 0,
+        "broken": 0,
+        "clean": 75,
+        "beds": 1,
+        "usable": 0,
+        "dirty": 1,
+        "jobClean": 1,
+        "brokenBed": false,
+        "missing": false,
+        "blocked": false,
+        "cleaning": true,
+        "lowClean": false,
+        "occupiedZone": false,
+        "reason": "청소 중",
+        "label": "🧹 청소 중"
+      },
+      "rl": "🧹 청소 중",
+      "m34": "CLEANING",
+      "valid": "valid",
+      "rc": [],
+      "htmlHasMissing": false,
+      "htmlHasCleaning": true
+    },
+    "cleaning_badges": {
+      "badges": [
+        {
+          "zone": "z_3",
+          "status": "CLEANING",
+          "text": "🧹 청소 중",
+          "icon": false,
+          "x": 149,
+          "y": 205
+        }
+      ],
+      "labels": []
+    },
+    "capacity": {
+      "cap": 2,
+      "capText": "정원 2명(1팀)",
+      "status": "ready"
+    },
+    "stress100": {
+      "stalls": 0,
+      "maxWait": 20.3,
+      "minClean": 45,
+      "final": {
+        "clean": 75,
+        "status": "ready",
+        "valid": "valid"
+      },
+      "freeRooms": 1,
+      "autoJobsCreated": 42,
+      "stats": {
+        "autoCleanJobs": 43,
+        "cleanDone": 140,
+        "cleanBoost": 0,
+        "bedSwaps": 0,
+        "openingCuts": 0,
+        "barShows": 0,
+        "inspCalls": 5,
+        "lastInsp": {
+          "pst": 0,
+          "after": 0,
+          "sh": 502,
+          "ch": 448
+        }
+      }
+    }
+  },
+  "P1b_winter": {
+    "singleBed": {
+      "title": "❄️ 첫눈 커플",
+      "key": "winter",
+      "gid": null,
+      "guests": 0,
+      "spawned": false,
+      "tick": {
+        "qkey": "winter:0",
+        "done": false,
+        "spawned": false,
+        "guestId": null
+      }
+    },
+    "couple": {
+      "title": "❄️ 첫눈 커플",
+      "gid": "g_10",
+      "party": {
+        "id": "pt_1",
+        "type": "couple",
+        "n": 2
+      },
+      "tags": [
+        {
+          "id": "g_10",
+          "name": "눈송",
+          "role": 0,
+          "tag": true,
+          "couple": true
+        },
+        {
+          "id": "g_11",
+          "name": "눈송",
+          "role": 1,
+          "tag": true,
+          "couple": true
+        }
+      ],
+      "tickBefore": {
+        "qkey": "winter:0",
+        "done": false,
+        "spawned": true,
+        "guestId": "g_10"
+      },
+      "doneBefore": false,
+      "bk": {
+        "ok": true,
+        "reason": null,
+        "bookingId": "bk_2"
+      },
+      "tickAfter": {
+        "qkey": "winter:0",
+        "done": true
+      },
+      "done": true,
+      "dCash": 0,
+      "dStars": 0.1,
+      "cashFlow": 600,
+      "rewards": 1,
+      "rewardsStay": 1,
+      "lastQ": {
+        "qkey": "winter:0",
+        "key": "winter",
+        "reward": 150,
+        "rep": 0.1,
+        "repRes": {
+          "before": 3,
+          "after": 3.1,
+          "delta": 0.1
+        },
+        "guestId": "g_10",
+        "day": 22,
+        "at": 1798440426742
+      },
+      "lastFee": {
+        "base": 300,
+        "fee": 450,
+        "mult": 1.5,
+        "zoneId": "z_3",
+        "family": "queen"
+      },
+      "lastTip": null,
+      "booking": "STAY"
+    }
+  },
+  "P1c_swap": {
+    "setup": {
+      "zid": "z_3",
+      "opts": [
+        {
+          "kind": "single",
+          "cur": true,
+          "can": false,
+          "price": 314,
+          "refund": 1280,
+          "diff": -966,
+          "diffText": "차액 -966원",
+          "basis": 1280,
+          "catalog": 314,
+          "funding": "현재 사용 중인 침대예요"
+        },
+        {
+          "kind": "queen",
+          "cur": false,
+          "can": true,
+          "price": 381,
+          "refund": 1280,
+          "diff": -899,
+          "diffText": "차액 -899원",
+          "basis": 1280,
+          "catalog": 314,
+          "funding": "899원 환급 = 기존 환급 1,280원 − 새 퀸 381원"
+        },
+        {
+          "kind": "twin",
+          "cur": false,
+          "can": true,
+          "price": 381,
+          "refund": 1280,
+          "diff": -899,
+          "diffText": "차액 -899원",
+          "basis": 1280,
+          "catalog": 314,
+          "funding": "899원 환급 = 기존 환급 1,280원 − 새 트윈 381원"
+        }
+      ]
+    },
+    "bar": {
+      "rect": {
+        "x": 6,
+        "y": 543,
+        "w": 372,
+        "h": 153
+      },
+      "buttons": [
+        {
+          "kind": "single",
+          "x": 72,
+          "y": 624,
+          "w": 115,
+          "h": 68,
+          "text": "싱글 1×2사용 중"
+        },
+        {
+          "kind": "queen",
+          "x": 192,
+          "y": 624,
+          "w": 115,
+          "h": 68,
+          "text": "퀸 2×2차액 -899원899원 환급 = 기존 환급 1,280원 − 새 퀸 381원"
+        },
+        {
+          "kind": "twin",
+          "x": 312,
+          "y": 624,
+          "w": 115,
+          "h": 68,
+          "text": "트윈 2×2차액 -899원899원 환급 = 기존 환급 1,280원 − 새 트윈 381원"
+        }
+      ]
+    },
+    "insp": {
+      "open": true,
+      "rect": {
+        "x": 94,
+        "y": 114,
+        "w": 236,
+        "h": 450,
+        "bottom": 564
+      },
+      "scrollTop": 0,
+      "scrollHeight": 620,
+      "clientHeight": 448,
+      "bodyH": 569
+    },
+    "scroll": [
+      120,
+      120
+    ],
+    "result": {
+      "clicks": [
+        {
+          "tag": "EM",
+          "bed": "queen",
+          "preset": false,
+          "panel": false
+        }
+      ],
+      "bed": {
+        "uid": "i_11",
+        "itemId": "bed_013",
+        "paidCost": 381,
+        "x": 2,
+        "y": 3
+      },
+      "cash": 20899,
+      "rs": {
+        "zoneId": "z_3",
+        "open": true,
+        "ready": true,
+        "status": "ready",
+        "statusLabel": "🟢 영업중 · 예약 가능",
+        "capacity": 2,
+        "capacityText": "정원 2명(1팀)",
+        "occupied": 0,
+        "broken": 0,
+        "clean": 100,
+        "beds": 1,
+        "usable": 1,
+        "dirty": 0,
+        "jobClean": 0,
+        "brokenBed": false,
+        "missing": false,
+        "blocked": false,
+        "cleaning": false,
+        "lowClean": false,
+        "occupiedZone": false,
+        "reason": "",
+        "label": "영업중"
+      },
+      "valid": "valid",
+      "toast": "🛏️ 퀸 침대로 교체했어요 (차액 -899원)",
+      "stats": {
+        "autoCleanJobs": 0,
+        "cleanDone": 0,
+        "cleanBoost": 0,
+        "bedSwaps": 1,
+        "openingCuts": 3,
+        "barShows": 1,
+        "inspCalls": 10,
+        "lastInsp": {
+          "pst": 120,
+          "after": 120,
+          "sh": 645,
+          "ch": 448
+        }
+      },
+      "bar": {
+        "hidden": false,
+        "text": "🛏️ 3★ 침대 교체 고시원 1✕싱글 1×2차액 -67원67원 환급 = 기존 환급 381원 − 새 싱글 314원퀸 2×2사용 중트윈 2×2차액 0원차액 0원 = 새 트윈 381원 − 기존 환급 381원환급 근거: 기존 침대 유료 구매 배분 381원(카탈로그 381원) 전액 환급 · 새 침대는 카탈로그 가격 기준"
+      },
+      "inspOpen": true
+    }
+  },
+  "P1d_opening": {
+    "cuts": [
+      {
+        "cut": "1",
+        "visibleLines": [
+          "이 호텔, 다시 열어보자!"
+        ],
+        "card": {
+          "t": 201,
+          "b": 623,
+          "h": 423,
+          "w": 352
+        },
+        "gapRatio": 0.487,
+        "portraitGuest": false,
+        "btn": "✦ 다음 대사 보기 ▸",
+        "hint": {
+          "txt": "버튼 또는 화면을 누르면 다음 대사로 넘어가요 ▸",
+          "font": "11.5px"
+        },
+        "contrast": {
+          ".m49-line.is-on": {
+            "ratio": 11.29,
+            "visible": true,
+            "font": "14.5px",
+            "text": "이 호텔, 다시 열어보자!"
+          },
+          ".m49-skip": {
+            "ratio": 11.19,
+            "visible": true,
+            "font": "12px",
+            "text": "건너뛰기"
+          },
+          ".m49-tap-hint": {
+            "ratio": 10.28,
+            "visible": true,
+            "font": "11.5px",
+            "text": "버튼 또는 화면을 누르면 다음 대사로 넘어가"
+          }
+        }
+      },
+      {
+        "cut": "2",
+        "visibleLines": [
+          "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요."
+        ],
+        "card": {
+          "t": 200,
+          "b": 624,
+          "h": 423,
+          "w": 352
+        },
+        "gapRatio": 0.486,
+        "portraitGuest": true,
+        "btn": "✦ 다음 대사 보기 ▸",
+        "hint": {
+          "txt": "버튼 또는 화면을 누르면 다음 대사로 넘어가요 ▸",
+          "font": "11.5px"
+        },
+        "contrast": {
+          ".m49-line.is-on": {
+            "ratio": 7.35,
+            "visible": true,
+            "font": "14.5px",
+            "text": "첫 손님 「하늘」 — 먼 길을 달려와 문 앞"
+          },
+          ".m49-skip": {
+            "ratio": 11.19,
+            "visible": true,
+            "font": "12px",
+            "text": "건너뛰기"
+          },
+          ".m49-tap-hint": {
+            "ratio": 10.28,
+            "visible": true,
+            "font": "11.5px",
+            "text": "버튼 또는 화면을 누르면 다음 대사로 넘어가"
+          }
+        }
+      },
+      {
+        "cut": "3",
+        "visibleLines": [
+          "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!"
+        ],
+        "card": {
+          "t": 200,
+          "b": 624,
+          "h": 423,
+          "w": 352
+        },
+        "gapRatio": 0.486,
+        "portraitGuest": false,
+        "btn": "✨ 좋아요, 시작해요!",
+        "hint": {
+          "txt": "준비됐어요! [좋아요, 시작해요!]를 눌러 주세요",
+          "font": "11.5px"
+        },
+        "contrast": {
+          ".m49-line.is-on": {
+            "ratio": 4.5,
+            "visible": true,
+            "font": "14.5px",
+            "text": "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫"
+          },
+          ".m49-skip": {
+            "ratio": 11.19,
+            "visible": true,
+            "font": "12px",
+            "text": "건너뛰기"
+          },
+          ".m49-tap-hint": {
+            "ratio": 10.28,
+            "visible": true,
+            "font": "11.5px",
+            "text": "준비됐어요! [좋아요, 시작해요!]를 눌러 "
+          }
+        }
+      }
+    ],
+    "after": {
+      "vis": false,
+      "st": {
+        "visible": false,
+        "cut": 3,
+        "texts": [
+          "이 호텔, 다시 열어보자!",
+          "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요.",
+          "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!"
+        ],
+        "lines": [
+          "이 호텔, 다시 열어보자!",
+          "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요.",
+          "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!"
+        ],
+        "mode": "new",
+        "done": true,
+        "firstGuest": {
+          "name": "하늘",
+          "story": "먼 길을 달려와 문 앞에서 숨을 고르고 있어요."
+        }
+      },
+      "meta": {
+        "opening3Done": true,
+        "openingRewardDone": true,
+        "firstGuest": {
+          "name": "하늘",
+          "story": "먼 길을 달려와 문 앞에서 숨을 고르고 있어요."
+        }
+      }
+    },
+    "shot": "/workspace/hotel-architect-project/screenshots/m602_opening_fixed.png",
+    "skip": {
+      "vis": false,
+      "st": {
+        "visible": false,
+        "cut": 1,
+        "texts": [
+          "이 호텔, 다시 열어보자!",
+          "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요.",
+          "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!"
+        ],
+        "lines": [
+          "이 호텔, 다시 열어보자!",
+          "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요.",
+          "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!"
+        ],
+        "mode": "new",
+        "done": true,
+        "firstGuest": {
+          "name": "하늘",
+          "story": "먼 길을 달려와 문 앞에서 숨을 고르고 있어요."
+        }
+      },
+      "m49": {
+        "opened": true,
+        "openedAt": 1798440443505,
+        "openedCount": 1,
+        "lastResult": "skip",
+        "skippedOpen": true
+      }
+    }
+  },
+  "clean_and_swap_shot": "/workspace/hotel-architect-project/screenshots/m602_clean_and_swap.png"
+}
