@@ -1280,7 +1280,10 @@
         }
         if (z.status !== 'valid') {
           if (m50lblOn && lp) {
-            const txt = '⚠ ' + z.reasonCodes.map(function (r) { return REASON_LABEL[r]; }).join(' · ');
+            const txt = '⚠ ' + z.reasonCodes.map(function (r) {
+              try { if (typeof window !== 'undefined' && window.__HA_M601__ && window.__HA_M601__.reasonLabel) { const mr = window.__HA_M601__.reasonLabel(z, r); if (mr) return mr; } } catch (eRL601) {}
+              return REASON_LABEL[r];
+            }).join(' · ');
             const tw2 = measureW(txt, 10.5, 12);
             const rp = placeLabel(txt, lp.x, lp.y + 20, tw2, { size: 10.5, optional: true, maxShift: 6 });
             if (rp) pill(txt, rp.x, rp.y, { bg: '#c94c38', fg: '#fff', size: 10.5 });
@@ -1306,9 +1309,16 @@
       const M57_BUBBLE_CAP = 2;
       const m571BubbleTotalCap = m50lblOn ? M57_BUBBLE_CAP : 1;
       const speech = [];
+      /* M6.0.1 — 전 화자 중복 말풍선 병합: 같은 화자(id) + 같은 문장은 한 번만 그리고,
+       * 이미 대사 말풍선(m51Quotes)으로 노출 중인 같은 화자·같은 문장은 건너뛴다. */
+      const m601SpeechSeen = {};
+      const m601QuoteActive = (typeof window !== 'undefined' && window.__HA_M51__ && window.__HA_M51__.isQuoteActive) ? window.__HA_M51__.isQuoteActive : null;
       for (let i = 0; i < guestOv.length; i++) {
         const o = guestOv[i], g = o.g;
         if (g.bubbleT > 0 && g.bubble) {
+          const _sk = 'guest|' + g.id + '|' + g.bubble;
+          if (m601SpeechSeen[_sk] || (m601QuoteActive && m601QuoteActive('guest', g.id, g.bubble))) continue;
+          m601SpeechSeen[_sk] = 1;
           let gBorder = g.kind.isCritic ? '#8865d6' : 'rgba(232,107,88,0.55)';
           let gBg = 'rgba(255,255,255,0.96)';
           try { if (typeof window !== 'undefined' && window.__HA_M60__ && window.__HA_M60__.bubbleStyle) { const bs = window.__HA_M60__.bubbleStyle(g); if (bs) { if (bs.border) gBorder = bs.border; if (bs.bg) gBg = bs.bg; } } } catch (eM60bs) {}
@@ -1317,7 +1327,12 @@
       }
       for (let i = 0; i < staffOv.length; i++) {
         const o = staffOv[i], s = o.s;
-        if (s.bubble && s.bubbleT > 0 && s.bubble !== '작업 중') speech.push({ kind: 'staff', id: s.id, text: s.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: s.bubbleT, size: 11.5, bg: 'rgba(235,250,246,0.96)', border: 'rgba(47,158,127,0.5)', fg: '#1f5a4a' });
+        if (s.bubble && s.bubbleT > 0 && s.bubble !== '작업 중') {
+          const _sk = 'staff|' + s.id + '|' + s.bubble;
+          if (m601SpeechSeen[_sk] || (m601QuoteActive && m601QuoteActive('staff', s.id, s.bubble))) continue;
+          m601SpeechSeen[_sk] = 1;
+          speech.push({ kind: 'staff', id: s.id, text: s.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: s.bubbleT, size: 11.5, bg: 'rgba(235,250,246,0.96)', border: 'rgba(47,158,127,0.5)', fg: '#1f5a4a' });
+        }
       }
       speech.sort(function (a, b) { return b.t - a.t; });
       const speechCap = Math.min(m571BubbleTotalCap, speech.length);
@@ -1971,7 +1986,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.0', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.0.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

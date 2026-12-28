@@ -33,7 +33,7 @@
       "carrying": true,
       "domeOpen": 0,
       "x": 162,
-      "y": 326,
+      "y": 321,
       "ppu": 140,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -66,26 +66,26 @@
       "pushedUp": 1,
       "rect": {
         "x0": 106,
-        "y0": 129,
+        "y0": 120,
         "x1": 253,
-        "y1": 151
+        "y1": 142
       },
       "floats": [
         {
           "x0": 223.3584950322227,
           "x1": 258.64650467577735,
-          "y0": 154.756491949949,
-          "y1": 173.756491949949,
+          "y0": 145.756491949949,
+          "y1": 164.756491949949,
           "x": 241.00249985400004,
-          "y": 169.756491949949,
+          "y": 160.756491949949,
           "text": "+3원"
         }
       ],
       "baseRect": {
         "x0": 106,
-        "y0": 174,
+        "y0": 165,
         "x1": 253,
-        "y1": 196
+        "y1": 187
       }
     },
     "shot": "/workspace/hotel-architect-project/screenshots/m60_kongi_3d.png"
@@ -484,7 +484,7 @@
         }
       },
       "lb1": {
-        "t": 7.74210000000149,
+        "t": 7.73920000000298,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -494,7 +494,7 @@
         "shared": false
       },
       "lb2": {
-        "t": 8.328300000000745,
+        "t": 8.327900000002234,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -626,5 +626,96 @@
       ]
     },
     "shot": "/workspace/hotel-architect-project/screenshots/m60_couple_queen_twin.png"
+  },
+  "A4_zone_lock": {
+    "couple_first": {
+      "zid": "z_3",
+      "bk": {
+        "ok": true,
+        "reason": null,
+        "bookingId": "bk_2"
+      },
+      "resAfterBook": [
+        {
+          "uid": "bq1",
+          "res": [
+            "g_10",
+            "g_11"
+          ],
+          "st": "in_use"
+        },
+        {
+          "uid": "bs1",
+          "res": [],
+          "st": "ready"
+        }
+      ],
+      "candsC": 0,
+      "candsF": 0,
+      "free": 0,
+      "occLocked": true,
+      "singleInRoom": 0,
+      "singleBoundToZone": 0,
+      "maxSingleRes": 0,
+      "singleStates": {
+        "toFront": 12,
+        "waitFront": 28
+      },
+      "singleBubble": "",
+      "hudText": "🏨1/1·👥2명·⏳1팀",
+      "hudRooms": 1,
+      "hudPax": 2
+    },
+    "single_first": {
+      "zid": "z_3",
+      "singleZone": "z_3",
+      "singleInRoom": true,
+      "candsC": 0,
+      "candsF": 0,
+      "bk": {
+        "ok": false,
+        "reason": "noroom",
+        "bookingId": null
+      },
+      "bqReserved": [],
+      "coupleBound": 0
+    },
+    "two_zone": {
+      "cands0": 2,
+      "b1": {
+        "ok": true,
+        "reason": null,
+        "bookingId": "bk_2"
+      },
+      "b2": {
+        "ok": true,
+        "reason": null,
+        "bookingId": "bk_4"
+      },
+      "b3": false,
+      "p3": false,
+      "beds": [
+        {
+          "uid": "bq1",
+          "res": [
+            "g_10",
+            "g_11"
+          ]
+        },
+        {
+          "uid": "bq2",
+          "res": [
+            "g_12",
+            "g_13"
+          ]
+        }
+      ],
+      "zonesUsed": [
+        "z_3",
+        "z_r2"
+      ],
+      "dupZone": false,
+      "overCap": false
+    }
   }
 }

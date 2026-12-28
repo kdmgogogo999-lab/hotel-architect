@@ -410,6 +410,54 @@
     var m51Quotes = [];                // M5.9 — 동시 표시 가능한 대사 말풍선 목록(화자 머리 고정 앵커 + 꼬리 + 세로 쌓기)
     var m51QuoteCdUntil = 0;           // 게임초 쿨다운
     var m51QuoteLog = [];
+    /* M6.0.1 — 전 화자 중복 말풍선 병합: 같은 화자(직원 id / 손님 id / 이름) + 같은 문장이 이미 노출 중이면
+     * 새 말풍선을 만들지 않고 기존 말풍선의 타이머만 갱신한다 (요리사·콩이·손님 전부 공통 경로). */
+    var m51QuoteMergeStat = { merged: 0, added: 0, last: null };
+    function m51QuoteSpeakerKey(q) {
+      if (!q) return 'who:';
+      if (q.staffId) return 'staff:' + q.staffId;
+      if (q.guestId) return 'guest:' + q.guestId;
+      return 'who:' + (q.speaker || q.who || '');
+    }
+    function m51QuotePrune(now) {
+      for (var i = m51Quotes.length - 1; i >= 0; i--) if (now > m51Quotes[i].until) m51Quotes.splice(i, 1);
+    }
+    function m51QuotePush(qrec) {
+      var now = m51Ms();
+      m51QuotePrune(now);
+      var key = m51QuoteSpeakerKey(qrec);
+      for (var i = 0; i < m51Quotes.length; i++) {
+        var e = m51Quotes[i];
+        if (e.text === qrec.text && m51QuoteSpeakerKey(e) === key && now <= e.until) {
+          e.until = Math.max(e.until, qrec.until);
+          if (typeof qrec.x === 'number') e.x = qrec.x;
+          if (typeof qrec.z === 'number') e.z = qrec.z;
+          if (qrec.staffId) e.staffId = qrec.staffId;
+          if (qrec.guestId) e.guestId = qrec.guestId;
+          e.merged = (e.merged || 0) + 1;
+          m51Quote = e;
+          m51QuoteMergeStat.merged++;
+          m51QuoteMergeStat.last = { key: key, text: qrec.text, merged: e.merged, at: Math.round(now) };
+          return 'merged';
+        }
+      }
+      m51Quotes.push(qrec);
+      if (m51Quotes.length > 5) m51Quotes.shift();
+      m51Quote = qrec;
+      m51QuoteMergeStat.added++;
+      return 'added';
+    }
+    function m51QuoteActiveFor(kind, id, text) {
+      var now = m51Ms();
+      m51QuotePrune(now);
+      for (var i = 0; i < m51Quotes.length; i++) {
+        var q = m51Quotes[i];
+        if (q.text !== text || now > q.until) continue;
+        if (kind === 'guest' && q.guestId === id) return true;
+        if (kind === 'staff' && q.staffId === id) return true;
+      }
+      return false;
+    }
     function m51TryQuote(kind, g) {
       if (!g) return false;
       var gm = (typeof G !== 'undefined' && G) ? G.gameTime : 0;
@@ -418,8 +466,8 @@
       var lines = M51_QUOTES[kind]; if (!lines) return false;
       var idx = (m51QuoteLog.filter(function (q) { return q.kind === kind; }).length) % 2;
       var who = idx === 0 ? 'guest' : 'staff';
-      m51Quote = { kind: kind, who: 'guest', speaker: 'guest', text: lines[idx], x: g.x, z: g.y, guestId: g.id, until: m51Ms() + 2400 };
-      m51Quotes.push(m51Quote);
+      var _qr = { kind: kind, who: 'guest', speaker: 'guest', text: lines[idx], x: g.x, z: g.y, guestId: g.id, until: m51Ms() + 2400 };
+      m51QuotePush(_qr);
       m51QuoteCdUntil = gm + 7;
       m51QuoteLog.push({ kind: kind, who: who, text: lines[idx], at: gm });
       if (m51QuoteLog.length > 40) m51QuoteLog.shift();
@@ -586,6 +634,17 @@
       var gm = (G && G.gameTime) ? G.gameTime : 0;
       /* 진행 중인 다른 말풍선(손님 반응 등)은 덮지 않음 */
       if (m51Quote && m51Ms() < m51Quote.until && m51Quote.who !== 'kong' && m51Quote.who !== 'chef') return false;
+      /* M6.0.1 — 같은 화자 + 같은 문장이 이미 노출 중이면 중복 생성하지 않고 기존 타이머만 갱신 */
+      var _skey = (staffId ? ('staff:' + staffId) : ('who:' + (who === 'kong' ? 'kong' : 'chef')));
+      for (var _qi = 0; _qi < m51Quotes.length; _qi++) {
+        var _qe = m51Quotes[_qi];
+        if (_qe && _qe.text === text && m51QuoteSpeakerKey(_qe) === _skey && m51Ms() <= _qe.until) {
+          m51QuotePush({ kind: 'm58', who: (who === 'kong' ? 'kong' : 'chef'), speaker: who, lineKind: kind, text: text, x: x, z: z, staffId: staffId || null, until: m51Ms() + 2600 });
+          m51SayLog.push({ at: Math.round(gm * 100) / 100, who: who, kind: kind, text: text, merged: true });
+          if (m51SayLog.length > 80) m51SayLog.shift();
+          return true;
+        }
+      }
       var last = m51SayLast[who];
       if (last && last.text === text && (gm - last.at) < 9) return false;   /* 같은 줄 연속 출력 방지 */
       var key = who + ':' + kind + '_at';
@@ -593,9 +652,7 @@
       m51SayLast[who] = { text: text, at: gm };
       m51SayLast[key] = gm;
       var qrec = { kind: 'm58', who: (who === 'kong' ? 'kong' : 'chef'), speaker: who, lineKind: kind, text: text, x: x, z: z, staffId: staffId || null, until: m51Ms() + 2600 };
-      m51Quote = qrec;
-      m51Quotes.push(qrec);
-      if (m51Quotes.length > 5) m51Quotes.shift();
+      m51QuotePush(qrec);
       m51SayLog.push({ at: Math.round(gm * 100) / 100, who: who, kind: kind, text: text });
       if (m51SayLog.length > 80) m51SayLog.shift();
       return true;
@@ -1979,7 +2036,7 @@
 
     /* ---------------- 11) 공개 API ---------------- */
     window.__HA_M51__ = {
-      build: 'M6.0',
+      build: 'M6.0.1',
       keys: M51_KEYS.slice(),
       dishes: function () { return M51_DISHES.map(function (d) { return { id: d.id, no: d.no, cat: d.cat, name: d.name, star: d.star, min: d.min, price: d.price, form: d.form }; }); },
       categories: function () { return M51_CATS.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; }); },
@@ -2023,6 +2080,10 @@
       /* M5.9 QA·스크린샷용 대사 트리거(실제 흐름과 같은 m51Say 경로) */
       say: function (who, kind, x, z, staffId) { return m51Say(who, kind, x, z, staffId); },
       resetSayCooldown: function () { m51SayLast = {}; return true; },
+      /* M6.0.1 — 중복 말풍선 병합 상태/조회 */
+      quoteMerge: function () { return JSON.parse(JSON.stringify(m51QuoteMergeStat)); },
+      isQuoteActive: function (kind, id, text) { return m51QuoteActiveFor(kind, id, text); },
+      resetQuoteMerge: function () { m51QuoteMergeStat.merged = 0; m51QuoteMergeStat.added = 0; m51QuoteMergeStat.last = null; return true; },
       /* M5.9 — 되돌리기 취소 시 감상 타임·완성 임팩트 즉시 제거 */
       clearCelebration: function () {
         try { if (m51Show.active) m51EndShowcase(); } catch (e0) {}
@@ -2090,7 +2151,7 @@
         for (var i = 0; i < M51_KEYS.length; i++) { try { localStorage.removeItem(M51_KEYS[i]); } catch (e) {} }
         m51Fx = []; m51Quote = null; m51QuoteCdUntil = 0; m51QuoteLog = [];
         m51Debug = { serves: 0, cancels: 0, extras: 0, lastServe: null, lastCancel: null, lastExtra: null, lastQuote: null, lastBudget: null, stockDeducts: 0, payments: 0 };
-        m51OrderLog = {}; m51ClaimLog = []; m51SayLog = []; m51HoldLog = []; m51SayLast = {}; m51HoldWarnAt = {}; m51Quotes = []; m51LastQuoteRects = [];
+        m51OrderLog = {}; m51ClaimLog = []; m51SayLog = []; m51HoldLog = []; m51SayLast = {}; m51HoldWarnAt = {}; m51Quotes = []; m51LastQuoteRects = []; m51QuoteMergeStat = { merged: 0, added: 0, last: null };
         m51LastImpact = null; m51LastBurst = null; m51UiStats = { dashOpens: 0, menuOpens: 0 };
         if (m51Show.active) m51EndShowcase();
         return true;

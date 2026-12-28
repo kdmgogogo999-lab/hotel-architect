@@ -1890,3 +1890,109 @@ body.m53-cut-hide-guide #m46Guide { display: none !important; }
 .m60-roomcard-wrap { line-height: 1.4; }
 .m60-roomcard b { font-weight: 800; }
 .m60-roomcard-note { color: #7a6a56; }
+
+/* ==================================================================
+ * M6.0.1 — 90점 기초 공사 (HUD 간격 · 목표 알약 · 패널 접기 · 로드맵 ·
+ *          고장 침대/객실 상태 · 3★ 침대 교체 · 손님 카드 · 대비 ≥4.5:1)
+ * ================================================================== */
+/* A. HUD 👥 아이콘-글자 간격 (textContent 형식은 그대로 유지하고 아이콘·구분점만 여백) */
+.toprow .stats { gap: 2px; }
+.toprow .stats .pill { padding-left: 5px; padding-right: 5px; }
+.toprow .stats .pill.guest { padding-left: 4px; padding-right: 4px; letter-spacing: -0.3px; }
+.m601-hudwrap { display: inline-block; white-space: nowrap; }
+.m601-hico { display: inline-block; margin-right: 2px; }
+.m601-hico-gap { margin-left: 0; }
+.m601-hdot { display: inline-block; margin: 0; }
+.guide-pill .gp-label { margin-right: 2px; color: #7a4a10 !important; background: rgba(255, 253, 246, 0.92) !important; }
+.guide-pill #guideText { margin-right: 1px; }
+
+/* B. 하단 패널 접기 + 장기 목표 로드맵 알약 */
+.m601-dock-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 20px; margin-bottom: 1px; }
+.m601-roadmap {
+  flex: 1 1 auto; min-width: 0; text-align: left; border: 1px solid #d9cc98;
+  background: linear-gradient(180deg, #fffdf2, #f4efd6); color: #5a4318;
+  font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 1px 9px; min-height: 20px; line-height: 1.45;
+  cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.m601-dock-toggle {
+  flex-shrink: 0; border: 1px solid #b89c72; background: #fffdf8; color: #4a3626;
+  font-size: 10.5px; font-weight: 900; border-radius: 999px; padding: 1px 10px; min-height: 21px; line-height: 1.35;
+  cursor: pointer; white-space: nowrap;
+}
+.dock { padding-top: 2px; }
+@media (max-height: 520px) { .dock { padding-top: 2px; } }
+.dock.m601-collapsed > :not(.m601-dock-head) { display: none !important; }
+.dock.m601-collapsed { padding-top: 2px; padding-bottom: max(3px, env(safe-area-inset-bottom)); }
+.dock.m601-collapsed .m601-dock-head { margin-bottom: 0; }
+@media (max-height: 520px) {
+  .m601-dock-head { min-height: 17px; margin-bottom: 1px; }
+  .m601-roadmap, .m601-dock-toggle { min-height: 17px; padding: 0 8px; font-size: 9.5px; line-height: 1.5; }
+}
+
+/* C. 우측 툴 컴팩트 정리 + 더보기(⋯) 토글 */
+.side-tools.m601-tidy { gap: 3px; }
+.side-tools.m601-tidy .icon-btn.cam { width: 34px; height: 36px; min-width: 34px; min-height: 36px; font-size: 12.5px; padding: 1px 0 0; border-radius: 10px; }
+.side-tools.m601-tidy .icon-btn.cam::after { font-size: 8px; margin-top: 0; }
+.side-tools.m601-tidy.m42-compact .icon-btn.cam { width: 24px; height: 24px; min-width: 24px; min-height: 24px; }
+.side-tools.m601-tidy.m42-tight .icon-btn.cam { width: 20px; height: 20px; min-width: 20px; min-height: 20px; }
+#m601MoreBtn::after { content: '더보기'; }
+.side-tools.m601-tidy.m42-compact #m601MoreBtn::after,
+.side-tools.m601-tidy.m42-tight #m601MoreBtn::after { display: none; }
+.side-tools.m601-more-closed .m601-extra { display: none !important; }
+/* 좁은 화면(자동 컴팩트/타이트)에서는 자주 쓰는 4개+더보기만 남기고 확장 버튼을 자동으로 접는다 */
+.side-tools.m601-tidy.m42-compact { gap: 2px; }
+.side-tools.m601-tidy.m42-tight { gap: 1px; }
+.side-tools.m42-compact .m601-extra,
+.side-tools.m42-tight .m601-extra { display: none !important; }
+
+/* D. 첫 5분 목표 1개만 노출 (관리인 말풍선만) */
+body.m601-first5 .goal-chip { display: none !important; }
+
+/* E. 고장 침대 · 객실 상태 카드 · 3★ 침대 교체 · 손님 카드 */
+.m601-roomstat { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--line); font-size: 10.5px; }
+.m601-rs-row { display: flex; flex-wrap: wrap; gap: 3px 5px; }
+.m601-rs { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #f7efe1; color: #4a3626; font-weight: 800; font-size: 10px; border: 1px solid #e3d2b6; }
+.m601-rs.on { background: #e7f7ee; color: #1c6a4e; border-color: #b7dfc8; }
+.m601-rs.off { background: #fde9e4; color: #8a3324; border-color: #efb9ab; }
+.m601-rs.warn { background: #fde9e4; color: #8a3324; border-color: #efb9ab; }
+.m601-repair-btn { margin-top: 5px; width: 100%; min-height: 34px; font-size: 11px; font-weight: 900; background: #fff1e6; border: 1.5px solid #d2724f; color: #7a2e14; border-radius: 12px; cursor: pointer; }
+.m601-bedswap { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--line); }
+.m601-bs-title { font-size: 10.5px; font-weight: 900; color: #4a3626; }
+.m601-bs-title small { font-weight: 700; color: #5c4632; font-size: 9.5px; }
+.m601-bs-row { display: flex; gap: 4px; margin-top: 4px; }
+.m601-bs-btn { flex: 1; min-width: 0; border: 1px solid #d8c7b5; background: #fffdf8; border-radius: 10px; padding: 4px 3px; cursor: pointer; color: #3a2a20; display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 10px; }
+.m601-bs-btn b { font-size: 11px; }
+.m601-bs-btn small { font-size: 9px; color: #4f3a28; }
+.m601-bs-btn em { font-style: normal; font-size: 9px; color: #5c4632; font-weight: 800; }
+.m601-bs-btn.on { border-color: #c9583f; background: #fdebe3; }
+.m601-bs-btn.blocked { opacity: 1; background: #f6efe4; color: #4a3626; }
+.m601-bs-note { margin-top: 3px; font-size: 9px; color: #4a3626; }
+.m601-barbox { margin-top: 6px; }
+.m601-bar-btn { width: 100%; min-height: 34px; font-size: 11px; font-weight: 900; background: #fff4dc; border: 1.5px solid #e0b25e; color: #6b4713; border-radius: 12px; cursor: pointer; }
+.m601-guestcard { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--line); font-size: 10.5px; }
+.m601-gc-name { color: #3a2a20; font-weight: 800; }
+.m601-gc-revisit { color: #a33a58; font-weight: 900; }
+.m601-gc-first { color: #5c4632; font-weight: 700; }
+.m601-gc-story { color: #4a3626; margin-top: 2px; }
+.m601-gc-line { color: #7a2e4a; font-weight: 800; margin-top: 2px; }
+
+/* F. 알림 스트립 퀘스트/바 칩 (우측 툴바와 겹치지 않게 폭 제한) */
+.alert-strip { max-width: calc(100% - 116px); flex-wrap: wrap; align-content: flex-start; row-gap: 3px; }
+.alert-badge.m601-chip { font-size: 10px; padding: 3px 8px; max-width: 100%; white-space: nowrap; }
+.alert-badge.m601-quest-chip { background: linear-gradient(180deg, #fff7e3, #ffe9bd); color: #5c3e1c; border: 1px solid #e2b04a; }
+.alert-badge.m601-bar-chip { background: linear-gradient(180deg, #eef8ff, #d9eefc); color: #1c4a70; border: 1px solid #9ec6e4; cursor: pointer; pointer-events: auto; }
+
+/* G. 오프닝 3컷 손님 컷 */
+.m601-cut-guest { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 46px; background: linear-gradient(180deg, #fff8ec, #ffe9cf); border-radius: 50%; }
+
+/* H. 대비 ≥4.5:1 (본문 · 가격 · 건너뛰기) */
+.tool-strip .tool-card .tool-cost, .tool-strip .m43-pcard .tool-cost, .sheet-card .sc-cost { color: #7a4e00 !important; }
+.tool-strip .tool-card .tool-meta, .tool-meta { color: #5c4632 !important; }
+.mode-btn { color: #5f4b39; }
+.chip { color: #5f4b39; }
+.guide-pill .gp-x { color: #4f3820 !important; font-weight: 800; }
+.m49-skip { color: #4f3826 !important; border-color: #c9a58f !important; }
+.m53-cut-skip { color: #4f3826 !important; }
+.m49-tap-hint { color: #5c4632 !important; }
+.m46-mini { color: #5c3a28 !important; }
+.m46-x { color: #4a3626 !important; }

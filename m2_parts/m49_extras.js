@@ -125,6 +125,16 @@
       } catch (e) {}
     }
 
+    /* M6.0.1 — 오프닝 3컷 고정 훅: 신규 호텔 첫 진입에 한해 m601 이 3컷 대사를 제공한다(다시 보기는 기존 대본 유지) */
+    function m49OpeningLines() {
+      try {
+        if (typeof window !== 'undefined' && window.__HA_M601__ && typeof window.__HA_M601__.openingLines === 'function') {
+          var L = window.__HA_M601__.openingLines();
+          if (L && L.length === 3) return L;
+        }
+      } catch (e0) {}
+      return M49_LINES;
+    }
     function m49SetOpenMood(mood) {
       try {
         var p = document.getElementById('m49OpenPortrait');
@@ -145,7 +155,8 @@
     }
     function m49TypeLine(idx) {
       try {
-        var full = M49_LINES[idx] || '';
+        var full = m49OpeningLines()[idx] || '';
+        try { if (typeof window !== 'undefined' && window.__HA_M601__ && typeof window.__HA_M601__.onOpeningCut === 'function') window.__HA_M601__.onOpeningCut(idx); } catch (eOC) {}
         var el = document.getElementById('m49Line' + idx);
         if (!el) return;
         m49Open.line = idx; m49Open.typing = true;
@@ -184,7 +195,7 @@
           try { if (m49Open.timer) { clearTimeout(m49Open.timer); m49Open.timer = null; } } catch (e0) {}
           var idx = m49Open.line;
           var el = document.getElementById('m49Line' + idx);
-          if (el) { el.textContent = M49_LINES[idx] || ''; el.className = 'm49-line is-on is-cur'; }
+          if (el) { el.textContent = m49OpeningLines()[idx] || ''; el.className = 'm49-line is-on is-cur'; }
           m49Open.typing = false;
           m49OpenLineDone(idx);
           return 'complete';
@@ -203,7 +214,7 @@
       return {
         visible: !!m49Open.open, mode: m49Open.mode || null, shown: m49Open.shown || 0, line: m49Open.line || 0,
         typing: !!m49Open.typing, total: 3, complete: !!(m49Open.open && m49Open.shown === 3 && !m49Open.typing),
-        lines: M49_LINES.slice(), opened: !!m49State().opened
+        lines: m49OpeningLines().slice(), opened: !!m49State().opened
       };
     }
     function m49ShowOpening(opts) {
@@ -246,6 +257,7 @@
         try { if (typeof saveState === 'function') saveState(true); } catch (e2) {}
       } catch (e3) {}
       try { if (result === 'start') AudioFX.play('tap'); } catch (e4) {}
+      try { if (typeof window !== 'undefined' && window.__HA_M601__ && typeof window.__HA_M601__.onOpeningFinish === 'function') window.__HA_M601__.onOpeningFinish(result, mode); } catch (eO6) {}
       try { if (typeof cb === 'function') cb(result, mode); } catch (e5) {}
       try { if (window.__HA_M46__ && __HA_M46__.guide && __HA_M46__.guide.refresh) __HA_M46__.guide.refresh(); } catch (e6) {}
       return true;
@@ -592,7 +604,7 @@
 
     try {
       window.__HA_M49__ = {
-        build: 'M6.0',
+        build: 'M6.0.1',
         lines: function () { return M49_LINES.slice(); },
         moods: function () { return M49_LINE_MOODS.slice(); },
         story: function () { return JSON.parse(JSON.stringify(M49_STORY)); },
@@ -626,6 +638,6 @@
         resetGuideObserver: function () { m49LastObsKey = null; return true; },
         pending: function () { return !!m49PendingNew; }
       };
-      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.0'; } catch (eV) {}
+      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.0.1'; } catch (eV) {}
     } catch (eAPI) {}
   })();

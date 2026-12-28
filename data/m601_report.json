@@ -1,0 +1,1300 @@
+{
+  "build": "M6.0.1",
+  "title": "M6.0.1 90점 기초 공사 QA",
+  "static": {
+    "build_tag": true,
+    "diag_build": true,
+    "has_m601_api": true,
+    "m601_part_in_html": true,
+    "m601_features": true,
+    "m51_quote_merge": true,
+    "m59_atomic_hook": true,
+    "m49_opening_hook": true,
+    "zip_notes_units": true,
+    "m601_no_external": true,
+    "notes_exists": true,
+    "roadmap_m601": true,
+    "readme_m601": true,
+    "readme_clean": true,
+    "readme_size_units": true,
+    "readme_atlas_note": true
+  },
+  "A_ui": {
+    "A1": {
+      "quote": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "r5": true,
+        "active0": 1,
+        "active1": 1,
+        "active2": 2,
+        "active3": 2,
+        "texts": [],
+        "dupTexts": [],
+        "merge": {
+          "merged": 3,
+          "added": 2,
+          "last": {
+            "key": "staff:s_10",
+            "text": "조리 완료!",
+            "merged": 2,
+            "at": 5092
+          }
+        },
+        "isActiveChef": true,
+        "chefText": "조리 완료!",
+        "quoteRect": null
+      },
+      "speech": {
+        "speechSame": 0,
+        "quotesSame": 1,
+        "total": 1,
+        "bubblesN": 0
+      },
+      "floats": {
+        "floatsN": 1,
+        "quoteN": 2,
+        "overlap": 0,
+        "floatTexts": [
+          "+3원"
+        ]
+      }
+    },
+    "A2": {
+      "hudText": "🏨2/2·👥3명",
+      "hasWrap": true,
+      "hasIco": true,
+      "icoMargin": 2,
+      "textGap": 2,
+      "statsOverflow": 0,
+      "topbarOverflow": 0,
+      "pillOverflow": 0,
+      "pillInsideStats": true,
+      "hud": {
+        "op": 2,
+        "rooms": 2,
+        "inRoom": 2,
+        "pax": 3,
+        "wait": 0,
+        "teams": 0,
+        "waitGuests": 0,
+        "eat": 0,
+        "leaving": 0,
+        "roomIds": [
+          "bq1",
+          "bq2"
+        ],
+        "text": "🏨2/2·👥3명",
+        "title": "객실 2/2 · 투숙 3명 · 대기 0팀",
+        "m58": {
+          "op": 2,
+          "inRoom": 2,
+          "wait": 0,
+          "leaving": 0,
+          "eat": 0,
+          "roomIds": [
+            "bq1",
+            "bq2"
+          ],
+          "text": "🧳 2/2"
+        }
+      },
+      "goalInfo": {
+        "text": "🛏️ 객실 2칸 모두 사용 중 — 방을 하나 더 지어요",
+        "labelRight": 89,
+        "textLeft": 95,
+        "textRight": 262,
+        "btnLeft": 267,
+        "textCutX": 0,
+        "textCutY": 0,
+        "labelOverlap": false,
+        "btnOverlap": false
+      },
+      "guideContrast": {
+        "#guideText": {
+          "color": "rgb(92, 62, 28)",
+          "font": "10.5px",
+          "ratio": 8.03,
+          "visible": true,
+          "text": "🛏️ 객실 2칸 모두 사용 중 — 방을 하"
+        },
+        ".guide-pill .gp-x": {
+          "color": "rgb(79, 56, 32)",
+          "font": "10px",
+          "ratio": 9.04,
+          "visible": true,
+          "text": "건너뛰기"
+        },
+        ".guide-pill .gp-label": {
+          "color": "rgb(122, 74, 16)",
+          "font": "9.5px",
+          "ratio": 6.16,
+          "visible": true,
+          "text": "🎯 다음 목표"
+        }
+      }
+    },
+    "A3": {
+      "modalOpen": true,
+      "deferred": {
+        "banner": {
+          "visible": false,
+          "state": {
+            "visible": false,
+            "big": false,
+            "shownAt": 0,
+            "until": 0,
+            "season": -1,
+            "day": 0,
+            "text": "",
+            "dismissed": false
+          },
+          "last": null,
+          "rect": null,
+          "count": 0,
+          "text": ""
+        },
+        "queue": {
+          "idx": 1,
+          "day": 8,
+          "big": true
+        },
+        "block": "modal"
+      },
+      "bannerWhileModal": false,
+      "blockAfterModal": "",
+      "afterModal": {
+        "flushed": true,
+        "banner": {
+          "visible": true,
+          "state": {
+            "visible": true,
+            "big": true,
+            "shownAt": 6096.79999999702,
+            "until": 8596.79999999702,
+            "season": 1,
+            "seasonKey": "summer",
+            "day": 8,
+            "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!",
+            "dismissed": false
+          },
+          "last": {
+            "season": "summer",
+            "idx": 1,
+            "day": 8,
+            "big": true,
+            "at": 1798436841080,
+            "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
+          },
+          "rect": {
+            "x0": 104,
+            "y0": 114,
+            "x1": 280,
+            "y1": 174,
+            "w": 177,
+            "h": 60
+          },
+          "count": 1,
+          "text": "☀️ 여름이 찾아왔어요! 🛎️ 몽실: 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
+        }
+      },
+      "toastBlock": "celebrationToast",
+      "q2": {
+        "idx": 2,
+        "day": 16,
+        "big": false
+      },
+      "bannerWhileToast": false,
+      "flushed2": true,
+      "afterToast": {
+        "flushed": true,
+        "banner": {
+          "visible": true,
+          "state": {
+            "visible": true,
+            "big": false,
+            "shownAt": 6100.29999999702,
+            "until": 8600.29999999702,
+            "season": 2,
+            "seasonKey": "autumn",
+            "day": 16,
+            "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요.",
+            "dismissed": false
+          },
+          "last": {
+            "season": "autumn",
+            "idx": 2,
+            "day": 16,
+            "big": false,
+            "at": 1798436841084,
+            "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요."
+          },
+          "rect": {
+            "x0": 148,
+            "y0": 112,
+            "x1": 236,
+            "y1": 139,
+            "w": 88,
+            "h": 27
+          },
+          "count": 2,
+          "text": "🍁 가을 시작"
+        }
+      }
+    },
+    "A4": {
+      "dock": {
+        "openS": {
+          "collapsed": false,
+          "dockH": 122,
+          "vpY": 81,
+          "vpH": 621,
+          "vh": 824,
+          "vpRatio": 0.754,
+          "freeRatio": 0.754,
+          "toggleText": "▼ 접기",
+          "headVisible": true
+        },
+        "colS": {
+          "collapsed": true,
+          "dockH": 27,
+          "vpY": 81,
+          "vpH": 716,
+          "vh": 824,
+          "vpRatio": 0.869,
+          "freeRatio": 0.869,
+          "toggleText": "▲ 열기",
+          "headVisible": true
+        },
+        "tgAfter": "▲ 열기",
+        "n0": 8,
+        "n1": 5,
+        "n2": 8,
+        "g5": [],
+        "goalChipDisp": "none"
+      },
+      "contrast": {
+        ".tool-card .tool-name": {
+          "n": 10,
+          "worst": 11.51,
+          "sample": {
+            "sel": ".tool-card .tool-name",
+            "color": "rgb(58, 42, 32)",
+            "font": "10.5px",
+            "ratio": 11.51,
+            "visible": true,
+            "text": "이동 / 선택"
+          }
+        },
+        ".tool-card .tool-cost": {
+          "n": 10,
+          "worst": 6.05,
+          "sample": {
+            "sel": ".tool-card .tool-cost",
+            "color": "rgb(122, 78, 0)",
+            "font": "9px",
+            "ratio": 6.05,
+            "visible": true,
+            "text": "선택·보기"
+          }
+        },
+        ".tool-card .tool-meta": {
+          "n": 0,
+          "worst": 99,
+          "sample": null
+        },
+        "#m601DockToggle": {
+          "n": 1,
+          "worst": 11.19,
+          "sample": {
+            "sel": "#m601DockToggle",
+            "color": "rgb(74, 54, 38)",
+            "font": "10.5px",
+            "ratio": 11.19,
+            "visible": true,
+            "text": "▼ 접기"
+          }
+        },
+        "#m601RoadmapPill": {
+          "n": 1,
+          "worst": 8.07,
+          "sample": {
+            "sel": "#m601RoadmapPill",
+            "color": "rgb(90, 67, 24)",
+            "font": "10.5px",
+            "ratio": 8.07,
+            "visible": true,
+            "text": "⭐3.0→4.5 · 🏨 1F→5F 예정"
+          }
+        },
+        ".mode-btn": {
+          "n": 5,
+          "worst": 7.92,
+          "sample": {
+            "sel": ".mode-btn",
+            "color": "rgb(255, 255, 255)",
+            "font": "12px",
+            "ratio": 7.92,
+            "visible": true,
+            "text": "🧱 건설"
+          }
+        },
+        "#guideText": {
+          "n": 0,
+          "worst": 99,
+          "sample": null
+        },
+        ".guide-pill .gp-x": {
+          "n": 0,
+          "worst": 99,
+          "sample": null
+        }
+      }
+    },
+    "A4_369": {
+      "collapsed": true,
+      "dockH": 23,
+      "vpY": 63,
+      "vpH": 283,
+      "vh": 369,
+      "vpRatio": 0.767,
+      "freeRatio": 0.767,
+      "toggleText": "▲ 열기",
+      "headVisible": true
+    }
+  },
+  "B_save": {
+    "close_atomic": {
+      "cashSaved": 2399.54,
+      "cashAfter": 2342.54,
+      "dayAfter": 2,
+      "repCash": 2342.54,
+      "repTxn": "5c1b528f-56eb-01cf:1:DAY_CLOSE",
+      "txn": "5c1b528f-56eb-01cf:1:DAY_CLOSE",
+      "revBefore": 6,
+      "revAfter": 7,
+      "snapDay": 2,
+      "snapCash": 2342.54,
+      "journalInSameRevision": true,
+      "journalEntry": {
+        "day": 1,
+        "cash": 2342.54,
+        "reportCash": 2342.54,
+        "txn": "5c1b528f-56eb-01cf:1:DAY_CLOSE"
+      },
+      "legacyKey": null,
+      "lastClose": {
+        "txn": "5c1b528f-56eb-01cf:1:DAY_CLOSE",
+        "day": 1,
+        "ok": true,
+        "cash": 2342.54,
+        "saveRev": 3,
+        "journal": true,
+        "at": 1798436847183
+      },
+      "cashCent": true,
+      "repCashCent": true
+    },
+    "reload_journal": {
+      "before": {
+        "day": 2,
+        "cash": 2342.54,
+        "journalKeys": [
+          "5c1b528f-56eb-01cf:1:DAY_CLOSE"
+        ],
+        "hasTxn": true,
+        "repCash": 2342.54
+      },
+      "after": {
+        "day": 2,
+        "cash": 2342.54,
+        "dup": true
+      }
+    },
+    "failure_injection": {
+      "inject": {
+        "blocked": 1,
+        "threw": null,
+        "prevBuf": "A",
+        "bufAfter": "A",
+        "prevRev": 11,
+        "revAfter": 11,
+        "prevDay": 2,
+        "curSnapDay": 2,
+        "prevCash": 5000,
+        "curSnapCash": 5000,
+        "newTxnInPersisted": false,
+        "lastCloseOk": false
+      },
+      "after_reload": {
+        "day": 2,
+        "cash": 5000,
+        "journalKeys": [
+          "5c1b528f-56eb-01cf:1:DAY_CLOSE"
+        ],
+        "lastReportCash": 2342.54
+      }
+    }
+  },
+  "B_broken_bar": {
+    "broken_ui": {
+      "zid": "z_3",
+      "zStatus": "invalid",
+      "reasons": [
+        "missing_furniture"
+      ],
+      "rs": {
+        "zoneId": "z_3",
+        "open": false,
+        "capacity": 0,
+        "occupied": 0,
+        "broken": 1,
+        "clean": 100,
+        "beds": 1,
+        "usable": 0,
+        "brokenBed": true,
+        "reason": "침대 고장 · 수리공 180원 부르기",
+        "label": "침대 고장 · 수리공 180원 부르기"
+      },
+      "lab": "침대 고장 · 수리공 180원 부르기",
+      "ng": {
+        "key": "brokenbed:z_3",
+        "msg": "🔧 침대 고장 · 수리공 180원 부르기",
+        "btn": "수리공 부르기",
+        "m601": "brokenbed"
+      },
+      "hasRepairBtn": true,
+      "hasStatus": true,
+      "htmlSnip": "bs-title\">🛏️ 3★ 침대 종류 <small>(동일 등급 직접 교체)</small></div><div class=\"m601-bs-row\"><button type=\"button\" class=\"m601-bs-btn\" data-m601bed=\"single\" data-zone=\"z_3\" title=\"교체 · 차액 +314원\"><b>싱글</b> <small>1×2</small><em>차액 +314원</em></button><button type=\"button\" class=\"m601-bs-btn on blocked\" data-m601bed=\"queen\" data-zone=\"z_3\" title=\"현재 침대예요\"><b>퀸</b> <small>2×2</small><em>사용 중</em></button><button type=\"button\" class=\"m601-bs-btn\" data-m601bed=\"twin\" data-zone=\"z_3\" title=\"교체 · 차액 +381원\"><b>트윈</b> <small>2×2</small><em>차액 +381원</em></button></div><div class=\"m601-bs-note\">현재: 퀸 · 빈 객실·접근 경로 사전 검증 후 교체</div></div>"
+    },
+    "repair_flow": {
+      "zid": "z_3",
+      "cash0": 5000,
+      "cash1": 4820,
+      "hiredStaff": [
+        "s_10"
+      ],
+      "repairJobs": [
+        "bq1"
+      ],
+      "bedState": "ready",
+      "bedBroken": false,
+      "zStatus": "valid",
+      "steps": 19,
+      "rsAfter": {
+        "zoneId": "z_3",
+        "open": true,
+        "capacity": 2,
+        "occupied": 0,
+        "broken": 0,
+        "clean": 100,
+        "beds": 1,
+        "usable": 1,
+        "brokenBed": false,
+        "reason": "",
+        "label": "영업중"
+      }
+    },
+    "tutorial": {
+      "s0": {
+        "n": 1,
+        "key": "welcome"
+      },
+      "sHeld": {
+        "n": 3,
+        "key": "corridor",
+        "held": true
+      },
+      "sHeld2": {
+        "n": 3,
+        "key": "corridor",
+        "held": true
+      },
+      "sDone": null,
+      "sHeld4": {
+        "n": 4,
+        "key": "restaurant",
+        "held": true
+      }
+    },
+    "bar": {
+      "before": {
+        "need0": true,
+        "need1": true,
+        "hasBadge": true,
+        "chipText": "🍹 바 서버 추천",
+        "servers": 1,
+        "cash0": 4830
+      },
+      "click": {
+        "clicked": true,
+        "x": 49.25,
+        "y": 120.5,
+        "w": 83,
+        "h": 21
+      },
+      "after": {
+        "servers": 2,
+        "need": false,
+        "chip": false,
+        "cash": 4558
+      }
+    }
+  },
+  "C_story": {
+    "opening": {
+      "start": {
+        "visible": true,
+        "cut": 1,
+        "texts": [
+          "이 호텔, 다시 열어보자!",
+          "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요.",
+          "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!"
+        ],
+        "mode": "new",
+        "done": false
+      },
+      "cuts": [
+        {
+          "cut": 1,
+          "cur": "이 호텔, 다시 열어보자!",
+          "ribbon": "🎀 몽실 지배인의 첫 인사 · 1/3"
+        },
+        {
+          "cut": 2,
+          "cur": "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요.",
+          "ribbon": "🎀 몽실 지배인의 첫 인사 · 2/3"
+        },
+        {
+          "cut": 3,
+          "cur": "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!",
+          "ribbon": "🎀 몽실 지배인의 첫 인사 · 3/3"
+        }
+      ],
+      "after": {
+        "st": {
+          "visible": false,
+          "cut": 3,
+          "texts": [
+            "이 호텔, 다시 열어보자!",
+            "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요.",
+            "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!"
+          ],
+          "lines": [
+            "이 호텔, 다시 열어보자!",
+            "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요.",
+            "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!"
+          ],
+          "mode": "new",
+          "done": true,
+          "firstGuest": {
+            "name": "하늘",
+            "story": "먼 길을 달려와 문 앞에서 숨을 고르고 있어요."
+          }
+        },
+        "meta": {
+          "opening3Done": true,
+          "openingRewardDone": true,
+          "firstGuest": {
+            "name": "하늘",
+            "story": "먼 길을 달려와 문 앞에서 숨을 고르고 있어요."
+          }
+        }
+      },
+      "contrast": {
+        ".m49-skip": {
+          "ratio": 10.58,
+          "visible": true,
+          "text": "건너뛰기"
+        },
+        ".m49-line.is-on": {
+          "ratio": 11.29,
+          "visible": true,
+          "text": "이 호텔, 다시 열어보자!"
+        },
+        ".m49-tap-hint": {
+          "ratio": 7.98,
+          "visible": true,
+          "text": "준비됐어요! [좋아요, 시작해요!]를"
+        }
+      },
+      "shot": "/workspace/hotel-architect-project/screenshots/m601_opening_story.png"
+    },
+    "quests": {
+      "titles": [
+        "🌸 벚꽃 축제 손님",
+        "☀️ 피서객 바캉스",
+        "🍁 단풍 여행객",
+        "❄️ 첫눈 커플"
+      ],
+      "res": [
+        {
+          "season": "봄",
+          "day": 1,
+          "qkey": "spring:0",
+          "key": "spring",
+          "title": "🌸 벚꽃 축제 손님",
+          "spawned": true,
+          "guestName": "미소",
+          "bubble": "🌸 벚꽃 아래에서 사진 찍고 싶어요!",
+          "cash0": 9000,
+          "cash1": 9150,
+          "cash2": 9150,
+          "dCash": 150,
+          "stars0": 3,
+          "stars1": 3.1,
+          "dStars": 0.1,
+          "done": true,
+          "rewardsBefore": 0,
+          "rewardsNow": 1,
+          "repDeltaOk": true
+        },
+        {
+          "season": "여름",
+          "day": 8,
+          "qkey": "summer:0",
+          "key": "summer",
+          "title": "☀️ 피서객 바캉스",
+          "spawned": true,
+          "guestName": "태양",
+          "bubble": "☀️ 시원한 방에서 바캉스 중이에요!",
+          "cash0": 9000,
+          "cash1": 9150,
+          "cash2": 9150,
+          "dCash": 150,
+          "stars0": 3,
+          "stars1": 3.1,
+          "dStars": 0.1,
+          "done": true,
+          "rewardsBefore": null,
+          "rewardsNow": 2,
+          "repDeltaOk": true
+        },
+        {
+          "season": "가을",
+          "day": 15,
+          "qkey": "autumn:0",
+          "key": "autumn",
+          "title": "🍁 단풍 여행객",
+          "spawned": true,
+          "guestName": "가을",
+          "bubble": "🍁 단풍 사진을 잔뜩 찍었어요!",
+          "cash0": 9000,
+          "cash1": 9150,
+          "cash2": 9150,
+          "dCash": 150,
+          "stars0": 3,
+          "stars1": 3.1,
+          "dStars": 0.1,
+          "done": true,
+          "rewardsBefore": null,
+          "rewardsNow": 3,
+          "repDeltaOk": true
+        },
+        {
+          "season": "겨울",
+          "day": 22,
+          "qkey": "winter:0",
+          "key": "winter",
+          "title": "❄️ 첫눈 커플",
+          "spawned": true,
+          "guestName": "눈송",
+          "bubble": "❄️ 첫눈이 오네요, 함께라서 더 좋아요!",
+          "cash0": 9000,
+          "cash1": 9150,
+          "cash2": 9150,
+          "dCash": 150,
+          "stars0": 3,
+          "stars1": 3.1,
+          "dStars": 0.1,
+          "done": true,
+          "rewardsBefore": null,
+          "rewardsNow": 4,
+          "repDeltaOk": true
+        }
+      ]
+    },
+    "guests": {
+      "guests": [
+        {
+          "id": "g_10",
+          "name": "하늘",
+          "story": "첫 여행이라 설레는 마음이 가득해요.",
+          "revisit": false
+        },
+        {
+          "id": "g_11",
+          "name": "지우",
+          "story": "생일 여행을 왔어요. 작은 촛불도 기대 중이에요.",
+          "revisit": false
+        },
+        {
+          "id": "g_12",
+          "name": "건우",
+          "story": "비 오는 날이라 따뜻한 방이 좋대요.",
+          "revisit": false
+        },
+        {
+          "id": "g_13",
+          "name": "하늘",
+          "story": "조용히 책을 읽을 방을 찾고 있어요.",
+          "revisit": true
+        }
+      ],
+      "consecDup": 0,
+      "rev": {
+        "name": "하늘",
+        "revisit": true,
+        "line": "지난번 그 방, 또 주세요!",
+        "visitNo": 2
+      },
+      "card": {
+        "id": "g_10",
+        "name": "하늘",
+        "story": "첫 여행이라 설레는 마음이 가득해요.",
+        "revisit": false,
+        "line": "",
+        "html": "<div class=\"m601-guestcard\" data-guest=\"g_10\"><div class=\"m601-gc-name\">🧳 <b>하늘</b> <span class=\"m601-gc-first\">첫 방문</span></div><div class=\"m601-gc-story\">💬 첫 여행이라 설레는 마음이 가득해요.</div></div>"
+      },
+      "htmlHasName": true,
+      "htmlHasStory": true,
+      "htmlHasRevisitClass": true
+    },
+    "roadmap": {
+      "r0": {
+        "text": "⭐3.0→4.5 · 🏨 1F→5F 예정",
+        "collapsed": false,
+        "visible": true
+      },
+      "r1": {
+        "text": "🗺️ 목표",
+        "collapsed": true,
+        "visible": true
+      },
+      "r2": {
+        "text": "⭐3.0→4.5 · 🏨 1F→5F 예정",
+        "collapsed": false,
+        "visible": true
+      },
+      "w": 297,
+      "h": 20,
+      "visibleCollapsed": true,
+      "overflowX": 0
+    }
+  },
+  "P0_persist": {
+    "stay_reload": {
+      "before": {
+        "bkId": "bk_2",
+        "pid": "pt_1",
+        "ids": [
+          "g_10",
+          "g_11"
+        ],
+        "state": "STAY",
+        "fee": 450,
+        "revRoom": 450,
+        "payCount": 1,
+        "cash": 9450,
+        "day": 1,
+        "beds": [
+          {
+            "uid": "bq1",
+            "res": [
+              "g_10",
+              "g_11"
+            ],
+            "st": "in_use"
+          }
+        ],
+        "guests": [
+          {
+            "id": "g_10",
+            "st": "inRoom",
+            "rm": "bq1",
+            "zone": "z_3",
+            "m60": {
+              "partyId": "pt_1",
+              "role": 0,
+              "size": 2,
+              "type": "couple"
+            }
+          },
+          {
+            "id": "g_11",
+            "st": "inRoom",
+            "rm": "bq1",
+            "zone": "z_3",
+            "m60": {
+              "partyId": "pt_1",
+              "role": 1,
+              "size": 2,
+              "type": "couple"
+            }
+          }
+        ]
+      },
+      "after": {
+        "occ": {
+          "state": "STAY",
+          "memberIds": [
+            "g_10",
+            "g_11"
+          ],
+          "zoneId": "z_3",
+          "payCount": 1,
+          "fee": 450,
+          "partyState": "BOOKED",
+          "bksN": 1,
+          "partiesN": 1
+        },
+        "guests": [
+          {
+            "id": "g_10",
+            "st": "inRoom",
+            "rm": "bq1",
+            "zone": "z_3",
+            "m60": {
+              "partyId": "pt_1",
+              "role": 0,
+              "size": 2,
+              "type": "couple"
+            }
+          },
+          {
+            "id": "g_11",
+            "st": "inRoom",
+            "rm": "bq1",
+            "zone": "z_3",
+            "m60": {
+              "partyId": "pt_1",
+              "role": 1,
+              "size": 2,
+              "type": "couple"
+            }
+          }
+        ],
+        "beds": [
+          {
+            "uid": "bq1",
+            "res": [
+              "g_10",
+              "g_11"
+            ],
+            "st": "in_use"
+          }
+        ],
+        "afterTick": {
+          "state": "STAY",
+          "payCount": 1,
+          "revRoom": 450,
+          "cash": 9450,
+          "guests": [
+            "inRoom",
+            "inRoom"
+          ]
+        },
+        "bedErr": null
+      }
+    },
+    "stay_reload2": {
+      "state": "STAY",
+      "payCount": 1,
+      "rev": 450,
+      "bookings": 1
+    },
+    "cleaning_reload": {
+      "save": {
+        "stateAtSave": "CLEANING",
+        "step": 2,
+        "cleanJobs": 1,
+        "beds": [
+          {
+            "uid": "bq1",
+            "st": "dirty",
+            "res": []
+          }
+        ],
+        "guests": [
+          {
+            "id": "g_10",
+            "st": "toExit"
+          },
+          {
+            "id": "g_11",
+            "st": "toExit"
+          }
+        ],
+        "hist": [
+          "RESERVING",
+          "RESERVED",
+          "CHECKIN",
+          "STAY",
+          "CHECKOUT:g_10",
+          "CHECKOUT",
+          "CHECKOUT:g_11",
+          "CLEANING"
+        ]
+      },
+      "after": {
+        "atLoad": {
+          "bkState": "CLEANING",
+          "beds": [
+            {
+              "uid": "bq1",
+              "st": "dirty",
+              "res": []
+            }
+          ],
+          "guests": [
+            {
+              "id": "g_10",
+              "st": "toExit"
+            },
+            {
+              "id": "g_11",
+              "st": "toExit"
+            }
+          ]
+        },
+        "final": {
+          "state": "READY",
+          "beds": [
+            {
+              "uid": "bq1",
+              "st": "ready",
+              "res": []
+            }
+          ],
+          "steps": 9,
+          "bedErr": null
+        }
+      }
+    },
+    "rollback": {
+      "before": {
+        "cash": 4000,
+        "revRoom": 0,
+        "revTotal": null,
+        "partyBk": null,
+        "partyState": "INCOMING",
+        "gaState": "enter",
+        "gbState": "enter",
+        "gaRm": null,
+        "gbRm": null,
+        "gaPaid": 0,
+        "gbPaid": 0,
+        "bedRes": [],
+        "bedState": "ready",
+        "bookingsN": 0,
+        "rollbacks": 0
+      },
+      "r1": {
+        "ok": false,
+        "reason": "rollback",
+        "bookingId": null
+      },
+      "after": {
+        "cash": 4000,
+        "revRoom": 0,
+        "partyBk": null,
+        "partyState": "INCOMING",
+        "gaState": "enter",
+        "gbState": "enter",
+        "gaRm": null,
+        "gbRm": null,
+        "gaPaid": 0,
+        "gbPaid": 0,
+        "bedRes": [],
+        "bedState": "ready",
+        "bookingsN": 0,
+        "rollbacks": 1
+      },
+      "r2": {
+        "ok": true,
+        "reason": null,
+        "bookingId": "bk_2"
+      },
+      "after2": {
+        "cash": 4450,
+        "revRoom": 450,
+        "bk": {
+          "ok": true,
+          "reason": null,
+          "bookingId": "bk_2"
+        },
+        "bookingsN": 1,
+        "payCount": 1
+      }
+    },
+    "orphan_recovery": {
+      "fixed": 3,
+      "bedRes": [],
+      "bedState": "ready",
+      "fixed2": 1,
+      "bedState2": "ready",
+      "keepRes": [
+        "g_10"
+      ],
+      "keepState": "in_use",
+      "fixed3": 2,
+      "gsId": "g_10"
+    },
+    "zone_lock": {
+      "zid": "z_3",
+      "bk": {
+        "ok": true,
+        "reason": null,
+        "bookingId": "bk_2"
+      },
+      "c1": 0,
+      "c2": 0,
+      "fr": 0,
+      "locked": true,
+      "b2": {
+        "ok": false,
+        "reason": "nospawn"
+      },
+      "singRes": [],
+      "hud": {
+        "op": 1,
+        "rooms": 1,
+        "inRoom": 1,
+        "pax": 2,
+        "wait": 0,
+        "teams": 0,
+        "waitGuests": 0,
+        "eat": 0,
+        "leaving": 0,
+        "roomIds": [
+          "bq1"
+        ],
+        "text": "🏨1/1·👥2명",
+        "title": "객실 1/1 · 투숙 2명 · 대기 0팀",
+        "m58": {
+          "op": 1,
+          "inRoom": 1,
+          "wait": 0,
+          "leaving": 0,
+          "eat": 0,
+          "roomIds": [
+            "bq1"
+          ],
+          "text": "🧳 1/1"
+        }
+      }
+    }
+  },
+  "P1_misc": {
+    "bed_swap": {
+      "zid": "z_3",
+      "opts": [
+        {
+          "kind": "single",
+          "cur": true,
+          "price": 314,
+          "refund": 0,
+          "diff": 314,
+          "diffText": "차액 +314원",
+          "can": false,
+          "reason": "이미 싱글 침대예요"
+        },
+        {
+          "kind": "queen",
+          "cur": false,
+          "price": 381,
+          "refund": 0,
+          "diff": 381,
+          "diffText": "차액 +381원",
+          "can": true,
+          "reason": ""
+        },
+        {
+          "kind": "twin",
+          "cur": false,
+          "price": 381,
+          "refund": 0,
+          "diff": 381,
+          "diffText": "차액 +381원",
+          "can": true,
+          "reason": ""
+        }
+      ],
+      "btns": 3,
+      "hasDiff": true,
+      "bed1": {
+        "itemId": "bed_013",
+        "x": 2,
+        "y": 3,
+        "paidPrice": 381
+      },
+      "cash0": 20000,
+      "cash1": 19619,
+      "diffApplied": 381,
+      "zStatus": "valid",
+      "candsQ": 1,
+      "sw2": {
+        "ok": true,
+        "kind": "twin",
+        "itemId": "bed_016",
+        "uid": "i_13",
+        "diff": 0,
+        "refund": 381,
+        "price": 381
+      },
+      "sw3": {
+        "ok": true,
+        "kind": "single",
+        "itemId": "bed_014",
+        "uid": "i_15",
+        "diff": -67,
+        "refund": 381,
+        "price": 314
+      },
+      "optsOcc": [
+        {
+          "kind": "single",
+          "cur": true,
+          "can": false,
+          "reason": "이미 싱글 침대예요"
+        },
+        {
+          "kind": "queen",
+          "cur": false,
+          "can": false,
+          "reason": "손님이 있는 객실은 교체할 수 없어요"
+        },
+        {
+          "kind": "twin",
+          "cur": false,
+          "can": false,
+          "reason": "손님이 있는 객실은 교체할 수 없어요"
+        }
+      ],
+      "swOcc": {
+        "ok": false,
+        "reason": "손님이 있는 객실은 교체할 수 없어요",
+        "opt": {
+          "kind": "queen",
+          "label": "퀸",
+          "size": "2×2",
+          "itemId": "bed_013",
+          "itemName": "퀸 우드침대",
+          "cur": false,
+          "curKind": "single",
+          "price": 381,
+          "refund": 314,
+          "diff": 67,
+          "diffText": "차액 +67원",
+          "can": false,
+          "reason": "손님이 있는 객실은 교체할 수 없어요",
+          "spot": null,
+          "oldInst": {
+            "uid": "i_15",
+            "itemId": "bed_014",
+            "x": 2,
+            "y": 3,
+            "rot": 0,
+            "state": "ready",
+            "paidPrice": 314,
+            "paidTxId": "tx_14",
+            "paidCost": 314,
+            "source": "paid",
+            "reserved": [],
+            "progress": 1,
+            "broken": false
+          },
+          "zoneId": "z_3"
+        }
+      },
+      "optsPoor": [
+        {
+          "kind": "single",
+          "cur": true,
+          "can": false,
+          "reason": "이미 싱글 침대예요"
+        },
+        {
+          "kind": "queen",
+          "cur": false,
+          "can": false,
+          "reason": "코인이 부족해요 (필요 67원)"
+        },
+        {
+          "kind": "twin",
+          "cur": false,
+          "can": false,
+          "reason": "코인이 부족해요 (필요 67원)"
+        }
+      ]
+    },
+    "queen_badges": {
+      "bkId": "bk_2",
+      "state": "STAY",
+      "anchors": {
+        "r0": {
+          "x": 185.0442936596,
+          "y": 146.43111390950662
+        },
+        "r1": {
+          "x": 203.88908729,
+          "y": 130.0111748218174
+        }
+      },
+      "overlap": false,
+      "dy": 16.4,
+      "dx": 18.8,
+      "ids": [
+        "g_10",
+        "g_11"
+      ]
+    },
+    "queen_heart": {
+      "state": {
+        "heartsDrawn": 4,
+        "zzDrawn": 6,
+        "lastHeartAt": 13.200000000000053,
+        "last": {
+          "bookingId": "bk_2",
+          "family": "queen",
+          "pose": 1,
+          "heartActive": true,
+          "activeZz": 1,
+          "twin": false
+        },
+        "pose": 1,
+        "heartActive": true,
+        "dock": {
+          "collapsed": true,
+          "dockH": 27,
+          "vpY": 81,
+          "vpH": 716,
+          "vh": 824,
+          "vpRatio": 0.869,
+          "freeRatio": 0.869,
+          "toggleText": "▲ 열기",
+          "headVisible": true
+        }
+      },
+      "shot": "/workspace/hotel-architect-project/screenshots/m601_queen_heart_and_ui.png"
+    },
+    "zz": {
+      "zzDrawn": 36,
+      "frames": 24,
+      "waveDrawn": 0
+    },
+    "hud3": {
+      "text": "🏨2/2·👥3명",
+      "pillW": 64.9,
+      "wrapW": 54.9,
+      "fits": true,
+      "cut": 0,
+      "title": "객실 2/2 · 투숙 3명 · 대기 0팀"
+    },
+    "kong_turnaround": {
+      "shot": "/workspace/hotel-architect-project/screenshots/m601_kongi_3d_turnaround.png"
+    }
+  }
+}

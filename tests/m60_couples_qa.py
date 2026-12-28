@@ -177,8 +177,8 @@ def run_static(report):
     kmet = kmeta.get('metrics', {})
     atlas_path = ROOT + '/m60_kong_atlas.webp'
     st = {
-        'build_tag': 'BUILD=M6.0' in html and 'data-build-end="M6.0"' in html,
-        'diag_build': "build: 'M6.0'" in html,
+        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html),
+        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html),
         'has_m60_api': 'window.__HA_M60__' in html and 'M6.0 — 2인 숙박 시스템' in m60 and 'M60_STATE' in m60,
         'no_canvas_kong': ('function m58DrawKong' not in html) and ('m58DrawKong' not in m58) and ('__HA_M58_DRAW__' not in html) and ('__HA_M58_DRAW__' not in view),
         'kong_3d_frames': all(('kong:%d' % d) in kmeta['frames'] and ('kongs:%d' % d) in kmeta['frames'] for d in range(8)),
@@ -194,8 +194,8 @@ def run_static(report):
         'm52_hooks': ('m60DrawBedScene(a, sp, breathe)' in m52) and ('m60BedOverlay(a, sp, t, ctx)' in m52) and ('m60SayPose(g, spec, ps)' in m52),
         'm59_power_hook': 'm60PowerMultForInst(inst)' in m59,
         'm51_quote_fix': ('floatsObs' in m51) and ('pushedUp' in m51) and ('0.468 * 0.743 * ppu' in m51) and ('kongAnchorTop' in m51),
-        'roadmap_m60': 'BUILD=M6.0' in roadmap and 'M6.0' in roadmap,
-        'readme_m60': 'BUILD=M6.0' in readme and 'tests/m60_couples_qa.py' in readme,
+        'roadmap_m60': ('BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap) and ('M6.0' in roadmap or 'M6.0.1' in roadmap),
+        'readme_m60': ('BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme) and 'tests/m60_couples_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'm60_no_external': ('http://' not in m60) and ('https://' not in m60),
     }
@@ -930,6 +930,135 @@ def scenario_A3_visuals(b, URL, report):
     ctx.close()
 
 
+def scenario_A4_zone_lock(b, URL, report):
+    """M6.0.1 (#468 P0#1): 같은 객실(zoneId)의 '다른 침대'까지 점유 잠금 — 서로 다른 침대 동시 경합 0."""
+    ctx = b.new_context(viewport={"width": 384, "height": 824}, device_scale_factor=2, locale='ko-KR')
+    pg = ctx.new_page()
+    errs = []
+    pg.on('console', lambda m: errs.append('console:' + m.text[:240]) if m.type == 'error' else None)
+    pg.on('pageerror', lambda e: errs.append('pageerror:' + str(e)[:400]))
+    pg.goto(URL, wait_until='load')
+    pg.wait_for_timeout(1200)
+    enter_game(pg)
+    pg.wait_for_timeout(300)
+    pg.evaluate(T60_JS)
+    out = {}
+
+    # ---- ① 커플이 퀸 침대 예약 → 같은 객실의 '싱글 침대' 자리는 비어 있어도 단일 손님 입실 0 ----
+    r1 = pg.evaluate("""() => {
+      const st = __T60.fresh([
+        { uid: 'bq1', itemId: 'bed_013', x: 2, y: 3, rot: 0 },
+        { uid: 'bs1', itemId: 'bed_001', x: 4, y: 3, rot: 1 }
+      ]);
+      const G = __HA.G; const zid = st.zone.id;
+      const ids = __HA_M60__.spawnParty('couple');
+      const pid = G.guests.find(g => g.id === ids[0]).m60.partyId;
+      const bk = __HA_M60__.bookParty(pid);
+      const resAfterBook = JSON.parse(JSON.stringify(G.instances.filter(i => __HA_M60__.bedKind(i)).map(i => ({ uid: i.uid, res: i.reserved.slice(), st: i.state }))));
+      const candsC = __HA_M60__.findCandidates('couple');
+      const candsF = __HA_M60__.findCandidates('friend');
+      const free = __HA_M60__.freeRooms();
+      const occ = __HA_M60__.zoneOcc(zid);
+      // 단일 손님을 프런트에 세워 입실을 시도시킨다 — 같은 객실의 다른(싱글) 침대에도 못 들어가야 한다
+      const tpl = G.guests.find(g => g.m60);
+      const gs = JSON.parse(JSON.stringify(tpl));
+      gs.id = 'g_s_test'; gs.m60 = null; gs.roomUid = null; gs.zoneId = null; gs.stayZoneId = null; gs.hadRoom = false; gs.paid = 0;
+      gs.state = 'toFront'; gs.bubble = ''; gs.bubbleT = 0; gs.satisfaction = 70; gs.trapped = false;
+      G.guests.push(gs);
+      let singleInRoom = 0, singleBoundToZone = 0, maxSingleRes = 0, singleStates = {}, singleBubble = '';
+      for (let i = 0; i < 40; i++) {
+        G.spawnT = 999999; __HA.simulateSeconds(0.5);
+        singleStates[gs.state] = (singleStates[gs.state] || 0) + 1;
+        if (gs.state === 'inRoom' || gs.state === 'toRoom') { singleInRoom++; if (gs.zoneId === zid || gs.roomUid === 'bs1') singleBoundToZone++; }
+        if (gs.bubble) singleBubble = gs.bubble;
+        const sb = G.instances.find(i => i.uid === 'bs1');
+        if (sb) {
+          maxSingleRes = Math.max(maxSingleRes, (sb.reserved || []).filter(x => x !== gs.id).length === 0 && (sb.reserved || []).indexOf(gs.id) !== -1 ? 1 : 0);
+          if ((sb.reserved || []).indexOf(gs.id) !== -1) maxSingleRes = 1;
+        }
+      }
+      const hud = __HA_M60__.hud();
+      return { zid, bk, resAfterBook, candsC: candsC.length, candsF: candsF.length, free: free.length, occLocked: occ.locked,
+        singleInRoom, singleBoundToZone, maxSingleRes, singleStates, singleBubble, hudText: hud.text, hudRooms: hud.rooms, hudPax: hud.pax };
+    }""")
+    print('[A4-1 couple-first zone lock]', json.dumps(r1, ensure_ascii=False)[:900])
+    assert_true(r1['bk'].get('ok') is True, ('A4-1: 커플 예약 성공', r1))
+    assert_true(r1['candsC'] == 0 and r1['candsF'] == 0, ('A4-1: 다른 침대 포함 같은 객실 점유 → 신규 후보 0', r1))
+    assert_true(r1['free'] == 0 and r1['occLocked'] is True, ('A4-1: freeRooms 0 · zone 잠금', r1))
+    assert_true(r1['singleInRoom'] == 0 and r1['singleBoundToZone'] == 0 and r1['maxSingleRes'] == 0, ('A4-1: 단일 손님이 같은 객실 다른 침대로 침범 0', r1))
+    assert_true(r1['hudRooms'] == 1 and r1['hudPax'] == 2, ('A4-1: HUD는 침대 uid 가 아니라 zoneId 기준 1실·2명', r1))
+    out['couple_first'] = r1
+
+    # ---- ② 반대 방향: 단일 손님이 싱글 침대에 입실한 객실 → 같은 객실의 빈 퀸 침대로 커플 예약 0 ----
+    r2 = pg.evaluate("""() => {
+      const st = __T60.fresh([
+        { uid: 'bq1', itemId: 'bed_013', x: 2, y: 3, rot: 0 },
+        { uid: 'bs1', itemId: 'bed_001', x: 4, y: 3, rot: 1 }
+      ]);
+      const G = __HA.G; const zid = st.zone.id; G.spawnT = 0.05;
+      let single = null;
+      for (let i = 0; i < 60 && !single; i++) {
+        G.spawnT = 0.05; __HA.simulateSeconds(0.5);
+        single = G.guests.find(x => !x.m60 && x.state === 'inRoom' && x.roomUid === 'bs1');
+      }
+      const singleZone = single ? single.zoneId : null;
+      const candsC = __HA_M60__.findCandidates('couple');
+      const candsF = __HA_M60__.findCandidates('friend');
+      // 빈 방이 없어 spawnParty 가 막히므로, 같은 객실의 빈 퀸 침대 자리로 커플 파티를 직접 원자 예약 시도(testTryBook)
+      const proto = single || G.guests[0] || { x: 1, y: 1, state: 'toFront' };
+      const gA = JSON.parse(JSON.stringify({ id: 'g_t_cpA', kindId: proto.kindId, x: proto.x, y: proto.y, state: 'toFront', bubble: '', bubbleT: 0, paid: 0, satisfaction: 70, timer: 0, timerMax: 0 }));
+      const gB = JSON.parse(JSON.stringify({ id: 'g_t_cpB', kindId: proto.kindId, x: proto.x, y: proto.y, state: 'toFront', bubble: '', bubbleT: 0, paid: 0, satisfaction: 70, timer: 0, timerMax: 0 }));
+      G.guests.push(gA, gB);
+      const bk = __HA_M60__.testTryBook('couple', gA, gB);
+      const bq = G.instances.find(i => i.uid === 'bq1');
+      const coupleBound = [gA, gB].filter(g => g.zoneId === zid || g.roomUid === 'bq1').length;
+      return { zid, singleZone, singleInRoom: !!single, candsC: candsC.length, candsF: candsF.length, bk, bqReserved: bq.reserved.slice(), coupleBound }; 
+    }""")
+    print('[A4-2 single-first zone lock]', json.dumps(r2, ensure_ascii=False)[:900])
+    assert_true(r2['singleInRoom'] is True and r2['singleZone'] == r2['zid'], ('A4-2: 단일 손님 입실', r2))
+    assert_true(r2['candsC'] == 0 and r2['candsF'] == 0, ('A4-2: 같은 객실 빈 퀸 침대에도 커플 후보 0', r2))
+    assert_true(r2['bk'].get('ok') is False and r2['bqReserved'] == [] and r2['coupleBound'] == 0, ('A4-2: 커플 예약 실패 · 퀸 침대 예약 0', r2))
+    out['single_first'] = r2
+
+    # ---- ③ 서로 다른 두 구역의 두 퀸 침대(room2 포함) → 동시 2팀 경합 시 각 1팀만, 중복 예약 0 ----
+    r3 = pg.evaluate("""() => {
+      const st = __T60.fresh([{ uid: 'bq1', itemId: 'bed_013', x: 2, y: 3, rot: 0 }], { room2: { x1: 10, y1: 3, x2: 13, y2: 5, grade: 2 } });
+      const G = __HA.G; G.cash = 9000; G.spawnT = 999999;
+      // 합성 2번째 객실에 퀸 침대 하나
+      G.instances.push({ uid: 'bq2', itemId: 'bed_013', x: 11, y: 3, rot: 0, state: 'ready', paidPrice: 0, paidTxId: 'tx_bq2', paidCost: 0, source: 'starter', reserved: [], progress: 1, broken: false });
+      try { if (window.__HA_M45__) __HA_M45__.reindex(); } catch (e) {}
+      try { __HA.refreshZones(); } catch (e) {}
+      const zr2 = G.zones.find(z => z.id === 'z_r2'); if (zr2) { zr2.status = 'valid'; zr2.clean = 100; zr2.reasonCodes = []; }
+      try { if (window.__HA_M45__) __HA_M45__.reindex(); } catch (e) {}
+      const cands0 = __HA_M60__.findCandidates('couple');
+      const bksOut = [];
+      let p3 = null, b3 = null;
+      for (let k = 0; k < 2; k++) {
+        G.spawnT = 999999;
+        const pp = __HA_M60__.spawnParty('couple');
+        if (!pp) { bksOut.push({ spawn: false }); continue; }
+        const pid = G.guests.find(g => g.id === pp[0]).m60.partyId;
+        bksOut.push(__HA_M60__.bookParty(pid));
+      }
+      p3 = __HA_M60__.spawnParty('couple');
+      if (p3) { const pid3 = G.guests.find(g => g.id === p3[0]).m60.partyId; b3 = __HA_M60__.bookParty(pid3); }
+      const beds = G.instances.filter(i => __HA_M60__.bedKind(i)).map(i => ({ uid: i.uid, res: i.reserved.slice() }));
+      const bks = __HA_M60__.bookings(); const zonesUsed = Object.values(bks).filter(b => b.state !== 'CANCELLED' && b.state !== 'READY').map(b => b.zoneId);
+      const dupZone = zonesUsed.length !== new Set(zonesUsed).size;
+      const overCap = beds.some(b => b.res.length > 2);
+      return { cands0: cands0.length, b1: bksOut[0], b2: bksOut[1], b3: (b3 ? b3.ok : false), p3: !!p3, beds, zonesUsed, dupZone, overCap };
+    }""")
+    print('[A4-3 two-zone contention]', json.dumps(r3, ensure_ascii=False)[:900])
+    assert_true(r3['cands0'] == 2, ('A4-3: 두 구역 모두 후보', r3))
+    assert_true(r3['b1'].get('ok') is True and r3['b2'].get('ok') is True and r3['b3'] is False, ('A4-3: 2팀만 성공 · 3번째 팀 거부', r3))
+    assert_true(r3['dupZone'] is False and r3['overCap'] is False, ('A4-3: 같은 zone 중복 예약 0 · 정원 초과 0', r3))
+    out['two_zone'] = r3
+
+    assert_true(len(errs) == 0, ('A4 errs', errs[:4]))
+    report['A4_zone_lock'] = out
+    ctx.close()
+
+
 def main():
     only = None
     for a in sys.argv[1:]:
@@ -951,6 +1080,8 @@ def main():
             scenario_A2_capacity(b, URL, report)
         if only in (None, 'A3'):
             scenario_A3_visuals(b, URL, report)
+        if only in (None, 'A4'):
+            scenario_A4_zone_lock(b, URL, report)
         b.close()
     srv.shutdown()
     if only is None:

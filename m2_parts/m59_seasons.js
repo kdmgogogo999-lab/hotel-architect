@@ -235,8 +235,16 @@
     } catch (eUG59) {}
 
     /* ---------------- 5) 원자 정산 (hotelUUID:gameDay:DAY_CLOSE) ---------------- */
-    function m59CloseStore() { try { var o = JSON.parse(m59LsGet(K59_CLOSE) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
-    function m59CloseStoreSave(o) { try { var ks = Object.keys(o); if (ks.length > 60) { ks.sort(function (a, b) { return (o[a].at || 0) - (o[b].at || 0); }); for (var i = 0; i < ks.length - 60; i++) delete o[ks[i]]; } m59LsSet(K59_CLOSE, JSON.stringify(o)); } catch (e) {} }
+    /* M6.0.1 — 저널은 단일 저장 revision(snapshot) 안의 m601.closeJournal 로 원자 커밋된다.
+     * m601 이 있으면 별도 localStorage 키(ha_m59_close) 분할 쓰기를 하지 않는다. */
+    function m59CloseStore() {
+      try { if (typeof window !== 'undefined' && window.__HA_M601__ && typeof window.__HA_M601__.closeJournal === 'function') { var j0 = window.__HA_M601__.closeJournal(); if (j0 && typeof j0 === 'object') return j0; } } catch (eJ60) {}
+      try { var o = JSON.parse(m59LsGet(K59_CLOSE) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
+    }
+    function m59CloseStoreSave(o) {
+      try { if (typeof window !== 'undefined' && window.__HA_M601__ && typeof window.__HA_M601__.setCloseJournal === 'function') { window.__HA_M601__.setCloseJournal(o); return; } } catch (eJ61) {}
+      try { var ks = Object.keys(o); if (ks.length > 60) { ks.sort(function (a, b) { return (o[a].at || 0) - (o[b].at || 0); }); for (var i = 0; i < ks.length - 60; i++) delete o[ks[i]]; } m59LsSet(K59_CLOSE, JSON.stringify(o)); } catch (e) {}
+    }
     function m59TxnOf(day) { return m59HotelId() + ':' + (day | 0) + ':DAY_CLOSE'; }
 
     function m59ComputeClose(day) {
@@ -321,6 +329,7 @@
         for (var j = 0; j < touched.length; j++) { touched[j][0].maint = touched[j][1]; touched[j][0].power = touched[j][2]; }
       }
       if (!rep) return null;
+      var m59AtomicDone = false;
       try {
         var baseDeducted = c.wages + c.inst.maint * km + c.inst.power * kp;
         var delta = baseDeducted - c.wantTotal;
@@ -338,12 +347,19 @@
         /* history/lastReport 가 다른 객체를 가리켰다면 교체 */
         if (G.lastReport !== rep) G.lastReport = rep;
         if (G.history && G.history.length && G.history[G.history.length - 1] !== rep) G.history[G.history.length - 1] = rep;
-        try { saveState(true); } catch (eS) {}
+        /* M6.0.1 — DAY_CLOSE 저널(txn) + 잔액 + day + 리포트를 동일 durable revision 객체 안에 원자 저장 */
+        if (typeof window !== 'undefined' && window.__HA_M601__ && typeof window.__HA_M601__.commitDayClose === 'function') {
+          m59AtomicDone = window.__HA_M601__.commitDayClose(txn, day, rep, store) === true;
+        } else {
+          try { saveState(true); } catch (eS) {}
+        }
       } catch (ePatch) {}
-      /* 원자 정산 기록 */
+      /* 원자 정산 기록 (M6.0.1 원자 커밋이 처리했으면 별도 저장 호출 없음) */
       try {
-        store[txn] = { day: day, at: Date.now(), txn: txn, report: JSON.parse(JSON.stringify(rep)) };
-        m59CloseStoreSave(store);
+        if (!m59AtomicDone) {
+          store[txn] = { day: day, at: Date.now(), txn: txn, report: JSON.parse(JSON.stringify(rep)) };
+          m59CloseStoreSave(store);
+        }
       } catch (eStore) {}
       m59State.stat.dayCloses++;
       m59State.stat.lastClose = { txn: txn, day: day, dup: false, charged: m59Round1(c.wantTotal), hvacDiff: m59Round1(c.hvacDiff), deferred: m59Round1(c.deferred), season: c.info.key };
@@ -401,6 +417,10 @@
     }
     function m59ShowBanner(idx, day, big) {
       var S = m59Def(idx);
+      /* M6.0.1 — 모달/축하 토스트/컷신과 동시에 뜨지 않도록 단일 큐: 바쁘면 보류하고 닫힌 뒤 표시 */
+      try {
+        if (typeof window !== 'undefined' && window.__HA_M601__ && !window.__HA_M601__.bannerBypass && typeof window.__HA_M601__.holdBanner === 'function' && window.__HA_M601__.holdBanner(idx, day, big)) return false;
+      } catch (eGB) {}
       var b = m59EnsureBannerDom(); if (!b) return false;
       var now = m59Now();
       b.hidden = false;
@@ -1041,7 +1061,7 @@
     /* ---------------- 13) 공개 API ---------------- */
     try {
       window.__HA_M59__ = {
-        build: 'M6.0',
+        build: 'M6.0.1',
         seasons: function () { return M59_SEASONS.map(function (s) { return { key: s.key, name: s.name, emoji: s.emoji, grass: s.grass, tree: s.tree, treeAlt: s.treeAlt, roof: s.roof, tint: s.tint, win: s.win, demand: s.demand, tip: s.tip, power: s.power, maint: s.maint, theme: s.theme.slice(), mongsil: s.mongsil, guest: s.guest }; }); },
         seasonOf: m59SeasonOfDay,
         current: function () { return m59Info(); },
@@ -1082,6 +1102,11 @@
         pendingReaction: function () { return m59State.pendingReaction ? JSON.parse(JSON.stringify(m59State.pendingReaction)) : null; },
         flushReaction: m59FlushGuestReaction,
         transitionTo: function (idx, day) { return m59Transition(m59CurIdx(), idx, day || (G ? G.day : 1)); },
+        showBanner: function (idx, day, big) {
+          var pb = false;
+          try { if (typeof window !== 'undefined' && window.__HA_M601__) { pb = window.__HA_M601__.bannerBypass; window.__HA_M601__.bannerBypass = true; } } catch (e0) {}
+          try { return m59ShowBanner(idx, day, big); } finally { try { if (typeof window !== 'undefined' && window.__HA_M601__) window.__HA_M601__.bannerBypass = pb; } catch (e1) {} }
+        },
         forceTransition: function (fromIdx, toIdx, day) { return m59Transition(fromIdx, toIdx, day || (G ? G.day : 1)); },
         badge: function () {
           var p = document.getElementById('seasonPill'); if (!p) return null;

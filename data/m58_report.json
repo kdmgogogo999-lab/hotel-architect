@@ -19,11 +19,11 @@
   },
   "B_title_pause": {
     "t_paused": 0,
-    "pausedFrames": 298,
+    "pausedFrames": 297,
     "resumeCount": 1,
     "after": {
-      "t": 6.649999999999984,
-      "guests": 2
+      "t": 6.699999999999984,
+      "guests": 3
     }
   },
   "C_starter_hud": {
@@ -204,7 +204,7 @@
     "order": {
       "orderId": "g_26#1",
       "gid": "g_26",
-      "dishId": "d50",
+      "dishId": "d32",
       "state": "PAID",
       "states": [
         "ORDERED",
@@ -222,7 +222,6 @@
     "states_seen": [
       "ORDERED",
       "COOKING",
-      "READY",
       "CLAIMED",
       "PAID"
     ],
@@ -235,19 +234,17 @@
       "eat"
     ],
     "claim_cook": 1,
-    "claim_server": 4,
+    "claim_server": 3,
     "says": [
       "주문 접수 완료! 금방 가져올게요!",
       "지글지글, 오늘도 맛있게!",
       "조리 완료!",
       "주문 나왔어요! 픽업 부탁해요!",
       "뜨끈할 때 배달 중이에요~",
-      "짜잔! 맛있게 드세요!",
-      "주문 접수 완료! 금방 가져올게요!",
-      "지글지글, 오늘도 맛있게!"
+      "짜잔! 맛있게 드세요!"
     ],
     "kong": {
-      "drawn": 309,
+      "drawn": 297,
       "last": {
         "id": "s_11",
         "dir": 4,
@@ -257,7 +254,7 @@
         "carrying": false,
         "domeOpen": 1,
         "x": 221,
-        "y": 320,
+        "y": 311,
         "ppu": 104,
         "bodyV": 0.93,
         "earsV": 1.022,

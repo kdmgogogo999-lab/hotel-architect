@@ -31,6 +31,7 @@ os.environ["LD_LIBRARY_PATH"] = (
     + os.environ.get("LD_LIBRARY_PATH", "")
 )
 sys.path.append('/usr/local/lib/python3.12/site-packages')
+sys.path.append('/workspace/tmp/pw/lib/python3.12/site-packages')
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = '/workspace/mini-apps/hotel-tycoon'

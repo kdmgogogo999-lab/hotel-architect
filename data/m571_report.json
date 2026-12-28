@@ -13,8 +13,8 @@
  },
  "boot": {
   "mode": "3d-iso",
-  "build": "M6.0",
-  "diag": "M6.0",
+  "build": "M6.0.1",
+  "diag": "M6.0.1",
   "errs": 0,
   "m55": true,
   "m56": true
@@ -332,7 +332,7 @@
   "labelOff": {
    "on": "0",
    "pressed": "false",
-   "cls": "icon-btn cam m50-lbl-btn",
+   "cls": "icon-btn cam m50-lbl-btn m601-extra",
    "opacity": "1",
    "filter": "none",
    "bg": "linear-gradient(rgb(255, 253, 248), rgb(242, 231, 211))",
@@ -343,8 +343,8 @@
    "dot": false,
    "dotColor": "rgba(0, 0, 0, 0)",
    "minContrast": 11.22,
-   "w": 38,
-   "h": 42
+   "w": 34,
+   "h": 36
   },
   "compact": {
    "dockClass": "dock m56-on",
@@ -359,8 +359,8 @@
    "label": {
     "on": "0",
     "opacity": "1",
-    "w": 38,
-    "h": 42
+    "w": 34,
+    "h": 36
    }
   },
   "shot_compact": "screenshots/m571_compact_and_label.png",
@@ -369,14 +369,14 @@
     "cls": "guide-pill show",
     "display": "flex",
     "shown": true,
-    "top": 586,
+    "top": 568,
     "h": 36
    },
    "during": "none",
    "after": {
     "display": "flex",
     "shown": true,
-    "top": 586,
+    "top": 568,
     "h": 36,
     "vpClass": "viewport",
     "confirmChrome": false
@@ -385,7 +385,7 @@
   "labelOn": {
    "on": "1",
    "pressed": "true",
-   "cls": "icon-btn cam m50-lbl-btn active",
+   "cls": "icon-btn cam m50-lbl-btn m601-extra active",
    "opacity": "1",
    "filter": "none",
    "bg": "linear-gradient(rgb(255, 228, 148), rgb(255, 194, 71))",
@@ -396,8 +396,8 @@
    "dot": true,
    "dotColor": "rgb(224, 86, 60)",
    "minContrast": 7.91,
-   "w": 38,
-   "h": 42
+   "w": 34,
+   "h": 36
   }
  },
  "D_bubbles_total": {
@@ -408,7 +408,7 @@
      "id": "g_m571_a0",
      "text": "맛있어요!",
      "x": 171,
-     "y": 247,
+     "y": 238,
      "size": 12
     },
     {
@@ -416,7 +416,7 @@
      "id": "g_m571_a1",
      "text": "방이 포근해요",
      "x": 174,
-     "y": 227,
+     "y": 218,
      "size": 12
     }
    ],
@@ -440,7 +440,7 @@
      "id": "g_m571_v0",
      "text": "방이 정말 포근해요!",
      "x": 186,
-     "y": 265,
+     "y": 256,
      "size": 12
     }
    ],
@@ -465,7 +465,7 @@
      "id": "g_m571_v0",
      "text": "방이 정말 포근해요!",
      "x": 186,
-     "y": 265,
+     "y": 256,
      "size": 12
     }
    ],

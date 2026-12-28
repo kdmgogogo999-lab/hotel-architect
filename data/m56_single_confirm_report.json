@@ -17,8 +17,8 @@
  },
  "boot": {
   "mode": "3d-iso",
-  "build": "M6.0",
-  "diag": "M6.0",
+  "build": "M6.0.1",
+  "diag": "M6.0.1",
   "errs": 0,
   "m56": true,
   "api": [
@@ -168,7 +168,7 @@
  "G_edge_pan": {
   "edgeVx": 170,
   "movedPx": 19.7,
-  "elapsed": 0.44,
+  "elapsed": 0.43,
   "camGx": [
    15,
    15.649124026218502
