@@ -67,7 +67,7 @@ P0 2건·P1 4건을 잡아냈고, 이번 M5.7 패치에 모두 반영했다.
 - `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBVvCRQGZ2EB0rEl0uqbagXg` → **"Its 126 saved values are kept"** · 새 seen `p4IerbzxtRaSaJRCLhanBBU6DzFC38U-gkaUNBKmdu7A`
 - `mini-app pull` md5 `d7e55b73a11ac23d2b300994e2e01bf2` = 로컬 빌드 index.html md5 (동일, 1,601,290 bytes · 1564 KB)
 - 배포 직후 `state get`: 126키 · **126/126키 바이트 동일**(정규화 JSON md5 `e0a8cceef34e63c23e88185ffc3c9b03`, diff 0·소실 0·추가 0) · `backup/m57_state_after_*.json`
-- GitHub `origin main` 커밋 `__M57_COMMIT__` · 푸시 완료 (`backup/`·개인 저장값 파일 제외, 이메일 noreply 유지).
+- GitHub `origin main` 커밋 `52858c18a9329a164ef93e21ec703f70c6c56a9f` · 푸시 완료 (`backup/`·개인 저장값 파일 제외, 이메일 noreply 유지).
 
 ## 6) 알려진 한계
 - 실기기(SM-S918N WebView) 확인은 못 했고 헤드리스 384×824 / 384×369 + 합성 터치 포인터 이벤트로 검증했다.
