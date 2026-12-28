@@ -48,5 +48,6 @@
 ## 4. 배포 · 보존 · 릴리스
 - **배포**: `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4Ierbz…Or_0` → `code: updated` (index + 9 files, 131 saved values kept). `mini-app pull` md5 `2dc310e3446e00fdef4ceaefc3f7e9b7` = 로컬 `index.html`(2,096,938 B) 바이트 동일.
 - **상태 보존**: 배포 직전 `mini-app state get` → `backup/m611_state_predeploy_fulldump.json`(+`m611_state_predeploy_values.json`, 131키) · 배포 후 `m611_state_after_values.json` → **131/131 키 내용 바이트 동일**(missing 0 · diff 0 · extra 0 · agg md5 `bfd48b8b776b25732bc655371f53330e` · `backup/m611_state_compare.json` identical true).
-- **GitHub**: `kdmgogogo999-lab/hotel-architect` `main` — 커밋 해시는 이 문서 하단에 기록.
-- **Release**: `v6.1.1` (https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.1.1) · asset `hotel-architect-m611-runnable.zip` · HTTP 200 · 개인정보 0건.
+- **GitHub**: `kdmgogogo999-lab/hotel-architect` `main` — 커밋 `5003e4d` (feat: M6.1.1 …) · `a318524..5003e4d` 푸시 완료(작성자 `kdmgogogo999-lab <373689811+kdmgogogo999-lab@users.noreply.github.com>`).
+- **Release**: `v6.1.1` (https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.1.1) · asset `hotel-architect-m611-runnable.zip` 3,558,557 bytes = 3.39 MiB = 3.56 MB · sha256 `00e07091ab9028e0df870d87e4f7622d08028d1cd3011bd58b354ee2ae0f4ba8` · HTTP 200 · 다운로드 md5 `d5980b91b2c99c006cf17c6af907b5ca` = 로컬 zip 동일 · zip 안 `index.html` md5 `2dc310e3446e00fdef4ceaefc3f7e9b7` = 배포 페이지 동일 · 개인정보(이메일·전화번호) 0건 · 10개 파일(HTML+아틀라스 7+BGM) 무결성 OK.
+  - 참고: `gh release create` 가 기존 릴리스 확인 단계에서 HTTP 403 을 내어, 같은 gh 인증으로 `gh api -X POST repos/…/releases` 로 릴리스 생성 후 `gh release upload` 로 asset 업로드함.
