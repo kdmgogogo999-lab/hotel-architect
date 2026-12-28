@@ -49,12 +49,13 @@
 ## 5) 배포 · 저장값 보존
 - 배포 전 `mini-app state get` 백업: `backup/m571_state_predeploy_fulldump.json` (**126키** · 정규화 JSON 1,046,701자 · md5 `679cb77b03b64ae53f885e8cdd34a088`) + `values`·`perkey`·`meta`
 - `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBU6DzFC38U-gkaUNBKmdu7A` → **"Its 126 saved values are kept"** · 새 page seen `p4IerbzxtRaSaJRCLhanBBQDqc_Jmz06Sl5dVoAFrCSU`
-- `mini-app pull` md5 `064f1ffc68f1fc497452885e6f98de5f` = 로컬 빌드 index.html md5 (1,604,427 bytes)
+- `mini-app pull` md5 `064f1ffc68f1fc497452885e6f98de5f` = 로컬 빌드 index.html md5 (1,605,405 bytes)
 - 배포 직후 `state get`: 126키 · **126/126키 바이트 동일**(정규화 JSON md5 `679cb77b03b64ae53f885e8cdd34a088`, diff 0키·소실 0·추가 0) · `backup/m571_state_after_*`·`backup/m571_state_compare.json`
 
 ## 6) GitHub · Release
-- `origin main` 커밋: **`COMMIT_FEAT_PLACEHOLDER`** (M5.7.1 기능·검증·문서) → 노트 해시 기록 커밋 `COMMIT_DOCS_PLACEHOLDER` (HEAD)
-- GitHub Release: **`v5.7.1`** — `hotel-architect-m571-runnable.zip` (실행용 `index.html` + 아틀라스 7장 + BGM mp3). 개인정보·저장값·`backup/`·`data/*user_saved_values*.json` 미포함(정적 grep 검사). 상세: `RELEASE_PLACEHOLDER`
+- `origin main` 커밋: **`75627bd6bff1cda099d17437c6e32907346c5193`** (M5.7.1 기능·검증·문서) → 이 노트 해시 기록 커밋(HEAD)
+- GitHub Release: **`v5.7.1`** — `hotel-architect-m571-runnable.zip` (3,405,728 bytes · sha256 `07d129435350825b4aea098f74a035f204d3352665369429cd80923e6ab27534` · 실행용 `index.html` 1,605,405B + 아틀라스 `m3_atlas_{0..5,shadow}.webp` 7장 + `hotel_lobby_bgm_loop.mp3`). 개인정보·저장값·`backup/`·`data/*user_saved_values*.json` 미포함(정적 grep 검사: 이메일·전화·경로·seen 0건).
+- Release URL: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v5.7.1
 
 ## 7) 알려진 한계
 - 실기기(SM-S918N WebView) 손맛·FPS 확인은 못 했고 헤드리스 384×824 + 합성 터치 포인터 이벤트로 검증했다.
