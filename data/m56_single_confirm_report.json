@@ -17,8 +17,8 @@
  },
  "boot": {
   "mode": "3d-iso",
-  "build": "M5.7.1",
-  "diag": "M5.7.1",
+  "build": "M5.8",
+  "diag": "M5.8",
   "errs": 0,
   "m56": true,
   "api": [
@@ -91,7 +91,8 @@
     "instAdded": 0,
     "instRemoved": 0,
     "zonesAdded": 0,
-    "zonesRemoved": 0
+    "zonesRemoved": 0,
+    "zonesChanged": 0
    },
    "toast": "🧱 벽 세움 · 20원 ↩ 되돌리기",
    "tool": "pan"
@@ -115,9 +116,10 @@
     "instAdded": 1,
     "instRemoved": 0,
     "zonesAdded": 0,
-    "zonesRemoved": 0
+    "zonesRemoved": 0,
+    "zonesChanged": 0
    },
-   "toast": "🛏️ 간이 매트 주문! · 67원 ↩ 되돌리기"
+   "toast": "📐 주문 완료! 👷 인부를 고용하면 공사가 시작돼요 ↩ 되돌리기"
   }
  },
  "D_cancel": {
@@ -166,7 +168,7 @@
  "G_edge_pan": {
   "edgeVx": 170,
   "movedPx": 19.7,
-  "elapsed": 1.19,
+  "elapsed": 0.77,
   "camGx": [
    15,
    15.649124026218502
@@ -175,8 +177,8 @@
   "camDelta": [
    0.0,
    0.0,
-   0.0006254580017248657,
-   0.0006254580017248657
+   6.26021477394545e-05,
+   6.26021477394545e-05
   ]
  },
  "H_p0_refund": {
@@ -304,7 +306,7 @@
    "evacuated": [
     {
      "who": "guest",
-     "id": "g_18",
+     "id": "g_14",
      "from": [
       22,
       7
@@ -317,11 +319,11 @@
    ],
    "afterSim": [
     {
-     "id": "g_18",
+     "id": "g_14",
      "state": "toFront",
      "pos": [
-      10,
-      8
+      9,
+      7
      ],
      "walk": true,
      "finite": true,

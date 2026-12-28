@@ -9,7 +9,7 @@
     try {
       if (typeof window === 'undefined') return null;
       if (!window.__HA_DIAG__) {
-        window.__HA_DIAG__ = { build: 'M5.7.1', s1: 'JS_OK', mode: 'PENDING', errors: [] };
+        window.__HA_DIAG__ = { build: 'M5.8', s1: 'JS_OK', mode: 'PENDING', errors: [] };
       }
       return window.__HA_DIAG__;
     } catch (e) { return null; }
@@ -53,7 +53,7 @@
 
   function h3InitBoot() {
     if (view3d) return;
-    h3DiagSet('build', 'M5.7.1');
+    h3DiagSet('build', 'M5.8');
     try {
       view3d = m3CreateView();
     } catch (e) {

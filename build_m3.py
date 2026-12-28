@@ -22,10 +22,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M5.7.1', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M5.8', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M5.7.1 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M5.8 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -56,7 +56,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M5.7.1 · 3D ISO';
+      if (line) line.textContent = 'M5.8 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -197,7 +197,7 @@ function newGoshiwonGame() {
     stats: initialStats(),
     rep: { clean: 50, wait: 50, grade: 50, kind: 50, price: 50 },
     daily: emptyDaily(1), lastReport: null, history: [],
-    paidTxIds: [], hireCounts: { reception: 0, cleaner: 0, builder: 0, repair: 0, server: 0 },
+    paidTxIds: [], hireCounts: { reception: 0, cleaner: 0, builder: 0, repair: 0, server: 0, chef: 0 },
     autoWall: false, rngState: 20261226,
     spawnT: 2, blockedDirty: true, nextBlockedRetry: 0,
     startMode: 'goshiwon', tutDone: false, m52econ: true, m52sets: {}
@@ -210,8 +210,8 @@ function newGoshiwonGame() {
   const putWall = (x, y) => { if (inBounds(x, y)) { const t = G.tiles[y][x]; t.wall = true; t.door = false; } };
   const putDoor = (x, y) => { if (inBounds(x, y)) { const t = G.tiles[y][x]; t.wall = false; t.door = true; } };
   // --- 바닥: 고시원 방 2칸(원목 마루 4×3) + 중앙 복도(호텔 카펫 13×2) + 작은 로비(대리석 4×3) ---
-  putFloor(2, 3, 5, 5, 'wood');      // 고시원 1 (4×3)
-  putFloor(11, 3, 14, 5, 'wood');    // 고시원 2 (4×3)
+  putFloor(2, 3, 5, 5, 'wood');      // 고시원 1 (4×3) — M5.8: 유효 객실은 딱 1개!
+  putFloor(11, 3, 14, 5, 'wood');    // M5.8: 빈 방 터 (구역·가구 없음 — 원하면 2번째 방으로 꾸밈)
   putFloor(2, 7, 14, 8, 'carpet');   // 중앙 복도 (13×2)
   putFloor(6, 10, 9, 12, 'marble');  // 작은 로비 (4×3)
   // --- 벽: 건물 외벽 + 칸막이 (방↔복도 경계 y=6, 복도↔로비 경계 y=9) ---
@@ -235,7 +235,7 @@ function newGoshiwonGame() {
   mkZone('lobby', '로비 1', 6, 10, 9, 12);
   if (ZONE_TYPES.corridor) mkZone('corridor', '중앙 복도', 2, 7, 14, 8);
   mkZone('room', '고시원 1', 2, 3, 5, 5);
-  mkZone('room', '고시원 2', 11, 3, 14, 5);
+  // M5.8 — 신규 호텔 1방 스타터: 고시원 2 존은 만들지 않는다 (유효 객실 1개 · 기존 저장 슬롯은 손대지 않음)
   // --- 가구 (전부 ready — 바로 영업 가능) ---
   const putInst = (itemId, x, y, rot) => {
     const def = ITEM_BY_ID[itemId];
@@ -250,10 +250,8 @@ function newGoshiwonGame() {
   putInst('LOB06', 6, 10, 0);     // 대형화분
   putInst('bed_001', 2, 3, 1);    // 고시원 1 간이 매트 (세로 2×1)
   putInst('room_009', 5, 5, 0);   // 협탁
-  putInst('bed_001', 11, 3, 1);   // 고시원 2 간이 매트
-  putInst('room_009', 14, 5, 0);  // 협탁
-  // --- 시작 직원: 프런트 1 + 청소 1 + 인부 1 ---
-  const startRoles = ['reception', 'cleaner', 'builder'];
+  // --- 시작 직원: 접수(프런트) 1 + 청소 1 (M5.8 1방 스타터) ---
+  const startRoles = ['reception', 'cleaner'];
   for (const role of startRoles) {
     const s = createStaff(role, { skill: 3, silent: true });
     // M5.4 — 프런트 직원은 데스크 바로 뒤 직원 통로 칸(8,10)에 스폰 (벽 밀착 레이아웃에서도 손님 쪽 금지)
@@ -471,9 +469,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M5.7.1 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M5.8 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M5.7.1 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M5.8 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -486,7 +484,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M5.7.1" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M5.8" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -557,10 +555,11 @@ def main():
     m54extras = read(PARTS / 'm54_extras.js')
     m55extras = read(PARTS / 'm55_extras.js')
     m56extras = read(PARTS / 'm56_extras.js')
+    m58extras = read(PARTS / 'm58_extras.js')
     marker = '  // ---------- 입력 ----------\n'
     if src.count(marker) != 1:
         raise SystemExit('[build] input marker count ' + str(src.count(marker)))
-    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + marker)
+    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + marker)
 
     # ---------- 4e. rename 2D render and add dispatcher ----------
     src = must_replace(src, '\n  function render() {\n    const w = viewport.clientWidth, h = viewport.clientHeight;\n    ctx.clearRect(0, 0, w, h);',
@@ -571,6 +570,11 @@ def main():
         '  function render(dt) {\n    if (view3d) { view3d.render(dt); }\n    else { render2D(); }\n  }\n\n  // ---------- 메인 루프 & 부트 ----------',
         label='render dispatcher')
     src = must_replace(src, '    render();\n    if (ts - hudAt > 250)', '    render(rawDt);\n    if (ts - hudAt > 250)', label='loop render(dt)')
+    # ---------- 4e-2. M5.8: 타이틀/시작 화면이 열려 있는 동안 시뮬레이션 일시정지 ----------
+    src = must_replace(src,
+        '    if (speed > 0) {\n      acc += rawDt * speed;',
+        '    if (speed > 0 && !(typeof window !== "undefined" && window.__HA_M58__ && window.__HA_M58__.simPaused && window.__HA_M58__.simPaused())) {\n      acc += rawDt * speed;',
+        label='M5.8 title pause')
 
     # ---------- 4f. boot: M3 view ----------
     src = must_replace(src,

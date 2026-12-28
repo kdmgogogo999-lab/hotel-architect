@@ -138,8 +138,8 @@ def run_static(report):
     m46 = (PROJ / 'm2_parts' / 'm46_extras.js').read_text(encoding='utf-8')
     gi = (PROJ / '.gitignore').read_text(encoding='utf-8')
     st = {
-        'build_tag': 'BUILD=M5.7.1' in html and 'data-build-end="M5.7.1"' in html,
-        'diag_build': "build: 'M5.7.1'" in html,
+        'build_tag': 'BUILD=M5.8' in html and 'data-build-end="M5.8"' in html,
+        'diag_build': "build: 'M5.8'" in html,
         'has_m55_chunk': 'window.__M55_ACTIVE__' in html and 'window.__HA_M55__' in html,
         'has_hook': '__HA_M55_HOOK__' in html and 'beforeApply' in html and '__HA_M55_HOOK__.beforeApply(p, rect)' in m46,
         'toast_msg_in_m46': '✨ 복도 이어짐' in m46,
@@ -345,7 +345,7 @@ def scenario_E_protect(pg, report, errs):
     res = pg.evaluate("""() => {
         const cases = [
           { name: 'roomWallNotCorridor', rect: { x1: 15, y1: 2, x2: 19, y2: 3 } },
-          { name: 'roomZoneInside', rect: { x1: 11, y1: 3, x2: 15, y2: 4 } },
+          { name: 'roomZoneInside', rect: { x1: 2, y1: 4, x2: 4, y2: 5 } },   /* M5.8: 1방 스타터(고시원 1 안) 로 갱신 — 빈 방 터(11..14,3..5)는 이제 구역이 아님 */
           { name: 'lobbyWallNotCorridor', rect: { x1: 10, y1: 12, x2: 14, y2: 13 } },
           { name: 'outOfBounds', rect: { x1: -1, y1: 7, x2: 3, y2: 8 } },
           { name: 'roadTouch', rect: { x1: 11, y1: 14, x2: 15, y2: 15 } },
@@ -501,7 +501,7 @@ def main():
         enter_game(pg, URL)
         boot = pg.evaluate("() => { const d = __HA_DEBUG__(); const g = window.__HA_DIAG__; return { mode: d.mode, build: d.build, diag: g.build, errs: (g.errors || []).length, m55: !!window.__HA_M55__, api: Object.keys(window.__HA_M55__ || {}) }; }")
         print('[boot]', json.dumps(boot, ensure_ascii=False)[:400])
-        assert_true(boot['mode'] == '3d-iso' and boot['build'] == 'M5.7.1' and boot['diag'] == 'M5.7.1' and boot['errs'] == 0, boot)
+        assert_true(boot['mode'] == '3d-iso' and boot['build'] == 'M5.8' and boot['diag'] == 'M5.8' and boot['errs'] == 0, boot)
         assert_true(boot['m55'] and 'quote' in boot['api'] and 'bestSpot' in boot['api'] and 'path' in boot['api'], boot)
         report['boot'] = boot
 

@@ -84,7 +84,7 @@
   function m44DiffUndo(pre, post, meta) {
     var rec = {
       meta: meta || {}, dCash: post.cash - pre.cash, dCapex: post.capex - pre.capex, dRefunds: post.refunds - pre.refunds,
-      txLenBefore: pre.txLen, tiles: [], zonesRemoved: [], zonesAdded: [], instRemoved: [], instAdded: [], jobsRemoved: [], jobsAdded: []
+      txLenBefore: pre.txLen, tiles: [], zonesRemoved: [], zonesAdded: [], zonesChanged: [], instRemoved: [], instAdded: [], jobsRemoved: [], jobsAdded: []
     };
     var y, x;
     for (y = 0; y < pre.tiles.length; y++) {
@@ -92,10 +92,18 @@
         if (!m44SameTile(pre.tiles[y][x], post.tiles[y][x])) rec.tiles.push({ x: x, y: y, before: pre.tiles[y][x], after: post.tiles[y][x] });
       }
     }
-    var preZ = {}, postZ = {}, id, i;
+    var preZ = {}, postZ = {}, postZi = {}, id, i;
     for (i = 0; i < pre.zones.length; i++) preZ[pre.zones[i].id] = { z: pre.zones[i], i: i };
-    for (i = 0; i < post.zones.length; i++) postZ[post.zones[i].id] = 1;
-    for (id in preZ) if (!postZ[id]) rec.zonesRemoved.push(preZ[id]);
+    for (i = 0; i < post.zones.length; i++) { postZ[post.zones[i].id] = 1; postZi[post.zones[i].id] = post.zones[i]; }
+    for (id in preZ) {
+      if (!postZ[id]) { rec.zonesRemoved.push(preZ[id]); continue; }
+      /* M5.8 — 기존 구역의 기하 변경(복도 확장 등: x1·y1·x2·y2·cells·area·clean·grade·status)도 되돌리기 대상 */
+      var pzz = preZ[id].z, qzz = postZi[id];
+      if (pzz.x1 !== qzz.x1 || pzz.y1 !== qzz.y1 || pzz.x2 !== qzz.x2 || pzz.y2 !== qzz.y2 || pzz.area !== qzz.area ||
+          pzz.clean !== qzz.clean || pzz.grade !== qzz.grade || pzz.status !== qzz.status) {
+        rec.zonesChanged.push({ id: id, before: pzz });
+      }
+    }
     for (i = 0; i < post.zones.length; i++) if (!preZ[post.zones[i].id]) rec.zonesAdded.push(post.zones[i].id);
     var preI = {}, postI = {}, uid;
     for (i = 0; i < pre.instances.length; i++) preI[pre.instances[i].uid] = { inst: pre.instances[i], i: i };
@@ -107,7 +115,7 @@
     for (i = 0; i < post.jobs.length; i++) postJ[post.jobs[i].id] = 1;
     for (jid in preJ) if (!postJ[jid]) rec.jobsRemoved.push(preJ[jid]);
     for (i = 0; i < post.jobs.length; i++) if (!preJ[post.jobs[i].id]) rec.jobsAdded.push(post.jobs[i].id);
-    var changed = rec.tiles.length || rec.zonesRemoved.length || rec.zonesAdded.length || rec.instRemoved.length || rec.instAdded.length ||
+    var changed = rec.tiles.length || rec.zonesRemoved.length || rec.zonesAdded.length || rec.zonesChanged.length || rec.instRemoved.length || rec.instAdded.length ||
       rec.jobsRemoved.length || rec.jobsAdded.length || rec.dCash || rec.dCapex || rec.dRefunds;
     if (!changed) return null;
     rec.sig = m44WorldSig();
@@ -132,6 +140,17 @@
       if (!zc) continue;
       if (!zc.cells || !zc.cells.length) { zc.cells = []; for (var zy = zc.y1; zy <= zc.y2; zy++) for (var zx = zc.x1; zx <= zc.x2; zx++) zc.cells.push([zx, zy]); zc.area = zc.cells.length; }
       G.zones.splice(Math.max(0, Math.min(G.zones.length, rec.zonesRemoved[i].i)), 0, zc);
+    }
+    if (rec.zonesChanged && rec.zonesChanged.length) {
+      for (i = 0; i < rec.zonesChanged.length; i++) {
+        var chg = rec.zonesChanged[i];
+        var zcur = null;
+        for (var zj = 0; zj < G.zones.length; zj++) if (G.zones[zj].id === chg.id) { zcur = G.zones[zj]; break; }
+        if (!zcur || !chg.before) continue;
+        var bfr = m44Deep(chg.before);
+        if (!bfr) continue;
+        for (var bk in bfr) { if (Object.prototype.hasOwnProperty.call(bfr, bk)) zcur[bk] = bfr[bk]; }
+      }
     }
     for (i = 0; i < rec.instAdded.length; i++) {
       var auid = rec.instAdded[i];
@@ -300,6 +319,8 @@
     }
     if (k === 'delZone') return '🗑️ ' + ((meta && meta.name) || '구역') + (rf > 0 ? (' · +' + rf.toLocaleString() + '원 환급') : '');
     if (k === 'place') return ((meta && meta.emoji) || '🛋️') + ' ' + ((meta && meta.name) || '가구') + ' 주문! · ' + out.toLocaleString() + '원';
+    if (k === 'corridorExt') return '🚪 복도 확장 · ' + out.toLocaleString() + '원';
+    if (k === 'easyRoom') return '🛏️ 새 방 붙이기 · ' + out.toLocaleString() + '원';
     if (k === 'paint') {
       if (meta && meta.paintKind === 'wall') return '🧱 벽 세움 · ' + out.toLocaleString() + '원';
       if (meta && meta.paintKind === 'door') return '🚪 문 달았어요 · ' + out.toLocaleString() + '원';
@@ -367,7 +388,7 @@
       m44ActiveUndo = null;
       m44ApplyUndo(rec);
       m44Stat.undos++;
-      m44Last.undo = { ok: true, kind: (rec.meta || {}).kind || '', dCash: rec.dCash, dCapex: rec.dCapex, dRefunds: rec.dRefunds, tiles: rec.tiles.length, instAdded: rec.instAdded.length, instRemoved: rec.instRemoved.length, zonesAdded: rec.zonesAdded.length, zonesRemoved: rec.zonesRemoved.length };
+      m44Last.undo = { ok: true, kind: (rec.meta || {}).kind || '', dCash: rec.dCash, dCapex: rec.dCapex, dRefunds: rec.dRefunds, tiles: rec.tiles.length, instAdded: rec.instAdded.length, instRemoved: rec.instRemoved.length, zonesAdded: rec.zonesAdded.length, zonesRemoved: rec.zonesRemoved.length, zonesChanged: (rec.zonesChanged || []).length };
       try {
         if (rec.restoreSelUid && instByUid(rec.restoreSelUid)) selected = { kind: 'inst', id: rec.restoreSelUid };
         else if (selected && selected.kind === 'inst' && !instByUid(selected.id)) selected = null;
@@ -807,7 +828,8 @@
           if (!m44ActiveUndo) return null;
           var r = m44ActiveUndo;
           return { kind: (r.meta || {}).kind || '', dCash: r.dCash, dCapex: r.dCapex, dRefunds: r.dRefunds, tiles: r.tiles.length,
-            instAdded: r.instAdded.length, instRemoved: r.instRemoved.length, zonesAdded: r.zonesAdded.length, zonesRemoved: r.zonesRemoved.length };
+            instAdded: r.instAdded.length, instRemoved: r.instRemoved.length, zonesAdded: r.zonesAdded.length, zonesRemoved: r.zonesRemoved.length,
+            zonesChanged: (r.zonesChanged || []).length };
         },
         undoBtn: function () {
           var b = m44El('m44UndoBtn');

@@ -257,6 +257,7 @@
     }
     function m51DeliverSeconds(walkEst) { return clamp(2.2 + (walkEst || 0) * 1.4, 3, 5); }
     function m51RoleEff(role) {
+      if (role === 'chef') return 1.15;
       if (role === 'server') return 1;
       if (role === 'reception') return 0.7;
       if (role === 'cleaner') return 0.55;
@@ -424,6 +425,190 @@
     }
 
     var M51_PHASE = { WALK: 'walk', ORDER: 'order', COOK: 'cook', READY: 'ready', DELIVER: 'deliver', EAT: 'eat' };
+
+    /* ==================================================================
+     * M5.8 — orderId 상태기계 · 요리사(chef) 조리대 안쪽 상주 · 서빙 콩이(server) 분리
+     *   ORDERED → COOKING → READY → CLAIMED → SERVED → PAID / CANCELLED
+     *   · 요리사는 READY까지만 (픽업대 핸드오프) · 콩이(server)만 주문 접수 → 픽업 → 서빙
+     *   · 원자적 claim/해제 · 취소/해고/철거/저장복원 재배정 · orderId 결제 1회/원재료 1회
+     *   · 구형 저장 호환: 기존 server 직원은 요리사로 1회 승계(m58CompatMigrate) + 없으면 chef 부재 시 server가 조리 폴백
+     * ================================================================== */
+    var M58_LINES = {
+      kong: { order: '주문 접수 완료! 금방 가져올게요!', move: '뜨끈할 때 배달 중이에요~', served: '짜잔! 맛있게 드세요!' },
+      chef: { cook: '지글지글, 오늘도 맛있게!', handoff: '주문 나왔어요! 픽업 부탁해요!' }
+    };
+    var m51OrderLog = {}, m51ClaimLog = [], m51SayLog = [], m51HoldLog = [], m51OrdSeq = 0;
+    var m51SayLast = {}, m51HoldWarnAt = {}, m51PlanCache = { key: '', map: {} }, m51ReachCache = { key: '', map: null }, m51CacheG = null;
+    function m51CacheGuard() { if (m51CacheG !== G) { m51CacheG = G; m51PlanCache.key = ''; m51PlanCache.map = {}; m51ReachCache.key = ''; m51ReachCache.map = null; } }
+
+    function m51HasRole(role) {
+      var n = 0;
+      if (G && G.staff) for (var i = 0; i < G.staff.length; i++) if (G.staff[i] && G.staff[i].role === role) n++;
+      return n;
+    }
+    function m51ChefStations() {
+      var out = [];
+      if (!G || !G.instances) return out;
+      for (var i = 0; i < G.instances.length; i++) {
+        var inst = G.instances[i];
+        if (!inst || (inst.itemId !== 'RES03' && inst.itemId !== 'RES04')) continue;
+        if (inst.state !== 'ready' && inst.state !== 'in_use') continue;
+        out.push(inst);
+      }
+      out.sort(function (a, b) {
+        var sa = (a.itemId === 'RES03' ? 10 : 7), sb = (b.itemId === 'RES03' ? 10 : 7);
+        return sb - sa;
+      });
+      return out;
+    }
+    function m51FrontVec(rot) {
+      try { if (typeof m45FrontVec === 'function') return m45FrontVec(rot | 0); } catch (e) {}
+      return [[0, 1], [-1, 0], [0, -1], [1, 0]][(((rot | 0) % 4) + 4) % 4];
+    }
+    function m51ReachAt(x, y) {
+      try {
+        m51CacheGuard();
+        var key = (G.repRev || 0) + '|' + G.cols + 'x' + G.rows + '|' + G.instances.length + '|' + G.zones.length;
+        if (m51ReachCache.key !== key) {
+          m51ReachCache.key = key;
+          try { m51ReachCache.map = computeReach(null); } catch (e0) { m51ReachCache.map = null; }
+        }
+        if (!inBounds(x, y)) return false;
+        if (!m51ReachCache.map) return !!walkableNear(x, y, null);
+        return !!m51ReachCache.map[y * G.cols + x];
+      } catch (e) { return false; }
+    }
+    /* 조리대 계획: 안쪽 작업 셀(또는 벽 밀착 가상 슬롯) + 바깥 픽업 셀 — 4방향 회전 변환 · 보행/BFS 사전 검증 */
+    function m51StationPlan(inst) {
+      var out = { uid: inst ? inst.uid : null, itemId: inst ? inst.itemId : null, rot: inst ? (inst.rot | 0) : 0,
+        ok: false, insideMode: 'none', insideCell: null, insideOk: false, pickupCell: null, pickupOk: false, wx: 0, wz: 0, cx: 0, cz: 0, front: [0, 1] };
+      try {
+        if (!inst) return out;
+        var cells = instCells(inst);
+        if (!cells || !cells.length) return out;
+        var f = m51FrontVec(inst.rot | 0);
+        out.front = [f[0], f[1]];
+        var cx = 0, cz = 0, i;
+        for (i = 0; i < cells.length; i++) { cx += cells[i][0] + 0.5; cz += cells[i][1] + 0.5; }
+        cx /= cells.length; cz /= cells.length;
+        out.cx = cx; out.cz = cz;
+        /* 안쪽 작업 셀 후보: 조리대 셀에서 뒤(-f) 방향, 중앙에 가까운 순 */
+        var ins = [];
+        for (i = 0; i < cells.length; i++) {
+          var bx = cells[i][0] - f[0], by = cells[i][1] - f[1];
+          ins.push([bx, by, Math.abs(bx + 0.5 - cx) + Math.abs(by + 0.5 - cz)]);
+        }
+        ins.sort(function (a, b) { return a[2] - b[2]; });
+        for (i = 0; i < ins.length; i++) {
+          if (canWalk(ins[i][0], ins[i][1], null) && m51ReachAt(ins[i][0], ins[i][1])) {
+            out.insideMode = 'cell'; out.insideCell = [ins[i][0], ins[i][1]]; out.insideOk = true;
+            break;
+          }
+        }
+        if (out.insideMode !== 'cell') {
+          out.insideMode = 'vslot';
+          out.wx = cx - f[0] * 0.50; out.wz = cz - f[1] * 0.50;
+          out.insideOk = true;   /* 벽 밀착형: 벽과 조리대 상판 사이 가상 슬롯 (M5.4 프런트와 같은 원리) */
+        } else {
+          out.wx = out.insideCell[0] + 0.5; out.wz = out.insideCell[1] + 0.5;
+        }
+        /* 바깥 픽업 셀: 앞(+f) 방향 보행 가능·BFS 도달 셀. 없으면 가장 가까운 인접 보행 셀 */
+        var pk = [];
+        for (i = 0; i < cells.length; i++) {
+          var fx = cells[i][0] + f[0], fy = cells[i][1] + f[1];
+          pk.push([fx, fy, Math.abs(fx + 0.5 - cx) + Math.abs(fy + 0.5 - cz)]);
+        }
+        pk.sort(function (a, b) { return a[2] - b[2]; });
+        var okCell = null;
+        for (i = 0; i < pk.length; i++) { if (canWalk(pk[i][0], pk[i][1], null) && m51ReachAt(pk[i][0], pk[i][1])) { okCell = [pk[i][0], pk[i][1]]; break; } }
+        if (!okCell) {
+          var acc = instAccess(inst), bestD = 99;
+          for (i = 0; i < acc.length; i++) {
+            if (!canWalk(acc[i][0], acc[i][1], null) || !m51ReachAt(acc[i][0], acc[i][1])) continue;
+            var dd = Math.abs(acc[i][0] + 0.5 - cx) + Math.abs(acc[i][1] + 0.5 - cz);
+            if (dd < bestD) { bestD = dd; okCell = [acc[i][0], acc[i][1]]; }
+          }
+        }
+        if (okCell) { out.pickupCell = okCell; out.pickupOk = true; }
+        out.ok = out.insideOk && out.pickupOk;
+      } catch (e) {}
+      return out;
+    }
+    function m51StationPlanCached(inst) {
+      if (!inst) return null;
+      m51CacheGuard();
+      var key = (G.repRev || 0) + '|' + G.instances.length + '|' + G.zones.length + '|' + inst.uid + ':' + inst.x + ',' + inst.y + ',' + (inst.rot | 0);
+      if (m51PlanCache.key !== key) { m51PlanCache.key = key; m51PlanCache.map = {}; }
+      var p = m51PlanCache.map[inst.uid];
+      if (!p) p = m51PlanCache.map[inst.uid] = m51StationPlan(inst);
+      return p;
+    }
+    function m51OrderRec(o, g) {
+      var id = o.orderId || (o.orderId = g.id + '#' + o.orders);
+      if (!m51OrderLog[id]) {
+        m51OrderLog[id] = { orderId: id, gid: g.id, dishId: null, state: '', states: [], claims: 0, payments: 0, stockDeduct: 0, createdAt: G ? G.gameTime : 0 };
+      }
+      return m51OrderLog[id];
+    }
+    function m51PushState(o, g, st) {
+      if (o.state === st) return;
+      o.state = st;
+      var r = m51OrderRec(o, g);
+      r.state = st;
+      if (r.states[r.states.length - 1] !== st) r.states.push(st);
+      if (o.dishId && !r.dishId) r.dishId = o.dishId;
+    }
+    function m51ClaimPush(o, g, action, jobKind, staffId) {
+      m51ClaimLog.push({ at: Math.round(G.gameTime * 100) / 100, orderId: o.orderId, gid: g ? g.id : null, action: action, jobKind: jobKind, staffId: staffId || null });
+      if (m51ClaimLog.length > 120) m51ClaimLog.shift();
+    }
+    /* 원자적 claim/해제: 작업의 assignedStaffId 변화만 신뢰한다 (해고·취소 시 자동 해제) */
+    function m51SyncClaim(o, g, job, kind) {
+      var asg = (job && job.assignedStaffId) ? job.assignedStaffId : null;
+      if (asg) {
+        if (!o.claim || o.claim.jobId !== job.id || o.claim.staffId !== asg) {
+          if (o.claim) m51ClaimPush(o, g, 'release', o.claim.jobKind, o.claim.staffId);
+          o.claim = { jobId: job.id, jobKind: kind, staffId: asg, orderId: o.orderId, at: G.gameTime };
+          m51ClaimPush(o, g, 'claim', kind, asg);
+          var rec = m51OrderRec(o, g); rec.claims++;
+          if (kind === 'take') o.serverId = o.serverId || asg;
+        }
+      } else if (o.claim && o.claim.jobId === job.id) {
+        m51ClaimPush(o, g, 'release', o.claim.jobKind, o.claim.staffId);
+        o.claim = null;
+      }
+    }
+    function m51Say(who, kind, x, z) {
+      var lines = M58_LINES[who]; if (!lines || !lines[kind]) return false;
+      var text = lines[kind];
+      var gm = (G && G.gameTime) ? G.gameTime : 0;
+      /* 진행 중인 다른 말풍선(손님 반응 등)은 덮지 않음 */
+      if (m51Quote && m51Ms() < m51Quote.until && m51Quote.who !== 'kong' && m51Quote.who !== 'chef') return false;
+      var last = m51SayLast[who];
+      if (last && last.text === text && (gm - last.at) < 9) return false;   /* 같은 줄 연속 출력 방지 */
+      var key = who + ':' + kind + '_at';
+      if (m51SayLast[key] !== undefined && (gm - m51SayLast[key]) < 2.5) return false;
+      m51SayLast[who] = { text: text, at: gm };
+      m51SayLast[key] = gm;
+      m51Quote = { kind: 'm58', who: (who === 'kong' ? 'kong' : 'chef'), speaker: who, lineKind: kind, text: text, x: x, z: z, until: m51Ms() + 2600 };
+      m51SayLog.push({ at: Math.round(gm * 100) / 100, who: who, kind: kind, text: text });
+      if (m51SayLog.length > 80) m51SayLog.shift();
+      return true;
+    }
+    /* 서버/요리사 부재 → 안내 경고 + 주문 유예 (waitT 동결) */
+    function m51Hold(o, g, reason, msg, bubble) {
+      if (o.hold !== reason) {
+        o.hold = reason;
+        m51HoldLog.push({ at: Math.round(G.gameTime * 100) / 100, gid: g.id, orderId: o.orderId, reason: reason });
+        if (m51HoldLog.length > 60) m51HoldLog.shift();
+      }
+      var k = reason;
+      if (m51HoldWarnAt[k] === undefined || (G.gameTime - m51HoldWarnAt[k]) > 8) {
+        m51HoldWarnAt[k] = G.gameTime;
+        try { showToast(msg); } catch (e) {}
+      }
+      if ((g.bubbleT || 0) <= 0) { g.bubble = bubble || msg; g.bubbleT = 2.2; }
+    }
     var m51Debug = { serves: 0, cancels: 0, extras: 0, lastServe: null, lastCancel: null, lastExtra: null, lastQuote: null, lastBudget: null };
 
     function m51TableCap(inst) {
@@ -442,7 +627,15 @@
         var j = G.jobs[ji];
         if (!j || j.guestId !== g.id) continue;
         if (j.kind !== 'serve') continue;
-        if (!j.m51) continue;    // M5.1 이 만든 주방/배달 작업만 정리
+        var isM51 = !!j.m51;
+        if (!isM51) {
+          /* 저장 복원 등으로 m51 표시가 사라진 주방/배달 작업도 정리 (target 이 레스토랑 설비인 경우) */
+          try {
+            var it = instByUid(j.targetUid);
+            if (it && (m51TableAt(it) || m51CookStationAt(it))) isM51 = true;
+          } catch (e0) {}
+        }
+        if (!isM51) continue;
         var w = j.assignedStaffId ? staffById(j.assignedStaffId) : null;
         if (w) { w.jobId = null; w.state = 'idle'; w.path = []; w.bubble = ''; w.bubbleT = 0; }
         G.jobs.splice(ji, 1); n++;
@@ -514,8 +707,12 @@
         dishId: null, dishStar: 0, substitute: false, quality: null,
         cookJobId: null, cookStationUid: null, cookTuned: false, chefId: null, cookSeconds: null,
         deliverJobId: null, deliverTuned: false, serverId: null, deliverSeconds: null,
-        eatT: 0, eatMax: 0, servedAt: 0
+        eatT: 0, eatMax: 0, servedAt: 0,
+        orderId: g.id + '#' + (phase === M51_PHASE.ORDER || phase === M51_PHASE.WALK ? 1 : 1),
+        state: '', hold: null, claim: null, orderJobId: null, pickupJobId: null, carriedBy: null, paidOrderId: null
       };
+      if (phase !== M51_PHASE.WALK && phase !== M51_PHASE.ORDER) { o.phase = M51_PHASE.ORDER; }
+      if (o.phase === M51_PHASE.ORDER) { try { g.m51 = o; m51PushState(o, g, 'ORDERED'); } catch (eS0) {} }
       g.state = 'm51';
       g.timer = 0; g.timerMax = 0; g.path = g.path || [];
       g.m51 = o;
@@ -571,6 +768,7 @@
       var sec = m51CookSeconds(cs);
       var eff = m51RoleEff(s.role);
       o.cookSeconds = sec;
+      o.chefRole = s.role;
       j.totalTicks = Math.max(1, sec / eff);
       j.progress = 0;
     }
@@ -596,55 +794,44 @@
       j.totalTicks = Math.max(0.5, (target - est) / eff);
       j.progress = 0;
     }
-    // 다른 직군도 만능 멀티 포지션으로 주방/서빙 작업 가능 (효율 차등)
-    function m51MultiAssign() {
-      if (!G || !G.jobs) return;
-      var idleServer = 0, hasServer = 0;
-      for (var si = 0; si < G.staff.length; si++) {
-        if (G.staff[si].role === 'server') { hasServer++; if (!G.staff[si].jobId) idleServer++; }
-      }
-      for (var i = 0; i < G.jobs.length; i++) {
-        var j = G.jobs[i];
-        if (!j || !j.m51 || j.state !== 'queued' || j.assignedStaffId) continue;
-        // 요리사(server) 직원이 놀고 있으면 기본 배정에 맡긴다 (같은 틱에 바로 끼어들지 않음)
-        if (idleServer > 0) continue;
-        var picked = null, pickedPath = null;
-        for (var k = 0; k < G.staff.length; k++) {
-          var s = G.staff[k];
-          if (s.jobId) continue;
-          if (s.role === 'server') continue;   // server 직군은 기본 배정이 우선 처리
-          var res = jobApproach(j, s);
-          if (res) { picked = s; pickedPath = res.path; break; }
-        }
-        if (!picked) continue;
-        j.assignedStaffId = picked.id; j.state = 'assigned'; j.m51multi = true;
-        picked.jobId = j.id; picked.state = 'moving'; picked.path = pickedPath;
-        if (picked.role === 'server') idleServer = Math.max(0, idleServer - 1);
-      }
-    }
+    /* M5.8 — 멀티 포지션 폐지: 요리사(chef)=조리 전담 · 콩이(server)=주문접수/픽업/서빙 전담
+       (단, 구형 저장·셰프 미고용 상태에선 조리 작업의 requiredRole 을 'server' 로 두어 폴백 조리) */
+    function m51MultiAssign() { /* no-op (M5.8) */ }
     function m51ServeNow(g, o) {
       var dish = m51DishById(o.dishId);
       if (!dish) { m51Finish(g); return; }
+      var rec = m51OrderRec(o, g);
+      if (!o.paidOrderId) o.paidOrderId = g.id + '#' + o.orders;
       var q = o.substitute ? 'normal' : m51Quality(o.chefId ? m51CookStat(staffById(o.chefId)) : 0, dish.min);
       o.quality = q;
       var z = o.zoneId ? zoneById(o.zoneId) : null;
       var fee = m51DishRevenue(dish, q, z);
-      g.svcPaid = true;
-      try { addRevenue('restaurant', fee); } catch (e) { G.cash += fee; G.daily.rev.restaurant = (G.daily.rev.restaurant || 0) + fee; }
-      g.paid += fee;
-      if (g.svcOk.indexOf('restaurant') === -1) g.svcOk.push('restaurant');
-      G.stats.restaurantServed = (G.stats.restaurantServed || 0) + 1;
+      /* orderId 기준 결제 1회 보장 (중복 호출/중복 완료에도 2중 결제 0) */
+      if (o.paidOrderId === rec.orderId && rec.payments < 1) {
+        rec.payments++;
+        m51Debug.payments = (m51Debug.payments || 0) + 1;
+        g.svcPaid = true;
+        try { addRevenue('restaurant', fee); } catch (e) { G.cash += fee; G.daily.rev.restaurant = (G.daily.rev.restaurant || 0) + fee; }
+        g.paid += fee;
+        if (g.svcOk.indexOf('restaurant') === -1) g.svcOk.push('restaurant');
+        G.stats.restaurantServed = (G.stats.restaurantServed || 0) + 1;
+        m51RecordWeek(dish, fee);
+        try { addFloat((g.x + 0.5) * TILE, g.y * TILE, '+' + fee + '원', '#2f9e7f'); } catch (e2) {}
+      }
       var bonusSat = q === 'super' ? 12 : q === 'tasty' ? 8 : 5;
       g.satisfaction = Math.min(100, g.satisfaction + bonusSat);
       var eatSec = m51EatSeconds(q);
+      m51PushState(o, g, 'SERVED');
+      m51PushState(o, g, 'PAID');
       o.phase = M51_PHASE.EAT; o.eatMax = eatSec; o.eatT = eatSec; o.servedAt = G.gameTime;
+      o.claim = null; o.carriedBy = null;
       g.state = 'using'; g.serviceType = 'restaurant'; g.timer = eatSec; g.timerMax = eatSec;
       g.bubble = q === 'super' ? '😋 진짜 맛있어요!' : q === 'tasty' ? '😋 맛있어요!' : '🙂 잘 먹을게요!';
       g.bubbleT = 2;
-      try { addFloat((g.x + 0.5) * TILE, g.y * TILE, '+' + fee + '원', '#2f9e7f'); } catch (e2) {}
       try { if (typeof AudioFX !== 'undefined') AudioFX.play('ding'); } catch (e3) {}
-      m51RecordWeek(dish, fee);
-      m51Debug.serves++; m51Debug.lastServe = { at: G.gameTime, gid: g.id, dishId: dish.id, dishName: dish.name, star: dish.star, dishStar: dish.star, quality: q, fee: fee, substitute: !!o.substitute, orders: o.orders };
+      try { if (o.serverId && window.__HA_M58__ && window.__HA_M58__.kongEvent) window.__HA_M58__.kongEvent(o.serverId, 'serve'); } catch (e4) {}
+      m51Say('kong', 'served', g.x, g.y);
+      m51Debug.serves++; m51Debug.lastServe = { at: G.gameTime, gid: g.id, orderId: o.orderId, dishId: dish.id, dishName: dish.name, star: dish.star, dishStar: dish.star, quality: q, fee: fee, substitute: !!o.substitute, orders: o.orders };
     }
     function m51Finish(g) {
       var o = g.m51;
@@ -654,6 +841,11 @@
       try { guestAfterService(g); } catch (e1) { try { startExit(g); } catch (e2) {} }
     }
     function m51Cancel(g, o) {
+      if (o) {
+        try { m51PushState(o, g, 'CANCELLED'); } catch (eSC) {}
+        if (o.claim) { try { m51ClaimPush(o, g, 'release', o.claim.jobKind, o.claim.staffId); } catch (eCL) {} o.claim = null; }
+        o.carriedBy = null; o.hold = null;
+      }
       g.satisfaction = Math.max(0, g.satisfaction - 15);
       var fame = m51FameDelta(-1);
       m51TryQuote('fail', g);
@@ -677,6 +869,9 @@
           o.cookJobId = null; o.cookStationUid = null; o.cookTuned = false; o.chefId = null; o.cookSeconds = null;
           o.deliverJobId = null; o.deliverTuned = false; o.serverId = null; o.deliverSeconds = null;
           o.eatT = 0; o.eatMax = 0; o.orderStartAt = G.gameTime;
+          o.orderId = g.id + '#' + o.orders; o.state = ''; o.hold = null; o.claim = null;
+          o.orderJobId = null; o.pickupJobId = null; o.carriedBy = null; o.paidOrderId = null;
+          m51PushState(o, g, 'ORDERED');
           g.state = 'm51'; g.timer = 0; g.timerMax = 0;
           g.bubble = '🍽️ 이 맛, 한 번 더요!'; g.bubbleT = 2.4;
           m51TryQuote('extra', g);
@@ -687,6 +882,72 @@
       m51Finish(g);
     }
 
+    function m51ChefTick(dt) {
+      if (!G || !G.staff || !G.staff.length) return;
+      var i;
+      for (i = 0; i < G.staff.length; i++) {
+        var sq = G.staff[i];
+        if (sq && sq.role !== 'chef' && sq.m58Chef) sq.m58Chef = null;
+        if (sq && sq.role !== 'server' && sq.m58carry) sq.m58carry = false;
+      }
+      var chefs = [];
+      for (i = 0; i < G.staff.length; i++) if (G.staff[i] && G.staff[i].role === 'chef') chefs.push(G.staff[i]);
+      if (!chefs.length) return;
+      var stns = m51ChefStations();
+      for (i = 0; i < chefs.length; i++) {
+        var s = chefs[i];
+        var stnUid = null;
+        if (s.jobId) {
+          var j = jobById(s.jobId);
+          if (j && j.m51 === 'cook') stnUid = j.targetUid;
+        }
+        if (!stnUid && stns.length) {
+          var used = {};
+          for (var q = 0; q < chefs.length; q++) {
+            if (q === i) continue;
+            if (chefs[q].m58Chef && chefs[q].m58Chef.stationUid) used[chefs[q].m58Chef.stationUid] = 1;
+          }
+          var pickS = null;
+          for (var k = 0; k < stns.length; k++) { if (!used[stns[k].uid]) { pickS = stns[k]; break; } }
+          if (!pickS) pickS = stns[0];
+          if (pickS) stnUid = pickS.uid;
+        }
+        if (!stnUid) { s.m58Chef = null; continue; }
+        var inst = instByUid(stnUid);
+        if (!inst) { s.m58Chef = null; continue; }
+        var pl = m51StationPlanCached(inst);
+        if (!pl) { s.m58Chef = null; continue; }
+        var f = m51FrontVec(inst.rot || 0);
+        s.m58Chef = { stationUid: stnUid, wx: pl.wx, wz: pl.wz, vslot: pl.insideMode !== 'cell', insideCell: pl.insideCell || null };
+        s.facing = { x: f[0], y: f[1] };
+        /* 안쪽 셀이 실제 보행 칸(오픈 주방)이면 그 칸으로 걸어가 상주. 벽 밀착이면 가상 슬롯 상주(이동 없음) */
+        if (pl.insideMode === 'cell' && pl.insideCell && !s.jobId) {
+          var tx = pl.insideCell[0], ty = pl.insideCell[1];
+          var nearC = Math.abs(s.x - tx) <= 0.5 && Math.abs(s.y - ty) <= 0.5;
+          if (!nearC) {
+            if (!s.path || !s.path.length) {
+              var st0 = walkableNear(Math.round(s.x), Math.round(s.y), null);
+              var p0 = st0 ? bfsPath(st0.x, st0.y, tx, ty, null) : null;
+              if (p0 && p0.length) s.path = p0;
+              else if (p0 && p0.length === 0) { s.x = tx; s.y = ty; s.path = []; }
+            }
+            if (s.path && s.path.length) moveEntity(s, dt, 2.7);
+            if (Math.abs(s.x - tx) <= 0.12 && Math.abs(s.y - ty) <= 0.12) { s.x = tx; s.y = ty; s.path = []; }
+          } else if (s.path && s.path.length) { s.path = []; }
+        }
+      }
+    }
+    function m51SyncKongCarry() {
+      if (!G || !G.staff) return;
+      for (var i = 0; i < G.staff.length; i++) { var s = G.staff[i]; if (s && s.role === 'server' && s.m58carry) s.m58carry = false; }
+      for (var gi = 0; gi < G.guests.length; gi++) {
+        var o = G.guests[gi] && G.guests[gi].m51; if (!o) continue;
+        if (o.phase !== M51_PHASE.DELIVER) continue;
+        var sid = o.serverId || o.carriedBy || null;
+        if (sid) { var st = staffById(sid); if (st && st.role === 'server') st.m58carry = true; }
+      }
+    }
+
     function m51Tick(dt) {
       if (!G || !G.guests) return;
       m51EnsureWeek();
@@ -695,83 +956,226 @@
       for (i = 0; i < G.guests.length; i++) {
         g = G.guests[i]; o = g.m51;
         if (!o) continue;
+        if (!o.orderId) o.orderId = g.id + '#' + o.orders;
         if (o.phase === M51_PHASE.WALK) {
           var arrived = moveEntity(g, dt, 2.3);
           if (arrived) {
-            o.phase = M51_PHASE.ORDER; o.waitT = 0; o.orderStartAt = G.gameTime;
+            o.phase = M51_PHASE.ORDER; o.waitT = 0; o.orderStartAt = G.gameTime; o.hold = null;
             g.path = []; g.state = 'm51';
             g.bubble = '🍽️ 주문할게요!'; g.bubbleT = 2;
+            m51PushState(o, g, 'ORDERED');
           }
           continue;
         }
         if (o.phase !== M51_PHASE.EAT) {
-          o.waitT += dt;
-          if (o.waitT >= 20 && !o.imp20) { o.imp20 = true; m51TryQuote('imp', g); }
-          if (o.waitT >= 25 && !o.down25) {
-            o.down25 = true;
-            g.satisfaction = Math.max(0, g.satisfaction - 5);
-            g.bubble = '⏳ 오래 기다렸어요'; g.bubbleT = 2;
+          if (!o.hold) {
+            o.waitT += dt;
+            if (o.waitT >= 20 && !o.imp20) { o.imp20 = true; m51TryQuote('imp', g); }
+            if (o.waitT >= 25 && !o.down25) {
+              o.down25 = true;
+              g.satisfaction = Math.max(0, g.satisfaction - 5);
+              g.bubble = '⏳ 오래 기다렸어요'; g.bubbleT = 2;
+            }
+            if (o.waitT > 30) { m51Cancel(g, o); continue; }
           }
-          if (o.waitT > 30) { m51Cancel(g, o); continue; }
         }
         if (o.phase === M51_PHASE.ORDER) {
-          var cur = o.cookJobId ? jobById(o.cookJobId) : null;
-          if (!cur) {
-            if (!o.dishId) {
-              var stat = m51BestCookStat();
-              var dish = m51PickDish(stat);
-              if (!dish) continue;       // 아직 요리할 요리사가 없음 → 대기(30초 후 취소)
-              var b = m51BudgetState();
-              var sub = false;
-              if (b.stock <= 0) {
-                var low = [];
-                for (var k = 0; k < M51_DISHES.length; k++) if (M51_DISHES[k].star === 1 && M51_DISHES[k].min <= stat) low.push(M51_DISHES[k]);
-                if (low.length) { dish = low[Math.floor(rng() * low.length) % low.length]; sub = true; }
-              } else {
-                b.stock -= 1; m51BudgetSave(b);
-              }
-              o.dishId = dish.id; o.dishStar = dish.star; o.substitute = sub;
-            }
-            var stn = m51PickCookStation(o.zoneId);
-            if (!stn) continue;
-            var j = enqueueJob('serve', stn.uid, o.zoneId, { guestId: g.id });
-            j.m51 = 'cook'; j.m51NoServer = false;
-            o.cookJobId = j.id; o.cookStationUid = stn.uid; o.cookTuned = false;
+          /* ORDERED — 콩이(서버)만 주문 접수 */
+          if (m51HasRole('server') < 1) {
+            m51Hold(o, g, 'no_server', '🐰 서빙 담당 콩이가 없어요 — 주문을 잠시 기다려요! [콩이 부르기]를 눌러 주세요', '🐰 콩이 없어요');
+            continue;
+          }
+          var tj = o.orderJobId ? jobById(o.orderJobId) : null;
+          if (o.orderJobId && !tj) {
+            /* 주문 접수 완료 → COOKING */
+            if (o.claim) { m51ClaimPush(o, g, 'release', o.claim.jobKind, o.claim.staffId); o.claim = null; }
+            o.orderJobId = null; o.hold = null;
             o.phase = M51_PHASE.COOK;
+            m51PushState(o, g, 'COOKING');
+            m51Say('kong', 'order', g.x, g.y);
+            continue;
           }
-        } else if (o.phase === M51_PHASE.COOK) {
-          var cj = jobById(o.cookJobId);
-          if (!cj) {
-            o.phase = M51_PHASE.READY; o.cookJobId = null;
-            g.bubble = '🧑‍🍳 조리 완료!'; g.bubbleT = 1.6;
-          } else if (cj.assignedStaffId && !o.cookTuned) {
-            var chef = staffById(cj.assignedStaffId);
-            if (chef) m51TuneCookJob(cj, chef, g);
+          if (tj) {
+            m51SyncClaim(o, g, tj, 'take');
+            o.hold = null;
+            continue;
           }
-        } else if (o.phase === M51_PHASE.READY) {
-          var djob = o.deliverJobId ? jobById(o.deliverJobId) : null;
-          if (!djob) {
-            var tbl = instByUid(o.tableUid);
-            if (!tbl) { m51Finish(g); continue; }
-            var dj = enqueueJob('serve', tbl.uid, o.zoneId, { guestId: g.id });
-            dj.m51 = 'deliver'; dj.m51NoServer = false;
-            o.deliverJobId = dj.id; o.deliverTuned = false;
+          var tbl0 = instByUid(o.tableUid);
+          if (!tbl0) { m51Finish(g); continue; }
+          var jt = enqueueJob('serve', tbl0.uid, o.zoneId, { guestId: g.id });
+          if (jt.m51) { o.orderJobId = jt.id; continue; }
+          jt.m51 = 'take'; jt.requiredRole = 'server'; jt.totalTicks = 0.45; jt.progress = 0;
+          o.orderJobId = jt.id; o.claim = null; o.hold = null;
+          continue;
+        }
+        if (o.phase === M51_PHASE.COOK) {
+          var cj = o.cookJobId ? jobById(o.cookJobId) : null;
+          if (o.cookJobId && !cj) {
+            var stnNow = o.cookStationUid ? instByUid(o.cookStationUid) : null;
+            o.cookJobId = null;
+            if (o.claim) { m51ClaimPush(o, g, 'release', o.claim.jobKind, o.claim.staffId); o.claim = null; }
+            if (!stnNow) {
+              /* 조리대 철거 → 다른 조리대로 재배정 */
+              o.cookStationUid = null; o.cookTuned = false; o.chefId = null;
+            } else {
+              /* 조리 완료 → READY (요리사는 READY까지만 · 픽업대 핸드오프) */
+              o.phase = M51_PHASE.READY;
+              o.hold = null;
+              m51PushState(o, g, 'READY');
+              g.bubble = '🧑‍🍳 조리 완료!'; g.bubbleT = 1.6;
+              var sszH = instSize(stnNow);
+              m51Say('chef', 'handoff', stnNow.x + sszH.w / 2, stnNow.y + sszH.h / 2);
+              continue;
+            }
+          }
+          if (!o.dishId) {
+            var stat = m51BestCookStat();
+            var dish = m51PickDish(stat);
+            if (!dish) { o.hold = null; continue; }   /* 요리 스탯 없음 → 대기 (30초 후 취소) */
+            var b = m51BudgetState();
+            var sub = false;
+            if (b.stock <= 0) {
+              var low = [];
+              for (var k = 0; k < M51_DISHES.length; k++) if (M51_DISHES[k].star === 1 && M51_DISHES[k].min <= stat) low.push(M51_DISHES[k]);
+              if (low.length) { dish = low[Math.floor(rng() * low.length) % low.length]; sub = true; }
+            } else { b.stock -= 1; m51BudgetSave(b); }
+            o.dishId = dish.id; o.dishStar = dish.star; o.substitute = sub;
+            var rec0 = m51OrderRec(o, g); rec0.dishId = dish.id; rec0.stockDeduct++;
+            m51Debug.stockDeducts = (m51Debug.stockDeducts || 0) + 1;
+          }
+          if (!o.cookJobId) {
+            var useChef = m51HasRole('chef') > 0 && m51ChefStations().length > 0;
+            if (!useChef && m51HasRole('server') < 1) {
+              m51Hold(o, g, 'no_chef', '🧑‍🍳 요리사가 없어요 — 주문을 잠시 기다려요! [요리사 고용]을 눌러 주세요', '🧑‍🍳 요리사 없음');
+              continue;
+            }
+            var stn = null;
+            if (useChef) {
+              var cands = m51ChefStations();
+              var cz = o.zoneId ? zoneById(o.zoneId) : null;
+              for (var ci = 0; ci < cands.length; ci++) {
+                var c0 = cands[ci];
+                if (cz && (c0.x < cz.x1 || c0.x + 1 > cz.x2 + 1 || c0.y < cz.y1 || c0.y > cz.y2)) continue;
+                var pl0 = m51StationPlanCached(c0);
+                if (pl0 && pl0.pickupCell) { stn = c0; break; }
+              }
+              if (!stn) { o.hold = null; continue; }
+            } else {
+              stn = m51PickCookStation(o.zoneId);
+              if (!stn) { o.hold = null; continue; }
+            }
+            var j = enqueueJob('serve', stn.uid, o.zoneId, { guestId: g.id });
+            j.m51 = 'cook';
+            j.requiredRole = useChef ? 'chef' : 'server';
+            j.totalTicks = 6; j.progress = 0;
+            o.cookJobId = j.id; o.cookStationUid = stn.uid; o.cookTuned = false; o.chefId = null; o.claim = null;
+            o.hold = null;
+            continue;
+          }
+          if (cj) {
+            m51SyncClaim(o, g, cj, 'cook');
+            o.hold = null;
+            if (cj.assignedStaffId && !o.cookTuned) {
+              var chef = staffById(cj.assignedStaffId);
+              if (chef) {
+                m51TuneCookJob(cj, chef, g);
+                var stnPx = instByUid(o.cookStationUid);
+                if (stnPx) { var ssz = instSize(stnPx); m51Say('chef', 'cook', stnPx.x + ssz.w / 2, stnPx.y + ssz.h / 2); }
+              }
+            }
+          }
+          continue;
+        }
+        if (o.phase === M51_PHASE.READY) {
+          var pj = o.pickupJobId ? jobById(o.pickupJobId) : null;
+          if (o.pickupJobId && !pj) {
+            /* 픽업 완료 → DELIVER (콩이가 접시를 들고 이동) */
+            if (o.claim) { m51ClaimPush(o, g, 'release', o.claim.jobKind, o.claim.staffId); o.claim = null; }
+            o.pickupJobId = null;
+            o.deliverJobId = null; o.deliverTuned = false;
             o.phase = M51_PHASE.DELIVER;
+            o.hold = null;
+            var stnK = o.cookStationUid ? instByUid(o.cookStationUid) : null;
+            m51Say('kong', 'move', stnK ? stnK.x + 0.5 : g.x, stnK ? stnK.y + 0.5 : g.y);
+            try { if (o.serverId && window.__HA_M58__ && window.__HA_M58__.kongEvent) window.__HA_M58__.kongEvent(o.serverId, 'pickup'); } catch (eK0) {}
+            continue;
           }
-        } else if (o.phase === M51_PHASE.DELIVER) {
-          var dj2 = jobById(o.deliverJobId);
-          if (!dj2) {
+          if (pj) {
+            m51SyncClaim(o, g, pj, 'pickup');
+            if (pj.assignedStaffId) {
+              if (!o.carriedBy) {
+                o.carriedBy = pj.assignedStaffId; o.serverId = pj.assignedStaffId;
+                m51PushState(o, g, 'CLAIMED');
+              }
+              o.hold = null;
+            } else {
+              o.carriedBy = null;
+              if (m51HasRole('server') < 1) m51Hold(o, g, 'no_server', '🐰 서빙 담당 콩이가 없어요 — 주문을 잠시 기다려요! [콩이 부르기]를 눌러 주세요', '🐰 콩이 없어요');
+            }
+            continue;
+          }
+          if (m51HasRole('server') < 1) {
+            m51Hold(o, g, 'no_server', '🐰 서빙 담당 콩이가 없어요 — 주문을 잠시 기다려요! [콩이 부르기]를 눌러 주세요', '🐰 콩이 없어요');
+            continue;
+          }
+          var stnP2 = o.cookStationUid ? instByUid(o.cookStationUid) : null;
+          if (!stnP2) {
+            var cl2 = m51ChefStations();
+            var cz2 = o.zoneId ? zoneById(o.zoneId) : null;
+            for (var c2 = 0; c2 < cl2.length; c2++) {
+              if (cz2 && (cl2[c2].x < cz2.x1 || cl2[c2].y < cz2.y1 || cl2[c2].y > cz2.y2)) continue;
+              var pl2 = m51StationPlanCached(cl2[c2]);
+              if (pl2 && pl2.pickupCell) { stnP2 = cl2[c2]; break; }
+            }
+            if (!stnP2) stnP2 = m51PickCookStation(o.zoneId);
+            if (stnP2) o.cookStationUid = stnP2.uid;
+          }
+          if (!stnP2) { o.hold = null; continue; }
+          var jp = enqueueJob('serve', stnP2.uid, o.zoneId, { guestId: g.id });
+          if (jp.m51) { o.pickupJobId = jp.id; continue; }
+          jp.m51 = 'pickup'; jp.requiredRole = 'server'; jp.totalTicks = 0.4; jp.progress = 0;
+          o.pickupJobId = jp.id; o.claim = null; o.hold = null;
+          continue;
+        }
+        if (o.phase === M51_PHASE.DELIVER) {
+          var dj2 = o.deliverJobId ? jobById(o.deliverJobId) : null;
+          if (o.deliverJobId && !dj2) {
+            if (o.claim) { m51ClaimPush(o, g, 'release', o.claim.jobKind, o.claim.staffId); o.claim = null; }
+            o.deliverJobId = null;
             m51ServeNow(g, o);
-          } else if (dj2.assignedStaffId && !o.deliverTuned) {
-            var srv = staffById(dj2.assignedStaffId);
-            if (srv) m51TuneDeliverJob(dj2, srv, g);
+            continue;
           }
-        } else if (o.phase === M51_PHASE.EAT) {
+          if (dj2) {
+            m51SyncClaim(o, g, dj2, 'deliver');
+            if (dj2.assignedStaffId) {
+              if (!o.serverId) o.serverId = dj2.assignedStaffId;
+              if (!o.deliverTuned) {
+                var srv = staffById(dj2.assignedStaffId);
+                if (srv) m51TuneDeliverJob(dj2, srv, g);
+              }
+            }
+            o.hold = null;
+            continue;
+          }
+          var tbl2 = instByUid(o.tableUid);
+          if (!tbl2) { m51Finish(g); continue; }
+          if (m51HasRole('server') < 1) {
+            m51Hold(o, g, 'no_server', '🐰 서빙 담당 콩이가 없어요 — 주문을 잠시 기다려요! [콩이 부르기]를 눌러 주세요', '🐰 콩이 없어요');
+            continue;
+          }
+          var jd = enqueueJob('serve', tbl2.uid, o.zoneId, { guestId: g.id });
+          if (jd.m51) { o.deliverJobId = jd.id; continue; }
+          jd.m51 = 'deliver'; jd.requiredRole = 'server'; jd.totalTicks = 3; jd.progress = 0;
+          o.deliverJobId = jd.id; o.deliverTuned = false; o.claim = null; o.hold = null;
+          continue;
+        }
+        if (o.phase === M51_PHASE.EAT) {
           o.eatT -= dt; g.timer = Math.max(0, o.eatT);
           if (o.eatT <= 0) m51AfterEat(g, o);
         }
       }
-      m51MultiAssign();
+      try { m51ChefTick(dt); } catch (eCT) {}
+      try { m51SyncKongCarry(); } catch (eKC) {}
     }
 
     /* base updateGuests / rollDay 래핑 */
@@ -785,6 +1189,45 @@
         };
       }
     } catch (eUG) {}
+    /* M5.8 — jobApproach 확장: 요리사(chef)=조리대 안쪽 셀/가상 슬롯 · 콩이 픽업=바깥 픽업 셀 */
+    try {
+      if (typeof jobApproach === 'function') {
+        var __m51JobApproach0 = jobApproach;
+        jobApproach = function (job, staff) {
+          try {
+            if (job && job.m51 && staff) {
+              if (job.m51 === 'cook' && staff.role === 'chef') {
+                var stnC = instByUid(job.targetUid);
+                if (!stnC) return null;
+                var pc = m51StationPlanCached(stnC);
+                if (!pc) return null;
+                if (pc.insideMode === 'cell' && pc.insideCell) {
+                  var stC = walkableNear(Math.round(staff.x), Math.round(staff.y), null);
+                  if (!stC) return null;
+                  var pathC = bfsPath(stC.x, stC.y, pc.insideCell[0], pc.insideCell[1], null);
+                  if (pathC) return { path: pathC, stand: { x: pc.insideCell[0], y: pc.insideCell[1] } };
+                  return null;
+                }
+                /* 벽 밀착 가상 슬롯: 이미 조리대 안쪽 상주 → 이동 없이 바로 조리 시작 */
+                return { path: [], stand: null };
+              }
+              if (job.m51 === 'pickup') {
+                var stnP = instByUid(job.targetUid);
+                if (!stnP) return null;
+                var pp = m51StationPlanCached(stnP);
+                if (!pp || !pp.pickupCell) return null;
+                var stP = walkableNear(Math.round(staff.x), Math.round(staff.y), null);
+                if (!stP) return null;
+                var pathP = bfsPath(stP.x, stP.y, pp.pickupCell[0], pp.pickupCell[1], null);
+                if (!pathP) return null;
+                return { path: pathP, stand: { x: pp.pickupCell[0], y: pp.pickupCell[1] } };
+              }
+            }
+          } catch (eJA) {}
+          return __m51JobApproach0.apply(this, arguments);
+        };
+      }
+    } catch (eJA0) {}
     try {
       if (typeof rollDay === 'function') {
         var __m51RollDay = rollDay;
@@ -924,12 +1367,14 @@
       var px = a.sx, py = a.sy;
       for (var i = 0; i < G.guests.length; i++) {
         var g = G.guests[i], o = g.m51; if (!o) continue;
-        // 서빙 직원이 접시를 들고 식탁으로 배달 중
+        // 서빙 직원이 접시를 들고 식탁으로 배달 중 (M5.8: server 역할=콩이 트레이·돔으로 직접 그림 · 여기선 카운트만)
         if (o.phase === M51_PHASE.DELIVER && o.serverId === s.id && o.dishId) {
-          var img = m51DishImg(o.dishId), sz = 0.42 * ppu;
-          if (img && img.complete && img.naturalWidth) {
-            ctx.save(); ctx.translate(px + 0.3 * ppu, py - 0.56 * ppu); ctx.rotate(-0.08);
-            ctx.drawImage(img, -sz / 2, -sz / 2, sz, sz); ctx.restore();
+          if (s.role !== 'server') {
+            var img = m51DishImg(o.dishId), sz = 0.42 * ppu;
+            if (img && img.complete && img.naturalWidth) {
+              ctx.save(); ctx.translate(px + 0.3 * ppu, py - 0.56 * ppu); ctx.rotate(-0.08);
+              ctx.drawImage(img, -sz / 2, -sz / 2, sz, sz); ctx.restore();
+            }
           }
           m51Frame.carries++;
         }
@@ -974,15 +1419,16 @@
       if (now > m51Quote.until) { m51Quote = null; return; }
       var ctx = a.ctx;
       var p = a.project(m51Quote.x + 0.5, 1.55, m51Quote.z + 0.5);
-      var txt = (m51Quote.who === 'guest' ? '🗨️ ' : '🧑‍🍳 ') + m51Quote.text;
+      var wq = m51Quote.who;
+      var txt = (wq === 'guest' ? '🗨️ ' : wq === 'kong' ? '🐰 ' : '🧑‍🍳 ') + m51Quote.text;
       ctx.save();
       ctx.font = 'bold 10.5px Pretendard, sans-serif';
       var tw = ctx.measureText(txt).width + 16, th = 20;
       var x = clamp(p.x, tw / 2 + 4, a.W - tw / 2 - 4), y = clamp(p.y, 16, a.H - 40);
       var alpha = Math.min(1, (m51Quote.until - now) / 300);
       ctx.globalAlpha = Math.max(0, alpha);
-      ctx.fillStyle = m51Quote.who === 'guest' ? 'rgba(255,250,240,0.97)' : 'rgba(240,250,246,0.97)';
-      ctx.strokeStyle = m51Quote.who === 'guest' ? '#e0b678' : '#7fbfa8'; ctx.lineWidth = 1.4;
+      ctx.fillStyle = wq === 'guest' ? 'rgba(255,250,240,0.97)' : wq === 'kong' ? 'rgba(235,250,243,0.98)' : 'rgba(255,248,236,0.98)';
+      ctx.strokeStyle = wq === 'guest' ? '#e0b678' : wq === 'kong' ? '#8fd6c0' : '#e6b57a'; ctx.lineWidth = 1.4;
       ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - tw / 2, y - th / 2, tw, th, 10); else ctx.rect(x - tw / 2, y - th / 2, tw, th);
       ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#4a3528'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1415,7 +1861,7 @@
 
     /* ---------------- 11) 공개 API ---------------- */
     window.__HA_M51__ = {
-      build: 'M5.7.1',
+      build: 'M5.8',
       keys: M51_KEYS.slice(),
       dishes: function () { return M51_DISHES.map(function (d) { return { id: d.id, no: d.no, cat: d.cat, name: d.name, star: d.star, min: d.min, price: d.price, form: d.form }; }); },
       categories: function () { return M51_CATS.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; }); },
@@ -1461,20 +1907,58 @@
         if (!G || !G.guests) return out;
         for (var i = 0; i < G.guests.length; i++) {
           var g = G.guests[i], o = g.m51; if (!o) continue;
-          out.push({ gid: g.id, phase: o.phase, waitT: Math.round(o.waitT * 100) / 100, orders: o.orders, seat: o.seat, cap: o.cap,
+          out.push({ gid: g.id, orderId: o.orderId || null, gptState: o.state || null, hold: o.hold || null, claim: o.claim ? { jobId: o.claim.jobId, jobKind: o.claim.jobKind, staffId: o.claim.staffId } : null,
+            phase: o.phase, waitT: Math.round(o.waitT * 100) / 100, orders: o.orders, seat: o.seat, cap: o.cap,
             tableUid: o.tableUid, dishId: o.dishId, dishStar: o.dishStar, quality: o.quality, substitute: !!o.substitute,
-            chefId: o.chefId, serverId: o.serverId, cookSeconds: o.cookSeconds, deliverSeconds: o.deliverSeconds,
+            chefId: o.chefId, chefRole: o.chefRole || null, serverId: o.serverId, cookSeconds: o.cookSeconds, deliverSeconds: o.deliverSeconds,
             eatT: Math.round(o.eatT * 100) / 100, eatMax: o.eatMax, cookJobId: o.cookJobId, deliverJobId: o.deliverJobId,
+            orderJobId: o.orderJobId || null, pickupJobId: o.pickupJobId || null, cookStationUid: o.cookStationUid || null,
             satisfaction: g.satisfaction, state: g.state });
         }
         return out;
       },
       debug: function () { return JSON.parse(JSON.stringify(m51Debug)); },
       drawDebug: function () { return JSON.parse(JSON.stringify(m51DrawDebug)); },
+      /* M5.8 — orderId 로그 · claim 로그 · 대사 로그 · 유예 로그 · 조리대 계획 · 요리사 상주 상태 */
+      orderLog: function () { return JSON.parse(JSON.stringify(m51OrderLog)); },
+      claimLog: function () { return JSON.parse(JSON.stringify(m51ClaimLog)); },
+      sayLog: function () { return JSON.parse(JSON.stringify(m51SayLog)); },
+      holdLog: function () { return JSON.parse(JSON.stringify(m51HoldLog)); },
+      lines: function () { return JSON.parse(JSON.stringify(M58_LINES)); },
+      stationPlans: function () {
+        var out = [];
+        try {
+          for (var i = 0; i < G.instances.length; i++) {
+            var inst = G.instances[i];
+            if (inst.itemId === 'RES03' || inst.itemId === 'RES04' || inst.itemId === 'RES05') out.push(m51StationPlan(inst));
+          }
+        } catch (e0) {}
+        return JSON.parse(JSON.stringify(out));
+      },
+      chefPosts: function () {
+        var out = [];
+        try {
+          for (var i = 0; i < G.staff.length; i++) {
+            var s = G.staff[i];
+            if (s.role !== 'chef') continue;
+            var pcf = s.m58Chef || null;
+            var inst = pcf && pcf.stationUid ? instByUid(pcf.stationUid) : null;
+            out.push({ id: s.id, name: s.name, x: Math.round(s.x * 100) / 100, y: Math.round(s.y * 100) / 100, jobId: s.jobId || null,
+              post: pcf, stationItemId: inst ? inst.itemId : null, stationRot: inst ? (inst.rot | 0) : null });
+          }
+        } catch (e1) {}
+        return JSON.parse(JSON.stringify(out));
+      },
+      serverStaff: function () {
+        var out = [];
+        try { for (var i = 0; i < G.staff.length; i++) { var s = G.staff[i]; if (s.role === 'server') out.push({ id: s.id, name: s.name, nick: s.nick || '', x: Math.round(s.x * 100) / 100, y: Math.round(s.y * 100) / 100, jobId: s.jobId || null, carry: !!s.m58carry }); } } catch (e2) {}
+        return out;
+      },
       resetAll: function () {
         for (var i = 0; i < M51_KEYS.length; i++) { try { localStorage.removeItem(M51_KEYS[i]); } catch (e) {} }
         m51Fx = []; m51Quote = null; m51QuoteCdUntil = 0; m51QuoteLog = [];
-        m51Debug = { serves: 0, cancels: 0, extras: 0, lastServe: null, lastCancel: null, lastExtra: null, lastQuote: null, lastBudget: null };
+        m51Debug = { serves: 0, cancels: 0, extras: 0, lastServe: null, lastCancel: null, lastExtra: null, lastQuote: null, lastBudget: null, stockDeducts: 0, payments: 0 };
+        m51OrderLog = {}; m51ClaimLog = []; m51SayLog = []; m51HoldLog = []; m51SayLast = {}; m51HoldWarnAt = {};
         m51LastImpact = null; m51LastBurst = null; m51UiStats = { dashOpens: 0, menuOpens: 0 };
         if (m51Show.active) m51EndShowcase();
         return true;

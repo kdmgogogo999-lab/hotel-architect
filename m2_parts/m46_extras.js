@@ -488,14 +488,29 @@
       var st = m46State();
       if (st.serverGift) return;
       st.serverGift = true;
-      if (staffCount('server') >= 1) { m46Save(); return; }
-      var cost = hireCost('server');
-      if (G.cash < cost) { showToast('🍽️ 식당 완성! 서버 직원은 직원 탭에서 채용해요'); m46Save(); return; }
-      var s = hireStaff('server');
-      if (s) {
-        try { if (typeof m34EnsureStaff === 'function') m34EnsureStaff(s); } catch (e1) {}
-        showToast('🍽️ 식당 완성! 서버 직원 「' + s.name + '」도 함께 합류했어요 · ' + cost.toLocaleString() + '원');
+      /* M5.8 — 레스토랑 세트 기본 포함: 서빙 전담 「콩이」(server) 1명 + 조리 전담 요리사(chef) 1명 */
+      var joined = [];
+      var st0 = walkableNear(G.entry.x, G.entry.y, null) || { x: G.entry.x, y: G.entry.y };
+      if (staffCount('server') < 1) {
+        var s = (typeof createStaff === 'function') ? createStaff('server', { skill: 3, silent: true }) : null;
+        if (s) {
+          s.nick = '콩이'; s.name = '콩이';
+          try { s.x = st0.x; s.y = st0.y; } catch (e0) {}
+          G.hireCounts['server'] = (G.hireCounts['server'] || 0) + 1;
+          try { if (typeof m34EnsureStaff === 'function') m34EnsureStaff(s); } catch (e1) {}
+          joined.push('🐰 콩이');
+        }
       }
+      if (staffCount('chef') < 1) {
+        var c = (typeof createStaff === 'function') ? createStaff('chef', { skill: 3, silent: true }) : null;
+        if (c) {
+          try { c.x = st0.x; c.y = st0.y; } catch (e2) {}
+          G.hireCounts['chef'] = (G.hireCounts['chef'] || 0) + 1;
+          try { if (typeof m34EnsureStaff === 'function') m34EnsureStaff(c); } catch (e3) {}
+          joined.push('🧑‍🍳 ' + c.name);
+        }
+      }
+      if (joined.length) showToast('🍽️ 레스토랑 완성! ' + joined.join(' · ') + ' 가 함께 합류했어요');
       m46Save();
     } catch (e) {}
   }
@@ -1326,7 +1341,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M5.7.1',
+      build: 'M5.8',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1428,6 +1443,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M5.7.1';
+      window.__HA_M46__.copyVersion = 'M5.8';
     }
   } catch (eEx47) {}

@@ -847,14 +847,16 @@
   const M34_STAT_KEYS = ['cook', 'kind', 'clean', 'repair', 'manage'];
   const M34_STAT_LABEL = { cook: '요리', kind: '친절', clean: '청소', repair: '수리', manage: '경영' };
   const M34_STAT_EMOJI = { cook: '🍳', kind: '😊', clean: '🧹', repair: '🔧', manage: '📊' };
-  const M34_ROLE_LABEL = { reception: '프런트', cleaner: '청소', builder: '인부', repair: '수리공', server: '요리사' };
-  const M34_ROLE_PRIMARY = { reception: 'kind', cleaner: 'clean', builder: 'repair', repair: 'repair', server: 'cook' };
+  /* M5.8 — 요리사(chef) 분리 · server = 서빙 전담 콩이 */
+  const M34_ROLE_LABEL = { reception: '프런트', cleaner: '청소', builder: '인부', repair: '수리공', server: '콩이', chef: '요리사' };
+  const M34_ROLE_PRIMARY = { reception: 'kind', cleaner: 'clean', builder: 'repair', repair: 'repair', server: 'kind', chef: 'cook' };
   const M34_ROLE_STAT_BASE = {
     reception: { cook: 18, kind: 56, clean: 22, repair: 14, manage: 34 },
     cleaner:   { cook: 10, kind: 26, clean: 60, repair: 16, manage: 12 },
     builder:   { cook: 8,  kind: 20, clean: 26, repair: 48, manage: 16 },
     repair:    { cook: 8,  kind: 16, clean: 16, repair: 62, manage: 18 },
-    server:    { cook: 46, kind: 48, clean: 22, repair: 10, manage: 22 }
+    server:    { cook: 40, kind: 52, clean: 22, repair: 10, manage: 20 },
+    chef:      { cook: 58, kind: 30, clean: 24, repair: 8,  manage: 18 }
   };
   function m34EnsureStaff(s) {
     if (!s) return s;
