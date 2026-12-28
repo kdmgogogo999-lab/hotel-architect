@@ -149,21 +149,21 @@
    {
     "kind": "clean",
     "fid": 1,
-    "zid": "z_63"
+    "zid": "z_60"
    },
    {
     "kind": "clean",
     "fid": 3,
-    "zid": "z_67"
+    "zid": "z_64"
    }
   ],
   "z1": {
-   "id": "z_63",
+   "id": "z_60",
    "fid": 1,
    "status": "valid"
   },
   "z3": {
-   "id": "z_67",
+   "id": "z_64",
    "fid": 3,
    "status": "valid"
   },
@@ -278,7 +278,7 @@
     "zy": 1
    },
    "zone": {
-    "id": "z_37",
+    "id": "z_34",
     "fid": 4,
     "status": "valid",
     "res": [],
@@ -286,7 +286,7 @@
    },
    "rate": 168,
    "bed": {
-    "uid": "i_39",
+    "uid": "i_36",
     "fid": 4,
     "x": 4,
     "y": 1
@@ -309,7 +309,7 @@
     "exited": true
    },
    "rate5": 168,
-   "rev0": 150,
+   "rev0": 0,
    "rev1": 0,
    "cleanStaffFloors": [
     "0",
@@ -320,13 +320,13 @@
    ],
    "stats": {
     "unlocks": 4,
-    "switches": 23,
+    "switches": 19,
     "stairRides": 10,
     "elevRides": 10,
     "elevTrips": 13,
     "swapsUndone": 0,
     "autoCleanAll": 0,
-    "openingFrozen": 19,
+    "openingFrozen": 25,
     "undoCalls": 0,
     "crossPaths": 41,
     "premiumCharged": 0,
@@ -336,14 +336,14 @@
      "rate": 168,
      "bonus": 0.12,
      "extra": 18,
-     "at": 67.24999999999832
+     "at": 67.19999999999833
     },
-    "lastNewAt": 1798488079200,
+    "lastNewAt": 1798494130519,
     "railClicks": 5,
     "lastElevTrip": {
      "from": 3,
      "to": 4,
-     "at": 124.34999999999508
+     "at": 128.69999999999501
     }
    }
   },
@@ -409,7 +409,7 @@
      "inRoom@4",
      "toRoom@1"
     ],
-    "cash": 168643.32,
+    "cash": 168341.32,
     "rev": 336
    }
   },
@@ -418,21 +418,21 @@
     {
      "kind": "clean",
      "fid": 1,
-     "zid": "z_63"
+     "zid": "z_60"
     },
     {
      "kind": "clean",
      "fid": 3,
-     "zid": "z_67"
+     "zid": "z_64"
     }
    ],
    "z1": {
-    "id": "z_63",
+    "id": "z_60",
     "fid": 1,
     "status": "valid"
    },
    "z3": {
-    "id": "z_67",
+    "id": "z_64",
     "fid": 3,
     "status": "valid"
    },
@@ -456,11 +456,11 @@
   },
   "reload": {
    "ready": true,
-   "cash": 168441,
+   "cash": 168139,
    "day": 2,
    "active": 0,
    "room5": {
-    "id": "z_37",
+    "id": "z_34",
     "fid": 4,
     "status": "valid",
     "rate": 168,
@@ -634,7 +634,7 @@
   ],
   "after": {
    "vis": false,
-   "gt": 0.3,
+   "gt": 0.39999999999999997,
    "meta": {
     "opening3Done": true,
     "firstGuest": "하늘"

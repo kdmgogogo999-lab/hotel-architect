@@ -1,0 +1,396 @@
+{
+ "build": "M6.2.1",
+ "title": "M6.2.1 Round 8 P1 4건(허니팁·구세이브 초기화·교체 보안·진짜 연속) + P2 핵심 QA",
+ "S1_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "m62_part_in_html": true,
+  "m62_no_external": true,
+  "m62_p1_features": true,
+  "m62_item_fullscan": true,
+  "m62_api": true,
+  "notes_exists": true,
+  "roadmap_m621": true,
+  "readme_m621": true,
+  "readme_clean": true,
+  "qa_exists": true,
+  "qa_relative_path": true
+ },
+ "S2_honey_tip": {
+  "natCheckin": 1,
+  "honCheckin": 1.15,
+  "natServe": 3,
+  "honServe": 3.45,
+  "natClean": 1,
+  "honClean": 1.15,
+  "natServeFever": 6,
+  "honServeFever": 6.9,
+  "natCleanFever": 2,
+  "honCleanFever": 2.3,
+  "regNat": {
+   "guestId": "g_reg_nat",
+   "kindId": 0,
+   "base": 1,
+   "actualTip": 1,
+   "bonus": 0.25,
+   "pct": 0.25,
+   "honeyMult": 1,
+   "feverMult": 1,
+   "day": 1,
+   "at": 0.39999999999999997
+  },
+  "regHon": {
+   "guestId": "g_reg_hon",
+   "kindId": 0,
+   "base": 1,
+   "actualTip": 1.15,
+   "bonus": 0.29,
+   "pct": 0.25,
+   "honeyMult": 1.15,
+   "feverMult": 1,
+   "day": 1,
+   "at": 0.39999999999999997
+  },
+  "regNatFever": {
+   "guestId": "g_reg_nat2",
+   "kindId": 0,
+   "base": 1,
+   "actualTip": 1,
+   "bonus": 0.25,
+   "pct": 0.25,
+   "honeyMult": 1,
+   "feverMult": 2,
+   "day": 1,
+   "at": 0.39999999999999997
+  },
+  "regHonFever": {
+   "guestId": "g_reg_hon2",
+   "kindId": 0,
+   "base": 1,
+   "actualTip": 1.15,
+   "bonus": 0.29,
+   "pct": 0.25,
+   "honeyMult": 1.15,
+   "feverMult": 2,
+   "day": 1,
+   "at": 0.39999999999999997
+  },
+  "regNatDelta": 1.25,
+  "regHonDelta": 1.44,
+  "regNatFeverDelta": 2.5,
+  "regHonFeverDelta": 2.88,
+  "stats": {
+   "satisfied": 5,
+   "feverTips": 11.29,
+   "honeyTips": 1.65,
+   "regularTips": 1.08,
+   "packagesBuilt": 2,
+   "swaps": 0,
+   "missionsDone": 0,
+   "regularVisits": 4
+  }
+ },
+ "S3_legacy_reset": {
+  "ok": true,
+  "before": {
+   "feverUntil": 20.3,
+   "streak": 0,
+   "feverCount": 1,
+   "regulars": 1,
+   "polaroids": 4,
+   "restUntil": 90.3,
+   "missionShown": false,
+   "pkgKeys": 1
+  },
+  "after": {
+   "counterStart": false,
+   "firstRoomDone": false,
+   "restUntil": 0,
+   "missionShown": false,
+   "missionDone": false,
+   "missionRewardPaid": false,
+   "streak": 0,
+   "maxStreak": 0,
+   "lastSatAt": 0,
+   "feverUntil": 0,
+   "feverCount": 0,
+   "feverWasOn": false,
+   "regulars": 0,
+   "regularNow": 0,
+   "regularTipPaid": 0,
+   "polaroids": 0,
+   "polaroidDays": 0,
+   "pkgKeys": 0,
+   "satisfied": 0,
+   "feverTips": 0,
+   "honeyTips": 0,
+   "swaps": 0,
+   "ui": {
+    "fxHidden": false,
+    "missionHidden": true
+   }
+  },
+  "distinct": true,
+  "tipMultAfter": 1,
+  "streakAfterOne": 1
+ },
+ "S4_swap_security": {
+  "zId": "z_12",
+  "doorsBefore": [
+   [
+    7,
+    9
+   ]
+  ],
+  "preFail": {
+   "ok": false,
+   "door": null,
+   "reason": "no_door"
+  },
+  "swapFail": null,
+  "failNoCharge": true,
+  "failNoChange": true,
+  "failToast": "🛏️ 첫 방 완성! 잠깐 숨을 고르고 있어요 — 곧 첫 계절 미션이 도착해요❌ 문 위치·통로를 맞출 수 없어 교체를 멈췄어요 (차감 0원)",
+  "preOk": {
+   "ok": true,
+   "door": [
+    6,
+    4
+   ],
+   "reason": ""
+  },
+  "swap1": {
+   "diff": 400,
+   "paidTotal": 800,
+   "door": [
+    6,
+    4
+   ]
+  },
+  "after1": {
+   "cashDelta": 400,
+   "pkg": "honey",
+   "status": "valid",
+   "swaps": 1,
+   "pcSum": 800,
+   "recTotal": 800,
+   "uids": [
+    "i_14",
+    "i_15",
+    "i_16",
+    "i_17",
+    "i_18",
+    "i_19"
+   ]
+  },
+  "catSum": 357,
+  "pcNotCatalog": true,
+  "sameBlocked": {
+   "res": null,
+   "cashSame": true,
+   "instsSame": true,
+   "swaps": 1
+  },
+  "modalCur": {
+   "disabled": true,
+   "curAttr": true,
+   "text": "🍯허니 우드 아늑아늑함 · 팁 소폭 ↑현재 적용 중구성: 바닥 원목 마루 + 벽·문 + 원목 옷장·무드등 포함 6종예상 1박 수익: 약 150원/박 · 팁 +15%✓ 적용 중",
+   "otherDisabled": false
+  },
+  "placed": {
+   "uid": "i_21",
+   "item": "room_002",
+   "paidCost": 20,
+   "cell": [
+    9,
+    5
+   ]
+  },
+  "extraPrompt": {
+   "needConfirm": true,
+   "extras": 1,
+   "extraRefund": 20,
+   "diff": 600
+  },
+  "extraModal": {
+   "title": "🔄 패키지 교체 — 추가 가구 확인",
+   "hasConfirm": true,
+   "body": "🪑 이 방에 패키지 외 직접 추가한 가구 1개가 있어요. 교체하면 추가 가구는 환급 +20원하고 ☁️ 클라우드 화이트(으)로 새 단장해요. (테마 차액 600원) 🔄 교체하기 취소"
+  },
+  "extraNoChargeYet": true,
+  "after2": {
+   "pkg": "cloud",
+   "status": "valid",
+   "cashDelta": -580,
+   "extraGone": true,
+   "pcSum": 1400,
+   "recTotal": 1400,
+   "refunds": 20,
+   "swaps": 2
+  },
+  "downgrade": {
+   "diff": 0,
+   "paidTotal": 1400
+  },
+  "after3": {
+   "pkg": "natural",
+   "status": "valid",
+   "cashSame": true,
+   "pcSum": 1400,
+   "recTotal": 1400
+  }
+ },
+ "S5_streak": {
+  "streak4": 4,
+  "afterUnsat": {
+   "streak": 0,
+   "active": false,
+   "regulars": 0,
+   "breaks": 1,
+   "feverCount": 0
+  },
+  "scan": {
+   "s0": 0,
+   "s1": 1,
+   "s2": 1,
+   "s3": 2
+  },
+  "afterGap": 1,
+  "preFever": 4,
+  "fever": {
+   "active": true,
+   "until": 320.3,
+   "remain": 20,
+   "count": 1,
+   "streak": 0,
+   "maxStreak": 5,
+   "wasOn": true,
+   "streakNeed": 5,
+   "sec": 20,
+   "mult": 2
+  }
+ },
+ "S6_p2": {
+  "item": {
+   "total": 126,
+   "visible": 120,
+   "hidden": [
+    "POL01",
+    "POL02",
+    "POL03",
+    "DAN01",
+    "DAN02",
+    "DAN03"
+   ],
+   "fake": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "visBad": [],
+   "visUnverified": [],
+   "sheetBad": false,
+   "sheetN": 120
+  },
+  "polaroid": {
+   "got": {
+    "day": 1,
+    "at": 0.39999999999999997
+   },
+   "text": " 📸 몽글 폴라로이드 앨범 1/6 — 특별한 순간을 한 장씩 모아요! 🏨 첫 손님 체크인 📅 1일차 획득 ❔ ??? 퀸·트윈 침대에 커플이 묵으면 ❔ ??? 바에서 첫 한 잔을 대접하면 ❔ ??? 만족 5연속으로 몽글타임이 터지면 ❔ ??? 2층을 열면 ❔ ??? 단골 손님이 다시 오면 모은 사진은 저장·재로드해도 그대로 남아 있어요 ✨ ",
+   "has1": true,
+   "has5": false
+  },
+  "missionReward": 150,
+  "rest0": 90000,
+  "mission": {
+   "shown": true,
+   "reward": 150,
+   "cashDelta": 150,
+   "toast": "🎯 첫 계절 미션이 도착했어요! 🌸 봄 미션 · 손님 3명 맞이하기🎉 🌸 봄 미션 완료! 보너스 +150원",
+   "done": true
+  }
+ },
+ "S8_gpt_round8": {
+  "rest0": 90000,
+  "restAfterGameTime": 89929.3,
+  "missionAt300game": false,
+  "quest": {
+   "hidden": true,
+   "chip": false,
+   "tick": null
+  },
+  "at59": {
+   "remain": 30929.3,
+   "shown": false,
+   "visible": false,
+   "pending": true
+  },
+  "at91": {
+   "remain": 0,
+   "shown": true,
+   "visible": true,
+   "hidden": false,
+   "pending": false
+  },
+  "waitNoBonus": {
+   "regTips": 0,
+   "paidWait": false,
+   "paidQuit": false,
+   "delta": 0
+  },
+  "okBonus": {
+   "regTipsDelta": 0.25,
+   "lastTip": {
+    "guestId": "g_ok",
+    "kindId": 0,
+    "base": 1,
+    "actualTip": 1,
+    "bonus": 0.25,
+    "pct": 0.25,
+    "honeyMult": 1,
+    "feverMult": 1,
+    "day": 3,
+    "at": 300.300000000034
+   },
+   "totalDelta": 1.25,
+   "paid": true
+  },
+  "noDouble": {
+   "regSame": 0,
+   "visits": 1
+  },
+  "missionDone": true,
+  "f5": {
+   "unlocks": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "active": 1,
+   "activeZones": [],
+   "allZones": [
+    "lobby:valid",
+    "room:valid",
+    "room:valid"
+   ],
+   "nextGoal": "🍽️ 레스토랑 만들기 — [✨ 새 시설]"
+  },
+  "f1": {
+   "nextGoal": "🍽️ 레스토랑 만들기 — [✨ 새 시설]",
+   "allZones": 3
+  }
+ },
+ "S7_shot": {
+  "path": "/workspace/hotel-architect-project/screenshots/m621_new_facilities_verified.png",
+  "rows": [
+   "🍽️ 레스토랑 테이블+조리 설비 필수 🛠️ 짓기",
+   "🍸 바 바카운터 필수 🛠️ 짓기",
+   "♨️ 스파 🔒 4단계 마사지베드·족욕탕·사우나 필수 (셀프서비스) 4단계",
+   "🏋️ 헬스장 🔒 4단계 운동 기구 필수 (셀프서비스) 4단계"
+  ],
+  "title": "✨ 새 시설 — 단계별 해금"
+ }
+}

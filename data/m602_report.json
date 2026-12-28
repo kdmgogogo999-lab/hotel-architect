@@ -253,7 +253,7 @@
     },
     "stress100": {
       "stalls": 0,
-      "maxWait": 50.3,
+      "maxWait": 22.3,
       "minClean": 45,
       "final": {
         "clean": 75,
@@ -261,10 +261,10 @@
         "valid": "valid"
       },
       "freeRooms": 1,
-      "autoJobsCreated": 43,
+      "autoJobsCreated": 42,
       "stats": {
-        "autoCleanJobs": 44,
-        "cleanDone": 143,
+        "autoCleanJobs": 43,
+        "cleanDone": 141,
         "cleanBoost": 0,
         "bedSwaps": 0,
         "openingCuts": 0,
@@ -286,12 +286,7 @@
       "gid": null,
       "guests": 0,
       "spawned": false,
-      "tick": {
-        "qkey": "winter:0",
-        "done": false,
-        "spawned": false,
-        "guestId": null
-      }
+      "tick": null
     },
     "couple": {
       "title": "❄️ 첫눈 커플",
@@ -351,7 +346,7 @@
         },
         "guestId": "g_9",
         "day": 22,
-        "at": 1798488159957
+        "at": 1798495147627
       },
       "lastFee": {
         "base": 150,
@@ -444,19 +439,19 @@
       "open": true,
       "rect": {
         "x": 94,
-        "y": 114,
+        "y": 89,
         "w": 236,
-        "h": 492,
+        "h": 517,
         "bottom": 606
       },
       "scrollTop": 0,
       "scrollHeight": 620,
-      "clientHeight": 490,
+      "clientHeight": 515,
       "bodyH": 569
     },
     "scroll": [
-      120,
-      120
+      105,
+      105
     ],
     "result": {
       "clicks": [
@@ -510,10 +505,10 @@
         "barShows": 1,
         "inspCalls": 12,
         "lastInsp": {
-          "pst": 120,
-          "after": 120,
+          "pst": 105,
+          "after": 105,
           "sh": 646,
-          "ch": 490
+          "ch": 515
         }
       },
       "bar": {
@@ -699,7 +694,7 @@
       },
       "m49": {
         "opened": true,
-        "openedAt": 1798488186098,
+        "openedAt": 1798495172352,
         "openedCount": 1,
         "lastResult": "skip",
         "skippedOpen": true

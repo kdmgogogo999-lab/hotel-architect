@@ -315,8 +315,8 @@
     "stockBuyDay": 1,
     "total": 5
    },
-   "reviewsTotal": 2,
-   "grade": 52
+   "reviewsTotal": 0,
+   "grade": 50
   },
   "afterRestore": {
    "ok": true,
@@ -338,7 +338,7 @@
     "normalized": 0,
     "markPrunes": 0,
     "lastReset": {
-     "at": 1798489663859,
+     "at": 1798493981438,
      "day": 1,
      "cleared": {
       "paid": 2,
@@ -376,8 +376,8 @@
      "at": 0.1
     }
    },
-   "reviewsTotal": 2,
-   "grade": 52
+   "reviewsTotal": 0,
+   "grade": 50
   },
   "afterTick2": {
    "rewards": {
@@ -389,8 +389,8 @@
      "at": 0.1
     }
    },
-   "reviewsTotal": 2,
-   "grade": 52
+   "reviewsTotal": 0,
+   "grade": 50
   },
   "normal": {
    "ok2": true,
@@ -414,7 +414,7 @@
  },
  "S6_bar_cook": {
   "bar5Fto1F": {
-   "gid": "g_43",
+   "gid": "g_102",
    "paidAt": {
     "barServed": 1,
     "floor": 0,
@@ -425,7 +425,7 @@
     "paid": 207,
     "tips": 3,
     "barTotal": 39,
-    "steps": 6937
+    "steps": 1782
    },
    "barServed0": 0,
    "barServed": 1,
@@ -436,7 +436,7 @@
    "stock0": 10,
    "stock": 10,
    "left": true,
-   "steps": 6986,
+   "steps": 1831,
    "t": 38
   },
   "barSameFloor1F": {
@@ -518,7 +518,7 @@
       "fac:restaurant": {
        "key": "restaurant",
        "zoneId": "z_9",
-       "baseline": false,
+       "baseline": true,
        "day": 1,
        "at": 26.85
       }
@@ -608,20 +608,29 @@
   },
   "barPaid": {
    "ok": true,
-   "steps": 633,
-   "gid": "g_70",
+   "steps": 1365,
+   "gid": "g_98",
    "barServed": 1,
    "fees": [
     "🥬 식자재 -40원 (+12)",
     "+168원",
-    "팁 +6원",
-    "+150원",
+    "팁 +11원",
     "⭐ 3",
     "팁 +1원",
     "+168원",
-    "팁 +2원",
+    "팁 +7원",
+    "+168원",
+    "⭐ 3",
+    "+168원",
+    "⭐ 3",
     "+168원",
     "⭐ 4",
+    "+168원",
+    "⭐ 3",
+    "+168원",
+    "⭐ 4",
+    "+168원",
+    "⭐ 3",
     "+39원"
    ]
   },

@@ -1,5 +1,5 @@
 {
- "build": "M6.2.0",
+ "build": "M6.2.1",
  "title": "M6.2 단순화(패키지3탭)·미구현 숨김·몽글타임·단골·폴라로이드·카운터만 시작 QA",
  "S1_static": {
   "build_tag": true,
@@ -130,7 +130,7 @@
    "feverTip": 6,
    "f5": {
     "active": true,
-    "until": 20.3,
+    "until": 20.4,
     "remain": 20,
     "count": 1,
     "streak": 0,
@@ -150,7 +150,7 @@
   "end": {
    "f": {
     "active": false,
-    "until": 20.3,
+    "until": 20.4,
     "remain": 0,
     "count": 1,
     "streak": 0,
@@ -168,8 +168,8 @@
   },
   "reload": {
    "active": true,
-   "until": 41.100000000000165,
-   "remain": 19.4,
+   "until": 41.200000000000166,
+   "remain": 19.3,
    "count": 2,
    "streak": 0,
    "maxStreak": 5,
@@ -185,40 +185,43 @@
     "kindId": 0,
     "name": "#001 민지 (토끼)",
     "day": 1,
-    "at": 0.3
+    "at": 0.39999999999999997
    }
   ],
   "tip": {
    "guestId": "g_13",
    "kindId": 0,
-   "base": 150,
-   "bonus": 37.5,
+   "base": 1,
+   "actualTip": 1,
+   "bonus": 0.25,
    "pct": 0.25,
+   "honeyMult": 1,
+   "feverMult": 1,
    "day": 1,
-   "at": 4.449999999999992
+   "at": 4.549999999999992
   },
   "polaroids": [
-   "firstCheckin",
-   "firstRegular"
+   "firstRegular",
+   "firstCheckin"
   ],
   "album": {
    "n": 2,
    "title": "📸 몽글 폴라로이드 앨범",
-   "txt": "📸 몽글 폴라로이드 앨범 2/6 — 특별한 순간을 한 장씩 모아요! 🏨 첫 손님 체크인 📅 1일차 무렵 저장 ❔ ??? 퀸·트윈 침대에 커플이 묵으면 ❔ ??? 바에서 첫 한 잔을 대접하면 ❔ ??? 만족 5연속으로 몽글타임이 터지면 ❔ ??? 2층을 열면 👑 첫 단골 재방문 📅 1일차 무렵 저장 모은 사진은 저장·재로드해도 그대로 남아 있어요 ✨",
+   "txt": "📸 몽글 폴라로이드 앨범 2/6 — 특별한 순간을 한 장씩 모아요! 🏨 첫 손님 체크인 📅 1일차 획득 ❔ ??? 퀸·트윈 침대에 커플이 묵으면 ❔ ??? 바에서 첫 한 잔을 대접하면 ❔ ??? 만족 5연속으로 몽글타임이 터지면 ❔ ??? 2층을 열면 👑 첫 단골 재방문 📅 1일차 획득 모은 사진은 저장·재로드해도 그대로 남아 있어요 ✨",
    "cards": 6,
    "badge": "2/6"
   },
   "reload": {
    "pol": [
-    "firstCheckin",
-    "firstRegular"
+    "firstRegular",
+    "firstCheckin"
    ],
    "regulars": [
     {
      "kindId": 0,
      "name": "#001 민지 (토끼)",
      "day": 1,
-     "at": 0.3
+     "at": 0.39999999999999997
     }
    ],
    "badge": "2/6",
@@ -267,10 +270,12 @@
     "firstRoomDone": false,
     "firstRoomDoneAt": 0,
     "restUntil": 0,
+    "restRemainingMs": 0,
     "restMin": 60,
     "restMax": 120,
     "restDefault": 90,
     "restRemain": 0,
+    "restPending": false,
     "shown": false,
     "done": false,
     "visible": false,
@@ -278,7 +283,7 @@
     "season": "spring",
     "target": 3,
     "progress": 0,
-    "reward": 50
+    "reward": 150
    },
    "firstRoomDone": false
   },
@@ -297,20 +302,22 @@
    },
    "cashDelta": 400,
    "firstRoomDone": true,
-   "doneAt": 180.5000000000068,
-   "restUntil": 270.5000000000068,
-   "now": 180.5000000000068,
-   "t0": 180.5000000000068,
+   "doneAt": 180.60000000000682,
+   "restUntil": 270.60000000000684,
+   "now": 180.60000000000682,
+   "t0": 180.60000000000682,
    "restLen": 90.00000000000003,
    "mission": {
     "counterStart": true,
     "firstRoomDone": true,
-    "firstRoomDoneAt": 180.5000000000068,
-    "restUntil": 270.5000000000068,
+    "firstRoomDoneAt": 180.60000000000682,
+    "restUntil": 270.60000000000684,
+    "restRemainingMs": 90000,
     "restMin": 60,
     "restMax": 120,
     "restDefault": 90,
     "restRemain": 90,
+    "restPending": true,
     "shown": false,
     "done": false,
     "visible": false,
@@ -318,7 +325,7 @@
     "season": "spring",
     "target": 3,
     "progress": 0,
-    "reward": 50
+    "reward": 150
    },
    "tutDone": true,
    "spawnT": 1.6
@@ -327,12 +334,14 @@
    "at59": {
     "counterStart": true,
     "firstRoomDone": true,
-    "firstRoomDoneAt": 180.5000000000068,
-    "restUntil": 270.5000000000068,
+    "firstRoomDoneAt": 180.60000000000682,
+    "restUntil": 270.60000000000684,
+    "restRemainingMs": 30999.7,
     "restMin": 60,
     "restMax": 120,
     "restDefault": 90,
-    "restRemain": 30.9,
+    "restRemain": 31,
+    "restPending": true,
     "shown": false,
     "done": false,
     "visible": false,
@@ -340,17 +349,19 @@
     "season": "spring",
     "target": 3,
     "progress": 0,
-    "reward": 50
+    "reward": 150
    },
    "at91": {
     "counterStart": true,
     "firstRoomDone": true,
-    "firstRoomDoneAt": 180.5000000000068,
-    "restUntil": 270.5000000000068,
+    "firstRoomDoneAt": 180.60000000000682,
+    "restUntil": 270.60000000000684,
+    "restRemainingMs": 0,
     "restMin": 60,
     "restMax": 120,
     "restDefault": 90,
     "restRemain": 0,
+    "restPending": false,
     "shown": true,
     "done": false,
     "visible": true,
@@ -358,7 +369,7 @@
     "season": "spring",
     "target": 3,
     "progress": 0,
-    "reward": 50
+    "reward": 150
    },
    "ui": {
     "hidden": false,
@@ -370,12 +381,14 @@
    "m": {
     "counterStart": true,
     "firstRoomDone": true,
-    "firstRoomDoneAt": 180.5000000000068,
-    "restUntil": 270.5000000000068,
+    "firstRoomDoneAt": 180.60000000000682,
+    "restUntil": 270.60000000000684,
+    "restRemainingMs": 0,
     "restMin": 60,
     "restMax": 120,
     "restDefault": 90,
     "restRemain": 0,
+    "restPending": false,
     "shown": true,
     "done": true,
     "visible": false,
@@ -383,11 +396,11 @@
     "season": "spring",
     "target": 3,
     "progress": 3,
-    "reward": 50
+    "reward": 150
    },
-   "cashDelta": 50,
+   "cashDelta": 150,
    "uiHidden": true,
-   "toast": "🎉 🌸 봄 미션 완료! 보너스 +50원"
+   "toast": "🎉 🌸 봄 미션 완료! 보너스 +150원"
   },
   "legacy": {
    "ok": true,
@@ -398,10 +411,12 @@
     "firstRoomDone": false,
     "firstRoomDoneAt": 0,
     "restUntil": 0,
+    "restRemainingMs": 0,
     "restMin": 60,
     "restMax": 120,
     "restDefault": 90,
     "restRemain": 0,
+    "restPending": false,
     "shown": false,
     "done": false,
     "visible": false,
@@ -409,7 +424,7 @@
     "season": "spring",
     "target": 3,
     "progress": 0,
-    "reward": 50
+    "reward": 150
    }
   }
  },

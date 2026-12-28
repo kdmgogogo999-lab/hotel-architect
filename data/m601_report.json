@@ -37,10 +37,10 @@
           "merged": 3,
           "added": 2,
           "last": {
-            "key": "staff:s_9",
+            "key": "staff:s_10",
             "text": "조리 완료!",
             "merged": 2,
-            "at": 6585
+            "at": 10606
           }
         },
         "isActiveChef": true,
@@ -51,7 +51,7 @@
         "speechSame": 0,
         "quotesSame": 1,
         "total": 1,
-        "bubblesN": 0
+        "bubblesN": 1
       },
       "floats": {
         "floatsN": 1,
@@ -103,16 +103,38 @@
       },
       "goalInfo": {
         "text": "🛏️ 객실 2칸 모두 사용 중 — 방을 하나 더 지어요",
-        "labelRight": 0,
-        "textLeft": 0,
-        "textRight": 0,
-        "btnLeft": 0,
+        "labelRight": 89,
+        "textLeft": 95,
+        "textRight": 262,
+        "btnLeft": 267,
         "textCutX": 0,
         "textCutY": 0,
         "labelOverlap": false,
         "btnOverlap": false
       },
-      "guideContrast": {}
+      "guideContrast": {
+        "#guideText": {
+          "color": "rgb(92, 62, 28)",
+          "font": "10.5px",
+          "ratio": 8.03,
+          "visible": true,
+          "text": "🛏️ 객실 2칸 모두 사용 중 — 방을 하"
+        },
+        ".guide-pill .gp-x": {
+          "color": "rgb(79, 56, 32)",
+          "font": "10px",
+          "ratio": 9.04,
+          "visible": true,
+          "text": "건너뛰기"
+        },
+        ".guide-pill .gp-label": {
+          "color": "rgb(122, 74, 16)",
+          "font": "9.5px",
+          "ratio": 6.16,
+          "visible": true,
+          "text": "🎯 다음 목표"
+        }
+      }
     },
     "A3": {
       "modalOpen": true,
@@ -150,8 +172,8 @@
           "state": {
             "visible": true,
             "big": true,
-            "shownAt": 8068.400000002235,
-            "until": 10568.400000002235,
+            "shownAt": 12448.300000000745,
+            "until": 14948.300000000745,
             "season": 1,
             "seasonKey": "summer",
             "day": 8,
@@ -163,7 +185,7 @@
             "idx": 1,
             "day": 8,
             "big": true,
-            "at": 1798488258174,
+            "at": 1798495243718,
             "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
           },
           "rect": {
@@ -193,8 +215,8 @@
           "state": {
             "visible": true,
             "big": false,
-            "shownAt": 8070.300000000745,
-            "until": 10570.300000000745,
+            "shownAt": 12450.60000000149,
+            "until": 14950.60000000149,
             "season": 2,
             "seasonKey": "autumn",
             "day": 16,
@@ -206,7 +228,7 @@
             "idx": 2,
             "day": 16,
             "big": false,
-            "at": 1798488258176,
+            "at": 1798495243720,
             "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요."
           },
           "rect": {
@@ -354,10 +376,10 @@
       "cashAfter": 2345.54,
       "dayAfter": 2,
       "repCash": 2345.54,
-      "repTxn": "e2dbb691-2849-b59c:1:DAY_CLOSE",
-      "txn": "e2dbb691-2849-b59c:1:DAY_CLOSE",
-      "revBefore": 7,
-      "revAfter": 8,
+      "repTxn": "bab3084e-e3b7-4668:1:DAY_CLOSE",
+      "txn": "bab3084e-e3b7-4668:1:DAY_CLOSE",
+      "revBefore": 9,
+      "revAfter": 10,
       "snapDay": 2,
       "snapCash": 2345.54,
       "journalInSameRevision": true,
@@ -365,17 +387,17 @@
         "day": 1,
         "cash": 2345.54,
         "reportCash": 2345.54,
-        "txn": "e2dbb691-2849-b59c:1:DAY_CLOSE"
+        "txn": "bab3084e-e3b7-4668:1:DAY_CLOSE"
       },
       "legacyKey": null,
       "lastClose": {
-        "txn": "e2dbb691-2849-b59c:1:DAY_CLOSE",
+        "txn": "bab3084e-e3b7-4668:1:DAY_CLOSE",
         "day": 1,
         "ok": true,
         "cash": 2345.54,
-        "saveRev": 4,
+        "saveRev": 6,
         "journal": true,
-        "at": 1798488265880
+        "at": 1798495270534
       },
       "cashCent": true,
       "repCashCent": true
@@ -385,7 +407,7 @@
         "day": 2,
         "cash": 2345.54,
         "journalKeys": [
-          "e2dbb691-2849-b59c:1:DAY_CLOSE"
+          "bab3084e-e3b7-4668:1:DAY_CLOSE"
         ],
         "hasTxn": true,
         "repCash": 2345.54
@@ -402,8 +424,8 @@
         "threw": null,
         "prevBuf": "B",
         "bufAfter": "B",
-        "prevRev": 12,
-        "revAfter": 12,
+        "prevRev": 14,
+        "revAfter": 14,
         "prevDay": 2,
         "curSnapDay": 2,
         "prevCash": 5000,
@@ -415,7 +437,7 @@
         "day": 2,
         "cash": 5000,
         "journalKeys": [
-          "e2dbb691-2849-b59c:1:DAY_CLOSE"
+          "bab3084e-e3b7-4668:1:DAY_CLOSE"
         ],
         "lastReportCash": 2345.54
       }
@@ -465,10 +487,10 @@
     },
     "repair_flow": {
       "zid": "z_5",
-      "cash0": 5000,
-      "cash1": 4820,
+      "cash0": 5150,
+      "cash1": 4970,
       "hiredStaff": [
-        "s_9"
+        "s_10"
       ],
       "repairJobs": [
         "bq1"
@@ -476,7 +498,7 @@
       "bedState": "ready",
       "bedBroken": false,
       "zStatus": "valid",
-      "steps": 19,
+      "steps": 18,
       "rsAfter": {
         "zoneId": "z_5",
         "open": true,
@@ -531,7 +553,7 @@
         "hasBadge": true,
         "chipText": "🍹 바 서버 추천",
         "servers": 1,
-        "cash0": 4830
+        "cash0": 4980
       },
       "click": {
         "clicked": true,
@@ -544,7 +566,7 @@
         "servers": 2,
         "need": false,
         "chip": false,
-        "cash": 4558
+        "cash": 4708
       }
     }
   },
@@ -644,9 +666,9 @@
           "spawned": true,
           "guestName": "미소",
           "bubble": "🌸 벚꽃 아래에서 사진 찍고 싶어요!",
-          "cash0": 9000,
-          "cash1": 9150,
-          "cash2": 9150,
+          "cash0": 9150,
+          "cash1": 9300,
+          "cash2": 9300,
           "dCash": 150,
           "stars0": 3,
           "stars1": 3.1,
@@ -666,9 +688,9 @@
           "spawned": true,
           "guestName": "태양",
           "bubble": "☀️ 시원한 방에서 바캉스 중이에요!",
-          "cash0": 9000,
-          "cash1": 9150,
-          "cash2": 9150,
+          "cash0": 9150,
+          "cash1": 9300,
+          "cash2": 9300,
           "dCash": 150,
           "stars0": 3,
           "stars1": 3.1,
@@ -688,9 +710,9 @@
           "spawned": true,
           "guestName": "가을",
           "bubble": "🍁 단풍 사진을 잔뜩 찍었어요!",
-          "cash0": 9000,
-          "cash1": 9150,
-          "cash2": 9150,
+          "cash0": 9150,
+          "cash1": 9300,
+          "cash2": 9300,
           "dCash": 150,
           "stars0": 3,
           "stars1": 3.1,
@@ -710,9 +732,9 @@
           "spawned": true,
           "guestName": "눈송",
           "bubble": "❄️ 첫눈이 오네요, 함께라서 더 좋아요!",
-          "cash0": 9000,
-          "cash1": 9375,
-          "cash2": 9375,
+          "cash0": 9150,
+          "cash1": 9525,
+          "cash2": 9525,
           "dCash": 375,
           "stars0": 3,
           "stars1": 3.1,
@@ -799,28 +821,28 @@
         "bkId": "bk_2",
         "pid": "pt_1",
         "ids": [
-          "g_9",
-          "g_10"
+          "g_10",
+          "g_11"
         ],
         "state": "STAY",
         "fee": 225,
         "revRoom": 225,
         "payCount": 1,
-        "cash": 9225,
+        "cash": 9375,
         "day": 1,
         "beds": [
           {
             "uid": "bq1",
             "res": [
-              "g_9",
-              "g_10"
+              "g_10",
+              "g_11"
             ],
             "st": "in_use"
           }
         ],
         "guests": [
           {
-            "id": "g_9",
+            "id": "g_10",
             "st": "inRoom",
             "rm": "bq1",
             "zone": "z_5",
@@ -832,7 +854,7 @@
             }
           },
           {
-            "id": "g_10",
+            "id": "g_11",
             "st": "inRoom",
             "rm": "bq1",
             "zone": "z_5",
@@ -849,8 +871,8 @@
         "occ": {
           "state": "STAY",
           "memberIds": [
-            "g_9",
-            "g_10"
+            "g_10",
+            "g_11"
           ],
           "zoneId": "z_5",
           "payCount": 1,
@@ -861,7 +883,7 @@
         },
         "guests": [
           {
-            "id": "g_9",
+            "id": "g_10",
             "st": "inRoom",
             "rm": "bq1",
             "zone": "z_5",
@@ -873,7 +895,7 @@
             }
           },
           {
-            "id": "g_10",
+            "id": "g_11",
             "st": "inRoom",
             "rm": "bq1",
             "zone": "z_5",
@@ -889,8 +911,8 @@
           {
             "uid": "bq1",
             "res": [
-              "g_9",
-              "g_10"
+              "g_10",
+              "g_11"
             ],
             "st": "in_use"
           }
@@ -899,7 +921,7 @@
           "state": "STAY",
           "payCount": 1,
           "revRoom": 225,
-          "cash": 9225,
+          "cash": 9375,
           "guests": [
             "inRoom",
             "inRoom"
@@ -928,11 +950,11 @@
         ],
         "guests": [
           {
-            "id": "g_9",
+            "id": "g_10",
             "st": "toExit"
           },
           {
-            "id": "g_10",
+            "id": "g_11",
             "st": "toExit"
           }
         ],
@@ -941,9 +963,9 @@
           "RESERVED",
           "CHECKIN",
           "STAY",
-          "CHECKOUT:g_9",
-          "CHECKOUT",
           "CHECKOUT:g_10",
+          "CHECKOUT",
+          "CHECKOUT:g_11",
           "CLEANING"
         ]
       },
@@ -959,11 +981,11 @@
           ],
           "guests": [
             {
-              "id": "g_9",
+              "id": "g_10",
               "st": "toExit"
             },
             {
-              "id": "g_10",
+              "id": "g_11",
               "st": "toExit"
             }
           ]
@@ -977,14 +999,14 @@
               "res": []
             }
           ],
-          "steps": 11,
+          "steps": 12,
           "bedErr": null
         }
       }
     },
     "rollback": {
       "before": {
-        "cash": 4000,
+        "cash": 4150,
         "revRoom": 0,
         "revTotal": null,
         "partyBk": null,
@@ -1006,7 +1028,7 @@
         "bookingId": null
       },
       "after": {
-        "cash": 4000,
+        "cash": 4150,
         "revRoom": 0,
         "partyBk": null,
         "partyState": "INCOMING",
@@ -1027,7 +1049,7 @@
         "bookingId": "bk_2"
       },
       "after2": {
-        "cash": 4225,
+        "cash": 4375,
         "revRoom": 225,
         "bk": {
           "ok": true,
@@ -1139,8 +1161,8 @@
         "y": 3,
         "paidPrice": 381
       },
-      "cash0": 20000,
-      "cash1": 19619,
+      "cash0": 20150,
+      "cash1": 19769,
       "diffApplied": 381,
       "zStatus": "valid",
       "candsQ": 1,
@@ -1148,7 +1170,7 @@
         "ok": true,
         "kind": "twin",
         "itemId": "bed_016",
-        "uid": "i_12",
+        "uid": "i_13",
         "diff": 0,
         "refund": 381,
         "price": 381
@@ -1157,7 +1179,7 @@
         "ok": true,
         "kind": "single",
         "itemId": "bed_014",
-        "uid": "i_14",
+        "uid": "i_15",
         "diff": -67,
         "refund": 381,
         "price": 314
@@ -1201,14 +1223,14 @@
           "reason": "손님이 있는 객실은 교체할 수 없어요",
           "spot": null,
           "oldInst": {
-            "uid": "i_14",
+            "uid": "i_15",
             "itemId": "bed_014",
             "x": 2,
             "y": 3,
             "rot": 0,
             "state": "ready",
             "paidPrice": 314,
-            "paidTxId": "tx_13",
+            "paidTxId": "tx_14",
             "paidCost": 314,
             "source": "paid",
             "reserved": [],
@@ -1265,7 +1287,7 @@
       "state": {
         "heartsDrawn": 4,
         "zzDrawn": 6,
-        "lastHeartAt": 12.950000000000049,
+        "lastHeartAt": 13.150000000000052,
         "last": {
           "bookingId": "bk_2",
           "family": "queen",

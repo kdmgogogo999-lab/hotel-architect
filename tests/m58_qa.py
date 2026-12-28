@@ -97,8 +97,8 @@ def run_static(report):
     readme = (PROJ / 'README.md').read_text(encoding='utf-8')
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8') if (PROJ / 'ROADMAP.md').exists() else ''
     st = {
-        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.2.0' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.2.0"' in html),
-        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.0'" in html),
+        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.2.1' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.2.1"' in html),
+        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.1'" in html),
         'has_m58_api': '__HA_M58__' in html and 'kongDrawStat' in html and 'simPaused' in html,   # M6.0: Canvas2D 콩이(__HA_M58_DRAW__) 제거 → 3D 아틀라스 kongDrawStat
         'has_m58_part': 'M5.8 — 1방 스타터' in m58 and 'm58CompatMigrate' in m58 and ('m58DrawKong' not in m58),   # M6.0: m58DrawKong 완전 제거 확인
         'has_starter_marker': 'M5.8 — 신규 호텔 1방 스타터' in html,
@@ -107,8 +107,8 @@ def run_static(report):
         'has_kong_lines': all(s in html for s in ('주문 접수 완료! 금방 가져올게요!', '뜨끈할 때 배달 중이에요~', '짜잔! 맛있게 드세요!', '지글지글, 오늘도 맛있게!', '주문 나왔어요! 픽업 부탁해요!')),
         'has_order_states': all(s in html for s in ("'ORDERED'", "'COOKING'", "'READY'", "'CLAIMED'", "'SERVED'", "'PAID'", "'CANCELLED'")),
         'contrast_css': ('#8a5a0a' in css and '.guide-pill .gp-x' in css and '#6b4e2c' in css),
-        'roadmap_m58': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.1' in roadmap or 'BUILD=M6.1.2' in roadmap or 'BUILD=M6.2.0' in roadmap) and 'M5.9' in roadmap,
-        'readme_m58': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme or 'BUILD=M6.1.2' in readme or 'BUILD=M6.2.0' in readme) and 'tests/m58_qa.py' in readme and 'tests/m571_qa.py' in readme,
+        'roadmap_m58': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.1' in roadmap or 'BUILD=M6.1.2' in roadmap or 'BUILD=M6.2.1' in roadmap) and 'M5.9' in roadmap,
+        'readme_m58': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme or 'BUILD=M6.1.2' in readme or 'BUILD=M6.2.1' in readme) and 'tests/m58_qa.py' in readme and 'tests/m571_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'm58_no_external': (('http://' not in m58) and ('https://' not in m58) and ('localStorage' not in m58)),
     }
