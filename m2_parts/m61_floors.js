@@ -1,0 +1,1687 @@
+
+  /* ==================================================================
+   * M6.1 — 1~5층 다층 호텔 + Round 4 P1 마무리 (#476 뮤즈 · #477 GPT)
+   *   A. P1: 오프닝 3컷 중 시계/영업 정지(m58 simPaused) · 오프닝 컴팩트/컷3 건너뛰기 제거/안내 글자 ↑
+   *          384px HUD 2행 컴팩트(⏳ 대기 팀 포함 잘림 0px) · 3★ 교체 슬롯 연동 + 즉시 Undo
+   *   B. 다층: floors[0..4] (1F~5F) · 무손실 마이그레이션(floorId 0) ·
+   *          해금 2F 3,000 / 3F 5,000 / 4F 8,000 / 5F 12,000 · 뷰 프리미엄 0/3/6/9/12%
+   *          우측 48px 층 전환 레일(44×44 · 0.25s 전환 · 잠긴 층 🔒 + 확인 카드 · 알림 점)
+   *          (floor,x,y) BFS/Dijkstra · 계단(3초/층) · 엘리베이터(정원 4 · FIFO · 딩동♪ ▲NF ≤2초)
+   *          1F 로비 → 5F 입실 → 결제 → 퇴실 → 청소 job(floorId+zoneId) → 1F 복귀 전체 사이클
+   *          전 층 clean<70 자동 청소 job · 5층 도달 축하 카드(계속 플레이)
+   * ================================================================== */
+  var m61Win = (typeof window !== 'undefined');
+  var m61Dom = m61Win && (typeof document !== 'undefined');
+  var M61 = {
+    ready: false, active: 0, ctx: 0, tgtF: null,
+    floors: [], zMap: [], iMap: [], transits: [[], [], [], [], []],
+    zoneAll: new Map(), instAll: new Map(),
+    unlockCost: [0, 3000, 5000, 8000, 12000],
+    viewBonus: [0, 0.03, 0.06, 0.09, 0.12],
+    names: ['1F', '2F', '3F', '4F', '5F'],
+    unlockLines: [
+      '', '짜잔! 2층 문이 열렸어요. 이제 손님을 더 모실 수 있어요 🏨', '벌써 3층이라니, 몽글 호텔이 쑥쑥 크고 있어요!',
+      '4층 오픈! 높은 곳에서 보는 노을이 제일 예쁘대요 🌇', '드디어 5층까지! 꼭대기 층 손님은 특별 대우 부탁해요 ✨'],
+    unlockBtns: ['', '2층에 방 만들기', '3층 둘러보기', '4층에 방 만들기', '5층 둘러보기'],
+    seen5F: false,
+    stats: { unlocks: 0, switches: 0, stairRides: 0, elevRides: 0, elevTrips: 0, swapsUndone: 0, autoCleanAll: 0,
+      openingFrozen: 0, undoCalls: 0, crossPaths: 0, premiumCharged: 0, lastPremium: null },
+    elev: { floor: 0, state: 'idle', timer: 0, doorT: 0, target: 0, riders: [], wait: [], display: null, lastDing: null, trips: 0, maxRiders: 0 },
+    lastSwapUndo: null, lastUnlock: null, modalFloor: null, modalMode: null,
+    railBuilt: false, lastToastAt: 0, toastTimer: null, swapUndoBar: null,
+    test: {}
+  };
+
+  function m61Num(n) { try { return Math.round(Number(n) || 0).toLocaleString(); } catch (e) { return String(Math.round(Number(n) || 0)); } }
+  function m61Esc(v) { try { return (typeof esc === 'function') ? esc(v) : String(v == null ? '' : v); } catch (e) { return String(v == null ? '' : v); } }
+  function m61Toast(msg) { try { if (typeof showToast === 'function') showToast(msg); } catch (e) {} }
+  function m61Cent(v) { return Math.round((Number(v) || 0) * 100) / 100; }
+  function m61Now() { try { return (typeof G !== 'undefined' && G && typeof G.gameTime === 'number') ? G.gameTime : 0; } catch (e) { return 0; } }
+
+  /* ---------------- 1) 층 데이터 · 무손실 마이그레이션 ---------------- */
+  function m61EmptyTiles(cols, rows) {
+    var t = [];
+    for (var y = 0; y < rows; y++) { var row = []; for (var x = 0; x < cols; x++) row.push({ floor: 'grass', wall: false, door: false, pf: false, pw: false, pd: false }); t.push(row); }
+    return t;
+  }
+  function m61MakeFloor(floorId, tiles, zones, instances, unlocked) {
+    return { floorId: floorId, level: floorId + 1, unlocked: !!unlocked, tiles: tiles || [], zones: zones || [], instances: instances || [], camera: null };
+  }
+  function m61EnsureFloorCells(z) {
+    if (!z) return;
+    if (!z.cells || !z.cells.length || z.cells.length !== ((z.x2 - z.x1 + 1) * (z.y2 - z.y1 + 1))) {
+      z.cells = [];
+      for (var y = z.y1; y <= z.y2; y++) for (var x = z.x1; x <= z.x2; x++) z.cells.push([x, y]);
+    }
+    if (!z.area) z.area = z.cells.length;
+  }
+
+  /* 모든 층의 좌표 맵 · 전역 조회 맵 · 수직 이동(계단/엘리베이터) 접근칸 재계산 */
+  function m61RebuildMaps() {
+    M61.zoneAll = new Map(); M61.instAll = new Map();
+    M61.zMap = [new Map(), new Map(), new Map(), new Map(), new Map()];
+    M61.iMap = [new Map(), new Map(), new Map(), new Map(), new Map()];
+    M61.transits = [[], [], [], [], []];
+    for (var f = 0; f < 5; f++) {
+      var fl = M61.floors[f]; if (!fl) continue;
+      var zm = M61.zMap[f], im = M61.iMap[f];
+      for (var i = 0; i < fl.zones.length; i++) {
+        var z = fl.zones[i]; if (!z) continue;
+        z.floorId = f; m61EnsureFloorCells(z);
+        for (var c = 0; c < z.cells.length; c++) zm.set(key2(z.cells[c][0], z.cells[c][1]), z.id);
+        M61.zoneAll.set(z.id, z);
+      }
+      for (var k = 0; k < fl.instances.length; k++) {
+        var inst = fl.instances[k]; if (!inst) continue;
+        if (!ITEM_BY_ID[inst.itemId]) continue;
+        inst.floorId = f;
+        var cs = instCells(inst);
+        for (var ci = 0; ci < cs.length; ci++) im.set(key2(cs[ci][0], cs[ci][1]), inst.uid);
+        M61.instAll.set(inst.uid, inst);
+        if (inst.itemId === 'COM01' || inst.itemId === 'COM02') {
+          var acc = neighborCells(cs);
+          /* 건설 중(비계) 계단·엘리베이터도 수직 연결로 인정 — 인부가 올라가 시공할 수 있어야 하므로 (고장만 차단) */
+          M61.transits[f].push({ kind: inst.itemId === 'COM01' ? 'elevator' : 'stairs', inst: inst, uid: inst.uid,
+            access: acc, ok: inst.state !== 'broken' });
+        }
+      }
+    }
+    var c = M61.ctx | 0;
+    if (M61.floors[c]) m61BindCtxMaps(c);
+  }
+  function m61BindCtxMaps(f) {
+    var fl = M61.floors[f]; if (!fl) return;
+    if (typeof G === 'undefined' || !G) return;
+    G.tiles = fl.tiles; G.zones = fl.zones; G.instances = fl.instances;
+    ZONE_AT = M61.zMap[f]; ZONE_BY_ID = M61.zoneAll;
+    INST_AT = M61.iMap[f]; INST_BY_UID = M61.instAll;
+  }
+  function m61UseFloor(f) {
+    f = Math.max(0, Math.min(4, f | 0));
+    M61.ctx = f;
+    if (!M61.ready || !M61.floors[f]) return;
+    m61BindCtxMaps(f);
+  }
+
+  /* 현재 단일 층 G → floors[0] 무손실 승격 + 빈 상층 4개 */
+  function m61FromG() {
+    if (typeof G === 'undefined' || !G) return false;
+    var cols = G.cols || 20, rows = G.rows || 16;
+    var f0 = m61MakeFloor(0, G.tiles, G.zones, G.instances, true);
+    var floors = [f0];
+    for (var f = 1; f < 5; f++) floors.push(m61MakeFloor(f, m61EmptyTiles(cols, rows), [], [], false));
+    M61.floors = floors;
+    M61.active = 0; M61.ctx = 0; M61.ready = true;
+    M61.seen5F = false;
+    M61.elev = { floor: 0, state: 'idle', timer: 0, doorT: 0, target: 0, riders: [], wait: [], display: null, lastDing: null, trips: 0, maxRiders: 0 };
+    M61.elevWait = [];
+    G.m61 = { version: 1, active: 0, unlocked: [true, false, false, false, false], seen5F: false };
+    m61RebuildMaps(); m61UseFloor(0);
+    return true;
+  }
+  function m61AfterNewGame() {
+    try {
+      M61.ready = false; M61.floors = []; M61.stats.lastNewAt = Date.now();
+      m61FromG();
+      m61RefreshAll();
+      m61RailSync();
+    } catch (e) {}
+  }
+  function m61Ensure() {
+    if (M61.ready) return true;
+    if (typeof G === 'undefined' || !G || !G.tiles) return false;
+    return m61FromG();
+  }
+
+  /* ---------------- 2) 공간 함수 (층 컨텍스트) ---------------- */
+  function m61CanWalk(f, x, y, actor, ignoreGuests) {
+    var fl = M61.floors[f]; if (!fl) return false;
+    if (x < 0 || y < 0 || x >= G.cols || y >= G.rows) return false;
+    var t = fl.tiles[y] && fl.tiles[y][x]; if (!t) return false;
+    if (t.wall && !t.door) return false;
+    if (M61.iMap[f].has(key2(x, y))) return false;
+    if (actor && actor.isGuest) {
+      var zid = M61.zMap[f].get(key2(x, y));
+      if (zid) {
+        var z = M61.zoneAll.get(zid);
+        if (z && z.type === 'room' && z.id !== actor.zoneId) return false;
+      }
+    }
+    return true;
+  }
+  function m61WalkableNearF(f, x, y, actor) {
+    if (m61CanWalk(f, x, y, actor)) return { x: x, y: y };
+    for (var r = 1; r <= 4; r++) {
+      for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        if (m61CanWalk(f, x + dx, y + dy, actor)) return { x: x + dx, y: y + dy };
+      }
+    }
+    return null;
+  }
+  function m61TileCost(f, x, y) {
+    var zid = M61.zMap[f].get(key2(x, y));
+    if (zid) { var z = M61.zoneAll.get(zid); if (z) { if (z.type === 'corridor') return 1; if (z.type === 'room') return 4; return 2; } }
+    return 2;
+  }
+
+  /* 같은 층 Dijkstra (복도 우선 · 방 관통 회피) — ctx/대상 층 지정 */
+  function m61DijkstraFloor(f, sx, sy, tx, ty, actor) {
+    if (sx === tx && sy === ty) return [];
+    var W = G.cols, H = G.rows, N = W * H;
+    var start = sy * W + sx, goal = ty * W + tx;
+    var dist = new Float64Array(N); dist.fill(Infinity);
+    var prev = new Int32Array(N); prev.fill(-1);
+    var hD = [], hN = [];
+    function hpush(d, n) { var i = hD.length; hD.push(d); hN.push(n); while (i > 0) { var p = (i - 1) >> 1; if (hD[p] <= hD[i]) break; var td = hD[p]; hD[p] = hD[i]; hD[i] = td; var tn = hN[p]; hN[p] = hN[i]; hN[i] = tn; i = p; } }
+    function hpop() { var d0 = hD[0], n0 = hN[0]; var ld = hD.pop(), ln = hN.pop(); if (hD.length) { hD[0] = ld; hN[0] = ln; var i = 0; for (;;) { var l = i * 2 + 1, r = l + 1, m = i; if (l < hD.length && hD[l] < hD[m]) m = l; if (r < hD.length && hD[r] < hD[m]) m = r; if (m === i) break; var td = hD[m]; hD[m] = hD[i]; hD[i] = td; var tn = hN[m]; hN[m] = hN[i]; hN[i] = tn; i = m; } } return [d0, n0]; }
+    dist[start] = 0; prev[start] = start; hpush(0, start);
+    while (hD.length) {
+      var top = hpop(); var cur = top[1]; if (top[0] > dist[cur]) continue; if (cur === goal) break;
+      var cx = cur % W, cy = (cur - cx) / W;
+      for (var di = 0; di < 4; di++) {
+        var nx = cx + DIRS[di][0], ny = cy + DIRS[di][1];
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        var nk = ny * W + nx; if (nk !== goal && !m61CanWalk(f, nx, ny, actor)) continue;
+        var nd = dist[cur] + m61TileCost(f, nx, ny);
+        if (nd < dist[nk]) { dist[nk] = nd; prev[nk] = cur; hpush(nd, nk); }
+      }
+    }
+    if (dist[goal] === Infinity) return null;
+    var path = []; var k = goal;
+    while (k !== start) { var kx = k % W, ky = (k - kx) / W; path.push({ x: kx, y: ky }); k = prev[k]; }
+    path.reverse();
+    return path;
+  }
+
+  /* (floor,x,y) 다층 Dijkstra — 수직 이동은 계단(비용 8)·엘리베이터(비용 4) */
+  function m61DijkstraMulti(fromF, sx, sy, toF, tx, ty, actor) {
+    var W = G.cols, H = G.rows, N = W * H, NF = 5;
+    var start = fromF * N + sy * W + sx, goal = toF * N + ty * W + tx;
+    if (start === goal) return [];
+    var dist = new Float64Array(NF * N); dist.fill(Infinity);
+    var prev = new Int32Array(NF * N); prev.fill(-1);
+    var pKind = new Array(NF * N);
+    var hD = [], hN = [];
+    function hpush(d, n) { var i = hD.length; hD.push(d); hN.push(n); while (i > 0) { var p = (i - 1) >> 1; if (hD[p] <= hD[i]) break; var td = hD[p]; hD[p] = hD[i]; hD[i] = td; var tn = hN[p]; hN[p] = hN[i]; hN[i] = tn; i = p; } }
+    function hpop() { var d0 = hD[0], n0 = hN[0]; var ld = hD.pop(), ln = hN.pop(); if (hD.length) { hD[0] = ld; hN[0] = ln; var i = 0; for (;;) { var l = i * 2 + 1, r = l + 1, m = i; if (l < hD.length && hD[l] < hD[m]) m = l; if (r < hD.length && hD[r] < hD[m]) m = r; if (m === i) break; var td = hD[m]; hD[m] = hD[i]; hD[i] = td; var tn = hN[m]; hN[m] = hN[i]; hN[i] = tn; i = m; } } return [d0, n0]; }
+    dist[start] = 0; prev[start] = start; hpush(0, start);
+    while (hD.length) {
+      var top = hpop(); var cur = top[1]; if (top[0] > dist[cur]) continue; if (cur === goal) break;
+      var f = Math.floor(cur / N), rem = cur - f * N, cx = rem % W, cy = (rem - cx) / W;
+      for (var di = 0; di < 4; di++) {
+        var nx = cx + DIRS[di][0], ny = cy + DIRS[di][1];
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        var nk = f * N + ny * W + nx; if (nk !== goal && !m61CanWalk(f, nx, ny, actor)) continue;
+        var nd = dist[cur] + m61TileCost(f, nx, ny);
+        if (nd < dist[nk]) { dist[nk] = nd; prev[nk] = cur; pKind[nk] = null; hpush(nd, nk); }
+      }
+      /* 수직 이동: 이 칸이 계단/엘리베이터 접근칸이면 위·아래 층의 접근칸으로 */
+      var trs = M61.transits[f];
+      for (var ti = 0; ti < trs.length; ti++) {
+        var tr = trs[ti]; if (!tr.ok) continue;
+        var isAcc = false;
+        for (var ai = 0; ai < tr.access.length; ai++) if (tr.access[ai][0] === cx && tr.access[ai][1] === cy) { isAcc = true; break; }
+        if (!isAcc) continue;
+        var vcost = tr.kind === 'elevator' ? 4 : 8;
+        for (var dv = -1; dv <= 1; dv += 2) {
+          var f2 = f + dv; if (f2 < 0 || f2 > 4) continue;
+          if (!M61.floors[f2] || !M61.floors[f2].unlocked) continue;
+          var trs2 = M61.transits[f2];
+          for (var tj = 0; tj < trs2.length; tj++) {
+            var tr2 = trs2[tj]; if (!tr2.ok) continue;
+            for (var aj = 0; aj < tr2.access.length; aj++) {
+              var ax = tr2.access[aj][0], ay = tr2.access[aj][1];
+              if (!m61CanWalk(f2, ax, ay, actor) && !(f2 === toF && ax === tx && ay === ty)) continue;
+              var nk2 = f2 * N + ay * W + ax;
+              var nd2 = dist[cur] + vcost;
+              if (nd2 < dist[nk2]) { dist[nk2] = nd2; prev[nk2] = cur; pKind[nk2] = tr.kind; hpush(nd2, nk2); }
+            }
+          }
+        }
+      }
+    }
+    if (dist[goal] === Infinity) return null;
+    /* 경로 복원: 층이 바뀌는 스텝에 link 종류를 단다 */
+    var nodes = []; var k = goal;
+    while (k !== start) { nodes.push({ k: k, kind: pKind[k] || null }); k = prev[k]; }
+    nodes.reverse();
+    var out = [];
+    var curF = fromF;
+    for (var i = 0; i < nodes.length; i++) {
+      var nd = nodes[i], nf = Math.floor(nd.k / N), nr = nd.k - nf * N, nx2 = nr % W, ny2 = (nr - nx2) / W;
+      if (nf !== curF) { out.push({ x: nx2, y: ny2, f: nf, link: nd.kind === 'elevator' ? 'elevator' : 'stairs', fromF: curF }); curF = nf; }
+      else out.push({ x: nx2, y: ny2 });
+    }
+    M61.stats.crossPaths++;
+    return out;
+  }
+
+  function m61FindPath(fromF, sx, sy, toF, tx, ty, actor) {
+    if (!M61.ready) return null;
+    if (!inBounds(sx, sy) || !inBounds(tx, ty)) return null;
+    if (fromF === toF) return m61DijkstraFloor(fromF, sx, sy, tx, ty, actor);
+    return m61DijkstraMulti(fromF, sx, sy, toF, tx, ty, actor);
+  }
+
+  /* 접근칸들 중 경로가 있는 첫 칸 → {path, stand} */
+  function m61FindPathToInst(fromF, gx, gy, inst, actor) {
+    if (!inst) return null;
+    var toF = inst.floorId | 0;
+    var st = m61WalkableNearF(fromF, Math.round(gx), Math.round(gy), actor);
+    if (!st) return null;
+    var acc = instAccess(inst);
+    var best = null;
+    for (var i = 0; i < acc.length; i++) {
+      var c = acc[i];
+      if (!m61CanWalk(toF, c[0], c[1], actor)) continue;
+      var p = m61FindPath(fromF, st.x, st.y, toF, c[0], c[1], actor);
+      if (p) { if (!best || p.length < best.path.length) best = { path: p, stand: { x: c[0], y: c[1] } }; }
+    }
+    return best;
+  }
+
+  /* ---------------- 3) 코어 공간 함수 오버라이드 ---------------- */
+  var __m61BaseReindexZones = reindexZones, __m61BaseReindexInstances = reindexInstances;
+  reindexZones = function () {
+    if (!M61.ready || !M61.floors || !M61.floors.length) return __m61BaseReindexZones.apply(this, arguments);
+    var fl = M61.floors[M61.ctx | 0];
+    if (fl) {
+      /* 외부 코드가 G.zones/instances/tiles 배열을 교체(filter 등)한 경우 그 배열을 층 데이터로 채택 */
+      if (G && G.zones && G.zones !== fl.zones) fl.zones = G.zones;
+      if (G && G.instances && G.instances !== fl.instances) fl.instances = G.instances;
+      if (G && G.tiles && G.tiles !== fl.tiles) fl.tiles = G.tiles;
+    }
+    m61RebuildMaps();
+  };
+  reindexInstances = function () {
+    if (!M61.ready || !M61.floors || !M61.floors.length) return __m61BaseReindexInstances.apply(this, arguments);
+    var fl = M61.floors[M61.ctx | 0];
+    if (fl) {
+      if (G && G.zones && G.zones !== fl.zones) fl.zones = G.zones;
+      if (G && G.instances && G.instances !== fl.instances) fl.instances = G.instances;
+      if (G && G.tiles && G.tiles !== fl.tiles) fl.tiles = G.tiles;
+    }
+    m61RebuildMaps();
+  };
+
+  zoneAt = function (x, y) {
+    if (!M61.ready) { var id0 = ZONE_AT.get(key2(x, y)); return id0 ? ZONE_BY_ID.get(id0) : null; }
+    var m = M61.zMap[M61.ctx | 0]; var id = m ? m.get(key2(x, y)) : null;
+    return id ? (M61.zoneAll.get(id) || null) : null;
+  };
+  itemAt = function (x, y) {
+    if (!M61.ready) { var u0 = INST_AT.get(key2(x, y)); return u0 ? INST_BY_UID.get(u0) : null; }
+    var m = M61.iMap[M61.ctx | 0]; var u = m ? m.get(key2(x, y)) : null;
+    return u ? (M61.instAll.get(u) || null) : null;
+  };
+  zoneById = function (id) {
+    if (M61.ready) { var z = M61.zoneAll.get(id); if (z) return z; }
+    return ZONE_BY_ID.get(id) || null;
+  };
+  instByUid = function (uid) {
+    if (M61.ready) { var i = M61.instAll.get(uid); if (i) return i; }
+    return INST_BY_UID.get(uid) || null;
+  };
+  canWalk = function (x, y, actor) {
+    if (!M61.ready) return false;
+    var f = M61.ctx | 0;
+    if (actor && actor.isGuest && actor.zoneId) {
+      var z = M61.zoneAll.get(actor.zoneId);
+      if (z && (z.floorId | 0) !== f) f = z.floorId | 0;
+    } else if (M61.tgtF != null) f = M61.tgtF | 0;
+    return m61CanWalk(f, x, y, actor);
+  };
+  walkableNear = function (x, y, actor) {
+    if (!M61.ready) return null;
+    return m61WalkableNearF(M61.ctx | 0, x, y, actor);
+  };
+  var __m61PrevBfs = bfsPath;
+  bfsPath = function (sx, sy, tx, ty, actor) {
+    if (!M61.ready) return __m61PrevBfs.apply(this, arguments);
+    if (!inBounds(sx, sy) || !inBounds(tx, ty)) return null;
+    var fromF = M61.ctx | 0;
+    var toF = fromF;
+    if (M61.tgtF != null) toF = M61.tgtF | 0;
+    else if (actor && actor.isGuest && actor.zoneId) { var az = M61.zoneAll.get(actor.zoneId); if (az) toF = az.floorId | 0; }
+    if (sx === tx && sy === ty) return (toF === fromF) ? [] : m61DijkstraMulti(fromF, sx, sy, toF, tx, ty, actor);
+    if (toF === fromF) {
+      if (M61.floors[fromF] && !M61.floors[fromF].unlocked) return null;
+      return m61DijkstraFloor(fromF, sx, sy, tx, ty, actor);
+    }
+    return m61DijkstraMulti(fromF, sx, sy, toF, tx, ty, actor);
+  };
+  var __m61PrevComputeReach = computeReach;
+  computeReach = function (actor) {
+    if (!M61.ready) return __m61PrevComputeReach.apply(this, arguments);
+    var W = G.cols, H = G.rows, N = W * H;
+    var useF = M61.ctx | 0;
+    var out = new Uint8Array(N);
+    var st = m61WalkableNearF(0, G.entry.x, G.entry.y, actor);
+    if (!st) return out;
+    var seen = new Uint8Array(5 * N);
+    var q = [st.y * W + st.x]; seen[q[0]] = 1;
+    for (var qi = 0; qi < q.length; qi++) {
+      var cur = q[qi], f = Math.floor(cur / N), rem = cur - f * N, cx = rem % W, cy = (rem - cx) / W;
+      for (var di = 0; di < 4; di++) {
+        var nx = cx + DIRS[di][0], ny = cy + DIRS[di][1];
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        var nk = f * N + ny * W + nx; if (seen[nk]) continue;
+        if (!m61CanWalk(f, nx, ny, actor)) continue;
+        seen[nk] = 1; q.push(nk);
+      }
+      var trs = M61.transits[f];
+      for (var ti = 0; ti < trs.length; ti++) {
+        var tr = trs[ti]; if (!tr.ok) continue;
+        var isAcc = false;
+        for (var ai = 0; ai < tr.access.length; ai++) if (tr.access[ai][0] === cx && tr.access[ai][1] === cy) { isAcc = true; break; }
+        if (!isAcc) continue;
+        for (var dv = -1; dv <= 1; dv += 2) {
+          var f2 = f + dv; if (f2 < 0 || f2 > 4) continue;
+          if (!M61.floors[f2] || !M61.floors[f2].unlocked) continue;
+          var trs2 = M61.transits[f2];
+          for (var tj = 0; tj < trs2.length; tj++) {
+            var tr2 = trs2[tj]; if (!tr2.ok) continue;
+            for (var aj = 0; aj < tr2.access.length; aj++) {
+              var ax = tr2.access[aj][0], ay = tr2.access[aj][1];
+              if (!m61CanWalk(f2, ax, ay, actor)) continue;
+              var nk2 = f2 * N + ay * W + ax; if (seen[nk2]) continue;
+              seen[nk2] = 1; q.push(nk2);
+            }
+          }
+        }
+      }
+    }
+    for (var i = 0; i < N; i++) out[i] = seen[useF * N + i];
+    return out;
+  };
+
+  /* zoneInstances · zoneHasTag 는 층 일치만 */
+  var __m61PrevZoneInstances = zoneInstances;
+  zoneInstances = function (z) {
+    if (!M61.ready || !z) return __m61PrevZoneInstances.apply(this, arguments);
+    var out = []; var fl = M61.floors[z.floorId | 0];
+    if (!fl) return __m61PrevZoneInstances.apply(this, arguments);
+    for (var i = 0; i < fl.instances.length; i++) {
+      var inst = fl.instances[i];
+      if (inst.x >= z.x1 && inst.x <= z.x2 && inst.y >= z.y1 && inst.y <= z.y2) out.push(inst);
+    }
+    return out;
+  };
+
+  /* 전 층 refresh */
+  function m61RefreshFloor(f) {
+    if (!M61.ready) return;
+    var cur = M61.ctx | 0;
+    m61UseFloor(f);
+    try { refreshZones(); } catch (e) {}
+    m61UseFloor(cur);
+  }
+  function m61RefreshAll() {
+    if (!M61.ready) return;
+    var cur = M61.ctx | 0;
+    for (var f = 0; f < 5; f++) { m61UseFloor(f); try { refreshZones(); } catch (e) {} }
+    /* m602 상태 동기화 (전 층) */
+    try { for (var f2 = 0; f2 < 5; f2++) { m61UseFloor(f2); if (typeof m602SyncRoomStatuses === 'function') m602SyncRoomStatuses(); } } catch (e2) {}
+    m61UseFloor(cur);
+  }
+
+  /* ---------------- 4) 손님 · 직원 · 작업 (층 인식) ---------------- */
+  function m61FloorOfZone(zid) { var z = M61.zoneAll.get(zid); return z ? (z.floorId | 0) : null; }
+  function m61InstFloor(inst) { return (inst && typeof inst.floorId === 'number') ? (inst.floorId | 0) : 0; }
+  function m61JobFloor(j) {
+    if (!j) return 0;
+    if (typeof j.floorId === 'number') return j.floorId | 0;
+    if (j.zoneId) { var z = M61.zoneAll.get(j.zoneId); if (z) return z.floorId | 0; }
+    if (j.targetUid) { var i = M61.instAll.get(j.targetUid); if (i) return i.floorId | 0; }
+    return 0;
+  }
+  function m61EntityById(id) {
+    try {
+      for (var i = 0; i < G.guests.length; i++) if (G.guests[i] && G.guests[i].id === id) return G.guests[i];
+      for (var k = 0; k < G.staff.length; k++) if (G.staff[k] && G.staff[k].id === id) return G.staff[k];
+    } catch (e) {}
+    return null;
+  }
+  function m61FloorHasTransit(f) {
+    if (f === 0) return true;
+    var trs = M61.transits[f] || [];
+    for (var i = 0; i < trs.length; i++) if (trs[i].ok) return true;
+    return false;
+  }
+
+  /* guestTick 훅: 손님별 층 컨텍스트 설정 */
+  if (m61Win && window.__HA_M34_H__ && typeof window.__HA_M34_H__.guestTick === 'function') {
+    var __m61PrevGuestTick = window.__HA_M34_H__.guestTick;
+    window.__HA_M34_H__.guestTick = function (g, dt) {
+      try {
+        if (M61.ready && g) {
+          var gf = g.floor | 0;
+          if ((g.floor | 0) !== gf) g.floor = gf;
+          if (gf !== M61.ctx) m61UseFloor(gf);
+        }
+      } catch (e0) {}
+      return __m61PrevGuestTick.apply(this, arguments);
+    };
+  }
+
+  /* spawnGuest: 신규 손님은 1F 입구(floor 0) */
+  var __m61PrevSpawnGuest = spawnGuest;
+  spawnGuest = function () {
+    var g = __m61PrevSpawnGuest.apply(this, arguments);
+    try { if (g && typeof g.floor !== 'number') g.floor = 0; } catch (e0) {}
+    return g;
+  };
+
+  /* freeRooms: 전 층 합산 (미해금·수직 연결 없는 층 제외) */
+  var __m61PrevFreeRooms = freeRooms;
+  freeRooms = function () {
+    if (!M61.ready) return __m61PrevFreeRooms.apply(this, arguments);
+    var cur = M61.ctx | 0;
+    var out = [];
+    for (var f = 0; f < 5; f++) {
+      var fl = M61.floors[f]; if (!fl || !fl.unlocked) continue;
+      if (f > 0 && !m61FloorHasTransit(f)) continue;
+      m61UseFloor(f);
+      try { var list = __m61PrevFreeRooms.apply(this, arguments) || []; for (var i = 0; i < list.length; i++) out.push(list[i]); } catch (e) {}
+    }
+    m61UseFloor(cur);
+    return out;
+  };
+  var __m61PrevGuestCap = guestCap;
+  guestCap = function () {
+    if (!M61.ready) return __m61PrevGuestCap.apply(this, arguments);
+    var beds = 0;
+    for (var f = 0; f < 5; f++) {
+      var fl = M61.floors[f]; if (!fl || (!fl.unlocked && f > 0)) continue;
+      for (var i = 0; i < fl.instances.length; i++) { var it = fl.instances[i]; var d = ITEM_BY_ID[it.itemId]; if (d && d.zoneTags && d.zoneTags.indexOf('bed') !== -1) beds++; }
+    }
+    return Math.max(4, beds * 2 + 2);
+  };
+
+  /* 뷰 프리미엄: roomRate 에 층별 +0/3/6/9/12% */
+  var __m61PrevRoomRate = roomRate;
+  roomRate = function (zone) {
+    var base = __m61PrevRoomRate.apply(this, arguments);
+    try {
+      if (M61.ready && zone) {
+        var f = (typeof zone.floorId === 'number') ? zone.floorId | 0 : 0;
+        var b = M61.viewBonus[f] || 0;
+        if (b > 0) {
+          var out = Math.round(base * (1 + b));
+          M61.stats.lastPremium = { floor: f, base: base, rate: out, bonus: b, extra: out - base, at: m61Now() };
+          return out;
+        }
+      }
+    } catch (e) {}
+    return base;
+  };
+  function m61ViewPremiumPct(f) { return Math.round((M61.viewBonus[f | 0] || 0) * 100); }
+
+  /* 1F 로비 프런트데스크: 전 층 탐색 (손님 층 우선 · 없으면 0F) */
+  var __m61PrevFindFrontDesk = findFrontDesk;
+  findFrontDesk = function () {
+    if (!M61.ready) return __m61PrevFindFrontDesk.apply(this, arguments);
+    var order = [M61.ctx | 0, 0, 1, 2, 3, 4];
+    for (var oi = 0; oi < order.length; oi++) {
+      var f = order[oi]; var fl = M61.floors[f]; if (!fl || !fl.unlocked) continue;
+      for (var zi = 0; zi < fl.zones.length; zi++) {
+        var z = fl.zones[zi]; if (!z || z.type !== 'lobby' || z.status !== 'valid') continue;
+        for (var ii = 0; ii < fl.instances.length; ii++) {
+          var inst = fl.instances[ii];
+          if (inst.itemId !== 'LOB01') continue;
+          if (inst.x < z.x1 || inst.x > z.x2 || inst.y < z.y1 || inst.y > z.y2) continue;
+          if (inst.state !== 'ready' && inst.state !== 'in_use') continue;
+          return inst;
+        }
+      }
+    }
+    return null;
+  };
+
+  /* guestGoFront: 대상 프런트가 다른 층이면 tgtF 힌트로 경로 탐색 */
+  var __m61PrevGuestGoFront = guestGoFront;
+  guestGoFront = function (g) {
+    if (!M61.ready) return __m61PrevGuestGoFront.apply(this, arguments);
+    var gf = (g && typeof g.floor === 'number') ? g.floor | 0 : 0;
+    if (M61.ctx !== gf) m61UseFloor(gf);
+    var fd = findFrontDesk();
+    if (!fd) return __m61PrevGuestGoFront.apply(this, arguments);
+    var savedTgt = M61.tgtF;
+    M61.tgtF = fd.floorId | 0;
+    try { return __m61PrevGuestGoFront.apply(this, arguments); }
+    finally { M61.tgtF = savedTgt; }
+  };
+
+  /* pathToEntry: 손님 현재 층 → 1F 입구(floor 0 entry) */
+  var __m61PrevPathToEntry = pathToEntry;
+  pathToEntry = function (g) {
+    if (!M61.ready) return __m61PrevPathToEntry.apply(this, arguments);
+    var gf = (g && typeof g.floor === 'number') ? g.floor | 0 : 0;
+    if (gf === 0) return __m61PrevPathToEntry.apply(this, arguments);
+    var st = m61WalkableNearF(gf, Math.round(g.x), Math.round(g.y), g);
+    if (!st) return [];
+    var p = m61FindPath(gf, st.x, st.y, 0, G.entry.x, G.entry.y, g);
+    return p || [];
+  };
+
+  /* m60FindCandidates: 2인실 후보 전 층 합산 */
+  var __m61PrevM60FindCandidates = (typeof m60FindCandidates === 'function') ? m60FindCandidates : null;
+  if (__m61PrevM60FindCandidates) {
+    m60FindCandidates = function (type) {
+      if (!M61.ready) return __m61PrevM60FindCandidates.apply(this, arguments);
+      var cur = M61.ctx | 0; var out = [];
+      for (var f = 0; f < 5; f++) {
+        var fl = M61.floors[f]; if (!fl || !fl.unlocked) continue;
+        if (f > 0 && !m61FloorHasTransit(f)) continue;
+        m61UseFloor(f);
+        try { var list = __m61PrevM60FindCandidates.apply(this, arguments) || []; for (var i = 0; i < list.length; i++) out.push(list[i]); } catch (e) {}
+      }
+      m61UseFloor(cur);
+      try { out.sort(function (a, b) { return (a.tier * 10 - a.zone.grade) - (b.tier * 10 - b.zone.grade); }); } catch (e2) {}
+      return out;
+    };
+  }
+
+  /* chooseService: 전 층 시설 후보 (층간 이동 경로) */
+  var __m61PrevChooseService = chooseService;
+  chooseService = function (g) {
+    if (!M61.ready) return __m61PrevChooseService.apply(this, arguments);
+    try {
+      if (g.servicesCount >= 2) return null;
+      var gf = (g && typeof g.floor === 'number') ? g.floor | 0 : 0;
+      if (M61.ctx !== gf) m61UseFloor(gf);
+      var st = m61WalkableNearF(gf, Math.round(g.x), Math.round(g.y), g);
+      if (!st) return null;
+      var zones = [];
+      for (var f = 0; f < 5; f++) {
+        var fl = M61.floors[f]; if (!fl || !fl.unlocked) continue;
+        if (f > 0 && !m61FloorHasTransit(f)) continue;
+        for (var zi = 0; zi < fl.zones.length; zi++) {
+          var z = fl.zones[zi];
+          if (!z || z.status !== 'valid') continue;
+          if (['restaurant', 'bar', 'spa', 'gym'].indexOf(z.type) === -1) continue;
+          if (g.triedZones.indexOf(z.id) !== -1) continue;
+          if (ZONE_TYPES[z.type].unlockStage > cityStage()) continue;
+          zones.push(z);
+        }
+      }
+      zones.sort(function (a, b) { return serviceChance(g, b) - serviceChance(g, a); });
+      var actor = { isGuest: true, zoneId: g.zoneId || null };
+      for (var zj = 0; zj < zones.length; zj++) {
+        var zc = zones[zj];
+        if (rng() > serviceChance(g, zc)) continue;
+        var tag = serviceSeatTag(zc.type);
+        var fl2 = M61.floors[zc.floorId | 0];
+        for (var ii = 0; ii < fl2.instances.length; ii++) {
+          var inst = fl2.instances[ii];
+          if (inst.x < zc.x1 || inst.x > zc.x2 || inst.y < zc.y1 || inst.y > zc.y2) continue;
+          var d = ITEM_BY_ID[inst.itemId]; if (!d) continue;
+          if (d.zoneTags.indexOf(tag) === -1) continue;
+          if (inst.state !== 'ready' && inst.state !== 'in_use') continue;
+          if (inst.reserved.length >= Math.max(1, d.capacity)) continue;
+          var r = m61FindPathToInst(gf, g.x, g.y, inst, actor);
+          if (r) return { zone: zc, inst: inst, path: r.path };
+        }
+      }
+    } catch (e) {}
+    return null;
+  };
+
+  /* moveEntity: 층간 스텝(link) 처리 + 계단/엘리베이터 */
+  var __m61PrevMoveEntity = moveEntity;
+  function m61VerticalStep(e, dt, nxt) {
+    if (nxt.link === 'elevator') {
+      if (!e.m61Elev) {
+        e.m61Elev = { state: 'waiting', target: nxt.f | 0, since: m61Now(), said: 0 };
+        M61.elev.wait.push(e.id);
+      }
+      /* 대기 말풍선: '…' → '엘리베이터 언제 오지?' 1회 */
+      try {
+        var waited = m61Now() - e.m61Elev.since;
+        if (e.m61Elev.said === 0 && waited > 0.8) { e.m61Elev.said = 1; e.bubble = '…'; e.bubbleT = 1.2; }
+        else if (e.m61Elev.said === 1 && waited > 2.2) { e.m61Elev.said = 2; e.bubble = '엘리베이터 언제 오지?'; e.bubbleT = 2.0; }
+      } catch (eB) {}
+      return false;
+    }
+    /* 계단: 3초/층 */
+    e.m61Wait = (e.m61Wait || 0) + dt;
+    if (e.m61Wait >= 3.0) {
+      e.m61Wait = 0;
+      e.floor = nxt.f | 0; e.x = nxt.x; e.y = nxt.y;
+      e.path.shift();
+      M61.stats.stairRides++;
+      try { if (e.isGuest) { e.bubble = '🪜 ' + (e.floor + 1) + 'F 도착'; e.bubbleT = 1.4; } } catch (eB2) {}
+      return e.path.length === 0;
+    }
+    return false;
+  }
+  moveEntity = function (e, dt, spd) {
+    if (!M61.ready || !e || !e.path) return __m61PrevMoveEntity.apply(this, arguments);
+    var f = (typeof e.floor === 'number') ? e.floor | 0 : 0;
+    if (f !== M61.ctx) m61UseFloor(f);
+    if (!e.path.length) return true;
+    var nxt = e.path[0];
+    if (nxt && typeof nxt.f === 'number' && nxt.f !== f) return m61VerticalStep(e, dt, nxt);
+    return __m61PrevMoveEntity.apply(this, arguments);
+  };
+
+  /* 엘리베이터 상태기계 (정원 4 · FIFO) */
+  function m61ElevDing(floor, kind) {
+    var E = M61.elev;
+    E.lastDing = { floor: floor, kind: kind, at: m61Now() };
+    E.display = { text: (kind === 'open' ? '' : '▲') + (floor + 1) + 'F', floor: floor, kind: kind, at: m61Now(), until: m61Now() + 2.0 };
+    try { if (typeof AudioFX !== 'undefined' && AudioFX.play) AudioFX.play('ding'); } catch (e) {}
+    try { m61UpdateElevBadge(); } catch (e2) {}
+  }
+  function m61ElevTick(dt) {
+    if (!M61.ready) return;
+    var E = M61.elev;
+    if (!E) return;
+    if (E.display && m61Now() > E.display.until) E.display = null;
+    /* 사라진 대기자 정리 */
+    E.wait = E.wait.filter(function (id) {
+      var e = m61EntityById(id);
+      if (!e || !e.m61Elev || e.m61Elev.state !== 'waiting') return false;
+      if (typeof e.floor !== 'number') e.floor = 0;
+      return true;
+    });
+    /* 탑승자 정리 */
+    E.riders = E.riders.filter(function (id) {
+      var e = m61EntityById(id);
+      return !!(e && e.m61Elev && e.m61Elev.state === 'riding');
+    });
+    if (E.state === 'moving') {
+      E.timer -= dt;
+      if (E.timer <= 0) {
+        E.floor = E.target; E.state = 'door'; E.doorT = 1.0; E.boardedThisDoor = false;
+        m61ElevDing(E.floor, 'arrive');
+        m61ElevUnload();
+      }
+      return;
+    }
+    if (E.state === 'door') {
+      if (!E.boardedThisDoor) { E.boardedThisDoor = true; m61ElevUnload(); m61ElevBoard(); }
+      E.doorT -= dt;
+      if (E.doorT <= 0) {
+        var nextT = null;
+        for (var i = 0; i < E.riders.length; i++) {
+          var er = m61EntityById(E.riders[i]); if (!er || !er.m61Elev) continue;
+          if ((er.m61Elev.target | 0) !== E.floor) { if (nextT == null || Math.abs(er.m61Elev.target - E.floor) < Math.abs(nextT - E.floor)) nextT = er.m61Elev.target | 0; }
+        }
+        if (nextT != null) { m61ElevGo(nextT); return; }
+        /* 여기 대기자 남았으면 문 다시 열기 */
+        var hereWait = E.wait.some(function (id) { var e = m61EntityById(id); return e && (e.floor | 0) === E.floor; });
+        if (hereWait && E.riders.length < 4) { E.doorT = 1.0; E.boardedThisDoor = false; return; }
+        if (E.wait.length) {
+          var tgt = null;
+          for (var wi = 0; wi < E.wait.length; wi++) {
+            var we = m61EntityById(E.wait[wi]); if (!we) continue;
+            var wf = we.floor | 0;
+            if (tgt == null || Math.abs(wf - E.floor) < Math.abs(tgt - E.floor)) tgt = wf;
+          }
+          if (tgt != null && tgt !== E.floor) { m61ElevGo(tgt); return; }
+        }
+        E.state = 'idle';
+      }
+      return;
+    }
+    /* idle */
+    if (!E.wait.length && !E.riders.length) return;
+    var here = false;
+    for (var h = 0; h < E.wait.length; h++) { var he = m61EntityById(E.wait[h]); if (he && (he.floor | 0) === E.floor) { here = true; break; } }
+    if (here) { E.state = 'door'; E.doorT = 1.0; E.boardedThisDoor = false; m61ElevDing(E.floor, 'open'); m61ElevUnload(); m61ElevBoard(); return; }
+    var tgt2 = null;
+    for (var w2 = 0; w2 < E.wait.length; w2++) {
+      var we2 = m61EntityById(E.wait[w2]); if (!we2) continue;
+      var wf2 = we2.floor | 0;
+      if (tgt2 == null || Math.abs(wf2 - E.floor) < Math.abs(tgt2 - E.floor)) tgt2 = wf2;
+    }
+    if (tgt2 != null && tgt2 !== E.floor) m61ElevGo(tgt2);
+  }
+  function m61ElevGo(target) {
+    var E = M61.elev;
+    E.target = target | 0; E.state = 'moving';
+    E.timer = 0.8 * Math.abs(E.target - E.floor);
+    E.display = { text: (E.target > E.floor ? '▲' : '▼') + (E.target + 1) + 'F', floor: E.target, kind: 'move', at: m61Now(), until: m61Now() + 2.0 };
+    if (E.timer <= 0.05) E.timer = 0.05;
+    try { m61UpdateElevBadge(); } catch (e) {}
+  }
+  function m61ElevUnload() {
+    var E = M61.elev;
+    for (var i = E.riders.length - 1; i >= 0; i--) {
+      var id = E.riders[i];
+      var e = m61EntityById(id); if (!e || !e.m61Elev) { E.riders.splice(i, 1); continue; }
+      if ((e.m61Elev.target | 0) !== E.floor) continue;
+      var nxt = e.path && e.path[0];
+      if (nxt && typeof nxt.f === 'number' && nxt.f !== e.floor) {
+        e.floor = nxt.f | 0; e.x = nxt.x; e.y = nxt.y; e.path.shift();
+      }
+      e.m61Elev = null;
+      E.riders.splice(i, 1);
+      M61.stats.elevRides++;
+      try { if (e.isGuest) { e.bubble = '🛗 ' + (E.floor + 1) + 'F 도착!'; e.bubbleT = 1.6; } } catch (eB) {}
+    }
+  }
+  function m61ElevBoard() {
+    var E = M61.elev;
+    var cap = 4;
+    for (var wi = 0; wi < E.wait.length && E.riders.length < cap; ) {
+      var id = E.wait[wi];
+      var e = m61EntityById(id);
+      if (!e || !e.m61Elev || e.m61Elev.state !== 'waiting') { E.wait.splice(wi, 1); continue; }
+      if ((e.floor | 0) !== E.floor) { wi++; continue; }
+      e.m61Elev.state = 'riding';
+      E.riders.push(id);
+      E.wait.splice(wi, 1);
+      try { if (e.isGuest) { e.bubble = '🛗 탔어요!'; e.bubbleT = 1.2; } } catch (eB) {}
+    }
+    if (E.riders.length > E.maxRiders) E.maxRiders = E.riders.length;
+  }
+
+  /* enqueueJob: floorId 부여 */
+  var __m61PrevEnqueueJob = enqueueJob;
+  enqueueJob = function (kind, targetUid, zoneId, extra) {
+    var j = __m61PrevEnqueueJob.apply(this, arguments);
+    try {
+      if (j && M61.ready) {
+        var f = null;
+        if (zoneId && M61.zoneAll.get(zoneId)) f = M61.zoneAll.get(zoneId).floorId | 0;
+        if (f == null && targetUid && M61.instAll.get(targetUid)) f = M61.instAll.get(targetUid).floorId | 0;
+        if (f == null) f = M61.ctx | 0;
+        j.floorId = f;
+        if (j.m61FloorSet !== f) j.m61FloorSet = f;
+      }
+    } catch (e) {}
+    return j;
+  };
+
+  /* jobApproach: 직원 층 → 작업 대상 층 경로 */
+  var __m61PrevJobApproach = jobApproach;
+  jobApproach = function (job, staff) {
+    if (!M61.ready) return __m61PrevJobApproach.apply(this, arguments);
+    try {
+      var sf = (staff && typeof staff.floor === 'number') ? staff.floor | 0 : 0;
+      var inst = instByUid(job.targetUid); if (!inst) return null;
+      var toF = m61JobFloor(job);
+      var cur = M61.ctx | 0;
+      if (cur !== sf) m61UseFloor(sf);
+      if (toF === sf) {
+        var r = __m61PrevJobApproach.apply(this, arguments);
+        if (r) return r;
+        /* 내부(요리사/픽업) 실패 시 일반 경로 폴백 */
+        var r2 = m61FindPathToInst(sf, staff.x, staff.y, inst, null);
+        return r2 || null;
+      }
+      var res = m61FindPathToInst(sf, staff.x, staff.y, inst, null);
+      return res || null;
+    } catch (e) { return null; }
+  };
+
+  /* completeJob: 작업 층 컨텍스트로 */
+  var __m61PrevCompleteJob = completeJob;
+  completeJob = function (j) {
+    if (!M61.ready || !j) return __m61PrevCompleteJob.apply(this, arguments);
+    var cur = M61.ctx | 0;
+    var jf = m61JobFloor(j);
+    try { if (jf !== cur) m61UseFloor(jf); } catch (e0) {}
+    try { return __m61PrevCompleteJob.apply(this, arguments); }
+    finally { try { m61UseFloor(cur); } catch (e1) {} }
+  };
+
+  /* retryBlockedJobs: 작업별 층 컨텍스트 */
+  retryBlockedJobs = function () {
+    if (!M61.ready) return 0;
+    var requeued = 0; var cur = M61.ctx | 0;
+    try {
+      for (var i = 0; i < G.jobs.length; i++) {
+        var j = G.jobs[i]; if (j.state !== 'blocked') continue;
+        m61UseFloor(m61JobFloor(j));
+        var inst = instByUid(j.targetUid);
+        if (!inst) { j.state = 'done'; continue; }
+        var workers = G.staff.filter(function (s) { return s.role === j.requiredRole && !s.jobId; });
+        var ok = false;
+        var probe = workers.length ? workers[0] : { x: G.entry.x, y: G.entry.y, floor: 0 };
+        if (jobApproach(j, probe)) ok = true;
+        else {
+          var reach = computeReach(null);
+          var acc = instAccess(inst);
+          for (var c = 0; c < acc.length; c++) { if (m61CanWalk(m61JobFloor(j), acc[c][0], acc[c][1], null) && reach[acc[c][1] * G.cols + acc[c][0]]) { ok = true; break; } }
+        }
+        if (ok) { j.state = 'queued'; j.reason = ''; j.blockedAt = 0; requeued++; }
+      }
+    } catch (e) {}
+    m61UseFloor(cur);
+    return requeued;
+  };
+
+  /* countValidType · validZonesOfType: 전 층 */
+  var __m61PrevCountValidType = countValidType;
+  countValidType = function (type) {
+    if (!M61.ready) return __m61PrevCountValidType.apply(this, arguments);
+    var n = 0;
+    for (var f = 0; f < 5; f++) { var fl = M61.floors[f]; if (!fl || (!fl.unlocked && f > 0)) continue; for (var i = 0; i < fl.zones.length; i++) if (fl.zones[i].type === type && fl.zones[i].status === 'valid') n++; }
+    return n;
+  };
+  validZonesOfType = function (type) {
+    if (!M61.ready) return [];
+    var out = [];
+    for (var f = 0; f < 5; f++) { var fl = M61.floors[f]; if (!fl || (!fl.unlocked && f > 0)) continue; for (var i = 0; i < fl.zones.length; i++) if (fl.zones[i].type === type && fl.zones[i].status === 'valid') out.push(fl.zones[i]); }
+    return out;
+  };
+
+  /* ---------------- 5) 루프 래핑: ctx 복원 · 엘리베이터 · 전 층 자동청소 ---------------- */
+  var __m61PrevSimulate = simulate;
+  simulate = function (dt) {
+    var r = __m61PrevSimulate.apply(this, arguments);
+    if (M61.ready) {
+      try { m61ElevTick(dt); } catch (e0) {}
+      try { if (M61.ctx !== M61.active) m61UseFloor(M61.active); } catch (e1) {}
+    }
+    return r;
+  };
+  var __m61PrevUpdateGuests = updateGuests;
+  updateGuests = function (dt) {
+    var r = __m61PrevUpdateGuests.apply(this, arguments);
+    if (M61.ready) { try { if (M61.ctx !== M61.active) m61UseFloor(M61.active); } catch (e) {} }
+    return r;
+  };
+  var __m61PrevUpdateJobs = updateJobsAndStaff;
+  updateJobsAndStaff = function (dt) {
+    var r = __m61PrevUpdateJobs.apply(this, arguments);
+    if (M61.ready) {
+      /* 전 층 clean<70 자동 청소 job (m602AutoCleanTick 은 ctx 층만 순회) */
+      try {
+        if (typeof m602AutoCleanTick === 'function') {
+          var cur = M61.ctx | 0;
+          for (var f = 0; f < 5; f++) {
+            var fl = M61.floors[f]; if (!fl || !fl.unlocked) continue;
+            m61UseFloor(f);
+            var c = m602AutoCleanTick();
+            if (c > 0) M61.stats.autoCleanAll += c;
+          }
+          m61UseFloor(cur);
+        }
+      } catch (e0) {}
+      try { if (M61.ctx !== M61.active) m61UseFloor(M61.active); } catch (e1) {}
+    }
+    return r;
+  };
+
+  /* rollDay: 전 층 가구 유지/전력 합산 (이중 청구 금지 — M5.9 계절 배수 1회) */
+  var __m61PrevRollDay = rollDay;
+  rollDay = function () {
+    if (!M61.ready) return __m61PrevRollDay.apply(this, arguments);
+    var cur = M61.ctx | 0;
+    m61UseFloor(cur);
+    var savedInst = G.instances;
+    var all = [];
+    for (var f = 0; f < 5; f++) { var fl = M61.floors[f]; if (!fl || (!fl.unlocked && f > 0)) continue; for (var i = 0; i < fl.instances.length; i++) all.push(fl.instances[i]); }
+    G.instances = all;
+    var rep = null;
+    try { rep = __m61PrevRollDay.apply(this, arguments); }
+    finally { G.instances = savedInst; m61UseFloor(cur); }
+    return rep;
+  };
+
+  /* ---------------- 6) 저장/복원 (floors[0..4] · 기존 1층 무손실) ---------------- */
+  var FLOOR_ENC61 = { grass: 'g', road: 'r', wood: 'w', carpet: 'c', marble: 'm', spa: 's' };
+  var FLOOR_DEC61 = { g: 'grass', r: 'road', w: 'wood', c: 'carpet', m: 'marble', s: 'spa' };
+  function m61EncodeTiles(tiles, cols, rows) {
+    var fl = [], wl = [], dl = [], pm = [];
+    for (var y = 0; y < rows; y++) {
+      var a = '', b = '', c = '', d = '';
+      for (var x = 0; x < cols; x++) {
+        var t = (tiles[y] && tiles[y][x]) || { floor: 'grass' };
+        a += FLOOR_ENC61[t.floor] || 'g'; b += t.wall ? '1' : '0'; c += t.door ? '1' : '0';
+        d += String((t.pf ? 1 : 0) | (t.pw ? 2 : 0) | (t.pd ? 4 : 0));
+      }
+      fl.push(a); wl.push(b); dl.push(c); pm.push(d);
+    }
+    return { w: cols, h: rows, fl: fl, wl: wl, dl: dl, pm: pm };
+  }
+  function m61DecodeTiles(e) {
+    var out = [];
+    for (var y = 0; y < e.h; y++) {
+      var row = [];
+      for (var x = 0; x < e.w; x++) {
+        var m = (e.pm && e.pm[y] && e.pm[y][x]) ? parseInt(e.pm[y][x], 10) : 0;
+        row.push({ floor: FLOOR_DEC61[e.fl[y][x]] || 'grass', wall: e.wl[y][x] === '1', door: e.dl[y][x] === '1', pf: !!(m & 1), pw: !!(m & 2), pd: !!(m & 4) });
+      }
+      out.push(row);
+    }
+    return out;
+  }
+  function m61NormZones(list, f) {
+    return (list || []).map(function (z) {
+      var o = { id: z.id, type: z.type, name: z.name, x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2, clean: z.clean, floorId: f, status: 'invalid', reasonCodes: [], grade: 1, comfort: 0, area: 0, amenityTags: [], cells: [] };
+      for (var y = z.y1; y <= z.y2; y++) for (var x = z.x1; x <= z.x2; x++) o.cells.push([x, y]);
+      o.area = o.cells.length;
+      return o;
+    });
+  }
+  function m61NormInsts(list, f) {
+    return (list || []).map(function (i) {
+      var tx = String(i.paidTxId || '');
+      var starter = tx.indexOf('tx_starter_') === 0 || tx.indexOf('tx_gift_') === 0;
+      return { uid: i.uid, itemId: i.itemId, x: i.x, y: i.y, rot: i.rot || 0, state: i.state, paidPrice: i.paidPrice, paidTxId: i.paidTxId, reserved: i.reserved || [], progress: i.progress || 0, broken: !!i.broken, paidCost: (i.paidCost !== undefined ? i.paidCost : (starter ? 0 : (i.paidPrice || 0))), source: i.source || (starter ? 'starter' : 'paid'), floorId: f };
+    }).filter(function (i) { return !!ITEM_BY_ID[i.itemId]; });
+  }
+  function m61DecodeFloors(sm, cols, rows) {
+    var floors = [];
+    var meta = { w: cols, h: rows };
+    for (var f = 0; f < 5; f++) {
+      var sf = (sm.floors && sm.floors[f]) || null;
+      if (!sf) { floors.push(m61MakeFloor(f, m61EmptyTiles(cols, rows), [], [], f === 0)); continue; }
+      var tw = (sf.tiles && sf.tiles.w) || cols, th = (sf.tiles && sf.tiles.h) || rows;
+      meta.w = tw; meta.h = th;
+      floors.push(m61MakeFloor(f, m61DecodeTiles(sf.tiles), m61NormZones(sf.zones, f), m61NormInsts(sf.instances, f), sf.unlocked === undefined ? (f === 0) : !!sf.unlocked));
+    }
+    return { floors: floors, meta: meta, active: sm.active | 0, seen5F: !!sm.seen5F };
+  }
+  function m61SerializeAll() {
+    var G2 = G;
+    var out = { version: 1, active: M61.active | 0, seen5F: !!M61.seen5F,
+      unlocked: M61.floors.map(function (f) { return !!f.unlocked; }),
+      floors: M61.floors.map(function (f) {
+        return { floorId: f.floorId, level: f.level, unlocked: !!f.unlocked,
+          tiles: m61EncodeTiles(f.tiles, G2.cols, G2.rows),
+          zones: f.zones.map(function (z) { return { id: z.id, type: z.type, name: z.name, x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2, clean: z.clean }; }),
+          instances: f.instances.map(function (i) { return { uid: i.uid, itemId: i.itemId, x: i.x, y: i.y, rot: i.rot, state: i.state, paidPrice: i.paidPrice, paidTxId: i.paidTxId, paidCost: (i.paidCost !== undefined ? i.paidCost : i.paidPrice), source: i.source || 'paid', reserved: (i.reserved || []).slice(), progress: i.progress || 0, broken: i.broken ? 1 : 0 }; }),
+          camera: f.camera || null };
+      }),
+      guestFloors: {}, staffFloors: {}, jobFloors: {},
+      elev: { floor: M61.elev.floor | 0 } };
+    try { for (var i = 0; i < G.guests.length; i++) { var g = G.guests[i]; if (g) out.guestFloors[g.id] = g.floor | 0; } } catch (e0) {}
+    try { for (var k = 0; k < G.staff.length; k++) { var s = G.staff[k]; if (s) out.staffFloors[s.id] = s.floor | 0; } } catch (e1) {}
+    try { for (var j = 0; j < G.jobs.length; j++) { var jo = G.jobs[j]; if (jo) out.jobFloors[jo.id] = m61JobFloor(jo); } } catch (e2) {}
+    return out;
+  }
+  var __m61PrevSnapshot = snapshot;
+  snapshot = function () {
+    if (!M61.ready) return __m61PrevSnapshot.apply(this, arguments);
+    var sv = M61.ctx | 0;
+    if (sv !== M61.active) m61UseFloor(M61.active);
+    var snap = __m61PrevSnapshot.apply(this, arguments);
+    try { snap.m61 = m61SerializeAll(); } catch (e) {}
+    if (sv !== M61.active) m61UseFloor(sv);
+    return snap;
+  };
+  var __m61PrevRestoreSnap = restoreSnap;
+  restoreSnap = function (snap) {
+    if (!snap) return __m61PrevRestoreSnap.apply(this, arguments);
+    var sm = (snap.m61 && snap.m61.version === 1 && snap.m61.floors && snap.m61.floors.length) ? snap.m61 : null;
+    var pre = null;
+    if (sm) {
+      try {
+        var cols = (snap.tiles && snap.tiles.w) || 20, rows = (snap.tiles && snap.tiles.h) || 16;
+        pre = m61DecodeFloors(sm, cols, rows);
+        M61.floors = pre.floors;
+        M61.active = pre.active | 0; M61.ctx = pre.active | 0;
+        M61.seen5F = !!pre.seen5F;
+        M61.ready = true;
+        M61.elev = { floor: 0, state: 'idle', timer: 0, doorT: 0, target: 0, riders: [], wait: [], display: null, lastDing: null, trips: 0, maxRiders: 0 };
+        m61RebuildMaps();
+        m61UseFloor(M61.active);
+      } catch (ePre) { pre = null; M61.ready = false; }
+    } else {
+      M61.ready = false;
+    }
+    var ok;
+    try { ok = __m61PrevRestoreSnap.apply(this, arguments); }
+    catch (e) { if (!pre) M61.ready = false; throw e; }
+    if (!ok) { M61.ready = false; return ok; }
+    if (pre) {
+      /* base restore 가 만든 G 의 active 층 배열을 preloaded 층 객체로 재결속 */
+      M61.active = pre.active | 0; M61.ctx = pre.active | 0;
+      G.m61 = { version: 1, active: M61.active, unlocked: pre.floors.map(function (f) { return !!f.unlocked; }), seen5F: !!pre.seen5F };
+      m61RebuildMaps(); m61UseFloor(M61.active);
+      try {
+        var gf = sm.guestFloors || {}, sf = sm.staffFloors || {}, jf = sm.jobFloors || {};
+        for (var i = 0; i < G.guests.length; i++) { var g = G.guests[i]; if (g) g.floor = (gf[g.id] !== undefined) ? (gf[g.id] | 0) : 0; }
+        for (var k = 0; k < G.staff.length; k++) { var s = G.staff[k]; if (s) s.floor = (sf[s.id] !== undefined) ? (sf[s.id] | 0) : 0; }
+        for (var j = 0; j < G.jobs.length; j++) { var jo = G.jobs[j]; if (jo) jo.floorId = (jf[jo.id] !== undefined) ? (jf[jo.id] | 0) : 0; }
+        if (sm.elev) M61.elev.floor = sm.elev.floor | 0;
+      } catch (eF) {}
+      m61RefreshAll();
+      try { if (typeof m602SyncRoomStatuses === 'function') { for (var ff = 0; ff < 5; ff++) { m61UseFloor(ff); m602SyncRoomStatuses(); } } } catch (eS) {}
+      m61UseFloor(M61.active);
+    } else {
+      /* 레거시 1층 저장 → floorId 0 무손실 */
+      M61.ready = false;
+      m61FromG();
+      m61RefreshAll();
+      try { if (typeof m602AutoCleanTick === 'function') { m61UseFloor(0); m602AutoCleanTick(); } } catch (eL) {}
+      m61UseFloor(0);
+    }
+    try { m61RailSync(); } catch (eR) {}
+    return ok;
+  };
+
+  /* 새 게임들 */
+  try {
+    var __m61NewGame = newGame;
+    newGame = function () { var r = __m61NewGame.apply(this, arguments); try { m61AfterNewGame(); } catch (e) {} return r; };
+    var __m61NewEmpty = newEmptyGame;
+    newEmptyGame = function () { var r = __m61NewEmpty.apply(this, arguments); try { m61AfterNewGame(); } catch (e) {} return r; };
+    var __m61NewGosh = newGoshiwonGame;
+    newGoshiwonGame = function () { var r = __m61NewGosh.apply(this, arguments); try { m61AfterNewGame(); } catch (e) {} return r; };
+  } catch (eNew61) {}
+
+  /* ---------------- 7) 해금 · 층 전환 · 레일 UI ---------------- */
+  function m61Unlocked(f) { return !!(M61.floors[f] && M61.floors[f].unlocked); }
+  function m61UnlockCost(f) { return M61.unlockCost[f | 0] || 0; }
+  function m61Unlock(f) {
+    f = f | 0;
+    if (f < 1 || f > 4) return { ok: false, reason: 'range' };
+    if (!M61.floors[f]) return { ok: false, reason: 'nofloor' };
+    if (M61.floors[f].unlocked) return { ok: true, already: true, floor: f };
+    if (!M61.floors[f - 1].unlocked) return { ok: false, reason: 'prev' };
+    var cost = m61UnlockCost(f);
+    if (G.cash < cost) return { ok: false, reason: 'cash', cost: cost };
+    G.cash = m61Cent(G.cash - cost);
+    G.daily.capex = m61Cent((G.daily.capex || 0) + cost);
+    M61.floors[f].unlocked = true;
+    if (G.m61) G.m61.unlocked = M61.floors.map(function (x) { return !!x.unlocked; });
+    M61.stats.unlocks++;
+    M61.lastUnlock = { floor: f, cost: cost, at: Date.now(), day: G.day, cash: G.cash };
+    if (f === 4) M61.seen5F = true;
+    try { m61RefreshFloor(f); } catch (e0) {}
+    try { if (typeof saveState === 'function') saveState(true); } catch (e1) {}
+    try { m61RailSync(); } catch (e2) {}
+    return { ok: true, floor: f, cost: cost, line: M61.unlockLines[f], btn: M61.unlockBtns[f] };
+  }
+
+  function m61SwitchFloor(f, opts) {
+    f = f | 0; opts = opts || {};
+    if (f < 0 || f > 4 || !M61.floors[f]) return false;
+    if (!M61.floors[f].unlocked) { m61ShowFloorCard(f); return false; }
+    if (f === M61.active && !opts.force) { m61RailSync(); return true; }
+    try { if (view3d && typeof view3d.camState === 'function' && M61.floors[M61.active]) M61.floors[M61.active].camera = view3d.camState(); } catch (eCam) {}
+    M61.active = f;
+    if (G.m61) G.m61.active = f;
+    m61UseFloor(f);
+    try { selected = null; } catch (eS) {}
+    try { if (typeof inspectorOpen !== 'undefined') { inspectorOpen = false; if (inspectPanel && inspectPanel.classList) inspectPanel.classList.remove('show'); } } catch (eI) {}
+    try { M61.lastSwapUndo = null; } catch (eU) {}
+    try { if (typeof window !== 'undefined' && window.__HA_M602__ && window.__HA_M602__.hideBar) window.__HA_M602__.hideBar(); } catch (eB) {}
+    try { m61RefreshFloor(f); } catch (eR) {}
+    try { if (typeof centerCamera === 'function') centerCamera(); } catch (eC) {}
+    try { if (typeof updateHud === 'function') updateHud(); } catch (eH2) {}
+    try { if (typeof updateInspector === 'function' && typeof inspectorOpen !== 'undefined' && inspectorOpen) updateInspector(); } catch (eI2) {}
+    M61.stats.switches++;
+    /* 0.25s 부드러운 전환 */
+    try {
+      var cv = document.getElementById('m3Canvas') || document.getElementById('mapCanvas');
+      if (cv && cv.classList) { cv.classList.remove('m61-floorfade'); void cv.offsetWidth; cv.classList.add('m61-floorfade'); }
+    } catch (eF) {}
+    /* 층 이름 토스트 1초 (연속 탭은 마지막만) */
+    try {
+      if (M61.toastTimer) { clearTimeout(M61.toastTimer); M61.toastTimer = null; }
+      var el = document.getElementById('toast');
+      if (el) {
+        el.textContent = '🏢 ' + (f + 1) + 'F' + (f === 0 ? ' 로비' : '');
+        el.classList.add('show');
+        M61.toastTimer = setTimeout(function () { try { el.classList.remove('show'); } catch (eT) {} M61.toastTimer = null; }, 1000);
+      }
+    } catch (eT2) {}
+    try { m61RailSync(); } catch (eRS) {}
+    try { if (typeof saveState === 'function') saveState(true); } catch (eSV) {}
+    return true;
+  }
+
+  /* 층 확인/해금 카드 */
+  function m61EnsureFloorModal() {
+    if (!m61Dom) return null;
+    var el = document.getElementById('m61FloorModal');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'm61FloorModal'; el.className = 'm61-fmodal'; el.hidden = true;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    document.body.appendChild(el);
+    el.addEventListener('click', function (ev) {
+      try {
+        var t = ev && ev.target; if (!t || !t.closest) return;
+        if (t.closest('[data-m61cancel]') || t === el) { ev.preventDefault(); ev.stopPropagation(); m61CloseFloorModal(); return; }
+        if (t.closest('[data-m61confirm]')) { ev.preventDefault(); ev.stopPropagation(); m61ConfirmUnlock(); return; }
+        if (t.closest('[data-m61go]')) { ev.preventDefault(); ev.stopPropagation(); var f = M61.modalFloor | 0; m61CloseFloorModal(); m61SwitchFloor(f, { force: true }); return; }
+        var pk = t.closest('[data-m61pick]');
+        if (pk) { ev.preventDefault(); ev.stopPropagation(); var pf = parseInt(pk.getAttribute('data-m61pick'), 10) | 0; m61CloseFloorModal(); if (M61.floors[pf] && M61.floors[pf].unlocked) m61SwitchFloor(pf); else { M61.modalFloor = pf; m61ShowFloorCard(pf); } return; }
+      } catch (e) {}
+    });
+    return el;
+  }
+  function m61CloseFloorModal() {
+    try { var el = document.getElementById('m61FloorModal'); if (el) el.hidden = true; } catch (e) {}
+    M61.modalMode = null;
+  }
+  function m61ShowFloorCard(f) {
+    f = f | 0;
+    if (f < 0 || f > 4) return false;
+    var el = m61EnsureFloorModal(); if (!el) return false;
+    var fl = M61.floors[f]; if (!fl) return false;
+    if (fl.unlocked) { m61SwitchFloor(f); return true; }
+    var cost = m61UnlockCost(f);
+    var prevOk = f > 0 && M61.floors[f - 1].unlocked;
+    var afford = G.cash >= cost;
+    var transitOk = true;   /* 해금 후 계단·엘리베이터를 설치하면 객실·시설 오픈 가능 (없으면 ⚠ 경고) */
+    M61.modalFloor = f;
+    var html = '';
+    if (prevOk && afford && transitOk) {
+      M61.modalMode = 'confirm';
+      html = '<div class="m61-fm-card">' +
+        '<div class="m61-fm-ribbon">🏢 ' + (f + 1) + '층 공사 현장</div>' +
+        '<div class="m61-fm-ava">' + (m61Win && window.__HA_M49__ && window.__HA_M49__.portraitSvg ? (function(){ try { return window.__HA_M49__.portraitSvg('welcome'); } catch(e){ return '🏗️'; } })() : '🏗️') + '</div>' +
+        '<div class="m61-fm-say">여기는 아직 공사 중이에요. <b>' + m61Num(cost) + '원</b> 모으면 문을 열 수 있어요!</div>' +
+        '<div class="m61-fm-cost">도전 비용 <b>' + m61Num(cost) + '원</b> · 보유 ' + m61Num(G.cash) + '원</div>' +
+        '<div class="m61-fm-acts"><button type="button" class="m61-fm-ok" data-m61confirm="' + f + '">🔓 문 열기 (' + m61Num(cost) + '원)</button>' +
+        '<button type="button" class="m61-fm-no" data-m61cancel="1">취소</button></div></div>';
+    } else {
+      M61.modalMode = 'deny';
+      var msg = !prevOk ? ('먼저 ' + f + '층을 열어야 해요!') : (!transitOk ? '⚠ 계단·엘리베이터가 없으면 이 층의 객실·시설을 열 수 없어요!' : '조금만 더 모으면 열려요. 손님 몇 분만 더 모셔볼까요?');
+      html = '<div class="m61-fm-card">' +
+        '<div class="m61-fm-ribbon">🏢 ' + (f + 1) + '층 공사 현장</div>' +
+        '<div class="m61-fm-ava">🏗️</div>' +
+        '<div class="m61-fm-say">' + m61Esc(msg) + '</div>' +
+        '<div class="m61-fm-cost">해금 비용 <b>' + m61Num(cost) + '원</b> · 보유 ' + m61Num(G.cash) + '원' + (afford ? '' : (' · 부족 ' + m61Num(cost - G.cash) + '원')) + '</div>' +
+        '<div class="m61-fm-acts"><button type="button" class="m61-fm-no" data-m61cancel="1">닫기</button></div></div>';
+    }
+    el.innerHTML = html;
+    el.setAttribute('data-floor', f); el.setAttribute('data-mode', M61.modalMode);
+    el.hidden = false;
+    return true;
+  }
+  function m61ConfirmUnlock() {
+    var f = M61.modalFloor | 0;
+    var res = m61Unlock(f);
+    if (!res.ok) { m61ShowFloorCard(f); return res; }
+    m61ShowCelebration(f, res);
+    return res;
+  }
+  function m61ShowCelebration(f, res) {
+    var el = m61EnsureFloorModal(); if (!el) return null;
+    M61.modalMode = 'celebrate';
+    var extra = (f === 4) ? '<div class="m61-fm-5f">🏆 5층 달성! 꼭대기 층까지 올라온 몽글 호텔 — 계속 플레이할 수 있어요!</div>' : '';
+    var html = '<div class="m61-fm-card celebrate" data-celebrate="' + f + '">' +
+      '<div class="m61-fm-ribbon">🎉 ' + (f + 1) + '층 해금!</div>' +
+      '<div class="m61-fm-ava">🎊</div>' +
+      '<div class="m61-fm-say">' + m61Esc(M61.unlockLines[f]) + '</div>' + extra +
+      '<div class="m61-fm-cost small">해금 비용 ' + m61Num(res && res.cost || m61UnlockCost(f)) + '원 · 보유 ' + m61Num(G.cash) + '원</div>' +
+      '<div class="m61-fm-acts"><button type="button" class="m61-fm-ok" data-m61go="' + f + '">' + m61Esc(M61.unlockBtns[f]) + '</button></div></div>';
+    el.innerHTML = html;
+    el.setAttribute('data-floor', f); el.setAttribute('data-mode', 'celebrate');
+    el.hidden = false;
+    try { if (typeof AudioFX !== 'undefined' && AudioFX.play) AudioFX.play('fanfare'); } catch (e0) {}
+    try { if (typeof updateHud === 'function') updateHud(); } catch (e1) {}
+    return M61.unlockLines[f];
+  }
+
+  /* 층 선택 목록 (짧은 화면 축소 레일용 · c3) */
+  function m61ShowFloorList() {
+    var el = m61EnsureFloorModal(); if (!el) return false;
+    M61.modalMode = 'list';
+    var rows = '';
+    for (var f = 4; f >= 0; f--) {
+      var fl = M61.floors[f]; if (!fl) continue;
+      var un = !!fl.unlocked;
+      rows += '<button type="button" class="m61-fl-row' + (f === M61.active ? ' on' : '') + (un ? '' : ' locked') + '" data-m61pick="' + f + '">' +
+        '<b>' + (f + 1) + 'F</b><span>' + (un ? (f === M61.active ? '보는 중' : '이동') : ('🔒 해금 ' + m61Num(m61UnlockCost(f)) + '원')) + '</span></button>';
+    }
+    el.innerHTML = '<div class="m61-fm-card"><div class="m61-fm-ribbon">🏢 층 선택</div><div class="m61-fl-list">' + rows + '</div>' +
+      '<div class="m61-fm-acts"><button type="button" class="m61-fm-no" data-m61cancel="1">닫기</button></div></div>';
+    el.setAttribute('data-floor', M61.active); el.setAttribute('data-mode', 'list');
+    el.hidden = false;
+    return true;
+  }
+
+  /* 우측 48px 층 전환 레일 */
+  function m61EnsureRail() {
+    if (!m61Dom) return null;
+    var el = document.getElementById('m61FloorRail');
+    if (el) { M61.railBuilt = true; return el; }
+    var host = document.getElementById('viewport') || document.body;
+    el = document.createElement('div');
+    el.id = 'm61FloorRail'; el.className = 'm61-rail'; el.setAttribute('role', 'navigation'); el.setAttribute('aria-label', '층 전환');
+    var h = '';
+    for (var f = 4; f >= 0; f--) {
+      h += '<button type="button" class="m61-rail-btn" data-m61floor="' + f + '" aria-label="' + (f + 1) + '층">' +
+        '<b>' + (f + 1) + 'F</b><small class="m61-rail-sub"></small><i class="m61-dot" hidden></i></button>';
+    }
+    el.innerHTML = h;
+    host.appendChild(el);
+    el.addEventListener('click', function (ev) {
+      try {
+        var t = ev && ev.target; if (!t || !t.closest) return;
+        var b = t.closest('[data-m61floor]'); if (!b) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var f = parseInt(b.getAttribute('data-m61floor'), 10) | 0;
+        M61.stats.railClicks = (M61.stats.railClicks || 0) + 1;
+        if (el.classList.contains('c3')) { m61ShowFloorList(); return; }
+        if (!M61.floors[f] || !M61.floors[f].unlocked) { m61ShowFloorCard(f); return; }
+        m61SwitchFloor(f);
+      } catch (e) {}
+    });
+    M61.railBuilt = true;
+    return el;
+  }
+  function m61FloorAttention(f) {
+    var fl = M61.floors[f]; if (!fl) return false;
+    if (f === 0 || fl.unlocked) {
+      for (var i = 0; i < fl.zones.length; i++) { var z = fl.zones[i]; if (z && z.type === 'room' && ((Number(z.clean) || 0) < 70 || (z.reasonCodes && z.reasonCodes.length))) return true; }
+      for (var k = 0; k < G.jobs.length; k++) { var j = G.jobs[k]; if (j && j.kind === 'clean' && j.state !== 'done' && m61JobFloor(j) === f) return true; }
+      for (var g = 0; g < G.guests.length; g++) { var gu = G.guests[g]; if (!gu) continue; if ((gu.floor | 0) !== f) continue; if (gu.state === 'waitFront' || gu.state === 'enter' || gu.state === 'toFront' || gu.state === 'checkin' || gu.state === 'waitClean') return true; }
+      if (M61.elev && M61.elev.wait && M61.elev.wait.length) { for (var we = 0; we < M61.elev.wait.length; we++) { var e = m61EntityById(M61.elev.wait[we]); if (e && (e.floor | 0) === f) return true; } }
+    }
+    return false;
+  }
+  /* 레일이 사이드 툴 아래 · 뷰포트 안에 들어오도록 크기 단계(c1→c2→c3→숨김)와 top 을 맞춘다 */
+  function m61RailFit(rail) {
+    if (!rail) return;
+    var vp = document.getElementById('viewport'); if (!vp) return;
+    var vr = vp.getBoundingClientRect();
+    var st = document.querySelector('.side-tools'); var sr = st ? st.getBoundingClientRect() : null;
+    var topBase = (sr && sr.height > 1) ? Math.round(sr.bottom - vr.top + 6) : 8;
+    if (topBase < 8) topBase = 8;
+    var bottomLimit = Math.round(vr.height - 6);
+    /* 하단 스왑바·가이드 알약이 보이면 그 위까지 */
+    var sb = document.getElementById('m602SwapBar');
+    if (sb && !sb.hidden) { var sbr = sb.getBoundingClientRect(); if (sbr.height > 1) bottomLimit = Math.min(bottomLimit, Math.round(sbr.top - vr.top - 4)); }
+    /* 가이드 알약 · 컨텍스트 바 · 고용 힌트가 보이면 그 위까지 */
+    ['guidePill', 'm34CtxBar', 'hireHint'].forEach(function (id) {
+      try {
+        var el = document.getElementById(id); if (!el) return;
+        if (el.hidden) return;
+        var cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity || '1') < 0.05) return;
+        var r = el.getBoundingClientRect(); if (r.height < 1 || r.width < 1) return;
+        if (r.right < vr.left + 334) return;   /* 레일 x-band(우측 48px: x≥336)를 침범하지 않으면 무시 */
+        bottomLimit = Math.min(bottomLimit, Math.round(r.top - vr.top - 4));
+      } catch (e0) {}
+    });
+    var avail = bottomLimit - topBase;
+    var classes = ['c1', 'c2', 'c3'];
+    rail.classList.remove('c1', 'c2', 'c3', 'm61-rail-hide');
+    var h = rail.offsetHeight || 236;
+    var need = h > avail;
+    for (var i = 0; need && i < classes.length; i++) {
+      rail.classList.add(classes[i]);
+      h = rail.offsetHeight || 0;
+      need = h > avail;
+    }
+    if (need) { rail.classList.add('m61-rail-hide'); return; }
+    var topPx = topBase;
+    if (topPx + h > bottomLimit) topPx = Math.max(2, bottomLimit - h);
+    if (rail.style.top !== topPx + 'px') rail.style.top = topPx + 'px';
+  }
+  function m61RailSync() {
+    if (!m61Dom) return;
+    try {
+      if (!M61.ready) return;
+      var rail = m61EnsureRail(); if (!rail) return;
+      var btns = rail.querySelectorAll('[data-m61floor]');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i]; var f = parseInt(b.getAttribute('data-m61floor'), 10) | 0;
+        var fl = M61.floors[f]; var un = !!(fl && fl.unlocked);
+        var on = (f === M61.active);
+        var cls = 'm61-rail-btn' + (on ? ' on' : '') + (un ? '' : ' locked') + ((!un && M61.floors[f - 1] && M61.floors[f - 1].unlocked) ? ' next' : '');
+        if (b.className !== cls) b.className = cls;
+        var sub = b.querySelector('.m61-rail-sub');
+        var subTxt = un ? (on ? '보는 중' : '') : ('🔒' + (m61UnlockCost(f) >= 1000 ? (m61UnlockCost(f) / 1000) + '천' : m61Num(m61UnlockCost(f))));
+        if (sub && sub.textContent !== subTxt) sub.textContent = subTxt;
+        var tip = un ? ((f + 1) + 'F로 이동') : ('🔒 ' + (f + 1) + '층 — 해금 ' + m61Num(m61UnlockCost(f)) + '원');
+        if (b.title !== tip) b.title = tip;
+        var dot = b.querySelector('.m61-dot');
+        if (dot) { var att = !on && m61FloorAttention(f); if (dot.hidden === att) dot.hidden = !att; }
+      }
+      /* 위치·크기: 사이드 툴 아래 · 뷰포트 안에 딱 맞게 (겹침·잘림 0px) */
+      try { m61RailFit(rail); } catch (ePos) {}
+    } catch (e) {}
+  }
+
+  /* ---------------- 8) HUD 컴팩트(384px 2행) + 전 층 HUD 정보 ---------------- */
+  var __m61PrevM60HudInfo = (typeof m60HudInfo === 'function') ? m60HudInfo : null;
+  if (__m61PrevM60HudInfo) {
+    m60HudInfo = function () {
+      var h = __m61PrevM60HudInfo.apply(this, arguments);
+      try {
+        if (M61.ready && h) {
+          var op = 0, roomZones = {};
+          for (var f = 0; f < 5; f++) { var fl = M61.floors[f]; if (!fl || (!fl.unlocked && f > 0)) continue; for (var i = 0; i < fl.zones.length; i++) { var z = fl.zones[i]; if (z && z.type === 'room' && z.status === 'valid') { op++; roomZones[z.id] = 1; } } }
+          var roomSet = {}, pax = 0;
+          for (var j = 0; j < G.guests.length; j++) {
+            var g = G.guests[j]; if (!g) continue;
+            if (g.m53cut || String(g.id).indexOf('c53_') === 0) continue;
+            var st = g.state;
+            if (st === 'toExit' || st === 'resume') continue;
+            if (st === 'toRoom' || st === 'inRoom') {
+              var zid = g.zoneId || g.stayZoneId || null;
+              if (!zid && g.roomUid) { try { var it2 = instByUid(g.roomUid); if (it2) { var zz2 = zoneById(g.stayZoneId) || zoneFromInstFloor(it2); if (zz2) zid = zz2.id; } } catch (eZ2) {} }
+              if (!zid || !roomZones[zid]) continue;
+              roomSet[zid] = 1; pax++;
+            }
+          }
+          var rooms = Object.keys(roomSet).length; if (rooms > op) rooms = op;
+          h.op = op; h.rooms = rooms; h.inRoom = rooms; h.pax = pax; h.roomIds = Object.keys(roomSet);
+          h.text = '🏨' + rooms + '/' + op + (pax > 0 ? ('·👥' + pax + '명') : '') + (h.teams > 0 ? ('·⏳' + h.teams + '팀') : '');
+          h.title = '객실 ' + rooms + '/' + op + ' · 투숙 ' + pax + '명 · 대기 ' + h.teams + '팀' + (h.waitGuests > 0 ? ('(' + h.waitGuests + '명)') : '');
+        }
+      } catch (e) {}
+      return h;
+    };
+  }
+  function zoneFromInstFloor(it) {
+    try {
+      var fl = M61.floors[it.floorId | 0]; if (!fl) return null;
+      for (var i = 0; i < fl.zones.length; i++) { var z = fl.zones[i]; if (it.x >= z.x1 && it.x <= z.x2 && it.y >= z.y1 && it.y <= z.y2) return z; }
+    } catch (e) {}
+    return null;
+  }
+  function m61HudFix() {
+    if (!m61Dom) return;
+    try {
+      var pill = document.getElementById('guestPill'); if (!pill) return;
+      var eb = document.getElementById('expandBtn');
+      var stats = document.querySelector('.toprow .stats');
+      var toprow = document.querySelector('.toprow');
+      if (!stats || !toprow) return;
+      var need = stats.scrollWidth > stats.clientWidth + 1;
+      if (!need && eb) { var pr = pill.getBoundingClientRect(); var er = eb.getBoundingClientRect(); if (pr.right > er.left - 1) need = true; }
+      var changed = false;
+      if (need && !toprow.classList.contains('m61-hud1c')) { toprow.classList.add('m61-hud1c'); changed = true; }
+      if (changed) { try { if (window.__HA_M42__ && typeof __HA_M42__.layout === 'function') __HA_M42__.layout(); } catch (eL) {} }
+    } catch (e) {}
+  }
+  var __m61PrevUpdateHud = updateHud;
+  updateHud = function () {
+    var r = __m61PrevUpdateHud.apply(this, arguments);
+    if (M61.ready) {
+      try { m61HudFix(); } catch (e0) {}
+      try { m61RailSync(); } catch (e1) {}
+      try { m61UpdateElevBadge(); } catch (e2) {}
+      try { m61SwapUndoBar(); } catch (e3) {}
+    }
+    return r;
+  };
+
+  /* 엘리베이터 표시 배지 (딩동♪ ▲2F ≤2초) */
+  function m61UpdateElevBadge() {
+    if (!m61Dom) return;
+    try {
+      var b = document.getElementById('m61ElevBadge');
+      var E = M61.elev; var disp = E && E.display && m61Now() <= E.display.until ? E.display : null;
+      if (!disp) { if (b) b.hidden = true; return; }
+      if (!b) {
+        b = document.createElement('div'); b.id = 'm61ElevBadge'; b.className = 'm61-elev-badge'; b.hidden = true;
+        (document.getElementById('viewport') || document.body).appendChild(b);
+      }
+      var txt = '🛗 ' + (disp.kind === 'open' ? '딩동♪ ' : '') + disp.text;
+      if (b.textContent !== txt) b.textContent = txt;
+      if (b.hidden) b.hidden = false;
+    } catch (e) {}
+  }
+
+  /* ---------------- 9) 3★ 교체 슬롯 연동 + 즉시 Undo ---------------- */
+  var __m61PrevBedSwap = m601BedSwap;
+  m601BedSwap = function (zid, kind, dryRun) {
+    if (dryRun) return __m61PrevBedSwap.apply(this, arguments);
+    var z = zoneById(zid);
+    var oldInst = null, oldIdx = -1;
+    try { if (z) { oldInst = m601FindRoomBed(z); if (oldInst) oldIdx = G.instances.indexOf(oldInst); } } catch (e0) {}
+    var snapOld = oldInst ? { uid: oldInst.uid, itemId: oldInst.itemId, x: oldInst.x, y: oldInst.y, rot: oldInst.rot, state: oldInst.state, paidPrice: oldInst.paidPrice, paidTxId: oldInst.paidTxId, paidCost: oldInst.paidCost, source: oldInst.source, reserved: (oldInst.reserved || []).slice(), progress: oldInst.progress || 0, broken: !!oldInst.broken, obj: oldInst } : null;
+    var jobsSnap = [];
+    try { for (var i = 0; i < G.jobs.length; i++) { var j = G.jobs[i]; if (oldInst && j.targetUid === oldInst.uid) jobsSnap.push(j); } } catch (e1) {}
+    var seqBefore = (typeof G !== 'undefined' && G) ? G.seq : 0;
+    var cashBefore = G.cash, refBefore = G.daily.refunds || 0, capBefore = G.daily.capex || 0;
+    var res = __m61PrevBedSwap.apply(this, arguments);
+    try {
+      if (res && res.ok && snapOld) {
+        var newInst = instByUid(res.uid);
+        var newSnap = newInst ? { uid: newInst.uid, itemId: newInst.itemId, x: newInst.x, y: newInst.y, rot: newInst.rot, state: newInst.state, paidPrice: newInst.paidPrice, paidTxId: newInst.paidTxId, paidCost: newInst.paidCost, source: newInst.source, reserved: [], progress: newInst.progress || 1, broken: false, obj: newInst } : null;
+        M61.lastSwapUndo = { zoneId: zid, at: Date.now(), old: snapOld, added: newSnap, oldIdx: oldIdx, jobs: jobsSnap, seqBefore: seqBefore,
+          cashBefore: cashBefore, refBefore: refBefore, capBefore: capBefore, diff: res.diff, refund: res.refund, price: res.price, fromKind: (res.kind === 'single' ? 'queen' : res.kind), kind: res.kind };
+        M61.stats.lastSwapUndoAt = Date.now();
+        m61SwapUndoBar(true);
+      }
+    } catch (e2) {}
+    return res;
+  };
+  function m61UndoSwap() {
+    var U = M61.lastSwapUndo;
+    if (!U) return { ok: false, reason: 'nou' };
+    try {
+      var z = zoneById(U.zoneId);
+      if (!z) return { ok: false, reason: 'nozone' };
+      /* 새 침대 제거 */
+      if (U.added && U.added.obj) { var ni = G.instances.indexOf(U.added.obj); if (ni >= 0) G.instances.splice(ni, 1); }
+      /* 기존 침대 완전 복원 (uid·paidCost·paidTxId·위치·상태 그대로) */
+      var o = U.old.obj;
+      o.itemId = U.old.itemId; o.x = U.old.x; o.y = U.old.y; o.rot = U.old.rot; o.state = U.old.state;
+      o.paidPrice = U.old.paidPrice; o.paidTxId = U.old.paidTxId; o.paidCost = U.old.paidCost; o.source = U.old.source;
+      o.reserved = (U.old.reserved || []).slice(); o.progress = U.old.progress; o.broken = U.old.broken;
+      if (G.instances.indexOf(o) === -1) G.instances.splice(Math.max(0, Math.min(G.instances.length, U.oldIdx)), 0, o);
+      /* 재정 정확 복구 */
+      G.cash = m61Cent(U.cashBefore);
+      G.daily.refunds = m61Cent(U.refBefore);
+      G.daily.capex = m61Cent(U.capBefore);
+      /* 교체 때 제거된 작업 복원 */
+      for (var i = 0; i < U.jobs.length; i++) { if (G.jobs.indexOf(U.jobs[i]) === -1) G.jobs.push(U.jobs[i]); }
+      reindexInstances(); bumpTopology();
+      M61.stats.swapsUndone++;
+      M61.lastSwapUndo = null;
+      try { updateHud(); } catch (eH) {}
+      try { saveState(true); } catch (eS) {}
+      try { if (typeof m601Toast === 'function') m601Toast('↩ 침대 교체를 되돌렸어요 — 원래 침대·결제 내역 그대로'); } catch (eT) {}
+      try { m61SwapUndoBar(true); } catch (eU) {}
+      return { ok: true, zoneId: U.zoneId, itemId: o.itemId, paidCost: o.paidCost, cash: G.cash };
+    } catch (e) { return { ok: false, reason: String(e && e.message || e) }; }
+  }
+  function m61EnsureUndoBar() {
+    if (!m61Dom) return null;
+    var el = document.getElementById('m61UndoBar');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'm61UndoBar'; el.className = 'm61-undobar'; el.hidden = true;
+    (document.getElementById('viewport') || document.body).appendChild(el);
+    el.addEventListener('click', function (ev) {
+      try {
+        var t = ev && ev.target; if (!t || !t.closest) return;
+        if (t.closest('[data-m61undo]')) { ev.preventDefault(); ev.stopPropagation(); m61UndoSwap(); }
+        else if (t.closest('[data-m61undox]')) { ev.preventDefault(); ev.stopPropagation(); M61.lastSwapUndo = null; m61SwapUndoBar(true); }
+      } catch (e) {}
+    });
+    return el;
+  }
+  function m61SwapUndoBar(force) {
+    if (!m61Dom) return;
+    try {
+      var U = M61.lastSwapUndo;
+      var bar = document.getElementById('m602SwapBar');
+      var barVisible = !!(bar && !bar.hidden);
+      var el = document.getElementById('m61UndoBar');
+      if (!U || (!barVisible && !force)) { if (el) el.hidden = true; return; }
+      if (!U || !barVisible) { if (el) el.hidden = true; return; }
+      el = m61EnsureUndoBar(); if (!el) return;
+      var z = zoneById(U.zoneId);
+      if (!z || (typeof selected !== 'undefined' && selected && selected.kind === 'zone' && selected.id !== U.zoneId)) { el.hidden = true; return; }
+      var oldName = (ITEM_BY_ID[U.old.itemId] || {}).name || U.old.itemId;
+      var h = '<button type="button" class="m61-undo-btn" data-m61undo="1">↩ 되돌리기 · ' + m61Esc(oldName) + ' 복원</button>' +
+        '<button type="button" class="m61-undo-x" data-m61undox="1" aria-label="되돌리기 닫기">✕</button>';
+      if (el.innerHTML !== h) el.innerHTML = h;
+      var br = bar.getBoundingClientRect(), vr = (document.getElementById('viewport') || document.body).getBoundingClientRect();
+      var uh = el.offsetHeight || 42;
+      var top = Math.max(4, Math.round(br.top - vr.top - uh - 5));
+      el.style.top = top + 'px';
+      el.setAttribute('data-zone', U.zoneId);
+      if (el.hidden) el.hidden = false;
+    } catch (e) {}
+  }
+
+  /* m34 방 가구 슬롯: 교체된 퀸/트윈도 침대 슬롯에 표시 ('＋ 침대' 오표시 0) */
+  if (m61Win && window.__HA_M34_H__ && typeof window.__HA_M34_H__.zoneInspectorHtml === 'function') {
+    var __m61PrevZoneInspectorHtml = window.__HA_M34_H__.zoneInspectorHtml;
+    window.__HA_M34_H__.zoneInspectorHtml = function (z) {
+      var html = '';
+      try { html = __m61PrevZoneInspectorHtml.apply(this, arguments) || ''; } catch (e0) {}
+      var hh = '';
+      try {
+        if (M61.ready && z && z.type === 'room') {
+          var zf = z.floorId | 0;
+          if (zf > 0) {
+            if (!m61FloorHasTransit(zf)) hh = '<div class="m61-floorhint warn">⚠ 계단·엘리베이터 필요 — 수직 이동 시설을 설치해야 이 층 객실을 열 수 있어요</div>';
+            else hh = '<div class="m61-floorhint">🏢 ' + (zf + 1) + 'F · 🌇 뷰 프리미엄 +' + m61ViewPremiumPct(zf) + '%</div>';
+          }
+        }
+        if (M61.ready && z && z.type === 'room' && html.indexOf('data-m34slot="bed"') !== -1 && html.indexOf('data-m34slot="bed" title') === -1) {
+          /* 이 방에 침대(퀸/트윈 포함)가 있는데 '＋ 침대' 로 보이면 실제 침대로 교체 */
+          var fl = M61.floors[z.floorId | 0]; var bed = null; var bd = null;
+          if (fl) for (var i = 0; i < fl.instances.length; i++) { var it = fl.instances[i]; if (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2) continue; var d = ITEM_BY_ID[it.itemId]; if (d && d.zoneTags && d.zoneTags.indexOf('bed') !== -1) { bed = it; bd = d; break; } }
+          if (bed && bd) {
+            var re = /<button class="m34-slot-chip" type="button" data-m34slot="bed" data-zone="[^"]*">＋ 침대<\/button>/;
+            if (re.test(html)) html = html.replace(re, '<button class="m34-slot-chip filled" type="button" data-m34slot="bed" data-zone="' + m61Esc(z.id) + '">🛏️ ' + m61Esc(bd.name) + '<small>★' + (bd.tier || 1) + '</small></button>');
+          }
+        }
+        if (hh) html = hh + html;
+      } catch (e1) {}
+      return html;
+    };
+  }
+
+  /* ---------------- 10) 오프닝 중 시계/영업 정지 보강 (m58 simPaused 훅) ---------------- */
+  if (m61Win && window.__HA_M58__ && typeof window.__HA_M58__.simPaused === 'function') {
+    var __m61PrevSimPaused = window.__HA_M58__.simPaused;
+    window.__HA_M58__.simPaused = function () {
+      var p = false;
+      try { p = __m61PrevSimPaused.apply(this, arguments); } catch (e0) {}
+      try {
+        if (!p && typeof document !== 'undefined') {
+          var ov = document.getElementById('m49Opening');
+          if (ov && !ov.hidden) p = true;
+        }
+      } catch (e1) {}
+      if (p) M61.stats.openingFrozen++;
+      return p;
+    };
+  }
+
+  /* ---------------- 11) 5층 해금/공개 API ---------------- */
+  function m61OnActive(e) { try { if (!M61.ready) return true; return ((e && typeof e.floor === 'number' ? e.floor : 0) | 0) === (M61.active | 0); } catch (x) { return true; } }
+  function m61FloorInfo(f) {
+    var fl = M61.floors[f]; if (!fl) return null;
+    return { floorId: f, level: f + 1, unlocked: !!fl.unlocked, zones: fl.zones.length, instances: fl.instances.length,
+      rooms: fl.zones.filter(function (z) { return z.type === 'room'; }).length, validRooms: fl.zones.filter(function (z) { return z.type === 'room' && z.status === 'valid'; }).length,
+      transits: (M61.transits[f] || []).filter(function (t) { return t.ok; }).length, cost: M61.unlockCost[f], viewPct: m61ViewPremiumPct(f) };
+  }
+  function m61RailInfo() {
+    if (!m61Dom) return null;
+    var rail = document.getElementById('m61FloorRail');
+    if (!rail) return null;
+    var rr = rail.getBoundingClientRect();
+    var vp = document.getElementById('viewport'); var vr = vp.getBoundingClientRect();
+    var btns = [];
+    var bs = rail.querySelectorAll('[data-m61floor]');
+    for (var i = 0; i < bs.length; i++) {
+      var b = bs[i]; var r = b.getBoundingClientRect();
+      btns.push({ f: parseInt(b.getAttribute('data-m61floor'), 10) | 0, text: (b.textContent || '').replace(/\s+/g, ' ').trim(), cls: b.className, title: b.title,
+        x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), dotHidden: b.querySelector('.m61-dot') ? b.querySelector('.m61-dot').hidden : null });
+    }
+    return { rect: { x: Math.round(rr.left), y: Math.round(rr.top), w: Math.round(rr.width), h: Math.round(rr.height), right: Math.round(rr.right), bottom: Math.round(rr.bottom) },
+      vpRight: Math.round(vr.right), vpRightGap: Math.round(vr.right - Math.max.apply(null, btns.map(function (x) { return x.right; }).concat([rr.right]))),
+      buttons: btns };
+  }
+  function m61HudMetrics() {
+    try {
+      var pill = document.getElementById('guestPill'); var eb = document.getElementById('expandBtn'); var stats = document.querySelector('.toprow .stats'); var toprow = document.querySelector('.toprow');
+      if (!pill) return null;
+      var pr = pill.getBoundingClientRect(); var er = eb.getBoundingClientRect(); var sr = stats.getBoundingClientRect();
+      var pills = stats.querySelectorAll('.pill'); var cut = 0;
+      for (var i = 0; i < pills.length; i++) { var p = pills[i]; if (p.scrollWidth > p.clientWidth + 1) cut++; }
+      return { text: pill.textContent, cls: toprow.className, pillRight: Math.round(pr.right), expandLeft: Math.round(er.left), gapPx: Math.round(er.left - pr.right),
+        statsScroll: stats.scrollWidth, statsClient: stats.clientWidth, pillsCut: cut, toprowH: Math.round(toprow.getBoundingClientRect().height),
+        pillW: Math.round(pr.width), pillH: Math.round(pr.height) };
+    } catch (e) { return null; }
+  }
+  function m61PathInfo(fromF, sx, sy, toF, tx, ty, actor) {
+    var p = m61FindPath(fromF, sx, sy, toF, tx, ty, actor || null);
+    if (!p) return null;
+    return p.map(function (st) { return { x: st.x, y: st.y, f: st.f, link: st.link || null }; });
+  }
+
+  try {
+    if (m61Win) {
+      window.__HA_M61__ = {
+        build: 'M6.1.0',
+        ready: function () { return M61.ready; },
+        active: function () { return M61.active; },
+        activeFloor: function () { return M61.active; },
+        ctx: function () { return M61.ctx; },
+        isOnActive: m61OnActive,
+        floors: function () { var o = []; for (var f = 0; f < 5; f++) o.push(m61FloorInfo(f)); return o; },
+        floor: m61FloorInfo,
+        unlockCost: m61UnlockCost,
+        viewBonus: function (f) { return M61.viewBonus[f | 0] || 0; },
+        viewPremiumPct: m61ViewPremiumPct,
+        stats: function () { return JSON.parse(JSON.stringify(M61.stats)); },
+        rail: m61RailInfo, railSync: m61RailSync, hudFix: m61HudFix,
+        switchFloor: m61SwitchFloor,
+        showFloorCard: m61ShowFloorCard,
+        confirmUnlock: m61ConfirmUnlock,
+        unlock: m61Unlock,
+        closeModal: m61CloseFloorModal,
+        showFloorList: m61ShowFloorList,
+        seen5F: function () { return !!M61.seen5F; },
+        modalState: function () {
+          var el = m61Dom ? document.getElementById('m61FloorModal') : null;
+          if (!el) return { exists: false };
+          var r = el.getBoundingClientRect();
+          var card = el.querySelector('.m61-fm-card');
+          return { exists: true, hidden: !!el.hidden, floor: el.getAttribute('data-floor'), mode: el.getAttribute('data-mode') || M61.modalMode,
+            text: (el.textContent || '').replace(/\s+/g, ' ').trim(), rect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) },
+            confirmBtn: el.querySelector('[data-m61confirm]') ? true : false, goBtn: el.querySelector('[data-m61go]') ? true : false };
+        },
+        path: m61PathInfo,
+        elevator: function () { var E = M61.elev; return { floor: E.floor, state: E.state, target: E.target, cap: 4, riders: E.riders.slice(), wait: E.wait.slice(), trips: E.trips, maxRiders: E.maxRiders, display: E.display ? JSON.parse(JSON.stringify(E.display)) : null, lastDing: E.lastDing ? JSON.parse(JSON.stringify(E.lastDing)) : null }; },
+        elevBadge: function () { var b = m61Dom ? document.getElementById('m61ElevBadge') : null; return b ? { hidden: !!b.hidden, text: b.textContent } : null; },
+        lastSwapUndo: function () { return M61.lastSwapUndo ? { zoneId: M61.lastSwapUndo.zoneId, oldItemId: M61.lastSwapUndo.old.itemId, oldPaidCost: M61.lastSwapUndo.old.paidCost, kind: M61.lastSwapUndo.kind } : null; },
+        undoSwap: m61UndoSwap,
+        undoBar: function () { var el = m61Dom ? document.getElementById('m61UndoBar') : null; return el ? { hidden: !!el.hidden, text: (el.textContent || '').replace(/\s+/g, ' ').trim() } : { hidden: true, text: '' }; },
+        hud: m61HudMetrics,
+        serialize: function () { return m61SerializeAll(); },
+        refreshAll: m61RefreshAll,
+        zoneById: function (id) { var z = M61.zoneAll.get(id); return z ? { id: z.id, type: z.type, name: z.name, floorId: z.floorId | 0, status: z.status, clean: z.clean } : null; },
+        instByUid: function (uid) { var i = M61.instAll.get(uid); return i ? { uid: i.uid, itemId: i.itemId, floorId: i.floorId | 0, x: i.x, y: i.y, state: i.state, paidCost: i.paidCost } : null; },
+        guest: function (id) { for (var i = 0; i < G.guests.length; i++) if (G.guests[i] && G.guests[i].id === id) { var g = G.guests[i]; return { id: g.id, state: g.state, floor: g.floor | 0, x: Math.round(g.x * 100) / 100, y: Math.round(g.y * 100) / 100, roomUid: g.roomUid, zoneId: g.zoneId, stayZoneId: g.stayZoneId, pathLen: g.path ? g.path.length : 0, paid: g.paid, timer: g.timer, m61Elev: g.m61Elev || null }; } return null; },
+        guests: function () { var o = []; for (var i = 0; i < G.guests.length; i++) { var g = G.guests[i]; o.push({ id: g.id, state: g.state, floor: g.floor | 0, x: Math.round(g.x * 100) / 100, y: Math.round(g.y * 100) / 100, zoneId: g.zoneId, roomUid: g.roomUid, pathLen: g.path ? g.path.length : 0, paid: g.paid }); } return o; },
+        staff: function () { var o = []; for (var i = 0; i < G.staff.length; i++) { var s = G.staff[i]; o.push({ id: s.id, role: s.role, floor: s.floor | 0, state: s.state, x: Math.round(s.x * 100) / 100, y: Math.round(s.y * 100) / 100, jobId: s.jobId }); } return o; },
+        jobs: function () { return G.jobs.map(function (j) { return { id: j.id, kind: j.kind, targetUid: j.targetUid, zoneId: j.zoneId, floorId: m61JobFloor(j), state: j.state }; }); },
+        test: M61.test,
+        __M: M61
+      };
+    }
+  } catch (eAPI61) {}
+
+  /* DOM 초기화 */
+  if (m61Dom) {
+    try {
+      var m61InitDom = function () {
+        try { m61EnsureRail(); } catch (e0) {}
+        try {
+          var __vp61 = document.getElementById('viewport');
+          if (__vp61 && window.ResizeObserver) new ResizeObserver(function () { try { if (M61.ready) m61RailSync(); } catch (eR) {} }).observe(__vp61);
+          var __st61 = document.querySelector('.side-tools');
+          if (__st61 && window.MutationObserver) new MutationObserver(function () { try { if (M61.ready) m61RailSync(); } catch (eM) {} }).observe(__st61, { attributes: true, childList: true, subtree: true, attributeFilter: ['class', 'style', 'hidden'] });
+          ['guidePill', 'm34CtxBar', 'hireHint', 'alertStrip', 'm602SwapBar'].forEach(function (id) {
+            try {
+              var el = document.getElementById(id);
+              if (el && window.MutationObserver) new MutationObserver(function () { try { if (M61.ready) m61RailSync(); } catch (eM2) {} }).observe(el, { attributes: true, childList: true, subtree: true, attributeFilter: ['class', 'style', 'hidden'] });
+            } catch (e1) {}
+          });
+        } catch (eObs) {}
+        try { m61EnsureFloorModal(); } catch (e1) {}
+        try { m61EnsureUndoBar(); } catch (e2) {}
+        try { if (M61.ready) { m61RailSync(); m61HudFix(); } } catch (e3) {}
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', m61InitDom); else m61InitDom();
+      try { setTimeout(m61InitDom, 120); } catch (eT) {}
+      try { setInterval(function () { try { if (M61.ready) { m61RailSync(); m61HudFix(); m61UpdateElevBadge(); m61SwapUndoBar(); } } catch (eI) {} }, 150); } catch (eI2) {}
+    } catch (eInit) {}
+  }

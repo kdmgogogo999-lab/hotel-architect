@@ -26,14 +26,14 @@
   "A1_kong3d": {
     "kong": {
       "id": "s_11",
-      "dir": 3,
+      "dir": 4,
       "view": "3d-atlas",
       "source": "3d-atlas",
-      "frameKey": "kong:3",
+      "frameKey": "kong:4",
       "carrying": true,
       "domeOpen": 0,
       "x": 162,
-      "y": 318,
+      "y": 321,
       "ppu": 140,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -46,7 +46,6 @@
     "dirs": [
       1,
       4,
-      3,
       2,
       0,
       6
@@ -54,7 +53,6 @@
     "keys": [
       "kong:1",
       "kong:4",
-      "kong:3",
       "kong:2",
       "kong:0",
       "kong:6"
@@ -67,9 +65,9 @@
       },
       "pushedUp": 1,
       "rect": {
-        "x0": 120,
+        "x0": 106,
         "y0": 120,
-        "x1": 267,
+        "x1": 253,
         "y1": 142
       },
       "floats": [
@@ -84,10 +82,10 @@
         }
       ],
       "baseRect": {
-        "x0": 120,
-        "y0": 162,
-        "x1": 267,
-        "y1": 184
+        "x0": 106,
+        "y0": 165,
+        "x1": 253,
+        "y1": 187
       }
     },
     "shot": "/workspace/hotel-architect-project/screenshots/m60_kongi_3d.png"
@@ -150,7 +148,7 @@
       },
       "bookCount": 1,
       "stats": {
-        "spawnedSingle": 7,
+        "spawnedSingle": 6,
         "spawnedParty": 2,
         "spawnedCouple": 2,
         "spawnedFriend": 0,
@@ -364,7 +362,7 @@
         ],
         "hearts": 2,
         "stats": {
-          "spawnedSingle": 7,
+          "spawnedSingle": 6,
           "spawnedParty": 205,
           "spawnedCouple": 203,
           "spawnedFriend": 2,
@@ -486,7 +484,7 @@
         }
       },
       "lb1": {
-        "t": 7.672,
+        "t": 7.789099999999627,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -496,7 +494,7 @@
         "shared": false
       },
       "lb2": {
-        "t": 8.261800000000047,
+        "t": 8.392299999999814,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,

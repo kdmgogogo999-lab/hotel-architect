@@ -1,0 +1,695 @@
+{
+ "build": "M6.1.0",
+ "title": "M6.1 1~5층 다층 호텔 + Round 4 P1 QA",
+ "static": {
+  "build_tag": true,
+  "diag_build": true,
+  "m61_part_in_html": true,
+  "m61_features": true,
+  "m61_no_external": true,
+  "notes_exists": true,
+  "roadmap_m61": true,
+  "readme_m61": true,
+  "readme_clean": true,
+  "qa_exists": true
+ },
+ "S2_migration": {
+  "legacy": {
+   "restoreOk": true,
+   "hasM61State": true,
+   "floorsN": 5,
+   "unlocked": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "active": 0,
+   "fpZ0": "[[\"z_1\",\"lobby\",6,10,9,12,null,null,100,0],[\"z_2\",\"corridor\",2,7,14,8,null,null,100,0],[\"z_3\",\"room\",2,3,5,5,null,null,100,0]]",
+   "fpI0": "[[\"i_4\",\"LOB01\",null,null,null,null,8,11,0,0],[\"i_5\",\"LOB06\",null,null,null,null,6,10,0,0],[\"i_6\",\"bed_001\",null,null,null,null,2,3,0,0],[\"i_7\",\"room_009\",null,null,null,null,5,5,0,0]]",
+   "fpZ1": "[]",
+   "fpI1": "[[\"i_4\",\"LOB01\",null,null,null,null,8,11,0,0],[\"i_5\",\"LOB06\",null,null,null,null,6,10,0,0],[\"i_6\",\"bed_001\",null,null,null,null,2,3,0,0],[\"i_7\",\"room_009\",null,null,null,null,5,5,0,0]]",
+   "floorIds": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allFloor0": true,
+   "cash": 12345,
+   "day": 7,
+   "gameTime": 123.5,
+   "clean": 100,
+   "legacyKeys": 38,
+   "zonesEqual": true,
+   "instEqual": true,
+   "tilesEqual": true,
+   "tilesW": 26,
+   "tilesH": 16,
+   "saved": true
+  },
+  "reload": {
+   "ready": true,
+   "floors": [
+    {
+     "floorId": 0,
+     "level": 1,
+     "unlocked": true,
+     "zones": 3,
+     "instances": 4,
+     "rooms": 1,
+     "validRooms": 1,
+     "transits": 0,
+     "cost": 0,
+     "viewPct": 0
+    },
+    {
+     "floorId": 1,
+     "level": 2,
+     "unlocked": false,
+     "zones": 0,
+     "instances": 0,
+     "rooms": 0,
+     "validRooms": 0,
+     "transits": 0,
+     "cost": 3000,
+     "viewPct": 3
+    },
+    {
+     "floorId": 2,
+     "level": 3,
+     "unlocked": false,
+     "zones": 0,
+     "instances": 0,
+     "rooms": 0,
+     "validRooms": 0,
+     "transits": 0,
+     "cost": 5000,
+     "viewPct": 6
+    },
+    {
+     "floorId": 3,
+     "level": 4,
+     "unlocked": false,
+     "zones": 0,
+     "instances": 0,
+     "rooms": 0,
+     "validRooms": 0,
+     "transits": 0,
+     "cost": 8000,
+     "viewPct": 9
+    },
+    {
+     "floorId": 4,
+     "level": 5,
+     "unlocked": false,
+     "zones": 0,
+     "instances": 0,
+     "rooms": 0,
+     "validRooms": 0,
+     "transits": 0,
+     "cost": 12000,
+     "viewPct": 12
+    }
+   ],
+   "active": 0,
+   "cash": 12345,
+   "day": 7,
+   "zones": [
+    {
+     "id": "z_1",
+     "fid": 0,
+     "clean": 100,
+     "grade": 2
+    },
+    {
+     "id": "z_2",
+     "fid": 0,
+     "clean": 100,
+     "grade": 1
+    },
+    {
+     "id": "z_3",
+     "fid": 0,
+     "clean": 100,
+     "grade": 1
+    }
+   ],
+   "insts": [
+    {
+     "uid": "i_4",
+     "item": "LOB01",
+     "fid": 0
+    },
+    {
+     "uid": "i_5",
+     "item": "LOB06",
+     "fid": 0
+    },
+    {
+     "uid": "i_6",
+     "item": "bed_001",
+     "fid": 0
+    },
+    {
+     "uid": "i_7",
+     "item": "room_009",
+     "fid": 0
+    }
+   ]
+  }
+ },
+ "S4_clean": {
+  "jobs": [
+   {
+    "kind": "clean",
+    "fid": 1,
+    "zid": "z_64"
+   },
+   {
+    "kind": "clean",
+    "fid": 3,
+    "zid": "z_68"
+   }
+  ],
+  "z1": {
+   "id": "z_64",
+   "fid": 1,
+   "status": "valid"
+  },
+  "z3": {
+   "id": "z_68",
+   "fid": 3,
+   "status": "valid"
+  },
+  "autoAll": 2,
+  "cleaned": true,
+  "cleanNow": [
+   {
+    "fid": 1,
+    "clean": 80,
+    "status": "valid"
+   },
+   {
+    "fid": 3,
+    "clean": 80,
+    "status": "valid"
+   }
+  ],
+  "cleanerFloors": [
+   3
+  ]
+ },
+ "S3_multifloor": {
+  "unlocks": [
+   {
+    "f": 1,
+    "cash": 197000,
+    "active": 1,
+    "seen5F": false
+   },
+   {
+    "f": 2,
+    "cash": 192000,
+    "active": 2,
+    "seen5F": false
+   },
+   {
+    "f": 3,
+    "cash": 184000,
+    "active": 3,
+    "seen5F": false
+   },
+   {
+    "f": 4,
+    "cash": 172000,
+    "active": 4,
+    "seen5F": true
+   }
+  ],
+  "build": {
+   "steps": 117,
+   "builderFloors": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "states": [
+    {
+     "uid": "i_12",
+     "item": "COM02",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_15",
+     "item": "COM02",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_18",
+     "item": "COM02",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_27",
+     "item": "COM01",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_21",
+     "item": "COM02",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_30",
+     "item": "COM01",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_24",
+     "item": "COM02",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_33",
+     "item": "COM01",
+     "fid": 0,
+     "st": "ready"
+    }
+   ]
+  },
+  "room5f": {
+   "spot": {
+    "zx": 4,
+    "zy": 1
+   },
+   "zone": {
+    "id": "z_38",
+    "fid": 4,
+    "status": "valid",
+    "res": [],
+    "grade": 1
+   },
+   "rate": 168,
+   "bed": {
+    "uid": "i_40",
+    "fid": 4,
+    "x": 4,
+    "y": 1
+   },
+   "door": {
+    "x": 5,
+    "y": 0
+   }
+  },
+  "guestCycle": {
+   "seen": {
+    "on5F": true,
+    "inRoom5F": true,
+    "paid": 168,
+    "elevRide": true,
+    "checkout": false,
+    "cleanJob": true,
+    "cleanDone": true,
+    "back1F": true,
+    "exited": true
+   },
+   "rate5": 168,
+   "rev0": 150,
+   "rev1": 0,
+   "cleanStaffFloors": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "stats": {
+    "unlocks": 4,
+    "switches": 19,
+    "stairRides": 10,
+    "elevRides": 10,
+    "elevTrips": 0,
+    "swapsUndone": 0,
+    "autoCleanAll": 0,
+    "openingFrozen": 128,
+    "undoCalls": 0,
+    "crossPaths": 41,
+    "premiumCharged": 0,
+    "lastPremium": {
+     "floor": 4,
+     "base": 150,
+     "rate": 168,
+     "bonus": 0.12,
+     "extra": 18,
+     "at": 67.6499999999983
+    },
+    "lastNewAt": 1798446488169,
+    "railClicks": 5
+   }
+  },
+  "premium": {
+   "pct": [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   "rates": [
+    {
+     "fid": 0,
+     "status": "valid",
+     "rate": 150
+    },
+    {
+     "fid": 1,
+     "status": "valid",
+     "rate": 155
+    },
+    {
+     "fid": 2,
+     "status": "valid",
+     "rate": 159
+    },
+    {
+     "fid": 3,
+     "status": "valid",
+     "rate": 164
+    },
+    {
+     "fid": 4,
+     "status": "valid",
+     "rate": 168
+    }
+   ],
+   "ok": true,
+   "base": 150,
+   "expect": [
+    150,
+    155,
+    159,
+    164,
+    168
+   ]
+  },
+  "shot5f": {
+   "badge": {
+    "badge": true,
+    "txt": "🛗 ▼3F",
+    "active": 0,
+    "guests": [
+     "toRoom@2",
+     "toRoom@0"
+    ],
+    "elev": "moving@4 r0"
+   },
+   "inRoom": {
+    "ok": true,
+    "guests": [
+     "inRoom@4",
+     "toRoom@1"
+    ],
+    "cash": 168639.29,
+    "rev": 336
+   }
+  },
+  "cleanJobs": {
+   "jobs": [
+    {
+     "kind": "clean",
+     "fid": 1,
+     "zid": "z_64"
+    },
+    {
+     "kind": "clean",
+     "fid": 3,
+     "zid": "z_68"
+    }
+   ],
+   "z1": {
+    "id": "z_64",
+    "fid": 1,
+    "status": "valid"
+   },
+   "z3": {
+    "id": "z_68",
+    "fid": 3,
+    "status": "valid"
+   },
+   "autoAll": 2,
+   "cleaned": true,
+   "cleanNow": [
+    {
+     "fid": 1,
+     "clean": 80,
+     "status": "valid"
+    },
+    {
+     "fid": 3,
+     "clean": 80,
+     "status": "valid"
+    }
+   ],
+   "cleanerFloors": [
+    3
+   ]
+  },
+  "reload": {
+   "ready": true,
+   "cash": 168437,
+   "day": 2,
+   "active": 0,
+   "room5": {
+    "id": "z_38",
+    "fid": 4,
+    "status": "valid",
+    "rate": 168,
+    "clean": 100
+   },
+   "transits": [
+    1,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  "shot5f_path": "/workspace/hotel-architect-project/screenshots/m61_5f_active_guest.png",
+  "shotLobby_path": "/workspace/hotel-architect-project/screenshots/m61_lobby_and_elevator.png"
+ },
+ "S6_layout": {
+  "rail": {
+   "rail": {
+    "x": 336,
+    "y": 404,
+    "w": 46,
+    "h": 236,
+    "right": 382,
+    "bottom": 640
+   },
+   "btns": [
+    {
+     "f": 4,
+     "cls": "m61-rail-btn locked",
+     "txt": "5F🔒12천",
+     "title": "🔒 5층 — 해금 12,000원",
+     "x": 336,
+     "y": 404,
+     "w": 46,
+     "h": 44,
+     "right": 382,
+     "sub": "🔒12천"
+    },
+    {
+     "f": 3,
+     "cls": "m61-rail-btn locked",
+     "txt": "4F🔒8천",
+     "title": "🔒 4층 — 해금 8,000원",
+     "x": 336,
+     "y": 452,
+     "w": 46,
+     "h": 44,
+     "right": 382,
+     "sub": "🔒8천"
+    },
+    {
+     "f": 2,
+     "cls": "m61-rail-btn locked",
+     "txt": "3F🔒5천",
+     "title": "🔒 3층 — 해금 5,000원",
+     "x": 336,
+     "y": 500,
+     "w": 46,
+     "h": 44,
+     "right": 382,
+     "sub": "🔒5천"
+    },
+    {
+     "f": 1,
+     "cls": "m61-rail-btn locked next",
+     "txt": "2F🔒3천",
+     "title": "🔒 2층 — 해금 3,000원",
+     "x": 336,
+     "y": 548,
+     "w": 46,
+     "h": 44,
+     "right": 382,
+     "sub": "🔒3천"
+    },
+    {
+     "f": 0,
+     "cls": "m61-rail-btn on",
+     "txt": "1F보는 중",
+     "title": "1F로 이동",
+     "x": 336,
+     "y": 596,
+     "w": 46,
+     "h": 44,
+     "right": 382,
+     "sub": "보는 중"
+    }
+   ],
+   "sideBottom": 398,
+   "vpRight": 384,
+   "vpTop": 81,
+   "vpBottom": 702,
+   "guideTop": 624,
+   "guideRight": 329
+  },
+  "hud": {
+   "text": "🏨1/4·👥1명·⏳1팀",
+   "cls": "toprow m61-hud1c",
+   "pillRight": 276,
+   "expandLeft": 307,
+   "gapPx": 31,
+   "statsScroll": 294,
+   "statsClient": 294,
+   "pillsCut": 0,
+   "toprowH": 32,
+   "pillW": 88,
+   "pillH": 19
+  },
+  "shot_path": "/workspace/hotel-architect-project/screenshots/m61_floor_rail_and_unlock.png"
+ },
+ "S7_opening": {
+  "cuts": [
+   {
+    "cut": "1",
+    "gt": 0,
+    "day": "📅 1일차 08:30",
+    "revSum": 0,
+    "guests": 0,
+    "card": {
+     "t": 190,
+     "b": 634,
+     "h": 443,
+     "w": 352
+    },
+    "gapRatio": 0.462,
+    "skipHidden": false,
+    "skipH": 54,
+    "hintFont": 12.5,
+    "hintColor": "rgb(74, 54, 38)",
+    "btn": "✦ 다음 대사 보기 ▸"
+   },
+   {
+    "cut": "2",
+    "gt": 0,
+    "day": "📅 1일차 08:30",
+    "revSum": 0,
+    "guests": 0,
+    "card": {
+     "t": 190,
+     "b": 634,
+     "h": 443,
+     "w": 352
+    },
+    "gapRatio": 0.462,
+    "skipHidden": false,
+    "skipH": 54,
+    "hintFont": 12.5,
+    "hintColor": "rgb(74, 54, 38)",
+    "btn": "✦ 다음 대사 보기 ▸"
+   },
+   {
+    "cut": "3",
+    "gt": 0,
+    "day": "📅 1일차 08:30",
+    "revSum": 0,
+    "guests": 0,
+    "card": {
+     "t": 190,
+     "b": 634,
+     "h": 443,
+     "w": 352
+    },
+    "gapRatio": 0.462,
+    "skipHidden": true,
+    "skipH": 0,
+    "hintFont": 12.5,
+    "hintColor": "rgb(74, 54, 38)",
+    "btn": "✨ 좋아요, 시작해요!"
+   }
+  ],
+  "after": {
+   "vis": false,
+   "gt": 0.6,
+   "meta": {
+    "opening3Done": true,
+    "firstGuest": "하늘"
+   }
+  }
+ },
+ "S8_swap": {
+  "swap": {
+   "afterSwap": {
+    "bed": {
+     "uid": "i_11",
+     "itemId": "bed_013",
+     "paidCost": 381
+    },
+    "cash": 20899,
+    "slotTxt": "🛏️ 퀸 우드침대 ★3",
+    "undoBar": {
+     "hidden": false,
+     "text": "↩ 되돌리기 · 패브릭 헤드보드 침대 복원✕"
+    }
+   },
+   "afterUndo": {
+    "beds": [
+     {
+      "uid": "bs1",
+      "itemId": "bed_014",
+      "paidCost": 1280,
+      "paidTxId": "tx_set_1",
+      "x": 2,
+      "y": 3
+     }
+    ],
+    "cash": 20000,
+    "refunds": 0,
+    "capex": 0,
+    "slotTxt": "🛏️ 패브릭 헤드보드 침대 ★3"
+   },
+   "statusBroken": {
+    "bad": "REPAIRING",
+    "guide": "🔧 침대 고장 · 수리공 180원 부르기",
+    "inspHasBroken": true
+   }
+  }
+ }
+}

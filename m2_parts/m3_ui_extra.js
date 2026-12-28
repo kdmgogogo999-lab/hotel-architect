@@ -9,7 +9,7 @@
     try {
       if (typeof window === 'undefined') return null;
       if (!window.__HA_DIAG__) {
-        window.__HA_DIAG__ = { build: 'M6.0.2', s1: 'JS_OK', mode: 'PENDING', errors: [] };
+        window.__HA_DIAG__ = { build: 'M6.1.0', s1: 'JS_OK', mode: 'PENDING', errors: [] };
       }
       return window.__HA_DIAG__;
     } catch (e) { return null; }

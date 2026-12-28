@@ -1449,7 +1449,7 @@
    * 7) 공개 API (테스트 · 진단)
    * ================================================================ */
   window.__HA_M53__ = {
-    build: 'M6.0.2',
+    build: 'M6.1.0',
     coreTags: M53_CORE_TAGS.slice(),
     labels: JSON.parse(JSON.stringify(M53_LABEL)),
     toasts: JSON.parse(JSON.stringify(M53_TOAST)),

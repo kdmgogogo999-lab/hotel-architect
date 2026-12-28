@@ -154,6 +154,9 @@
         if (btn) btn.textContent = (idx < 2) ? '✦ 다음 대사 보기 ▸' : '✨ 좋아요, 시작해요!';
         var hint = document.getElementById('m49TapHint');
         if (hint) hint.textContent = (idx < 2) ? '버튼 또는 화면을 누르면 다음 대사로 넘어가요 ▸' : '준비됐어요! [좋아요, 시작해요!]를 눌러 주세요';
+        /* M6.1 — 컷 3에서는 건너뛰기 제거 */
+        var sk = document.getElementById('m49SkipBtn');
+        if (sk) { sk.hidden = (idx >= 2); if (idx >= 2) sk.setAttribute('aria-hidden', 'true'); else sk.removeAttribute('aria-hidden'); }
       } catch (e) {}
     }
     function m49TypeLine(idx) {
@@ -171,6 +174,8 @@
         }
         var btnEarly = document.getElementById('m49StartBtn');
         if (btnEarly) btnEarly.textContent = (idx < 2) ? '✦ 다음 대사 보기 ▸' : '✨ 좋아요, 시작해요!';
+        var skE = document.getElementById('m49SkipBtn');
+        if (skE) { skE.hidden = (idx >= 2); if (idx >= 2) skE.setAttribute('aria-hidden', 'true'); else skE.removeAttribute('aria-hidden'); }
         el.className = 'm49-line is-on is-cur is-typing';
         el.textContent = '';
         var t0 = Date.now();
@@ -250,6 +255,7 @@
         ov.hidden = false;
         var btn0 = document.getElementById('m49StartBtn');
         if (btn0) btn0.textContent = '✦ 다음 대사 보기 ▸';
+        var sk0 = document.getElementById('m49SkipBtn'); if (sk0) { sk0.hidden = false; sk0.removeAttribute('aria-hidden'); }
         var hint0 = document.getElementById('m49TapHint');
         if (hint0) hint0.textContent = '버튼 또는 화면을 누르면 다음 대사로 넘어가요 ▸';
         m49TypeLine(0);
@@ -621,7 +627,7 @@
 
     try {
       window.__HA_M49__ = {
-        build: 'M6.0.2',
+        build: 'M6.1.0',
         lines: function () { return M49_LINES.slice(); },
         moods: function () { return M49_LINE_MOODS.slice(); },
         story: function () { return JSON.parse(JSON.stringify(M49_STORY)); },
@@ -655,6 +661,6 @@
         resetGuideObserver: function () { m49LastObsKey = null; return true; },
         pending: function () { return !!m49PendingNew; }
       };
-      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.0.2'; } catch (eV) {}
+      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.1.0'; } catch (eV) {}
     } catch (eAPI) {}
   })();

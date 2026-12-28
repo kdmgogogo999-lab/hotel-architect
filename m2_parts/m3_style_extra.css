@@ -2057,3 +2057,144 @@ body.m601-first5 .goal-chip { display: none !important; }
 
 /* M6.0.2 — 검사창 재렌더 시 브라우저 스크롤 앵커링으로 scrollTop 이 튀지 않게 고정 */
 .inspect-panel, #inspectBody { overflow-anchor: none; }
+
+/* ==================================================================
+ * M6.1 — 1~5층 다층 호텔 + Round 4 P1 (오프닝 컴팩트/정지 · HUD 2행 · 층 레일/카드 · Undo)
+ * ================================================================== */
+/* A. 오프닝 컴팩트 + 안내 글자 가독성 (빈 공간 추가 축소 · 12.5px) */
+.m49-skip[hidden] { display: none !important; }
+@media (min-height: 600px) {
+  .m49-open-card { padding: 30px 16px 16px; }
+  .m49-open-stage { gap: 4px; margin-top: 4px; }
+  .m49-open-portrait { width: 154px; height: 154px; }
+  .m49-open-name b { font-size: 20px; }
+  .m49-outline-none { outline: none; }
+  .m49-dialog { margin-top: 10px; padding: 14px 15px; min-height: 82px; }
+  .m49-line { font-size: 15px; line-height: 1.55; }
+  .m49-dots { margin-top: 8px; }
+  .m49-open-acts { margin-top: 10px; }
+  .m49-start { min-height: 54px; font-size: 18.5px; }
+  .m49-skip { min-height: 54px; font-size: 12.5px; }
+  .m49-tap-hint { font-size: 12.5px; margin-top: 8px; padding: 5px 12px; line-height: 1.3; }
+}
+
+/* B. 384px HUD 컴팩트 2행 (⏳ 대기 팀 포함 잘림 0px) */
+.toprow.m61-hud2 { align-items: flex-start; }
+.toprow.m61-hud2 .stats { flex-wrap: wrap; overflow-x: visible; row-gap: 3px; gap: 3px; align-content: center; }
+.toprow.m61-hud2 .pill { padding: 3px 6px; font-size: 11px; letter-spacing: -0.02em; }
+.toprow.m61-hud2 .pill small { font-size: 9.5px; }
+.toprow.m61-hud2 .stats .pill { max-width: 100%; }
+.toprow.m61-hud3 .pill { font-size: 10px; padding: 2px 5px; }
+.toprow.m61-hud3 .m601-hico-gap { margin-left: 0; }
+
+/* C. 우측 48px 층 전환 레일 (5F→1F · 44×44 이상 · 0.25s 전환) — .side-tools 플로우 아래에 붙어 겹침 0 */
+.m61-rail {
+  position: absolute; right: 2px; top: 8px; z-index: 21;
+  display: flex; flex-direction: column; gap: 4px; align-items: flex-end; pointer-events: none;
+  width: 46px;
+}
+.m61-rail.c1 { gap: 1px; }
+.m61-rail.c1 .m61-rail-btn { height: 26px; min-height: 26px; border-radius: 8px 0 0 8px; }
+.m61-rail.c1 .m61-rail-btn small { display: none; }
+.m61-rail.c1 .m61-rail-btn .m61-dot { left: 3px; top: 3px; width: 6px; height: 6px; }
+.m61-rail.c2 { gap: 1px; }
+.m61-rail.c2 .m61-rail-btn { height: 18px; min-height: 18px; border-radius: 6px 0 0 6px; }
+.m61-rail.c2 .m61-rail-btn small { display: none; }
+.m61-rail.c2 .m61-rail-btn b { font-size: 9.5px; }
+.m61-rail.c2 .m61-rail-btn .m61-dot { left: 2px; top: 3px; width: 5px; height: 5px; }
+.m61-rail.c3 .m61-rail-btn { display: none; }
+.m61-rail.c3 .m61-rail-btn.on { display: flex; height: 30px; min-height: 30px; width: 46px; flex-direction: row; gap: 3px; }
+.m61-rail.c3 .m61-rail-btn small { display: none; }
+.m61-rail.c3 .m61-rail-btn b { font-size: 11px; }
+.m61-rail.m61-rail-hide { display: none !important; }
+.m61-rail-btn {
+  pointer-events: auto; position: relative; width: 46px; min-width: 44px; height: 44px; min-height: 44px;
+  box-sizing: border-box; padding: 0; cursor: pointer;
+  border-radius: 12px 0 0 12px; border: 1.5px solid #c9a77a; border-right: none;
+  background: linear-gradient(180deg, #fffdf8, #f6ead6); color: #5a4326;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; line-height: 1.05;
+  box-shadow: -2px 3px 8px rgba(60, 40, 20, 0.18);
+  font-family: Pretendard, sans-serif;
+}
+.m61-rail-btn b { font-size: 12.5px; font-weight: 900; letter-spacing: -0.02em; }
+.m61-rail-btn small { font-size: 8px; font-weight: 800; color: #7a5a34; }
+.m61-rail-btn.on {
+  background: linear-gradient(180deg, #6b4a32, #4f3523); color: #fff; border-color: #3f2a1b;
+  box-shadow: -4px 3px 0 #b8642c, -5px 5px 12px rgba(40, 25, 12, 0.32);
+}
+.m61-rail-btn.on small { color: #ffe7b8; }
+.m61-rail-btn.locked { background: linear-gradient(180deg, #f3eee5, #e6ddcf); color: #6b6257; border-style: dashed; }
+.m61-rail-btn.locked small { color: #6b6257; }
+.m61-rail-btn.next { border-color: #e0a53e; box-shadow: -2px 3px 8px rgba(200, 150, 40, 0.35), 0 0 0 2px rgba(242, 193, 78, 0.25); animation: m61RailGlow 1.9s ease-in-out infinite; }
+@keyframes m61RailGlow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.08); } }
+.m61-rail-btn .m61-dot { position: absolute; left: 4px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: #e0563c; box-shadow: 0 0 0 1.5px #fff; }
+.m61-rail-btn .m61-dot[hidden] { display: none; }
+.m61-floorfade { animation: m61FloorFade 0.25s ease-out; }
+@keyframes m61FloorFade { 0% { opacity: 0.35; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+
+/* D. 층 해금/축하 카드 */
+.m61-fmodal {
+  position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center;
+  background: rgba(40, 28, 18, 0.45); padding: 16px;
+}
+.m61-fmodal[hidden] { display: none !important; }
+.m61-fm-card {
+  position: relative; width: min(320px, 100%); box-sizing: border-box; text-align: center;
+  background: linear-gradient(180deg, #FFF8F0 0%, #FFF1E6 60%, #EDF6EF 100%);
+  border: 2px solid #F4B8A8; border-radius: 20px; padding: 26px 14px 14px;
+  box-shadow: 0 20px 48px rgba(120, 70, 50, 0.32), inset 0 1px 0 #fff;
+}
+.m61-fm-ribbon {
+  position: absolute; left: 50%; top: -1px; transform: translateX(-50%);
+  padding: 5px 14px 6px; border-radius: 0 0 14px 14px; white-space: nowrap;
+  background: linear-gradient(180deg, #F6D68A, #E9B95A); border: 1.5px solid #d9a540; border-top: none;
+  font-family: Jua, Pretendard, sans-serif; font-size: 12.5px; color: #6b4a16;
+}
+.m61-fm-ava { width: 84px; height: 84px; margin: 4px auto 2px; border-radius: 50%; overflow: hidden; background: #FFF3E8; border: 3px solid #CFE4D6; display: flex; align-items: center; justify-content: center; font-size: 38px; }
+.m61-fm-ava svg { width: 100%; height: 100%; display: block; }
+.m61-fm-say { font-size: 13.5px; line-height: 1.5; font-weight: 800; color: #4a3528; word-break: keep-all; padding: 6px 4px 2px; }
+.m61-fm-say b { color: #b05f4e; }
+.m61-fm-cost { margin-top: 6px; font-size: 11px; font-weight: 800; color: #6b4a16; background: #fff8e6; border: 1px solid #e6cf9c; border-radius: 10px; padding: 4px 8px; display: inline-block; }
+.m61-fm-cost.small { font-size: 9.5px; font-weight: 700; color: #7a6240; }
+.m61-fm-5f { margin-top: 6px; font-size: 12px; font-weight: 900; color: #8a4a1a; background: linear-gradient(180deg, #fff3cf, #ffe2a0); border: 1.5px solid #e2ac4a; border-radius: 12px; padding: 6px 8px; }
+.m61-fm-acts { display: flex; gap: 6px; margin-top: 10px; }
+.m61-fm-ok { flex: 1; min-height: 46px; border: none; border-radius: 13px; cursor: pointer; background: linear-gradient(180deg, #F49C7E, #E77B5D); color: #fff; font-family: Jua, Pretendard, sans-serif; font-size: 15.5px; box-shadow: 0 4px 0 #b85a40; }
+.m61-fm-ok:active { transform: translateY(2px); box-shadow: 0 2px 0 #b85a40; }
+.m61-fm-no { flex: 0 0 auto; min-height: 46px; padding: 0 14px; border-radius: 13px; cursor: pointer; border: 1.5px solid #c9a58f; background: #fffdf8; color: #4a3626; font-weight: 900; font-size: 12.5px; }
+
+/* E. 3★ 교체 즉시 Undo 바 (스왑바 바로 위) */
+.m61-undobar {
+  position: absolute; left: 6px; right: 6px; z-index: 27; display: flex; gap: 5px; align-items: stretch;
+  background: rgba(255, 248, 236, 0.99); border: 1.5px solid #d8a24a; border-radius: 13px; padding: 4px 5px;
+  box-shadow: 0 6px 16px rgba(60, 40, 15, 0.26); touch-action: manipulation; pointer-events: auto;
+}
+.m61-undobar[hidden] { display: none !important; }
+.m61-undo-btn { flex: 1; min-height: 32px; border-radius: 10px; border: 1.5px solid #c98a2c; background: #fff3d4; color: #6b4310; font-weight: 900; font-size: 12px; cursor: pointer; }
+.m61-undo-btn:active { transform: scale(0.97); }
+.m61-undo-x { flex: 0 0 32px; min-height: 32px; border-radius: 10px; border: 1px solid #d8c7b5; background: #fffdf8; color: #4a3626; font-weight: 900; cursor: pointer; }
+
+/* F. 엘리베이터 표시 배지 */
+.m61-elev-badge {
+  position: absolute; left: 50%; top: 46px; transform: translateX(-50%); z-index: 22; pointer-events: none;
+  background: rgba(58, 42, 32, 0.9); color: #fff; font-size: 12px; font-weight: 900; padding: 5px 12px; border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+.m61-elev-badge[hidden] { display: none !important; }
+
+/* G. 객실 인스펙터 층/뷰 프리미엄 안내 */
+.m61-floorhint { margin-top: 4px; font-size: 10px; font-weight: 800; color: #3f5677; background: #eef4fc; border: 1px solid #bccfe6; border-radius: 8px; padding: 2px 7px; display: inline-block; }
+.m61-floorhint.warn { color: #8a3324; background: #fde9e4; border-color: #efb9ab; }
+
+/* B2. HUD 1행 컴팩트 (같은 높이 유지 · ⏳ 대기 팀 포함 0px 잘림) */
+.toprow.m61-hud1c .stats { gap: 2px; }
+.toprow.m61-hud1c .pill { padding: 2px 4px; font-size: 10px; letter-spacing: -0.04em; }
+.toprow.m61-hud1c .pill small { font-size: 8.5px; }
+.toprow.m61-hud1c .m601-hico { margin-right: 0 !important; }
+.toprow.m61-hud1c .m601-hdot { margin: 0 -0.5px; }
+
+/* H. 층 선택 목록 (축소 레일 c3) */
+.m61-fl-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.m61-fl-row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid #d8c7b5; background: #fffdf8; color: #4a3626; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+.m61-fl-row b { font-size: 14px; color: #6b4a32; }
+.m61-fl-row.on { border-color: #c9583f; background: #fdebe3; }
+.m61-fl-row.locked { background: #f3eee5; color: #6b6257; border-style: dashed; }

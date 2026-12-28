@@ -6,6 +6,12 @@
    * Pure Canvas 2D on the phone (Android WebView blocks WebGL): painter's-algorithm depth
    * sorting, depth-correct hit testing, pinch/pan, day-night tint, overlays.
    * ================================================================== */
+
+  /* M6.1 — 다층: 현재 보고 있는 층(active)의 손님·직원만 그린다 */
+  function m61ViewSameFloor(e) {
+    try { if (typeof window !== 'undefined' && window.__HA_M61__ && window.__HA_M61__.isOnActive) return window.__HA_M61__.isOnActive(e); } catch (e0) {}
+    return true;
+  }
   const M3_START_HOUR = 8.5;
   const M3_LIGHT_KEYS = [
     { h: 0.0,  skyTop: 0x24315e, skyBot: 0x44578a, hemiSky: 0xa9b8e8, hemiGnd: 0x55637a, hemi: 0.88, sunCol: 0xbccaff, sunI: 1.02, night: 1.00 },
@@ -586,8 +592,8 @@
         const dk = x + ',' + y;
         let da = doorAng[dk]; if (!da) da = doorAng[dk] = { ang: 0 };
         let near = false;
-        for (let gi = 0; gi < G.guests.length; gi++) { const g = G.guests[gi]; if (Math.abs(g.x - x) < 1.1 && Math.abs(g.y - y) < 1.1) { near = true; break; } }
-        if (!near) for (let si = 0; si < G.staff.length; si++) { const s = G.staff[si]; if (Math.abs(s.x - x) < 1.1 && Math.abs(s.y - y) < 1.1) { near = true; break; } }
+        for (let gi = 0; gi < G.guests.length; gi++) { const g = G.guests[gi]; if (m61ViewSameFloor(g) && Math.abs(g.x - x) < 1.1 && Math.abs(g.y - y) < 1.1) { near = true; break; } }
+        if (!near) for (let si = 0; si < G.staff.length; si++) { const s = G.staff[si]; if (m61ViewSameFloor(s) && Math.abs(s.x - x) < 1.1 && Math.abs(s.y - y) < 1.1) { near = true; break; } }
         const target = near ? -1.35 : 0;
         da.ang += (target - da.ang) * Math.min(1, dt * 9);
         const st = clamp(Math.round(-da.ang / 0.3375), 0, 4);
@@ -636,6 +642,7 @@
       const cdraw = [];
       for (let i = 0; i < G.guests.length; i++) {
         const g = G.guests[i];
+        if (!m61ViewSameFloor(g)) continue;
         const st = charState(g.id, g.x, g.y, dt);
         const ax = st.vx + 0.5, az = st.vz + 0.5;
         const p = project(ax, 0, az);
@@ -643,6 +650,7 @@
       }
       for (let i = 0; i < G.staff.length; i++) {
         const s = G.staff[i];
+        if (!m61ViewSameFloor(s)) continue;
         /* M5.4 — 프런트 직원은 데스크 안쪽 슬롯(벽과 상판 사이)에 서서 상반신만 내민다: 시각 위치·깊이 덮어쓰기 */
         let sx0 = s.x, sy0 = s.y, dOver = null, m58chefSlot = false;
         try {
@@ -950,7 +958,7 @@
       }
       if (s.role === 'reception' && typeof m34GuestAtCheckin === 'function' && m34GuestAtCheckin()) {
         let gchk = null;
-        for (let i = 0; i < G.guests.length; i++) if (G.guests[i].state === 'checkin') { gchk = G.guests[i]; break; }
+        for (let i = 0; i < G.guests.length; i++) if (G.guests[i].state === 'checkin' && m61ViewSameFloor(G.guests[i])) { gchk = G.guests[i]; break; }
         const mx = (gchk && gchk.timerMax > 0) ? gchk.timerMax : 2.4;
         const frac = gchk ? clamp(1 - (gchk.timer || 0) / mx, 0, 1) : 0.5;
         return { frac: frac, color: '#4a90d9', icon: '🛎️', job: 'front' };
@@ -1146,6 +1154,7 @@
       const guestOv = [];
       for (let i = 0; i < G.guests.length; i++) {
         const g = G.guests[i];
+        if (!m61ViewSameFloor(g)) continue;
         const gv = charVis(g.id, g.x, g.y);
         let m52A = null;
         try { if (typeof window !== 'undefined' && window.__HA_M52__ && window.__HA_M52__.anchor) m52A = window.__HA_M52__.anchor(g, t); } catch (eM52a) {}
@@ -1159,6 +1168,7 @@
       const staffOv = [];
       for (let i = 0; i < G.staff.length; i++) {
         const s = G.staff[i];
+        if (!m61ViewSameFloor(s)) continue;
         let sv;
         /* M5.8 — 조리대 안쪽 슬롯(가상)에 있는 요리사는 이름표·게이지·말풍선도 그 자리에 */
         let m58dir = false;
@@ -1821,6 +1831,7 @@
       let hit = null, best = 30;
       for (let i = 0; i < G.guests.length; i++) {
         const g = G.guests[i];
+        if (!m61ViewSameFloor(g)) continue;
         const gv = charVis(g.id, g.x, g.y);
         const p = project(gv.x + 0.5, 0.45, gv.z + 0.5);
         const d = Math.hypot(p.x - sx, p.y - sy);
@@ -1828,6 +1839,7 @@
       }
       for (let i = 0; i < G.staff.length; i++) {
         const s = G.staff[i];
+        if (!m61ViewSameFloor(s)) continue;
         const sv = charVis(s.id, s.x, s.y);
         const p = project(sv.x + 0.5, 0.5, sv.z + 0.5);
         const d = Math.hypot(p.x - sx, p.y - sy);
@@ -1986,7 +1998,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.0.2', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.1.0', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

@@ -253,7 +253,7 @@
     },
     "stress100": {
       "stalls": 0,
-      "maxWait": 20.3,
+      "maxWait": 44.3,
       "minClean": 45,
       "final": {
         "clean": 75,
@@ -261,10 +261,10 @@
         "valid": "valid"
       },
       "freeRooms": 1,
-      "autoJobsCreated": 42,
+      "autoJobsCreated": 40,
       "stats": {
-        "autoCleanJobs": 43,
-        "cleanDone": 140,
+        "autoCleanJobs": 41,
+        "cleanDone": 142,
         "cleanBoost": 0,
         "bedSwaps": 0,
         "openingCuts": 0,
@@ -351,7 +351,7 @@
         },
         "guestId": "g_10",
         "day": 22,
-        "at": 1798440426742
+        "at": 1798446545729
       },
       "lastFee": {
         "base": 300,
@@ -508,11 +508,11 @@
         "bedSwaps": 1,
         "openingCuts": 3,
         "barShows": 1,
-        "inspCalls": 10,
+        "inspCalls": 11,
         "lastInsp": {
           "pst": 120,
           "after": 120,
-          "sh": 645,
+          "sh": 646,
           "ch": 448
         }
       },
@@ -531,35 +531,35 @@
           "이 호텔, 다시 열어보자!"
         ],
         "card": {
-          "t": 201,
-          "b": 623,
-          "h": 423,
+          "t": 190,
+          "b": 634,
+          "h": 443,
           "w": 352
         },
-        "gapRatio": 0.487,
+        "gapRatio": 0.462,
         "portraitGuest": false,
         "btn": "✦ 다음 대사 보기 ▸",
         "hint": {
           "txt": "버튼 또는 화면을 누르면 다음 대사로 넘어가요 ▸",
-          "font": "11.5px"
+          "font": "12.5px"
         },
         "contrast": {
           ".m49-line.is-on": {
             "ratio": 11.29,
             "visible": true,
-            "font": "14.5px",
+            "font": "15px",
             "text": "이 호텔, 다시 열어보자!"
           },
           ".m49-skip": {
             "ratio": 11.19,
             "visible": true,
-            "font": "12px",
+            "font": "12.5px",
             "text": "건너뛰기"
           },
           ".m49-tap-hint": {
             "ratio": 10.28,
             "visible": true,
-            "font": "11.5px",
+            "font": "12.5px",
             "text": "버튼 또는 화면을 누르면 다음 대사로 넘어가"
           }
         }
@@ -570,35 +570,35 @@
           "첫 손님 「하늘」 — 먼 길을 달려와 문 앞에서 숨을 고르고 있어요."
         ],
         "card": {
-          "t": 200,
-          "b": 624,
-          "h": 423,
+          "t": 190,
+          "b": 634,
+          "h": 443,
           "w": 352
         },
-        "gapRatio": 0.486,
+        "gapRatio": 0.462,
         "portraitGuest": true,
         "btn": "✦ 다음 대사 보기 ▸",
         "hint": {
           "txt": "버튼 또는 화면을 누르면 다음 대사로 넘어가요 ▸",
-          "font": "11.5px"
+          "font": "12.5px"
         },
         "contrast": {
           ".m49-line.is-on": {
             "ratio": 7.35,
             "visible": true,
-            "font": "14.5px",
+            "font": "15px",
             "text": "첫 손님 「하늘」 — 먼 길을 달려와 문 앞"
           },
           ".m49-skip": {
             "ratio": 11.19,
             "visible": true,
-            "font": "12px",
+            "font": "12.5px",
             "text": "건너뛰기"
           },
           ".m49-tap-hint": {
             "ratio": 10.28,
             "visible": true,
-            "font": "11.5px",
+            "font": "12.5px",
             "text": "버튼 또는 화면을 누르면 다음 대사로 넘어가"
           }
         }
@@ -609,35 +609,35 @@
           "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!"
         ],
         "card": {
-          "t": 200,
-          "b": 624,
-          "h": 423,
+          "t": 190,
+          "b": 634,
+          "h": 443,
           "w": 352
         },
-        "gapRatio": 0.486,
+        "gapRatio": 0.462,
         "portraitGuest": false,
         "btn": "✨ 좋아요, 시작해요!",
         "hint": {
           "txt": "준비됐어요! [좋아요, 시작해요!]를 눌러 주세요",
-          "font": "11.5px"
+          "font": "12.5px"
         },
         "contrast": {
           ".m49-line.is-on": {
             "ratio": 4.5,
             "visible": true,
-            "font": "14.5px",
+            "font": "15px",
             "text": "첫 팁 +3원 — 작은 팁 하나가 호텔의 첫"
           },
           ".m49-skip": {
             "ratio": 11.19,
-            "visible": true,
-            "font": "12px",
+            "visible": false,
+            "font": "12.5px",
             "text": "건너뛰기"
           },
           ".m49-tap-hint": {
             "ratio": 10.28,
             "visible": true,
-            "font": "11.5px",
+            "font": "12.5px",
             "text": "준비됐어요! [좋아요, 시작해요!]를 눌러 "
           }
         }
@@ -699,7 +699,7 @@
       },
       "m49": {
         "opened": true,
-        "openedAt": 1798440443505,
+        "openedAt": 1798446562652,
         "openedCount": 1,
         "lastResult": "skip",
         "skippedOpen": true

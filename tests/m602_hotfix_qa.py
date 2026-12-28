@@ -114,16 +114,16 @@ def run_static(report):
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     notes = PROJ / 'M6_0_2_NOTES.md'
     st = {
-        'build_tag': 'BUILD=M6.0.2' in html and 'data-build-end="M6.0.2"' in html,
-        'diag_build': "build: 'M6.0.2'" in html,
+        'build_tag': ('BUILD=M6.1.0' in html and 'data-build-end="M6.1.0"' in html),
+        'diag_build': "build: 'M6.1.0'" in html,
         'm602_part_in_html': 'M6.0.2 — 핫픽스' in html,
         'm602_features': all(s in m602 for s in ['m602AutoCleanTick', 'm602RoomStatus', 'm602ReasonLabel', 'm602RoomInspectorHtml', 'm602SyncBedBar', 'm602HaneulPortrait', 'm602ZoneCleanJobs', 'M602.stats', '__HA_M602__']),
         'winter_couple_guard': ('첫눈 커플' in m601 and "q.key === 'winter'" in m601 and 'm60SpawnParty' in m601),
         'opening_start_next': ('m49StartNext' in (PROJ / 'm2_parts' / 'm49_extras.js').read_text(encoding='utf-8')),
         'm602_no_external': ('src="http' not in m602 and 'fetch(' not in m602 and m602.count('http://') == 1),
         'notes_exists': notes.exists() and 'M6.0.2' in notes.read_text(encoding='utf-8'),
-        'roadmap_m602': 'BUILD=M6.0.2' in roadmap and 'M6.0.2' in roadmap,
-        'readme_m602': 'BUILD=M6.0.2' in readme and 'M6.0.2' in readme and 'tests/m602_hotfix_qa.py' in readme,
+        'roadmap_m602': 'BUILD=M6.1.0' in roadmap and 'M6.1.0' in roadmap,
+        'readme_m602': 'BUILD=M6.1.0' in readme and 'M6.1.0' in readme and 'tests/m602_hotfix_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'readme_size_units': ('MiB' in readme and 'MB' in readme),
     }
@@ -470,7 +470,7 @@ def scenario_opening(b, URL, report):
             visibleLines: visible, allLines: lines.map(l => ({ cls: l.cls, disp: l.disp })), card: { t: Math.round(card.top), b: Math.round(card.bottom), h: Math.round(card.height), w: Math.round(card.width) },
             gapRatio: Math.round(((card.top + (vh - card.bottom)) / vh) * 1000) / 1000,
             portraitGuest: pt.indexOf('m602-guestportrait') !== -1, portraitSvg: pt.indexOf('<svg') !== -1, portraitLuggage: pt.indexOf('🧳') !== -1,
-            btn: document.getElementById('m49StartBtn').textContent, skip: document.getElementById('m49SkipBtn').textContent,
+            btn: document.getElementById('m49StartBtn').textContent, skip: document.getElementById('m49SkipBtn').textContent, skipHidden: document.getElementById('m49SkipBtn').hidden,
             hint: { txt: document.getElementById('m49TapHint').textContent, font: getComputedStyle(document.getElementById('m49TapHint')).fontSize } };
         }""")
         contrast = pg.evaluate(CONTRAST_JS, ['.m49-line.is-on', '.m49-skip', '.m49-tap-hint'])
@@ -505,7 +505,10 @@ def scenario_opening(b, URL, report):
         sc = c['contrast']['.m49-skip']
         lc = c['contrast']['.m49-line.is-on']
         assert_true(hc and hc['visible'] and hc['ratio'] >= 4.5 and float(hc['font'].replace('px', '')) >= 11, ('P1d: 안내 글자 대비·크기', i + 1, hc))
-        assert_true(sc and sc['visible'] and sc['ratio'] >= 4.5, ('P1d: 건너뛰기 대비', i + 1, sc))
+        if i < 2:
+            assert_true(sc and sc['visible'] and sc['ratio'] >= 4.5, ('P1d: 건너뛰기 대비', i + 1, sc))
+        else:
+            assert_true(c.get('skipHidden') is True, ('P1d: 컷3 건너뛰기 제거(M6.1)', i + 1, c.get('skipHidden')))
         assert_true(lc and lc['visible'] and lc['ratio'] >= 4.5, ('P1d: 본문 대비', i + 1, lc))
 
     # 컷3에서 시작 버튼 → 완료 저장

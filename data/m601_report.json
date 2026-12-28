@@ -40,7 +40,7 @@
             "key": "staff:s_10",
             "text": "조리 완료!",
             "merged": 2,
-            "at": 5148
+            "at": 5103
           }
         },
         "isActiveChef": true,
@@ -172,8 +172,8 @@
           "state": {
             "visible": true,
             "big": true,
-            "shownAt": 6166.59999999986,
-            "until": 8666.59999999986,
+            "shownAt": 6178.5,
+            "until": 8678.5,
             "season": 1,
             "seasonKey": "summer",
             "day": 8,
@@ -185,7 +185,7 @@
             "idx": 1,
             "day": 8,
             "big": true,
-            "at": 1798440970432,
+            "at": 1798446689455,
             "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
           },
           "rect": {
@@ -215,8 +215,8 @@
           "state": {
             "visible": true,
             "big": false,
-            "shownAt": 6169.699999999953,
-            "until": 8669.699999999953,
+            "shownAt": 6180,
+            "until": 8680,
             "season": 2,
             "seasonKey": "autumn",
             "day": 16,
@@ -228,7 +228,7 @@
             "idx": 2,
             "day": 16,
             "big": false,
-            "at": 1798440970435,
+            "at": 1798446689457,
             "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요."
           },
           "rect": {
@@ -371,8 +371,8 @@
       "cashAfter": 2342.54,
       "dayAfter": 2,
       "repCash": 2342.54,
-      "repTxn": "f1fc08db-fbba-f0f6:1:DAY_CLOSE",
-      "txn": "f1fc08db-fbba-f0f6:1:DAY_CLOSE",
+      "repTxn": "9071a430-d6da-e313:1:DAY_CLOSE",
+      "txn": "9071a430-d6da-e313:1:DAY_CLOSE",
       "revBefore": 6,
       "revAfter": 7,
       "snapDay": 2,
@@ -382,17 +382,17 @@
         "day": 1,
         "cash": 2342.54,
         "reportCash": 2342.54,
-        "txn": "f1fc08db-fbba-f0f6:1:DAY_CLOSE"
+        "txn": "9071a430-d6da-e313:1:DAY_CLOSE"
       },
       "legacyKey": null,
       "lastClose": {
-        "txn": "f1fc08db-fbba-f0f6:1:DAY_CLOSE",
+        "txn": "9071a430-d6da-e313:1:DAY_CLOSE",
         "day": 1,
         "ok": true,
         "cash": 2342.54,
         "saveRev": 3,
         "journal": true,
-        "at": 1798440976453
+        "at": 1798446695605
       },
       "cashCent": true,
       "repCashCent": true
@@ -402,7 +402,7 @@
         "day": 2,
         "cash": 2342.54,
         "journalKeys": [
-          "f1fc08db-fbba-f0f6:1:DAY_CLOSE"
+          "9071a430-d6da-e313:1:DAY_CLOSE"
         ],
         "hasTxn": true,
         "repCash": 2342.54
@@ -432,7 +432,7 @@
         "day": 2,
         "cash": 5000,
         "journalKeys": [
-          "f1fc08db-fbba-f0f6:1:DAY_CLOSE"
+          "9071a430-d6da-e313:1:DAY_CLOSE"
         ],
         "lastReportCash": 2342.54
       }
@@ -628,7 +628,7 @@
       "contrast": {
         ".m49-skip": {
           "ratio": 11.19,
-          "visible": true,
+          "visible": false,
           "text": "건너뛰기"
         },
         ".m49-line.is-on": {
@@ -1230,7 +1230,8 @@
             "source": "paid",
             "reserved": [],
             "progress": 1,
-            "broken": false
+            "broken": false,
+            "floorId": 0
           },
           "zoneId": "z_3"
         }

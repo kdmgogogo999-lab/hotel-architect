@@ -147,8 +147,8 @@ def run_static(report):
     m43 = (PROJ / 'm2_parts' / 'm43_extras.js').read_text(encoding='utf-8')
     gi = (PROJ / '.gitignore').read_text(encoding='utf-8')
     st = {
-        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.0.2' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.0.2"' in html),
-        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.0.2'" in html),
+        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.0' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.0"' in html),
+        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.0'" in html),
         'has_m56_chunk': 'window.__M56_ACTIVE__' in html and 'window.__HA_M56__' in html,
         'm56_bar_ids': ('m56ContBtn' in m56 and 'm43BuildBtn' in m56 and 'm43BarX' in m56 and '✕ 취소' in m56 and '✅ 확정' in m56),
         'm56_toggle_labels': ('🔁 연속 ON' in m56 and '🔁 연속 OFF' in m56),
@@ -638,7 +638,7 @@ def main():
         enter_game(pg, URL)
         boot = pg.evaluate("() => { const d = __HA_DEBUG__(); const g = window.__HA_DIAG__; return { mode: d.mode, build: d.build, diag: g.build, errs: (g.errors || []).length, m56: !!window.__HA_M56__, api: Object.keys(window.__HA_M56__ || {}) }; }")
         print('[boot]', json.dumps(boot, ensure_ascii=False)[:400])
-        assert_true(boot['mode'] == '3d-iso' and boot['build'] in ('M6.0', 'M6.0.1', 'M6.0.2') and boot['diag'] in ('M6.0', 'M6.0.1', 'M6.0.2') and boot['errs'] == 0, boot)
+        assert_true(boot['mode'] == '3d-iso' and boot['build'] in ('M6.0', 'M6.0.1', 'M6.1.0') and boot['diag'] in ('M6.0', 'M6.0.1', 'M6.1.0') and boot['errs'] == 0, boot)
         assert_true(boot['m56'] and 'confirm' in boot['api'] and 'cancel' in boot['api'] and 'state' in boot['api'], boot)
         report['boot'] = boot
 

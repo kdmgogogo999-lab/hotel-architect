@@ -741,7 +741,7 @@ def main():
         'screenshots': shots,
     }
     out = Path(DATA) / 'm42_overlap_report.json'
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=1).encode('utf-8', 'replace').decode('utf-8'), encoding='utf-8')
 
     print('states:', len(states), 'issues:', len(issues))
     print('by_type:', dict(by_type))
