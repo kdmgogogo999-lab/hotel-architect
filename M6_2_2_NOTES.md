@@ -50,5 +50,6 @@
   - `m611_crossfloor_qa.py` S2: 고정 간격 스폰이 RNG 주기와 공명해 한 층만 serviceChance 롤을 계속 놓치는 현상 방지용 미세 스폰 지터 추가. S3: '미완공 엘리베이터뿐' 전제를 위해 자동 랜딩 계단 제거. S4: 상층 안내는 랜딩 후에도 객실이 없으면 표시.
   - `m621_round8_fixes_qa.py` S8 / `m61`: 2F 해금 시 자동 랜딩 복도 1개 존재·목표 문구 변경 반영.
 - **스크린샷**: `screenshots/m622_2f_unlock_and_build_ok.png` · `screenshots/m622_repair_goal_and_swap_policy.png`.
-- **배포**: 미니앱 배포 전 131키 스냅샷 백업 → 배포 → pull md5 == 로컬 빌드 md5 → 저장값 **131/131 바이트 동일 보존**.
-- **GitHub**: `kdmgogogo999-lab/hotel-architect` main 푸시(noreply 이메일, 개인정보/저장값 JSON 제외) + Release `v6.2.2` (`hotel-architect-m622-runnable.zip`, HTTP 200·sha256 확인).
+- **배포**: 미니앱 배포 전 131키 스냅샷 백업(`backup/m622_state_predeploy_fulldump.json`) → 배포 → pull md5 `569e283d92d9498ffb49cff02ac0aef3` == 로컬 빌드 md5 → 저장값 **131/131 바이트 동일 보존**(525,309 bytes · agg md5 `9384aad8eabf9ff614f7dbc8aa908565`, `backup/m622_state_compare.json` identical true).
+- **GitHub**: `kdmgogogo999-lab/hotel-architect` main 커밋 `aa663f7` 푸시(noreply 이메일, 개인정보/저장값 JSON 제외) + Release [`v6.2.2`](https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.2.2) (`hotel-architect-m622-runnable.zip`, 3,609,709 bytes · sha256 `1d80dc7a7b0c7220fd1e4fdea8b31b3fbd52cf1daf71a01d9ebc63705b773bac`, HTTP 200·sha256 일치 확인).
+- **구현 커밋**: `aa663f7` · **문서 커밋**: 이 노트 갱신 커밋.
