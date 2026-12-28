@@ -15,8 +15,8 @@
  },
  "boot": {
   "mode": "3d-iso",
-  "build": "M5.6",
-  "diag": "M5.6",
+  "build": "M5.7",
+  "diag": "M5.7",
   "errs": 0,
   "m55": true,
   "api": [
@@ -34,6 +34,9 @@
    "lastToast",
    "resetToast",
    "resetStats",
+   "precheckErase",
+   "rerouteCrossing",
+   "reachFinal",
    "path",
    "canWalkAt",
    "zoneAt",
@@ -151,7 +154,12 @@
     "toastSuppressed": 0,
     "pathBlocked": 0,
     "pruned": 0,
-    "rollbacks": 0
+    "rollbacks": 0,
+    "eraseRejected": 0,
+    "evacBlocked": 0,
+    "rerouteBlocked": 0,
+    "safeStops": 0,
+    "evacStuck": 0
    }
   },
   "links": [
@@ -301,7 +309,12 @@
    "toastSuppressed": 1,
    "pathBlocked": 0,
    "pruned": 0,
-   "rollbacks": 0
+   "rollbacks": 0,
+   "eraseRejected": 0,
+   "evacBlocked": 0,
+   "rerouteBlocked": 0,
+   "safeStops": 0,
+   "evacStuck": 0
   },
   "toast": "🚪 복도 세트 완성! · 450원 · ✨ 복도 이어짐 ↩ 되돌리기",
   "zones": [
@@ -636,7 +649,7 @@
     true
    ],
    "restore": {
-    "at": 1798400770451,
+    "at": 1798417015787,
     "zoneId": "z_15",
     "restored": [
      [
@@ -662,7 +675,7 @@
     false
    ],
    "restore": {
-    "at": 1798400771297,
+    "at": 1798417016653,
     "zoneId": "z_15",
     "restored": [
      [

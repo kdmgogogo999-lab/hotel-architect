@@ -1,0 +1,414 @@
+{
+ "A_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "p0_evac_bfs": true,
+  "p0_pre_reject_toast": true,
+  "p0_reroute_safe": true,
+  "p1_pinch_restore": true,
+  "ux_compact_dock": true,
+  "ux_undo_hero": true,
+  "ux_side_labels": true,
+  "ux_bubble_min": true,
+  "readme_exists": true,
+  "readme_clean": true,
+  "gitignore_saved": true,
+  "no_external": true
+ },
+ "boot": {
+  "mode": "3d-iso",
+  "build": "M5.7",
+  "diag": "M5.7",
+  "errs": 0,
+  "m55": true,
+  "m56": true
+ },
+ "B_evac_bfs": {
+  "connected": {
+   "pos": [
+    3.5,
+    1.5
+   ],
+   "path": [
+    [
+     3,
+     2
+    ]
+   ],
+   "walls": [
+    {
+     "c": [
+      2,
+      1
+     ],
+     "wall": true,
+     "nr": true
+    },
+    {
+     "c": [
+      2,
+      2
+     ],
+     "wall": true,
+     "nr": true
+    }
+   ],
+   "evac": [
+    {
+     "who": "guest",
+     "id": "g_m57",
+     "from": [
+      1,
+      1
+     ],
+     "to": [
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  "noevac": {
+   "ok": false,
+   "toast": "🚫 대피할 곳이 없어 복도는 철거할 수 없어요",
+   "st": {
+    "quotes": 0,
+    "connectedQuotes": 0,
+    "connectedBuilds": 0,
+    "openCells": 0,
+    "openRefund": 0,
+    "restores": 0,
+    "restoreBlocked": 0,
+    "restoredNoRefund": 0,
+    "refundBlocked": 0,
+    "evacuated": 0,
+    "rerouted": 0,
+    "toasts": 0,
+    "toastSuppressed": 0,
+    "pathBlocked": 0,
+    "pruned": 0,
+    "rollbacks": 0,
+    "eraseRejected": 1,
+    "evacBlocked": 1,
+    "rerouteBlocked": 0,
+    "safeStops": 0,
+    "evacStuck": 0
+   },
+   "zones": [
+    "m57old",
+    "m57new",
+    "m57iso"
+   ]
+  }
+ },
+ "C_reroute_block": {
+  "pre_reject": {
+   "ok": false,
+   "path": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "wallCross": 0,
+   "toast": "🚫 손님이 지나갈 길이 막혀 복도는 철거할 수 없어요",
+   "st": {
+    "quotes": 0,
+    "connectedQuotes": 0,
+    "connectedBuilds": 0,
+    "openCells": 0,
+    "openRefund": 0,
+    "restores": 0,
+    "restoreBlocked": 0,
+    "restoredNoRefund": 0,
+    "refundBlocked": 0,
+    "evacuated": 0,
+    "rerouted": 0,
+    "toasts": 0,
+    "toastSuppressed": 0,
+    "pathBlocked": 0,
+    "pruned": 0,
+    "rollbacks": 0,
+    "eraseRejected": 1,
+    "evacBlocked": 0,
+    "rerouteBlocked": 1,
+    "safeStops": 0,
+    "evacStuck": 0
+   }
+  },
+  "runtime_stop": {
+   "n": 1,
+   "before": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "after": [],
+   "bad": 0,
+   "state": "stuck",
+   "st": {
+    "quotes": 0,
+    "connectedQuotes": 0,
+    "connectedBuilds": 0,
+    "openCells": 0,
+    "openRefund": 0,
+    "restores": 0,
+    "restoreBlocked": 0,
+    "restoredNoRefund": 0,
+    "refundBlocked": 0,
+    "evacuated": 0,
+    "rerouted": 0,
+    "toasts": 0,
+    "toastSuppressed": 0,
+    "pathBlocked": 0,
+    "pruned": 0,
+    "rollbacks": 0,
+    "eraseRejected": 0,
+    "evacBlocked": 0,
+    "rerouteBlocked": 1,
+    "safeStops": 1,
+    "evacStuck": 0
+   }
+  }
+ },
+ "D_pinch_ghost": {
+  "p1": [
+   192,
+   181
+  ],
+  "s1": {
+   "rect": {
+    "x1": 4,
+    "y1": 4,
+    "x2": 4,
+    "y2": 4
+   },
+   "anchor": {
+    "x": 4,
+    "y": 4
+   }
+  },
+  "s2": {
+   "rect": {
+    "x1": 8,
+    "y1": 8,
+    "x2": 10,
+    "y2": 10
+   },
+   "anchor": {
+    "x": 8,
+    "y": 8
+   }
+  },
+  "last2": {
+   "confirm": null,
+   "cancel": null,
+   "toggle": null,
+   "drag": null,
+   "edge": null,
+   "pinch": null,
+   "pinchRestore": {
+    "before": {
+     "anchor": {
+      "x": 8,
+      "y": 8
+     },
+     "rect": {
+      "x1": 8,
+      "y1": 8,
+      "x2": 10,
+      "y2": 10
+     }
+    },
+    "after": {
+     "x1": 8,
+     "y1": 8,
+     "x2": 10,
+     "y2": 10
+    },
+    "at": 1798416876162
+   }
+  },
+  "s3": {
+   "rect": {
+    "x1": 8,
+    "y1": 8,
+    "x2": 10,
+    "y2": 10
+   },
+   "anchor": {
+    "x": 8,
+    "y": 8
+   },
+   "pinching": true
+  },
+  "cam0": {
+   "gx": 8,
+   "gz": 8,
+   "tx": 8,
+   "tz": 8,
+   "ppu": 30,
+   "ppuT": 30
+  },
+  "cam1": {
+   "gx": 7.619291288240623,
+   "gz": 7.470496950648988,
+   "tx": 7.619291288240623,
+   "tz": 7.470496950648988,
+   "ppu": 50.66029166875391,
+   "ppuT": 50.66029166875391
+  },
+  "s4": {
+   "rect": {
+    "x1": 8,
+    "y1": 8,
+    "x2": 10,
+    "y2": 10
+   },
+   "anchor": {
+    "x": 8,
+    "y": 8
+   },
+   "active": true
+  },
+  "stats": {
+   "sessions": 2,
+   "confirms": 0,
+   "cancels": 0,
+   "wall": 0,
+   "door": 0,
+   "floor": 0,
+   "demolish": 0,
+   "item": 0,
+   "zone": 0,
+   "preset": 0,
+   "continuousOn": 0,
+   "continuousOff": 0,
+   "edgePans": 0,
+   "edgePanPx": 0,
+   "pinches": 1,
+   "drags": 0,
+   "touchDrags": 0,
+   "camMoves": 1,
+   "pinchRestores": 1
+  }
+ },
+ "E_ux": {
+  "compact": {
+   "normalStripH": 106.1875,
+   "compactStripH": 56,
+   "normalCardH": 51.09375,
+   "compactCardH": 27,
+   "shot": "screenshots/m57_compact_confirm_bar.png"
+  },
+  "undoToast": {
+   "text": "🧱 벽 세움 · 20원 ↩ 되돌리기",
+   "hasUndo": true,
+   "tr": {
+    "top": 516,
+    "bottom": 576,
+    "left": 74,
+    "right": 310,
+    "w": 237,
+    "h": 60
+   },
+   "vr": {
+    "top": 81,
+    "bottom": 664,
+    "h": 583
+   },
+   "font": "14px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "rgb(255, 209, 92)",
+   "btn": {
+    "w": 94,
+    "h": 38,
+    "font": "13.5px"
+   },
+   "guideTop": 586
+  },
+  "sideLabels": {
+   "zoomInBtn": "확대",
+   "zoomOutBtn": "축소",
+   "centerBtn": "호텔",
+   "roomTplBtn": "템플릿",
+   "m34HomeBtn": "타이틀",
+   "m53ExpandBtn": "확장",
+   "inspectToggle": "점검",
+   "m50LabelBtn": "라벨"
+  },
+  "shot2": "screenshots/m57_undo_toast_and_labels.png",
+  "bubbles": {
+   "full": {
+    "bubbles": [
+     {
+      "kind": "guest",
+      "id": "g_m57_b0",
+      "text": "맛있어요!",
+      "x": 171,
+      "y": 247,
+      "size": 12
+     },
+     {
+      "kind": "guest",
+      "id": "g_m57_b1",
+      "text": "방이 포근해요",
+      "x": 174,
+      "y": 269,
+      "size": 12
+     }
+    ],
+    "bubbleCap": 2,
+    "bubbleMinPx": 11,
+    "labels": 0,
+    "drops": 0,
+    "w": 384,
+    "h": 583
+   },
+   "mini": {
+    "bubbles": [
+     {
+      "kind": "guest",
+      "id": "g_m57_b0",
+      "text": "맛있어요!",
+      "x": 171,
+      "y": 51,
+      "size": 12
+     },
+     {
+      "kind": "guest",
+      "id": "g_m57_b1",
+      "text": "방이 포근해요",
+      "x": 174,
+      "y": 73,
+      "size": 12
+     }
+    ],
+    "bubbleCap": 2,
+    "bubbleMinPx": 11,
+    "labels": 0,
+    "drops": 0,
+    "w": 384,
+    "h": 191
+   }
+  }
+ },
+ "errors": []
+}

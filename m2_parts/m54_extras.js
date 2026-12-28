@@ -735,7 +735,7 @@
    * 7) 공개 API (QA · 진단)
    * ================================================================ */
   window.__HA_M54__ = {
-    build: 'M5.6',
+    build: 'M5.7',
     bedTops: m54BedTopsCompat(),
     bedTable: M541_BED,
     guestMetrics: M541_GUEST,

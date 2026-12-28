@@ -1212,9 +1212,9 @@
         let lp = null;
         if (showName) {
           const label = zt.emoji + ' ' + z.name + (z.type === 'room' && z.status === 'valid' ? ' ' + '★'.repeat(z.grade) : '');
-          const lw = measureW(label, 10.5, 12);
-          lp = placeLabel(label, p.x + 2 + lw / 2, p.y - 2, lw, { size: 10.5, maxShift: 8 });
-          pill(label, lp.x, lp.y, { bg: z.status === 'valid' ? 'rgba(255,253,247,0.93)' : 'rgba(255,240,236,0.95)', border: isSel ? '#e86b58' : (z.status === 'valid' ? zt.color : '#c94c38'), fg: '#3a2a20', size: 10.5 });
+          const lw = measureW(label, 11.5, 12);
+          lp = placeLabel(label, p.x + 2 + lw / 2, p.y - 2, lw, { size: 11.5, maxShift: 8 });
+          pill(label, lp.x, lp.y, { bg: z.status === 'valid' ? 'rgba(255,253,247,0.93)' : 'rgba(255,240,236,0.95)', border: isSel ? '#e86b58' : (z.status === 'valid' ? zt.color : '#c94c38'), fg: '#3a2a20', size: 11.5 });
         }
         // M3.4 — 청소/수리 중 출입 통제 표지 (문 앞) — 클린 뷰에서는 아이콘만
         if (z.type === 'room' && (z.m34Status === 'CLEANING' || z.m34Status === 'REPAIRING')) {
@@ -1230,19 +1230,19 @@
           }
           const dp = door ? project(door.x + 0.5, 1.05, door.y + 0.5) : project((z.x1 + z.x2 + 1) / 2, 1.0, z.y2 + 0.6);
           const txt = m50lblOn ? (z.m34Status === 'CLEANING' ? '🧹 청소 중' : '🔧 수리 중') : (z.m34Status === 'CLEANING' ? '🧹' : '🔧');
-          const bw = measureW(txt, 10, 12);
-          const bp = placeLabel(txt, dp.x, dp.y - 10, bw, { size: 10, optional: true, maxShift: 6 });
+          const bw = measureW(txt, 11, 12);
+          const bp = placeLabel(txt, dp.x, dp.y - 10, bw, { size: 11, optional: true, maxShift: 6 });
           if (bp) {
-            pill(txt, bp.x, bp.y, { bg: z.m34Status === 'CLEANING' ? 'rgba(255,246,225,0.97)' : 'rgba(255,236,232,0.97)', border: z.m34Status === 'CLEANING' ? '#c98a2a' : '#c94c38', fg: '#5a3d18', size: 10, pad: m50lblOn ? undefined : 8 });
+            pill(txt, bp.x, bp.y, { bg: z.m34Status === 'CLEANING' ? 'rgba(255,246,225,0.97)' : 'rgba(255,236,232,0.97)', border: z.m34Status === 'CLEANING' ? '#c98a2a' : '#c94c38', fg: '#5a3d18', size: 11, pad: m50lblOn ? undefined : 8 });
             lastRoomBadges.push({ zone: z.id, status: z.m34Status, text: txt, icon: !m50lblOn, x: Math.round(bp.x), y: Math.round(bp.y) });
           }
         }
         if (z.status !== 'valid') {
           if (m50lblOn && lp) {
             const txt = '⚠ ' + z.reasonCodes.map(function (r) { return REASON_LABEL[r]; }).join(' · ');
-            const tw2 = measureW(txt, 9.5, 12);
-            const rp = placeLabel(txt, lp.x, lp.y + 18, tw2, { size: 9.5, optional: true, maxShift: 6 });
-            if (rp) pill(txt, rp.x, rp.y, { bg: '#c94c38', fg: '#fff', size: 9.5 });
+            const tw2 = measureW(txt, 10.5, 12);
+            const rp = placeLabel(txt, lp.x, lp.y + 20, tw2, { size: 10.5, optional: true, maxShift: 6 });
+            if (rp) pill(txt, rp.x, rp.y, { bg: '#c94c38', fg: '#fff', size: 10.5 });
           } else {
             const pc = project((z.x1 + z.x2 + 1) / 2, 0.5, (z.y1 + z.y2 + 1) / 2);
             const tw2 = measureW('⚠', 10, 12);
@@ -1255,41 +1255,43 @@
       if (m50lblOn) {
         const pe = project(G.entry.x + 0.5, 1.42, G.entry.y + 0.5);
         if (pe.x > -80 && pe.x < W + 80 && pe.y > -60 && pe.y < H + 60) {
-          const ew = measureW('입구', 10, 12);
-          const ep2 = placeLabel('입구', pe.x, pe.y, ew, { size: 10, maxShift: 8 });
-          pill('입구', ep2.x, ep2.y, { bg: 'rgba(232,107,88,0.94)', fg: '#fff', size: 10 });
+          const ew = measureW('입구', 11, 12);
+          const ep2 = placeLabel('입구', pe.x, pe.y, ew, { size: 11, maxShift: 8 });
+          pill('입구', ep2.x, ep2.y, { bg: 'rgba(232,107,88,0.94)', fg: '#fff', size: 11 });
         }
       }
-      // 말풍선(손님+직원) 동시 최대 2개 — 남은 표시 시간이 긴 것부터
+      // 말풍선(손님+직원) 동시 최대 2개 — 남은 표시 시간이 긴 것부터 (M5.7: 최소 글자 크기 11px 보장)
+      const M57_BUBBLE_MIN = 11;
+      const M57_BUBBLE_CAP = 2;
       const speech = [];
       for (let i = 0; i < guestOv.length; i++) {
         const o = guestOv[i], g = o.g;
-        if (g.bubbleT > 0 && g.bubble) speech.push({ kind: 'guest', id: g.id, text: g.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: g.bubbleT, size: 10, bg: 'rgba(255,255,255,0.96)', border: g.kind.isCritic ? '#8865d6' : 'rgba(232,107,88,0.55)', fg: '#3a2a20' });
+        if (g.bubbleT > 0 && g.bubble) speech.push({ kind: 'guest', id: g.id, text: g.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: g.bubbleT, size: 12, bg: 'rgba(255,255,255,0.96)', border: g.kind.isCritic ? '#8865d6' : 'rgba(232,107,88,0.55)', fg: '#3a2a20' });
       }
       for (let i = 0; i < staffOv.length; i++) {
         const o = staffOv[i], s = o.s;
-        if (s.bubble && s.bubbleT > 0 && s.bubble !== '작업 중') speech.push({ kind: 'staff', id: s.id, text: s.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: s.bubbleT, size: 9.5, bg: 'rgba(235,250,246,0.96)', border: 'rgba(47,158,127,0.5)', fg: '#1f5a4a' });
+        if (s.bubble && s.bubbleT > 0 && s.bubble !== '작업 중') speech.push({ kind: 'staff', id: s.id, text: s.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: s.bubbleT, size: 11.5, bg: 'rgba(235,250,246,0.96)', border: 'rgba(47,158,127,0.5)', fg: '#1f5a4a' });
       }
       speech.sort(function (a, b) { return b.t - a.t; });
-      const speechCap = Math.min(m50lblOn ? 2 : 1, speech.length);
+      const speechCap = Math.min(m50lblOn ? M57_BUBBLE_CAP : 1, speech.length);
       for (let i = 0; i < speechCap; i++) {
         const c = speech[i];
         const w = measureW(c.text, c.size, 12);
         const lp = placeLabel(c.text, c.x, c.y, w, { size: c.size, optional: true, maxShift: 6 });
         if (!lp) continue;
         pill(c.text, lp.x, lp.y, { bg: c.bg, border: c.border, fg: c.fg, size: c.size });
-        lastBubbles.push({ kind: c.kind, id: c.id, text: c.text, x: Math.round(lp.x), y: Math.round(lp.y) });
+        lastBubbles.push({ kind: c.kind, id: c.id, text: c.text, x: Math.round(lp.x), y: Math.round(lp.y), size: c.size });
       }
       // 객실 AI 생각 말풍선 (M5.0 — 동시 최대 1개 · 낮은 우선순위)
       for (let i = 0; i < guestOv.length; i++) {
         const o = guestOv[i], g = o.g;
         if ((g.m34ThoughtT || 0) > 0 && g.m34Thought && thShown < 1) {
           const txt = '💭 ' + g.m34Thought;
-          const tw = measureW(txt, 9.5, 12);
+          const tw = measureW(txt, 11, 12);
           const tp = project(o.gv.x + 0.5, 1.12, o.gv.z + 0.5);
-          const lp = placeLabel(txt, tp.x, tp.y - 12, tw, { size: 9.5, optional: true, maxShift: 6 });
+          const lp = placeLabel(txt, tp.x, tp.y - 12, tw, { size: 11, optional: true, maxShift: 6 });
           if (!lp) continue;
-          pill(txt, lp.x, lp.y, { bg: 'rgba(244,246,255,0.96)', border: 'rgba(122,134,217,0.6)', fg: '#33395e', size: 9.5 });
+          pill(txt, lp.x, lp.y, { bg: 'rgba(244,246,255,0.96)', border: 'rgba(122,134,217,0.6)', fg: '#33395e', size: 11 });
           thShown++;
           lastThoughts.push({ id: g.id, text: g.m34Thought });
         }
@@ -1301,9 +1303,9 @@
         const sLabel = (typeof m34StaffLabel === 'function') ? m34StaffLabel(s) : s.name;
         const showTag = m50lblOn || !!(selected && selected.kind === 'staff' && selected.id === s.id);
         if (!showTag) { lastStaffTags.push({ id: s.id, text: sLabel, x: Math.round(pf.x), y: Math.round(pf.y + 14), shown: false }); continue; }
-        const sw = measureW(sLabel, 9, 10);
-        const lp = placeLabel(sLabel, pf.x, pf.y + 14, sw, { size: 9, optional: true, maxShift: 5 });
-        if (lp) pill(sLabel, lp.x, lp.y, { bg: 'rgba(255,253,247,0.9)', border: 'rgba(160,120,80,0.35)', fg: '#4a3a2e', size: 9, pad: 10 });
+        const sw = measureW(sLabel, 10.5, 10);
+        const lp = placeLabel(sLabel, pf.x, pf.y + 14, sw, { size: 10.5, optional: true, maxShift: 5 });
+        if (lp) pill(sLabel, lp.x, lp.y, { bg: 'rgba(255,253,247,0.9)', border: 'rgba(160,120,80,0.35)', fg: '#4a3a2e', size: 10.5, pad: 10 });
         lastStaffTags.push({ id: s.id, text: sLabel, x: Math.round(lp ? lp.x : pf.x), y: Math.round(lp ? lp.y : pf.y + 14), shown: !!lp });
       }
       // item badges
@@ -1329,12 +1331,12 @@
         }
         else if (inst.state === 'dirty') pill('🧹', p.x, p.y - 4, { pad: 8, size: 11, bg: 'rgba(255,246,225,0.96)', border: '#c98a2a' });
         else if (inst.state === 'broken') pill('🔧', p.x, p.y - 4, { pad: 8, size: 11, bg: 'rgba(255,236,232,0.96)', border: '#c94c38' });
-        if (blocked[inst.uid]) pill('🚫 막힘', p.x, p.y + 14, { bg: '#c94c38', fg: '#fff', size: 9 });
+        if (blocked[inst.uid]) pill('🚫 막힘', p.x, p.y + 14, { bg: '#c94c38', fg: '#fff', size: 10.5 });
         if (selected && selected.kind === 'inst' && selected.id === inst.uid) {
           const nm = def ? def.name : '';
-          const nw = measureW(nm, 10, 12);
-          const np = placeLabel(nm, p.x, p.y - 24, nw, { size: 10, optional: true, maxShift: 6 });
-          if (np) pill(nm, np.x, np.y, { border: '#e0a12a', bg: 'rgba(255,249,226,0.96)', size: 10 });
+          const nw = measureW(nm, 11, 12);
+          const np = placeLabel(nm, p.x, p.y - 24, nw, { size: 11, optional: true, maxShift: 6 });
+          if (np) pill(nm, np.x, np.y, { border: '#e0a12a', bg: 'rgba(255,249,226,0.96)', size: 11 });
         }
       }
       // 선택 링 (게이지는 상단에서 먼저 그림)
@@ -1853,7 +1855,7 @@
           renderStrip();
         } else if (tool === 'zoneerase' && !d.moved && tt) {
           const z = zoneAt(tt.x, tt.y);
-          if (z) { eraseZone(z.id); showToast('🧽 ' + z.name + ' 구역 삭제'); selected = null; }
+          if (z) { const zr = eraseZone(z.id); if (zr !== false) showToast('🧽 ' + z.name + ' 구역 삭제'); selected = null; }
         }
         dragStartTile = null; dragCurTile = null;
       } else if (d.action === 'place' && tt) {
@@ -1910,12 +1912,12 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M5.6', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M5.7', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1, bubbleCap: 2, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,
           labels: lastLabels.slice(0, 24), labelClamped: labelClampCount, safeX: SAFE_X, safeY: SAFE_Y,
-          bubbles: lastBubbles.slice(0, 8), labelDrops: lastDrops, labelOverlaps: lastOverlaps,
+          bubbles: lastBubbles.slice(0, 8), bubbleCap: 2, bubbleMinPx: 11, labelDrops: lastDrops, labelOverlaps: lastOverlaps,
           safeRight: (m37EnvCache && m37EnvCache.env) ? Math.round(m37EnvCache.env.r) : (W - SAFE_X),
           obstacles: (m37EnvCache && m37EnvCache.env) ? m37EnvCache.env.obs.map(function (o) { return { x0: Math.round(o.x0), y0: Math.round(o.y0), x1: Math.round(o.x1), y1: Math.round(o.y1) }; }) : [],
           glow: selUid, glowFrames: selGlowFrames, cull: lastCull,

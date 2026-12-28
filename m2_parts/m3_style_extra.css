@@ -1700,3 +1700,102 @@ body.m53-cut-hide-guide #m46Guide { display: none !important; }
   .m43-bar .m43-buildbtn { padding: 0 7px; font-size: 10px; }
   .m43-bar .m43-xbtn { min-width: 30px; padding: 0 5px; font-size: 10px; }
 }
+
+/* ===== M5.7 · 팀 코드 검수 반영 (뮤즈 #435 P1 UX · GPT #436/뮤즈 #435) ===== */
+/* ① 확정 액션 바 활성 중 하단 카드 줄 압축 — 월드 가시 영역 확대 */
+.dock.m56-on #filterBar,
+.dock.m43-preset-on #filterBar { display: none !important; }
+.dock.m56-on .tool-strip,
+.dock.m43-preset-on .tool-strip { gap: 2px; }
+.dock.m56-on .tool-strip .tool-card,
+.dock.m43-preset-on .tool-strip .tool-card,
+.dock.m56-on .tool-strip .m43-pcard,
+.dock.m43-preset-on .tool-strip .m43-pcard {
+  min-height: 27px; height: 27px; padding: 1px 4px; border-radius: 8px;
+  flex-direction: row; gap: 3px; align-items: center; justify-content: center;
+}
+.dock.m56-on .tool-strip .tool-card .tool-emoji,
+.dock.m43-preset-on .tool-strip .tool-card .tool-emoji,
+.dock.m56-on .tool-strip .m43-pcard .tool-emoji,
+.dock.m43-preset-on .tool-strip .m43-pcard .tool-emoji { font-size: 12px; line-height: 1; }
+.dock.m56-on .tool-strip .tool-card .tool-name,
+.dock.m43-preset-on .tool-strip .tool-card .tool-name,
+.dock.m56-on .tool-strip .m43-pcard .tool-name,
+.dock.m43-preset-on .tool-strip .m43-pcard .tool-name {
+  font-size: 9px; line-height: 1.1; width: auto; min-width: 0; flex: 0 1 auto;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+}
+.dock.m56-on .tool-strip .tool-card .tool-cost,
+.dock.m43-preset-on .tool-strip .tool-card .tool-cost,
+.dock.m56-on .tool-strip .m43-pcard .tool-cost,
+.dock.m43-preset-on .tool-strip .m43-pcard .tool-cost { display: none; }
+
+/* ② 5초 ↩ 되돌리기 토스트 — 크게 · 높은 대비 · 하단(다음 목표 위) 배치 */
+.toast.m44-has-undo {
+  z-index: 40;
+  padding: 9px 12px 9px 16px; border-radius: 20px; gap: 6px 10px;
+  background: linear-gradient(180deg, rgba(48, 32, 20, 0.97), rgba(30, 19, 11, 0.97));
+  border: 2px solid #ffd15c;
+  box-shadow: 0 8px 22px rgba(24, 12, 4, 0.5), 0 0 0 3px rgba(255, 209, 92, 0.22);
+  font-size: 14px; font-weight: 900; line-height: 1.25;
+  animation: m57UndoPop 0.24s ease-out;
+}
+.toast.m44-has-undo .m44-undo-btn {
+  min-height: 38px; padding: 0 14px; border-radius: 999px; border-width: 2px;
+  font-size: 13.5px;
+  background: linear-gradient(180deg, #ffe27a, #f5b63f); color: #3d2704;
+  box-shadow: 0 3px 0 #a86f12, 0 0 10px rgba(255, 215, 110, 0.55);
+}
+@keyframes m57UndoPop {
+  0% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+@media (max-height: 520px) {
+  .toast.m44-has-undo { font-size: 12.5px; padding: 6px 9px 6px 12px; gap: 4px 7px; border-radius: 16px; }
+  .toast.m44-has-undo .m44-undo-btn { min-height: 32px; padding: 0 11px; font-size: 12px; }
+}
+
+/* ③ 우측 아이콘 버튼 짧은 라벨 (작은 배지) */
+.side-tools .icon-btn { flex-direction: column; gap: 0; line-height: 1; }
+.side-tools .icon-btn.cam {
+  width: 38px; height: 42px; min-width: 38px; min-height: 42px; font-size: 14px; padding: 2px 0 1px;
+}
+.side-tools .icon-btn.cam::after {
+  display: block; margin-top: 1px; font-size: 8.5px; font-weight: 800; line-height: 1.05;
+  color: #6b5340; letter-spacing: -0.3px; white-space: nowrap;
+}
+#zoomInBtn::after { content: '확대'; }
+#zoomOutBtn::after { content: '축소'; }
+#centerBtn::after { content: '호텔'; }
+#roomTplBtn::after { content: '템플릿'; }
+#m34HomeBtn::after { content: '타이틀'; }
+#m53ExpandBtn::after { content: '확장'; }
+#inspectToggle::after { content: '점검'; }
+#m50LabelBtn::after { content: '라벨'; }
+.side-tools .icon-btn.active::after { color: #fff; }
+@media (max-height: 520px) {
+  .side-tools .icon-btn,
+  .side-tools .icon-btn.cam {
+    width: 34px; height: 36px; min-width: 34px; min-height: 36px; font-size: 12px; border-radius: 9px; padding: 1px 0;
+  }
+  .side-tools .icon-btn.cam::after { font-size: 8px; margin-top: 0; }
+}
+.side-tools.m42-compact .icon-btn.cam {
+  width: 24px; height: 24px; min-width: 24px; min-height: 24px; font-size: 12px; padding: 0;
+}
+.side-tools.m42-tight .icon-btn.cam {
+  width: 20px; height: 20px; min-width: 20px; min-height: 20px; font-size: 10px; padding: 0;
+}
+.side-tools.m42-compact .icon-btn.cam::after,
+.side-tools.m42-tight .icon-btn.cam::after { display: none; }
+/* M5.7 보정 — m50 라벨 버튼의 기존 빨간 점 ::after 와 충돌하지 않게 라벨 배지로 덮어쓰기 */
+#m50LabelBtn::after,
+#m50LabelBtn.active::after {
+  content: '라벨'; position: static; right: auto; top: auto; width: auto; height: auto;
+  border-radius: 0; background: transparent; box-shadow: none;
+  margin-top: 1px; font-size: 8.5px; font-weight: 800; line-height: 1.05;
+  color: #6b5340; letter-spacing: -0.3px; white-space: nowrap;
+}
+@media (max-height: 520px) {
+  #m50LabelBtn::after { font-size: 8px; margin-top: 0; }
+}

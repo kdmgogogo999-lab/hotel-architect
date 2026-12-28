@@ -80,7 +80,7 @@
         (pill.classList && pill.classList.contains('show')) ? ('P' + (pill.textContent || '').length) : 'P0',
         (ctx && !ctx.hidden) ? ('C' + (ctx.textContent || '').length) : 'C0',
         (hire && hire.classList && hire.classList.contains('show')) ? 'H1' : 'H0',
-        (toastEl && toastEl.classList && toastEl.classList.contains('show')) ? ('T' + (toastEl.textContent || '').length) : 'T0',
+        (toastEl && toastEl.classList && toastEl.classList.contains('show')) ? ('T' + (toastEl.textContent || '').length + (toastEl.classList.contains('m44-has-undo') ? 'U' : '')) : 'T0',
         alertEl ? ('A' + (alertEl.children ? alertEl.children.length : 0) + ':' + (alertEl.textContent || '').length) : 'A0',
         (inspect && inspect.classList && inspect.classList.contains('show')) ? ('I' + (inspect.textContent || '').length) : 'I0',
         (document.body && document.body.classList && document.body.classList.contains('m40-easy')) ? 'E1' : 'E0',
@@ -96,7 +96,7 @@
       m42Css(pill, 'left', ''); m42Css(pill, 'maxWidth', '');
       if (ctx) { m42Css(ctx, 'left', ''); m42Css(ctx, 'maxWidth', ''); m42Css(ctx, 'bottom', ''); }
       if (hire) { m42Css(hire, 'left', ''); m42Css(hire, 'maxWidth', ''); m42Css(hire, 'bottom', ''); }
-      if (toastEl) { m42Css(toastEl, 'top', ''); m42Css(toastEl, 'left', ''); m42Css(toastEl, 'maxWidth', ''); }
+      if (toastEl) { m42Css(toastEl, 'top', ''); m42Css(toastEl, 'bottom', ''); m42Css(toastEl, 'left', ''); m42Css(toastEl, 'maxWidth', ''); }
       if (inspect) { m42Css(inspect, 'right', ''); m42Css(inspect, 'top', ''); m42Css(inspect, 'maxHeight', ''); }
       if (alertEl) m42Css(alertEl, 'paddingLeft', '');
 
@@ -185,11 +185,41 @@
       var sheetOpen = false;
       try { var sheetBg0 = document.getElementById('itemSheetBg'); sheetOpen = !!(sheetBg0 && !sheetBg0.hidden); } catch (eSh) {}
       if (toastOn) {
-        /* M4.7 — 알림 칩(alert) 아래 + 구역 토글 필(zToggle) 아래 중 더 낮은 쪽 */
-        var topBase = -1;
-        if (alertOn) topBase = Math.max(0, alertBottom);
-        if (ztOn) topBase = Math.max(topBase, ztBottomVp);
-        if (topBase >= 0) m42Css(toastEl, 'top', Math.round(topBase + M42_GAP) + 'px');
+        var undoHero = !!(toastEl.classList && toastEl.classList.contains('m44-has-undo'));
+        if (undoHero) {
+          /* M5.7 P1 — 5초 ❔ 되돌리기 토스트는 하단 스택(다음 목표 위)에 크게: 건물 모서리와 덜 겹치고 손 닿는 곳에 */
+          var ub = Math.max(6, Math.round(vh - stackTop + M42_GAP));
+          m42Css(toastEl, 'top', 'auto');
+          m42Css(toastEl, 'bottom', ub + 'px');
+          /* 관리인 안내 말풍선(m46, z84)과 겹치면 기존 상단 위치로 폴백 (겹침 0) */
+          try {
+            var mb = document.getElementById('m46Bubble');
+            if (mb && !mb.hidden) {
+              var mcs = getComputedStyle(mb);
+              if (mcs.display !== 'none' && mcs.visibility !== 'hidden') {
+                var mr = mb.getBoundingClientRect();
+                if (mr.width > 1 && mr.height > 1) {
+                  var tr0 = toastEl.getBoundingClientRect();
+                  var ovM46 = !(tr0.right <= mr.left || tr0.left >= mr.right || tr0.bottom <= mr.top || tr0.top >= mr.bottom);
+                  if (ovM46) {
+                    m42Css(toastEl, 'bottom', '');
+                    var tbF = -1;
+                    if (alertOn) tbF = Math.max(0, alertBottom);
+                    if (ztOn) tbF = Math.max(tbF, ztBottomVp);
+                    m42Css(toastEl, 'top', tbF >= 0 ? Math.round(tbF + M42_GAP) + 'px' : '6px');
+                  }
+                }
+              }
+            }
+          } catch (eM46ov) {}
+        } else {
+          m42Css(toastEl, 'bottom', '');
+          /* M4.7 — 알림 칩(alert) 아래 + 구역 토글 필(zToggle) 아래 중 더 낮은 쪽 */
+          var topBase = -1;
+          if (alertOn) topBase = Math.max(0, alertBottom);
+          if (ztOn) topBase = Math.max(topBase, ztBottomVp);
+          if (topBase >= 0) m42Css(toastEl, 'top', Math.round(topBase + M42_GAP) + 'px');
+        }
         var tr = toastEl.getBoundingClientRect();
         /* M5.4 — 가구 시트가 열려 있으면 점검 패널/우측 툴바 회피 규칙을 끄고 상단 전체 폭(시트 위)으로 */
         if (sheetOpen) {

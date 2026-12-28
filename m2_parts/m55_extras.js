@@ -17,8 +17,9 @@
   var M55_TOAST_CD_MS = 4000;
   var M55_HINT = '✨ 맞닿은 복도 벽이 자동으로 열려요';
   var M55_DONE = '✨ 복도가 이어졌어요';
-  var m55Stat = { quotes: 0, connectedQuotes: 0, connectedBuilds: 0, openCells: 0, openRefund: 0, restores: 0, restoreBlocked: 0, restoredNoRefund: 0, refundBlocked: 0, evacuated: 0, rerouted: 0, toasts: 0, toastSuppressed: 0, pathBlocked: 0, pruned: 0, rollbacks: 0 };
-  var m55Last = { quote: null, build: null, restore: null };
+  var m55Stat = { quotes: 0, connectedQuotes: 0, connectedBuilds: 0, openCells: 0, openRefund: 0, restores: 0, restoreBlocked: 0, restoredNoRefund: 0, refundBlocked: 0, evacuated: 0, rerouted: 0, toasts: 0, toastSuppressed: 0, pathBlocked: 0, pruned: 0, rollbacks: 0,
+    eraseRejected: 0, evacBlocked: 0, rerouteBlocked: 0, safeStops: 0, evacStuck: 0 };
+  var m55Last = { quote: null, build: null, restore: null, precheck: null };
   var m55LastToast = null;
   var m55CtxPre = null;
   var m55Pending = null;
@@ -32,7 +33,7 @@
     return G.m55;
   }
   function m55Deep(o) { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return null; } }
-  /* M5.6 P0 — 복도 철거로 복원된 벽은 '영구 환급 불가(noRefund)' 표시를 함께 남긴다(pw=false + G.m55.restored).
+  /* M5.7 P0 — 복도 철거로 복원된 벽은 '영구 환급 불가(noRefund)' 표시를 함께 남긴다(pw=false + G.m55.restored).
      되돌리기·재연장·철거 반복에서도 환급 0원 보장(GPT #410 · 뮤즈 #411 무한 환급 루프 원천 차단). */
   function m55IsNoRefund(x, y) {
     try { return !!(G && G.m55 && G.m55.restored && G.m55.restored[m55Key(x, y)]); } catch (e) { return false; }
@@ -594,42 +595,242 @@
     m55Stat.restoredNoRefund++;
     out.restored.push([x, y]);
   }
-  /* M5.6 — 복도 철거로 구역이 사라질 때 그 안에 있던 손님·직원을 안전한 바깥 칸으로 대피시키고,
-     복원된 벽을 지나는 예정 경로는 다시 찾는다(손님이 복도를 걷는 중 철거해도 고립·오류 0건). */
+  /* M5.7 — 복도 철거로 구역이 사라질 때 그 안에 있던 손님·직원을 안전한 바깥 칸으로 대피시키고,
+     복원된 벽을 지나는 예정 경로는 다시 찾는다(손님이 복도를 걷는 중 철거해도 고립·오류 0건).
+     M5.7 (GPT #436 P0) — 대피칸은 '최종 배치(복원 벽 반영)' 기준으로 손님의 목적지·출구와
+     BFS 로 실제 연결된 칸만 고른다. 연결된 대피칸이 없으면 복도 철거를 사전 거부한다. */
   function m55InsideRect(z, x, y) { return !!z && x >= z.x1 && x <= z.x2 && y >= z.y1 && y <= z.y2; }
-  function m55NearestOutsideCell(z, x0, y0, actor) {
+  function m55WalkFinal(x, y, actor, blocked, removedZid) {
+    if (!m55InB(x, y)) return false;
+    var k = m55Key(x, y);
+    if (blocked && blocked[k]) return false;
+    var t = G.tiles[y][x];
+    if (!t) return false;
+    if (t.wall && !t.door) return false;
+    if (INST_AT.has(k)) return false;
+    if (actor && actor.isGuest) {
+      var zid = ZONE_AT.get(k);
+      if (zid === removedZid) zid = null;
+      if (zid) {
+        var zz = ZONE_BY_ID.get(zid);
+        if (zz && zz.type === 'room' && zz.id !== actor.zoneId) return false;
+      }
+    }
+    return true;
+  }
+  function m55WalkNearFinal(x, y, actor, blocked, removedZid) {
+    if (m55WalkFinal(x, y, actor, blocked, removedZid)) return { x: x, y: y };
+    for (var r = 1; r <= 4; r++) {
+      for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        if (m55WalkFinal(x + dx, y + dy, actor, blocked, removedZid)) return { x: x + dx, y: y + dy };
+      }
+    }
+    return null;
+  }
+  function m55ReachFinal(tx, ty, actor, blocked, removedZid) {
+    var seen = {};
+    if (!m55InB(tx, ty)) return seen;
+    var tk = m55Key(tx, ty);
+    if (blocked && blocked[tk]) return seen;
+    if (!m55WalkFinal(tx, ty, actor, blocked, removedZid)) return seen;
+    var q = [[tx, ty]]; seen[tk] = 1;
+    for (var qi = 0; qi < q.length; qi++) {
+      var cx = q[qi][0], cy = q[qi][1];
+      for (var di = 0; di < 4; di++) {
+        var nx = cx + (di === 0 ? 1 : di === 1 ? -1 : 0), ny = cy + (di === 2 ? 1 : di === 3 ? -1 : 0);
+        if (!m55InB(nx, ny)) continue;
+        var nk = m55Key(nx, ny);
+        if (seen[nk]) continue;
+        if (!m55WalkFinal(nx, ny, actor, blocked, removedZid)) continue;
+        seen[nk] = 1; q.push([nx, ny]);
+      }
+    }
+    return seen;
+  }
+  function m55BfsFinal(sx, sy, tx, ty, actor, blocked, removedZid) {
+    if (!m55InB(sx, sy) || !m55InB(tx, ty)) return null;
+    if (blocked && (blocked[m55Key(sx, sy)] || blocked[m55Key(tx, ty)])) return null;
+    if (sx === tx && sy === ty) return [];
+    var W = G.cols, H = G.rows, N = W * H;
+    var start = sy * W + sx, goal = ty * W + tx;
+    var prev = new Int32Array(N); prev.fill(-1); prev[start] = start;
+    var q = [start];
+    for (var qi = 0; qi < q.length; qi++) {
+      var cur = q[qi], cx = cur % W, cy = (cur - cx) / W;
+      for (var di = 0; di < 4; di++) {
+        var nx = cx + (di === 0 ? 1 : di === 1 ? -1 : 0), ny = cy + (di === 2 ? 1 : di === 3 ? -1 : 0);
+        if (!m55InB(nx, ny)) continue;
+        var nk = ny * W + nx; if (prev[nk] !== -1) continue;
+        if (blocked && blocked[m55Key(nx, ny)]) continue;
+        var isGoal = nk === goal;
+        if (!isGoal && !m55WalkFinal(nx, ny, actor, blocked, removedZid)) continue;
+        prev[nk] = cur;
+        if (isGoal) {
+          var path = []; var kk = goal;
+          while (kk !== start) { var kx = kk % W, ky = (kk - kx) / W; path.push({ x: kx, y: ky }); kk = prev[kk]; }
+          path.reverse(); return path;
+        }
+        q.push(nk);
+      }
+    }
+    return null;
+  }
+  function m55GuestDest(g, z) {
+    try {
+      if (g && g.path && g.path.length) {
+        var d = g.path[g.path.length - 1];
+        if (d && !m55InsideRect(z, d.x, d.y) && m55InB(d.x, d.y)) return { x: d.x, y: d.y };
+      }
+    } catch (e) {}
+    return null;
+  }
+  /* 목표(손님 목적지 우선, 없으면 출구) 기준 최종 배치 도달 집합 */
+  function m55ReachForActor(actor, dest, blocked, removedZid) {
+    var target = null;
+    if (dest && !(blocked && blocked[m55Key(dest.x, dest.y)]) && m55WalkFinal(dest.x, dest.y, actor, blocked, removedZid)) target = dest;
+    if (!target) {
+      var en = m55WalkNearFinal(G.entry.x, G.entry.y, actor, blocked, removedZid);
+      if (!en) return { reach: {}, target: null };
+      target = en;
+    }
+    return { reach: m55ReachFinal(target.x, target.y, actor, blocked, removedZid), target: target };
+  }
+  function m55EvacCellFor(z, x0, y0, actor, reach, blocked, removedZid) {
     var best = null, bd = 1e9;
     for (var y = 0; y < G.rows; y++) for (var x = 0; x < G.cols; x++) {
       if (m55InsideRect(z, x, y)) continue;
       if (G.tiles[y][x].floor === 'road') continue;
-      if (!canWalk(x, y, actor || null)) continue;
+      var k = m55Key(x, y);
+      if (!reach[k]) continue;                       /* 최종 배치에서 목표와 BFS 로 연결된 칸만 */
+      if (!m55WalkFinal(x, y, actor, blocked, removedZid)) continue;
+      var zd = ZONE_AT.get(k);
       var d = Math.abs(x - x0) + Math.abs(y - y0);
-      if (!ZONE_AT.has(m55Key(x, y))) d += 1000;   /* 우선: 다른 통로·로비 등 구역 안 칸으로 */
+      if (!zd || zd === removedZid) d += 1000;       /* 우선: 다른 통로·로비 등 구역 안 칸으로 */
       if (d < bd) { bd = d; best = { x: x, y: y }; }
     }
     return best;
   }
+  /* 철거 전 복원 예정 벽(최종 배치) 계산 — m55OnZoneRemoved 와 같은 규칙 */
+  function m55RestorePlan(zid) {
+    var st = m55State(); var blocked = {}; var list = [];
+    if (!st.links.length) return { blocked: blocked, list: list };
+    var tryCell = function (cx, cy) {
+      if (cx === null || cx === undefined || cy === null || cy === undefined) return;
+      if (!m55InB(cx, cy)) return;
+      var t = G.tiles[cy][cx]; if (!t) return;
+      if (t.wall || t.door) return;                          /* 이미 막힘 */
+      var zidHere = ZONE_AT.get(m55Key(cx, cy));
+      if (zidHere && zidHere !== zid) return;                /* 다른 구역은 덮어쓰지 않음 */
+      if (INST_AT.has(m55Key(cx, cy))) return;
+      if (m55PersonAt(cx, cy)) return;                       /* 사람이 서 있으면 복원 스킵 */
+      blocked[m55Key(cx, cy)] = 1;
+      list.push([cx, cy]);
+    };
+    for (var i = 0; i < st.links.length; i++) {
+      var L = st.links[i]; if (!L || !L.cells) continue;
+      if (L.b === zid) {
+        var az = zoneById(L.a);
+        if (!az || az.type !== 'corridor') continue;
+        for (var k = 0; k < L.cells.length; k++) tryCell(L.cells[k][0], L.cells[k][1]);
+      } else if (L.a === zid) {
+        var bz = zoneById(L.b);
+        if (!bz || bz.type !== 'corridor') continue;
+        var okLink = false;
+        for (var c0 = 0; c0 < L.cells.length; c0++) { if (ZONE_AT.get(m55Key(L.cells[c0][0], L.cells[c0][1])) === L.b) { okLink = true; break; } }
+        if (!okLink) continue;
+        for (var c1 = 0; c1 < L.cells.length; c1++) tryCell(L.cells[c1][2], L.cells[c1][3]);
+      }
+    }
+    return { blocked: blocked, list: list };
+  }
+  /* 철거 전 사전 검증: ⑴ 구역 안 사람마다 연결된 대피칸 ⑵ 복원 벽을 지나던 손님의 재계획 가능 여부 */
+  function m55PrecheckErase(z, zid) {
+    var res = { ok: true, reject: null, blocked: [], evac: [], reroute: [], who: null };
+    if (!z || z.type !== 'corridor') return res;
+    var plan = m55RestorePlan(zid);
+    res.blocked = plan.list.map(function (c) { return [c[0], c[1]]; });
+    if (!plan.list.length) return res;
+    var blocked = plan.blocked;
+    var i;
+    if (G.guests) for (i = 0; i < G.guests.length; i++) {
+      var g = G.guests[i]; if (!g) continue;
+      var gx = Math.floor(g.x), gy = Math.floor(g.y);
+      if (m55InsideRect(z, gx, gy)) {
+        var dest = m55GuestDest(g, z);
+        var rt = m55ReachForActor(g, dest, blocked, zid);
+        var spot = m55EvacCellFor(z, gx, gy, g, rt.reach, blocked, zid);
+        if (!spot) { res.ok = false; res.reject = 'no_evac'; res.who = { kind: 'guest', id: g.id, from: [gx, gy] }; return res; }
+        res.evac.push({ who: 'guest', id: g.id, from: [gx, gy], to: [spot.x, spot.y] });
+        continue;
+      }
+      if (!g.path || !g.path.length) continue;
+      var hit = false;
+      for (var pi = 0; pi < g.path.length; pi++) { if (blocked[g.path[pi].x + ',' + g.path[pi].y]) { hit = true; break; } }
+      if (!hit) continue;
+      var gd = g.path[g.path.length - 1];
+      var np = null;
+      try { np = m55BfsFinal(gx, gy, gd.x, gd.y, g, blocked, zid); } catch (eB) { np = null; }
+      if (!np) { res.ok = false; res.reject = 'no_reroute'; res.who = { kind: 'guest', id: g.id, from: [gx, gy], to: [gd.x, gd.y] }; return res; }
+      res.reroute.push({ who: 'guest', id: g.id, from: [gx, gy], to: [gd.x, gd.y] });
+    }
+    if (G.staff) for (i = 0; i < G.staff.length; i++) {
+      var s = G.staff[i]; if (!s) continue;
+      var sx = Math.floor(s.x), sy = Math.floor(s.y);
+      if (!m55InsideRect(z, sx, sy)) continue;
+      var sd = (s.path && s.path.length) ? s.path[s.path.length - 1] : null;
+      if (sd && m55InsideRect(z, sd.x, sd.y)) sd = null;
+      var sr = m55ReachForActor(null, sd, blocked, zid);
+      var sp = m55EvacCellFor(z, sx, sy, null, sr.reach, blocked, zid);
+      if (!sp) { res.ok = false; res.reject = 'no_evac'; res.who = { kind: 'staff', id: s.id, from: [sx, sy] }; return res; }
+      res.evac.push({ who: 'staff', id: s.id, from: [sx, sy], to: [sp.x, sp.y] });
+    }
+    return res;
+  }
+  /* 재계획 BFS 가 실패했을 때: 벽을 통과하는 기존 경로를 지우고 출구로 재계획, 그것도 안 되면 안전 정지 */
+  function m55GuestSafeStop(g, dest) {
+    var ep = null;
+    try { ep = (typeof pathToEntry === 'function') ? pathToEntry(g) : null; } catch (e0) { ep = null; }
+    if (ep && ep.length) {
+      g.path = ep; g.state = 'toExit';
+      try { g.bubble = '↩ 돌아갈게요'; g.bubbleT = 2; } catch (e1) {}
+      m55Stat.safeStops++;
+      return 'exit';
+    }
+    g.path = []; g.state = 'stuck';
+    try { g.bubble = '🚧 길이 막혔어요'; g.bubbleT = 3; } catch (e2) {}
+    m55Stat.safeStops++;
+    return 'stuck';
+  }
   function m55EvacuateFromZone(z) {
     var moved = [];
     if (!z) return moved;
+    var zid = z.id;
     try {
       if (G.guests) for (var i = 0; i < G.guests.length; i++) {
         var g = G.guests[i]; if (!g) continue;
         var gx = Math.floor(g.x), gy = Math.floor(g.y);
         if (!m55InsideRect(z, gx, gy)) continue;
-        var spot = m55NearestOutsideCell(z, gx, gy, g); if (!spot) continue;
-        var dest = (g.path && g.path.length) ? g.path[g.path.length - 1] : null;
+        var dest = m55GuestDest(g, z);
+        var rt = m55ReachForActor(g, dest, null, zid);
+        var spot = m55EvacCellFor(z, gx, gy, g, rt.reach, null, zid);
+        if (!spot) { m55Stat.evacStuck++; continue; }        /* 이동 불가: 고립 칸으로 순간이동시키지 않는다 */
         g.x = spot.x + 0.5; g.y = spot.y + 0.5;
         var np = null;
-        if (dest && !m55InsideRect(z, dest.x, dest.y)) { try { np = bfsPath(spot.x, spot.y, dest.x, dest.y, g); } catch (e0) { np = null; } }
-        if (np) g.path = np; else if (g.path && g.path.length) g.path = [];
+        if (dest) { try { np = bfsPath(spot.x, spot.y, dest.x, dest.y, g); } catch (e0) { np = null; } }
+        if (np) g.path = np;
+        else { m55GuestSafeStop(g, dest); }
         moved.push({ who: 'guest', id: g.id, from: [gx, gy], to: [spot.x, spot.y] });
       }
       if (G.staff) for (var j = 0; j < G.staff.length; j++) {
         var s = G.staff[j]; if (!s) continue;
         var sx = Math.floor(s.x), sy = Math.floor(s.y);
         if (!m55InsideRect(z, sx, sy)) continue;
-        var sp = m55NearestOutsideCell(z, sx, sy, null); if (!sp) continue;
+        var sd = (s.path && s.path.length) ? s.path[s.path.length - 1] : null;
+        if (sd && m55InsideRect(z, sd.x, sd.y)) sd = null;
+        var sr = m55ReachForActor(null, sd, null, zid);
+        var sp = m55EvacCellFor(z, sx, sy, null, sr.reach, null, zid);
+        if (!sp) { m55Stat.evacStuck++; continue; }
         s.x = sp.x + 0.5; s.y = sp.y + 0.5;
         s.path = []; s.state = 'idle'; s.bubble = ''; s.bubbleT = 0;
         if (s.jobId) { try { var jj = jobById(s.jobId); if (jj) { jj.state = 'queued'; jj.assignedStaffId = null; } } catch (e1) {} s.jobId = null; }
@@ -648,7 +849,16 @@
         if (!hit) continue;
         var dest = g.path[g.path.length - 1];
         var np = null; try { np = bfsPath(Math.floor(g.x), Math.floor(g.y), dest.x, dest.y, g); } catch (e0) { np = null; }
-        if (np && np.length) { g.path = np; n++; }
+        if (np) {   /* 방어: 새 경로에도 복원 벽 칸이 있으면 실패로 본다 */
+          for (var ni = 0; ni < np.length; ni++) { if (restSet[np[ni].x + ',' + np[ni].y]) { np = null; break; } }
+        }
+        if (np) { g.path = np; n++; }
+        else {
+          /* M5.7 P0 — 재계획 BFS 실패 시 복원 벽을 통과하는 기존 경로를 절대 유지하지 않는다 */
+          try { m55GuestSafeStop(g, dest); } catch (eS) { g.path = []; g.state = 'stuck'; }
+          m55Stat.rerouteBlocked++;
+          n++;
+        }
       }
       if (G.staff) for (var j = 0; j < G.staff.length; j++) {
         var s = G.staff[j]; if (!s || !s.path || !s.path.length) continue;
@@ -725,6 +935,19 @@
   eraseZone = function (zid) {
     var z = null;
     try { z = zoneById(zid); } catch (e0) {}
+    try {
+      if (z && z.type === 'corridor') {
+        var pc = m55PrecheckErase(z, zid);
+        m55Last.precheck = { at: Date.now(), zoneId: zid, ok: pc.ok, reject: pc.reject || '', blocked: pc.blocked.slice(), evac: pc.evac.slice(), who: pc.who || null };
+        if (!pc.ok) {
+          /* M5.7 P0 — 연결된 대피칸이 없거나 손님 재계획이 불가능하면 철거 자체를 사전 거부 */
+          m55Stat.eraseRejected++;
+          if (pc.reject === 'no_evac') m55Stat.evacBlocked++; else m55Stat.rerouteBlocked++;
+          try { showToast(pc.reject === 'no_evac' ? '🚫 대피할 곳이 없어 복도는 철거할 수 없어요' : '🚫 손님이 지나갈 길이 막혀 복도는 철거할 수 없어요'); } catch (eT) {}
+          return false;
+        }
+      }
+    } catch (eP) {}
     var r = __m55PrevEraseZone.apply(this, arguments);
     if (r) { try { m55OnZoneRemoved(z, zid); } catch (e1) {} }
     return r;
@@ -751,7 +974,7 @@
     };
   } catch (eSnap55) {}
 
-  /* M5.6 P0 — 복원 벽을 플레이어가 다시 유료로 지으면(벽 칠하기·철거) noRefund 표시를 해제 */
+  /* M5.7 P0 — 복원 벽을 플레이어가 다시 유료로 지으면(벽 칠하기·철거) noRefund 표시를 해제 */
   try {
     var __m55PrevPaintTileNr = paintTile;
     paintTile = function (tx, ty, kind) {
@@ -770,7 +993,7 @@
   /* ---------------- 8) 테스트 · 진단 API ---------------- */
   try {
     window.__HA_M55__ = {
-      build: 'M5.6',
+      build: 'M5.7',
       isNoRefund: function (x, y) { return m55IsNoRefund(x, y); },
       restoredCells: function () { try { return Object.keys((G.m55 && G.m55.restored) || {}).sort(); } catch (e) { return []; } },
       hint: M55_HINT,
@@ -802,7 +1025,10 @@
       last: function () { return m55Deep(m55Last); },
       lastToast: function () { return m55LastToast ? { msg: m55LastToast.msg, at: m55LastToast.at } : null; },
       resetToast: function () { m55LastToast = null; return true; },
-      resetStats: function () { for (var k in m55Stat) m55Stat[k] = 0; m55Last = { quote: null, build: null, restore: null }; m55LastToast = null; return true; },
+      resetStats: function () { for (var k in m55Stat) m55Stat[k] = 0; m55Last = { quote: null, build: null, restore: null, precheck: null }; m55LastToast = null; return true; },
+      precheckErase: function (zid) { try { var z = zoneById(zid); return z ? m55PrecheckErase(z, zid) : null; } catch (e) { return null; } },
+      rerouteCrossing: function (restSet) { return m55RerouteCrossing(restSet || {}); },
+      reachFinal: function (tx, ty, asGuest, blocked) { try { return Object.keys(m55ReachFinal(tx, ty, asGuest ? { isGuest: true } : null, blocked || null, null)); } catch (e) { return []; } },
       path: function (sx, sy, tx, ty, asGuest) {
         try {
           var actor = asGuest ? { isGuest: true } : null;

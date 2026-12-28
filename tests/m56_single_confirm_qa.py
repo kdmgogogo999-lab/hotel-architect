@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""M5.6 QA — 단발 확정형 설치 · 연속 토글(기본 OFF) · 설치 중 화면 이동 분리 · P0 무한 환급 차단
+"""M5.7 QA — 단발 확정형 설치 · 연속 토글(기본 OFF) · 설치 중 화면 이동 분리 · P0 무한 환급 차단
 
 검증 항목 (WebGL 완전 차단 헤드리스 Chromium · 384×824)
- A  정적 검사: BUILD=M5.6 · __M56_ACTIVE__/__HA_M56__ · 단발 확정 바 id(연속 토글·확정·취소) ·
-      M5.6 P0 noRefund 마커(m55IsNoRefund) · 외부 URL 0
+ A  정적 검사: BUILD=M5.7 · __M56_ACTIVE__/__HA_M56__ · 단발 확정 바 id(연속 토글·확정·취소) ·
+      M5.7 P0 noRefund 마커(m55IsNoRefund) · 외부 URL 0
  B  단발 확정형 — 벽 1개: 도구 선택 → 반투명 고스트 1개(차감 0) → 1손가락 드래그로 이동(카메라 0px) →
       [🔁 연속 OFF] [✅ 확정] [✕ 취소] 바 확인 → ✅ 확정 → 벽 1칸 설치 · 자동 선택 해제(pan 복귀) ·
       5초 ↩ 되돌리기 토스트 · 스크린샷 m56_single_confirm_ghost.png / m56_after_confirm_unlocked.png
@@ -147,8 +147,8 @@ def run_static(report):
     m43 = (PROJ / 'm2_parts' / 'm43_extras.js').read_text(encoding='utf-8')
     gi = (PROJ / '.gitignore').read_text(encoding='utf-8')
     st = {
-        'build_tag': 'BUILD=M5.6' in html and 'data-build-end="M5.6"' in html,
-        'diag_build': "build: 'M5.6'" in html,
+        'build_tag': 'BUILD=M5.7' in html and 'data-build-end="M5.7"' in html,
+        'diag_build': "build: 'M5.7'" in html,
         'has_m56_chunk': 'window.__M56_ACTIVE__' in html and 'window.__HA_M56__' in html,
         'm56_bar_ids': ('m56ContBtn' in m56 and 'm43BuildBtn' in m56 and 'm43BarX' in m56 and '✕ 취소' in m56 and '✅ 확정' in m56),
         'm56_toggle_labels': ('🔁 연속 ON' in m56 and '🔁 연속 OFF' in m56),
@@ -638,7 +638,7 @@ def main():
         enter_game(pg, URL)
         boot = pg.evaluate("() => { const d = __HA_DEBUG__(); const g = window.__HA_DIAG__; return { mode: d.mode, build: d.build, diag: g.build, errs: (g.errors || []).length, m56: !!window.__HA_M56__, api: Object.keys(window.__HA_M56__ || {}) }; }")
         print('[boot]', json.dumps(boot, ensure_ascii=False)[:400])
-        assert_true(boot['mode'] == '3d-iso' and boot['build'] == 'M5.6' and boot['diag'] == 'M5.6' and boot['errs'] == 0, boot)
+        assert_true(boot['mode'] == '3d-iso' and boot['build'] == 'M5.7' and boot['diag'] == 'M5.7' and boot['errs'] == 0, boot)
         assert_true(boot['m56'] and 'confirm' in boot['api'] and 'cancel' in boot['api'] and 'state' in boot['api'], boot)
         report['boot'] = boot
 
@@ -658,7 +658,7 @@ def main():
         b.close()
 
     (PROJ / 'data' / 'm56_single_confirm_report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
-    print('\n[ALL PASS] M5.6 SINGLE CONFIRM QA — report:', str(PROJ / 'data' / 'm56_single_confirm_report.json'))
+    print('\n[ALL PASS] M5.7 SINGLE CONFIRM QA — report:', str(PROJ / 'data' / 'm56_single_confirm_report.json'))
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 
   /* ==================================================================
-   * M5.6 — 단발 확정형 설치 · 연속 토글(기본 OFF) · 설치 중 화면 이동 분리
+   * M5.7 — 단발 확정형 설치 · 연속 토글(기본 OFF) · 설치 중 화면 이동 분리
    *   (동명님 2026-12-27 셋톡 #412: "벽이고 가구고 연속으로 계속 생겨서 컨트롤 안 돼
    *     이거 하나 만들고 확정 이런 식으로 해. 그리고 설치할 때 화면 이동 불편 없이 하는 법 해봐")
    *   ① 배치 도구(벽·문·바닥·철거·가구·구역) 선택 → 반투명 고스트 1개만 표시
@@ -25,8 +25,8 @@
   var M56_HINT = '👆 고스트 이동 · 두 손가락 화면 이동 · ✅ 확정';
 
   var m56Stat = { sessions: 0, confirms: 0, cancels: 0, wall: 0, door: 0, floor: 0, demolish: 0, item: 0, zone: 0, preset: 0,
-    continuousOn: 0, continuousOff: 0, edgePans: 0, edgePanPx: 0, pinches: 0, drags: 0, touchDrags: 0, camMoves: 0 };
-  var m56Last = { confirm: null, cancel: null, toggle: null, drag: null, edge: null, pinch: null };
+    continuousOn: 0, continuousOff: 0, edgePans: 0, edgePanPx: 0, pinches: 0, drags: 0, touchDrags: 0, camMoves: 0, pinchRestores: 0 };
+  var m56Last = { confirm: null, cancel: null, toggle: null, drag: null, edge: null, pinch: null, pinchRestore: null };
 
   var m56Sess = null;          /* 현재 단발 확정 세션 {tool, kind, itemId, x, y, rect, anchor} */
   var m56GRef = null;          /* 게임 객체 참조(새 게임/불러오기 감지 → 연속 OFF) */
@@ -37,6 +37,7 @@
   var m56Pinch = null;
   var m56Edge = { on: false, vx: 0, vy: 0, raf: 0, last: 0, movedPx: 0 };
   var m56LastGhost = null;
+  var m56PrePinchGhost = null;   /* M5.7 P1 — 2손가락 핀치 시작 전 고스트 전체 상태(구역 rect/anchor) 보존 */
   var m56BarHtmlCache = '';
   var m56LastHover = null;
 
@@ -190,7 +191,7 @@
   function m56Watch() {
     try {
       if (typeof G === 'undefined' || !G || !G.tiles) return;
-      if (m56GRef !== G) { m56GRef = G; m56Sess = null; m56StopEdge(); m56Drag = null; m56Pinch = null; m56Ptrs = new Map(); m56ResetContinuous('newgame'); m56BarHtmlCache = ''; }
+      if (m56GRef !== G) { m56GRef = G; m56Sess = null; m56StopEdge(); m56Drag = null; m56Pinch = null; m56PrePinchGhost = null; m56Ptrs = new Map(); m56ResetContinuous('newgame'); m56BarHtmlCache = ''; }
       if (m56Continuous && m56ToolSig() !== m56ContSig) m56ResetContinuous('ctx');
       if (m43Preset) {
         if (m56Sess) { m56Sess = null; m56LastGhost = null; m56StopEdge(); m56Drag = null; m56BarHtmlCache = ''; }
@@ -283,7 +284,7 @@
     try { m43HoverTile = null; } catch (e4) {}
     try { m43ItemSession = null; } catch (e5) {}
     try { window.__M43_ITEM_PLAN__ = null; } catch (e6) {}
-    m56StopEdge(); m56Drag = null; m56Pinch = null; m56Ptrs = new Map();
+    m56StopEdge(); m56Drag = null; m56Pinch = null; m56PrePinchGhost = null; m56Ptrs = new Map();
     m56BarHtmlCache = '';
     try { m43BarSig = ''; } catch (e7) {}
     try {
@@ -385,7 +386,7 @@
         m56Last.confirm = { kind: 'zone', zoneType: zt, zoneId: z.id, rect: m56Deep(s.rect), at: m56Now(), continuous: m56Continuous };
         res = { ok: true, kind: 'zone', zoneId: z.id };
       }
-    } catch (eC) { try { console.error('[M5.6] confirm', eC); } catch (eC2) {} return null; }
+    } catch (eC) { try { console.error('[M5.7] confirm', eC); } catch (eC2) {} return null; }
     if (!res) return null;
     try {
       if (m56Continuous && m56Sess) {
@@ -500,9 +501,26 @@
     var p = m56LocalXY(e);
     m56Ptrs.set(e.pointerId, { x: p.x, y: p.y });
     try { if (viewport.setPointerCapture) viewport.setPointerCapture(e.pointerId); } catch (er) {}
+    if (m56Ptrs.size === 1 && m56Sess && m56Sess.kind === 'zone' && !m56Pinch) {
+      /* M5.7 P1 (GPT #436) — 첫 pointerdown 이 구역 고스트를 1×1 로 줄이기 전의 전체 상태를 보존 */
+      m56PrePinchGhost = { anchor: m56Sess.anchor ? { x: m56Sess.anchor.x, y: m56Sess.anchor.y } : null,
+        rect: m56Sess.rect ? { x1: m56Sess.rect.x1, y1: m56Sess.rect.y1, x2: m56Sess.rect.x2, y2: m56Sess.rect.y2 } : null, at: m56Now() };
+    }
     if (m56Ptrs.size >= 2) {
       m56StopEdge(); m56Drag = null;
-      if (m56Ptrs.size === 2) m56StartPinch();
+      if (m56Ptrs.size === 2) {
+        if (m56PrePinchGhost && m56Sess && m56Sess.kind === 'zone') {
+          /* 2번째 손가락 감지 시 핀치 전 고스트 전체 상태(anchor/rect)로 정확히 복원 */
+          if (m56PrePinchGhost.anchor) m56Sess.anchor = { x: m56PrePinchGhost.anchor.x, y: m56PrePinchGhost.anchor.y };
+          if (m56PrePinchGhost.rect) m56Sess.rect = { x1: m56PrePinchGhost.rect.x1, y1: m56PrePinchGhost.rect.y1, x2: m56PrePinchGhost.rect.x2, y2: m56PrePinchGhost.rect.y2 };
+          m56RenderGhost();
+          try { m43UpdateBar(); } catch (eUB) {}
+          m56Stat.pinchRestores++;
+          m56Last.pinchRestore = { before: { anchor: m56PrePinchGhost.anchor, rect: m56PrePinchGhost.rect },
+            after: m56Sess.rect ? { x1: m56Sess.rect.x1, y1: m56Sess.rect.y1, x2: m56Sess.rect.x2, y2: m56Sess.rect.y2 } : null, at: m56Now() };
+        }
+        m56StartPinch();
+      }
       return true;
     }
     var touch = (e.pointerType === 'touch' || e.pointerType === 'pen');
@@ -548,6 +566,7 @@
   function m56OnUp(e) {
     var p = m56LocalXY(e);
     m56Ptrs.delete(e.pointerId);
+    if (m56Ptrs.size === 0) m56PrePinchGhost = null;
     if (m56Pinch) { if (m56Ptrs.size < 2) m56Pinch = null; m56Drag = null; m56StopEdge(); return true; }
     if (m56Drag && m56Drag.id === e.pointerId) {
       m56MoveGhostToPx(p.x, p.y, m56Drag.touch);
@@ -564,6 +583,7 @@
   function m56OnCancel(e) {
     if (e) m56Ptrs.delete(e.pointerId);
     if (m56Ptrs.size < 2) m56Pinch = null;
+    if (m56Ptrs.size === 0) m56PrePinchGhost = null;
     m56Drag = null; m56StopEdge();
     return true;
   }
@@ -575,15 +595,15 @@
       try { m56Watch(); return !!(m56Sess && m56Sess.tool === tool && !m43Preset); } catch (e) { return false; }
     }
     v.pointerDown = function (e) {
-      try { if (mine()) return m56OnDown(e); } catch (er) { try { console.error('[M5.6] down', er); } catch (e2) {} }
+      try { if (mine()) return m56OnDown(e); } catch (er) { try { console.error('[M5.7] down', er); } catch (e2) {} }
       return oDown.apply(this, arguments);
     };
     v.pointerMove = function (e) {
-      try { if (mine() || m56Ptrs.size || m56Pinch) return m56OnMove(e); } catch (er) { try { console.error('[M5.6] move', er); } catch (e2) {} }
+      try { if (mine() || m56Ptrs.size || m56Pinch) return m56OnMove(e); } catch (er) { try { console.error('[M5.7] move', er); } catch (e2) {} }
       return oMove.apply(this, arguments);
     };
     v.pointerUp = function (e) {
-      try { if (mine() || (e && m56Ptrs.has(e.pointerId))) return m56OnUp(e); } catch (er) { try { console.error('[M5.6] up', er); } catch (e2) {} }
+      try { if (mine() || (e && m56Ptrs.has(e.pointerId))) return m56OnUp(e); } catch (er) { try { console.error('[M5.7] up', er); } catch (e2) {} }
       return oUp.apply(this, arguments);
     };
     v.pointerCancel = function (e) {
@@ -642,7 +662,7 @@
         if (tg.closest('#m43BuildBtn')) {
           if (!m43Preset && !m56Sess) return;
           e.preventDefault(); e.stopPropagation();
-          try { m56Confirm(); } catch (e3) { try { console.error('[M5.6] confirm', e3); } catch (e4) {} }
+          try { m56Confirm(); } catch (e3) { try { console.error('[M5.7] confirm', e3); } catch (e4) {} }
           return;
         }
         if (tg.closest('#m43BarX')) {
@@ -660,7 +680,7 @@
       var __m56PrevBoot = H56.bootAfter;
       H56.bootAfter = function () {
         try { __m56PrevBoot(); } catch (e0) {}
-        try { m56WrapView(); } catch (e1) { try { console.error('[M5.6] wrap', e1); } catch (e2) {} }
+        try { m56WrapView(); } catch (e1) { try { console.error('[M5.7] wrap', e1); } catch (e2) {} }
         try { m56Watch(); } catch (e3) {}
       };
     }
@@ -669,7 +689,7 @@
   /* ---------------- 9) 테스트 · 진단 API ---------------- */
   try {
     window.__HA_M56__ = {
-      build: 'M5.6',
+      build: 'M5.7',
       hint: M56_HINT,
       touchLift: M56_TOUCH_LIFT,
       edgePx: M56_EDGE,
@@ -683,6 +703,8 @@
           itemId: s ? s.itemId : null,
           x: s && s.kind !== 'zone' ? s.x : null, y: s && s.kind !== 'zone' ? s.y : null,
           rect: s && s.rect ? { x1: s.rect.x1, y1: s.rect.y1, x2: s.rect.x2, y2: s.rect.y2 } : null,
+          anchor: s && s.kind === 'zone' && s.anchor ? { x: s.anchor.x, y: s.anchor.y } : null,
+          prePinch: m56PrePinchGhost ? { anchor: m56PrePinchGhost.anchor, rect: m56PrePinchGhost.rect } : null,
           ghost: (function () { try { return window.__M43_GHOST__ || null; } catch (e) { return null; } })(),
           continuous: m56Continuous, contSig: m56ContSig,
           dragging: !!m56Drag, pinching: !!m56Pinch,
@@ -713,7 +735,7 @@
       cam: function () { var v = m56View(); return (v && v.camState) ? v.camState() : null; },
       stats: function () { return Object.assign({}, m56Stat); },
       last: function () { return m56Deep(m56Last); },
-      resetStats: function () { for (var k in m56Stat) m56Stat[k] = 0; m56Last = { confirm: null, cancel: null, toggle: null, drag: null, edge: null, pinch: null }; return true; },
-      reset: function () { m56EndSession(); m56ResetContinuous('reset'); m56Ptrs = new Map(); return true; }
+      resetStats: function () { for (var k in m56Stat) m56Stat[k] = 0; m56Last = { confirm: null, cancel: null, toggle: null, drag: null, edge: null, pinch: null, pinchRestore: null }; return true; },
+      reset: function () { m56EndSession(); m56ResetContinuous('reset'); m56PrePinchGhost = null; m56Ptrs = new Map(); return true; }
     };
   } catch (eAPI56) {}
