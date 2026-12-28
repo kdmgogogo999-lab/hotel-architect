@@ -25,7 +25,7 @@
   },
   "A1_kong3d": {
     "kong": {
-      "id": "s_11",
+      "id": "s_10",
       "dir": 4,
       "view": "3d-atlas",
       "source": "3d-atlas",
@@ -33,7 +33,7 @@
       "carrying": true,
       "domeOpen": 0,
       "x": 162,
-      "y": 318,
+      "y": 317,
       "ppu": 140,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -47,6 +47,7 @@
       1,
       4,
       2,
+      3,
       0,
       6
     ],
@@ -54,14 +55,15 @@
       "kong:1",
       "kong:4",
       "kong:2",
+      "kong:3",
       "kong:0",
       "kong:6"
     ],
-    "anchor_err_max": 0.8167971719424827,
+    "anchor_err_max": 0.5722636822537766,
     "float_avoid": {
       "tile": {
-        "tx": 17,
-        "ty": 4
+        "tx": 12,
+        "ty": 8
       },
       "pushedUp": 1,
       "rect": {
@@ -72,12 +74,12 @@
       },
       "floats": [
         {
-          "x0": 223.3584950322227,
+          "x0": 223.35849503222263,
           "x1": 258.64650467577735,
-          "y0": 145.756491949949,
-          "y1": 164.756491949949,
-          "x": 241.00249985400004,
-          "y": 160.756491949949,
+          "y0": 145.75649194994904,
+          "y1": 164.75649194994904,
+          "x": 241.00249985399998,
+          "y": 160.75649194994904,
           "text": "+3원"
         }
       ],
@@ -105,12 +107,12 @@
     "queen": {
       "candsC": 1,
       "ids1": [
-        "g_10",
-        "g_11"
+        "g_9",
+        "g_10"
       ],
       "ids2": [
-        "g_12",
-        "g_13"
+        "g_11",
+        "g_12"
       ],
       "r1": {
         "ok": true,
@@ -126,8 +128,8 @@
       "bedAfter": {
         "state": "in_use",
         "reserved": [
-          "g_10",
-          "g_11"
+          "g_9",
+          "g_10"
         ]
       },
       "cap": 2,
@@ -137,8 +139,8 @@
         "type": "couple",
         "size": 2,
         "memberIds": [
-          "g_10",
-          "g_11"
+          "g_9",
+          "g_10"
         ],
         "createdDay": 1,
         "bookingId": "bk_3",
@@ -148,22 +150,22 @@
       },
       "bookCount": 1,
       "stats": {
-        "spawnedSingle": 6,
+        "spawnedSingle": 8,
         "spawnedParty": 2,
         "spawnedCouple": 2,
         "spawnedFriend": 0,
-        "noRoomDrops": 11,
+        "noRoomDrops": 9,
         "bookings": 1,
         "bookingFails": 0,
         "rollbacks": 0,
         "overbookBlocked": 0,
         "strangerBlocked": 0,
-        "feeTotal": 450,
+        "feeTotal": 225,
         "lastFee": {
-          "base": 300,
-          "fee": 450,
+          "base": 150,
+          "fee": 225,
           "mult": 1.5,
-          "zoneId": "z_3",
+          "zoneId": "z_5",
           "family": "queen"
         },
         "hearts": 0,
@@ -182,9 +184,9 @@
           "data": {
             "id": "bk_3",
             "party": "pt_1",
-            "zone": "z_3",
+            "zone": "z_5",
             "family": "queen",
-            "fee": 450
+            "fee": 225
           }
         }
       }
@@ -202,7 +204,7 @@
     "twin": {
       "cands1": [
         {
-          "zoneId": "z_3",
+          "zoneId": "z_5",
           "family": "twinBed",
           "bedUids": [
             "bt1"
@@ -229,13 +231,13 @@
           "bt1"
         ],
         "res": [
-          "g_10",
-          "g_11"
+          "g_9",
+          "g_10"
         ]
       },
       "cands2": [
         {
-          "zoneId": "z_3",
+          "zoneId": "z_5",
           "family": "twinPair",
           "bedUids": [
             "bs1",
@@ -269,33 +271,33 @@
       "b1": {
         "st": "in_use",
         "res": [
-          "g_10"
+          "g_9"
         ]
       },
       "b2": {
         "st": "in_use",
         "res": [
-          "g_11"
+          "g_10"
         ]
       },
       "candsDirty": 0
     },
     "payClean": {
-      "baseRate": 300,
-      "expectedFee": 450,
+      "baseRate": 150,
+      "expectedFee": 225,
       "cash0": 9000,
       "atStay": {
         "state": "STAY",
-        "fee": 450,
-        "baseRate": 300,
-        "revRoom": 450,
-        "cash": 9451,
+        "fee": 225,
+        "baseRate": 150,
+        "revRoom": 225,
+        "cash": 9226,
         "tipAtStay": {
           "partyId": "pt_1",
           "tip": 1.3,
           "seasonTip": 1,
           "adjusted": 0.3,
-          "staffId": "s_8"
+          "staffId": "s_3"
         },
         "staffTips": [
           {
@@ -312,7 +314,7 @@
       "atClean": {
         "zclean": [
           {
-            "id": "z_3",
+            "id": "z_5",
             "clean": 75
           }
         ],
@@ -330,58 +332,58 @@
           "RESERVED",
           "CHECKIN",
           "STAY",
-          "CHECKOUT:g_10",
+          "CHECKOUT:g_9",
           "CHECKOUT",
-          "CHECKOUT:g_11",
+          "CHECKOUT:g_10",
           "CLEANING",
           "READY"
         ],
-        "fee": 450,
+        "fee": 225,
         "payCount": 1,
         "cleanJobs": 1,
         "checkoutCount": 2,
         "roomCheckouts": 1,
-        "revRoom": 450,
+        "revRoom": 225,
         "zclean": [
           {
-            "id": "z_3",
+            "id": "z_5",
             "clean": 100
           }
         ],
         "lines": [
           {
-            "who": "g_10",
+            "who": "g_9",
             "text": "퀸 침대라 둘이 딱 붙어 잘 수 있겠다!",
-            "at": 9.75
+            "at": 12.35
           },
           {
-            "who": "g_11",
+            "who": "g_10",
             "text": "잘 자, 내일 조식도 같이 먹자.",
-            "at": 14.95
+            "at": 17.55
           }
         ],
         "hearts": 2,
         "stats": {
-          "spawnedSingle": 6,
+          "spawnedSingle": 8,
           "spawnedParty": 205,
           "spawnedCouple": 203,
           "spawnedFriend": 2,
-          "noRoomDrops": 11,
+          "noRoomDrops": 9,
           "bookings": 104,
           "bookingFails": 0,
           "rollbacks": 0,
           "overbookBlocked": 0,
           "strangerBlocked": 0,
-          "feeTotal": 46575,
+          "feeTotal": 23400,
           "lastFee": {
-            "base": 300,
-            "fee": 450,
+            "base": 150,
+            "fee": 225,
             "mult": 1.5,
-            "zoneId": "z_3",
+            "zoneId": "z_5",
             "family": "queen"
           },
           "hearts": 2,
-          "lastHeartAt": 14.250000000000068,
+          "lastHeartAt": 16.850000000000104,
           "linesSaid": 2,
           "waves": 0,
           "tips": 1.3,
@@ -390,18 +392,18 @@
             "tip": 1.3,
             "seasonTip": 1,
             "adjusted": 0.3,
-            "staffId": "s_8"
+            "staffId": "s_3"
           },
           "cleanJobs": 1,
           "checkouts": 2,
-          "powerMultTicks": 372,
+          "powerMultTicks": 184,
           "lastPose": {
             "bookingId": "bk_2",
             "pose": 2,
-            "at": 18.75
+            "at": 21.35
           },
           "lastEvent": {
-            "t": 26.3,
+            "t": 30.2,
             "txt": "ready",
             "data": {
               "id": "bk_2",
@@ -412,13 +414,13 @@
       }
     },
     "spawn": {
-      "singles": 188,
-      "couples": 30,
-      "friends": 22,
+      "singles": 193,
+      "couples": 28,
+      "friends": 19,
       "total": 240,
       "partyGuests": 0,
       "spawned": 60,
-      "noRoomDrops": 23
+      "noRoomDrops": 20
     }
   },
   "A3_visuals": {
@@ -426,14 +428,14 @@
       "couple": {
         "id": "bk_4",
         "family": "queen",
-        "fee": 450,
-        "baseRate": 300,
+        "fee": 225,
+        "baseRate": 150,
         "hearts": 1,
         "lines": [
           {
-            "who": "g_10",
+            "who": "g_9",
             "text": "퀸 침대라 둘이 딱 붙어 잘 수 있겠다!",
-            "at": 11.75
+            "at": 14.35
           }
         ],
         "payCount": 1
@@ -444,9 +446,9 @@
         "hearts": 0,
         "lines": [
           {
-            "who": "g_12",
+            "who": "g_11",
             "text": "트윈이라 다행이다, 너 코 골잖아.",
-            "at": 10.55
+            "at": 13.85
           }
         ],
         "payCount": 1
@@ -454,11 +456,11 @@
     },
     "overlay": {
       "o1": {
-        "frames": 140,
-        "heartsDrawn": 30,
-        "zzDrawn": 210,
+        "frames": 276,
+        "heartsDrawn": 78,
+        "zzDrawn": 414,
         "waveDrawn": 0,
-        "lastHeartAt": 16.250000000000096,
+        "lastHeartAt": 18.850000000000133,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -469,11 +471,11 @@
         }
       },
       "o2": {
-        "frames": 156,
-        "heartsDrawn": 30,
-        "zzDrawn": 234,
+        "frames": 400,
+        "heartsDrawn": 78,
+        "zzDrawn": 600,
         "waveDrawn": 0,
-        "lastHeartAt": 16.250000000000096,
+        "lastHeartAt": 18.850000000000133,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -484,7 +486,7 @@
         }
       },
       "lb1": {
-        "t": 7.742200000000186,
+        "t": 8.818800000000746,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -494,7 +496,7 @@
         "shared": false
       },
       "lb2": {
-        "t": 8.347100000000093,
+        "t": 9.3355,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -506,36 +508,36 @@
       "lines": {
         "c": [
           {
-            "who": "g_10",
+            "who": "g_9",
             "text": "퀸 침대라 둘이 딱 붙어 잘 수 있겠다!",
-            "at": 11.75
+            "at": 14.35
           },
           {
-            "who": "g_11",
+            "who": "g_10",
             "text": "잘 자, 내일 조식도 같이 먹자.",
-            "at": 16.95
+            "at": 19.55
           }
         ],
         "f": [
           {
-            "who": "g_12",
+            "who": "g_11",
             "text": "트윈이라 다행이다, 너 코 골잖아.",
-            "at": 10.55
+            "at": 13.85
           },
           {
-            "who": "g_13",
+            "who": "g_12",
             "text": "각자 침대인데 왜 네 이불이 내 쪽에 와 있어?",
-            "at": 15.75
+            "at": 19.05
           }
         ]
       }
     },
     "poseState": {
-      "stayAt": 11.750000000000032,
+      "stayAt": 14.350000000000069,
       "pose": 1,
       "lastPose": 0,
-      "poseAt": 16.250000000000096,
-      "heartUntil": 17.650000000000095,
+      "poseAt": 18.850000000000133,
+      "heartUntil": 20.25000000000013,
       "heartShows": 2,
       "said2": true,
       "staggered": true,
@@ -562,7 +564,7 @@
         "tip": 1.3,
         "seasonTip": 1.05,
         "adjusted": 0.25,
-        "staffId": "s_8"
+        "staffId": "s_3"
       },
       "staffTipDelta": 1.3,
       "day": 8
@@ -572,7 +574,7 @@
         "powerBase": 2,
         "powerTarget": 2.7,
         "mult": 1,
-        "tick": 683,
+        "tick": 435,
         "day": 10,
         "season": "summer"
       },
@@ -580,7 +582,7 @@
         "powerBase": 2.5,
         "powerTarget": 3.4,
         "mult": 1.25,
-        "tick": 822,
+        "tick": 524,
         "day": 10,
         "season": "summer"
       }
@@ -593,9 +595,9 @@
         "RESERVED",
         "CHECKIN",
         "STAY",
-        "CHECKOUT:g_10",
+        "CHECKOUT:g_9",
         "CHECKOUT",
-        "CHECKOUT:g_11",
+        "CHECKOUT:g_10",
         "CLEANING"
       ],
       "states": [
@@ -604,7 +606,7 @@
       ],
       "clean": [
         {
-          "id": "z_3",
+          "id": "z_5",
           "clean": 75
         }
       ]
@@ -616,8 +618,8 @@
       "hearts0": 1,
       "heartsPose1": 2,
       "heartsPose2": 2,
-      "heartUntil2": 15.650000000000068,
-      "gameTime": 19.500000000000142,
+      "heartUntil2": 18.250000000000103,
+      "gameTime": 22.000000000000178,
       "hist": [
         "RESERVING",
         "RESERVED",
@@ -629,7 +631,7 @@
   },
   "A4_zone_lock": {
     "couple_first": {
-      "zid": "z_3",
+      "zid": "z_5",
       "bk": {
         "ok": true,
         "reason": null,
@@ -639,8 +641,8 @@
         {
           "uid": "bq1",
           "res": [
-            "g_10",
-            "g_11"
+            "g_9",
+            "g_10"
           ],
           "st": "in_use"
         },
@@ -658,8 +660,8 @@
       "singleBoundToZone": 0,
       "maxSingleRes": 0,
       "singleStates": {
-        "toFront": 12,
-        "waitFront": 28
+        "toFront": 13,
+        "waitFront": 27
       },
       "singleBubble": "",
       "hudText": "🏨1/1·👥2명·⏳1팀",
@@ -667,8 +669,8 @@
       "hudPax": 2
     },
     "single_first": {
-      "zid": "z_3",
-      "singleZone": "z_3",
+      "zid": "z_5",
+      "singleZone": "z_5",
       "singleInRoom": true,
       "candsC": 0,
       "candsF": 0,
@@ -698,20 +700,20 @@
         {
           "uid": "bq1",
           "res": [
-            "g_10",
-            "g_11"
+            "g_9",
+            "g_10"
           ]
         },
         {
           "uid": "bq2",
           "res": [
-            "g_12",
-            "g_13"
+            "g_11",
+            "g_12"
           ]
         }
       ],
       "zonesUsed": [
-        "z_3",
+        "z_5",
         "z_r2"
       ],
       "dupZone": false,

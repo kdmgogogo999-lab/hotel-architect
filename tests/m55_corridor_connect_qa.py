@@ -138,8 +138,8 @@ def run_static(report):
     m46 = (PROJ / 'm2_parts' / 'm46_extras.js').read_text(encoding='utf-8')
     gi = (PROJ / '.gitignore').read_text(encoding='utf-8')
     st = {
-        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.1.3' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.1.3"' in html),
-        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.1.3'" in html),
+        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.2.0' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.2.0"' in html),
+        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.0'" in html),
         'has_m55_chunk': 'window.__M55_ACTIVE__' in html and 'window.__HA_M55__' in html,
         'has_hook': '__HA_M55_HOOK__' in html and 'beforeApply' in html and '__HA_M55_HOOK__.beforeApply(p, rect)' in m46,
         'toast_msg_in_m46': '✨ 복도 이어짐' in m46,
@@ -501,7 +501,7 @@ def main():
         enter_game(pg, URL)
         boot = pg.evaluate("() => { const d = __HA_DEBUG__(); const g = window.__HA_DIAG__; return { mode: d.mode, build: d.build, diag: g.build, errs: (g.errors || []).length, m55: !!window.__HA_M55__, api: Object.keys(window.__HA_M55__ || {}) }; }")
         print('[boot]', json.dumps(boot, ensure_ascii=False)[:400])
-        assert_true(boot['mode'] == '3d-iso' and boot['build'] in ('M6.0', 'M6.0.1', 'M6.1.1', 'M6.1.2', 'M6.1.3') and boot['diag'] in ('M6.0', 'M6.0.1', 'M6.1.1', 'M6.1.2', 'M6.1.3') and boot['errs'] == 0, boot)
+        assert_true(boot['mode'] == '3d-iso' and boot['build'] in ('M6.0', 'M6.0.1', 'M6.1.1', 'M6.1.2', 'M6.1.3', 'M6.2.0') and boot['diag'] in ('M6.0', 'M6.0.1', 'M6.1.1', 'M6.1.2', 'M6.1.3', 'M6.2.0') and boot['errs'] == 0, boot)
         assert_true(boot['m55'] and 'quote' in boot['api'] and 'bestSpot' in boot['api'] and 'path' in boot['api'], boot)
         report['boot'] = boot
 

@@ -4,11 +4,13 @@
 
 ---
 
-## 0. 현재 상태 (2026-12-28 · `BUILD=M6.1.3`)
+## 0. 현재 상태 (2026-12-29 · `BUILD=M6.2.0`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`몽글몽글 호텔 아키텍트`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.1.3 (P1 4건 마감)** — **전층 식자재 날짜당 1회 자동 구매(G.m51.stockBuyDay) · snapshot/restore guest/job m51 id Map 매칭+깊은 복사 · paidOrderIds/deductedOrderIds 상한 400건(진행 중 주문 보존) · snap.m51 없는 구 세이브 G.m51 완전 초기화 · 5F→1F/같은 층 바 실제 유료 결제·재고·팁 1회 + cook 단계 재로드 보존**
+- 현재 빌드: **M6.2.0 (조작 단순화·미구현 숨김·도파민·카운터만 시작)** — **테마 패키지 3탭 방 만들기·패키지 교체 · 미구현 시설(수영장·댄스) 100% 숨김(M62_VERIFIED_FACILITIES) · 몽글타임(만족 5연속→20초 팁 ×2.0) · 단골 재방문 +25% 팁 · 몽글 폴라로이드 6종 앨범 · 카운터만 시작(첫 방 완성 후 60~120초 휴식 뒤 첫 계절 미션 · 첫 방 전 손님·손실 0)**
+  - [M6.2 · 셋톡 #491·#494·#497 + 카운터만 시작] 검증 `tests/m62_simplify_dopamine_qa.py`.
+- 이전 빌드: **M6.1.3 (P1 4건 마감)** — **전층 식자재 날짜당 1회 자동 구매(G.m51.stockBuyDay) · snapshot/restore guest/job m51 id Map 매칭+깊은 복사 · paidOrderIds/deductedOrderIds 상한 400건(진행 중 주문 보존) · snap.m51 없는 구 세이브 G.m51 완전 초기화 · 5F→1F/같은 층 바 실제 유료 결제·재고·팁 1회 + cook 단계 재로드 보존**
   - [M6.1.3 · GPT #490 P1 + 뮤즈 #489 P1 3건] 검증 `tests/m613_p1_sweep_qa.py`.
 - 이전 빌드: **M6.1.2 (재결제·리뷰복사 P0 2건 + 팁합산·바 최적화)** — **m51 주문 상태·paid/재고 멱등 가드 영속화(로드 재주문/재결제/재조리 0 · 잔액 오차 0원) · 완공 판정 전 층(floors[0..4]) 기준 + G.m51.rewardedZones 1회 마커(1F↔5F 20회 왕복 리뷰 0·명성 0.00) · 유령 m51 로드 정리 0 · 층간 toService 경로 재사용(pathReused) · 팁 합산(1.2초/최대3) · 토스트 최대 2줄 스택 · 컴팩트 레일 탭→층 목록**
   - [M6.1.2 · GPT #487 + 뮤즈 #486] 검증 `tests/m612_integrity_qa.py`.

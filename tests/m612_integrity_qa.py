@@ -114,9 +114,9 @@ def run_static(report):
     notes = PROJ / 'M6_1_2_NOTES.md'
     qa = PROJ / 'tests' / 'm612_integrity_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.1.3' in html and 'data-build-end="M6.1.3"' in html,
-        'diag_build': "build: 'M6.1.3'" in html and 'copyVersion = \'M6.1.3\'' in html,
-        'm612_part_in_html': 'window.__HA_M612__ = {' in html and "build: 'M6.1.3'" in m612,
+        'build_tag': 'BUILD=M6.2.0' in html and 'data-build-end="M6.2.0"' in html,
+        'diag_build': "build: 'M6.2.0'" in html and 'copyVersion = \'M6.2.0\'' in html,
+        'm612_part_in_html': 'window.__HA_M612__ = {' in html and "build: 'M6.2.0'" in m612,
         'm612_no_external': ('http://' not in m612) and ('https://' not in m612),
         'm612_persist': all(s in m612 for s in ['m612CloneOrder', 'paidOrderIds', 'deductedOrderIds', 'resumeAfterLoad', 'G.m51', 'snap.m51']),
         'm51_idempotent': all(s in m511 for s in ['m51PaidMarked', 'm51DeductMarked', 'm51MarkPaid', 'm51MarkDeducted', 'm51ResumeAfterLoad', 'inventoryDeducted', 'paid: false']),
@@ -127,8 +127,8 @@ def run_static(report):
         'm612_toast': all(s in m612 for s in ['M612_TOAST_MAX = 2', 'm612-toast-line', 'toastDroppedOldest', 'm612ToastRender']),
         'm612_css': '.toast.m612-stack' in css and '.m612-toast-line' in css and '.m612-toast-old' in css,
         'notes_exists': notes.exists() and 'M6.1.2' in notes.read_text(encoding='utf-8'),
-        'roadmap_m612': 'BUILD=M6.1.3' in roadmap and 'M6.1.3' in roadmap,
-        'readme_m612': 'BUILD=M6.1.3' in readme and 'M6.1.3' in readme and 'tests/m612_integrity_qa.py' in readme,
+        'roadmap_m612': 'BUILD=M6.2.0' in roadmap and 'M6.2.0' in roadmap,
+        'readme_m612': 'BUILD=M6.2.0' in readme and 'M6.2.0' in readme and 'tests/m612_integrity_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -138,7 +138,7 @@ def run_static(report):
 
 
 SETUP_REST_JS = """
-      __HA.newGoshiwonGame(); const G = __HA.G;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G;
       G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 500000; G.goals.completed = 2;
       try { __HA_M50__.setLabels(false); } catch (e) {}
       __HA.refreshZones();
@@ -408,7 +408,7 @@ def scenario_s4_floor_reward(b, URL, report):
     skip_opening(pg)
 
     r0 = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G;
       G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 500000; G.goals.completed = 2;
       try { __HA_M50__.setLabels(false); } catch (e) {}
       __HA.refreshZones();
@@ -545,7 +545,7 @@ def scenario_s5_bar_path(b, URL, report):
     skip_opening(pg)
 
     r0 = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G;
       G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 500000; G.goals.completed = 2;
       try { __HA_M50__.setLabels(false); } catch (e) {}
       __HA.refreshZones();
@@ -599,6 +599,7 @@ def scenario_s5_bar_path(b, URL, report):
           __HA.simulateSeconds(0.25); steps++;
           if (G.spawnT > 1.2) G.spawnT = 0.3;
           for (const g of G.guests) {
+            if (g.kind && g.kind.ar) g.kind.ar.arch = 'music';   /* M6.2: 결정적 바 이용 (바 확률 0.30→0.70) */
             if (g.state === 'inRoom' && g.timer > 0.2) g.timer = 0.1;
             if (g.state === 'toService' && g.serviceType === 'bar' && g.floor === 1) { trip = g; break; }
           }
@@ -670,7 +671,7 @@ def scenario_s6_rail(b, URL, report):
     skip_opening(pg)
 
     r0 = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G;
       G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000; G.goals.completed = 2;
       try { __HA_M50__.setLabels(false); } catch (e) {}
       __HA.refreshZones();
@@ -769,7 +770,7 @@ def scenario_s7_tips_toast(b, URL, report):
     skip_opening(pg)
 
     pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G;
       G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000; G.goals.completed = 2;
       try { __HA_M50__.setLabels(false); } catch (e) {}
       __HA.refreshZones();

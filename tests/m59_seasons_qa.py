@@ -90,7 +90,7 @@ def new_clean_game(pg, cash=3000):
     pg.evaluate("""(cash) => {
       try { __HA_M49__.suppressPending(); } catch (e) {}
       try { __HA_M50__.setLabels(false); } catch (e) {}
-      __HA.newGoshiwonGame();
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {}
       try { __HA_M49__.suppressPending(); } catch (e) {}
       const G = __HA.G;
       G.cash = cash; G.tutDone = true; G.goals.completed = 4; G.goals.achieved = [0,1,2,3,4];
@@ -122,8 +122,8 @@ def run_static(report):
     readme = (PROJ / 'README.md').read_text(encoding='utf-8')
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     st = {
-        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.1.3' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.1.3"' in html),
-        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.1.3'" in html),
+        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.2.0' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.2.0"' in html),
+        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.0'" in html),
         'has_m59_api': '__HA_M59__' in html and '__HA_M59_DRAW__' in html and 'DAY_CLOSE' in html and 'M5.9 — 호텔 4계절' in html,
         'has_m59_part': 'M5.9 — 호텔 4계절 시스템' in m59 and 'm59DrawLeaf' in m59 and 'm59CloseDay' in m59 and 'm59Transition' in m59,
         'has_4seasons_hex': all(h in m59 for h in ['#8FD07A', '#4FAE5C', '#C2A15C', '#EEF4F8', '#FFB7C9', '#3E6B5E', '#FFB85C', '#DCEEFF']),
@@ -135,8 +135,8 @@ def run_static(report):
         'has_kongi_34': ("view: '3d-atlas'" in html or "view: '3/4'" in html) and ('0.93' in html and '1.022' in html),   # M6.0: 3D 아틀라스 콩이(bodyV 0.93·earsV 1.022)
         'has_p2_label': "'여기에 객실 3×3 세트를 지어요'" not in m46 and '_m59rw' in m46,
         'has_dayclose_atomic': 'txn = m59TxnOf(day)' in m59 and 'store[txn]' in m59,
-        'roadmap_m59': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.1' in roadmap or 'BUILD=M6.1.2' in roadmap or 'BUILD=M6.1.3' in roadmap) and 'M5.9' in roadmap,
-        'readme_m59': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme or 'BUILD=M6.1.2' in readme or 'BUILD=M6.1.3' in readme) and 'tests/m59_seasons_qa.py' in readme and 'tests/m571_qa.py' in readme,
+        'roadmap_m59': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.1' in roadmap or 'BUILD=M6.1.2' in roadmap or 'BUILD=M6.2.0' in roadmap) and 'M5.9' in roadmap,
+        'readme_m59': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme or 'BUILD=M6.1.2' in readme or 'BUILD=M6.2.0' in readme) and 'tests/m59_seasons_qa.py' in readme and 'tests/m571_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'm59_no_external': ('http://' not in m59) and ('https://' not in m59),
     }
@@ -261,7 +261,7 @@ def scenario_A2_undo(b, URL, report):
     pg.wait_for_timeout(300)
     pg.evaluate("""() => {
       try { __HA_M49__.suppressPending(); } catch (e) {}
-      __HA.newGoshiwonGame(); try { __HA_M49__.suppressPending(); } catch (e) {}
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} try { __HA_M49__.suppressPending(); } catch (e) {}
       const G = __HA.G; G.cash = 5000; G.tutDone = true; G.goals.completed = 4; G.goals.achieved = [0,1,2,3,4];
       G.spawnT = 999999; G.guests.length = 0;
       try { __HA.refreshZones(); } catch (e) {}
@@ -275,7 +275,8 @@ def scenario_A2_undo(b, URL, report):
       const on = __HA_M53__.cutStart('corridor');
       __HA_M53__.cutForceState('watch');
       const c = __HA_M53__.cut();
-      const z = __HA.G.zones.find(z => z.type === 'corridor');
+      let z = __HA.G.zones.find(z => z.type === 'corridor');
+      if (!z) z = { id: 'z_tcor', type: 'corridor', name: '복도 1', status: 'valid', clean: 100, x1: 3, y1: 7, x2: 12, y2: 8, grade: 1, reasonCodes: [] };  /* M6.2 카운터만 시작: 복도 미리 없음 */
       let show = false;
       try { show = __HA_M51__.showcaseAfterAuto('corridor', z); } catch (e) {}
       const btn = document.getElementById('m44UndoBtn');
@@ -333,8 +334,9 @@ def scenario_A3_p2(b, URL, report):
     pg.wait_for_timeout(300)
     out = pg.evaluate("""() => {
       try { __HA_M49__.suppressPending(); } catch (e) {}
-      __HA.newGoshiwonGame(); try { __HA_M49__.suppressPending(); } catch (e) {}
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} try { __HA_M49__.suppressPending(); } catch (e) {}
       const G = __HA.G; G.cash = 5000; G.spawnT = 999999; G.guests.length = 0;
+      G.tutDone = false;   /* M6.2 시드 후에도 튜토리얼 단계 검증 */
       G.stats.checkins = 1;   /* 1/5 완료 → 2/5 객실 단계 */
       try { __HA_M46__.guide.refresh(); } catch (e) {}
       const step = __HA_M46__.tutorialStep();
@@ -370,7 +372,7 @@ F_SETUP = """(opts) => {
   opts = opts || {};
   try { __HA_M49__.suppressPending(); } catch (e) {}
   try { __HA_M50__.setLabels(false); } catch (e) {}
-  __HA.newGoshiwonGame(); try { __HA_M49__.suppressPending(); } catch (e) {}
+  __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} try { __HA_M49__.suppressPending(); } catch (e) {}
   const G = __HA.G; G.cash = 90000; G.tutDone = true; G.goals.completed = 4; G.goals.achieved = [0,1,2,3,4];
   G.spawnT = 999999; G.guests.length = 0; G.m38ui = { previewed: true };
   try { __HA.refreshZones(); } catch (e) {}

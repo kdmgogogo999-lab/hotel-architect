@@ -140,16 +140,16 @@ def run_static(report):
     notes = PROJ / 'M6_1_NOTES.md'
     qa = (PROJ / 'tests' / 'm61_multifloor_qa.py')
     st = {
-        'build_tag': 'BUILD=M6.1.3' in html and 'data-build-end="M6.1.3"' in html,
-        'diag_build': "build: 'M6.1.3'" in html and 'copyVersion = \'M6.1.3\'' in html,
-        'm61_part_in_html': 'window.__HA_M61__ = {' in html and "build: 'M6.1.3'" in m61,
+        'build_tag': 'BUILD=M6.2.0' in html and 'data-build-end="M6.2.0"' in html,
+        'diag_build': "build: 'M6.2.0'" in html and 'copyVersion = \'M6.2.0\'' in html,
+        'm61_part_in_html': 'window.__HA_M61__ = {' in html and "build: 'M6.2.0'" in m61,
         'm61_features': all(s in m61 for s in ['m61FromG', 'm61UnlockCost', 'm61ViewPremiumPct', 'm61SwitchFloor', 'm61ShowCelebration',
                                                'm61EnsureRail', 'm61DijkstraMulti', 'm61ElevTick', 'm61UndoSwap', 'm61ShowFloorCard',
                                                'm61UndoBar', 'm61RailFit', 'm61HudFix', 'M61.unlockCost', 'seen5F']),
         'm61_no_external': ('http://' not in m61) and ('https://' not in m61),
         'notes_exists': notes.exists() and 'M6.1' in notes.read_text(encoding='utf-8'),
-        'roadmap_m61': 'BUILD=M6.1.3' in roadmap and 'M6.1' in roadmap,
-        'readme_m61': 'BUILD=M6.1.3' in readme and 'M6.1' in readme and 'tests/m61_multifloor_qa.py' in readme,
+        'roadmap_m61': 'BUILD=M6.2.0' in roadmap and 'M6.1' in roadmap,
+        'readme_m61': 'BUILD=M6.2.0' in readme and 'M6.1' in readme and 'tests/m61_multifloor_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -173,7 +173,7 @@ def scenario_migration(b, URL, report):
     skip_opening(pg)
 
     r = pg.evaluate("""() => {
-      __HA.newGoshiwonGame();
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {}
       const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 12345;
       const z = G.zones.find(z => z.type === 'room'); z.clean = 100; z.grade = 2;
       try { __HA.refreshZones(); } catch (e) {}
@@ -185,7 +185,7 @@ def scenario_migration(b, URL, report):
       const fp = (arr) => JSON.stringify(arr.map(x => [x.id || x.uid, x.type || x.itemId, x.x1, x.y1, x.x2, x.y2, x.x, x.y, Math.round(x.clean || 0), Math.round(x.paidCost || 0)]));
       const fpZ0 = fp(snap.zones), fpI0 = fp(snap.instances);
       const tilesJ = JSON.stringify(snap.tiles);
-      __HA.newGoshiwonGame();  /* 다른 상태로 덮은 뒤 */
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {}  /* 다른 상태로 덮은 뒤 */
       const ok = __HA.restoreSnap(legacy);
       const G2 = __HA.G; const M = __HA_M61__;
       const f0 = M.floor(0);
@@ -230,7 +230,7 @@ def scenario_migration(b, URL, report):
     print('[S2 reload]', json.dumps({k: r2[k] for k in ('ready', 'active', 'cash', 'day')}, ensure_ascii=False), [f['unlocked'] for f in r2['floors']])
     assert_true(r2['ready'] is True and r2['cash'] == 12345 and r2['day'] == 7, ('S2: 재로드 보존', r2))
     assert_true([f['unlocked'] for f in r2['floors']] == [True, False, False, False, False], ('S2: 재로드 후 1F만 해금', r2['floors']))
-    assert_true(all(z['fid'] == 0 for z in r2['zones']) and len(r2['zones']) == 3, ('S2: 재로드 후 1F 구역 보존', r2['zones']))
+    assert_true(all(z['fid'] == 0 for z in r2['zones']) and len(r2['zones']) == 2, ('S2: 재로드 후 1F 구역 보존', r2['zones']))
     out['reload'] = r2
     report['S2_migration'] = out
     assert_true(len(errs) == 0, ('S2 errs', errs[:4]))
@@ -252,7 +252,7 @@ def scenario_multifloor(b, URL, report):
     skip_opening(pg)
 
     pg.evaluate("""() => {
-      __HA.newGoshiwonGame();
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {}
       const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000;
       try { __HA_M50__.setLabels(false); } catch (e) {}
       __HA.refreshZones();
@@ -666,7 +666,7 @@ def scenario_layout(b, URL, report):
     skip_opening(pg)
 
     pg.evaluate("""() => {
-      __HA.newGoshiwonGame();
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {}
       const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 20000;
       try { __HA_M50__.setLabels(false); } catch (e) {}
       __HA.refreshZones();
@@ -822,7 +822,7 @@ def scenario_swap(b, URL, report):
     skip_opening(pg)
 
     setup = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 20000;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 20000;
       const z = G.zones.find(z => z.type === 'room'); const old = G.instances.find(i => i.itemId.indexOf('bed') === 0); const x = old.x, y = old.y;
       G.instances.splice(G.instances.indexOf(old), 1);
       G.instances.push({ uid:'bs1', itemId:'bed_014', x:x, y:y, rot:0, state:'ready', paidPrice:1280, paidCost:1280, paidTxId:'tx_set_1', source:'paid', reserved:[], progress:1, broken:false });

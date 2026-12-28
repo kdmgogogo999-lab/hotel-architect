@@ -26,14 +26,11 @@
     false
    ],
    "active": 0,
-   "fpZ0": "[[\"z_1\",\"lobby\",6,10,9,12,null,null,100,0],[\"z_2\",\"corridor\",2,7,14,8,null,null,100,0],[\"z_3\",\"room\",2,3,5,5,null,null,100,0]]",
-   "fpI0": "[[\"i_4\",\"LOB01\",null,null,null,null,8,11,0,0],[\"i_5\",\"LOB06\",null,null,null,null,6,10,0,0],[\"i_6\",\"bed_001\",null,null,null,null,2,3,0,0],[\"i_7\",\"room_009\",null,null,null,null,5,5,0,0]]",
+   "fpZ0": "[[\"z_1\",\"lobby\",6,10,9,12,null,null,100,0],[\"z_5\",\"room\",2,3,5,5,null,null,100,0]]",
+   "fpI0": "[[\"i_2\",\"LOB01\",null,null,null,null,8,11,0,0],[\"i_7\",\"bed_001\",null,null,null,null,2,3,0,67]]",
    "fpZ1": "[]",
-   "fpI1": "[[\"i_4\",\"LOB01\",null,null,null,null,8,11,0,0],[\"i_5\",\"LOB06\",null,null,null,null,6,10,0,0],[\"i_6\",\"bed_001\",null,null,null,null,2,3,0,0],[\"i_7\",\"room_009\",null,null,null,null,5,5,0,0]]",
+   "fpI1": "[[\"i_2\",\"LOB01\",null,null,null,null,8,11,0,0],[\"i_7\",\"bed_001\",null,null,null,null,2,3,0,67]]",
    "floorIds": [
-    0,
-    0,
-    0,
     0,
     0,
     0,
@@ -44,7 +41,7 @@
    "day": 7,
    "gameTime": 123.5,
    "clean": 100,
-   "legacyKeys": 38,
+   "legacyKeys": 39,
    "zonesEqual": true,
    "instEqual": true,
    "tilesEqual": true,
@@ -59,8 +56,8 @@
      "floorId": 0,
      "level": 1,
      "unlocked": true,
-     "zones": 3,
-     "instances": 4,
+     "zones": 2,
+     "instances": 2,
      "rooms": 1,
      "validRooms": 1,
      "transits": 0,
@@ -127,13 +124,7 @@
      "grade": 2
     },
     {
-     "id": "z_2",
-     "fid": 0,
-     "clean": 100,
-     "grade": 1
-    },
-    {
-     "id": "z_3",
+     "id": "z_5",
      "fid": 0,
      "clean": 100,
      "grade": 1
@@ -141,23 +132,13 @@
    ],
    "insts": [
     {
-     "uid": "i_4",
+     "uid": "i_2",
      "item": "LOB01",
      "fid": 0
     },
     {
-     "uid": "i_5",
-     "item": "LOB06",
-     "fid": 0
-    },
-    {
-     "uid": "i_6",
-     "item": "bed_001",
-     "fid": 0
-    },
-    {
      "uid": "i_7",
-     "item": "room_009",
+     "item": "bed_001",
      "fid": 0
     }
    ]
@@ -168,21 +149,21 @@
    {
     "kind": "clean",
     "fid": 1,
-    "zid": "z_64"
+    "zid": "z_63"
    },
    {
     "kind": "clean",
     "fid": 3,
-    "zid": "z_68"
+    "zid": "z_67"
    }
   ],
   "z1": {
-   "id": "z_64",
+   "id": "z_63",
    "fid": 1,
    "status": "valid"
   },
   "z3": {
-   "id": "z_68",
+   "id": "z_67",
    "fid": 3,
    "status": "valid"
   },
@@ -232,7 +213,7 @@
    }
   ],
   "build": {
-   "steps": 116,
+   "steps": 115,
    "builderFloors": [
     "0",
     "1",
@@ -242,49 +223,49 @@
    ],
    "states": [
     {
-     "uid": "i_13",
+     "uid": "i_11",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_16",
+     "uid": "i_14",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_19",
+     "uid": "i_17",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_28",
+     "uid": "i_26",
      "item": "COM01",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_22",
+     "uid": "i_20",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_31",
+     "uid": "i_29",
      "item": "COM01",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_25",
+     "uid": "i_23",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_34",
+     "uid": "i_32",
      "item": "COM01",
      "fid": 0,
      "st": "ready"
@@ -297,7 +278,7 @@
     "zy": 1
    },
    "zone": {
-    "id": "z_38",
+    "id": "z_37",
     "fid": 4,
     "status": "valid",
     "res": [],
@@ -305,7 +286,7 @@
    },
    "rate": 168,
    "bed": {
-    "uid": "i_40",
+    "uid": "i_39",
     "fid": 4,
     "x": 4,
     "y": 1
@@ -339,13 +320,13 @@
    ],
    "stats": {
     "unlocks": 4,
-    "switches": 19,
+    "switches": 23,
     "stairRides": 10,
     "elevRides": 10,
     "elevTrips": 13,
     "swapsUndone": 0,
     "autoCleanAll": 0,
-    "openingFrozen": 130,
+    "openingFrozen": 19,
     "undoCalls": 0,
     "crossPaths": 41,
     "premiumCharged": 0,
@@ -355,14 +336,14 @@
      "rate": 168,
      "bonus": 0.12,
      "extra": 18,
-     "at": 68.34999999999826
+     "at": 67.24999999999832
     },
-    "lastNewAt": 1798461216503,
+    "lastNewAt": 1798488079200,
     "railClicks": 5,
     "lastElevTrip": {
      "from": 3,
      "to": 4,
-     "at": 137.14999999999694
+     "at": 124.34999999999508
     }
    }
   },
@@ -428,7 +409,7 @@
      "inRoom@4",
      "toRoom@1"
     ],
-    "cash": 168637.3,
+    "cash": 168643.32,
     "rev": 336
    }
   },
@@ -437,21 +418,21 @@
     {
      "kind": "clean",
      "fid": 1,
-     "zid": "z_64"
+     "zid": "z_63"
     },
     {
      "kind": "clean",
      "fid": 3,
-     "zid": "z_68"
+     "zid": "z_67"
     }
    ],
    "z1": {
-    "id": "z_64",
+    "id": "z_63",
     "fid": 1,
     "status": "valid"
    },
    "z3": {
-    "id": "z_68",
+    "id": "z_67",
     "fid": 3,
     "status": "valid"
    },
@@ -475,11 +456,11 @@
   },
   "reload": {
    "ready": true,
-   "cash": 168435,
+   "cash": 168441,
    "day": 2,
    "active": 0,
    "room5": {
-    "id": "z_38",
+    "id": "z_37",
     "fid": 4,
     "status": "valid",
     "rate": 168,
@@ -573,8 +554,8 @@
    "vpRight": 384,
    "vpTop": 81,
    "vpBottom": 702,
-   "guideTop": 624,
-   "guideRight": 329
+   "guideTop": null,
+   "guideRight": null
   },
   "hud": {
    "text": "🏨1/4·👥1명·⏳1팀",
@@ -653,7 +634,7 @@
   ],
   "after": {
    "vis": false,
-   "gt": 0.6,
+   "gt": 0.3,
    "meta": {
     "opening3Done": true,
     "firstGuest": "하늘"
@@ -664,7 +645,7 @@
   "swap": {
    "afterSwap": {
     "bed": {
-     "uid": "i_11",
+     "uid": "i_10",
      "itemId": "bed_013",
      "paidCost": 381
     },

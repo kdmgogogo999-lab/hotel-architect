@@ -114,16 +114,16 @@ def run_static(report):
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     notes = PROJ / 'M6_0_2_NOTES.md'
     st = {
-        'build_tag': ('BUILD=M6.1.3' in html and 'data-build-end="M6.1.3"' in html),
-        'diag_build': "build: 'M6.1.3'" in html,
+        'build_tag': ('BUILD=M6.2.0' in html and 'data-build-end="M6.2.0"' in html),
+        'diag_build': "build: 'M6.2.0'" in html,
         'm602_part_in_html': 'M6.0.2 — 핫픽스' in html,
         'm602_features': all(s in m602 for s in ['m602AutoCleanTick', 'm602RoomStatus', 'm602ReasonLabel', 'm602RoomInspectorHtml', 'm602SyncBedBar', 'm602HaneulPortrait', 'm602ZoneCleanJobs', 'M602.stats', '__HA_M602__']),
         'winter_couple_guard': ('첫눈 커플' in m601 and "q.key === 'winter'" in m601 and 'm60SpawnParty' in m601),
         'opening_start_next': ('m49StartNext' in (PROJ / 'm2_parts' / 'm49_extras.js').read_text(encoding='utf-8')),
         'm602_no_external': ('src="http' not in m602 and 'fetch(' not in m602 and m602.count('http://') == 1),
         'notes_exists': notes.exists() and 'M6.0.2' in notes.read_text(encoding='utf-8'),
-        'roadmap_m602': 'BUILD=M6.1.3' in roadmap and 'M6.1.3' in roadmap,
-        'readme_m602': 'BUILD=M6.1.3' in readme and 'M6.1.3' in readme and 'tests/m602_hotfix_qa.py' in readme,
+        'roadmap_m602': 'BUILD=M6.2.0' in roadmap and 'M6.2.0' in roadmap,
+        'readme_m602': 'BUILD=M6.2.0' in readme and 'M6.2.0' in readme and 'tests/m602_hotfix_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'readme_size_units': ('MiB' in readme and 'MB' in readme),
     }
@@ -150,7 +150,7 @@ def scenario_clean(b, URL, report):
     reloads = {}
     for val in (65, 50):
         r = pg.evaluate("""(val) => {
-          __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0;
+          __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0;
           const z = G.zones.find(z => z.type === 'room'); z.clean = val;
           try { __HA.refreshZones(); } catch(e){}
           const rs0 = __HA_M602__.roomStatus(z.id);
@@ -182,7 +182,7 @@ def scenario_clean(b, URL, report):
 
     # (2) 청소 중 상태 분리 + 1팀 정책 정원 표기 + 스크린샷(청소 상태)
     cl = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 20000;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 20000;
       try { if (window.__HA_M34__ && __HA_M34__.enterGame && __HA_M34__.isIntroOpen()) __HA_M34__.enterGame(); } catch(e){}
       try { __HA_M49__.suppressPending(); } catch(e){}
       const z = G.zones.find(z => z.type === 'room'); const bed = G.instances.find(i => i.itemId.indexOf('bed') === 0);
@@ -212,7 +212,7 @@ def scenario_clean(b, URL, report):
 
     # 정원 1팀 정책: 퀸+싱글 혼재 객실 → '정원 2명(1팀)'
     cap = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.guests.length = 0;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.guests.length = 0;
       const z = G.zones.find(z => z.type === 'room'); const old = G.instances.find(i => i.itemId.indexOf('bed') === 0); const x = old.x, y = old.y;
       G.instances.splice(G.instances.indexOf(old), 1);
       G.instances.push({ uid:'bq', itemId:'bed_013', x:x, y:y, rot:0, state:'ready', paidPrice:381, paidCost:381, paidTxId:'tx_1', source:'paid', reserved:[], progress:1, broken:false });
@@ -228,7 +228,7 @@ def scenario_clean(b, URL, report):
 
     # (3) 100회 서비스(-10) + 투숙/퇴실 반복 → 영업 정지 0건
     stress = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 0.05; G.guests.length = 0;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 0.05; G.guests.length = 0;
       G.cash = 5000; try { __HA.hireStaff('repair'); } catch (e) {} G.cash = 5000;
       let tpl = null;
       for (let k = 0; k < 40 && !tpl; k++) { __HA.simulateSeconds(0.25); if (G.guests.length) tpl = JSON.parse(JSON.stringify(G.guests[0])); }
@@ -277,7 +277,7 @@ def scenario_clean(b, URL, report):
 # =============================================================================
 def _setup_room_with_bed(pg, item_id):
     return pg.evaluate("""(itemId) => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 20000;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 20000;
       const z = G.zones.find(z => z.type === 'room'); const old = G.instances.find(i => i.itemId.indexOf('bed') === 0);
       const x = old.x, y = old.y; G.instances.splice(G.instances.indexOf(old), 1);
       const price = { bed_013: 381, bed_014: 314, bed_016: 381 }[itemId] || 314;
@@ -367,7 +367,7 @@ def scenario_swap(b, URL, report):
     skip_opening(pg)
 
     setup = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 20000;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 20000;
       const z = G.zones.find(z => z.type === 'room'); const old = G.instances.find(i => i.itemId.indexOf('bed') === 0); const x = old.x, y = old.y;
       G.instances.splice(G.instances.indexOf(old), 1);
       G.instances.push({ uid:'bs1', itemId:'bed_014', x:x, y:y, rot:0, state:'ready', paidPrice:1280, paidCost:1280, paidTxId:'tx_set_1', source:'paid', reserved:[], progress:1, broken:false });

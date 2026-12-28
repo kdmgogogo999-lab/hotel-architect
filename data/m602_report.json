@@ -19,9 +19,9 @@
     "reload_recover": {
       "65": {
         "before": {
-          "zid": "z_3",
+          "zid": "z_5",
           "rs0": {
-            "zoneId": "z_3",
+            "zoneId": "z_5",
             "open": false,
             "ready": false,
             "status": "lowclean",
@@ -50,7 +50,7 @@
           "clean": 65,
           "jobs": 1,
           "rs": {
-            "zoneId": "z_3",
+            "zoneId": "z_5",
             "open": false,
             "ready": false,
             "status": "cleaning",
@@ -77,9 +77,9 @@
           "m34": "CLEANING"
         },
         "recovered": {
-          "steps": 14,
+          "steps": 18,
           "rs": {
-            "zoneId": "z_3",
+            "zoneId": "z_5",
             "open": true,
             "ready": true,
             "status": "ready",
@@ -110,9 +110,9 @@
       },
       "50": {
         "before": {
-          "zid": "z_3",
+          "zid": "z_5",
           "rs0": {
-            "zoneId": "z_3",
+            "zoneId": "z_5",
             "open": false,
             "ready": false,
             "status": "lowclean",
@@ -141,7 +141,7 @@
           "clean": 50,
           "jobs": 1,
           "rs": {
-            "zoneId": "z_3",
+            "zoneId": "z_5",
             "open": false,
             "ready": false,
             "status": "cleaning",
@@ -168,9 +168,9 @@
           "m34": "CLEANING"
         },
         "recovered": {
-          "steps": 14,
+          "steps": 82,
           "rs": {
-            "zoneId": "z_3",
+            "zoneId": "z_5",
             "open": true,
             "ready": true,
             "status": "ready",
@@ -201,9 +201,9 @@
       }
     },
     "cleaning_state": {
-      "zid": "z_3",
+      "zid": "z_5",
       "rs": {
-        "zoneId": "z_3",
+        "zoneId": "z_5",
         "open": false,
         "ready": false,
         "status": "cleaning",
@@ -236,12 +236,12 @@
     "cleaning_badges": {
       "badges": [
         {
-          "zone": "z_3",
+          "zone": "z_5",
           "status": "CLEANING",
           "text": "🧹 청소 중",
           "icon": false,
-          "x": 149,
-          "y": 205
+          "x": 204,
+          "y": 243
         }
       ],
       "labels": []
@@ -253,7 +253,7 @@
     },
     "stress100": {
       "stalls": 0,
-      "maxWait": 44.3,
+      "maxWait": 50.3,
       "minClean": 45,
       "final": {
         "clean": 75,
@@ -261,20 +261,20 @@
         "valid": "valid"
       },
       "freeRooms": 1,
-      "autoJobsCreated": 40,
+      "autoJobsCreated": 43,
       "stats": {
-        "autoCleanJobs": 41,
-        "cleanDone": 142,
+        "autoCleanJobs": 44,
+        "cleanDone": 143,
         "cleanBoost": 0,
         "bedSwaps": 0,
         "openingCuts": 0,
-        "barShows": 1,
-        "inspCalls": 5,
+        "barShows": 0,
+        "inspCalls": 12,
         "lastInsp": {
           "pst": 0,
           "after": 0,
-          "sh": 677,
-          "ch": 448
+          "sh": 491,
+          "ch": 491
         }
       }
     }
@@ -295,7 +295,7 @@
     },
     "couple": {
       "title": "❄️ 첫눈 커플",
-      "gid": "g_10",
+      "gid": "g_9",
       "party": {
         "id": "pt_1",
         "type": "couple",
@@ -303,14 +303,14 @@
       },
       "tags": [
         {
-          "id": "g_10",
+          "id": "g_9",
           "name": "눈송",
           "role": 0,
           "tag": true,
           "couple": true
         },
         {
-          "id": "g_11",
+          "id": "g_10",
           "name": "눈송",
           "role": 1,
           "tag": true,
@@ -321,7 +321,7 @@
         "qkey": "winter:0",
         "done": false,
         "spawned": true,
-        "guestId": "g_10"
+        "guestId": "g_9"
       },
       "doneBefore": false,
       "bk": {
@@ -336,7 +336,7 @@
       "done": true,
       "dCash": 0,
       "dStars": 0.1,
-      "cashFlow": 600,
+      "cashFlow": 375,
       "rewards": 1,
       "rewardsStay": 1,
       "lastQ": {
@@ -349,15 +349,15 @@
           "after": 3.1,
           "delta": 0.1
         },
-        "guestId": "g_10",
+        "guestId": "g_9",
         "day": 22,
-        "at": 1798461271744
+        "at": 1798488159957
       },
       "lastFee": {
-        "base": 300,
-        "fee": 450,
+        "base": 150,
+        "fee": 225,
         "mult": 1.5,
-        "zoneId": "z_3",
+        "zoneId": "z_5",
         "family": "queen"
       },
       "lastTip": null,
@@ -366,7 +366,7 @@
   },
   "P1c_swap": {
     "setup": {
-      "zid": "z_3",
+      "zid": "z_5",
       "opts": [
         {
           "kind": "single",
@@ -446,12 +446,12 @@
         "x": 94,
         "y": 114,
         "w": 236,
-        "h": 450,
-        "bottom": 564
+        "h": 492,
+        "bottom": 606
       },
       "scrollTop": 0,
       "scrollHeight": 620,
-      "clientHeight": 448,
+      "clientHeight": 490,
       "bodyH": 569
     },
     "scroll": [
@@ -468,7 +468,7 @@
         }
       ],
       "bed": {
-        "uid": "i_11",
+        "uid": "i_10",
         "itemId": "bed_013",
         "paidCost": 381,
         "x": 2,
@@ -476,7 +476,7 @@
       },
       "cash": 20899,
       "rs": {
-        "zoneId": "z_3",
+        "zoneId": "z_5",
         "open": true,
         "ready": true,
         "status": "ready",
@@ -508,17 +508,17 @@
         "bedSwaps": 1,
         "openingCuts": 3,
         "barShows": 1,
-        "inspCalls": 10,
+        "inspCalls": 12,
         "lastInsp": {
           "pst": 120,
           "after": 120,
           "sh": 646,
-          "ch": 448
+          "ch": 490
         }
       },
       "bar": {
         "hidden": false,
-        "text": "🛏️ 3★ 침대 교체 고시원 1✕싱글 1×2차액 -67원67원 환급 = 기존 환급 381원 − 새 싱글 314원퀸 2×2사용 중트윈 2×2차액 0원차액 0원 = 새 트윈 381원 − 기존 환급 381원환급 근거: 기존 침대 유료 구매 배분 381원(카탈로그 381원) 전액 환급 · 새 침대는 카탈로그 가격 기준"
+        "text": "🛏️ 3★ 침대 교체 객실 1✕싱글 1×2차액 -67원67원 환급 = 기존 환급 381원 − 새 싱글 314원퀸 2×2사용 중트윈 2×2차액 0원차액 0원 = 새 트윈 381원 − 기존 환급 381원환급 근거: 기존 침대 유료 구매 배분 381원(카탈로그 381원) 전액 환급 · 새 침대는 카탈로그 가격 기준"
       },
       "inspOpen": true
     }
@@ -699,7 +699,7 @@
       },
       "m49": {
         "opened": true,
-        "openedAt": 1798461288591,
+        "openedAt": 1798488186098,
         "openedCount": 1,
         "lastResult": "skip",
         "skippedOpen": true

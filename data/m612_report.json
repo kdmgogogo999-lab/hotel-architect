@@ -22,14 +22,14 @@
  },
  "S2_paid_reload": {
   "base": {
-   "gid": "g_34",
-   "orderId": "g_34#1",
+   "gid": "g_35",
+   "orderId": "g_35#1",
    "eatT": 0.8499999999999999,
    "orders": 1,
-   "paid": 190,
+   "paid": 185,
    "svcPaid": true,
-   "cash": 499067,
-   "revRest": 40,
+   "cash": 499062,
+   "revRest": 35,
    "served": 1,
    "stock": 11,
    "day": 1,
@@ -37,9 +37,9 @@
    "payments": 1,
    "stockDeducts": 1,
    "log": {
-    "orderId": "g_34#1",
-    "gid": "g_34",
-    "dishId": "d48",
+    "orderId": "g_35#1",
+    "gid": "g_35",
+    "dishId": "d21",
     "state": "PAID",
     "states": [
      "ORDERED",
@@ -52,15 +52,15 @@
     "claims": 4,
     "payments": 1,
     "stockDeduct": 1,
-    "createdAt": 21.250000000000167
+    "createdAt": 23.250000000000195
    },
-   "reviewsTotal": 0
+   "reviewsTotal": 2
   },
   "reloads": {
    "count": 10,
    "all_eat_paid": true,
-   "reload1_eatT": 58.95,
-   "reload10_eatT": 49.9,
+   "reload1_eatT": 58.9,
+   "reload10_eatT": 49.55,
    "resume1": {
     "ok": true,
     "resumed": 1,
@@ -73,7 +73,7 @@
   },
   "exit": {
    "left": true,
-   "steps": 239,
+   "steps": 237,
    "maxJobs": 0,
    "dbg": {
     "serves": 0,
@@ -85,11 +85,11 @@
     "lastQuote": null,
     "lastBudget": null
    },
-   "cash": 499067,
-   "revRest": 40,
+   "cash": 499062,
+   "revRest": 35,
    "served": 1,
    "stock": 11,
-   "reviewsTotal": 1
+   "reviewsTotal": 3
   },
   "legacy": {
    "after": {
@@ -97,11 +97,11 @@
     "hasM51": false,
     "state": "using",
     "svcPaid": true,
-    "cash": 499067,
-    "revRest": 40,
+    "cash": 499062,
+    "revRest": 35,
     "served": 1,
     "stock": 11,
-    "reviewsTotal": 0
+    "reviewsTotal": 2
    },
    "left": true,
    "maxJobs": 0,
@@ -115,8 +115,8 @@
     "lastQuote": null,
     "lastBudget": null
    },
-   "cash": 499067,
-   "revRest": 40,
+   "cash": 499062,
+   "revRest": 35,
    "stock": 11
   }
  },
@@ -267,14 +267,14 @@
     "rewards": {
      "fac:restaurant": {
       "key": "restaurant",
-      "zoneId": "z_25",
+      "zoneId": "z_24",
       "baseline": false,
       "day": 1,
       "at": 0
      },
      "fac:bar": {
       "key": "bar",
-      "zoneId": "z_46",
+      "zoneId": "z_45",
       "baseline": false,
       "day": 1,
       "at": 0
@@ -295,14 +295,14 @@
     "rewards": {
      "fac:restaurant": {
       "key": "restaurant",
-      "zoneId": "z_25",
+      "zoneId": "z_24",
       "baseline": false,
       "day": 1,
       "at": 0
      },
      "fac:bar": {
       "key": "bar",
-      "zoneId": "z_46",
+      "zoneId": "z_45",
       "baseline": false,
       "day": 1,
       "at": 0
@@ -322,7 +322,7 @@
     "grade": 71.44000000000001,
     "marker": {
      "key": "pool",
-     "zoneId": "z_58",
+     "zoneId": "z_57",
      "baseline": false,
      "day": 1,
      "at": 0
@@ -341,7 +341,7 @@
     "grade": 71.44000000000001,
     "marker": {
      "key": "pool",
-     "zoneId": "z_58",
+     "zoneId": "z_57",
      "baseline": false,
      "day": 1,
      "at": 0
@@ -351,9 +351,9 @@
  },
  "S5_bar_path": {
   "trip": {
-   "gid": "g_56",
+   "gid": "g_40",
    "paidAt": {
-    "cash": 496420,
+    "cash": 496106,
     "barPaidTotal": 39,
     "barServed": 1,
     "paid": 194,
@@ -373,8 +373,8 @@
      "pathRecomputed": 0
     },
     "timer": 2.3000000000000007,
-    "svcUid": "i_21",
-    "zoneId": "z_16",
+    "svcUid": "i_20",
+    "zoneId": "z_15",
     "svcPaid": true
    },
    "maxReuse": 77,
@@ -396,7 +396,7 @@
    },
    "barPaidTotal": 39,
    "barServed": 1,
-   "steps": 527,
+   "steps": 335,
    "t": 28.8,
    "left": true
   }
@@ -454,7 +454,7 @@
      "total": 12,
      "count": 4,
      "merged": true,
-     "at": 3648
+     "at": 5366
     }
    },
    "cap": {
@@ -472,15 +472,15 @@
    "lines": [
     {
      "text": "🥈 두 번째 토스트",
-     "ageMs": 1
+     "ageMs": 2
     },
     {
      "text": "🥉 세 번째 토스트",
-     "ageMs": 0
+     "ageMs": 1
     }
    ],
    "domLines": 2,
-   "droppedOldest": 2,
+   "droppedOldest": 3,
    "merged": 1,
    "autoHide": true
   },

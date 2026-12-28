@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """M6.1.3 QA — 잔여 P1 4건 마감 (GPT #490 · 뮤즈 #489) + 바 실제 결제 QA
 
-  S1 정적 검사 (BUILD=M6.1.3 · m613_fixes.js · __HA_M613__ · 문서)
+  S1 정적 검사 (BUILD=M6.2.0 · m613_fixes.js · __HA_M613__ · 문서)
   S2 [A · GPT #490 P1] 전층 식자재: 1F 식당만 있어도 5F 체재 중 날짜 전환 → 정확히 1회 구매·충원
         · 같은 날 1F/5F 중복 호출 0 · 다음 날 1회 더 · 반대(5F 식당 + 1F 체재)도 1회 (중복 차감 0)
   S3 [B · 뮤즈 #489 ①] guest/job 배열 순서를 뒤집고 미지 kindId 손님을 끼운 스냅샷 복원 →
@@ -142,9 +142,9 @@ def run_static(report):
     notes = PROJ / 'M6_1_3_NOTES.md'
     qa = PROJ / 'tests' / 'm613_p1_sweep_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.1.3' in html and 'data-build-end="M6.1.3"' in html,
-        'diag_build': "build: 'M6.1.3'" in html and "copyVersion = 'M6.1.3'" in html,
-        'm613_part_in_html': 'window.__HA_M613__ = {' in html and "build: 'M6.1.3'" in m613,
+        'build_tag': 'BUILD=M6.2.0' in html and 'data-build-end="M6.2.0"' in html,
+        'diag_build': "build: 'M6.2.0'" in html and "copyVersion = 'M6.2.0'" in html,
+        'm613_part_in_html': 'window.__HA_M613__ = {' in html and "build: 'M6.2.0'" in m613,
         'm613_no_external': ('http://' not in m613) and ('https://' not in m613),
         'm51_allfloors': all(s in m51 for s in ['m51AnyRestaurantBuilt', '__HA_M61__.__M.floors', 'stockBuyDay', 'm51OnNewDay']),
         'm51_allfloors_body': ('floors = window.__HA_M61__.__M.floors' in m51.split('function m51AnyRestaurantBuilt')[1].split('var M51_STOCK_BUY_DAY_KEEP')[0]),
@@ -155,8 +155,8 @@ def run_static(report):
         'm613_no_legacy_full': 'm613Json' in m613 and 'normalizeStore' in m613,
         'notes_exists': notes.exists() and 'M6.1.3' in notes.read_text(encoding='utf-8'),
         'notes_baseline': notes.exists() and 'baseline' in notes.read_text(encoding='utf-8'),
-        'roadmap_m613': 'BUILD=M6.1.3' in roadmap and 'M6.1.3' in roadmap,
-        'readme_m613': 'BUILD=M6.1.3' in readme and 'M6.1.3' in readme and 'tests/m613_p1_sweep_qa.py' in readme,
+        'roadmap_m613': 'BUILD=M6.2.0' in roadmap and 'M6.2.0' in roadmap,
+        'readme_m613': 'BUILD=M6.2.0' in readme and 'M6.2.0' in readme and 'tests/m613_p1_sweep_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -303,7 +303,7 @@ def scenario_s3_id_restore(b, URL, report):
     skip_opening(pg)
 
     r0 = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G;
       G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 500000; G.goals.completed = 2;
       try { __HA_M50__.setLabels(false); } catch (e) {}
       __HA.refreshZones();
@@ -807,7 +807,7 @@ def scenario_s6_bar_and_cook(b, URL, report):
     skip_opening(pg2)
 
     r3 = pg2.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G;
       G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 500000; G.goals.completed = 2;
       try { __HA_M50__.setLabels(false); } catch (e) {}
       __HA.refreshZones();

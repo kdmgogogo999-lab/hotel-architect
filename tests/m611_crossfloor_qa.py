@@ -104,9 +104,9 @@ def run_static(report):
     notes = PROJ / 'M6_1_1_NOTES.md'
     qa = PROJ / 'tests' / 'm611_crossfloor_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.1.3' in html and 'data-build-end="M6.1.3"' in html,
-        'diag_build': "build: 'M6.1.3'" in html and 'copyVersion = \'M6.1.3\'' in html,
-        'm611_part_in_html': 'window.__HA_M611__ = {' in html and "build: 'M6.1.3'" in m611,
+        'build_tag': 'BUILD=M6.2.0' in html and 'data-build-end="M6.2.0"' in html,
+        'diag_build': "build: 'M6.2.0'" in html and 'copyVersion = \'M6.2.0\'' in html,
+        'm611_part_in_html': 'window.__HA_M611__ = {' in html and "build: 'M6.2.0'" in m611,
         'm611_features': all(s in m611 for s in ['m611SeatPath', 'm611ReachAt', 'm611ValidateServiceStates', 'm611CleanupGhostsOnLoad',
                                                  'm611FixTopOverlays', 'm611AdjustElevBadge', 'm611UpdateRoadmapCopy', 'm611SyncRoomStatusAll',
                                                  'badgeVsInspect', 'overlayState', 'pingElev']),
@@ -118,8 +118,8 @@ def run_static(report):
         'm51_floor_guard': 'm51TargetOk' in m51 and 'm51SeatPath' in m51 and 'm51FloorOf' in m51,
         'm611_no_external': ('http://' not in m611) and ('https://' not in m611),
         'notes_exists': notes.exists() and 'M6.1.1' in notes.read_text(encoding='utf-8'),
-        'roadmap_m611': ('BUILD=M6.1.3' in roadmap) and ('M6.1.3' in roadmap),
-        'readme_m611': ('BUILD=M6.1.3' in readme) and 'tests/m611_crossfloor_qa.py' in readme,
+        'roadmap_m611': ('BUILD=M6.2.0' in roadmap) and ('M6.2.0' in roadmap),
+        'readme_m611': ('BUILD=M6.2.0' in readme) and 'tests/m611_crossfloor_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -142,7 +142,7 @@ def scenario_dining(b, URL, report):
     skip_opening(pg)
 
     r0 = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000; G.goals.completed = 2;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000; G.goals.completed = 2;
       try { __HA_M50__.setLabels(false); } catch(e) {}
       __HA.refreshZones();
       const M = __HA_M61__;
@@ -383,7 +383,7 @@ def scenario_elevator(b, URL, report):
     skip_opening(pg)
 
     r0 = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000; G.goals.completed = 2;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000; G.goals.completed = 2;
       try { __HA_M50__.setLabels(false); } catch(e) {}
       __HA.refreshZones();
       const M = __HA_M61__;
@@ -459,6 +459,8 @@ def scenario_elevator(b, URL, report):
       const G = __HA.G, M = __HA_M61__;
       __HA.hireStaff('builder');
       G.guests.length = 0; G.spawnT = 99999;
+      /* M6.2: 손님 직접 비울 때 남은 예약(프런트·침대 in_use) 정리 (r1 도중 체크인 중이던 손님) */
+      for (const it of G.instances) { if (it.reserved && it.reserved.length) { it.reserved = []; if (it.state === 'in_use') it.state = 'ready'; } }
       let steps = 0;
       for (let i = 0; i < 1200; i++) {
         __HA.simulateSeconds(0.5); steps++;
@@ -506,7 +508,11 @@ def scenario_elevator(b, URL, report):
       const G = __HA.G, M = __HA_M61__;
       /* 정리: 기존 손님 비우기 · 엘리베이터를 1F 에 대기시킴 */
       G.guests.length = 0; G.spawnT = 99999;
+      /* M6.2: 직원·작업 정리(청소부 등이 엘리베이터 대기열에 끼지 않게) */
+      for (const st of G.staff) { st.jobId = null; st.state = 'idle'; st.path = []; st.m61Elev = null; }
+      G.jobs.length = 0;
       const E = M.__M.elev; /* 내부 상태(테스트 전용) */
+      try { if (E) { E.wait = []; E.riders = []; E.state = 'idle'; E.floor = 0; E.target = 0; } } catch (eEv) {}
       /* 엘리베이터 접근칸(1F) — 2F 엘리베이터 접근칸 좌표와 같은 (x,y) */
       const elevs = M.allInstances().filter(i => i.itemId === 'COM01' && i.state === 'ready');
       const e0 = elevs.find(i => (i.floorId | 0) === 0), e1 = elevs.find(i => (i.floorId | 0) === 1);
@@ -614,7 +620,7 @@ def scenario_layout(b, URL, report):
     skip_opening(pg)
 
     pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000;
       try { __HA_M50__.setLabels(false); } catch(e) {}
       __HA.refreshZones();
       const M = __HA_M61__;
@@ -777,7 +783,7 @@ def scenario_dirty(b, URL, report):
     skip_opening(pg)
 
     r = pg.evaluate("""() => {
-      __HA.newGoshiwonGame(); const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000;
+      __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} const G = __HA.G; G.tutDone = true; G.spawnT = 99999; G.guests.length = 0; G.cash = 200000;
       try { __HA_M50__.setLabels(false); } catch(e) {}
       __HA.refreshZones();
       const M = __HA_M61__;

@@ -24,7 +24,7 @@
   "setup": {
    "active": 4,
    "z0": {
-    "id": "z_25",
+    "id": "z_20",
     "type": "restaurant",
     "name": "레스토랑 1",
     "floorId": 0,
@@ -120,7 +120,7 @@
   "mirror5Fonly": {
    "any1F": true,
    "z5": {
-    "id": "z_50",
+    "id": "z_44",
     "type": "restaurant",
     "name": "레스토랑 1",
     "floorId": 4,
@@ -199,7 +199,7 @@
      "phase": "order",
      "orderId": "g_c#1",
      "dishId": "d01",
-     "tableUid": "i_21",
+     "tableUid": "i_20",
      "paid": false,
      "claim": null
     },
@@ -209,7 +209,7 @@
      "phase": "eat",
      "orderId": "g_b#1",
      "dishId": "d12",
-     "tableUid": "i_18",
+     "tableUid": "i_17",
      "paid": true,
      "claim": null
     },
@@ -219,7 +219,7 @@
      "phase": "cook",
      "orderId": "g_a#1",
      "dishId": "d05",
-     "tableUid": "i_15",
+     "tableUid": "i_14",
      "paid": false,
      "claim": "j_a"
     }
@@ -315,8 +315,8 @@
     "stockBuyDay": 1,
     "total": 5
    },
-   "reviewsTotal": 0,
-   "grade": 50
+   "reviewsTotal": 2,
+   "grade": 52
   },
   "afterRestore": {
    "ok": true,
@@ -338,7 +338,7 @@
     "normalized": 0,
     "markPrunes": 0,
     "lastReset": {
-     "at": 1798461069503,
+     "at": 1798489663859,
      "day": 1,
      "cleared": {
       "paid": 2,
@@ -370,27 +370,27 @@
    "rewards": {
     "fac:restaurant": {
      "key": "restaurant",
-     "zoneId": "z_10",
+     "zoneId": "z_5",
      "baseline": true,
      "day": 1,
      "at": 0.1
     }
    },
-   "reviewsTotal": 0,
-   "grade": 50
+   "reviewsTotal": 2,
+   "grade": 52
   },
   "afterTick2": {
    "rewards": {
     "fac:restaurant": {
      "key": "restaurant",
-     "zoneId": "z_10",
+     "zoneId": "z_5",
      "baseline": true,
      "day": 1,
      "at": 0.1
     }
    },
-   "reviewsTotal": 0,
-   "grade": 50
+   "reviewsTotal": 2,
+   "grade": 52
   },
   "normal": {
    "ok2": true,
@@ -414,37 +414,37 @@
  },
  "S6_bar_cook": {
   "bar5Fto1F": {
-   "gid": "g_50",
+   "gid": "g_43",
    "paidAt": {
     "barServed": 1,
     "floor": 0,
-    "zoneId": "z_25",
+    "zoneId": "z_20",
     "svcOk": [
      "bar"
     ],
     "paid": 207,
     "tips": 3,
     "barTotal": 39,
-    "steps": 434
+    "steps": 6937
    },
    "barServed0": 0,
    "barServed": 1,
    "barTotal": 39,
-   "otherTotal": 3,
+   "otherTotal": 4,
    "tipsDelta": 3,
    "expectTip": 3,
    "stock0": 10,
    "stock": 10,
    "left": true,
-   "steps": 483,
+   "steps": 6986,
    "t": 38
   },
   "barSameFloor1F": {
-   "gid": "g_27",
+   "gid": "g_22",
    "paidAt": {
     "barServed": 1,
     "floor": 0,
-    "zoneId": "z_10",
+    "zoneId": "z_5",
     "svcOk": [
      "bar"
     ],
@@ -458,46 +458,46 @@
    "stock0": 10,
    "stock": 10,
    "left": true,
-   "steps": 160
+   "steps": 163
   },
   "cookReload": {
    "before": {
-    "gid": "g_34",
-    "oid": "g_34#1",
+    "gid": "g_33",
+    "oid": "g_33#1",
     "phase": "cook",
-    "dishId": "d48",
+    "dishId": "d06",
     "stock": 11,
     "cookJobId": "j_42",
     "inventoryDeducted": true,
     "log": {
-     "orderId": "g_34#1",
-     "gid": "g_34",
-     "dishId": "d48",
+     "orderId": "g_33#1",
+     "gid": "g_33",
+     "dishId": "d06",
      "state": "COOKING",
      "states": [
       "ORDERED",
       "COOKING"
      ],
-     "claims": 2,
+     "claims": 1,
      "payments": 0,
      "stockDeduct": 1,
-     "createdAt": 20.70000000000016
+     "createdAt": 18.65000000000013
     }
    },
    "snap": {
     "hasM51": true,
     "guestPhase": "cook",
-    "guestOrderId": "g_34#1",
+    "guestOrderId": "g_33#1",
     "jobM51": "cook",
     "ded": [
-     "g_34#1"
+     "g_33#1"
     ]
    },
    "afterReload": {
     "found": true,
     "phase": "cook",
-    "orderId": "g_34#1",
-    "dishId": "d48",
+    "orderId": "g_33#1",
+    "dishId": "d06",
     "cookJobId": "j_42",
     "inventoryDeducted": true,
     "paid": false,
@@ -507,20 +507,20 @@
     "store": {
      "paidOrderIds": {},
      "deductedOrderIds": {
-      "g_34#1": {
-       "gid": "g_34",
-       "dishId": "d48",
+      "g_33#1": {
+       "gid": "g_33",
+       "dishId": "d06",
        "day": 1,
-       "at": 30.8
+       "at": 26.75
       }
      },
      "rewardedZones": {
       "fac:restaurant": {
        "key": "restaurant",
-       "zoneId": "z_10",
-       "baseline": true,
+       "zoneId": "z_9",
+       "baseline": false,
        "day": 1,
-       "at": 31.1
+       "at": 26.85
       }
      },
      "stockBuyDay": {}
@@ -544,7 +544,7 @@
    },
    "resume": {
     "left": true,
-    "steps": 73,
+    "steps": 74,
     "paidAt": {
      "paid": true,
      "stock": 11,
@@ -555,9 +555,9 @@
     "served": 1,
     "stock": 11,
     "log": {
-     "orderId": "g_34#1",
-     "gid": "g_34",
-     "dishId": "d48",
+     "orderId": "g_33#1",
+     "gid": "g_33",
+     "dishId": "d06",
      "state": "PAID",
      "states": [
       "COOKING",
@@ -569,21 +569,21 @@
      "claims": 2,
      "payments": 1,
      "stockDeduct": 1,
-     "createdAt": 31.1
+     "createdAt": 26.85
     },
     "dbg": {
      "serves": 1,
      "cancels": 0,
      "extras": 0,
      "lastServe": {
-      "at": 39.349999999999596,
-      "gid": "g_34",
-      "orderId": "g_34#1",
-      "dishId": "d48",
-      "dishName": "티라미수",
-      "star": 2,
-      "dishStar": 2,
-      "quality": "super",
+      "at": 35.099999999999895,
+      "gid": "g_33",
+      "orderId": "g_33#1",
+      "dishId": "d06",
+      "dishName": "에그베네딕트",
+      "star": 3,
+      "dishStar": 3,
+      "quality": "tasty",
       "fee": 40,
       "substitute": false,
       "orders": 1
@@ -595,7 +595,7 @@
      "payments": 1
     },
     "paidOrderIds": [
-     "g_34#1"
+     "g_33#1"
     ],
     "ordersOfGuest": 0
    }
@@ -608,24 +608,21 @@
   },
   "barPaid": {
    "ok": true,
-   "steps": 227,
-   "gid": "g_76",
+   "steps": 633,
+   "gid": "g_70",
    "barServed": 1,
    "fees": [
     "🥬 식자재 -40원 (+12)",
-    "+150원",
-    "팁 +4원",
-    "+150원",
     "+168원",
-    "팁 +3원",
+    "팁 +6원",
     "+150원",
     "⭐ 3",
-    "+150원",
-    "⭐ 3",
-    "+150원",
-    "⭐ 3",
-    "+39원",
-    "팁 +3원"
+    "팁 +1원",
+    "+168원",
+    "팁 +2원",
+    "+168원",
+    "⭐ 4",
+    "+39원"
    ]
   },
   "shot": "/workspace/hotel-architect-project/screenshots/m613_stock_5f_and_bar_paid.png"
