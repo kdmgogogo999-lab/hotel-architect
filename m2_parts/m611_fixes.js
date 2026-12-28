@@ -16,7 +16,7 @@
   var m611Win = (typeof window !== 'undefined');
   var m611Dom = m611Win && (typeof document !== 'undefined');
   var M611 = {
-    stats: { seatPaths: 0, reroutes: 0, ghostBlocked: 0, ghostLoadClean: 0, ghostServeBlocked: 0, missingClean: 0, overlayFixes: 0 },
+    stats: { seatPaths: 0, reroutes: 0, ghostBlocked: 0, ghostLoadClean: 0, ghostServeBlocked: 0, missingClean: 0, overlayFixes: 0, pathReused: 0, pathRecomputed: 0 },
     lastSeatPath: null, lastGhost: null
   };
   function m611Stat(k, extra) { try { M611.stats[k] = (M611.stats[k] || 0) + 1; if (extra) M611.stats['last_' + k] = extra; } catch (e) {} }
@@ -186,9 +186,17 @@
       }
       if (st === 'toService') {
         if ((g.floor | 0) !== tf) {
+          /* M6.1.2 — 층간 바·식당 이동 중 매 틱 경로 재계산 금지: 목표(serviceUid/zone)·층·토폴로지가 그대로면
+           * 이미 계산된 상층행 경로를 재사용한다 (목표 변경 · 블록(repRev) · 층 이동 완료 시에만 재계산). */
+          var sig = String(g.serviceUid || '') + '|' + String(g.serviceZoneId || '') + '|' + (g.floor | 0) + '|' + (G.repRev || 0);
+          if (g.path && g.path.length && g.m612PathSig === sig) {
+            m611Stat('pathReused');
+            continue;
+          }
           var r = null;
           try { r = m61FindPathToInst(g.floor | 0, g.x, g.y, inst, g); } catch (eR) { r = null; }
-          if (r && r.path) { g.path = r.path; fixed++; m611Stat('reroutes', { gid: g.id, from: g.floor | 0, to: tf }); }
+          m611Stat('pathRecomputed');
+          if (r && r.path) { g.path = r.path; g.m612PathSig = sig; fixed++; m611Stat('reroutes', { gid: g.id, from: g.floor | 0, to: tf }); }
           else { try { finishServiceUse(g); } catch (e2) {} try { startExit(g); } catch (e3) {} fixed++; m611Stat('ghostBlocked', { gid: g.id, kind: 'noPath', state: st }); }
         }
       } else if ((g.floor | 0) !== tf) {
@@ -375,7 +383,7 @@
     if (m611Win) {
       try { if (window.__HA_M61__) { window.__HA_M61__.seatPath = m611SeatPath; window.__HA_M61__.reachAt = m611ReachAt; } } catch (eA0) {}
       window.__HA_M611__ = {
-        build: 'M6.1.1',
+        build: 'M6.1.2',
         stats: function () { return JSON.parse(JSON.stringify(M611.stats)); },
         lastSeatPath: function () { return M611.lastSeatPath ? JSON.parse(JSON.stringify(M611.lastSeatPath)) : null; },
         lastGhost: function () { return M611.lastGhost ? JSON.parse(JSON.stringify(M611.lastGhost)) : null; },
@@ -388,7 +396,7 @@
         validateServices: m611ValidateServiceStates,
         cleanupGhosts: m611CleanupGhostsOnLoad,
         elevReadyAt: m61ElevReadyAt,
-        resetStats: function () { M611.stats = { seatPaths: 0, reroutes: 0, ghostBlocked: 0, ghostLoadClean: 0, ghostServeBlocked: 0, missingClean: 0, overlayFixes: 0 }; return true; },
+        resetStats: function () { M611.stats = { seatPaths: 0, reroutes: 0, ghostBlocked: 0, ghostLoadClean: 0, ghostServeBlocked: 0, missingClean: 0, overlayFixes: 0, pathReused: 0, pathRecomputed: 0 }; return true; },
         badgeVsInspect: function () {
           var out = { badgeHidden: true, badge: null, inspect: null, overlap: 0, corner: false };
           try {

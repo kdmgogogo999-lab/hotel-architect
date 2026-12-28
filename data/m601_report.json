@@ -40,7 +40,7 @@
             "key": "staff:s_10",
             "text": "조리 완료!",
             "merged": 2,
-            "at": 5202
+            "at": 5112
           }
         },
         "isActiveChef": true,
@@ -172,8 +172,8 @@
           "state": {
             "visible": true,
             "big": true,
-            "shownAt": 6260.5,
-            "until": 8760.5,
+            "shownAt": 6141.100000000093,
+            "until": 8641.100000000093,
             "season": 1,
             "seasonKey": "summer",
             "day": 8,
@@ -185,7 +185,7 @@
             "idx": 1,
             "day": 8,
             "big": true,
-            "at": 1798452827142,
+            "at": 1798457902230,
             "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
           },
           "rect": {
@@ -215,8 +215,8 @@
           "state": {
             "visible": true,
             "big": false,
-            "shownAt": 6263.300000000279,
-            "until": 8763.30000000028,
+            "shownAt": 6142.5,
+            "until": 8642.5,
             "season": 2,
             "seasonKey": "autumn",
             "day": 16,
@@ -228,7 +228,7 @@
             "idx": 2,
             "day": 16,
             "big": false,
-            "at": 1798452827145,
+            "at": 1798457902232,
             "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요."
           },
           "rect": {
@@ -371,8 +371,8 @@
       "cashAfter": 2342.54,
       "dayAfter": 2,
       "repCash": 2342.54,
-      "repTxn": "4eb00f60-848b-9c2b:1:DAY_CLOSE",
-      "txn": "4eb00f60-848b-9c2b:1:DAY_CLOSE",
+      "repTxn": "77499075-63d1-26db:1:DAY_CLOSE",
+      "txn": "77499075-63d1-26db:1:DAY_CLOSE",
       "revBefore": 6,
       "revAfter": 7,
       "snapDay": 2,
@@ -382,17 +382,17 @@
         "day": 1,
         "cash": 2342.54,
         "reportCash": 2342.54,
-        "txn": "4eb00f60-848b-9c2b:1:DAY_CLOSE"
+        "txn": "77499075-63d1-26db:1:DAY_CLOSE"
       },
       "legacyKey": null,
       "lastClose": {
-        "txn": "4eb00f60-848b-9c2b:1:DAY_CLOSE",
+        "txn": "77499075-63d1-26db:1:DAY_CLOSE",
         "day": 1,
         "ok": true,
         "cash": 2342.54,
         "saveRev": 3,
         "journal": true,
-        "at": 1798452833387
+        "at": 1798457908299
       },
       "cashCent": true,
       "repCashCent": true
@@ -402,7 +402,7 @@
         "day": 2,
         "cash": 2342.54,
         "journalKeys": [
-          "4eb00f60-848b-9c2b:1:DAY_CLOSE"
+          "77499075-63d1-26db:1:DAY_CLOSE"
         ],
         "hasTxn": true,
         "repCash": 2342.54
@@ -432,7 +432,7 @@
         "day": 2,
         "cash": 5000,
         "journalKeys": [
-          "4eb00f60-848b-9c2b:1:DAY_CLOSE"
+          "77499075-63d1-26db:1:DAY_CLOSE"
         ],
         "lastReportCash": 2342.54
       }

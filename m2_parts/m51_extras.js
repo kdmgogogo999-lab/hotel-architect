@@ -23,6 +23,31 @@
     function m51JsonWrite(k, o) { return m51LsSet(k, JSON.stringify(o)); }
     function m51Ms() { try { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); } catch (e) { return Date.now(); } }
 
+    /* ---------------- 0-2) M6.1.2 — 주문 영속화 · 멱등성 저장소 (G.m51, 세이브에 저장) ----------------
+     *   paidOrderIds[orderId]     : 이미 결제한 주문(재결제 0)
+     *   deductedOrderIds[orderId] : 이미 식자재(재고)를 차감한 주문(이중 차감 0)
+     *   rewardedZones[fac:key]    : 시설 최초 완공 보상 1회 마커(층 왕복 재보상 0) */
+    function m51Store() {
+      if (typeof G === 'undefined' || !G) return null;
+      if (!G.m51 || typeof G.m51 !== 'object') G.m51 = {};
+      var s = G.m51;
+      if (!s.paidOrderIds || typeof s.paidOrderIds !== 'object') s.paidOrderIds = {};
+      if (!s.deductedOrderIds || typeof s.deductedOrderIds !== 'object') s.deductedOrderIds = {};
+      if (!s.rewardedZones || typeof s.rewardedZones !== 'object') s.rewardedZones = {};
+      return s;
+    }
+    function m51PaidMarked(orderId) { var s = m51Store(); return !!(s && orderId && s.paidOrderIds[orderId]); }
+    function m51DeductMarked(orderId) { var s = m51Store(); return !!(s && orderId && s.deductedOrderIds[orderId]); }
+    function m51MarkPaid(orderId, g, fee) {
+      var s = m51Store(); if (!s || !orderId) return;
+      s.paidOrderIds[orderId] = { gid: g ? g.id : null, fee: fee || 0, day: (G && G.day) || 1, at: Math.round(((G && G.gameTime) || 0) * 100) / 100 };
+    }
+    function m51MarkDeducted(orderId, g, dishId) {
+      var s = m51Store(); if (!s || !orderId) return;
+      s.deductedOrderIds[orderId] = { gid: g ? g.id : null, dishId: dishId || null, day: (G && G.day) || 1, at: Math.round(((G && G.gameTime) || 0) * 100) / 100 };
+    }
+    function m51Stat612(k, extra) { try { if (typeof window !== 'undefined' && window.__HA_M612__ && typeof window.__HA_M612__.bump === 'function') window.__HA_M612__.bump(k, extra); } catch (e) {} }
+
     /* ---------------- 1) 54종 요리 메뉴판 (6카테고리 × 9종) ----------------
      *  요리사 요리 스탯 해금: 1★(1~29) 12 · 2★(30~49) 12 · 3★(50~69) 12 · 4★(70~84) 9 · 5★(85+) 9 */
     var M51_CATS = [
@@ -829,7 +854,8 @@
         deliverJobId: null, deliverTuned: false, serverId: null, deliverSeconds: null,
         eatT: 0, eatMax: 0, servedAt: 0,
         orderId: g.id + '#' + (phase === M51_PHASE.ORDER || phase === M51_PHASE.WALK ? 1 : 1),
-        state: '', hold: null, claim: null, orderJobId: null, pickupJobId: null, carriedBy: null, paidOrderId: null
+        state: '', hold: null, claim: null, orderJobId: null, pickupJobId: null, carriedBy: null, paidOrderId: null,
+        paid: false, inventoryDeducted: false, paidAt: 0
       };
       if (phase !== M51_PHASE.WALK && phase !== M51_PHASE.ORDER) { o.phase = M51_PHASE.ORDER; }
       /* M6.1.1 — 손님이 테이블 층에 실제로 있을 때만 주문/착석 상태 진입 */
@@ -856,23 +882,117 @@
         var g = G.guests[i];
         if (!g || g.m51) continue;
         if (g.state === 'm51') {
-          // 저장에서 복구된 진행 중 손님 — 주문/배달 작업을 정리하고 새 주문으로 이어 감
-          if (g.serviceType === 'restaurant' && g.serviceUid && instByUid(g.serviceUid)) {
-            m51DropGuestJobs(g);
-            m51Begin(g, M51_PHASE.ORDER);
-          } else {
-            g.state = 'resume';
-          }
+          /* M6.1.2 — 주문 상태(g.m51)가 없는 유령 m51 손님은 새 주문을 만들지 않고 정리(좌석 반납 → 퇴장) */
+          m51DropGuestJobs(g);
+          g.state = 'resume';
+          m51Stat612('ghostAdoptCleaned', { gid: g.id });
           continue;
         }
         if (g.serviceType === 'restaurant' && g.state === 'toService') {
           m51Begin(g, M51_PHASE.WALK);
-        } else if (g.serviceType === 'restaurant' && (g.state === 'waitServe' || g.state === 'using')) {
-          // M5.0 저장의 레스토랑 대기/식사 손님 호환 편입
+        } else if (g.serviceType === 'restaurant' && g.state === 'waitServe') {
+          // M5.0 저장의 레스토랑 대기 손님 호환 편입 (결제 전 → 새 주문 1회)
           m51DropGuestJobs(g);
           m51Begin(g, M51_PHASE.ORDER);
         }
+        /* M6.1.2 — state==='using' 이고 g.m51 이 없는 식사 중 손님은 base 'using' 분기가 잔여 식사 시간만 소비하고
+         * 정상 종료한다(이미 결제됐으면 재결제 0 · 재조리 0 · 재고 차감 0). 새 주문으로 편입하지 않는다. */
       }
+    }
+
+    /* M6.1.2 — 로드 후 m51 주문 상태 검증 · 복구 (영속화된 PAID 식사 이어하기 + 유령 상태 정리)
+     *   · 이미 PAID/SERVED/paid===true 인 손님은 어떤 단계로 저장됐든 재조리·재결제·재고 이중 차감 없이
+     *     남은 식사 시간만 소비하고 정상 퇴실한다.
+     *   · 테이블/구역/층이 안 맞는 유령 m51 상태는 좌석 반납 후 퇴장(결제 0). */
+    function m51ResumeAfterLoad() {
+      var out = { ok: false, resumed: 0, eating: 0, paidRestored: 0, walkRepathed: 0, ghostCleaned: 0, ghosts: [] };
+      try {
+        if (!G || !G.guests) return out;
+        m51Store();
+        for (var i = G.guests.length - 1; i >= 0; i--) {
+          var g = G.guests[i]; if (!g) continue;
+          var o = g.m51;
+          if (!o) continue;
+          o.orders = Math.max(1, Math.round(Number(o.orders) || 1));
+          if (!o.orderId) o.orderId = g.id + '#' + o.orders;
+          o.seat = o.seat | 0; o.cap = Math.max(1, (o.cap | 0) || 1);
+          o.phase = o.phase || M51_PHASE.WALK;
+          o.waitT = Number(o.waitT) || 0;
+          o.eatT = Number(o.eatT) || 0; o.eatMax = Number(o.eatMax) || 0;
+          if (!o.tableUid) o.tableUid = g.serviceUid || null;
+          if (!o.zoneId) o.zoneId = g.serviceZoneId || null;
+          var markedPaid = m51PaidMarked(o.orderId);
+          if (markedPaid) o.paid = true;
+          if (o.paidOrderId && o.paidOrderId !== o.orderId) o.paidOrderId = o.orderId;
+          if (o.paid && !o.paidOrderId) o.paidOrderId = o.orderId;
+          if (m51DeductMarked(o.orderId)) o.inventoryDeducted = true;
+          var tbl = o.tableUid ? instByUid(o.tableUid) : null;
+          var z = o.zoneId ? zoneById(o.zoneId) : null;
+          var bad = false, why = '';
+          if (!tbl || !m51TableAt(tbl)) { bad = true; why = 'no_table'; }
+          else if (!z || z.type !== 'restaurant') { bad = true; why = 'no_zone'; }
+          else if (m51FloorOf(tbl) !== m51ZoneFloor(z)) { bad = true; why = 'floor_mismatch'; }
+          else if (g.serviceUid !== tbl.uid || g.serviceZoneId !== o.zoneId) { bad = true; why = 'service_mismatch'; }
+          else if (o.phase !== M51_PHASE.WALK && m51GuestFloorOf(g) !== m51FloorOf(tbl)) { bad = true; why = 'guest_floor_mismatch'; }
+          if (bad) {
+            out.ghostCleaned++;
+            out.ghosts.push({ gid: g.id, why: why, phase: o.phase, orderId: o.orderId, gf: m51GuestFloorOf(g), tf: tbl ? m51FloorOf(tbl) : -1 });
+            try { if (o.claim) m51ClaimPush(o, g, 'release', o.claim.jobKind, o.claim.staffId); } catch (e0) {}
+            o.claim = null; g.m51 = null; g.timer = 0;
+            try { m51DropGuestJobs(g); } catch (e1) {}
+            try { finishServiceUse(g); } catch (e2) {}
+            try { startExit(g); } catch (e3) {}
+            m51Stat612('ghostLoadCleaned', { gid: g.id, why: why });
+            continue;
+          }
+          out.resumed++;
+          /* 이미 결제·서빙 완료(paid) — 어떤 단계에서 저장됐든 재조리·재결제 0, 남은 식사만 진행 */
+          var paid = !!(o.paid || markedPaid || g.svcPaid);
+          if (paid && o.phase !== M51_PHASE.EAT) {
+            o.phase = M51_PHASE.EAT;
+            o.eatT = Math.max(0.5, Number(o.eatT) || Number(o.eatMax) || 3);
+            o.eatMax = o.eatMax || Math.ceil(o.eatT);
+            o.paid = true; o.paidOrderId = o.orderId; o.state = 'PAID';
+            o.claim = null; o.orderJobId = null; o.cookJobId = null; o.pickupJobId = null; o.deliverJobId = null;
+            try { m51DropGuestJobs(g); } catch (eP) {}
+            out.paidRestored++;
+            m51Stat612('paidRestored', { gid: g.id, orderId: o.orderId });
+          }
+          if (o.phase === M51_PHASE.EAT) {
+            if (o.eatT <= 0) o.eatT = Math.max(0.5, o.eatMax || 1);
+            o.paid = true;
+            if (o.state !== 'PAID') o.state = 'PAID';
+            g.timer = o.eatT; g.timerMax = o.eatMax || o.eatT;
+            g.state = 'using'; g.serviceType = 'restaurant';
+            g.path = [];
+            out.eating++;
+          } else if (o.phase === M51_PHASE.WALK) {
+            var p = m51SeatPath(g, tbl, o.seat);
+            if (p) { g.path = p; g.state = 'm51'; out.walkRepathed++; }
+            else {
+              out.ghostCleaned++;
+              out.ghosts.push({ gid: g.id, why: 'no_path', phase: o.phase, orderId: o.orderId });
+              g.m51 = null; g.timer = 0;
+              try { m51DropGuestJobs(g); } catch (e5) {}
+              try { finishServiceUse(g); } catch (e6) {}
+              try { startExit(g); } catch (e7) {}
+              m51Stat612('ghostLoadCleaned', { gid: g.id, why: 'no_path' });
+              continue;
+            }
+          } else {
+            g.path = []; g.state = 'm51';
+          }
+          try {
+            var rec = m51OrderRec(o, g);
+            if (o.dishId) rec.dishId = o.dishId;
+            if (o.paid) rec.payments = Math.max(rec.payments, 1);
+            if (o.inventoryDeducted) rec.stockDeduct = Math.max(rec.stockDeduct, 1);
+            if (o.state) { rec.state = o.state; if (rec.states.indexOf(o.state) === -1) rec.states.push(o.state); }
+          } catch (eR) {}
+        }
+        out.ok = true;
+      } catch (e) { out.err = String(e); }
+      return out;
     }
 
     function m51TuneCookJob(j, s, g) {
@@ -927,9 +1047,13 @@
       o.quality = q;
       var z = o.zoneId ? zoneById(o.zoneId) : null;
       var fee = m51DishRevenue(dish, q, z);
-      /* orderId 기준 결제 1회 보장 (중복 호출/중복 완료에도 2중 결제 0) */
-      if (o.paidOrderId === rec.orderId && rec.payments < 1) {
+      /* orderId 기준 결제 1회 보장 (중복 호출/중복 완료/재로드에도 2중 결제 0) — M6.1.2 영속 멱등 가드 */
+      var alreadyPaid = !!(o.paid || m51PaidMarked(rec.orderId));
+      if (!alreadyPaid && o.paidOrderId === rec.orderId && rec.payments < 1) {
         rec.payments++;
+        o.paid = true; o.paidAt = G.gameTime;
+        m51MarkPaid(rec.orderId, g, fee);
+        m51Stat612('payments', { orderId: rec.orderId, gid: g.id, fee: fee });
         m51Debug.payments = (m51Debug.payments || 0) + 1;
         g.svcPaid = true;
         try { addRevenue('restaurant', fee); } catch (e) { G.cash += fee; G.daily.rev.restaurant = (G.daily.rev.restaurant || 0) + fee; }
@@ -938,6 +1062,9 @@
         G.stats.restaurantServed = (G.stats.restaurantServed || 0) + 1;
         m51RecordWeek(dish, fee);
         try { addFloat((g.x + 0.5) * TILE, g.y * TILE, '+' + fee + '원', '#2f9e7f'); } catch (e2) {}
+      } else if (alreadyPaid) {
+        o.paid = true;
+        m51Stat612('payGuarded', { orderId: rec.orderId, gid: g.id });
       }
       var bonusSat = q === 'super' ? 12 : q === 'tasty' ? 8 : 5;
       g.satisfaction = Math.min(100, g.satisfaction + bonusSat);
@@ -992,6 +1119,7 @@
           o.eatT = 0; o.eatMax = 0; o.orderStartAt = G.gameTime;
           o.orderId = g.id + '#' + o.orders; o.state = ''; o.hold = null; o.claim = null;
           o.orderJobId = null; o.pickupJobId = null; o.carriedBy = null; o.paidOrderId = null;
+          o.paid = false; o.inventoryDeducted = false; o.paidAt = 0;
           m51PushState(o, g, 'ORDERED');
           g.state = 'm51'; g.timer = 0; g.timerMax = 0;
           g.bubble = '🍽️ 이 맛, 한 번 더요!'; g.bubbleT = 2.4;
@@ -1192,14 +1320,21 @@
             if (!dish) { o.hold = null; continue; }   /* 요리 스탯 없음 → 대기 (30초 후 취소) */
             var b = m51BudgetState();
             var sub = false;
+            var dedAlready = m51DeductMarked(o.orderId);
             if (b.stock <= 0) {
               var low = [];
               for (var k = 0; k < M51_DISHES.length; k++) if (M51_DISHES[k].star === 1 && M51_DISHES[k].min <= stat) low.push(M51_DISHES[k]);
               if (low.length) { dish = low[Math.floor(rng() * low.length) % low.length]; sub = true; }
-            } else { b.stock -= 1; m51BudgetSave(b); }
+            } else if (!dedAlready) { b.stock -= 1; m51BudgetSave(b); m51MarkDeducted(o.orderId, g, dish.id); }
             o.dishId = dish.id; o.dishStar = dish.star; o.substitute = sub;
-            var rec0 = m51OrderRec(o, g); rec0.dishId = dish.id; rec0.stockDeduct++;
-            m51Debug.stockDeducts = (m51Debug.stockDeducts || 0) + 1;
+            o.inventoryDeducted = !sub && (dedAlready || m51DeductMarked(o.orderId));
+            var rec0 = m51OrderRec(o, g); rec0.dishId = dish.id; if (o.inventoryDeducted) rec0.stockDeduct = Math.max(1, rec0.stockDeduct);
+            if (!dedAlready && o.inventoryDeducted) {
+              m51Debug.stockDeducts = (m51Debug.stockDeducts || 0) + 1;
+              m51Stat612('stockDeducts', { orderId: o.orderId, gid: g.id, dishId: dish.id });
+            } else if (dedAlready) {
+              m51Stat612('stockGuarded', { orderId: o.orderId, gid: g.id });
+            }
           }
           if (!o.cookJobId) {
             var useChef = m51HasRole('chef') > 0 && m51ChefStations().length > 0;
@@ -2130,7 +2265,7 @@
 
     /* ---------------- 11) 공개 API ---------------- */
     window.__HA_M51__ = {
-      build: 'M6.1.1',
+      build: 'M6.1.2',
       keys: M51_KEYS.slice(),
       dishes: function () { return M51_DISHES.map(function (d) { return { id: d.id, no: d.no, cat: d.cat, name: d.name, star: d.star, min: d.min, price: d.price, form: d.form }; }); },
       categories: function () { return M51_CATS.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; }); },
@@ -2188,6 +2323,9 @@
         return true;
       },
       queueWaitSec: m51QueueWaitSec,
+      resumeAfterLoad: m51ResumeAfterLoad,
+      store: function () { var s = m51Store(); return s ? JSON.parse(JSON.stringify(s)) : {}; },
+      paidMarked: m51PaidMarked, deductMarked: m51DeductMarked,
       // 진행 중 주문 요약 (테스트/디버그)
       orders: function () {
         var out = [];
@@ -2200,6 +2338,7 @@
             chefId: o.chefId, chefRole: o.chefRole || null, serverId: o.serverId, cookSeconds: o.cookSeconds, deliverSeconds: o.deliverSeconds,
             eatT: Math.round(o.eatT * 100) / 100, eatMax: o.eatMax, cookJobId: o.cookJobId, deliverJobId: o.deliverJobId,
             orderJobId: o.orderJobId || null, pickupJobId: o.pickupJobId || null, cookStationUid: o.cookStationUid || null,
+            paid: !!o.paid, inventoryDeducted: !!o.inventoryDeducted, paidOrderId: o.paidOrderId || null,
             satisfaction: g.satisfaction, state: g.state });
         }
         return out;

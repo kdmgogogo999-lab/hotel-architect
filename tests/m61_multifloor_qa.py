@@ -27,7 +27,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.1.1'
+BUILD = 'M6.1.2'
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -140,16 +140,16 @@ def run_static(report):
     notes = PROJ / 'M6_1_NOTES.md'
     qa = (PROJ / 'tests' / 'm61_multifloor_qa.py')
     st = {
-        'build_tag': 'BUILD=M6.1.1' in html and 'data-build-end="M6.1.1"' in html,
-        'diag_build': "build: 'M6.1.1'" in html and 'copyVersion = \'M6.1.1\'' in html,
-        'm61_part_in_html': 'window.__HA_M61__ = {' in html and "build: 'M6.1.1'" in m61,
+        'build_tag': 'BUILD=M6.1.2' in html and 'data-build-end="M6.1.2"' in html,
+        'diag_build': "build: 'M6.1.2'" in html and 'copyVersion = \'M6.1.2\'' in html,
+        'm61_part_in_html': 'window.__HA_M61__ = {' in html and "build: 'M6.1.2'" in m61,
         'm61_features': all(s in m61 for s in ['m61FromG', 'm61UnlockCost', 'm61ViewPremiumPct', 'm61SwitchFloor', 'm61ShowCelebration',
                                                'm61EnsureRail', 'm61DijkstraMulti', 'm61ElevTick', 'm61UndoSwap', 'm61ShowFloorCard',
                                                'm61UndoBar', 'm61RailFit', 'm61HudFix', 'M61.unlockCost', 'seen5F']),
         'm61_no_external': ('http://' not in m61) and ('https://' not in m61),
         'notes_exists': notes.exists() and 'M6.1' in notes.read_text(encoding='utf-8'),
-        'roadmap_m61': 'BUILD=M6.1.1' in roadmap and 'M6.1' in roadmap,
-        'readme_m61': 'BUILD=M6.1.1' in readme and 'M6.1' in readme and 'tests/m61_multifloor_qa.py' in readme,
+        'roadmap_m61': 'BUILD=M6.1.2' in roadmap and 'M6.1' in roadmap,
+        'readme_m61': 'BUILD=M6.1.2' in readme and 'M6.1' in readme and 'tests/m61_multifloor_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }

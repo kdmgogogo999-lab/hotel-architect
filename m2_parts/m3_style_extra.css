@@ -2221,3 +2221,21 @@ body.m601-first5 .goal-chip { display: none !important; }
 .m61-fm-cost.small { font-size: 11px; font-weight: 800; color: #5a4526; }
 /* 계절 배너: 우측 레일·좌측 알약과 겹치지 않게 폭 제한 */
 .m59-season-banner { max-width: calc(100% - 104px); }
+
+/* ==================================================================
+ * M6.1.2 — GPT #487 P0 2건 + 뮤즈 #486 팁 합산 · 토스트 2줄 스택
+ * ================================================================== */
+/* 토스트: 최대 2줄(메시지 2개) 스택 — 3줄 이상 겹쳐 가리지 않도록 오래된 줄 즉시 제거(문구 잘림 0) */
+.toast.m612-stack {
+  white-space: normal; text-align: left; line-height: 1.25; border-radius: 14px;
+}
+@media (max-height: 520px) {
+  .toast.m612-stack { padding: 3px 9px; max-width: calc(100% - 76px); line-height: 1.2; }
+}
+.toast.m612-stack .m612-toast-line {
+  display: block; white-space: normal; overflow: visible; text-overflow: clip;
+  overflow-wrap: anywhere; word-break: keep-all;
+  max-width: min(84vw, 420px); font-size: inherit; font-weight: 800; line-height: inherit;
+}
+.toast.m612-stack .m612-toast-line.m612-toast-old { opacity: 0.86; font-size: 0.92em; font-weight: 700; }
+.toast.m612-stack .m612-toast-line + .m612-toast-line { margin-top: 2px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.22); }

@@ -2085,14 +2085,30 @@
   const M37_FAC_BY_KEY = {};
   M37_FACS.forEach(function (f) { M37_FAC_BY_KEY[f.key] = f; });
   function m37FacByKey(k) { return M37_FAC_BY_KEY[k] || null; }
-  function m37FacBuilt(key) {
+  function m37FacBuiltZones(key) {
     const f = m37FacByKey(key);
-    if (!f || !G || !G.zones) return false;
-    for (let i = 0; i < G.zones.length; i++) {
+    const out = [];
+    if (!f || !G) return out;
+    /* M6.1.2 — 표시층(active/ctx)이 아닌 호텔 전체 1F~5F 시설 상태 기준 (층 왕복으로 완공 판정이 흔들리지 않음) */
+    try {
+      if (typeof window !== 'undefined' && window.__HA_M61__ && window.__HA_M61__.ready && window.__HA_M61__.ready() && window.__HA_M61__.__M && window.__HA_M61__.__M.floors) {
+        const floors = window.__HA_M61__.__M.floors;
+        for (let fi = 0; fi < floors.length; fi++) {
+          const fl = floors[fi]; if (!fl) continue;
+          const zs = fl.zones || [];
+          for (let i = 0; i < zs.length; i++) if (zs[i] && zs[i].type === f.zone && zs[i].status === 'valid') out.push(zs[i]);
+        }
+        return out;
+      }
+    } catch (e0) {}
+    for (let i = 0; i < (G.zones || []).length; i++) {
       const z = G.zones[i];
-      if (z.type === f.zone && z.status === 'valid') return true;
+      if (z && z.type === f.zone && z.status === 'valid') out.push(z);
     }
-    return false;
+    return out;
+  }
+  function m37FacBuilt(key) {
+    return m37FacBuiltZones(key).length > 0;
   }
   function m37FacUnlocked(f) {
     const zt = (ZONE_TYPES && ZONE_TYPES[f.zone]) ? ZONE_TYPES[f.zone] : null;
@@ -2195,21 +2211,49 @@
   }
   const m37FacPrev = {};
   let m37FacInit = false, m37FacGRef = null;
+  /* M6.1.2 — 시설 최초 완공 보상은 영구 1회 마커(G.m51.rewardedZones[fac:key])로 고정 */
+  function m37RewardMarker(f) {
+    try {
+      if (!G) return null;
+      if (!G.m51 || typeof G.m51 !== 'object') G.m51 = {};
+      if (!G.m51.rewardedZones || typeof G.m51.rewardedZones !== 'object') G.m51.rewardedZones = {};
+      return G.m51.rewardedZones['fac:' + f.key] || null;
+    } catch (e) { return null; }
+  }
+  function m37MarkReward(f, zoneId, baseline) {
+    try {
+      if (!G) return;
+      if (!G.m51 || typeof G.m51 !== 'object') G.m51 = {};
+      if (!G.m51.rewardedZones || typeof G.m51.rewardedZones !== 'object') G.m51.rewardedZones = {};
+      if (G.m51.rewardedZones['fac:' + f.key]) return;
+      G.m51.rewardedZones['fac:' + f.key] = { key: f.key, zoneId: zoneId || null, baseline: !!baseline, day: G.day || 1, at: Math.round((G.gameTime || 0) * 100) / 100 };
+    } catch (e) {}
+  }
   function m37FacilityTick() {
     if (!G || !G.zones) return;
     if (!m37FacInit || m37FacGRef !== G) {
       // 새 호텔(로드·전환·새 게임)에서는 기준 상태만 다시 잡는다 — 가짜 '완성' 이벤트 금지
       m37FacInit = true; m37FacGRef = G;
       for (let k in m37PendingFirstWork) delete m37PendingFirstWork[k];
-      for (let i = 0; i < M37_FACS.length; i++) m37FacPrev[M37_FACS[i].key] = m37FacBuilt(M37_FACS[i].key);
+      for (let i = 0; i < M37_FACS.length; i++) {
+        const key = M37_FACS[i].key;
+        const zs = m37FacBuiltZones(key);
+        m37FacPrev[key] = zs.length > 0;
+        /* 기존 완공 시설은 보상 기준선만 기록 (업그레이드 직후 재보상 0) */
+        if (zs.length > 0) m37MarkReward(M37_FACS[i], zs[0].id, true);
+      }
       return;
     }
     for (let i = 0; i < M37_FACS.length; i++) {
       const f = M37_FACS[i];
-      const now = m37FacBuilt(f.key);
+      const zs = m37FacBuiltZones(f.key);
+      const now = zs.length > 0;
       const prev = !!m37FacPrev[f.key];
       m37FacPrev[f.key] = now;
-      if (now && !prev) m37OnFacilityBuilt(f);
+      if (now && !prev && !m37RewardMarker(f)) {
+        m37MarkReward(f, zs[0] ? zs[0].id : null, false);
+        m37OnFacilityBuilt(f);
+      }
     }
   }
   // 방문객 보너스: 지은 시설 1종당 손님 등장 간격 단축(+10%) · 2종마다 수용 인원 +1 (최대 +2)

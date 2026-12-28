@@ -1,5 +1,5 @@
 {
- "build": "M6.1.1",
+ "build": "M6.1.2",
  "title": "M6.1 1~5층 다층 호텔 + Round 4 P1 QA",
  "static": {
   "build_tag": true,
@@ -345,7 +345,7 @@
     "elevTrips": 13,
     "swapsUndone": 0,
     "autoCleanAll": 0,
-    "openingFrozen": 134,
+    "openingFrozen": 130,
     "undoCalls": 0,
     "crossPaths": 41,
     "premiumCharged": 0,
@@ -355,14 +355,14 @@
      "rate": 168,
      "bonus": 0.12,
      "extra": 18,
-     "at": 68.39999999999826
+     "at": 68.29999999999826
     },
-    "lastNewAt": 1798452769963,
+    "lastNewAt": 1798457815457,
     "railClicks": 5,
     "lastElevTrip": {
      "from": 3,
      "to": 4,
-     "at": 137.19999999999695
+     "at": 137.09999999999692
     }
    }
   },

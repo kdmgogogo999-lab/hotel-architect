@@ -186,8 +186,8 @@ def run_static(report):
     readme = readme_p.read_text(encoding='utf-8') if readme_p.exists() else ''
     gi = (PROJ / '.gitignore').read_text(encoding='utf-8')
     st = {
-        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html),
-        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html),
+        'build_tag': ('BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.1.2' in html) and ('data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html),
+        'diag_build': ("build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html),
         'p0_evac_bfs': ('m55WalkFinal' in m55 and 'm55ReachFinal' in m55 and 'm55EvacCellFor' in m55
                         and 'm55PrecheckErase' in m55 and 'm55RestorePlan' in m55),
         'p0_pre_reject_toast': ('대피할 곳이 없어 복도는 철거할 수 없어요' in m55 and '손님이 지나갈 길이 막혀 복도는 철거할 수 없어요' in m55
@@ -198,7 +198,7 @@ def run_static(report):
         'ux_undo_hero': ('.toast.m44-has-undo' in css and 'min-height: 38px' in css and 'm44-has-undo' in (PROJ / 'm2_parts' / 'm42_extras.js').read_text(encoding='utf-8')),
         'ux_side_labels': ('#zoomInBtn::after' in css and 'content: \'확대\'' in css and '#m50LabelBtn::after' in css and '#m53ExpandBtn::after' in css),
         'ux_bubble_min': ('M57_BUBBLE_CAP = 2' in view and 'M57_BUBBLE_MIN = 11' in view and 'size: 12' in view and 'size: 11.5' in view),
-        'readme_exists': readme_p.exists() and ('BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme) and 'tests/m57_team_fixes_qa.py' in readme,
+        'readme_exists': readme_p.exists() and ('BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme or 'BUILD=M6.1.2' in readme) and 'tests/m57_team_fixes_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and 'kdmgogogo' not in readme and '@gmail' not in readme),
         'gitignore_saved': ('data/*user_saved_values*.json' in gi and 'backup/' in gi),
         'no_external': ('http://' not in m56 and 'https://' not in m56 and 'http://' not in m55 and 'https://' not in m55),
@@ -482,7 +482,7 @@ def main():
         enter_game(pg, URL)
         boot = pg.evaluate("() => { const d = __HA_DEBUG__(); const g = window.__HA_DIAG__; return { mode: d.mode, build: d.build, diag: g.build, errs: (g.errors || []).length, m55: !!window.__HA_M55__, m56: !!window.__HA_M56__ }; }")
         print('[boot]', json.dumps(boot, ensure_ascii=False)[:400])
-        assert_true(boot['mode'] == '3d-iso' and boot['build'] in ('M6.0', 'M6.0.1', 'M6.1.1') and boot['diag'] in ('M6.0', 'M6.0.1', 'M6.1.1') and boot['errs'] == 0, boot)
+        assert_true(boot['mode'] == '3d-iso' and boot['build'] in ('M6.0', 'M6.0.1', 'M6.1.1', 'M6.1.2') and boot['diag'] in ('M6.0', 'M6.0.1', 'M6.1.1', 'M6.1.2') and boot['errs'] == 0, boot)
         report['boot'] = boot
 
         scenario_B_evac_bfs(pg, report, errs)

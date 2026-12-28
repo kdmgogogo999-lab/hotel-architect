@@ -1,0 +1,489 @@
+{
+ "build": "M6.1.2",
+ "title": "M6.1.2 재결제·리뷰복사 P0 2건 + 팁합산·바 최적화 QA",
+ "static": {
+  "build_tag": true,
+  "diag_build": true,
+  "m612_part_in_html": true,
+  "m612_no_external": true,
+  "m612_persist": true,
+  "m51_idempotent": true,
+  "m51_legacy_using_no_reorder": true,
+  "m34_allfloors": true,
+  "m611_pathreuse": true,
+  "m612_tips": true,
+  "m612_toast": true,
+  "m612_css": true,
+  "notes_exists": true,
+  "roadmap_m612": true,
+  "readme_m612": true,
+  "readme_clean": true,
+  "qa_exists": true
+ },
+ "S2_paid_reload": {
+  "base": {
+   "gid": "g_34",
+   "orderId": "g_34#1",
+   "eatT": 0.8499999999999999,
+   "orders": 1,
+   "paid": 190,
+   "svcPaid": true,
+   "cash": 499067,
+   "revRest": 40,
+   "served": 1,
+   "stock": 11,
+   "day": 1,
+   "serves": 1,
+   "payments": 1,
+   "stockDeducts": 1,
+   "log": {
+    "orderId": "g_34#1",
+    "gid": "g_34",
+    "dishId": "d48",
+    "state": "PAID",
+    "states": [
+     "ORDERED",
+     "COOKING",
+     "READY",
+     "CLAIMED",
+     "SERVED",
+     "PAID"
+    ],
+    "claims": 4,
+    "payments": 1,
+    "stockDeduct": 1,
+    "createdAt": 21.250000000000167
+   },
+   "reviewsTotal": 0
+  },
+  "reloads": {
+   "count": 10,
+   "all_eat_paid": true,
+   "reload1_eatT": 58.9,
+   "reload10_eatT": 49.95,
+   "resume1": {
+    "ok": true,
+    "resumed": 1,
+    "eating": 1,
+    "paidRestored": 0,
+    "walkRepathed": 0,
+    "ghostCleaned": 0,
+    "ghosts": []
+   }
+  },
+  "exit": {
+   "left": true,
+   "steps": 239,
+   "maxJobs": 0,
+   "dbg": {
+    "serves": 0,
+    "cancels": 0,
+    "extras": 0,
+    "lastServe": null,
+    "lastCancel": null,
+    "lastExtra": null,
+    "lastQuote": null,
+    "lastBudget": null
+   },
+   "cash": 499067,
+   "revRest": 40,
+   "served": 1,
+   "stock": 11,
+   "reviewsTotal": 1
+  },
+  "legacy": {
+   "after": {
+    "ok": true,
+    "hasM51": false,
+    "state": "using",
+    "svcPaid": true,
+    "cash": 499067,
+    "revRest": 40,
+    "served": 1,
+    "stock": 11,
+    "reviewsTotal": 0
+   },
+   "left": true,
+   "maxJobs": 0,
+   "dbg": {
+    "serves": 0,
+    "cancels": 0,
+    "extras": 0,
+    "lastServe": null,
+    "lastCancel": null,
+    "lastExtra": null,
+    "lastQuote": null,
+    "lastBudget": null
+   },
+   "cash": 499067,
+   "revRest": 40,
+   "stock": 11
+  }
+ },
+ "S3_ghost_cleanup": {
+  "ghost": {
+   "res": {
+    "ok": true,
+    "resumed": 0,
+    "eating": 0,
+    "paidRestored": 0,
+    "walkRepathed": 0,
+    "ghostCleaned": 3,
+    "ghosts": [
+     {
+      "gid": "g_ghost_badzone",
+      "why": "no_zone",
+      "phase": "order",
+      "orderId": "g_ghost_badzone#1",
+      "gf": 0,
+      "tf": 0
+     },
+     {
+      "gid": "g_ghost_notable",
+      "why": "no_table",
+      "phase": "eat",
+      "orderId": "g_ghost_notable#1",
+      "gf": 0,
+      "tf": -1
+     },
+     {
+      "gid": "g_ghost_floor",
+      "why": "guest_floor_mismatch",
+      "phase": "order",
+      "orderId": "g_ghost_floor#1",
+      "gf": 1,
+      "tf": 0
+     }
+    ]
+   },
+   "afterRestore": [
+    {
+     "id": "g_ghost_floor",
+     "state": "toExit",
+     "hasM51": false,
+     "phase": null,
+     "floor": 1
+    },
+    {
+     "id": "g_ghost_notable",
+     "state": "toExit",
+     "hasM51": false,
+     "phase": null,
+     "floor": 0
+    },
+    {
+     "id": "g_ghost_badzone",
+     "state": "toExit",
+     "hasM51": false,
+     "phase": null,
+     "floor": 0
+    },
+    {
+     "id": "g_ghost_noorder",
+     "state": "m51",
+     "hasM51": false,
+     "phase": null,
+     "floor": 0
+    }
+   ],
+   "afterTick": [
+    {
+     "id": "g_ghost_notable",
+     "state": "toExit",
+     "hasM51": false,
+     "phase": null
+    },
+    {
+     "id": "g_ghost_badzone",
+     "state": "toExit",
+     "hasM51": false,
+     "phase": null
+    },
+    {
+     "id": "g_ghost_noorder",
+     "state": "toFront",
+     "hasM51": false,
+     "phase": null
+    }
+   ],
+   "remainingGhosts": [],
+   "dbg": {
+    "serves": 0,
+    "cancels": 0,
+    "extras": 0,
+    "lastServe": null,
+    "lastCancel": null,
+    "lastExtra": null,
+    "lastQuote": null,
+    "lastBudget": null
+   },
+   "m612": {
+    "snapshots": 0,
+    "restores": 1,
+    "ghostLoadCleaned": 3,
+    "paidRestored": 0,
+    "ghostAdoptCleaned": 1,
+    "payments": 0,
+    "payGuarded": 0,
+    "stockDeducts": 0,
+    "stockGuarded": 0,
+    "tipCreated": 0,
+    "tipMerged": 0,
+    "tipCapped": 0,
+    "tipMaxSimultaneous": 0,
+    "tipTotalValue": 0,
+    "toastShown": 0,
+    "toastMerged": 0,
+    "toastDroppedOldest": 0,
+    "toastMaxLines": 0,
+    "toastLines": 0,
+    "last_ghostLoadCleaned": {
+     "gid": "g_ghost_floor",
+     "why": "guest_floor_mismatch"
+    },
+    "last_ghostAdoptCleaned": {
+     "gid": "g_ghost_noorder"
+    }
+   },
+   "guestsN": 3
+  }
+ },
+ "S4_floor_reward": {
+  "roundtrip": {
+   "trips": 40,
+   "paused": true,
+   "gameTimeDelta": 0,
+   "before": {
+    "reviews": 4,
+    "reviewsTotal": 4,
+    "rep": {
+     "clean": 50,
+     "wait": 59.2,
+     "grade": 62.800000000000004,
+     "kind": 50,
+     "price": 50
+    },
+    "cash": 470065,
+    "rewards": {
+     "fac:restaurant": {
+      "key": "restaurant",
+      "zoneId": "z_25",
+      "baseline": false,
+      "day": 1,
+      "at": 0
+     },
+     "fac:bar": {
+      "key": "bar",
+      "zoneId": "z_46",
+      "baseline": false,
+      "day": 1,
+      "at": 0
+     }
+    }
+   },
+   "after": {
+    "reviews": 4,
+    "reviewsTotal": 4,
+    "rep": {
+     "clean": 50,
+     "wait": 59.2,
+     "grade": 62.800000000000004,
+     "kind": 50,
+     "price": 50
+    },
+    "cash": 470065,
+    "rewards": {
+     "fac:restaurant": {
+      "key": "restaurant",
+      "zoneId": "z_25",
+      "baseline": false,
+      "day": 1,
+      "at": 0
+     },
+     "fac:bar": {
+      "key": "bar",
+      "zoneId": "z_46",
+      "baseline": false,
+      "day": 1,
+      "at": 0
+     }
+    }
+   }
+  },
+  "rewardOnce": {
+   "base": {
+    "reviewsTotal": 4,
+    "grade": 62.800000000000004,
+    "built": false
+   },
+   "valid": "valid",
+   "afterBuild": {
+    "reviewsTotal": 6,
+    "grade": 71.44000000000001,
+    "marker": {
+     "key": "pool",
+     "zoneId": "z_58",
+     "baseline": false,
+     "day": 1,
+     "at": 0
+    }
+   },
+   "afterToggle": {
+    "reviewsTotal": 6,
+    "grade": 71.44000000000001
+   },
+   "afterErase": {
+    "built": false,
+    "reviewsTotal": 6
+   },
+   "afterRebuild": {
+    "reviewsTotal": 6,
+    "grade": 71.44000000000001,
+    "marker": {
+     "key": "pool",
+     "zoneId": "z_58",
+     "baseline": false,
+     "day": 1,
+     "at": 0
+    }
+   }
+  }
+ },
+ "S5_bar_path": {
+  "trip": {
+   "gid": "g_55",
+   "paidAt": {
+    "cash": 496420,
+    "barPaidTotal": 39,
+    "barServed": 1,
+    "paid": 194,
+    "svcOk": [
+     "bar"
+    ],
+    "floor": 0,
+    "statsAtPay": {
+     "seatPaths": 0,
+     "reroutes": 0,
+     "ghostBlocked": 0,
+     "ghostLoadClean": 0,
+     "ghostServeBlocked": 0,
+     "missingClean": 0,
+     "overlayFixes": 0,
+     "pathReused": 77,
+     "pathRecomputed": 0
+    },
+    "timer": 2.3000000000000007,
+    "svcUid": "i_21",
+    "zoneId": "z_16",
+    "svcPaid": true
+   },
+   "maxReuse": 77,
+   "maxRecompute": 0,
+   "stEnd": {
+    "seatPaths": 0,
+    "reroutes": 0,
+    "ghostBlocked": 0,
+    "ghostLoadClean": 0,
+    "ghostServeBlocked": 0,
+    "missingClean": 0,
+    "overlayFixes": 0,
+    "pathReused": 77,
+    "pathRecomputed": 0
+   },
+   "rev0": {
+    "served": 0,
+    "barServed": 0
+   },
+   "barPaidTotal": 39,
+   "barServed": 1,
+   "steps": 527,
+   "t": 28.8,
+   "left": true
+  }
+ },
+ "S6_compact_rail": {
+  "card": {
+   "mode": "confirm",
+   "text": "🏢 2층 공사 현장여기는 아직 공사 중이에요. 3,000원 모으면 문을 열 수 있어요!2층 여는 비용 3,000원 · 보유 200,000원🔓 문 열기 (3,000원)취소",
+   "fontSize": 12.5,
+   "hasNew": true,
+   "hasOld": false
+  },
+  "railCls": "m61-rail c3",
+  "compactBtn": {
+   "f": 0,
+   "cls": "m61-rail-btn on",
+   "vis": true,
+   "x": 332,
+   "y": 201,
+   "w": 46,
+   "h": 44,
+   "cx": 355,
+   "cy": 223
+  },
+  "listOpened": true,
+  "listRows": 5,
+  "switchedTo": 1,
+  "shot": "/workspace/hotel-architect-project/screenshots/m612_floor_unlock_cost_and_list.png"
+ },
+ "S7_tips_toast": {
+  "tips": {
+   "grouped": {
+    "active": 1,
+    "tipFloats": 1,
+    "cap": 3,
+    "windowMs": 1200,
+    "entries": [
+     {
+      "key": "0:4:4",
+      "text": "팁 +12원",
+      "total": 12,
+      "count": 4,
+      "wx": 456,
+      "wy": 384,
+      "life": 1.5
+     }
+    ],
+    "maxSimultaneous": 1,
+    "created": 1,
+    "merged": 3,
+    "totalValue": 12,
+    "last": {
+     "key": "0:4:4",
+     "text": "팁 +12원",
+     "total": 12,
+     "count": 4,
+     "merged": true,
+     "at": 3696
+    }
+   },
+   "cap": {
+    "active": 3,
+    "maxSimultaneous": 3,
+    "floats": [
+     "팁 +16원",
+     "팁 +4원",
+     "팁 +4원"
+    ],
+    "totalValue": 24
+   }
+  },
+  "toast": {
+   "lines": [
+    {
+     "text": "🥈 두 번째 토스트",
+     "ageMs": 1
+    },
+    {
+     "text": "🥉 세 번째 토스트",
+     "ageMs": 0
+    }
+   ],
+   "domLines": 2,
+   "droppedOldest": 2,
+   "merged": 1,
+   "autoHide": true
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m612_tip_grouped_and_clean.png"
+ }
+}

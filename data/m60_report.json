@@ -26,14 +26,14 @@
   "A1_kong3d": {
     "kong": {
       "id": "s_11",
-      "dir": 2,
+      "dir": 4,
       "view": "3d-atlas",
       "source": "3d-atlas",
-      "frameKey": "kong:2",
+      "frameKey": "kong:4",
       "carrying": true,
       "domeOpen": 0,
       "x": 162,
-      "y": 317,
+      "y": 320,
       "ppu": 140,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -57,7 +57,7 @@
       "kong:0",
       "kong:6"
     ],
-    "anchor_err_max": 0.8222130242643289,
+    "anchor_err_max": 0.8167971719424827,
     "float_avoid": {
       "tile": {
         "tx": 17,
@@ -65,9 +65,9 @@
       },
       "pushedUp": 1,
       "rect": {
-        "x0": 133,
+        "x0": 106,
         "y0": 120,
-        "x1": 280,
+        "x1": 253,
         "y1": 142
       },
       "floats": [
@@ -82,10 +82,10 @@
         }
       ],
       "baseRect": {
-        "x0": 133,
-        "y0": 166,
-        "x1": 280,
-        "y1": 188
+        "x0": 106,
+        "y0": 165,
+        "x1": 253,
+        "y1": 187
       }
     },
     "shot": "/workspace/hotel-architect-project/screenshots/m60_kongi_3d.png"
@@ -484,7 +484,7 @@
         }
       },
       "lb1": {
-        "t": 7.995100000000093,
+        "t": 7.674,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -494,7 +494,7 @@
         "shared": false
       },
       "lb2": {
-        "t": 8.623700000000186,
+        "t": 8.262699999999983,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
