@@ -1,0 +1,479 @@
+{
+ "A_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "pinch_snapshot_all": true,
+  "label_contrast_css": true,
+  "goal_fold_css": true,
+  "bubble_total_cap": true,
+  "roadmap_current": true,
+  "readme_current": true,
+  "readme_clean": true,
+  "no_external": true
+ },
+ "boot": {
+  "mode": "3d-iso",
+  "build": "M5.7.1",
+  "diag": "M5.7.1",
+  "errs": 0,
+  "m55": true,
+  "m56": true
+ },
+ "B_pinch_six_kinds": {
+  "wall": {
+   "s1": {
+    "x": 4,
+    "y": 4,
+    "rect": null,
+    "anchor": null
+   },
+   "s2": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "rot": null
+   },
+   "s3": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "pinching": true
+   },
+   "s3b": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "pinching": false
+   },
+   "s4": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "active": true,
+    "kind": "wall"
+   },
+   "cam": [
+    30,
+    50.66029166875391
+   ],
+   "stats": {
+    "pinchRestores": 1,
+    "pinches": 1
+   },
+   "rot": null
+  },
+  "door": {
+   "s1": {
+    "x": 4,
+    "y": 4,
+    "rect": null,
+    "anchor": null
+   },
+   "s2": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "rot": null
+   },
+   "s3": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "pinching": true
+   },
+   "s3b": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "pinching": false
+   },
+   "s4": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "active": true,
+    "kind": "door"
+   },
+   "cam": [
+    30,
+    50.66029166875391
+   ],
+   "stats": {
+    "pinchRestores": 1,
+    "pinches": 1
+   },
+   "rot": null
+  },
+  "floor": {
+   "s1": {
+    "x": 4,
+    "y": 4,
+    "rect": null,
+    "anchor": null
+   },
+   "s2": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "rot": null
+   },
+   "s3": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "pinching": true
+   },
+   "s3b": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "pinching": false
+   },
+   "s4": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "active": true,
+    "kind": "floor"
+   },
+   "cam": [
+    30,
+    50.66029166875391
+   ],
+   "stats": {
+    "pinchRestores": 1,
+    "pinches": 1
+   },
+   "rot": null
+  },
+  "demolish": {
+   "s1": {
+    "x": 4,
+    "y": 4,
+    "rect": null,
+    "anchor": null
+   },
+   "s2": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "rot": null
+   },
+   "s3": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "pinching": true
+   },
+   "s3b": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "pinching": false
+   },
+   "s4": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "active": true,
+    "kind": "demolish"
+   },
+   "cam": [
+    30,
+    50.66029166875391
+   ],
+   "stats": {
+    "pinchRestores": 1,
+    "pinches": 1
+   },
+   "rot": null
+  },
+  "item": {
+   "s1": {
+    "x": 4,
+    "y": 4,
+    "rect": null,
+    "anchor": null
+   },
+   "s2": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "rot": "↻ 회전 2"
+   },
+   "s3": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "pinching": true
+   },
+   "s3b": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "pinching": false
+   },
+   "s4": {
+    "x": 8,
+    "y": 8,
+    "rect": null,
+    "anchor": null,
+    "active": true,
+    "kind": "item"
+   },
+   "cam": [
+    30,
+    50.66029166875391
+   ],
+   "stats": {
+    "pinchRestores": 1,
+    "pinches": 1
+   },
+   "rot": "↻ 회전 2"
+  },
+  "zone": {
+   "s1": {
+    "x": null,
+    "y": null,
+    "rect": {
+     "x1": 4,
+     "y1": 4,
+     "x2": 4,
+     "y2": 4
+    },
+    "anchor": {
+     "x": 4,
+     "y": 4
+    }
+   },
+   "s2": {
+    "x": null,
+    "y": null,
+    "rect": {
+     "x1": 8,
+     "y1": 8,
+     "x2": 10,
+     "y2": 10
+    },
+    "anchor": {
+     "x": 8,
+     "y": 8
+    },
+    "rot": null
+   },
+   "s3": {
+    "x": null,
+    "y": null,
+    "rect": {
+     "x1": 8,
+     "y1": 8,
+     "x2": 10,
+     "y2": 10
+    },
+    "anchor": {
+     "x": 8,
+     "y": 8
+    },
+    "pinching": true
+   },
+   "s3b": {
+    "x": null,
+    "y": null,
+    "rect": {
+     "x1": 8,
+     "y1": 8,
+     "x2": 10,
+     "y2": 10
+    },
+    "pinching": false
+   },
+   "s4": {
+    "x": null,
+    "y": null,
+    "rect": {
+     "x1": 8,
+     "y1": 8,
+     "x2": 10,
+     "y2": 10
+    },
+    "anchor": {
+     "x": 8,
+     "y": 8
+    },
+    "active": true,
+    "kind": "zone"
+   },
+   "cam": [
+    30,
+    50.66029166875391
+   ],
+   "stats": {
+    "pinchRestores": 1,
+    "pinches": 1
+   },
+   "rot": null
+  }
+ },
+ "C_label_and_goal": {
+  "labelOff": {
+   "on": "0",
+   "pressed": "false",
+   "cls": "icon-btn cam m50-lbl-btn",
+   "opacity": "1",
+   "filter": "none",
+   "bg": "linear-gradient(rgb(255, 253, 248), rgb(242, 231, 211))",
+   "border": "rgb(184, 156, 114)",
+   "color": "rgb(58, 42, 28)",
+   "afterColor": "rgb(58, 42, 28)",
+   "afterContent": "\"라벨\"",
+   "dot": false,
+   "dotColor": "rgba(0, 0, 0, 0)",
+   "minContrast": 11.22,
+   "w": 38,
+   "h": 42
+  },
+  "compact": {
+   "dockClass": "dock m56-on",
+   "vpClass": "viewport m571-confirm-on",
+   "stripH": 56,
+   "cardH": 27,
+   "cost": "none",
+   "barHidden": false,
+   "pillDisplay": "none",
+   "pillShown": false,
+   "confirmChrome": true,
+   "label": {
+    "on": "0",
+    "opacity": "1",
+    "w": 38,
+    "h": 42
+   }
+  },
+  "shot_compact": "screenshots/m571_compact_and_label.png",
+  "pillRestored": {
+   "before": {
+    "cls": "guide-pill show",
+    "display": "flex",
+    "shown": true,
+    "top": 586,
+    "h": 36
+   },
+   "during": "none",
+   "after": {
+    "display": "flex",
+    "shown": true,
+    "top": 586,
+    "h": 36,
+    "vpClass": "viewport",
+    "confirmChrome": false
+   }
+  },
+  "labelOn": {
+   "on": "1",
+   "pressed": "true",
+   "cls": "icon-btn cam m50-lbl-btn active",
+   "opacity": "1",
+   "filter": "none",
+   "bg": "linear-gradient(rgb(255, 228, 148), rgb(255, 194, 71))",
+   "border": "rgb(173, 111, 22)",
+   "color": "rgb(74, 44, 0)",
+   "afterColor": "rgb(61, 39, 4)",
+   "afterContent": "\"라벨\"",
+   "dot": true,
+   "dotColor": "rgb(224, 86, 60)",
+   "minContrast": 7.91,
+   "w": 38,
+   "h": 42
+  }
+ },
+ "D_bubbles_total": {
+  "fullSpeech": {
+   "bubbles": [
+    {
+     "kind": "guest",
+     "id": "g_m571_a0",
+     "text": "맛있어요!",
+     "x": 171,
+     "y": 247,
+     "size": 12
+    },
+    {
+     "kind": "guest",
+     "id": "g_m571_a1",
+     "text": "방이 포근해요",
+     "x": 174,
+     "y": 227,
+     "size": 12
+    }
+   ],
+   "thoughts": [],
+   "total": 2,
+   "cap": 2,
+   "m50": {
+    "labelsOn": true,
+    "thoughtCap": 2,
+    "bubbleCap": 2,
+    "bubbleTotalCap": 2,
+    "bubbleMinPx": 11
+   },
+   "labels": 0,
+   "drops": 0
+  },
+  "speechPlusThought": {
+   "bubbles": [
+    {
+     "kind": "guest",
+     "id": "g_m571_v0",
+     "text": "방이 정말 포근해요!",
+     "x": 186,
+     "y": 265,
+     "size": 12
+    }
+   ],
+   "thoughts": [
+    {
+     "id": "g_m571_v1",
+     "text": "다음엔 욕조도 있으면…"
+    }
+   ],
+   "total": 2,
+   "cap": 2,
+   "labels": 0,
+   "drops": 0,
+   "labelOn": "1",
+   "labelMinContrast": 0
+  },
+  "shot_bubbles": "screenshots/m571_bubbles_and_label.png",
+  "cleanView": {
+   "bubbles": [
+    {
+     "kind": "guest",
+     "id": "g_m571_v0",
+     "text": "방이 정말 포근해요!",
+     "x": 186,
+     "y": 265,
+     "size": 12
+    }
+   ],
+   "thoughts": [],
+   "total": 1,
+   "cap": 1,
+   "labels": 0
+  }
+ },
+ "errors": []
+}

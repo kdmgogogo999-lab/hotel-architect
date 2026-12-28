@@ -1260,9 +1260,10 @@
           pill('입구', ep2.x, ep2.y, { bg: 'rgba(232,107,88,0.94)', fg: '#fff', size: 11 });
         }
       }
-      // 말풍선(손님+직원) 동시 최대 2개 — 남은 표시 시간이 긴 것부터 (M5.7: 최소 글자 크기 11px 보장)
+      // 말풍선(손님·직원 말풍선 + 💭 생각 말풍선) 총합 상한 — 라벨 ON 최대 2개 / 클린 뷰 최대 1개 (M5.7.1: 총합 기준)
       const M57_BUBBLE_MIN = 11;
       const M57_BUBBLE_CAP = 2;
+      const m571BubbleTotalCap = m50lblOn ? M57_BUBBLE_CAP : 1;
       const speech = [];
       for (let i = 0; i < guestOv.length; i++) {
         const o = guestOv[i], g = o.g;
@@ -1273,7 +1274,7 @@
         if (s.bubble && s.bubbleT > 0 && s.bubble !== '작업 중') speech.push({ kind: 'staff', id: s.id, text: s.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: s.bubbleT, size: 11.5, bg: 'rgba(235,250,246,0.96)', border: 'rgba(47,158,127,0.5)', fg: '#1f5a4a' });
       }
       speech.sort(function (a, b) { return b.t - a.t; });
-      const speechCap = Math.min(m50lblOn ? M57_BUBBLE_CAP : 1, speech.length);
+      const speechCap = Math.min(m571BubbleTotalCap, speech.length);
       for (let i = 0; i < speechCap; i++) {
         const c = speech[i];
         const w = measureW(c.text, c.size, 12);
@@ -1282,10 +1283,11 @@
         pill(c.text, lp.x, lp.y, { bg: c.bg, border: c.border, fg: c.fg, size: c.size });
         lastBubbles.push({ kind: c.kind, id: c.id, text: c.text, x: Math.round(lp.x), y: Math.round(lp.y), size: c.size });
       }
-      // 객실 AI 생각 말풍선 (M5.0 — 동시 최대 1개 · 낮은 우선순위)
+      // 객실 AI 생각 말풍선 (M5.0 — 말풍선 총합 상한의 남은 슬롯 안에서만 · 낮은 우선순위)
+      const m571ThoughtCap = Math.max(0, m571BubbleTotalCap - lastBubbles.length);
       for (let i = 0; i < guestOv.length; i++) {
         const o = guestOv[i], g = o.g;
-        if ((g.m34ThoughtT || 0) > 0 && g.m34Thought && thShown < 1) {
+        if ((g.m34ThoughtT || 0) > 0 && g.m34Thought && thShown < m571ThoughtCap) {
           const txt = '💭 ' + g.m34Thought;
           const tw = measureW(txt, 11, 12);
           const tp = project(o.gv.x + 0.5, 1.12, o.gv.z + 0.5);
@@ -1912,12 +1914,12 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M5.7', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: 1, bubbleCap: 2, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M5.7.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,
           labels: lastLabels.slice(0, 24), labelClamped: labelClampCount, safeX: SAFE_X, safeY: SAFE_Y,
-          bubbles: lastBubbles.slice(0, 8), bubbleCap: 2, bubbleMinPx: 11, labelDrops: lastDrops, labelOverlaps: lastOverlaps,
+          bubbles: lastBubbles.slice(0, 8), bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleTotal: lastBubbles.length + lastThoughts.length, bubbleMinPx: 11, labelDrops: lastDrops, labelOverlaps: lastOverlaps,
           safeRight: (m37EnvCache && m37EnvCache.env) ? Math.round(m37EnvCache.env.r) : (W - SAFE_X),
           obstacles: (m37EnvCache && m37EnvCache.env) ? m37EnvCache.env.obs.map(function (o) { return { x0: Math.round(o.x0), y0: Math.round(o.y0), x1: Math.round(o.x1), y1: Math.round(o.y1) }; }) : [],
           glow: selUid, glowFrames: selGlowFrames, cull: lastCull,

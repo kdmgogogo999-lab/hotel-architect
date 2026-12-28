@@ -37,7 +37,7 @@
   var m56Pinch = null;
   var m56Edge = { on: false, vx: 0, vy: 0, raf: 0, last: 0, movedPx: 0 };
   var m56LastGhost = null;
-  var m56PrePinchGhost = null;   /* M5.7 P1 — 2손가락 핀치 시작 전 고스트 전체 상태(구역 rect/anchor) 보존 */
+  var m56PrePinchGhost = null;   /* M5.7 P1 → M5.7.1 — 2손가락 핀치 시작 전 고스트 '세션 상태 전체'(위치·크기·회전·anchor) 보존 (6종 공통) */
   var m56BarHtmlCache = '';
   var m56LastHover = null;
 
@@ -194,7 +194,7 @@
       if (m56GRef !== G) { m56GRef = G; m56Sess = null; m56StopEdge(); m56Drag = null; m56Pinch = null; m56PrePinchGhost = null; m56Ptrs = new Map(); m56ResetContinuous('newgame'); m56BarHtmlCache = ''; }
       if (m56Continuous && m56ToolSig() !== m56ContSig) m56ResetContinuous('ctx');
       if (m43Preset) {
-        if (m56Sess) { m56Sess = null; m56LastGhost = null; m56StopEdge(); m56Drag = null; m56BarHtmlCache = ''; }
+        if (m56Sess) { m56Sess = null; m56LastGhost = null; m56StopEdge(); m56Drag = null; m56BarHtmlCache = ''; m571ConfirmChrome(false); }
         return;
       }
       var t = (typeof tool === 'string') ? tool : '';
@@ -207,12 +207,22 @@
           try { m43HoverTile = null; } catch (e2) {}
           try { window.__M43_ITEM_PLAN__ = null; } catch (e3) {}
           m56StopEdge(); m56Drag = null; m56BarHtmlCache = '';
+          m571ConfirmChrome(false);
         }
         return;
       }
       if (m56Sess && m56Sess.tool === t) return;
       m56Sess = m56InitSession(t);
       m56RenderGhost();
+    } catch (e) {}
+  }
+
+  /* ---------------- 3-b) M5.7.1 — 확정 바 활성 중 다음 목표 알약(guidePill) 접기 ---------------- */
+  /* 확정 바가 떠 있는 동안에는 '다음 목표' 카드가 월드 타일을 가리지 않도록 숨기고, 해제되면 그대로 원복한다. */
+  function m571ConfirmChrome(on) {
+    try {
+      var vp = document.getElementById('viewport');
+      if (vp && vp.classList) vp.classList.toggle('m571-confirm-on', !!on);
     } catch (e) {}
   }
 
@@ -254,12 +264,14 @@
     if (bar.hidden) bar.hidden = false;
     var dock = bar.parentNode;
     if (dock && dock.classList) dock.classList.toggle('m56-on', true);
+    m571ConfirmChrome(true);
     try { m43BarSig = ''; } catch (e) {}
   }
   function m56PostPresetBar() {
     try {
       var bar = document.getElementById('m43Bar'); if (!bar) return;
       var dock = bar.parentNode; if (dock && dock.classList) dock.classList.toggle('m56-on', false);
+      m571ConfirmChrome(!!m43Preset);
       if (!m43Preset) return;
       var p = m43Preset.preset, q = m43Preset.quote;
       var ok = !!(q && q.ok), cashOk = ok && G.cash >= q.total;
@@ -287,6 +299,7 @@
     m56StopEdge(); m56Drag = null; m56Pinch = null; m56PrePinchGhost = null; m56Ptrs = new Map();
     m56BarHtmlCache = '';
     try { m43BarSig = ''; } catch (e7) {}
+    m571ConfirmChrome(false);
     try {
       var bar = document.getElementById('m43Bar');
       if (bar) { bar.hidden = true; bar.innerHTML = ''; var dock = bar.parentNode; if (dock && dock.classList) dock.classList.toggle('m56-on', false); }
@@ -501,23 +514,37 @@
     var p = m56LocalXY(e);
     m56Ptrs.set(e.pointerId, { x: p.x, y: p.y });
     try { if (viewport.setPointerCapture) viewport.setPointerCapture(e.pointerId); } catch (er) {}
-    if (m56Ptrs.size === 1 && m56Sess && m56Sess.kind === 'zone' && !m56Pinch) {
-      /* M5.7 P1 (GPT #436) — 첫 pointerdown 이 구역 고스트를 1×1 로 줄이기 전의 전체 상태를 보존 */
-      m56PrePinchGhost = { anchor: m56Sess.anchor ? { x: m56Sess.anchor.x, y: m56Sess.anchor.y } : null,
-        rect: m56Sess.rect ? { x1: m56Sess.rect.x1, y1: m56Sess.rect.y1, x2: m56Sess.rect.x2, y2: m56Sess.rect.y2 } : null, at: m56Now() };
+    if (m56Ptrs.size === 1 && m56Sess && !m56Pinch) {
+      /* M5.7.1 P1 (GPT #440) — 첫 pointerdown 이 고스트를 새 위치로 옮기기 전의 '세션 상태 전체'를 보존
+         (구역 rect/anchor + 벽·문·바닥·가구·철거의 x/y + 가구 회전 override). 6종 모두 2번째 손가락 시 그대로 복원한다. */
+      m56PrePinchGhost = { kind: m56Sess.kind, x: m56Sess.x, y: m56Sess.y,
+        anchor: m56Sess.anchor ? { x: m56Sess.anchor.x, y: m56Sess.anchor.y } : null,
+        rect: m56Sess.rect ? { x1: m56Sess.rect.x1, y1: m56Sess.rect.y1, x2: m56Sess.rect.x2, y2: m56Sess.rect.y2 } : null,
+        itemOverride: (typeof m43ItemOverride !== 'undefined') ? m43ItemOverride : null,
+        moved: m56Sess.moved || 0, at: m56Now() };
     }
     if (m56Ptrs.size >= 2) {
       m56StopEdge(); m56Drag = null;
       if (m56Ptrs.size === 2) {
-        if (m56PrePinchGhost && m56Sess && m56Sess.kind === 'zone') {
-          /* 2번째 손가락 감지 시 핀치 전 고스트 전체 상태(anchor/rect)로 정확히 복원 */
-          if (m56PrePinchGhost.anchor) m56Sess.anchor = { x: m56PrePinchGhost.anchor.x, y: m56PrePinchGhost.anchor.y };
-          if (m56PrePinchGhost.rect) m56Sess.rect = { x1: m56PrePinchGhost.rect.x1, y1: m56PrePinchGhost.rect.y1, x2: m56PrePinchGhost.rect.x2, y2: m56PrePinchGhost.rect.y2 };
+        if (m56PrePinchGhost && m56Sess) {
+          /* 2번째 손가락 감지 시 핀치 전 고스트 전체 상태(위치·크기·회전·anchor)로 정확히 복원 (구역·벽·문·바닥·가구·철거 6종) */
+          if (m56Sess.kind === 'zone') {
+            if (m56PrePinchGhost.anchor) m56Sess.anchor = { x: m56PrePinchGhost.anchor.x, y: m56PrePinchGhost.anchor.y };
+            if (m56PrePinchGhost.rect) m56Sess.rect = { x1: m56PrePinchGhost.rect.x1, y1: m56PrePinchGhost.rect.y1, x2: m56PrePinchGhost.rect.x2, y2: m56PrePinchGhost.rect.y2 };
+          } else if (typeof m56PrePinchGhost.x === 'number' && typeof m56PrePinchGhost.y === 'number') {
+            m56Sess.x = m56PrePinchGhost.x; m56Sess.y = m56PrePinchGhost.y;
+            if (m56Sess.kind === 'item' && typeof m43ItemOverride !== 'undefined') m43ItemOverride = m56PrePinchGhost.itemOverride;
+          }
+          if (typeof m56PrePinchGhost.moved === 'number') m56Sess.moved = m56PrePinchGhost.moved;
           m56RenderGhost();
           try { m43UpdateBar(); } catch (eUB) {}
           m56Stat.pinchRestores++;
-          m56Last.pinchRestore = { before: { anchor: m56PrePinchGhost.anchor, rect: m56PrePinchGhost.rect },
-            after: m56Sess.rect ? { x1: m56Sess.rect.x1, y1: m56Sess.rect.y1, x2: m56Sess.rect.x2, y2: m56Sess.rect.y2 } : null, at: m56Now() };
+          var m56After = (m56Sess.kind === 'zone')
+            ? (m56Sess.rect ? { x1: m56Sess.rect.x1, y1: m56Sess.rect.y1, x2: m56Sess.rect.x2, y2: m56Sess.rect.y2 } : null)
+            : { x: m56Sess.x, y: m56Sess.y, itemOverride: (typeof m43ItemOverride !== 'undefined') ? m43ItemOverride : null };
+          m56Last.pinchRestore = { kind: m56Sess.kind,
+            before: { x: m56PrePinchGhost.x, y: m56PrePinchGhost.y, anchor: m56PrePinchGhost.anchor, rect: m56PrePinchGhost.rect, itemOverride: m56PrePinchGhost.itemOverride },
+            after: m56After, at: m56Now() };
         }
         m56StartPinch();
       }
@@ -628,6 +655,7 @@
         var bar = document.getElementById('m43Bar');
         var dock = bar && bar.parentNode;
         if (dock && dock.classList) dock.classList.toggle('m56-on', false);
+        m571ConfirmChrome(!!m43Preset);
         m56BarHtmlCache = '';
         if (m43Preset) m56PostPresetBar();
       } catch (e2) {}
@@ -689,7 +717,7 @@
   /* ---------------- 9) 테스트 · 진단 API ---------------- */
   try {
     window.__HA_M56__ = {
-      build: 'M5.7',
+      build: 'M5.7.1',
       hint: M56_HINT,
       touchLift: M56_TOUCH_LIFT,
       edgePx: M56_EDGE,
@@ -704,7 +732,9 @@
           x: s && s.kind !== 'zone' ? s.x : null, y: s && s.kind !== 'zone' ? s.y : null,
           rect: s && s.rect ? { x1: s.rect.x1, y1: s.rect.y1, x2: s.rect.x2, y2: s.rect.y2 } : null,
           anchor: s && s.kind === 'zone' && s.anchor ? { x: s.anchor.x, y: s.anchor.y } : null,
-          prePinch: m56PrePinchGhost ? { anchor: m56PrePinchGhost.anchor, rect: m56PrePinchGhost.rect } : null,
+          prePinch: m56PrePinchGhost ? { kind: m56PrePinchGhost.kind, x: m56PrePinchGhost.x, y: m56PrePinchGhost.y,
+            anchor: m56PrePinchGhost.anchor, rect: m56PrePinchGhost.rect, itemOverride: m56PrePinchGhost.itemOverride } : null,
+          confirmChrome: (function () { try { var v = document.getElementById('viewport'); return !!(v && v.classList && v.classList.contains('m571-confirm-on')); } catch (e) { return false; } })(),
           ghost: (function () { try { return window.__M43_GHOST__ || null; } catch (e) { return null; } })(),
           continuous: m56Continuous, contSig: m56ContSig,
           dragging: !!m56Drag, pinching: !!m56Pinch,

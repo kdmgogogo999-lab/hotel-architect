@@ -1799,3 +1799,31 @@ body.m53-cut-hide-guide #m46Guide { display: none !important; }
 @media (max-height: 520px) {
   #m50LabelBtn::after { font-size: 8px; margin-top: 0; }
 }
+
+/* ===== M5.7.1 — 뮤즈 #438 P1 보완: 라벨 버튼 OFF 대비 개선 + 확정 중 목표 알약 접기 ===== */
+/* OFF 상태도 반투명(0.62)·회색 필터 없이 또렷한 크림색 칩 + 짙은 갈색 아이콘/라벨로 읽히게. ON은 골드 칩 + 빨간 점으로 구분 유지. */
+.m50-lbl-btn[data-on="0"],
+#m50LabelBtn[data-on="0"] {
+  opacity: 1 !important; filter: none !important;
+  background: linear-gradient(180deg, #fffdf8, #f2e7d3) !important;
+  border: 1px solid #b89c72 !important;
+  color: #3a2a1c !important;
+  box-shadow: 0 3px 10px rgba(45, 30, 16, 0.2), inset 0 1px 0 #fff !important;
+}
+#m50LabelBtn[data-on="0"]::after { color: #3a2a1c !important; opacity: 1; }
+.m50-lbl-btn[data-on="1"],
+#m50LabelBtn[data-on="1"] {
+  opacity: 1 !important; filter: none !important;
+  background: linear-gradient(180deg, #ffe494, #ffc247) !important;
+  border: 1.5px solid #ad6f16 !important;
+  color: #4a2c00 !important;
+  box-shadow: 0 3px 10px rgba(120, 80, 15, 0.3), inset 0 1px 0 #fff7d8 !important;
+}
+#m50LabelBtn[data-on="1"]::after { color: #3d2704 !important; opacity: 1; }
+#m50LabelBtn[data-on="1"]::before {
+  content: ''; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px;
+  border-radius: 50%; background: #e0563c; box-shadow: 0 0 0 1.5px #fff;
+}
+
+/* 확정 바(.dock.m56-on / .dock.m43-preset-on) 활성 중에는 '다음 목표' 알약이 월드 타일을 가리지 않게 자동 숨김 (해제 시 원복) */
+#viewport.m571-confirm-on #guidePill { display: none !important; }

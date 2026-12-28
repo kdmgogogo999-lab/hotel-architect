@@ -17,8 +17,8 @@
  },
  "boot": {
   "mode": "3d-iso",
-  "build": "M5.7",
-  "diag": "M5.7",
+  "build": "M5.7.1",
+  "diag": "M5.7.1",
   "errs": 0,
   "m55": true,
   "m56": true
@@ -225,7 +225,10 @@
    "edge": null,
    "pinch": null,
    "pinchRestore": {
+    "kind": "zone",
     "before": {
+     "x": 8,
+     "y": 8,
      "anchor": {
       "x": 8,
       "y": 8
@@ -235,7 +238,8 @@
       "y1": 8,
       "x2": 10,
       "y2": 10
-     }
+     },
+     "itemOverride": null
     },
     "after": {
      "x1": 8,
@@ -243,7 +247,7 @@
      "x2": 10,
      "y2": 10
     },
-    "at": 1798416876162
+    "at": 1798418921835
    }
   },
   "s3": {
