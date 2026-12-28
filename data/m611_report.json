@@ -1,0 +1,397 @@
+{
+ "build": "M6.1.1",
+ "title": "M6.1.1 층간 식당 유령서비스 P0 + GPT/뮤즈 P1 QA",
+ "static": {
+  "build_tag": true,
+  "diag_build": true,
+  "m611_part_in_html": true,
+  "m611_features": true,
+  "m61_transit_ready": true,
+  "m61_elevtrips": true,
+  "m61_floor_cost_copy": true,
+  "m61_samefloor_prefer": true,
+  "m61_part_min44": true,
+  "m51_floor_guard": true,
+  "m611_no_external": true,
+  "notes_exists": true,
+  "roadmap_m611": true,
+  "readme_m611": true,
+  "readme_clean": true,
+  "qa_exists": true
+ },
+ "S2_dining": {
+  "run": {
+   "served": 12,
+   "steps": 4591,
+   "ghostN": 0,
+   "eyeServes": 0,
+   "bubbleBad": 0,
+   "elevArrivals": 126,
+   "stairs": 84,
+   "elevRides": 90,
+   "elevTrips": 128,
+   "upDiners": 12,
+   "upFloorSet": [
+    1,
+    3
+   ],
+   "upServeSet": {
+    "1": 3,
+    "3": 9
+   },
+   "m611": {
+    "seatPaths": 8,
+    "reroutes": 0,
+    "ghostBlocked": 0,
+    "ghostLoadClean": 0,
+    "ghostServeBlocked": 0,
+    "missingClean": 0,
+    "overlayFixes": 7
+   },
+   "back1F": 1
+  },
+  "eventsSample": [
+   {
+    "t": "phase",
+    "gid": "g_66",
+    "phase": "walk",
+    "floor": 1,
+    "tf": 0,
+    "startFloor": {
+     "floor": 1,
+     "tableFloor": 0
+    }
+   },
+   {
+    "t": "phase",
+    "gid": "g_66",
+    "phase": "order",
+    "floor": 0,
+    "tf": 0,
+    "startFloor": {
+     "floor": 1,
+     "tableFloor": 0
+    }
+   },
+   {
+    "t": "phase",
+    "gid": "g_66",
+    "phase": "eat",
+    "floor": 0,
+    "tf": 0,
+    "startFloor": {
+     "floor": 1,
+     "tableFloor": 0
+    }
+   },
+   {
+    "t": "phase",
+    "gid": "g_84",
+    "phase": "walk",
+    "floor": 3,
+    "tf": 0,
+    "startFloor": {
+     "floor": 3,
+     "tableFloor": 0
+    }
+   },
+   {
+    "t": "phase",
+    "gid": "g_84",
+    "phase": "order",
+    "floor": 0,
+    "tf": 0,
+    "startFloor": {
+     "floor": 3,
+     "tableFloor": 0
+    }
+   },
+   {
+    "t": "phase",
+    "gid": "g_84",
+    "phase": "eat",
+    "floor": 0,
+    "tf": 0,
+    "startFloor": {
+     "floor": 3,
+     "tableFloor": 0
+    }
+   }
+  ],
+  "shot_path": "/workspace/hotel-architect-project/screenshots/m611_crossfloor_dining_ok.png"
+ },
+ "S3_elevator": {
+  "tripCounting": {
+   "arrivals": 8,
+   "rides": 11,
+   "on2F": 1,
+   "maxRiders": 1,
+   "trips": 13,
+   "tripsDelta": 8,
+   "elevTrips": 13,
+   "eTripsDelta": 8
+  },
+  "fifo": {
+   "firstBoard": {
+    "riders": [
+     "t_fifo_1",
+     "t_fifo_2",
+     "t_fifo_3",
+     "t_fifo_4"
+    ],
+    "wait": [
+     "t_fifo_5"
+    ],
+    "floor": 0
+   },
+   "maxR": 4,
+   "fifthRode": true,
+   "arrivals": 4,
+   "tripsDelta": 4,
+   "eTripsEq": true,
+   "floors": [
+    {
+     "id": "t_fifo_5",
+     "fl": 1,
+     "elev": null
+    },
+    {
+     "id": "t_fifo_4",
+     "fl": 1,
+     "elev": null
+    },
+    {
+     "id": "t_fifo_3",
+     "fl": 1,
+     "elev": null
+    },
+    {
+     "id": "t_fifo_2",
+     "fl": 1,
+     "elev": null
+    },
+    {
+     "id": "t_fifo_1",
+     "fl": 1,
+     "elev": null
+    }
+   ]
+  },
+  "stairsOnly": {
+   "z2": {
+    "zid": "z_16",
+    "status": "valid",
+    "reasons": []
+   },
+   "links": [
+    "stairs"
+   ],
+   "staircase": {
+    "floor": 1,
+    "stairDelta": 1,
+    "elevDelta": 0,
+    "w": null
+   },
+   "elevTrips": 17
+  }
+ },
+ "S4_layout": {
+  "dockOpen": {
+   "cls": "m61-rail",
+   "gapRight": 6,
+   "vis": [
+    [
+     4,
+     46,
+     44
+    ],
+    [
+     3,
+     46,
+     44
+    ],
+    [
+     2,
+     46,
+     44
+    ],
+    [
+     1,
+     46,
+     44
+    ],
+    [
+     0,
+     46,
+     44
+    ]
+   ]
+  },
+  "dockCollapsed": {
+   "cls": "m61-rail",
+   "gapRight": 6,
+   "vis": [
+    [
+     4,
+     46,
+     44
+    ],
+    [
+     3,
+     46,
+     44
+    ],
+    [
+     2,
+     46,
+     44
+    ],
+    [
+     1,
+     46,
+     44
+    ],
+    [
+     0,
+     46,
+     44
+    ]
+   ]
+  },
+  "hints": {
+   "2F": {
+    "floor": 1,
+    "text": "🛏️ 2층 객실/복도를 지어 보세요",
+    "at": 1798452707230
+   },
+   "3F": {
+    "floor": 2,
+    "text": "🛏️ 3층 객실/복도를 지어 보세요",
+    "at": 1798452707897
+   }
+  },
+  "costCopy": {
+   "mode": "confirm",
+   "txt": "🏢 2층 공사 현장여기는 아직 공사 중이에요. 3,000원 모으면 문을 열 수 있어요!2층 여는 비용 3,000원 · 보유 172,000원🔓 문 열기 (3,000원)취소",
+   "fontSize": 12.5,
+   "color": "rgb(90, 58, 12)",
+   "hasOld": false,
+   "hasNew": true
+  },
+  "badgeVsInspect": {
+   "badge": {
+    "badgeHidden": false,
+    "badge": {
+     "x": 8,
+     "y": 127,
+     "w": 65,
+     "h": 25,
+     "z": "17"
+    },
+    "inspect": {
+     "x": 94,
+     "y": 114,
+     "w": 236,
+     "h": 478
+    },
+    "overlap": 0,
+    "corner": true,
+    "inspectHead": {
+     "x": 104,
+     "y": 123,
+     "w": 216,
+     "h": 28,
+     "text": ""
+    },
+    "overlapPanel": 0
+   },
+   "elev": {
+    "hidden": false,
+    "text": "🛗 ▼3F"
+   }
+  },
+  "inspectOpen": {
+   "cls": "m61-rail",
+   "gapRight": 6,
+   "vis": [
+    [
+     4,
+     46,
+     44
+    ],
+    [
+     3,
+     46,
+     44
+    ],
+    [
+     2,
+     46,
+     44
+    ],
+    [
+     1,
+     46,
+     44
+    ],
+    [
+     0,
+     46,
+     44
+    ]
+   ]
+  },
+  "overlay": {
+   "banner": {
+    "x": 96,
+    "y": 114,
+    "w": 192,
+    "h": 65,
+    "right": 288,
+    "bottom": 179
+   },
+   "alert": {
+    "x": 8,
+    "y": 85,
+    "w": 268,
+    "h": 23,
+    "right": 276,
+    "bottom": 108
+   },
+   "toast": {
+    "x": 8,
+    "y": 114,
+    "w": 80,
+    "h": 55,
+    "right": 88,
+    "bottom": 169
+   },
+   "overlaps": []
+  },
+  "shot_path": "/workspace/hotel-architect-project/screenshots/m611_rail_and_badge_clean.png"
+ },
+ "S5_dirty": {
+  "zones": {
+   "1F": {
+    "zid": "z_3",
+    "status": "valid",
+    "reasons": [],
+    "m34": "CLEANING",
+    "rsStatus": "cleaning",
+    "rsLabel": "🧹 청소 중",
+    "rsMissing": false,
+    "jobs": 1
+   },
+   "2F": {
+    "zid": "z_18",
+    "status": "valid",
+    "reasons": [],
+    "m34": "CLEANING",
+    "rsStatus": "cleaning",
+    "rsLabel": "🧹 청소 중",
+    "rsMissing": false,
+    "jobs": 1
+   }
+  }
+ }
+}

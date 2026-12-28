@@ -496,11 +496,16 @@
       if (G && G.staff) for (var i = 0; i < G.staff.length; i++) if (G.staff[i] && G.staff[i].role === role) n++;
       return n;
     }
+    function m51AllInstances() {
+      try { if (typeof window !== 'undefined' && window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready() && typeof __HA_M61__.allInstances === 'function') return __HA_M61__.allInstances(); } catch (e0) {}
+      return (G && G.instances) || [];
+    }
     function m51ChefStations() {
       var out = [];
-      if (!G || !G.instances) return out;
-      for (var i = 0; i < G.instances.length; i++) {
-        var inst = G.instances[i];
+      if (!G) return out;
+      var allI = m51AllInstances();
+      for (var i = 0; i < allI.length; i++) {
+        var inst = allI[i];
         if (!inst || (inst.itemId !== 'RES03' && inst.itemId !== 'RES04')) continue;
         if (inst.state !== 'ready' && inst.state !== 'in_use') continue;
         out.push(inst);
@@ -515,8 +520,12 @@
       try { if (typeof m45FrontVec === 'function') return m45FrontVec(rot | 0); } catch (e) {}
       return [[0, 1], [-1, 0], [0, -1], [1, 0]][(((rot | 0) % 4) + 4) % 4];
     }
-    function m51ReachAt(x, y) {
+    function m51ReachAt(x, y, f) {
       try {
+        /* M6.1.1 — 층 인식 도달성(완공된 계단·엘리베이터만) */
+        if (typeof window !== 'undefined' && window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready() && typeof __HA_M61__.reachAt === 'function') {
+          return __HA_M61__.reachAt((typeof f === 'number') ? (f | 0) : 0, x, y);
+        }
         m51CacheGuard();
         var key = (G.repRev || 0) + '|' + G.cols + 'x' + G.rows + '|' + G.instances.length + '|' + G.zones.length;
         if (m51ReachCache.key !== key) {
@@ -536,6 +545,9 @@
         if (!inst) return out;
         var cells = instCells(inst);
         if (!cells || !cells.length) return out;
+        var inf = (typeof inst.floorId === 'number') ? (inst.floorId | 0) : 0;
+        var m61Ready = (typeof window !== 'undefined' && window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready() && typeof __HA_M61__.canWalkAt === 'function');
+        var walkAt = function (wx, wy) { return m61Ready ? __HA_M61__.canWalkAt(inf, wx, wy, null) : canWalk(wx, wy, null); };
         var f = m51FrontVec(inst.rot | 0);
         out.front = [f[0], f[1]];
         var cx = 0, cz = 0, i;
@@ -550,7 +562,7 @@
         }
         ins.sort(function (a, b) { return a[2] - b[2]; });
         for (i = 0; i < ins.length; i++) {
-          if (canWalk(ins[i][0], ins[i][1], null) && m51ReachAt(ins[i][0], ins[i][1])) {
+          if (walkAt(ins[i][0], ins[i][1]) && m51ReachAt(ins[i][0], ins[i][1], inf)) {
             out.insideMode = 'cell'; out.insideCell = [ins[i][0], ins[i][1]]; out.insideOk = true;
             break;
           }
@@ -570,11 +582,11 @@
         }
         pk.sort(function (a, b) { return a[2] - b[2]; });
         var okCell = null;
-        for (i = 0; i < pk.length; i++) { if (canWalk(pk[i][0], pk[i][1], null) && m51ReachAt(pk[i][0], pk[i][1])) { okCell = [pk[i][0], pk[i][1]]; break; } }
+        for (i = 0; i < pk.length; i++) { if (walkAt(pk[i][0], pk[i][1]) && m51ReachAt(pk[i][0], pk[i][1], inf)) { okCell = [pk[i][0], pk[i][1]]; break; } }
         if (!okCell) {
           var acc = instAccess(inst), bestD = 99;
           for (i = 0; i < acc.length; i++) {
-            if (!canWalk(acc[i][0], acc[i][1], null) || !m51ReachAt(acc[i][0], acc[i][1])) continue;
+            if (!walkAt(acc[i][0], acc[i][1]) || !m51ReachAt(acc[i][0], acc[i][1], inf)) continue;
             var dd = Math.abs(acc[i][0] + 0.5 - cx) + Math.abs(acc[i][1] + 0.5 - cz);
             if (dd < bestD) { bestD = dd; okCell = [acc[i][0], acc[i][1]]; }
           }
@@ -728,9 +740,10 @@
     function m51PickCookStation(zoneId) {
       var z = zoneId ? zoneById(zoneId) : null;
       var best = null, bestScore = -1;
-      for (var i = 0; i < G.instances.length; i++) {
-        var inst = G.instances[i];
-        if (z && (inst.x < z.x1 || inst.x > z.x2 || inst.y < z.y1 || inst.y > z.y2)) continue;
+      var allC = m51AllInstances();
+      for (var i = 0; i < allC.length; i++) {
+        var inst = allC[i];
+        if (z && ((typeof inst.floorId === 'number' && (inst.floorId | 0) !== m51ZoneFloor(z)) || inst.x < z.x1 || inst.x > z.x2 || inst.y < z.y1 || inst.y > z.y2)) continue;
         var d = ITEM_BY_ID[inst.itemId]; if (!d) continue;
         if (d.zoneTags.indexOf('cook') === -1) continue;
         if (inst.state !== 'ready' && inst.state !== 'in_use') continue;
@@ -746,6 +759,51 @@
       try { var d = ITEM_BY_ID[inst.itemId]; return !!(d && d.zoneTags && d.zoneTags.indexOf('cook') !== -1); } catch (e) { return false; }
     }
 
+    /* M6.1.1 — 층간 식당 유령 서비스 차단: floorId+zoneId+instUid 강제 도우미 */
+    function m51Stat611(k, extra) { try { if (typeof window !== 'undefined' && window.__HA_M611__ && typeof window.__HA_M611__.bump === 'function') window.__HA_M611__.bump(k, extra); } catch (e) {} }
+    function m51FloorOf(inst) { return (inst && typeof inst.floorId === 'number') ? (inst.floorId | 0) : 0; }
+    function m51GuestFloorOf(g) { return (g && typeof g.floor === 'number') ? (g.floor | 0) : 0; }
+    function m51ZoneFloor(z) { return (z && typeof z.floorId === 'number') ? (z.floorId | 0) : 0; }
+    /* 테이블·구역·층 정합성: instUid-zoneId-같은 층 */
+    function m51TargetOk(g, tbl, zoneId) {
+      try {
+        if (!g || !tbl || !m51TableAt(tbl)) return false;
+        var z = zoneId ? zoneById(zoneId) : null;
+        if (!z || z.type !== 'restaurant') return false;
+        if (m51FloorOf(tbl) !== m51ZoneFloor(z)) return false;
+        if (g.serviceUid !== tbl.uid) return false;
+        if (zoneId && g.serviceZoneId !== zoneId) return false;
+        return true;
+      } catch (e) { return false; }
+    }
+    /* 같은 층·층간 이동 포함 좌석 경로 (M6.1 API seatPath 우선 · 1층 폴백) */
+    function m51SeatPath(g, tbl, seat) {
+      try {
+        if (!tbl || !m51TableAt(tbl)) return null;
+        var gf = m51GuestFloorOf(g);
+        if (typeof window !== 'undefined' && window.__HA_M61__ && typeof __HA_M61__.seatPath === 'function') {
+          var r = __HA_M61__.seatPath(gf, g.x, g.y, tbl, seat || 0, g);
+          if (r && r.path) return r.path;
+          return null;
+        }
+        var acc = instAccess(tbl).filter(function (c) { return canWalk(c[0], c[1], g); });
+        var st = walkableNear(Math.round(g.x), Math.round(g.y), g);
+        if (st && acc.length) {
+          for (var k = 0; k < acc.length; k++) {
+            var c = acc[(seat + k) % acc.length];
+            var p = bfsPath(st.x, st.y, c[0], c[1], g);
+            if (p) return p;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+    function m51Abort(g) {
+      g.m51 = null;
+      try { finishServiceUse(g); } catch (e0) {}
+      try { startExit(g); } catch (e1) {}
+      return false;
+    }
     // 손님을 M5.1 레스토랑 루프로 편입 (toService → 상태 'm51')
     function m51Begin(g, phase) {
       var tbl = g.serviceUid ? instByUid(g.serviceUid) : null;
@@ -774,25 +832,19 @@
         state: '', hold: null, claim: null, orderJobId: null, pickupJobId: null, carriedBy: null, paidOrderId: null
       };
       if (phase !== M51_PHASE.WALK && phase !== M51_PHASE.ORDER) { o.phase = M51_PHASE.ORDER; }
-      if (o.phase === M51_PHASE.ORDER) { try { g.m51 = o; m51PushState(o, g, 'ORDERED'); } catch (eS0) {} }
+      /* M6.1.1 — 손님이 테이블 층에 실제로 있을 때만 주문/착석 상태 진입 */
+      var gfB = m51GuestFloorOf(g), tfB = m51FloorOf(tbl);
+      if (o.phase === M51_PHASE.ORDER && gfB !== tfB) { o.phase = M51_PHASE.WALK; m51Stat611('reroutes', { where: 'begin', gid: g.id, gf: gfB, tf: tfB }); }
       g.state = 'm51';
       g.timer = 0; g.timerMax = 0; g.path = g.path || [];
       g.m51 = o;
       if (o.phase === M51_PHASE.WALK) {
-        // 좌석 슬롯에 맞는 자리 타일로 경로 재설정 (같은 테이블 합석 시 겹침 방지)
-        try {
-          var acc = instAccess(tbl).filter(function (c) { return canWalk(c[0], c[1], g); });
-          var st = walkableNear(Math.round(g.x), Math.round(g.y), g);
-          if (st && acc.length) {
-            for (var k = 0; k < acc.length; k++) {
-              var c = acc[(seat + k) % acc.length];
-              var p = bfsPath(st.x, st.y, c[0], c[1], g);
-              if (p && p.length) { g.path = p; break; }
-            }
-            if (!g.path || !g.path.length) { g.path = []; }
-          }
-        } catch (e2) {}
+        // 좌석 슬롯에 맞는 자리 타일로 경로 재설정 (같은 층 · 층간 이동 포함) — 도달 불가면 취소(유령 착석 0)
+        var pB = m51SeatPath(g, tbl, seat);
+        if (!pB) { return m51Abort(g); }
+        g.path = pB;
       } else {
+        if (o.phase === M51_PHASE.ORDER) { try { m51PushState(o, g, 'ORDERED'); } catch (eS0) {} }
         g.path = [];
       }
       return true;
@@ -860,6 +912,13 @@
        (단, 구형 저장·셰프 미고용 상태에선 조리 작업의 requiredRole 을 'server' 로 두어 폴백 조리) */
     function m51MultiAssign() { /* no-op (M5.8) */ }
     function m51ServeNow(g, o) {
+      /* M6.1.1 — 결제·서빙 전 floorId+zoneId+instUid+유효 주문 검증 (유령 결제 0) */
+      var tblS = o && o.tableUid ? instByUid(o.tableUid) : null;
+      if (!o || !tblS || !m51TableAt(tblS) || !m51TargetOk(g, tblS, o.zoneId) || m51GuestFloorOf(g) !== m51FloorOf(tblS) || g.serviceZoneId !== o.zoneId || !o.dishId || !o.orderId) {
+        m51Stat611('ghostServeBlocked', { where: 'serveNow', gid: g.id, gf: m51GuestFloorOf(g), tf: tblS ? m51FloorOf(tblS) : -1, su: g.serviceUid, tu: o && o.tableUid, sz: g.serviceZoneId, oz: o && o.zoneId });
+        try { m51Cancel(g, o); } catch (eSg) {}
+        return;
+      }
       var dish = m51DishById(o.dishId);
       if (!dish) { m51Finish(g); return; }
       var rec = m51OrderRec(o, g);
@@ -958,6 +1017,8 @@
       var stns = m51ChefStations();
       for (i = 0; i < chefs.length; i++) {
         var s = chefs[i];
+        /* M6.1.1 — 요리사 층 컨텍스트 고정(층별 주방) */
+        try { if (typeof window !== 'undefined' && window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready() && __HA_M61__.useFloor && typeof s.floor === 'number' && (__HA_M61__.ctx() | 0) !== (s.floor | 0)) __HA_M61__.useFloor(s.floor | 0); } catch (eC) {}
         var stnUid = null;
         if (s.jobId) {
           var j = jobById(s.jobId);
@@ -970,8 +1031,9 @@
             if (chefs[q].m58Chef && chefs[q].m58Chef.stationUid) used[chefs[q].m58Chef.stationUid] = 1;
           }
           var pickS = null;
-          for (var k = 0; k < stns.length; k++) { if (!used[stns[k].uid]) { pickS = stns[k]; break; } }
-          if (!pickS) pickS = stns[0];
+          var chF = (typeof s.floor === 'number') ? (s.floor | 0) : 0;
+          for (var k = 0; k < stns.length; k++) { if ((typeof stns[k].floorId === 'number' && (stns[k].floorId | 0) !== chF)) continue; if (!used[stns[k].uid]) { pickS = stns[k]; break; } }
+          if (!pickS) { for (var k2 = 0; k2 < stns.length; k2++) if ((typeof stns[k2].floorId !== 'number' ? 0 : (stns[k2].floorId | 0)) === chF) { pickS = stns[k2]; break; } }
           if (pickS) stnUid = pickS.uid;
         }
         if (!stnUid) { s.m58Chef = null; continue; }
@@ -1020,16 +1082,44 @@
         if (!o) continue;
         /* M5.9 — 컷신 연출 손님(렌더 전용)은 실제 주문/정산/명성에 영향을 주지 않는다 */
         if (g.m53cut || String(g.id).indexOf('c53_') === 0) continue;
+        /* M6.1.1 — 손님 층 컨텍스트 고정 */
+        try { if (window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready() && __HA_M61__.useFloor && (__HA_M61__.ctx() | 0) !== m51GuestFloorOf(g)) __HA_M61__.useFloor(m51GuestFloorOf(g)); } catch (eCtx) {}
         if (!o.orderId) o.orderId = g.id + '#' + o.orders;
         if (o.phase === M51_PHASE.WALK) {
           var arrived = moveEntity(g, dt, 2.3);
           if (arrived) {
+            /* M6.1.1 — 도착층·대상·예약 검증 전에는 착석·주문 말풍선·결제 금지 */
+            var tblW = instByUid(o.tableUid);
+            var tfW = tblW ? m51FloorOf(tblW) : -1;
+            var okW = !!tblW && m51TargetOk(g, tblW, o.zoneId) && m51GuestFloorOf(g) === tfW && g.serviceZoneId === o.zoneId;
+            if (!okW) {
+              m51Stat611('reroutes', { where: 'walkArrive', gid: g.id, gf: m51GuestFloorOf(g), tf: tfW, su: g.serviceUid, tu: o.tableUid, sz: g.serviceZoneId, oz: o.zoneId, okTarget: tblW ? m51TargetOk(g, tblW, o.zoneId) : false });
+              var pW = (tblW && m51TargetOk(g, tblW, o.zoneId)) ? m51SeatPath(g, tblW, o.seat) : null;
+              if (pW && (pW.length > 0 || (tblW && m51GuestFloorOf(g) === tfW))) { g.path = pW; continue; }
+              m51Stat611('cancelGuard', { where: 'walkArrive', gid: g.id, gf: m51GuestFloorOf(g), tf: tfW, su: g.serviceUid, tu: o.tableUid, sz: g.serviceZoneId, oz: o.zoneId });
+              m51Cancel(g, o); continue;
+            }
             o.phase = M51_PHASE.ORDER; o.waitT = 0; o.orderStartAt = G.gameTime; o.hold = null;
             g.path = []; g.state = 'm51';
             g.bubble = '🍽️ 주문할게요!'; g.bubbleT = 2;
             m51PushState(o, g, 'ORDERED');
           }
           continue;
+        }
+        /* M6.1.1 — 주문 이후(ORDER·COOK·READY·DELIVER)도 테이블 층·대상 검증: 불일치 시 서빙 job·결제 없이 재경로/취소 */
+        if (o.phase !== M51_PHASE.EAT) {
+          var tblG = instByUid(o.tableUid);
+          var okG = !!tblG && m51TargetOk(g, tblG, o.zoneId) && m51GuestFloorOf(g) === m51FloorOf(tblG) && g.serviceZoneId === o.zoneId;
+          if (!okG) {
+            m51Stat611('ghostBlocked');
+            try { m51DropGuestJobs(g); } catch (eDG) {}
+            if (o.claim) { try { m51ClaimPush(o, g, 'release', o.claim.jobKind, o.claim.staffId); } catch (eCl) {} o.claim = null; }
+            o.phase = M51_PHASE.WALK; o.hold = null; o.orderJobId = null; o.pickupJobId = null; o.deliverJobId = null; o.cookJobId = null;
+            var pG = (tblG && m51TargetOk(g, tblG, o.zoneId)) ? m51SeatPath(g, tblG, o.seat) : null;
+            if (pG) { g.path = pG; g.state = 'm51'; g.timer = 0; continue; }
+            m51Stat611('cancelGuard', { where: 'phase', gid: g.id, phase: o.phase, gf: m51GuestFloorOf(g), tf: tblG ? m51FloorOf(tblG) : -1, su: g.serviceUid, tu: o.tableUid, sz: g.serviceZoneId, oz: o.zoneId, zt: tblG ? m51TargetOk(g, tblG, o.zoneId) : false });
+            m51Cancel(g, o); continue;
+          }
         }
         if (o.phase !== M51_PHASE.EAT) {
           if (!o.hold) {
@@ -1123,7 +1213,7 @@
               var cz = o.zoneId ? zoneById(o.zoneId) : null;
               for (var ci = 0; ci < cands.length; ci++) {
                 var c0 = cands[ci];
-                if (cz && (c0.x < cz.x1 || c0.x + 1 > cz.x2 + 1 || c0.y < cz.y1 || c0.y > cz.y2)) continue;
+                if (cz && ((typeof c0.floorId === 'number' && (c0.floorId | 0) !== m51ZoneFloor(cz)) || c0.x < cz.x1 || c0.x + 1 > cz.x2 + 1 || c0.y < cz.y1 || c0.y > cz.y2)) continue;
                 var pl0 = m51StationPlanCached(c0);
                 if (pl0 && pl0.pickupCell) { stn = c0; break; }
               }
@@ -1191,7 +1281,7 @@
             var cl2 = m51ChefStations();
             var cz2 = o.zoneId ? zoneById(o.zoneId) : null;
             for (var c2 = 0; c2 < cl2.length; c2++) {
-              if (cz2 && (cl2[c2].x < cz2.x1 || cl2[c2].y < cz2.y1 || cl2[c2].y > cz2.y2)) continue;
+              if (cz2 && ((typeof cl2[c2].floorId === 'number' && (cl2[c2].floorId | 0) !== m51ZoneFloor(cz2)) || cl2[c2].x < cz2.x1 || cl2[c2].x > cz2.x2 || cl2[c2].y < cz2.y1 || cl2[c2].y > cz2.y2)) continue;
               var pl2 = m51StationPlanCached(cl2[c2]);
               if (pl2 && pl2.pickupCell) { stnP2 = cl2[c2]; break; }
             }
@@ -1252,7 +1342,11 @@
         var __m51UpdateGuests = updateGuests;
         updateGuests = function (dt) {
           try { m51AdoptGuests(); } catch (e0) {}
-          __m51UpdateGuests(dt);
+          /* M6.1.1 — m51 식사 중(g.state='using') 손님을 base 'using' 결제/종료 분기가 이중 처리하지 않게 이번 틱만 'm51' 로 */
+          var m51Flipped = [];
+          try { for (var fi = 0; fi < G.guests.length; fi++) { var fg = G.guests[fi]; if (fg && fg.m51 && fg.state === 'using') { fg.state = 'm51'; m51Flipped.push(fg); } } } catch (eFl) {}
+          try { __m51UpdateGuests(dt); } catch (eUGx) { try { for (var fr0 = 0; fr0 < m51Flipped.length; fr0++) if (m51Flipped[fr0].m51 && m51Flipped[fr0].state === 'm51') m51Flipped[fr0].state = 'using'; } catch (eF0) {} throw eUGx; }
+          try { for (var fr = 0; fr < m51Flipped.length; fr++) { var fg2 = m51Flipped[fr]; if (fg2.m51 && fg2.state === 'm51') fg2.state = 'using'; } } catch (eFr) {}
           try { m51Tick(dt); } catch (e1) {}
         };
       }
@@ -2036,7 +2130,7 @@
 
     /* ---------------- 11) 공개 API ---------------- */
     window.__HA_M51__ = {
-      build: 'M6.1.0',
+      build: 'M6.1.1',
       keys: M51_KEYS.slice(),
       dishes: function () { return M51_DISHES.map(function (d) { return { id: d.id, no: d.no, cat: d.cat, name: d.name, star: d.star, min: d.min, price: d.price, form: d.form }; }); },
       categories: function () { return M51_CATS.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; }); },

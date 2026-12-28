@@ -2198,3 +2198,26 @@ body.m601-first5 .goal-chip { display: none !important; }
 .m61-fl-row b { font-size: 14px; color: #6b4a32; }
 .m61-fl-row.on { border-color: #c9583f; background: #fdebe3; }
 .m61-fl-row.locked { background: #f3eee5; color: #6b6257; border-style: dashed; }
+
+/* ==================================================================
+ * M6.1.1 — GPT #484 P1 + 뮤즈 #483 P1 (레일 여백·44px 유지·비용 글자·배지 z-index)
+ * ================================================================== */
+/* 우측 층 레일: 화면 끝 6px 여백 (46px 폭 · x 332..378) */
+.m61-rail { right: 6px; width: 46px; }
+/* 레일은 44px 미만으로 찌그러지지 않는다 — 공간이 모자라면 현재 층 1버튼(44px, 탭 시 층 목록) */
+.m61-rail.c3 { gap: 0; }
+.m61-rail.c3 .m61-rail-btn.on { display: flex; height: 44px; min-height: 44px; width: 46px; flex-direction: column; gap: 0; }
+.m61-rail.c3 .m61-rail-btn.on b { font-size: 12.5px; }
+.m61-rail.c3 .m61-rail-btn.on small { display: block; font-size: 9px; }
+/* 잠금 비용 보조글자: 384px에서도 읽히게 크기·대비 ↑ */
+.m61-rail-btn small { font-size: 9.5px; font-weight: 900; color: #5a4326; letter-spacing: -0.05em; line-height: 1.05; }
+.m61-rail-btn.locked small { color: #4a3a2a; }
+.m61-rail-btn.on small { color: #ffe7b8; }
+/* 엘리베이터 배지: 검사창 열리면 왼쪽 모서리로 비켜 z-index 아래(제목 가림 0) */
+.m61-elev-badge.m611-corner { left: 8px; transform: none; z-index: 17; }
+/* 층 해금 카드: 'N층 여는 비용' 글자 크기·대비 개선 */
+.m61-fm-cost { font-size: 12.5px; font-weight: 900; color: #5a3a0c; background: #fff5d9; border-color: #d9b25c; }
+.m61-fm-cost b { font-size: 13.5px; color: #7a3f08; }
+.m61-fm-cost.small { font-size: 11px; font-weight: 800; color: #5a4526; }
+/* 계절 배너: 우측 레일·좌측 알약과 겹치지 않게 폭 제한 */
+.m59-season-banner { max-width: calc(100% - 104px); }

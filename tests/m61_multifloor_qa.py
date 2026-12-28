@@ -27,7 +27,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.1.0'
+BUILD = 'M6.1.1'
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -78,6 +78,21 @@ def click_sel(pg, sel):
     return c
 
 
+def click_rail_floor(pg, f, wait=350):
+    """M6.1.1 — 층 레일 버튼 클릭. 컴팩트(c3: 현재 층 1버튼 44px)면 눌러서 층 목록에서 선택."""
+    c = center_of(pg, f'[data-m61floor="{f}"]')
+    if c is None or c[2] < 44 or c[3] < 44:
+        c2 = center_of(pg, '.m61-rail-btn.on')
+        assert_true(c2 is not None, ('rail compact button missing', f))
+        pg.mouse.click(c2[0], c2[1]); pg.wait_for_timeout(300)
+        item = center_of(pg, f'[data-m61pick="{f}"]')
+        assert_true(item is not None, ('rail list pick missing', f))
+        pg.mouse.click(item[0], item[1]); pg.wait_for_timeout(wait)
+        return item
+    pg.mouse.click(c[0], c[1]); pg.wait_for_timeout(wait)
+    return c
+
+
 def compose(panels, title, subtitle, labels, foot, out_path, panel_w=300):
     """panels: list of (img_path, crop_rect or None) → 가로 몽타주"""
     try:
@@ -125,16 +140,16 @@ def run_static(report):
     notes = PROJ / 'M6_1_NOTES.md'
     qa = (PROJ / 'tests' / 'm61_multifloor_qa.py')
     st = {
-        'build_tag': 'BUILD=M6.1.0' in html and 'data-build-end="M6.1.0"' in html,
-        'diag_build': "build: 'M6.1.0'" in html and 'copyVersion = \'M6.1.0\'' in html,
-        'm61_part_in_html': 'window.__HA_M61__ = {' in html and "build: 'M6.1.0'" in m61,
+        'build_tag': 'BUILD=M6.1.1' in html and 'data-build-end="M6.1.1"' in html,
+        'diag_build': "build: 'M6.1.1'" in html and 'copyVersion = \'M6.1.1\'' in html,
+        'm61_part_in_html': 'window.__HA_M61__ = {' in html and "build: 'M6.1.1'" in m61,
         'm61_features': all(s in m61 for s in ['m61FromG', 'm61UnlockCost', 'm61ViewPremiumPct', 'm61SwitchFloor', 'm61ShowCelebration',
                                                'm61EnsureRail', 'm61DijkstraMulti', 'm61ElevTick', 'm61UndoSwap', 'm61ShowFloorCard',
                                                'm61UndoBar', 'm61RailFit', 'm61HudFix', 'M61.unlockCost', 'seen5F']),
         'm61_no_external': ('http://' not in m61) and ('https://' not in m61),
         'notes_exists': notes.exists() and 'M6.1' in notes.read_text(encoding='utf-8'),
-        'roadmap_m61': 'BUILD=M6.1.0' in roadmap and 'M6.1' in roadmap,
-        'readme_m61': 'BUILD=M6.1.0' in readme and 'M6.1' in readme and 'tests/m61_multifloor_qa.py' in readme,
+        'roadmap_m61': 'BUILD=M6.1.1' in roadmap and 'M6.1' in roadmap,
+        'readme_m61': 'BUILD=M6.1.1' in readme and 'M6.1' in readme and 'tests/m61_multifloor_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -245,7 +260,7 @@ def scenario_multifloor(b, URL, report):
     pg.wait_for_timeout(450)
 
     # (a) 잠긴 5F 레일 클릭 → 이전 층 먼저 안내 카드
-    click_sel(pg, '[data-m61floor="4"]')
+    click_rail_floor(pg, 4, 250)
     pg.wait_for_timeout(250)
     card0 = pg.evaluate("""() => { const el = document.getElementById('m61FloorModal'); return { hidden: el.hidden, mode: el.getAttribute('data-mode'), txt: el.textContent.replace(/\\s+/g,' ').trim(), okBtn: !!el.querySelector('.m61-fm-ok') }; }""")
     print('[S3 deny card]', json.dumps(card0, ensure_ascii=False)[:300])
@@ -258,8 +273,7 @@ def scenario_multifloor(b, URL, report):
     costs = [3000, 5000, 8000, 12000]
     cash0 = pg.evaluate("() => __HA.G.cash")
     for f in range(1, 5):
-        click_sel(pg, f'[data-m61floor="{f}"]')
-        pg.wait_for_timeout(260)
+        click_rail_floor(pg, f, 260)
         card = pg.evaluate("""() => { const el = document.getElementById('m61FloorModal'); return { hidden: el.hidden, mode: el.getAttribute('data-mode'), floor: el.getAttribute('data-floor'), txt: el.textContent.replace(/\\s+/g,' ').trim() }; }""")
         assert_true(card['hidden'] is False and card['mode'] == 'confirm' and card['floor'] == str(f), ('S3: 해금 확인 카드', f, card))
         assert_true(f"{costs[f-1]:,}원" in card['txt'], ('S3: 해금 비용 표시', f, card['txt']))
@@ -667,18 +681,22 @@ def scenario_layout(b, URL, report):
       const st = document.querySelector('.side-tools').getBoundingClientRect();
       const vp = document.getElementById('viewport').getBoundingClientRect();
       const gp = document.getElementById('guidePill'); const gr = gp.getBoundingClientRect(); const gpOn = gr.height > 1 && getComputedStyle(gp).display !== 'none';
-      return { rail: { x: Math.round(rr.left), y: Math.round(rr.top), w: Math.round(rr.width), h: Math.round(rr.height), right: Math.round(rr.right), bottom: Math.round(rr.bottom) },
+      return { rail: { cls: rail.className, x: Math.round(rr.left), y: Math.round(rr.top), w: Math.round(rr.width), h: Math.round(rr.height), right: Math.round(rr.right), bottom: Math.round(rr.bottom) },
         btns, sideBottom: Math.round(st.bottom), vpRight: Math.round(vp.right), vpTop: Math.round(vp.top), vpBottom: Math.round(vp.bottom),
         guideTop: gpOn ? Math.round(gr.top) : null, guideRight: gpOn ? Math.round(gr.right) : null };
     }""")
     print('[S6 rail]', json.dumps({'rail': m['rail'], 'sideBottom': m['sideBottom'], 'guideTop': m['guideTop'], 'btns': [(bt['f'], bt['w'], bt['h'], bt['cls'], bt['sub']) for bt in m['btns']]}, ensure_ascii=False)[:600])
-    # 레일: 우측 48px 이내 · 터치 44×44 이상 · 5F→1F 순서 · 사이드툴/가이드와 겹침 0
-    assert_true(m['rail']['right'] <= 384 and m['rail']['x'] >= 384 - 48, ('S6: 레일이 우측 48px 밴드 안', m['rail']))
+    # 레일: 우측 6px 여백 · 터치 44×44 이상(컴팩트 c3 은 현재 층 1버튼 44px) · 5F→1F 순서 · 사이드툴/가이드와 겹침 0
+    vis_btns = [b for b in m['btns'] if b['w'] > 0 and b['h'] > 0]
+    assert_true(m['rail']['right'] <= 384 - 6 and m['rail']['x'] >= 384 - 48 - 6, ('S6: 레일 우측 6px 여백·밴드', m['rail']))
     assert_true([b['f'] for b in m['btns']] == [4, 3, 2, 1, 0], ('S6: 레일 순서 5F→1F', [b['f'] for b in m['btns']]))
-    assert_true(all(b['h'] >= 44 and b['w'] >= 44 for b in m['btns']), ('S6: 터치 영역 44×44 이상', m['btns']))
+    if 'c3' in m['rail']['cls']:
+        assert_true(len(vis_btns) == 1 and vis_btns[0]['h'] >= 44 and vis_btns[0]['w'] >= 44 and vis_btns[0]['f'] == 0, ('S6: 컴팩트 레일 현재 층 1버튼 44px', vis_btns))
+    else:
+        assert_true(all(b['h'] >= 44 and b['w'] >= 44 for b in m['btns']), ('S6: 터치 영역 44×44 이상', m['btns']))
     assert_true(m['rail']['y'] >= m['sideBottom'] - 0.5, ('S6: 사이드 툴과 겹침 0px', [m['rail']['y'], m['sideBottom']]))
-    # 가이드 알약이 레일 x-밴드(우측 48px)까지 닿으면 그 위에 있어야 하고, 아니면 뷰포트 안이면 됨
-    if m['guideRight'] is not None and m['guideRight'] > 334:
+    # 가이드 알약이 레일 x-밴드(우측 50px: x≥332)까지 닿으면 그 위에 있어야 하고, 아니면 뷰포트 안이면 됨
+    if m['guideRight'] is not None and m['guideRight'] > 332:
         assert_true(m['rail']['bottom'] <= m['guideTop'] - 0.5, ('S6: 하단 가이드와 겹침 0px', [m['rail']['bottom'], m['guideTop']]))
     else:
         assert_true(m['rail']['bottom'] <= m['vpBottom'] - 0.5, ('S6: 뷰포트 안', [m['rail']['bottom'], m['vpBottom']]))
@@ -704,11 +722,10 @@ def scenario_layout(b, URL, report):
 
     # 해금 UI 체크: 5F 잠김 카드 + 확인 카드(2F) → 스크린샷 1
     pg.evaluate("""() => { const G = __HA.G; G.cash = 20000; const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; }; set('moneyPill','💰 20,000'); set('guestPill', '🏨1/4·👥1명·⏳1팀'); __HA_M61__.hudFix(); }""")
-    click_sel(pg, '[data-m61floor="1"]')
-    pg.wait_for_timeout(350)
+    click_rail_floor(pg, 1, 350)
     card = pg.evaluate("""() => { const el = document.getElementById('m61FloorModal'); const r = el.querySelector('.m61-fm-card').getBoundingClientRect(); return { hidden: el.hidden, mode: el.getAttribute('data-mode'), txt: el.textContent.replace(/\\s+/g,' ').trim(), rect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) } }; }""")
     print('[S6 unlock card]', json.dumps(card, ensure_ascii=False)[:400])
-    assert_true(card['hidden'] is False and card['mode'] == 'confirm' and '3,000원' in card['txt'] and '도전 비용' in card['txt'], ('S6: 2F 해금 확인 카드', card))
+    assert_true(card['hidden'] is False and card['mode'] == 'confirm' and '3,000원' in card['txt'] and '2층 여는 비용' in card['txt'], ('S6: 2F 해금 확인 카드', card))
     assert_true(card['rect']['x'] >= 0 and card['rect']['x'] + card['rect']['w'] <= 384, ('S6: 카드 384px 안', card['rect']))
     pg.screenshot(path=str(SHOTS / '_m61_unlock_card.png'))
     click_sel(pg, '[data-m61cancel]')
@@ -716,7 +733,7 @@ def scenario_layout(b, URL, report):
 
     # 스크린샷 1 몽타주: 레일+해금 카드 · HUD 0잘림 · 해금 축하 카드
     # 축하 카드 컷을 위해 2F 해금
-    click_sel(pg, '[data-m61floor="1"]'); pg.wait_for_timeout(300)
+    click_rail_floor(pg, 1, 300)
     click_sel(pg, '.m61-fm-ok'); pg.wait_for_timeout(350)
     pg.screenshot(path=str(SHOTS / '_m61_unlock_cele.png'))
     cel = pg.evaluate("""() => { const el = document.getElementById('m61FloorModal'); return { mode: el.getAttribute('data-mode'), txt: el.textContent.replace(/\\s+/g,' ').trim() }; }""")

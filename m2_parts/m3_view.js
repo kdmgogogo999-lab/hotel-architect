@@ -1198,7 +1198,9 @@
         lastGauges.push({ kind: 'staff', id: st.id, role: st.role, state: st.state, job: o.sg.job, frac: Math.round(o.sg.frac * 100), color: o.sg.color, icon: o.sg.icon });
       }
       // M3.1 — empty-lot onboarding: soft pulse highlight over the recommended first lobby spot (Muse #311-1)
+      // M6.1.1 — 빈 2F~5F 에서는 '여기에 로비 자리를 그려요' 대신 상층 안내('N층 객실/복도를 지어 보세요')
       if (!G.zones.length && !G.instances.length) {
+        const _m611f = (typeof window !== 'undefined' && window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready()) ? (__HA_M61__.active() | 0) : 0;
         const px1 = clamp(G.entry.x - 1, 0, Math.max(0, G.cols - 4));
         const py2 = Math.max(0, G.rows - 2), py1 = Math.max(0, py2 - 1);
         const pw = Math.min(4, G.cols - px1), ph = py2 - py1 + 1;
@@ -1206,7 +1208,8 @@
         diamond(px1, py1, pw, ph, 0.04, 'rgba(255,214,110,' + (0.14 + 0.12 * pl).toFixed(3) + ')', 'rgba(232,164,34,' + (0.62 + 0.32 * pl).toFixed(3) + ')', 2 + pl * 1.6);
         diamond(px1 + 0.12, py1 + 0.12, pw - 0.24, ph - 0.24, 0.05, null, 'rgba(255,255,255,' + (0.35 + 0.35 * pl).toFixed(3) + ')', 1.2);
         const cp = project(px1 + pw / 2, 0.35, py1 + ph / 2);
-        const hintTxt = '🟩 여기에 로비 자리를 그려요';
+        const hintTxt = _m611f > 0 ? ('🛏️ ' + (_m611f + 1) + '층 객실/복도를 지어 보세요') : '🟩 여기에 로비 자리를 그려요';
+        try { window.__HA_M611_HINT__ = { floor: _m611f, text: hintTxt, at: Date.now() }; } catch (eHint611) {}
         const hw = measureW(hintTxt, 10, 14);
         const hp = placeLabel(hintTxt, cp.x, cp.y - 30, hw, { size: 10 });
         pill(hintTxt, hp.x, hp.y, { bg: 'rgba(255,248,224,0.95)', border: '#e2a93a', fg: '#6a4a12', size: 10 });
@@ -1288,7 +1291,7 @@
             lastRoomBadges.push({ zone: z.id, status: z.m34Status, text: txt, icon: !m50lblOn, x: Math.round(bp.x), y: Math.round(bp.y) });
           }
         }
-        if (z.status !== 'valid') {
+        if (z.status !== 'valid' && z.m34Status !== 'CLEANING') {
           if (m50lblOn && lp) {
             const txt = '⚠ ' + z.reasonCodes.map(function (r) {
               try { if (typeof window !== 'undefined' && window.__HA_M601__ && window.__HA_M601__.reasonLabel) { const mr = window.__HA_M601__.reasonLabel(z, r); if (mr) return mr; } } catch (eRL601) {}
@@ -1998,7 +2001,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.1.0', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.1.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

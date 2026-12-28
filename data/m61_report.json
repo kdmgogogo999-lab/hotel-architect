@@ -1,5 +1,5 @@
 {
- "build": "M6.1.0",
+ "build": "M6.1.1",
  "title": "M6.1 1~5층 다층 호텔 + Round 4 P1 QA",
  "static": {
   "build_tag": true,
@@ -232,7 +232,7 @@
    }
   ],
   "build": {
-   "steps": 117,
+   "steps": 116,
    "builderFloors": [
     "0",
     "1",
@@ -242,49 +242,49 @@
    ],
    "states": [
     {
-     "uid": "i_12",
+     "uid": "i_13",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_15",
+     "uid": "i_16",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_18",
+     "uid": "i_19",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_27",
+     "uid": "i_28",
      "item": "COM01",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_21",
+     "uid": "i_22",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_30",
+     "uid": "i_31",
      "item": "COM01",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_24",
+     "uid": "i_25",
      "item": "COM02",
      "fid": 0,
      "st": "ready"
     },
     {
-     "uid": "i_33",
+     "uid": "i_34",
      "item": "COM01",
      "fid": 0,
      "st": "ready"
@@ -342,10 +342,10 @@
     "switches": 19,
     "stairRides": 10,
     "elevRides": 10,
-    "elevTrips": 0,
+    "elevTrips": 13,
     "swapsUndone": 0,
     "autoCleanAll": 0,
-    "openingFrozen": 128,
+    "openingFrozen": 134,
     "undoCalls": 0,
     "crossPaths": 41,
     "premiumCharged": 0,
@@ -355,10 +355,15 @@
      "rate": 168,
      "bonus": 0.12,
      "extra": 18,
-     "at": 67.6499999999983
+     "at": 68.39999999999826
     },
-    "lastNewAt": 1798446488169,
-    "railClicks": 5
+    "lastNewAt": 1798452769963,
+    "railClicks": 5,
+    "lastElevTrip": {
+     "from": 3,
+     "to": 4,
+     "at": 137.19999999999695
+    }
    }
   },
   "premium": {
@@ -423,7 +428,7 @@
      "inRoom@4",
      "toRoom@1"
     ],
-    "cash": 168639.29,
+    "cash": 168637.3,
     "rev": 336
    }
   },
@@ -470,7 +475,7 @@
   },
   "reload": {
    "ready": true,
-   "cash": 168437,
+   "cash": 168435,
    "day": 2,
    "active": 0,
    "room5": {
@@ -494,11 +499,12 @@
  "S6_layout": {
   "rail": {
    "rail": {
-    "x": 336,
+    "cls": "m61-rail",
+    "x": 332,
     "y": 404,
     "w": 46,
     "h": 236,
-    "right": 382,
+    "right": 378,
     "bottom": 640
    },
    "btns": [
@@ -507,11 +513,11 @@
      "cls": "m61-rail-btn locked",
      "txt": "5F🔒12천",
      "title": "🔒 5층 — 해금 12,000원",
-     "x": 336,
+     "x": 332,
      "y": 404,
      "w": 46,
      "h": 44,
-     "right": 382,
+     "right": 378,
      "sub": "🔒12천"
     },
     {
@@ -519,11 +525,11 @@
      "cls": "m61-rail-btn locked",
      "txt": "4F🔒8천",
      "title": "🔒 4층 — 해금 8,000원",
-     "x": 336,
+     "x": 332,
      "y": 452,
      "w": 46,
      "h": 44,
-     "right": 382,
+     "right": 378,
      "sub": "🔒8천"
     },
     {
@@ -531,11 +537,11 @@
      "cls": "m61-rail-btn locked",
      "txt": "3F🔒5천",
      "title": "🔒 3층 — 해금 5,000원",
-     "x": 336,
+     "x": 332,
      "y": 500,
      "w": 46,
      "h": 44,
-     "right": 382,
+     "right": 378,
      "sub": "🔒5천"
     },
     {
@@ -543,11 +549,11 @@
      "cls": "m61-rail-btn locked next",
      "txt": "2F🔒3천",
      "title": "🔒 2층 — 해금 3,000원",
-     "x": 336,
+     "x": 332,
      "y": 548,
      "w": 46,
      "h": 44,
-     "right": 382,
+     "right": 378,
      "sub": "🔒3천"
     },
     {
@@ -555,11 +561,11 @@
      "cls": "m61-rail-btn on",
      "txt": "1F보는 중",
      "title": "1F로 이동",
-     "x": 336,
+     "x": 332,
      "y": 596,
      "w": 46,
      "h": 44,
-     "right": 382,
+     "right": 378,
      "sub": "보는 중"
     }
    ],

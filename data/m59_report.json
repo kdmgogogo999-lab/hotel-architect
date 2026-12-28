@@ -51,7 +51,7 @@
       "sawWaitWithIn": true,
       "texts": [
         "🏨0/1·⏳1팀",
-        "🏨1/1·👥1명·⏳3팀"
+        "🏨0/1·⏳4팀"
       ]
     },
     "eatcheck": {
@@ -96,7 +96,7 @@
       "state": "watch",
       "stepKey": "corridor",
       "n": 3,
-      "guestId": "c53_d1527d2018e31981_m53_3",
+      "guestId": "c53_7bdb9f6cba9ce1f1_m53_3",
       "guestFound": true,
       "guestConverted": false,
       "guestState": "enter",
@@ -121,7 +121,7 @@
     },
     "cash": 5000,
     "lastCancel": {
-      "at": 1798446623836,
+      "at": 1798452952085,
       "reason": "undo",
       "stepKey": "corridor",
       "n": 3
@@ -152,7 +152,7 @@
       "carrying": true,
       "domeOpen": 0,
       "x": 221,
-      "y": 311,
+      "y": 309,
       "ppu": 104,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -349,7 +349,7 @@
       "c1": 4933.95,
       "c2": 4933.95,
       "dupCloses": 9,
-      "txn": "6da92a6e-ed2a-0818:8:DAY_CLOSE"
+      "txn": "0df9cbaa-5d82-1368:8:DAY_CLOSE"
     },
     "winter": {
       "season": "winter",
@@ -424,7 +424,7 @@
         "after": 800,
         "need": 100,
         "day": 8,
-        "at": 1798446656358
+        "at": 1798452985097
       }
     },
     "opsCard": {
@@ -443,7 +443,7 @@
     },
     "grid": "/workspace/hotel-architect-project/screenshots/m59_four_seasons_grid.png",
     "pair": "/workspace/hotel-architect-project/screenshots/m59_seasons_spring_winter.png",
-    "mean_abs_diff_spring_winter": 31.83,
+    "mean_abs_diff_spring_winter": 31.64,
     "renderDebug": {
       "poolSize": 48,
       "cap": 48,

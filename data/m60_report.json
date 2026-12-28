@@ -26,14 +26,14 @@
   "A1_kong3d": {
     "kong": {
       "id": "s_11",
-      "dir": 4,
+      "dir": 2,
       "view": "3d-atlas",
       "source": "3d-atlas",
-      "frameKey": "kong:4",
+      "frameKey": "kong:2",
       "carrying": true,
       "domeOpen": 0,
       "x": 162,
-      "y": 321,
+      "y": 317,
       "ppu": 140,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -57,7 +57,7 @@
       "kong:0",
       "kong:6"
     ],
-    "anchor_err_max": 0.8167971719424827,
+    "anchor_err_max": 0.8222130242643289,
     "float_avoid": {
       "tile": {
         "tx": 17,
@@ -65,9 +65,9 @@
       },
       "pushedUp": 1,
       "rect": {
-        "x0": 106,
+        "x0": 133,
         "y0": 120,
-        "x1": 253,
+        "x1": 280,
         "y1": 142
       },
       "floats": [
@@ -82,10 +82,10 @@
         }
       ],
       "baseRect": {
-        "x0": 106,
-        "y0": 165,
-        "x1": 253,
-        "y1": 187
+        "x0": 133,
+        "y0": 166,
+        "x1": 280,
+        "y1": 188
       }
     },
     "shot": "/workspace/hotel-architect-project/screenshots/m60_kongi_3d.png"
@@ -455,10 +455,10 @@
     "overlay": {
       "o1": {
         "frames": 140,
-        "heartsDrawn": 28,
+        "heartsDrawn": 30,
         "zzDrawn": 210,
         "waveDrawn": 0,
-        "lastHeartAt": 16.000000000000092,
+        "lastHeartAt": 16.250000000000096,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -470,10 +470,10 @@
       },
       "o2": {
         "frames": 156,
-        "heartsDrawn": 28,
+        "heartsDrawn": 30,
         "zzDrawn": 234,
         "waveDrawn": 0,
-        "lastHeartAt": 16.000000000000092,
+        "lastHeartAt": 16.250000000000096,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -484,7 +484,7 @@
         }
       },
       "lb1": {
-        "t": 7.789099999999627,
+        "t": 7.995100000000093,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -494,7 +494,7 @@
         "shared": false
       },
       "lb2": {
-        "t": 8.392299999999814,
+        "t": 8.623700000000186,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -572,7 +572,7 @@
         "powerBase": 2,
         "powerTarget": 2.7,
         "mult": 1,
-        "tick": 680,
+        "tick": 683,
         "day": 10,
         "season": "summer"
       },
@@ -580,7 +580,7 @@
         "powerBase": 2.5,
         "powerTarget": 3.4,
         "mult": 1.25,
-        "tick": 819,
+        "tick": 822,
         "day": 10,
         "season": "summer"
       }

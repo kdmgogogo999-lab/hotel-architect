@@ -80,9 +80,10 @@
         M61.instAll.set(inst.uid, inst);
         if (inst.itemId === 'COM01' || inst.itemId === 'COM02') {
           var acc = neighborCells(cs);
-          /* 건설 중(비계) 계단·엘리베이터도 수직 연결로 인정 — 인부가 올라가 시공할 수 있어야 하므로 (고장만 차단) */
+          /* 건설 중(비계) 계단·엘리베이터도 수직 연결로 인정 — 인부가 올라가 시공할 수 있어야 하므로 (고장만 차단)
+           * M6.1.1 — ready: 완공(ready) 전에는 고객 경로·탑승 금지(시공 인력만 임시 허용) */
           M61.transits[f].push({ kind: inst.itemId === 'COM01' ? 'elevator' : 'stairs', inst: inst, uid: inst.uid,
-            access: acc, ok: inst.state !== 'broken' });
+            access: acc, ok: inst.state !== 'broken', ready: inst.state === 'ready' });
         }
       }
     }
@@ -219,7 +220,7 @@
       /* 수직 이동: 이 칸이 계단/엘리베이터 접근칸이면 위·아래 층의 접근칸으로 */
       var trs = M61.transits[f];
       for (var ti = 0; ti < trs.length; ti++) {
-        var tr = trs[ti]; if (!tr.ok) continue;
+        var tr = trs[ti]; if (!m61CanUseTransit(tr, actor)) continue;
         var isAcc = false;
         for (var ai = 0; ai < tr.access.length; ai++) if (tr.access[ai][0] === cx && tr.access[ai][1] === cy) { isAcc = true; break; }
         if (!isAcc) continue;
@@ -229,7 +230,7 @@
           if (!M61.floors[f2] || !M61.floors[f2].unlocked) continue;
           var trs2 = M61.transits[f2];
           for (var tj = 0; tj < trs2.length; tj++) {
-            var tr2 = trs2[tj]; if (!tr2.ok) continue;
+            var tr2 = trs2[tj]; if (!m61CanUseTransit(tr2, actor)) continue;
             for (var aj = 0; aj < tr2.access.length; aj++) {
               var ax = tr2.access[aj][0], ay = tr2.access[aj][1];
               if (!m61CanWalk(f2, ax, ay, actor) && !(f2 === toF && ax === tx && ay === ty)) continue;
@@ -372,7 +373,7 @@
       }
       var trs = M61.transits[f];
       for (var ti = 0; ti < trs.length; ti++) {
-        var tr = trs[ti]; if (!tr.ok) continue;
+        var tr = trs[ti]; if (!m61CanUseTransit(tr, actor)) continue;
         var isAcc = false;
         for (var ai = 0; ai < tr.access.length; ai++) if (tr.access[ai][0] === cx && tr.access[ai][1] === cy) { isAcc = true; break; }
         if (!isAcc) continue;
@@ -381,7 +382,7 @@
           if (!M61.floors[f2] || !M61.floors[f2].unlocked) continue;
           var trs2 = M61.transits[f2];
           for (var tj = 0; tj < trs2.length; tj++) {
-            var tr2 = trs2[tj]; if (!tr2.ok) continue;
+            var tr2 = trs2[tj]; if (!m61CanUseTransit(tr2, actor)) continue;
             for (var aj = 0; aj < tr2.access.length; aj++) {
               var ax = tr2.access[aj][0], ay = tr2.access[aj][1];
               if (!m61CanWalk(f2, ax, ay, actor)) continue;
@@ -446,7 +447,18 @@
   function m61FloorHasTransit(f) {
     if (f === 0) return true;
     var trs = M61.transits[f] || [];
-    for (var i = 0; i < trs.length; i++) if (trs[i].ok) return true;
+    for (var i = 0; i < trs.length; i++) if (trs[i].ok && trs[i].ready) return true;
+    return false;
+  }
+  /* M6.1.1 — 수직 이동 사용 자격: 완공 전에는 시공·직원만 임시 허용, 고객·검증(null)은 완공 후에만 */
+  function m61CanUseTransit(tr, actor) {
+    if (!tr || !tr.ok) return false;
+    if (tr.ready) return true;
+    return !!(actor && !actor.isGuest && (actor.role || actor.isStaff || actor.m611Staff));
+  }
+  function m61ElevReadyAt(f) {
+    var trs = M61.transits[f | 0] || [];
+    for (var i = 0; i < trs.length; i++) if (trs[i].kind === 'elevator' && trs[i].ok && trs[i].ready) return true;
     return false;
   }
 
@@ -606,8 +618,13 @@
           zones.push(z);
         }
       }
-      zones.sort(function (a, b) { return serviceChance(g, b) - serviceChance(g, a); });
-      var actor = { isGuest: true, zoneId: g.zoneId || null };
+      /* M6.1.1 — 위층 식당·바가 있으면 같은 층 우선 */
+      zones.sort(function (a, b) {
+        var af = ((a.floorId | 0) === gf) ? 0 : 1, bf = ((b.floorId | 0) === gf) ? 0 : 1;
+        if (af !== bf) return af - bf;
+        return serviceChance(g, b) - serviceChance(g, a);
+      });
+      var actor = { isGuest: true, zoneId: g.zoneId || null, floor: gf };
       for (var zj = 0; zj < zones.length; zj++) {
         var zc = zones[zj];
         if (rng() > serviceChance(g, zc)) continue;
@@ -695,6 +712,10 @@
       E.timer -= dt;
       if (E.timer <= 0) {
         E.floor = E.target; E.state = 'door'; E.doorT = 1.0; E.boardedThisDoor = false;
+        /* M6.1.1 — 실제 도착(운행 완료) 1회당 trips/elevTrips 정확히 +1 (중복 카운트 0) */
+        E.trips = (E.trips || 0) + 1;
+        M61.stats.elevTrips = (M61.stats.elevTrips || 0) + 1;
+        M61.stats.lastElevTrip = { from: E.lastFrom != null ? E.lastFrom : null, to: E.floor, at: m61Now() };
         m61ElevDing(E.floor, 'arrive');
         m61ElevUnload();
       }
@@ -741,6 +762,7 @@
   }
   function m61ElevGo(target) {
     var E = M61.elev;
+    E.lastFrom = E.floor | 0;
     E.target = target | 0; E.state = 'moving';
     E.timer = 0.8 * Math.abs(E.target - E.floor);
     E.display = { text: (E.target > E.floor ? '▲' : '▼') + (E.target + 1) + 'F', floor: E.target, kind: 'move', at: m61Now(), until: m61Now() + 2.0 };
@@ -771,6 +793,8 @@
       var e = m61EntityById(id);
       if (!e || !e.m61Elev || e.m61Elev.state !== 'waiting') { E.wait.splice(wi, 1); continue; }
       if ((e.floor | 0) !== E.floor) { wi++; continue; }
+      /* M6.1.1 — 미완공 엘리베이터는 고객 탑승 금지(시공·직원만) */
+      if (e.isGuest && !m61ElevReadyAt(E.floor)) { wi++; continue; }
       e.m61Elev.state = 'riding';
       E.riders.push(id);
       E.wait.splice(wi, 1);
@@ -810,10 +834,11 @@
         var r = __m61PrevJobApproach.apply(this, arguments);
         if (r) return r;
         /* 내부(요리사/픽업) 실패 시 일반 경로 폴백 */
-        var r2 = m61FindPathToInst(sf, staff.x, staff.y, inst, null);
+        var r2 = m61FindPathToInst(sf, staff.x, staff.y, inst, staff || null);
         return r2 || null;
       }
-      var res = m61FindPathToInst(sf, staff.x, staff.y, inst, null);
+      /* M6.1.1 — 시공·직원은 미완공 계단·엘리베이터도 임시 이용 가능하도록 staff 를 actor 로 전달 */
+      var res = m61FindPathToInst(sf, staff.x, staff.y, inst, staff || null);
       return res || null;
     } catch (e) { return null; }
   };
@@ -841,7 +866,7 @@
         if (!inst) { j.state = 'done'; continue; }
         var workers = G.staff.filter(function (s) { return s.role === j.requiredRole && !s.jobId; });
         var ok = false;
-        var probe = workers.length ? workers[0] : { x: G.entry.x, y: G.entry.y, floor: 0 };
+        var probe = workers.length ? workers[0] : { x: G.entry.x, y: G.entry.y, floor: 0, isStaff: true };
         if (jobApproach(j, probe)) ok = true;
         else {
           var reach = computeReach(null);
@@ -1173,7 +1198,7 @@
         '<div class="m61-fm-ribbon">🏢 ' + (f + 1) + '층 공사 현장</div>' +
         '<div class="m61-fm-ava">' + (m61Win && window.__HA_M49__ && window.__HA_M49__.portraitSvg ? (function(){ try { return window.__HA_M49__.portraitSvg('welcome'); } catch(e){ return '🏗️'; } })() : '🏗️') + '</div>' +
         '<div class="m61-fm-say">여기는 아직 공사 중이에요. <b>' + m61Num(cost) + '원</b> 모으면 문을 열 수 있어요!</div>' +
-        '<div class="m61-fm-cost">도전 비용 <b>' + m61Num(cost) + '원</b> · 보유 ' + m61Num(G.cash) + '원</div>' +
+        '<div class="m61-fm-cost">' + (f + 1) + '층 여는 비용 <b>' + m61Num(cost) + '원</b> · 보유 ' + m61Num(G.cash) + '원</div>' +
         '<div class="m61-fm-acts"><button type="button" class="m61-fm-ok" data-m61confirm="' + f + '">🔓 문 열기 (' + m61Num(cost) + '원)</button>' +
         '<button type="button" class="m61-fm-no" data-m61cancel="1">취소</button></div></div>';
     } else {
@@ -1183,7 +1208,7 @@
         '<div class="m61-fm-ribbon">🏢 ' + (f + 1) + '층 공사 현장</div>' +
         '<div class="m61-fm-ava">🏗️</div>' +
         '<div class="m61-fm-say">' + m61Esc(msg) + '</div>' +
-        '<div class="m61-fm-cost">해금 비용 <b>' + m61Num(cost) + '원</b> · 보유 ' + m61Num(G.cash) + '원' + (afford ? '' : (' · 부족 ' + m61Num(cost - G.cash) + '원')) + '</div>' +
+        '<div class="m61-fm-cost">' + (f + 1) + '층 여는 비용 <b>' + m61Num(cost) + '원</b> · 보유 ' + m61Num(G.cash) + '원' + (afford ? '' : (' · 부족 ' + m61Num(cost - G.cash) + '원')) + '</div>' +
         '<div class="m61-fm-acts"><button type="button" class="m61-fm-no" data-m61cancel="1">닫기</button></div></div>';
     }
     el.innerHTML = html;
@@ -1206,7 +1231,7 @@
       '<div class="m61-fm-ribbon">🎉 ' + (f + 1) + '층 해금!</div>' +
       '<div class="m61-fm-ava">🎊</div>' +
       '<div class="m61-fm-say">' + m61Esc(M61.unlockLines[f]) + '</div>' + extra +
-      '<div class="m61-fm-cost small">해금 비용 ' + m61Num(res && res.cost || m61UnlockCost(f)) + '원 · 보유 ' + m61Num(G.cash) + '원</div>' +
+      '<div class="m61-fm-cost small">' + (f + 1) + '층 연 비용 ' + m61Num(res && res.cost || m61UnlockCost(f)) + '원 · 보유 ' + m61Num(G.cash) + '원</div>' +
       '<div class="m61-fm-acts"><button type="button" class="m61-fm-ok" data-m61go="' + f + '">' + m61Esc(M61.unlockBtns[f]) + '</button></div></div>';
     el.innerHTML = html;
     el.setAttribute('data-floor', f); el.setAttribute('data-mode', 'celebrate');
@@ -1294,21 +1319,19 @@
         var cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity || '1') < 0.05) return;
         var r = el.getBoundingClientRect(); if (r.height < 1 || r.width < 1) return;
-        if (r.right < vr.left + 334) return;   /* 레일 x-band(우측 48px: x≥336)를 침범하지 않으면 무시 */
+        if (r.right < vr.left + 332) return;   /* 레일 x-band(우측 50px: x≥332, 우측 끝 6px 여백)를 침범하지 않으면 무시 */
         bottomLimit = Math.min(bottomLimit, Math.round(r.top - vr.top - 4));
       } catch (e0) {}
     });
     var avail = bottomLimit - topBase;
-    var classes = ['c1', 'c2', 'c3'];
+    /* M6.1.1 — 버튼 44px 최소 유지: 풀(5버튼 44px) → 안 들어가면 현재 층 1버튼(c3 · 탭 시 층 목록) → 그래도 없으면 숨김 */
     rail.classList.remove('c1', 'c2', 'c3', 'm61-rail-hide');
     var h = rail.offsetHeight || 236;
-    var need = h > avail;
-    for (var i = 0; need && i < classes.length; i++) {
-      rail.classList.add(classes[i]);
-      h = rail.offsetHeight || 0;
-      need = h > avail;
+    if (h > avail) {
+      rail.classList.add('c3');
+      h = rail.offsetHeight || 44;
+      if (h > avail) { rail.classList.add('m61-rail-hide'); return; }
     }
-    if (need) { rail.classList.add('m61-rail-hide'); return; }
     var topPx = topBase;
     if (topPx + h > bottomLimit) topPx = Math.max(2, bottomLimit - h);
     if (rail.style.top !== topPx + 'px') rail.style.top = topPx + 'px';
@@ -1609,7 +1632,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.1.0',
+        build: 'M6.1.1',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },
@@ -1639,7 +1662,14 @@
             confirmBtn: el.querySelector('[data-m61confirm]') ? true : false, goBtn: el.querySelector('[data-m61go]') ? true : false };
         },
         path: m61PathInfo,
-        elevator: function () { var E = M61.elev; return { floor: E.floor, state: E.state, target: E.target, cap: 4, riders: E.riders.slice(), wait: E.wait.slice(), trips: E.trips, maxRiders: E.maxRiders, display: E.display ? JSON.parse(JSON.stringify(E.display)) : null, lastDing: E.lastDing ? JSON.parse(JSON.stringify(E.lastDing)) : null }; },
+        useFloor: m61UseFloor,
+        findPathToInst: m61FindPathToInst,
+        canWalkAt: m61CanWalk,
+        walkableNearAt: m61WalkableNearF,
+        floorOfInst: function (inst) { return (inst && typeof inst.floorId === 'number') ? (inst.floorId | 0) : 0; },
+        elevatorReadyAt: m61ElevReadyAt,
+        allInstances: function () { var o = []; for (var f = 0; f < 5; f++) { var fl = M61.floors[f]; if (!fl) continue; for (var i = 0; i < fl.instances.length; i++) o.push(fl.instances[i]); } return o; },
+        elevator: function () { var E = M61.elev; return { floor: E.floor, state: E.state, target: E.target, cap: 4, riders: E.riders.slice(), wait: E.wait.slice(), trips: E.trips, elevTrips: M61.stats.elevTrips || 0, lastTrip: M61.stats.lastElevTrip || null, maxRiders: E.maxRiders, display: E.display ? JSON.parse(JSON.stringify(E.display)) : null, lastDing: E.lastDing ? JSON.parse(JSON.stringify(E.lastDing)) : null }; },
         elevBadge: function () { var b = m61Dom ? document.getElementById('m61ElevBadge') : null; return b ? { hidden: !!b.hidden, text: b.textContent } : null; },
         lastSwapUndo: function () { return M61.lastSwapUndo ? { zoneId: M61.lastSwapUndo.zoneId, oldItemId: M61.lastSwapUndo.old.itemId, oldPaidCost: M61.lastSwapUndo.old.paidCost, kind: M61.lastSwapUndo.kind } : null; },
         undoSwap: m61UndoSwap,

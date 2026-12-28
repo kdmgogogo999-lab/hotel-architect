@@ -23,12 +23,21 @@
     try { var i = (typeof instByUid === 'function') ? instByUid(uid) : null; if (i) return i; for (var k = 0; k < G.instances.length; k++) if (G.instances[k] && G.instances[k].uid === uid) return G.instances[k]; } catch (e) {}
     return null;
   }
+  function m602AllInstances() {
+    try { if (typeof window !== 'undefined' && window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready() && typeof __HA_M61__.allInstances === 'function') return __HA_M61__.allInstances(); } catch (e0) {}
+    try { return (typeof G !== 'undefined' && G && G.instances) ? G.instances : []; } catch (e1) {}
+    return [];
+  }
   function m602ZoneBeds(z) {
     var out = [];
     try {
       if (!z || typeof G === 'undefined' || !G) return out;
-      for (var i = 0; i < G.instances.length; i++) {
-        var it = G.instances[i]; if (!it) continue;
+      /* M6.1.1 — 전 층 인스턴스 + floorId 일치 (ctx 층과 무관하게 정확) */
+      var zf = (typeof z.floorId === 'number') ? (z.floorId | 0) : 0;
+      var list = m602AllInstances();
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i]; if (!it) continue;
+        if (typeof it.floorId === 'number' && (it.floorId | 0) !== zf) continue;
         if (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2) continue;
         var d = (typeof ITEM_BY_ID !== 'undefined') ? ITEM_BY_ID[it.itemId] : null;
         if (!d || !d.zoneTags || d.zoneTags.indexOf('bed') === -1) continue;
@@ -41,11 +50,12 @@
     var out = [];
     try {
       if (!z || typeof G === 'undefined' || !G || !G.jobs) return out;
+      var zf = (typeof z.floorId === 'number') ? (z.floorId | 0) : 0;
       for (var i = 0; i < G.jobs.length; i++) {
         var j = G.jobs[i]; if (!j || j.kind !== 'clean' || j.state === 'done') continue;
         if (j.zoneId === z.id) { out.push(j); continue; }
         var it = m602InstById(j.targetUid);
-        if (it && it.x >= z.x1 && it.x <= z.x2 && it.y >= z.y1 && it.y <= z.y2) out.push(j);
+        if (it && (typeof it.floorId !== 'number' || (it.floorId | 0) === zf) && it.x >= z.x1 && it.x <= z.x2 && it.y >= z.y1 && it.y <= z.y2) out.push(j);
       }
     } catch (e) {}
     return out;
@@ -157,10 +167,10 @@
         if (typeof G !== 'undefined' && G && G.zones) {
           for (var i = 0; i < G.zones.length; i++) {
             var z = G.zones[i]; if (!z || z.type !== 'room') continue;
-            if (z.status === 'valid') { if (z.m602SoftCleaning) z.m602SoftCleaning = false; continue; }
+            if (z.status === 'valid') continue;
             var rcs = z.reasonCodes || [];
             if (!rcs.length || !rcs.every(function (rc) { return rc === 'missing_furniture'; })) continue;
-            if (z.m602SoftCleaning) continue;
+            /* M6.1.1 — 이전 호출의 soft 플래그로 건너뛰면 다음 refreshZones 마다 invalid 로 깜빡임 → 매번 재판정 */
             var beds = m602ZoneBeds(z);
             var hasDirty = false, hasUsable = false, broken = 0;
             for (var b = 0; b < beds.length; b++) {
@@ -300,8 +310,11 @@
   function m602SyncRoomStatuses() {
     try {
       if (typeof G === 'undefined' || !G || !G.zones) return;
-      for (var i = 0; i < G.zones.length; i++) {
-        var z = G.zones[i]; if (!z || z.type !== 'room') continue;
+      /* M6.1.1 — 전 층 객실 상태 동기화(현재 층만이 아니라 모든 층) */
+      var zlist = G.zones;
+      try { if (window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready() && __HA_M61__.__M && __HA_M61__.__M.zoneAll && __HA_M61__.__M.zoneAll.forEach) { zlist = []; __HA_M61__.__M.zoneAll.forEach(function (zz) { if (zz.type === 'room') zlist.push(zz); }); } } catch (eZ0) {}
+      for (var i = 0; i < zlist.length; i++) {
+        var z = zlist[i]; if (!z || z.type !== 'room') continue;
         var st = m602RoomStatus(z);
         if (st.beds === 0) z.m34Status = '';
         else if (st.status === 'broken') z.m34Status = 'REPAIRING';
@@ -618,7 +631,7 @@
   try {
     if (m602Win) {
       window.__HA_M602__ = {
-        build: 'M6.1.0',
+        build: 'M6.1.1',
         cleanThreshold: 70,
         stats: function () { return JSON.parse(JSON.stringify(M602.stats)); },
         roomStatus: m602RoomStatus,
