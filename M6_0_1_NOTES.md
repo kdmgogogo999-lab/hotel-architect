@@ -47,3 +47,10 @@
 - 소스: `m2_parts/m601_polish.js`(신규) · `m3_style_extra.css`(M6.0.1 블록) · `m51_extras.js` · `m3_view.js` · `m59_seasons.js` · `m49_extras.js` · `m3_ui_extra.js` · 부품 build 문자열 · `build_m3.py`(M6.0.1 라벨 + m601 주입) · `tests/m601_polish_qa.py`(신규) · `tests/m60_couples_qa.py`(A4) · 회귀 테스트 build 허용 갱신 · `m42_overlap_audit.py`(playwright 경로 보강)
 - Release ZIP: `hotel-architect-m601-runnable.zip` — **3,508,776 bytes = 3.35 MiB = 3.51 MB** (sha256 `dbbc474458192bde6e3e1d0e10c0ea755dc1032859b870a377abafc6855e9d01`), 구성 `index.html`(1,911,707B) + 아틀라스 7장(`m3_atlas_0..5`, `m3_atlas_shadow`) + **`m60_kong_atlas.webp`**(별도 파일 1장, `M3_META.atlases[7]` 로 인라인 메타에 병합) + `hotel_lobby_bgm_loop.mp3`. (이전 v6.0.0: 3,480,104B = 3.32 MiB = 3.48 MB)
 - 배포/푸시/Release 결과는 아래에 기록.
+- **배포**: `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4Ierbz…6Y_CoQ` → `code: updated`(index + 9 files, 126 saved values kept). `mini-app pull` md5 `d202c878e33510574decb56040fc1c63` = 로컬 `index.html`(1,911,707B) 바이트 동일.
+- **상태 보존**: 배포 직전 `mini-app state get` → `backup/m601_state_predeploy_fulldump.json`(126키), 배포 후 `backup/m601_state_after_fulldump.json`(126키). 큰 값 13개(맵 1 + 슬롯 12)는 `saved_to` tool-results 텍스트로 생략돼 있어 본문까지 해석해 비교 → **126/126 키 내용 동일**(resolved md5 `81926f266da4e3bad365fc079341db80`, `backup/m601_state_compare.json` identical true).
+- **GitHub `origin main`**: `a68d51b` feat M6.0.1(68파일 +10625/−6507) + docs 커밋. `backup/`·저장값·zip·개인정보 제외(staged grep 0건).
+- **Release `v6.0.1`**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.0.1 — `hotel-architect-m601-runnable.zip` (3,508,776 bytes = 3.35 MiB = 3.51 MB · sha256 `dbbc474458192bde6e3e1d0e10c0ea755dc1032859b870a377abafc6855e9d01` · release id 500419930, asset id 956544086), 다운로드 **HTTP 200**·sha256 일치·개인정보/저장값 grep 0건(코드 내 키 접두사 `ha_v4_slot_` 만 존재).
+
+## 참고 (작업 범위 밖, 손대지 않음)
+- 커밋하지 않은 항목: 이전 실행 zip 3개(`m590`·`m600`·`m601`), `screenshots/_m54_*.png`·`screenshots/settalk_402_corridor.webp`, 수정된 `data/expert_90_rubric.md`·`data/gpt_hourly_reviews.md`(메인 에이전트 편집분).
