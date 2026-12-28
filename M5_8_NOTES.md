@@ -39,9 +39,15 @@
 - `screenshots/m58_chef_inside_and_kongi.png` — 조리대 뒤 요리사(모자·얼굴 위로 보임) + 은색 트레이·돔 든 콩이 배달(`🐰 뜨끈할 때 배달 중이에요~`) + 깊이 정렬 정상
 
 ## 5) 배포 · 저장값 보존
-- 배포 전 `mini-app state get` 백업: `backup/m58_state_predeploy_fulldump.json` (126키)
-- `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen <pre>` → 저장값 유지 확인
-- `mini-app pull` md5 = 로컬 빌드 md5 · 배포 직후 `state get` 126/126키 바이트 동일
+- 배포 전 `mini-app state get` 백업: `backup/m58_state_predeploy_fulldump.json` (**126키** · 정규화 JSON 1,046,768자 · md5 `c608b560ed80e1f36d23acbea06b8f6e` · seen `v4IerbzxtRaSaJRCLhanBBQEAAAAAAAALlQ`)
+- `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBQDqc_Jmz06Sl5dVoAFrCSU` → **"Updated the page … and 8 files … Its 126 saved values are kept"** · 새 page seen `p4IerbzxtRaSaJRCLhanBBVqgZPRlF01GpLFJopXmfbk`
+- `mini-app pull` md5 `523443a79b76201967aedbc2cbf151c2` = 로컬 빌드 index.html md5 (1,669,921 bytes)
+- 배포 직후 `state get`: 126키 · **126/126키 바이트 동일**(정규화 JSON md5 `c608b560ed80e1f36d23acbea06b8f6e`, diff 0키·소실 0·추가 0) · `backup/m58_state_after_fulldump.json` · `backup/m58_state_compare.json`
+
+## 6) GitHub · Release
+- `origin main` 커밋: **`7301dfe2bc9132ac3c733a7f60a95b13b72a2570`** (M5.8 기능·검증·문서)
+- GitHub Release: **`v5.8.0`** (Latest) — `hotel-architect-m580-runnable.zip` (3,424,434 bytes · sha256 `d123eb02ea54423914a72a25179ea8263876ea09eae869ebd36649649ed1acdb` · 실행용 `index.html` 1,669,921B + 아틀라스 `m3_atlas_{0..5,shadow}.webp` 7장 + `hotel_lobby_bgm_loop.mp3`). 개인정보·저장값·`backup/`·`data/*user_saved_values*.json` 미포함(정적 grep 0건) · 다운로드 HTTP 200 · digest sha256 일치
+- Release URL: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v5.8.0
 
 ## 6) 알려진 한계
 - 요리사 안쪽 상주는 M5.4 프런트 데스크와 같은 원리(가상 슬롯)라 벽 밀착 주방에서는 첫 배정 시 슬롯으로 시각 snapping(논리 이동 없음). 오픈 주방(뒤 칸 보행 가능)은 실제로 걸어가 상주한다.
