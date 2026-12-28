@@ -351,7 +351,7 @@
         },
         "guestId": "g_10",
         "day": 22,
-        "at": 1798457872235
+        "at": 1798461271744
       },
       "lastFee": {
         "base": 300,
@@ -699,7 +699,7 @@
       },
       "m49": {
         "opened": true,
-        "openedAt": 1798457889109,
+        "openedAt": 1798461288591,
         "openedCount": 1,
         "lastResult": "skip",
         "skippedOpen": true

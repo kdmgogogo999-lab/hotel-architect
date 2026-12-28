@@ -3,7 +3,7 @@
 피클 미니앱으로 만든 2.5D 아이소메트릭 호텔 경영 게임입니다.
 사전 렌더링한 3D 스프라이트 아틀라스를 Canvas 2D로 그려 WebGL 없이 동작합니다.
 
-- **현재 빌드: `BUILD=M6.1.2`** (페이지 끝 `data-build-end="M6.1.2"`) — 재결제·리뷰복사 P0 2건 차단(주문 상태 영속화·멱등 가드 / 전 층 완공 판정·1회 보상 마커) + 층간 바 경로 재사용 + 팁 합산·토스트 2줄
+- **현재 빌드: `BUILD=M6.1.3`** (페이지 끝 `data-build-end="M6.1.3"`) — P1 4건 마감(전층 식자재 날짜당 1회 구매 · snapshot/restore m51 id 매칭+깊은 복사 · paidOrderIds/deductedOrderIds 상한 400건 · snap.m51 없는 구 세이브 G.m51 초기화) + 바 실제 결제 QA
 - 미니앱 id: `e087ab6f-3c6d-45a4-9a25-108b85a9c105`
 - 브랜드: `© 2026 DM소프트 · K.D.M`
 
@@ -39,7 +39,15 @@
   - 말풍선 꼬리는 콩이 귀 끝 정점(방향별 실측 앵커), `조리 완료!`는 요리사 머리 중앙을 가리키며, `+3원` 팁 표시와 겹치면 한 칸 위로 밀려 그립니다.
 - **4계절 시스템**: 7게임일마다 봄(🌸)→여름(☀️)→가을(🍁)→겨울(❄️) 자동 전환. 상단 계절 배지 · 잔디/나무/지붕/창문 불빛/입자 연출 · 계절별 수요·팁·전력(냉난방비 차액)·유지비·테마 시설 · 원자 정산(`hotelUUID:gameDay:DAY_CLOSE`) · 운영 탭 「4계절 운영」에서 입자 연출 ON/줄이기/최저/OFF 설정.
 
-- **M6.1.2 재결제·리뷰복사 P0 2건 + 팁합산·바 최적화 (GPT #487 · 뮤즈 #486 · 이번 빌드)**:
+- **M6.1.3 P1 4건 마감 (GPT #490 · 뮤즈 #489 · 이번 빌드)**:
+  - **A. 전층 식자재 일일 자동 구매**: `m51OnNewDay` 가 표시층(`activeFloor`)이 아니라 **호텔 전체 `M61.floors[0..4]`** 에서 완공된 식당을 판정하고, `G.m51.stockBuyDay[day]` 날짜별 1회 마커로 1F/5F 어느 층에서 날짜가 바뀌어도 자동 구매·재고 충원이 **정확히 1회**(중복 차감 0) — 5F에서 날짜가 바뀌어도 누락 0.
+  - **B. `snapshot/restore` m51 매칭 id 기준 + 깊은 복사**: `guest.id`/`job.id` Map 매칭으로 전환하고 `guest.m51`·`job.m51` 을 JSON 깊은 복사 — 배열 순서가 섞인 스냅샷 복원에도 각자의 주문 상태가 정확히 보존되고 참조 공유 0.
+  - **C. 멱등 마커 상한 정리**: `G.m51.paidOrderIds`·`deductedOrderIds` 는 최대 **400건**(오래된 것부터 day→at FIFO 정리, 진행 중 주문의 `orderId` 는 항상 보존). 마킹 시점과 로드 직후 자동 정리.
+  - **D. 구 세이브 초기화**: `snap.m51` 이 없는 구 세이브를 같은 세션에서 불러와도 이전 호텔의 `G.m51`(`paidOrderIds`·`deductedOrderIds`·`rewardedZones`·`stockBuyDay`) 잔존 0 — `m613_fixes.js` outermost 래퍼. 기완공 시설의 `rewardedZones` `baseline:true` 무보상 기준선은 의도된 동작(`M6_1_3_NOTES.md`).
+  - **검증**: `tests/m613_p1_sweep_qa.py` (5F/1F 날짜 전환 식자재 1회 · 섞인 스냅샷 id 복원+참조 0 · 500건→400건 상한+진행 중 주문 보존 · 구 세이브 잔존 0 · 5F→1F 및 같은 층 바 실제 유료 결제·재고·팁 1회 + `cook` 단계 재로드 보존).
+  - **산출물**: `m2_parts/m613_fixes.js` · `tests/m613_p1_sweep_qa.py` · 스크린샷 `m613_stock_5f_and_bar_paid.png` · 노트 `M6_1_3_NOTES.md`. Release ZIP `hotel-architect-m613-runnable.zip`.
+
+- **M6.1.2 재결제·리뷰복사 P0 2건 + 팁합산·바 최적화 (GPT #487 · 뮤즈 #486 · 이전 빌드)**:
   - **P0① 식사 중 저장→재로드 재결제·재조리 차단**: `m51` 주문 상태(`orderId`/`phase`/`paid`/`inventoryDeducted`/`tableUid`/`zoneId`/`dishId`/`eatT`…)를 세이브에 완전 영속화하고 `G.m51.paidOrderIds`·`deductedOrderIds` 멱등 가드로 결제·식자재 차감을 영구 1회화. 로드 후 이미 `PAID`/`SERVED`/`paid===true` 인 식사 중 손님은 새 주문·재조리·재결제·재고 이중 차감 없이 남은 식사 시간만 소비하고 정상 퇴실(잔액 오차 0원). 레거시 `using` 저장도 새 주문으로 편입하지 않음.
   - **P0② 층 왕복 완공 리뷰·명성 무한 복사 차단**: 완공 판정을 표시층이 아닌 **호텔 전체 `floors[0..4]`** 기준으로 바꾸고, 시설 최초 완공 보상은 `G.m51.rewardedZones[fac:key]` 영구 1회 마커로 고정. 일시정지 상태 `1F↔5F` 20회 왕복에도 신규 리뷰 0 · 명성 변화 0.00 · 보상 중복 0원, 철거 후 재건도 재보상 0.
   - **P1③ 층간 바 경로 재계산 최적화**: 층간 `toService` 이동 중 목표·층·토폴로지가 그대로면 이미 계산한 경로를 재사용(`g.m612PathSig`, `pathReused`) — 목표 변경·블록(`repRev`)·층 이동 완료 시에만 재계산. 층간 바 유료 서비스 1회 결제 검증.
@@ -87,11 +95,11 @@
 │  ├─ m3_view.js            2.5D 아이소메트릭 렌더러(캔버스·라벨·말풍선)
 │  ├─ m3_ui_extra.js        부트 · 진단 · 가이드
 │  ├─ m3_style_extra.css    전체 확장 CSS
-│  ├─ m15~m61_floors.js   마일스톤별 기능 패치(M3.4 ~ M6.1.2, 마지막에 m612_fixes)
+│  ├─ m15~m61_floors.js   마일스톤별 기능 패치(M3.4 ~ M6.1.3, 마지막에 m613_fixes)
 │  └─ m3_33_toolbar.js      도크 툴바
 ├─ tests/                   Playwright 헤드리스 QA (WebGL 차단 · 384×824)
 │  ├─ m602_hotfix_qa.py     M6.0.2 회귀 검증 (청결<70 자동청소·상태 분리 · 3★ 교체 · 오프닝 3컷)
-│  ├─ m612_integrity_qa.py 이번 M6.1.2 검증 (PAID 식사 저장→재로드 10회 재결제 0 · 유령 로드 정리 0 · 1F↔5F 왕복 20회 리뷰·명성 0 · 바 경로 재사용 · 컴팩트 레일 탭→층 목록 · 팁 합산/토스트 2줄)\n│  ├─ m611_crossfloor_qa.py M6.1.1 회귀 (층간 식당 유령 서비스 0 · 미완공 엘리베이터 차단 · elevTrips/FIFO/계단 경로 · 레일 44px·여백·배지 겹침 0 · 5F 문구 · dirty missing_furniture 0)
+│  ├─ m613_p1_sweep_qa.py   이번 M6.1.3 검증 (전층 식자재 날짜당 1회 · snapshot/restore id 매칭+깊은 복사 · 멱등 마커 상한 400건 · 구 세이브 G.m51 초기화 · 5F→1F/같은 층 바 실제 유료 결제·재고·팁 1회 + cook 단계 재로드 보존)\n│  ├─ m612_integrity_qa.py M6.1.2 회귀 (PAID 식사 저장→재로드 10회 재결제 0 · 유령 로드 정리 0 · 1F↔5F 왕복 20회 리뷰·명성 0 · 바 경로 재사용 · 컴팩트 레일 탭→층 목록 · 팁 합산/토스트 2줄)\n│  ├─ m611_crossfloor_qa.py M6.1.1 회귀 (층간 식당 유령 서비스 0 · 미완공 엘리베이터 차단 · elevTrips/FIFO/계단 경로 · 레일 44px·여백·배지 겹침 0 · 5F 문구 · dirty missing_furniture 0)
 │  ├─ m61_multifloor_qa.py  이번 M6.1 검증 (무손실 마이그레이션 · 1~5층 해금/시공/손님 사이클 · 청소 job · 뷰 프리미엄 · 레일/HUD 0px · 오프닝 정지 · 교체 Undo · 스크린샷 3장)
 │  ├─ m601_polish_qa.py     M6.0.1 회귀 (중복 말풍선 · HUD/패널접기/대비 · DAY_CLOSE 원자·cent · 고장 침대/튜토리얼 · 스토리 3컷·퀘스트 · zone lock/영구저장/롤백 · 3★ 침대 교체)
 │  ├─ m60_couples_qa.py     M6.0 회귀 (3D 콩이 교체 · 2인 숙박 · zoneId 점유 잠금 A4)

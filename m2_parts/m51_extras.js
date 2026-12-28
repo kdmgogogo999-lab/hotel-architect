@@ -26,7 +26,8 @@
     /* ---------------- 0-2) M6.1.2 — 주문 영속화 · 멱등성 저장소 (G.m51, 세이브에 저장) ----------------
      *   paidOrderIds[orderId]     : 이미 결제한 주문(재결제 0)
      *   deductedOrderIds[orderId] : 이미 식자재(재고)를 차감한 주문(이중 차감 0)
-     *   rewardedZones[fac:key]    : 시설 최초 완공 보상 1회 마커(층 왕복 재보상 0) */
+     *   rewardedZones[fac:key]    : 시설 최초 완공 보상 1회 마커(층 왕복 재보상 0)
+     *   stockBuyDay[day]          : M6.1.3 — 어느 층에서 날짜가 바뀌어도 식자재 일일 구매는 날짜당 1회 */
     function m51Store() {
       if (typeof G === 'undefined' || !G) return null;
       if (!G.m51 || typeof G.m51 !== 'object') G.m51 = {};
@@ -34,17 +35,71 @@
       if (!s.paidOrderIds || typeof s.paidOrderIds !== 'object') s.paidOrderIds = {};
       if (!s.deductedOrderIds || typeof s.deductedOrderIds !== 'object') s.deductedOrderIds = {};
       if (!s.rewardedZones || typeof s.rewardedZones !== 'object') s.rewardedZones = {};
+      if (!s.stockBuyDay || typeof s.stockBuyDay !== 'object') s.stockBuyDay = {};
       return s;
     }
     function m51PaidMarked(orderId) { var s = m51Store(); return !!(s && orderId && s.paidOrderIds[orderId]); }
     function m51DeductMarked(orderId) { var s = m51Store(); return !!(s && orderId && s.deductedOrderIds[orderId]); }
+    /* M6.1.3 [뮤즈 #489 P1 ②] — paidOrderIds/deductedOrderIds 상한(400건) · 오래된 것부터 정리 · 진행 중 주문 ID는 항상 보존 */
+    var M51_ORDER_MARK_CAP = 400;
+    function m51ActiveOrderIds() {
+      var out = {};
+      try {
+        if (typeof G !== 'undefined' && G && G.guests) {
+          for (var i = 0; i < G.guests.length; i++) {
+            var g = G.guests[i], o = g && g.m51;
+            if (o && o.orderId) out[String(o.orderId)] = 1;
+          }
+        }
+      } catch (e) {}
+      return out;
+    }
+    function m51CapMarkMap(map, keep, cap) {
+      if (!map || typeof map !== 'object') return 0;
+      var keys = Object.keys(map);
+      cap = Math.max(1, cap | 0);
+      if (keys.length <= cap) return 0;
+      var protectedIds = {};
+      var k;
+      for (k in keep) if (Object.prototype.hasOwnProperty.call(keep, k)) protectedIds[String(k)] = 1;
+      var active = m51ActiveOrderIds();
+      for (k in active) if (Object.prototype.hasOwnProperty.call(active, k)) protectedIds[String(k)] = 1;
+      /* 오래된 것부터: day → at → 같은 시각이면 키 순서(FIFO) */
+      var order = keys.slice();
+      var pos = {};
+      for (var pi = 0; pi < keys.length; pi++) pos[keys[pi]] = pi;
+      order.sort(function (a, b) {
+        var ma = map[a] || {}, mb = map[b] || {};
+        var da = Number(ma.day) || 0, db = Number(mb.day) || 0;
+        if (da !== db) return da - db;
+        var aa = Number(ma.at) || 0, ab = Number(mb.at) || 0;
+        if (aa !== ab) return aa - ab;
+        return (pos[a] || 0) - (pos[b] || 0);
+      });
+      var dropNeed = keys.length - cap, removed = 0;
+      for (var i = 0; i < order.length && removed < dropNeed; i++) {
+        var key = order[i];
+        if (protectedIds[key]) continue;   /* 진행 중 주문 ID 보존 */
+        if (Object.prototype.hasOwnProperty.call(map, key)) { delete map[key]; removed++; }
+      }
+      return removed;
+    }
+    function m51CapMarks(keep) {
+      var s = m51Store(); if (!s) return { paid: 0, deducted: 0 };
+      var paid = m51CapMarkMap(s.paidOrderIds, keep, M51_ORDER_MARK_CAP);
+      var ded = m51CapMarkMap(s.deductedOrderIds, keep, M51_ORDER_MARK_CAP);
+      if (paid || ded) m51Stat612('marksPruned', { paid: paid, deducted: ded });
+      return { paid: paid, deducted: ded };
+    }
     function m51MarkPaid(orderId, g, fee) {
       var s = m51Store(); if (!s || !orderId) return;
       s.paidOrderIds[orderId] = { gid: g ? g.id : null, fee: fee || 0, day: (G && G.day) || 1, at: Math.round(((G && G.gameTime) || 0) * 100) / 100 };
+      if (Object.keys(s.paidOrderIds).length > M51_ORDER_MARK_CAP) m51CapMarks();
     }
     function m51MarkDeducted(orderId, g, dishId) {
       var s = m51Store(); if (!s || !orderId) return;
       s.deductedOrderIds[orderId] = { gid: g ? g.id : null, dishId: dishId || null, day: (G && G.day) || 1, at: Math.round(((G && G.gameTime) || 0) * 100) / 100 };
+      if (Object.keys(s.deductedOrderIds).length > M51_ORDER_MARK_CAP) m51CapMarks();
     }
     function m51Stat612(k, extra) { try { if (typeof window !== 'undefined' && window.__HA_M612__ && typeof window.__HA_M612__.bump === 'function') window.__HA_M612__.bump(k, extra); } catch (e) {} }
 
@@ -376,14 +431,58 @@
       try { showToast('🥬 식자재 예산: ' + M51_BUDGET_LEVELS[lv].emoji + ' ' + M51_BUDGET_LEVELS[lv].label + ' · 매일 ' + M51_BUDGET_LEVELS[lv].cost + '원 자동 구매'); } catch (e) {}
       return lv;
     }
-    /* 하루 경계: 매일 자동 차감 & 재고 충원 (반복 클릭 0!) */
+    /* M6.1.3 [GPT #490 P1] — 식당 완공 판정은 표시층(activeFloor)이 아니라 호텔 전체 M61.floors[0..4] 기준 */
+    function m51AnyRestaurantBuilt() {
+      try {
+        if (typeof window !== 'undefined' && window.__HA_M61__ && window.__HA_M61__.ready && window.__HA_M61__.ready() && window.__HA_M61__.__M && window.__HA_M61__.__M.floors) {
+          var floors = window.__HA_M61__.__M.floors;
+          for (var f = 0; f < floors.length; f++) {
+            var fl = floors[f]; if (!fl) continue;
+            var zs = fl.zones || [];
+            for (var i = 0; i < zs.length; i++) if (zs[i] && zs[i].type === 'restaurant' && zs[i].status === 'valid') return true;
+          }
+          return false;
+        }
+      } catch (e0) {}
+      var gz = (G && G.zones) || [];
+      for (var j = 0; j < gz.length; j++) if (gz[j] && gz[j].type === 'restaurant' && gz[j].status === 'valid') return true;
+      return false;
+    }
+    var M51_STOCK_BUY_DAY_KEEP = 30;
+    function m51StockBuyDays() {
+      var s = m51Store();
+      if (!s) return {};
+      if (!s.stockBuyDay || typeof s.stockBuyDay !== 'object') s.stockBuyDay = {};
+      return s.stockBuyDay;
+    }
+    function m51StockBuyDayGet(day) {
+      var d = m51StockBuyDays();
+      return d[String(day)] || null;
+    }
+    function m51StockBuyDaySet(day, rec) {
+      var d = m51StockBuyDays();
+      var key = String(day);
+      d[key] = rec;
+      var keys = Object.keys(d);
+      if (keys.length > M51_STOCK_BUY_DAY_KEEP) {
+        keys.sort(function (a, b) { return (Number(a) || 0) - (Number(b) || 0); });
+        while (keys.length > M51_STOCK_BUY_DAY_KEEP) delete d[keys.shift()];
+      }
+      return rec;
+    }
+    /* 하루 경계: 매일 자동 차감 & 재고 충원 (반복 클릭 0! · 어느 층에서 날짜가 바뀌어도 날짜당 정확히 1회) */
     function m51OnNewDay() {
       if (!G) return null;
-      var hasRest = false;
-      for (var i = 0; i < G.zones.length; i++) if (G.zones[i].type === 'restaurant' && G.zones[i].status === 'valid') { hasRest = true; break; }
+      var hasRest = m51AnyRestaurantBuilt();
       var b = m51BudgetState();
       if (!hasRest) { m51EnsureWeek(); return null; }
-      if (b.lastDay === G.day) return null;
+      var dayKey = String(G.day);
+      var buyDay = m51StockBuyDays();
+      if (buyDay[dayKey]) return null;                     /* 이 날짜에 이미 구매·충원 완료 (층 무관 1회) */
+      if (b.lastDay === G.day) {                           /* 구버전 b.lastDay 마커 호환 — 중복 차감 0 */
+        if (!buyDay[dayKey]) m51StockBuyDaySet(G.day, { day: G.day, cost: 0, restock: 0, stock: b.stock, level: b.level, legacy: true, at: Math.round((G.gameTime || 0) * 100) / 100 });
+        return null;
+      }
       var lv = M51_BUDGET_LEVELS[b.level] || M51_BUDGET_LEVELS.basic;
       b.lastDay = G.day;
       G.cash -= lv.cost;
@@ -391,9 +490,10 @@
       b.lastCost = lv.cost;
       b.stock = Math.min(lv.cap, b.stock + lv.restock);
       m51BudgetSave(b);
+      m51StockBuyDaySet(G.day, { day: G.day, cost: lv.cost, restock: lv.restock, stock: b.stock, level: b.level, at: Math.round((G.gameTime || 0) * 100) / 100 });
       m51EnsureWeek();
       try { addFloat((G.entry.x + 0.5) * TILE, G.entry.y * TILE, '🥬 식자재 -' + lv.cost + '원 (+' + lv.restock + ')', '#3f8f5e'); } catch (e) {}
-      return { cost: lv.cost, restock: lv.restock, stock: b.stock, level: b.level };
+      return { cost: lv.cost, restock: lv.restock, stock: b.stock, level: b.level, day: G.day };
     }
 
     /* ---------------- 5) 주간/예산 UI 데이터 (전 시설 공용 구조) ---------------- */
@@ -2265,7 +2365,7 @@
 
     /* ---------------- 11) 공개 API ---------------- */
     window.__HA_M51__ = {
-      build: 'M6.1.2',
+      build: 'M6.1.3',
       keys: M51_KEYS.slice(),
       dishes: function () { return M51_DISHES.map(function (d) { return { id: d.id, no: d.no, cat: d.cat, name: d.name, star: d.star, min: d.min, price: d.price, form: d.form }; }); },
       categories: function () { return M51_CATS.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; }); },
@@ -2326,6 +2426,12 @@
       resumeAfterLoad: m51ResumeAfterLoad,
       store: function () { var s = m51Store(); return s ? JSON.parse(JSON.stringify(s)) : {}; },
       paidMarked: m51PaidMarked, deductMarked: m51DeductMarked,
+      /* M6.1.3 — 전층 식당 판정 · 날짜별 1회 식자재 구매 마커 · 멱등 마커 상한 정리 */
+      onNewDay: m51OnNewDay,
+      anyRestaurantBuilt: m51AnyRestaurantBuilt,
+      stockBuyDay: function () { return JSON.parse(JSON.stringify(m51StockBuyDays())); },
+      capMarks: m51CapMarks,
+      orderMarkCap: M51_ORDER_MARK_CAP,
       // 진행 중 주문 요약 (테스트/디버그)
       orders: function () {
         var out = [];

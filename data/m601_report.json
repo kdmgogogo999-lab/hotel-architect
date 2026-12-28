@@ -40,7 +40,7 @@
             "key": "staff:s_10",
             "text": "조리 완료!",
             "merged": 2,
-            "at": 5112
+            "at": 4959
           }
         },
         "isActiveChef": true,
@@ -172,8 +172,8 @@
           "state": {
             "visible": true,
             "big": true,
-            "shownAt": 6141.100000000093,
-            "until": 8641.100000000093,
+            "shownAt": 6014.699999999721,
+            "until": 8514.69999999972,
             "season": 1,
             "seasonKey": "summer",
             "day": 8,
@@ -185,7 +185,7 @@
             "idx": 1,
             "day": 8,
             "big": true,
-            "at": 1798457902230,
+            "at": 1798461299883,
             "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
           },
           "rect": {
@@ -215,8 +215,8 @@
           "state": {
             "visible": true,
             "big": false,
-            "shownAt": 6142.5,
-            "until": 8642.5,
+            "shownAt": 6017.299999999814,
+            "until": 8517.299999999814,
             "season": 2,
             "seasonKey": "autumn",
             "day": 16,
@@ -228,7 +228,7 @@
             "idx": 2,
             "day": 16,
             "big": false,
-            "at": 1798457902232,
+            "at": 1798461299885,
             "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요."
           },
           "rect": {
@@ -371,8 +371,8 @@
       "cashAfter": 2342.54,
       "dayAfter": 2,
       "repCash": 2342.54,
-      "repTxn": "77499075-63d1-26db:1:DAY_CLOSE",
-      "txn": "77499075-63d1-26db:1:DAY_CLOSE",
+      "repTxn": "e7e98895-0164-f7c4:1:DAY_CLOSE",
+      "txn": "e7e98895-0164-f7c4:1:DAY_CLOSE",
       "revBefore": 6,
       "revAfter": 7,
       "snapDay": 2,
@@ -382,17 +382,17 @@
         "day": 1,
         "cash": 2342.54,
         "reportCash": 2342.54,
-        "txn": "77499075-63d1-26db:1:DAY_CLOSE"
+        "txn": "e7e98895-0164-f7c4:1:DAY_CLOSE"
       },
       "legacyKey": null,
       "lastClose": {
-        "txn": "77499075-63d1-26db:1:DAY_CLOSE",
+        "txn": "e7e98895-0164-f7c4:1:DAY_CLOSE",
         "day": 1,
         "ok": true,
         "cash": 2342.54,
         "saveRev": 3,
         "journal": true,
-        "at": 1798457908299
+        "at": 1798461305979
       },
       "cashCent": true,
       "repCashCent": true
@@ -402,7 +402,7 @@
         "day": 2,
         "cash": 2342.54,
         "journalKeys": [
-          "77499075-63d1-26db:1:DAY_CLOSE"
+          "e7e98895-0164-f7c4:1:DAY_CLOSE"
         ],
         "hasTxn": true,
         "repCash": 2342.54
@@ -432,7 +432,7 @@
         "day": 2,
         "cash": 5000,
         "journalKeys": [
-          "77499075-63d1-26db:1:DAY_CLOSE"
+          "e7e98895-0164-f7c4:1:DAY_CLOSE"
         ],
         "lastReportCash": 2342.54
       }
@@ -1308,8 +1308,8 @@
       "shot": "/workspace/hotel-architect-project/screenshots/m601_queen_heart_and_ui.png"
     },
     "zz": {
-      "zzDrawn": 39,
-      "frames": 26,
+      "zzDrawn": 36,
+      "frames": 24,
       "waveDrawn": 0
     },
     "hud3": {

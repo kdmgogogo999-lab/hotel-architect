@@ -49,16 +49,29 @@
       var snap = __m612PrevSnapshot.apply(this, arguments);
       try {
         if (snap && typeof G !== 'undefined' && G) {
+          /* M6.1.3 [뮤즈 #489 P1 ①] — 배열 인덱스 매칭 폐기, guest.id / job.id Map 매칭 + 깊은 복사(참조 공유 0) */
           if (Array.isArray(snap.guests) && Array.isArray(G.guests)) {
-            for (var i = 0; i < snap.guests.length && i < G.guests.length; i++) {
-              var g = G.guests[i], sg = snap.guests[i];
-              if (g && sg && g.m51) sg.m51 = m612CloneOrder(g.m51);
+            var sgById = {};
+            for (var si = 0; si < snap.guests.length; si++) {
+              var sgx = snap.guests[si];
+              if (sgx && sgx.id !== undefined && sgx.id !== null) sgById[String(sgx.id)] = sgx;
+            }
+            for (var i = 0; i < G.guests.length; i++) {
+              var g = G.guests[i]; if (!g || !g.m51) continue;
+              var sg = (g.id !== undefined && g.id !== null) ? sgById[String(g.id)] : null;
+              if (sg) sg.m51 = m612Json(g.m51) || m612CloneOrder(g.m51);
             }
           }
           if (Array.isArray(snap.jobs) && Array.isArray(G.jobs)) {
-            for (var j = 0; j < snap.jobs.length && j < G.jobs.length; j++) {
-              var jj = G.jobs[j], sj = snap.jobs[j];
-              if (jj && sj && jj.m51) sj.m51 = jj.m51;
+            var sjById = {};
+            for (var sji = 0; sji < snap.jobs.length; sji++) {
+              var sjx = snap.jobs[sji];
+              if (sjx && sjx.id !== undefined && sjx.id !== null) sjById[String(sjx.id)] = sjx;
+            }
+            for (var j = 0; j < G.jobs.length; j++) {
+              var jj = G.jobs[j]; if (!jj || jj.m51 === undefined || jj.m51 === null) continue;
+              var sj = (jj.id !== undefined && jj.id !== null) ? sjById[String(jj.id)] : null;
+              if (sj) sj.m51 = (typeof jj.m51 === 'object') ? m612Json(jj.m51) : jj.m51;
             }
           }
           if (G.m51 && typeof G.m51 === 'object') snap.m51 = m612Json(G.m51);
@@ -79,11 +92,32 @@
           if (!G.m51.paidOrderIds || typeof G.m51.paidOrderIds !== 'object') G.m51.paidOrderIds = {};
           if (!G.m51.deductedOrderIds || typeof G.m51.deductedOrderIds !== 'object') G.m51.deductedOrderIds = {};
           if (!G.m51.rewardedZones || typeof G.m51.rewardedZones !== 'object') G.m51.rewardedZones = {};
-          /* 2) m51 작업 모드(cook/pickup/deliver/take) 복원 */
+          if (!G.m51.stockBuyDay || typeof G.m51.stockBuyDay !== 'object') G.m51.stockBuyDay = {};
+          /* 2) m51 작업 모드(cook/pickup/deliver/take) 복원 — M6.1.3 job.id Map 매칭 + 깊은 복사(참조 공유 0) */
           if (snap && Array.isArray(snap.jobs) && Array.isArray(G.jobs)) {
-            for (var ji = 0; ji < snap.jobs.length && ji < G.jobs.length; ji++) {
-              var sj = snap.jobs[ji];
-              if (sj && sj.m51 && G.jobs[ji]) G.jobs[ji].m51 = sj.m51;
+            var sjR = {};
+            for (var sri = 0; sri < snap.jobs.length; sri++) {
+              var sjr = snap.jobs[sri];
+              if (sjr && sjr.id !== undefined && sjr.id !== null) sjR[String(sjr.id)] = sjr;
+            }
+            for (var ji = 0; ji < G.jobs.length; ji++) {
+              var jb = G.jobs[ji]; if (!jb) continue;
+              var sj2 = (jb.id !== undefined && jb.id !== null) ? sjR[String(jb.id)] : null;
+              if (sj2 && sj2.m51 !== undefined && sj2.m51 !== null) jb.m51 = (typeof sj2.m51 === 'object') ? m612Json(sj2.m51) : sj2.m51;
+            }
+          }
+          /* 2-b) guest.m51 id 기준 재매칭 + 깊은 복사 (base restore 가 참조를 물려줘도 공유 0) */
+          if (snap && Array.isArray(snap.guests) && Array.isArray(G.guests)) {
+            var sgR = {};
+            for (var sgi = 0; sgi < snap.guests.length; sgi++) {
+              var sgr = snap.guests[sgi];
+              if (sgr && sgr.id !== undefined && sgr.id !== null) sgR[String(sgr.id)] = sgr;
+            }
+            for (var gi2 = 0; gi2 < G.guests.length; gi2++) {
+              var gg = G.guests[gi2]; if (!gg) continue;
+              var sgr2 = (gg.id !== undefined && gg.id !== null) ? sgR[String(gg.id)] : null;
+              if (sgr2 && sgr2.m51 && typeof sgr2.m51 === 'object') gg.m51 = m612Json(sgr2.m51);
+              else if (!sgr2 && gg.m51) delete gg.m51;
             }
           }
           /* 3) m51 주문 이어하기 + 유령 상태 로드 정리 (floors·guest floor 복원 뒤인 outermost 래퍼에서 실행) */
@@ -312,7 +346,7 @@
     /* ---------------- 4) 공개 API (M6.1.2) ---------------- */
     try {
       window.__HA_M612__ = {
-        build: 'M6.1.2',
+        build: 'M6.1.3',
         bump: m612Bump,
         stats: function () { return m612Json(M612.stats) || {}; },
         resetStats: function () {
@@ -330,7 +364,7 @@
         forceToastPrune: function () { m612ToastTick(); return true; },
         tipCap: M612_TIP_CAP, tipWindowMs: M612_TIP_WINDOW_MS, toastMaxLines: M612_TOAST_MAX
       };
-      try { if (window.__HA_M51__) window.__HA_M51__.build = 'M6.1.2'; } catch (eB) {}
+      try { if (window.__HA_M51__) window.__HA_M51__.build = 'M6.1.3'; } catch (eB) {}
       /* 내부 toast() 훅도 M6.1.2 토스트 스택(최대 2줄)을 통과하도록 재연결 */
       try { if (typeof hookToast !== 'undefined' && typeof showToast === 'function') hookToast = showToast; } catch (eHT) {}
     } catch (eAPI) {}

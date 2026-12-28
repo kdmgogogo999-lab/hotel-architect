@@ -59,8 +59,8 @@
   "reloads": {
    "count": 10,
    "all_eat_paid": true,
-   "reload1_eatT": 58.9,
-   "reload10_eatT": 49.95,
+   "reload1_eatT": 58.95,
+   "reload10_eatT": 49.9,
    "resume1": {
     "ok": true,
     "resumed": 1,
@@ -351,7 +351,7 @@
  },
  "S5_bar_path": {
   "trip": {
-   "gid": "g_55",
+   "gid": "g_56",
    "paidAt": {
     "cash": 496420,
     "barPaidTotal": 39,
@@ -454,7 +454,7 @@
      "total": 12,
      "count": 4,
      "merged": true,
-     "at": 3696
+     "at": 3648
     }
    },
    "cap": {

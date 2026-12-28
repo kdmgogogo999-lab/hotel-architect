@@ -95,7 +95,7 @@
       "state": "watch",
       "stepKey": "corridor",
       "n": 3,
-      "guestId": "c53_e46f5f729562997c_m53_3",
+      "guestId": "c53_e09855969ad474a8_m53_3",
       "guestFound": true,
       "guestConverted": false,
       "guestState": "enter",
@@ -120,7 +120,7 @@
     },
     "cash": 5000,
     "lastCancel": {
-      "at": 1798458096287,
+      "at": 1798461433459,
       "reason": "undo",
       "stepKey": "corridor",
       "n": 3
@@ -144,14 +144,14 @@
   "A4_kongi": {
     "kong": {
       "id": "s_11",
-      "dir": 4,
+      "dir": 3,
       "view": "3d-atlas",
       "source": "3d-atlas",
-      "frameKey": "kong:4",
+      "frameKey": "kong:3",
       "carrying": true,
       "domeOpen": 0,
       "x": 221,
-      "y": 308,
+      "y": 309,
       "ppu": 104,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -179,14 +179,14 @@
         },
         "rect": {
           "x0": 183,
-          "y0": 191,
+          "y0": 193,
           "x1": 328,
-          "y1": 213
+          "y1": 215
         },
         "tail": {
           "x": 318,
           "tipX": 325,
-          "tipY": 225
+          "tipY": 227
         },
         "clampedRight": true,
         "clampedBottom": true
@@ -200,7 +200,7 @@
         "role": "server",
         "pushedUp": 0,
         "anchor": {
-          "x": 396,
+          "x": 398,
           "y": 296
         },
         "rect": {
@@ -348,7 +348,7 @@
       "c1": 4933.95,
       "c2": 4933.95,
       "dupCloses": 9,
-      "txn": "8cc16358-78a8-9376:8:DAY_CLOSE"
+      "txn": "7d33d312-d8c8-abca:8:DAY_CLOSE"
     },
     "winter": {
       "season": "winter",
@@ -423,7 +423,7 @@
         "after": 800,
         "need": 100,
         "day": 8,
-        "at": 1798458129021
+        "at": 1798461465810
       }
     },
     "opsCard": {
@@ -442,7 +442,7 @@
     },
     "grid": "/workspace/hotel-architect-project/screenshots/m59_four_seasons_grid.png",
     "pair": "/workspace/hotel-architect-project/screenshots/m59_seasons_spring_winter.png",
-    "mean_abs_diff_spring_winter": 31.39,
+    "mean_abs_diff_spring_winter": 31.92,
     "renderDebug": {
       "poolSize": 48,
       "cap": 48,

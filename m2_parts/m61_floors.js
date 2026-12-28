@@ -1632,7 +1632,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.1.2',
+        build: 'M6.1.3',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },
