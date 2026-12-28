@@ -31,3 +31,11 @@
 - S6 384×824 레일 46×44·우측 48px·사이드툴/가이드 겹침 0·HUD `🏨1/4·👥1명·⏳1팀` 잘림 0.
 - S7 오프닝 3컷 시계·매출·손님 0 · gapRatio 0.462 · 컷3 건너뛰기 제거 · 안내 12.5px.
 - S8 교체 → 슬롯 `🛏️ 퀸 우드침대 ★3`·Undo 바 → 되돌리기: uid `bs1`·`bed_014`·`paidCost 1280`·`tx_set_1`·cash 20000·refunds 0·capex 0 복구 · 고장 상태 검사창/가이드/배지 일치.
+
+## 배포 · 상태 보존 · GitHub/Release
+- **배포**: `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4Ierbz…Lhjo` → `code: updated` (index + 9 files, **131 saved values kept**). `mini-app pull` md5 `d955df5745bb86bbe71967f99b7cdf12` = 로컬 `index.html`(2,057,618 B) 바이트 동일.
+- **상태 보존**: 배포 직전 `mini-app state get` → `backup/m61_state_predeploy_fulldump.json`(+`m61_state_predeploy_values.json`, 131키) · 배포 후 `m61_state_after_values.json` → **131/131 키 내용 바이트 동일**(missing 0 · diff 0 · extra 0 · agg md5 `fe6278443c67d26456487ac4b2c83414` · `backup/m61_state_compare.json` identical true).
+- **GitHub**: `kdmgogogo999-lab/hotel-architect` `origin main` — feat commit `bf18427` 푸시 완료(77 files, +3,872/−349) · 이 노트 커밋(이 메시지).
+- **Release**: `v6.1.0` (https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.1.0) · asset `hotel-architect-m610-runnable.zip` 3,548,244 bytes = 3.38 MiB = 3.55 MB · sha256 `c4c728907498be98551bddeed3bf912fe8f6611b2cf259cc5d16f515bec1c634` · HTTP 200 · 다운로드 md5 `51d5630611e25f282ab29aa523b61a6c` = 로컬 zip 동일 · 개인정보(이메일·전화번호) 0건.
+- **회귀 최종**: `m602_hotfix_qa` ALL PASS · `m601_polish_qa` ALL PASS · `m60_couples_qa` ALL PASS · `m59_seasons_qa` ALL PASS · `verify_m1` 18/18 · `m42_overlap_audit` 173상태 0건.
+- **테스트 수정 메모**: 회귀 테스트 빌드 허용 목록에 M6.1.0 추가 · `m602_hotfix_qa` 컷3 `건너뛰기` 제거 반영(컷1·2만 표시 검증) · `m42_overlap_audit` JSON 기록 시 이모지 서로게이트 안전 인코딩.
