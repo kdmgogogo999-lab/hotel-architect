@@ -104,9 +104,9 @@ def run_static(report):
     notes = PROJ / 'M6_1_1_NOTES.md'
     qa = PROJ / 'tests' / 'm611_crossfloor_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.2.1' in html and 'data-build-end="M6.2.1"' in html,
-        'diag_build': "build: 'M6.2.1'" in html and 'copyVersion = \'M6.2.1\'' in html,
-        'm611_part_in_html': 'window.__HA_M611__ = {' in html and "build: 'M6.2.1'" in m611,
+        'build_tag': 'BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html,
+        'diag_build': "build: 'M6.2.2'" in html and 'copyVersion = \'M6.2.2\'' in html,
+        'm611_part_in_html': 'window.__HA_M611__ = {' in html and "build: 'M6.2.2'" in m611,
         'm611_features': all(s in m611 for s in ['m611SeatPath', 'm611ReachAt', 'm611ValidateServiceStates', 'm611CleanupGhostsOnLoad',
                                                  'm611FixTopOverlays', 'm611AdjustElevBadge', 'm611UpdateRoadmapCopy', 'm611SyncRoomStatusAll',
                                                  'badgeVsInspect', 'overlayState', 'pingElev']),
@@ -118,8 +118,8 @@ def run_static(report):
         'm51_floor_guard': 'm51TargetOk' in m51 and 'm51SeatPath' in m51 and 'm51FloorOf' in m51,
         'm611_no_external': ('http://' not in m611) and ('https://' not in m611),
         'notes_exists': notes.exists() and 'M6.1.1' in notes.read_text(encoding='utf-8'),
-        'roadmap_m611': ('BUILD=M6.2.1' in roadmap) and ('M6.2.1' in roadmap),
-        'readme_m611': ('BUILD=M6.2.1' in readme) and 'tests/m611_crossfloor_qa.py' in readme,
+        'roadmap_m611': ('BUILD=M6.2.2' in roadmap) and ('M6.2.2' in roadmap),
+        'readme_m611': ('BUILD=M6.2.2' in readme) and 'tests/m611_crossfloor_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -249,6 +249,8 @@ def scenario_dining(b, URL, report):
       G.spawnT = 0.5;
       let steps = 0;
       for (let i = 0; i < 8000; i++) {
+        /* M6.2.2 — 고정 간격 스폰이 RNG 주기와 공명해 특정 층 손님만 serviceChance 롤을 계속 놓치는 현상 방지(미세 지터) */
+        if (i % 37 === 0) G.spawnT = 0.2 + (i % 5) * 0.13;
         __HA.simulateSeconds(0.25); steps++;
         const dbg = __HA_M51__.debug();
         if (dbg.serves > lastServes) {
@@ -388,6 +390,12 @@ def scenario_elevator(b, URL, report):
       __HA.refreshZones();
       const M = __HA_M61__;
       M.unlock(1);
+      /* M6.2.2 — 해금 시 자동 보장되는 랜딩 계단(ready)은 '미완공 엘리베이터뿐' 전제를 위해 제거한다 */
+      for (const f of [0, 1]) {
+        M.switchFloor(f, {force:true});
+        for (let i = G.instances.length - 1; i >= 0; i--) if (G.instances[i] && G.instances[i].source === 'landing') G.instances.splice(i, 1);
+        __HA.refreshZones();
+      }
       const findSpots = (f, w, hh) => {
         M.switchFloor(f, {force:true});
         for (let y = 1; y < G.rows - 2; y++) for (let x = 1; x < G.cols - 3; x++) {

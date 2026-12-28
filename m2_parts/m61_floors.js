@@ -45,7 +45,8 @@
     return t;
   }
   function m61MakeFloor(floorId, tiles, zones, instances, unlocked) {
-    return { floorId: floorId, level: floorId + 1, unlocked: !!unlocked, tiles: tiles || [], zones: zones || [], instances: instances || [], camera: null };
+    /* M6.2.2 — landed: 이 층에 자동 랜딩(연결 복도·계단 코어)을 이미 보장했는지 */
+    return { floorId: floorId, level: floorId + 1, unlocked: !!unlocked, tiles: tiles || [], zones: zones || [], instances: instances || [], camera: null, landed: floorId === 0 };
   }
   function m61EnsureFloorCells(z) {
     if (!z) return;
@@ -111,6 +112,7 @@
     var f0 = m61MakeFloor(0, G.tiles, G.zones, G.instances, true);
     var floors = [f0];
     for (var f = 1; f < 5; f++) floors.push(m61MakeFloor(f, m61EmptyTiles(cols, rows), [], [], false));
+    floors[0].landed = true; for (var lf = 1; lf < 5; lf++) floors[lf].landed = false;
     M61.floors = floors;
     M61.active = 0; M61.ctx = 0; M61.ready = true;
     M61.seen5F = false;
@@ -599,12 +601,14 @@
   var __m61PrevChooseService = chooseService;
   chooseService = function (g) {
     if (!M61.ready) return __m61PrevChooseService.apply(this, arguments);
+    var dbg = { id: g && g.id, gf: (g && typeof g.floor === 'number') ? g.floor | 0 : 0, reason: '', at: m61Now() };
     try {
-      if (g.servicesCount >= 2) return null;
+      if (g.servicesCount >= 2) { dbg.reason = 'svcMax'; M61.lastChoose = dbg; return null; }
       var gf = (g && typeof g.floor === 'number') ? g.floor | 0 : 0;
       if (M61.ctx !== gf) m61UseFloor(gf);
       var st = m61WalkableNearF(gf, Math.round(g.x), Math.round(g.y), g);
-      if (!st) return null;
+      dbg.st = st; dbg.gx = Math.round(g.x); dbg.gy = Math.round(g.y); dbg.zoneId = g.zoneId || null;
+      if (!st) { dbg.reason = 'noSt'; M61.lastChoose = dbg; return null; }
       var zones = [];
       for (var f = 0; f < 5; f++) {
         var fl = M61.floors[f]; if (!fl || !fl.unlocked) continue;
@@ -625,9 +629,12 @@
         return serviceChance(g, b) - serviceChance(g, a);
       });
       var actor = { isGuest: true, zoneId: g.zoneId || null, floor: gf };
+      dbg.zones = zones.map(function (z) { return z.id + ':' + z.type + ':f' + (z.floorId | 0); });
       for (var zj = 0; zj < zones.length; zj++) {
         var zc = zones[zj];
-        if (rng() > serviceChance(g, zc)) continue;
+        var roll = rng(), ch = serviceChance(g, zc);
+        dbg.roll = Math.round(roll * 1000) / 1000; dbg.chance = ch;
+        if (roll > ch) { dbg.reason = 'rng'; continue; }
         var tag = serviceSeatTag(zc.type);
         var fl2 = M61.floors[zc.floorId | 0];
         for (var ii = 0; ii < fl2.instances.length; ii++) {
@@ -638,10 +645,12 @@
           if (inst.state !== 'ready' && inst.state !== 'in_use') continue;
           if (inst.reserved.length >= Math.max(1, d.capacity)) continue;
           var r = m61FindPathToInst(gf, g.x, g.y, inst, actor);
-          if (r) return { zone: zc, inst: inst, path: r.path };
+          if (r) { dbg.reason = 'ok'; dbg.zone = zc.id; dbg.inst = inst.uid; M61.lastChoose = dbg; return { zone: zc, inst: inst, path: r.path }; }
+          dbg.reason = 'nopath';
         }
       }
-    } catch (e) {}
+    } catch (e) { dbg.reason = 'err:' + (e && e.message); }
+    M61.lastChoose = dbg;
     return null;
   };
 
@@ -1000,7 +1009,10 @@
       if (!sf) { floors.push(m61MakeFloor(f, m61EmptyTiles(cols, rows), [], [], f === 0)); continue; }
       var tw = (sf.tiles && sf.tiles.w) || cols, th = (sf.tiles && sf.tiles.h) || rows;
       meta.w = tw; meta.h = th;
-      floors.push(m61MakeFloor(f, m61DecodeTiles(sf.tiles), m61NormZones(sf.zones, f), m61NormInsts(sf.instances, f), sf.unlocked === undefined ? (f === 0) : !!sf.unlocked));
+      var nf = m61MakeFloor(f, m61DecodeTiles(sf.tiles), m61NormZones(sf.zones, f), m61NormInsts(sf.instances, f), sf.unlocked === undefined ? (f === 0) : !!sf.unlocked);
+      /* M6.2.2 — 구 세이브(landed 없음)는 아직 랜딩 전으로 두고, 방문 시 빈 층이면 자동 보장한다 */
+      nf.landed = (sf.landed === undefined) ? (f === 0) : !!sf.landed;
+      floors.push(nf);
     }
     return { floors: floors, meta: meta, active: sm.active | 0, seen5F: !!sm.seen5F };
   }
@@ -1009,7 +1021,7 @@
     var out = { version: 1, active: M61.active | 0, seen5F: !!M61.seen5F,
       unlocked: M61.floors.map(function (f) { return !!f.unlocked; }),
       floors: M61.floors.map(function (f) {
-        return { floorId: f.floorId, level: f.level, unlocked: !!f.unlocked,
+        return { floorId: f.floorId, level: f.level, unlocked: !!f.unlocked, landed: !!f.landed,
           tiles: m61EncodeTiles(f.tiles, G2.cols, G2.rows),
           zones: f.zones.map(function (z) { return { id: z.id, type: z.type, name: z.name, x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2, clean: z.clean }; }),
           instances: f.instances.map(function (i) { return { uid: i.uid, itemId: i.itemId, x: i.x, y: i.y, rot: i.rot, state: i.state, paidPrice: i.paidPrice, paidTxId: i.paidTxId, paidCost: (i.paidCost !== undefined ? i.paidCost : i.paidPrice), source: i.source || 'paid', reserved: (i.reserved || []).slice(), progress: i.progress || 0, broken: i.broken ? 1 : 0 }; }),
@@ -1071,6 +1083,8 @@
       m61RefreshAll();
       try { if (typeof m602SyncRoomStatuses === 'function') { for (var ff = 0; ff < 5; ff++) { m61UseFloor(ff); m602SyncRoomStatuses(); } } } catch (eS) {}
       m61UseFloor(M61.active);
+      /* M6.2.2 — 저장된 상태가 빈 상층이면 로드 직후에도 최소 랜딩 보장 */
+      try { if (M61.active >= 1) m61EnsureLanding(M61.active, { noSave: true }); } catch (eLand2) {}
     } else {
       /* 레거시 1층 저장 → floorId 0 무손실 */
       M61.ready = false;
@@ -1111,12 +1125,182 @@
     M61.stats.unlocks++;
     M61.lastUnlock = { floor: f, cost: cost, at: Date.now(), day: G.day, cash: G.cash };
     if (f === 4) M61.seen5F = true;
+    /* M6.2.2 — 빈 상층 자동 랜딩: 최소 연결 복도 + 계단 코어(무료) — 해금 직후 '자리 없음' 막힘 해소 */
+    try { m61EnsureLanding(f); } catch (eLand0) {}
     try { m61RefreshFloor(f); } catch (e0) {}
     try { if (typeof saveState === 'function') saveState(true); } catch (e1) {}
     try { m61RailSync(); } catch (e2) {}
     return { ok: true, floor: f, cost: cost, line: M61.unlockLines[f], btn: M61.unlockBtns[f] };
   }
 
+  /* ---------------- 7-b) M6.2.2 — 빈 상층 자동 랜딩(최소 연결 복도 + 계단 코어) ----------------
+   * 상층(2F~5F) 해금 시(및 이미 열려 있으나 구역·슬롯이 없는 빈 층 감지 시) 엘리베이터/계단 도착 셀 앞에
+   * 최소 연결 복도(5×2)를 무료로 자동 보장하고, 층에 수직 이동 코어가 없으면 계단(COM02, ready·무료)을 놓는다.
+   * 아래 층에 코어가 없으면 그 층 허브 옆에도 계단 코어를 놓아 1F↔상층이 실제로 이어지게 한다.
+   * 되돌리기 환급 악용 방지: 자동 랜딩은 source='landing' · paidCost 0 · landed 플래그(층당 1회)로 고정. */
+  var m61LandingLog = [];
+  function m61InstCells(inst) {
+    try {
+      var d = ITEM_BY_ID[inst.itemId]; if (!d) return [[inst.x, inst.y]];
+      if (typeof footprintWorld === 'function') return footprintWorld(d, inst.rot || 0, inst.x, inst.y);
+    } catch (e) {}
+    return [[inst.x, inst.y]];
+  }
+  function m61FloorMaps(fl) {
+    var zs = {}, is = {};
+    for (var i = 0; i < fl.zones.length; i++) {
+      var z = fl.zones[i];
+      var x1 = Math.min(z.x1, z.x2), x2 = Math.max(z.x1, z.x2), y1 = Math.min(z.y1, z.y2), y2 = Math.max(z.y1, z.y2);
+      for (var y = y1; y <= y2; y++) for (var x = x1; x <= x2; x++) zs[x + ',' + y] = 1;
+    }
+    for (var j = 0; j < fl.instances.length; j++) {
+      var ic = m61InstCells(fl.instances[j]);
+      for (var k = 0; k < ic.length; k++) is[ic[k][0] + ',' + ic[k][1]] = 1;
+    }
+    return { zs: zs, is: is };
+  }
+  function m61FloorFreeCell(fl, x, y, fm) {
+    if (x < 0 || y < 0) return false;
+    if (y >= fl.tiles.length) return false;
+    var row = fl.tiles[y]; if (!row || x >= row.length) return false;
+    var t = row[x]; if (!t) return false;
+    if (t.wall || t.door || t.floor === 'road') return false;
+    if (fm && fm.zs[x + ',' + y]) return false;
+    if (fm && fm.is[x + ',' + y]) return false;
+    return true;
+  }
+  function m61FloorHasReadyTransit(f) {
+    var trs = M61.transits[f] || [];
+    for (var i = 0; i < trs.length; i++) if (trs[i].ok && trs[i].ready) return true;
+    return false;
+  }
+  function m61FloorNeedsLanding(f) {
+    var fl = M61.floors[f]; if (!fl || !fl.unlocked) return false;
+    if (f < 1) return false;
+    if (fl.landed) return false;
+    return !(fl.zones && fl.zones.length);   /* 구역이 하나도 없는 빈 층만 */
+  }
+  function m61AddLandingCorridor(f) {
+    var fl = M61.floors[f]; if (!fl) return null;
+    var rows = fl.tiles.length;
+    var cols = (fl.tiles[0] && fl.tiles[0].length) || G.cols;
+    var fm = m61FloorMaps(fl);
+    var free = function (x, y) { return m61FloorFreeCell(fl, x, y, fm); };
+    var needCore = !m61FloorHasReadyTransit(f);
+    var best = null;
+    for (var cy = 2; cy <= rows - 5; cy++) {
+      for (var cx = 3; cx <= cols - 4; cx++) {
+        var ok = true;
+        for (var yy = cy - 1; yy <= cy + 2 && ok; yy++) for (var xx = cx - 3; xx <= cx + 3 && ok; xx++) {
+          if (yy >= cy && yy <= cy + 1 && xx >= cx - 2 && xx <= cx + 2) continue;
+          if (!free(xx, yy)) ok = false;
+        }
+        if (!ok) continue;
+        for (var yy2 = cy; yy2 <= cy + 1 && ok; yy2++) for (var xx2 = cx - 2; xx2 <= cx + 2; xx2++) { if (!free(xx2, yy2)) { ok = false; break; } }
+        if (!ok) continue;
+        if (needCore && !free(cx, cy + 3)) continue;
+        var sc = Math.abs(cx - (cols - 1) / 2) + Math.abs(cy - (rows - 1) / 2) * 1.1 + (cy > rows / 2 ? 1.5 : 0);
+        if (!best || sc < best.sc) best = { cx: cx, cy: cy, sc: sc };
+      }
+    }
+    if (!best) return null;
+    var bx = best.cx, by = best.cy;
+    var nCorr = 0; for (var zi = 0; zi < fl.zones.length; zi++) if (fl.zones[zi].type === 'corridor') nCorr++;
+    var z = { id: 'z_' + (++G.seq), type: 'corridor', name: '복도 ' + (nCorr + 1), x1: bx - 2, y1: by, x2: bx + 2, y2: by + 1,
+      clean: 100, status: 'invalid', reasonCodes: [], grade: 1, comfort: 0, area: 10, amenityTags: [], cells: [], m62landing: true };
+    for (var y = by; y <= by + 1; y++) for (var x = bx - 2; x <= bx + 2; x++) {
+      z.cells.push([x, y]); var t = fl.tiles[y][x]; t.floor = 'carpet'; t.pf = false; t.wall = false; t.door = false; t.pw = false; t.pd = false;
+    }
+    for (var ry = by - 1; ry <= by + 2; ry++) for (var rx = bx - 3; rx <= bx + 3; rx++) {
+      if (ry >= by && ry <= by + 1 && rx >= bx - 2 && rx <= bx + 2) continue;
+      var rt = fl.tiles[ry][rx];
+      if (rx === bx && ry === by + 2) { rt.wall = false; rt.door = true; rt.pw = false; rt.pd = false; continue; }
+      rt.wall = true; rt.door = false; rt.pw = false; rt.pd = false;
+    }
+    fl.zones.push(z);
+    var coreInst = null;
+    if (needCore) {
+      var kt = fl.tiles[by + 3][bx]; kt.floor = 'wood'; kt.pf = false; kt.wall = false; kt.door = false; kt.pw = false; kt.pd = false;
+      var def = ITEM_BY_ID['COM02'];
+      coreInst = { uid: 'i_' + (++G.seq), itemId: 'COM02', x: bx, y: by + 3, rot: 0, state: 'ready', paidPrice: def ? def.price : 0,
+        paidTxId: 'tx_landing_' + f + '_' + G.seq, paidCost: 0, source: 'landing', reserved: [], progress: 1, broken: false, floorId: f };
+      try { if (G.paidTxIds) G.paidTxIds.push(coreInst.paidTxId); } catch (eP) {}
+      fl.instances.push(coreInst);
+    }
+    m61RebuildMaps();
+    return { zone: z, core: coreInst, cx: bx, cy: by, door: [bx, by + 2], coreCell: needCore ? [bx, by + 3] : null };
+  }
+  function m61AddLandingTransitNearHub(f) {
+    if (f < 0 || f > 4 || !M61.floors[f]) return null;
+    if (f > 0 && !M61.floors[f].unlocked) return null;
+    if (m61FloorHasReadyTransit(f)) return null;
+    var fl = M61.floors[f];
+    var rows = fl.tiles.length;
+    var cols = (fl.tiles[0] && fl.tiles[0].length) || G.cols;
+    var fm = m61FloorMaps(fl);
+    var free = function (x, y) { return m61FloorFreeCell(fl, x, y, fm); };
+    var hubs = [];
+    var pass;
+    var order = ['corridor', 'lobby', 'room', 'restaurant', 'bar', 'spa', 'gym'];
+    for (pass = 0; pass < order.length && !hubs.length; pass++) {
+      for (var h = 0; h < fl.zones.length; h++) if (fl.zones[h].type === order[pass]) hubs.push(fl.zones[h]);
+    }
+    if (!hubs.length) for (var h0 = 0; h0 < fl.zones.length; h0++) hubs.push(fl.zones[h0]);
+    var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    var best = null;
+    for (var hi = 0; hi < hubs.length; hi++) {
+      var hz = hubs[hi];
+      var hcx = (hz.x1 + hz.x2 + 1) / 2, hcy = (hz.y1 + hz.y2 + 1) / 2;
+      for (var y = hz.y1; y <= hz.y2; y++) for (var x = hz.x1; x <= hz.x2; x++) {
+        for (var di = 0; di < 4; di++) {
+          var rx = x + dirs[di][0], ry = y + dirs[di][1], ox = rx + dirs[di][0], oy = ry + dirs[di][1];
+          if (ox < 0 || oy < 0 || ox >= cols || oy >= rows) continue;
+          var tR = fl.tiles[ry] && fl.tiles[ry][rx]; if (!tR) continue;
+          if (!tR.wall || tR.door) continue;   /* 벽만 문으로 열어 계단을 붙인다(기존 문 앞길은 막지 않음) */
+          if (!free(ox, oy)) continue;
+          var tO = fl.tiles[oy][ox]; if (tO.floor === 'road') continue;
+          if (f === 0 && G.entry && ox === G.entry.x && oy === G.entry.y) continue;
+          var sc = Math.abs(ox - hcx) + Math.abs(oy - hcy);
+          if (!best || sc < best.sc) best = { rx: rx, ry: ry, ox: ox, oy: oy, sc: sc };
+        }
+      }
+    }
+    if (!best) return null;
+    var dR = fl.tiles[best.ry][best.rx]; dR.wall = false; dR.door = true; dR.pw = false; dR.pd = false;
+    var dO = fl.tiles[best.oy][best.ox]; dO.floor = 'wood'; dO.pf = false; dO.wall = false; dO.door = false; dO.pw = false; dO.pd = false;
+    var def2 = ITEM_BY_ID['COM02'];
+    var inst = { uid: 'i_' + (++G.seq), itemId: 'COM02', x: best.ox, y: best.oy, rot: 0, state: 'ready', paidPrice: def2 ? def2.price : 0,
+      paidTxId: 'tx_landing_' + f + '_' + G.seq, paidCost: 0, source: 'landing', reserved: [], progress: 1, broken: false, floorId: f };
+    try { if (G.paidTxIds) G.paidTxIds.push(inst.paidTxId); } catch (eP2) {}
+    fl.instances.push(inst);
+    m61RebuildMaps();
+    return { core: inst, door: [best.rx, best.ry], coreCell: [best.ox, best.oy] };
+  }
+  function m61EnsureLanding(f, opts) {
+    f = f | 0; opts = opts || {};
+    if (!M61.ready || f < 1 || f > 4) return null;
+    if (!m61FloorNeedsLanding(f)) return null;
+    var fl = M61.floors[f];
+    var prevCtx = M61.ctx | 0;
+    var res = null;
+    try {
+      m61UseFloor(f);
+      res = m61AddLandingCorridor(f);
+      if (!res) { m61UseFloor(prevCtx); return null; }
+      var below = null;
+      try { below = m61AddLandingTransitNearHub(f - 1); } catch (eB) {}
+      fl.landed = true;
+      m61RebuildMaps();
+      try { m61RefreshAll(); } catch (eR) {}
+      res.below = below ? { coreCell: below.coreCell, door: below.door } : null;
+      res.floor = f;
+      m61LandingLog.push({ f: f, zoneId: res.zone.id, coreUid: res.core ? res.core.uid : null, cx: res.cx, cy: res.cy, hasCore: !!res.core, at: Date.now() });
+      if (m61LandingLog.length > 40) m61LandingLog.shift();
+      try { if (typeof saveState === 'function' && !opts.noSave) saveState(true); } catch (eS) {}
+    } catch (e) { res = null; }
+    if ((M61.ctx | 0) !== prevCtx) m61UseFloor(prevCtx);
+    return res;
+  }
   function m61SwitchFloor(f, opts) {
     f = f | 0; opts = opts || {};
     if (f < 0 || f > 4 || !M61.floors[f]) return false;
@@ -1126,6 +1310,8 @@
     M61.active = f;
     if (G.m61) G.m61.active = f;
     m61UseFloor(f);
+    /* M6.2.2 — 이미 열려 있으나 복도·슬롯이 없는 빈 층 감지 시 최소 랜딩 자동 보장 */
+    try { if (f >= 1) m61EnsureLanding(f); } catch (eLand1) {}
     try { selected = null; } catch (eS) {}
     try { if (typeof inspectorOpen !== 'undefined') { inspectorOpen = false; if (inspectPanel && inspectPanel.classList) inspectPanel.classList.remove('show'); } } catch (eI) {}
     try { M61.lastSwapUndo = null; } catch (eU) {}
@@ -1632,7 +1818,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.2.1',
+        build: 'M6.2.2',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },
@@ -1649,6 +1835,15 @@
         showFloorCard: m61ShowFloorCard,
         confirmUnlock: m61ConfirmUnlock,
         unlock: m61Unlock,
+        ensureLanding: m61EnsureLanding,
+        lastChoose: function () { return M61.lastChoose ? JSON.parse(JSON.stringify(M61.lastChoose)) : null; },
+        landingLog: function () { return JSON.parse(JSON.stringify(m61LandingLog)); },
+        landingInfo: function (f) {
+          f = f | 0; var fl = M61.floors[f]; if (!fl) return null;
+          var zs = fl.zones.map(function (z) { return { id: z.id, type: z.type, status: z.status, x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2, landing: !!z.m62landing }; });
+          var cs = []; for (var i = 0; i < fl.instances.length; i++) { var it = fl.instances[i]; if (it.source === 'landing') cs.push({ uid: it.uid, itemId: it.itemId, x: it.x, y: it.y, state: it.state }); }
+          return { floor: f, landed: !!fl.landed, zones: zs, landingCores: cs, transits: (M61.transits[f] || []).filter(function (t) { return t.ok && t.ready; }).length };
+        },
         closeModal: m61CloseFloorModal,
         showFloorList: m61ShowFloorList,
         seen5F: function () { return !!M61.seen5F; },

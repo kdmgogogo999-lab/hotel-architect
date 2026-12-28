@@ -16,7 +16,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M62_BUILD = 'M6.2.1';
+    var M62_BUILD = 'M6.2.2';
 
     /* ---------------- 0) 상수 ---------------- */
     /* B. 실제 설치·이용·결제·재로드가 검증된 시설만 노출(화이트리스트) */
@@ -47,12 +47,16 @@
     var M62_REST_MAX = 120;
     var M62_REST_DEFAULT = 90;
     var M62_MISSION_TARGET = 3;
-    var M62_MISSION_REWARD = 150;   /* M6.2.1 — 계절 사건 퀘스트(+150원)와 통일 */
+    var M62_MISSION_REWARD = 150;   /* M6.2.2 — 계절 사건 퀘스트(+150원)와 통일 */
 
-    /* M6.2.1 — P1-1 허니 우드 팁 +15% 실적용 · P1-4 진짜 연속(불만족 리셋 + 시간창) */
+    /* M6.2.2 — P1-1 허니 우드 팁 +15% 실적용 · P1-4 진짜 연속(불만족 리셋 + 시간창) */
     var M62_HONEY_TIP_MULT = 1.15;
     var M62_MEAL_MIN_SAT = 60;
     var M62_STREAK_WINDOW = 240;
+    /* M6.2.2 — 프레임 드랍 허용 상한: ≤1초 갭은 실제 경과로 인정, >1초(백그라운드·탭 전환)는 250ms만 인정 */
+    var M62_FRAME_GAP_MAX = 1000;
+    var M62_FRAME_GAP_CLAMP = 250;
+    var M62_SWAP_POLICY = '다운그레이드 차액은 환급 없이 재업그레이드에 그대로 써요 · 올릴 땐 이미 낸 금액을 빼고 차액만 결제';
 
     var M62_POLAROIDS = [
       { key: 'firstCheckin', emoji: '🏨', title: '첫 손님 체크인', hint: '첫 손님을 맞이하면' },
@@ -63,9 +67,19 @@
       { key: 'firstRegular', emoji: '👑', title: '첫 단골 재방문', hint: '단골 손님이 다시 오면' }
     ];
 
-    var m62Stat = { feverStarts: 0, regularSeeds: 0, polaroidSnaps: 0, packagesOpened: 0, mealPayments: 0 };
+    var m62Stat = { feverStarts: 0, regularSeeds: 0, polaroidSnaps: 0, packagesOpened: 0, mealPayments: 0, svcImmediate: 0, svcScanned: 0, landings: 0, panelCloses: 0 };
     var m62SvcSeen = {};
-    function m62ResetTransient() { m62SvcSeen = {}; m62LastSimMs = 0; }
+    function m62SeedSvcSeen() {
+      try {
+        m62SvcSeen = {};
+        if (typeof G !== 'undefined' && G && G.guests) {
+          for (var i = 0; i < G.guests.length; i++) {
+            var g = G.guests[i]; if (g && g.id) m62SvcSeen[g.id] = (g.svcOk || []).length;
+          }
+        }
+      } catch (e) {}
+    }
+    function m62ResetTransient() { m62SeedSvcSeen(); m62LastSimMs = 0; }
 
     /* ---------------- 0-b) GPT ① 첫 미션 실제 활성 wall-clock 타이머 ----------------
      * restRemainingMs 를 시뮬레이션 틱 사이의 실제 경과(performance.now)로만 차감한다.
@@ -86,12 +100,21 @@
       s.restRemainingMs = Math.max(0, Math.round((s.restRemainingMs - ms) * 10) / 10);
       if (s.restRemainingMs <= 0) { s.restRemainingMs = 0; try { m62MissionTick(); } catch (e0) {} }
     }
+    /* M6.2.2 — 프레임 드랍(>250ms)이어도 ≤1초 갭은 실제 경과로 그대로 반영해 90초 타이머가 늘어지지 않게 한다.
+       백그라운드 복귀 같은 큰 갭(>1초)은 250ms 만 인정해 타이머가 건너뛰지 않게 한다. */
+    function m62ApplyFrameGap(d) {
+      d = Number(d) || 0;
+      if (d <= 0) return 0;
+      var used = (d <= M62_FRAME_GAP_MAX) ? d : M62_FRAME_GAP_CLAMP;
+      m62ApplyRestElapsed(used);
+      return used;
+    }
     function m62OnSimFrame() {
       try {
         var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
         if (m62LastSimMs > 0) {
           var d = now - m62LastSimMs;
-          if (d > 0 && d <= 250) m62ApplyRestElapsed(d);
+          if (d > 0) m62ApplyFrameGap(d);
         }
         m62LastSimMs = now;
       } catch (e) {}
@@ -190,6 +213,7 @@
               G.m62.restRemainingMs = Math.max(0, Math.min(M62_REST_MAX * 1000, leftSec * 1000));
             }
             m62ResetTransient();
+            m62SeedSvcSeen();
           }
         } catch (e1) {}
         return ok;
@@ -555,10 +579,32 @@
       };
     } catch (eAA62) {}
 
+    function m62EnsureLandingHere() {
+      try {
+        if (window.__HA_M61__ && typeof __HA_M61__.ensureLanding === 'function') {
+          var af = __HA_M61__.active ? (__HA_M61__.active() | 0) : 0;
+          if (af >= 1) {
+            var lr = __HA_M61__.ensureLanding(af);
+            if (lr) m62Stat.landings = (m62Stat.landings || 0) + 1;
+            return lr;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+    /* M6.2.2 P2 — 방 패키지 완성/교체 직후 설치 패널을 자동으로 닫아 월드·진행칩·말풍선을 가리지 않게 */
+    function m62CloseInstallPanel() {
+      try { selected = null; } catch (e0) {}
+      try { inspectorOpen = false; } catch (e1) {}
+      try { var ip = document.getElementById('inspectPanel'); if (ip && ip.classList) ip.classList.remove('show'); } catch (e2) {}
+      m62Stat.panelCloses = (m62Stat.panelCloses || 0) + 1;
+    }
+
     function m62BuildPackage(key) {
       var P = M62_PACKAGES[key]; if (!P) return null;
       var s = m62Ensure(); if (!s || !G) return null;
       var p = m62PkgPreset(key); if (!p) return null;
+      try { m62EnsureLandingHere(); } catch (eLandB) {}
       var best = null;
       try { best = m43PresetBestSpot(p); } catch (e) { best = null; }
       if (!best || !best.rect) { m62Toast('🛏️ 방을 지을 자리가 없어요 — 🛠️ 직접 꾸미기로 자리를 비워 주세요'); return null; }
@@ -576,6 +622,7 @@
       } catch (e5) {}
       try { if (typeof m43Preset !== 'undefined' && m43Preset) m43CancelPreset(true); } catch (e6b) {}
       try { if (window.__HA_M61__ && __HA_M61__.refreshAll) __HA_M61__.refreshAll(); } catch (e6) {}
+      try { m62CloseInstallPanel(); } catch (eCp) {}
       try { saveState(true); } catch (e7) {}
       try { m62SyncUi(); } catch (e8) {}
       return res;
@@ -663,14 +710,40 @@
       } catch (e) { return { ok: false, reason: 'err' }; }
     }
 
+    /* M6.2.2 — 이 방에 지금까지 실제로 지불한 기준액(누적 지불 크레딧).
+       다운그레이드에도 환급하지 않고 이 기준액을 보존해 재업그레이드 때 차액만 결제(이중 과금 0). */
+    function m62ZonePaidBasis(z, oldKey) {
+      try {
+        if (z && G && G.m52sets && G.m52sets[z.id]) {
+          var rec = G.m52sets[z.id];
+          if (Number(rec.total) > 0 && String(rec.key || '').indexOf('pkg_') === 0) return Number(rec.total);
+        }
+        if (oldKey && M62_PACKAGES[oldKey]) return M62_PACKAGES[oldKey].price;
+      } catch (e) {}
+      return 0;
+    }
+    function m62SwapQuote(z, newKey) {
+      var P = M62_PACKAGES[newKey];
+      var s = m62Ensure();
+      var oldKey = (s && z) ? (s.pkg[z.id] || null) : null;
+      if (!z || !P) return { ok: false, reason: 'bad' };
+      var curPaid = m62ZonePaidBasis(z, oldKey);
+      var diff = Math.max(0, P.price - curPaid);
+      var refund = 0;   /* 다운그레이드 환급 없음 — 크레딧 보존 */
+      var newBasis = Math.max(curPaid, P.price);
+      return { ok: true, zoneId: z.id, fromKey: oldKey, toKey: newKey, same: oldKey === newKey,
+        curPaid: curPaid, price: P.price, diff: diff, refund: refund, newBasis: newBasis, policy: M62_SWAP_POLICY };
+    }
+
     var m62PendingSwap = null;
-    function m62SwapConfirm(z, newKey, extraN, extraRefund, diff) {
+    function m62SwapConfirm(z, newKey, extraN, extraRefund, diff, curPaid) {
       var P = M62_PACKAGES[newKey]; if (!P) return;
       m62PendingSwap = { zoneId: z.id, key: newKey };
       var html = '<div class="m62-pm">' +
         '<p class="m62-pm-lead">🪑 이 방에 패키지 외 <b>직접 추가한 가구 ' + extraN + '개</b>가 있어요.</p>' +
         '<p class="m62-pm-comp">교체하면 추가 가구는 <b>환급 +' + m62Num(extraRefund) + '원</b>하고 ' + P.emoji + ' ' + esc(P.name) + '(으)로 새 단장해요.' +
-        (diff > 0 ? ' (테마 차액 ' + m62Num(diff) + '원)' : ' (차액 0원)') + '</p>' +
+        (diff > 0 ? ' (추가 결제 ' + m62Num(diff) + '원)' : (' (추가 결제 0원' + (P.price < (curPaid || 0) ? ' · 환급 없음' : '') + ')')) + '</p>' +
+        '<p class="m62-pm-policy">💡 ' + esc(M62_SWAP_POLICY) + '.</p>' +
         '<div class="m62-pm-foot">' +
         '<button type="button" class="m62-pm-go m62-confirm-btn" data-m62swapconfirm="1">🔄 교체하기</button>' +
         '<button type="button" class="m62-pm-direct" data-m62swapcancel="1">취소</button>' +
@@ -716,8 +789,9 @@
           if (it0.x >= z.x1 && it0.x <= z.x2 && it0.y >= z.y1 && it0.y <= z.y2 && (it0.state === 'in_use' || (it0.reserved && it0.reserved.length))) { m62Toast('🛏️ 사용 중인 방은 체크아웃 후 교체할 수 있어요'); return null; }
         }
       } catch (e0) {}
-      var oldPrice = oldKey && M62_PACKAGES[oldKey] ? M62_PACKAGES[oldKey].price : 0;
-      var diff = Math.max(0, P.price - oldPrice);
+      var curPaid = m62ZonePaidBasis(z, oldKey);
+      var diff = Math.max(0, P.price - curPaid);
+      var newBasis = Math.max(curPaid, P.price);
       if (G.cash < diff) { m62Toast('💰 코인이 부족해요 — 교체 차액 ' + m62Num(diff) + '원 (지금 ' + m62Num(G.cash) + '원)'); return null; }
       var rect = { x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2 };
       var p = m62PkgPreset(newKey);
@@ -744,8 +818,8 @@
       for (var ex = 0; ex < extras.length; ex++) extraRefund += m62RefundOf(extras[ex]);
       extraRefund = Math.round(extraRefund * 100) / 100;
       if (extras.length && !opts.confirmed) {
-        m62SwapConfirm(z, newKey, extras.length, extraRefund, diff);
-        return { needConfirm: true, zone: z, key: newKey, extras: extras.length, extraRefund: extraRefund, diff: diff };
+        m62SwapConfirm(z, newKey, extras.length, extraRefund, diff, curPaid);
+        return { needConfirm: true, zone: z, key: newKey, extras: extras.length, extraRefund: extraRefund, diff: diff, paidBasisBefore: curPaid };
       }
       /* 되돌리기용 백업(사후 검증 실패 시 차감·변경 0) */
       var bk = null;
@@ -779,11 +853,10 @@
         }
         /* 바닥 교체 */
         for (var y = z.y1; y <= z.y2; y++) for (var x = z.x1; x <= z.x2; x++) { var t = G.tiles[y][x]; if (t && t.floor !== 'road') { t.floor = P.floor; t.pf = false; } }
-        /* 새 가구 배치 — paidCost 는 실제 누적 지불액(oldPrice + 차액)을 카탈로그 가격 비율로 분배(원가 덮어쓰기 금지) */
+        /* 새 가구 배치 — paidCost 는 실제 누적 지불 기준액(maxPaidTier 보존)을 카탈로그 가격 비율로 분배(원가 덮어쓰기 금지) */
         var txId = 'tx_m62swap_' + (++G.seq);
         G.paidTxIds.push(txId);
-        var totalBasis = oldPrice + diff;
-        if (totalBasis < P.price) totalBasis = P.price;
+        var totalBasis = newBasis;
         var wsum2 = 0;
         for (var wi = 0; wi < layout.items.length; wi++) { var wd = ITEM_BY_ID[layout.items[wi].id]; wsum2 += (wd && wd.price) || 0; }
         var left2 = totalBasis, uids = [];
@@ -833,11 +906,12 @@
         try { updateInspector(); } catch (eI) {}
         try { updateHud(); } catch (eH) {}
         saveState(true);
-        m62Toast('🔄 ' + P.emoji + ' ' + P.name + ' 테마로 교체 완료!' + (diff > 0 ? (' (' + m62Num(diff) + '원)') : '') + (extras.length ? (' · 추가 가구 ' + extras.length + '개 환급 +' + m62Num(extraRefund) + '원') : ''));
+        m62Toast('🔄 ' + P.emoji + ' ' + P.name + ' 테마로 교체 완료!' + (diff > 0 ? (' (추가 결제 ' + m62Num(diff) + '원)') : (P.price < curPaid ? ' (추가 결제 0원 · 환급 없음)' : ' (추가 결제 0원)')) + (extras.length ? (' · 추가 가구 ' + extras.length + '개 환급 +' + m62Num(extraRefund) + '원') : ''));
         try { m62Float((z.x1 + z.x2) / 2, z.y1, '🔄 ' + P.name + ' 완성!', '#3d7fd0'); } catch (eF) {}
         m62Sound('place');
+        try { m62CloseInstallPanel(); } catch (eCP) {}
         m62SyncUi();
-        return { zone: z, key: newKey, diff: diff, extras: extras.length, extraRefund: extraRefund, door: pre.door, paidCostSum: totalBasis, paidTotal: totalBasis };
+        return { zone: z, key: newKey, diff: diff, refund: 0, paidBasisBefore: curPaid, price: P.price, paidTotal: totalBasis, extras: extras.length, extraRefund: extraRefund, door: pre.door, paidCostSum: totalBasis };
       } catch (e2) { return null; }
     }
     /* 패키지 모달 */
@@ -845,11 +919,14 @@
     function m62OpenPackageModal(mode, zoneId) {
       if (typeof openModal !== 'function') return false;
       var s = m62Ensure(); if (!s) return false;
+      try { m62EnsureLandingHere(); } catch (eL) {}
       m62Stat.packagesOpened++;
       try { if (typeof m43Preset !== 'undefined' && m43Preset) m43CancelPreset(true); } catch (eP) {}
       m62PkgModalCtx = { mode: mode || 'new', zoneId: zoneId || null };
       var isSwap = m62PkgModalCtx.mode === 'swap';
       var curKey = isSwap && s.pkg[zoneId] ? s.pkg[zoneId] : null;
+      var swapZone = (isSwap && zoneId) ? zoneById(zoneId) : null;
+      var paidBase = isSwap ? m62ZonePaidBasis(swapZone, curKey) : 0;
       var html = '<div class="m62-pm">';
       html += '<p class="m62-pm-lead">' + (isSwap ? '🔄 테마 하나만 누르면 바닥·벽·가구가 한 번에 새 단장! (1탭)' : '🌿 테마 하나만 고르면 바닥·벽·가구가 한 번에 완성! (2탭)') + '</p>';
       html += '<div class="m62-pm-list">';
@@ -857,13 +934,18 @@
         var k = M62_PKG_ORDER[i]; var P = M62_PACKAGES[k];
         var cur = curKey === k;
         var diff = 0;
-        if (isSwap && curKey && M62_PACKAGES[curKey]) diff = Math.max(0, P.price - M62_PACKAGES[curKey].price);
+        if (isSwap) diff = Math.max(0, P.price - paidBase);
+        var lineHtml;
+        if (cur) lineHtml = '현재 적용 중';
+        else if (isSwap) {
+          lineHtml = '<b>' + m62Num(P.price) + '원</b> · ' + (diff > 0 ? ('추가 결제 <b>' + m62Num(diff) + '원</b>') : (P.price < paidBase ? '추가 결제 0원 · 환급 없음' : '추가 결제 0원'));
+        } else lineHtml = '<b>' + m62Num(P.price) + '원</b>';
         html += '<button type="button" class="m62-pm-card' + (cur ? ' cur' : '') + '" data-m62pkg="' + k + '"' + (cur ? ' disabled aria-disabled="true" data-m62cur="1"' : '') + '>' +
           '<span class="m62-pm-emoji">' + P.emoji + '</span>' +
           '<span class="m62-pm-main">' +
             '<span class="m62-pm-name">' + esc(P.name) + ' <span class="m62-pm-badge">' + esc(P.badge) + '</span></span>' +
             '<span class="m62-pm-tag">' + esc(P.tag) + '</span>' +
-            '<span class="m62-pm-line">' + (cur ? '현재 적용 중' : '<b>' + m62Num(P.price) + '원</b>' + (isSwap && diff > 0 ? ' · 차액 ' + m62Num(diff) + '원' : '')) + '</span>' +
+            '<span class="m62-pm-line">' + lineHtml + '</span>' +
             '<span class="m62-pm-comp">구성: ' + esc(P.comp) + '</span>' +
             '<span class="m62-pm-inc">예상 1박 수익: <b>' + esc(P.incomeTxt) + '</b></span>' +
           '</span>' +
@@ -871,6 +953,11 @@
         '</button>';
       }
       html += '</div>';
+      if (isSwap) {
+        html += '<p class="m62-pm-policy">💡 이미 낸 금액 ' + m62Num(paidBase) + '원은 그대로 인정돼요 — ' + esc(M62_SWAP_POLICY) + '.</p>';
+      } else {
+        html += '<p class="m62-pm-policy">💡 테마 가격에 바닥·벽·문·필수 가구가 모두 포함돼요.</p>';
+      }
       html += '<div class="m62-pm-foot"><button type="button" class="m62-pm-direct" data-m62direct="1">🛠️ 직접 꾸미기 — 바닥·가구 하나씩 놓기</button></div>';
       html += '</div>';
       var title = isSwap ? '🔄 패키지 교체' : '🛏️ 방 만들기 — 테마 3종';
@@ -1331,6 +1418,46 @@
         return ret;
       };
     } catch (eAR62) {}
+    /* M6.2.2 (뮤즈 #505 P2) — svcOk 완료 시점의 만족도를 즉시 기록하는 단일 경로.
+       요리(식당)는 m51ServeNow → 가는 곳에서 직접 콜백, 바는 아래 serveDone 래퍼가 호출.
+       틱 스캔은 안전망으로 남기고, 같은 svcOk 증가는 m62SvcSeen 로 중복 0. */
+    function m62SvcDone(g, src, sat) {
+      try {
+        if (!g || !g.id) return false;
+        var ok = g.svcOk || [];
+        var seen = (m62SvcSeen[g.id] === undefined) ? 0 : m62SvcSeen[g.id];
+        if (ok.length <= seen) return false;
+        if (!m62Ensure()) return false;
+        m62Stat.svcImmediate = (m62Stat.svcImmediate || 0) + (ok.length - seen);
+        for (var k = seen; k < ok.length; k++) {
+          var sk = ok[k];
+          if (sk === 'bar') m62Polaroid('firstBar');
+          if ((sk === 'restaurant' || sk === 'bar') && (sat === undefined ? (g.satisfaction || 0) : sat) >= M62_MEAL_MIN_SAT) m62NoteSatisfied('meal');
+        }
+        m62SvcSeen[g.id] = ok.length;
+        return true;
+      } catch (e) { return false; }
+    }
+    try { window.__m62SvcDone = m62SvcDone; } catch (eSvcEx) {}
+    try {
+      if (typeof serveDone === 'function') {
+        var __m62PrevServeDone = serveDone;
+        serveDone = function (j) {
+          var g0 = null, len0 = 0;
+          try {
+            if (j && j.guestId != null) {
+              for (var gi0 = 0; gi0 < G.guests.length; gi0++) if (G.guests[gi0] && G.guests[gi0].id === j.guestId) { g0 = G.guests[gi0]; break; }
+              if (g0) len0 = (g0.svcOk || []).length;
+            }
+          } catch (e0) {}
+          var ret = __m62PrevServeDone.apply(this, arguments);
+          try {
+            if (g0 && (g0.svcOk || []).length > len0) m62SvcDone(g0, g0.svcOk[g0.svcOk.length - 1], g0.satisfaction);
+          } catch (e1) {}
+          return ret;
+        };
+      }
+    } catch (eSD62) {}
     function m62ScanGuestServices() {
       try {
         var live = {};
@@ -1340,12 +1467,8 @@
           var ok = g.svcOk || [];
           if (m62SvcSeen[g.id] === undefined) { m62SvcSeen[g.id] = ok.length; continue; }
           if (ok.length > m62SvcSeen[g.id]) {
-            for (var k = m62SvcSeen[g.id]; k < ok.length; k++) {
-              var src = ok[k];
-              if (src === 'bar') m62Polaroid('firstBar');
-              if ((src === 'restaurant' || src === 'bar') && (g.satisfaction || 0) >= M62_MEAL_MIN_SAT) m62NoteSatisfied('meal');
-            }
-            m62SvcSeen[g.id] = ok.length;
+            m62Stat.svcScanned = (m62Stat.svcScanned || 0) + (ok.length - m62SvcSeen[g.id]);
+            m62SvcDone(g, ok[ok.length - 1], g.satisfaction);
           } else if (ok.length < m62SvcSeen[g.id]) m62SvcSeen[g.id] = ok.length;
         }
         for (var gid in m62SvcSeen) if (!live[gid]) delete m62SvcSeen[gid];
@@ -1544,12 +1667,39 @@
         if (s && s.counterStart && s.firstRoomDone && !s.missionShown) return '🌿 잠시 쉬어가요 — 곧 첫 계절 미션이 도착해요';
         if (s && s.counterStart && s.missionShown && !s.missionDone) return m62MissionTitle(m62SeasonInfo());
         var zAll = m62AllFloorZones();
-        var rooms = 0; for (var i = 0; i < zAll.length; i++) if (zAll[i].type === 'room' && zAll[i].status === 'valid') rooms++;
-        if (rooms < 1) return '🛏️ 방 만들기 — [＋ 방 붙이기]';
-        if (rooms < 2) return '🛏️ 방 2개 만들기 — [＋ 방 붙이기]';
+        /* M6.2.2 — 존재하는 전체 객실(고장 포함)과 고장 객실을 구분: 고장 ≥1 이면 '방 2개 만들기' 회귀 없이 수리 목표 최우선 */
+        var roomsAll = 0, roomsBroken = 0;
+        for (var i = 0; i < zAll.length; i++) {
+          var zr = zAll[i]; if (!zr || zr.type !== 'room') continue;
+          roomsAll++;
+          var st = null;
+          try { st = (window.__HA_M602__ && __HA_M602__.roomStatus) ? __HA_M602__.roomStatus(zr) : null; } catch (eSt) { st = null; }
+          var isBroken = false;
+          if (st) isBroken = !!(st.brokenBed || st.status === 'broken');
+          else {
+            try {
+              var nb = 0, hb = false, hu = false;
+              var flr = (typeof M61 !== 'undefined' && M61 && M61.floors) ? M61.floors[zr.floorId | 0] : null;
+              var instL = flr ? flr.instances : (G.instances || []);
+              for (var bi2 = 0; bi2 < instL.length; bi2++) {
+                var it2 = instL[bi2]; if (!it2) continue;
+                if (it2.x < zr.x1 || it2.x > zr.x2 || it2.y < zr.y1 || it2.y > zr.y2) continue;
+                var dd2 = ITEM_BY_ID[it2.itemId]; if (!dd2 || !dd2.zoneTags || dd2.zoneTags.indexOf('bed') === -1) continue;
+                nb++;
+                if (it2.state === 'broken') hb = true;
+                if (it2.state === 'ready' || it2.state === 'in_use' || it2.state === 'dirty') hu = true;
+              }
+              isBroken = (nb > 0 && hb && !hu);
+            } catch (eBk2) {}
+          }
+          if (isBroken) roomsBroken++;
+        }
+        if (roomsAll < 1) return '🛏️ 방 만들기 — [＋ 방 붙이기]';
+        if (roomsBroken > 0) return '🔧 고장난 객실 수리 — 수리공 고용·원터치 수리';
+        if (roomsAll < 2) return '🛏️ 방 2개 만들기 — [＋ 방 붙이기]';
         if (((G.stats && G.stats.checkins) || 0) < 3) return '🧳 손님 3명 맞이하기 (' + ((G.stats && G.stats.checkins) || 0) + '/3)';
         var rest = 0; for (var j = 0; j < zAll.length; j++) if (zAll[j].type === 'restaurant' && zAll[j].status === 'valid') rest++;
-        if (rest < 1) return '🍽️ 레스토랑 만들기 — [✨ 새 시설]';
+        if (rest < 1) return '🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용';
         if (!m62Floor2Unlocked()) return '🏢 2층 열기';
         return '⭐ 손님 만족 리뷰 모으기';
       } catch (e) { return '🛏️ 방 만들기'; }
@@ -1601,6 +1751,7 @@
 .m62-pm-line { font-size:11px; font-weight:800; color:#2f7d4f; }
 .m62-pm-comp { font-size:10px; font-weight:700; color:#6b5540; line-height:1.3; }
 .m62-pm-inc { font-size:10.5px; font-weight:800; color:#a05a10; }
+.m62-pm-policy { margin:7px 0 0; font-size:9.5px; font-weight:700; color:#7a6048; line-height:1.35; }
 .m62-pm-go { flex-shrink:0; font-size:11px; font-weight:900; color:#a6761f; }
 .m62-pm-foot { margin-top:9px; display:flex; justify-content:center; }
 .m62-pm-direct { border:1.4px solid #d9c39a; background:#fbf5e8; color:#6b4a20; font-size:10.5px; font-weight:800; border-radius:999px; padding:5px 12px; cursor:pointer; }
@@ -1683,7 +1834,7 @@
         if (al && al.children && al.children.length) { var ar = al.getBoundingClientRect(); if (ar.height > 1) top = Math.max(top, ar.bottom - vpr.top + 5); }
         var sb = document.getElementById('m59SeasonBanner');
         if (sb && !sb.hidden) { var sr = sb.getBoundingClientRect(); if (sr.height > 2 && sr.left < 260) top = Math.max(top, sr.bottom - vpr.top + 5); }
-        /* M6.2.1: 휴식 중 계절 퀘스트 배지 숨김으로 알림 스트립이 사라질 때 구역 토글과 겹치지 않도록 */
+        /* M6.2.2: 휴식 중 계절 퀘스트 배지 숨김으로 알림 스트립이 사라질 때 구역 토글과 겹치지 않도록 */
         var zt = document.getElementById('m46ZoneToggle');
         if (zt && !zt.hidden) { var zr = zt.getBoundingClientRect(); if (zr.height > 2 && zr.width > 2) top = Math.max(top, zr.bottom - vpr.top + 5); }
         hud.style.top = Math.round(top) + 'px';
@@ -1937,7 +2088,7 @@
 
     try {
       window.__HA_M62__ = {
-        build: 'M6.2.1',
+        build: 'M6.2.2',
         verifiedFacilities: M62_VERIFIED_FACILITIES.slice(),
         hiddenFacilities: M62_HIDDEN_FACILITIES.slice(),
         packages: function () { return m62Json(M62_PACKAGES); },
@@ -1970,6 +2121,12 @@
         packageOf: function (zoneId) { var s = m62Ensure(); var k = s && s.pkg ? s.pkg[zoneId] : null; return k && M62_PACKAGES[k] ? { key: k, name: M62_PACKAGES[k].name, emoji: M62_PACKAGES[k].emoji, price: M62_PACKAGES[k].price } : null; },
         compatSeedRoom: m62CompatSeedRoom,
         noteSatisfied: function (kind) { m62NoteSatisfied(kind || 'debug'); return true; },
+        svcDone: function (g, src, sat) { return m62SvcDone(g, src, sat); },
+        swapQuote: function (zoneId, key) { try { var z = zoneById(zoneId); return m62SwapQuote(z, key); } catch (e) { return { ok: false, reason: 'err' }; } },
+        paidBasis: function (zoneId) { try { var z = zoneById(zoneId); var s = m62Ensure(); return z ? m62ZonePaidBasis(z, s && s.pkg ? s.pkg[z.id] : null) : 0; } catch (e) { return 0; } },
+        frameGap: function (ms) { return m62ApplyFrameGap(ms); },
+        policy: function () { return M62_SWAP_POLICY; },
+        closeInstallPanel: function () { m62CloseInstallPanel(); return true; },
         fever: function () { var s = m62Ensure(); return { active: m62FeverActive(), until: s ? s.feverUntil : 0, remain: m62FeverRemain(), count: s ? s.feverCount : 0, streak: s ? s.streak : 0, maxStreak: s ? s.maxStreak : 0, wasOn: s ? !!s.feverWasOn : false, streakNeed: M62_FEVER_STREAK, sec: M62_FEVER_SEC, mult: M62_FEVER_MULT }; },
         regulars: function () { var s = m62Ensure(); return s ? m62Json(s.regulars) : []; },
         regularNow: function () { var s = m62Ensure(); return s ? m62Json(s.regularNow) : {}; },

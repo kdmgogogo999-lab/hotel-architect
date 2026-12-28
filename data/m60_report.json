@@ -33,7 +33,7 @@
       "carrying": true,
       "domeOpen": 0,
       "x": 162,
-      "y": 321,
+      "y": 318,
       "ppu": 140,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -454,9 +454,9 @@
     },
     "overlay": {
       "o1": {
-        "frames": 284,
-        "heartsDrawn": 84,
-        "zzDrawn": 426,
+        "frames": 288,
+        "heartsDrawn": 80,
+        "zzDrawn": 432,
         "waveDrawn": 0,
         "lastHeartAt": 18.850000000000133,
         "last": {
@@ -469,9 +469,9 @@
         }
       },
       "o2": {
-        "frames": 408,
-        "heartsDrawn": 84,
-        "zzDrawn": 612,
+        "frames": 412,
+        "heartsDrawn": 80,
+        "zzDrawn": 618,
         "waveDrawn": 0,
         "lastHeartAt": 18.850000000000133,
         "last": {
@@ -484,7 +484,7 @@
         }
       },
       "lb1": {
-        "t": 8.622900000002236,
+        "t": 8.336199999999721,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -494,7 +494,7 @@
         "shared": false
       },
       "lb2": {
-        "t": 9.139800000000745,
+        "t": 8.85269999999972,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -572,7 +572,7 @@
         "powerBase": 2,
         "powerTarget": 2.7,
         "mult": 1,
-        "tick": 435,
+        "tick": 433,
         "day": 10,
         "season": "summer"
       },
@@ -580,7 +580,7 @@
         "powerBase": 2.5,
         "powerTarget": 3.4,
         "mult": 1.25,
-        "tick": 524,
+        "tick": 522,
         "day": 10,
         "season": "summer"
       }

@@ -1,6 +1,6 @@
 {
- "build": "M6.2.1",
- "title": "M6.2.1 Round 8 P1 4건(허니팁·구세이브 초기화·교체 보안·진짜 연속) + P2 핵심 QA",
+ "build": "M6.2.2",
+ "title": "M6.2.2 Round 8 P1 4건(허니팁·구세이브 초기화·교체 보안·진짜 연속) + P2 핵심 QA",
  "S1_static": {
   "build_tag": true,
   "diag_build": true,
@@ -93,12 +93,12 @@
  "S3_legacy_reset": {
   "ok": true,
   "before": {
-   "feverUntil": 20.3,
+   "feverUntil": 20.4,
    "streak": 0,
    "feverCount": 1,
    "regulars": 1,
    "polaroids": 4,
-   "restUntil": 90.3,
+   "restUntil": 90.4,
    "missionShown": false,
    "pkgKeys": 1
   },
@@ -215,7 +215,7 @@
   "extraModal": {
    "title": "🔄 패키지 교체 — 추가 가구 확인",
    "hasConfirm": true,
-   "body": "🪑 이 방에 패키지 외 직접 추가한 가구 1개가 있어요. 교체하면 추가 가구는 환급 +20원하고 ☁️ 클라우드 화이트(으)로 새 단장해요. (테마 차액 600원) 🔄 교체하기 취소"
+   "body": "🪑 이 방에 패키지 외 직접 추가한 가구 1개가 있어요. 교체하면 추가 가구는 환급 +20원하고 ☁️ 클라우드 화이트(으)로 새 단장해요. (추가 결제 600원) 💡 다운그레이드 차액은 환급 없이 재업그레이드에 그대로 써요 · 올릴 땐 이미 낸 금액을 빼고 차액만 결제. 🔄 교체하기 취소"
   },
   "extraNoChargeYet": true,
   "after2": {
@@ -259,7 +259,7 @@
   "preFever": 4,
   "fever": {
    "active": true,
-   "until": 320.3,
+   "until": 320.4,
    "remain": 20,
    "count": 1,
    "streak": 0,
@@ -314,7 +314,7 @@
  },
  "S8_gpt_round8": {
   "rest0": 90000,
-  "restAfterGameTime": 89929.3,
+  "restAfterGameTime": 89638.3,
   "missionAt300game": false,
   "quest": {
    "hidden": true,
@@ -322,7 +322,7 @@
    "tick": null
   },
   "at59": {
-   "remain": 30929.3,
+   "remain": 30638.3,
    "shown": false,
    "visible": false,
    "pending": true
@@ -352,7 +352,7 @@
     "honeyMult": 1,
     "feverMult": 1,
     "day": 3,
-    "at": 300.300000000034
+    "at": 300.400000000034
    },
    "totalDelta": 1.25,
    "paid": true
@@ -370,17 +370,23 @@
     true
    ],
    "active": 1,
-   "activeZones": [],
+   "activeZones": [
+    "corridor"
+   ],
    "allZones": [
     "lobby:valid",
     "room:valid",
-    "room:valid"
+    "room:valid",
+    "corridor:valid",
+    "corridor:valid",
+    "corridor:valid",
+    "corridor:valid"
    ],
-   "nextGoal": "🍽️ 레스토랑 만들기 — [✨ 새 시설]"
+   "nextGoal": "🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용"
   },
   "f1": {
-   "nextGoal": "🍽️ 레스토랑 만들기 — [✨ 새 시설]",
-   "allZones": 3
+   "nextGoal": "🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용",
+   "allZones": 7
   }
  },
  "S7_shot": {

@@ -1,0 +1,261 @@
+{
+ "build": "M6.2.2",
+ "title": "M6.2.2 GPT 90점 돌파 — 2F확장·교체정산·수리목표·뮤지 #505 P2",
+ "S1_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "m62_part_in_html": true,
+  "m61_landing": true,
+  "m62_a2_a3_a4": true,
+  "m62_p2": true,
+  "m51_svc_hook": true,
+  "m40_korean_label": true,
+  "m3view_upper_hint": true,
+  "notes_exists": true,
+  "roadmap_m622": true,
+  "readme_m622": true,
+  "readme_clean": true,
+  "qa_exists": true,
+  "qa_relative_path": true,
+  "qa_build_const": true
+ },
+ "S2_2f_landing": {
+  "unlock": {
+   "ok": true,
+   "cashAfter": 47000,
+   "cost": 3000
+  },
+  "li1": {
+   "floor": 1,
+   "landed": true,
+   "zones": [
+    {
+     "id": "z_5",
+     "type": "corridor",
+     "status": "valid",
+     "x1": 10,
+     "y1": 7,
+     "x2": 14,
+     "y2": 8,
+     "landing": true
+    }
+   ],
+   "landingCores": [
+    {
+     "uid": "i_6",
+     "itemId": "COM02",
+     "x": 12,
+     "y": 10,
+     "state": "ready"
+    }
+   ],
+   "transits": 1
+  },
+  "quotes": {
+   "room": {
+    "cost": 457,
+    "rect": null
+   },
+   "cor": {
+    "cost": 490
+   }
+  },
+  "build": {
+   "rooms": [
+    {
+     "id": "z_15",
+     "status": "valid",
+     "rect": [
+      7,
+      10,
+      10,
+      13
+     ]
+    }
+   ],
+   "pkg": {
+    "key": "natural",
+    "name": "포근 내추럴",
+    "emoji": "🌿",
+    "price": 400
+   },
+   "pathLen": 16
+  },
+  "cor": {
+   "before": [
+    10,
+    7,
+    14,
+    8
+   ],
+   "after": [
+    5,
+    7,
+    14,
+    8
+   ]
+  },
+  "legacy": {
+   "floor": 2,
+   "landed": true,
+   "zones": [
+    {
+     "id": "z_16",
+     "type": "corridor",
+     "status": "valid",
+     "x1": 10,
+     "y1": 7,
+     "x2": 14,
+     "y2": 8,
+     "landing": true
+    }
+   ],
+   "landingCores": [
+    {
+     "uid": "i_17",
+     "itemId": "COM02",
+     "x": 12,
+     "y": 10,
+     "state": "ready"
+    }
+   ],
+   "transits": 1
+  }
+ },
+ "S3_swap_policy": {
+  "policy": "다운그레이드 차액은 환급 없이 재업그레이드에 그대로 써요 · 올릴 땐 이미 낸 금액을 빼고 차액만 결제",
+  "totalSpent": 1400,
+  "refunds": 0,
+  "paidCostSum": 1400,
+  "recTotal": 1400,
+  "s1": {
+   "res": {
+    "diff": 0,
+    "refund": 0,
+    "paidBasisBefore": 1400,
+    "paidTotal": 1400,
+    "paidCostSum": 1400
+   },
+   "cashDelta": 0,
+   "pkg": {
+    "key": "natural",
+    "name": "포근 내추럴",
+    "emoji": "🌿",
+    "price": 400
+   },
+   "paid": 1400,
+   "rec": 1400
+  },
+  "s2": {
+   "res": {
+    "diff": 0,
+    "refund": 0,
+    "paidBasisBefore": 1400,
+    "paidTotal": 1400,
+    "paidCostSum": 1400
+   },
+   "cashDelta": 0,
+   "pkg": {
+    "key": "cloud",
+    "name": "클라우드 화이트",
+    "emoji": "☁️",
+    "price": 1400
+   },
+   "paid": 1400,
+   "rec": 1400
+  },
+  "modalPolicy": "💡 이미 낸 금액 1,400원은 그대로 인정돼요 — 다운그레이드 차액은 환급 없이 재업그레이드에 그대로 써요 · 올릴 땐 이미 낸 금액을 빼고 차액만 결제."
+ },
+ "S4_repair_goal": {
+  "goalRest": "🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용",
+  "goalBroken": "🔧 고장난 객실 수리 — 수리공 고용·원터치 수리",
+  "chipBroken": {
+   "text": "🎯 🔧 고장난 객실 수리 — 수리공 고용·원터치 수리",
+   "disp": "block",
+   "w": 246,
+   "h": 19,
+   "scrollW": 244,
+   "clientW": 244,
+   "clipped": false
+  },
+  "chipRest": {
+   "text": "🎯 🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용",
+   "disp": "block",
+   "scrollW": 244,
+   "clientW": 244,
+   "clipped": false
+  }
+ },
+ "S5_panel_autoclose": {
+  "panelBefore": {
+   "cls": "inspect-panel show",
+   "show": true
+  },
+  "panelAfter": {
+   "cls": "inspect-panel",
+   "show": false,
+   "disp": "none"
+  },
+  "chip": {
+   "rect": {
+    "x": 92,
+    "y": 631,
+    "w": 199,
+    "h": 27
+   },
+   "disp": "flex",
+   "hidden": false,
+   "atPoint": {
+    "id": "m62MissionText",
+    "cls": "m62-m-text",
+    "inChip": true,
+    "inPanel": false
+   },
+   "panelOverlap": 0,
+   "panelShow": false
+  },
+  "panelCloses": 2
+ },
+ "S6_p2_leftovers": {
+  "svc": {
+   "f0": 0,
+   "a1": true,
+   "s1": 1,
+   "a2": false,
+   "s2": 1,
+   "a3": true,
+   "s3": 1,
+   "stats": {
+    "feverStarts": 0,
+    "regularSeeds": 0,
+    "polaroidSnaps": 0,
+    "packagesOpened": 0,
+    "mealPayments": 0,
+    "svcImmediate": 2,
+    "svcScanned": 0,
+    "landings": 0,
+    "panelCloses": 0
+   }
+  },
+  "fg": {
+   "m0": 90000,
+   "d1": 250,
+   "m1": 89750,
+   "d2": 400,
+   "m2": 89350,
+   "m3": 150,
+   "shown3": false,
+   "d3": 400,
+   "m4": 0,
+   "shown4": true
+  },
+  "fa": {
+   "txt": "🤝 인재",
+   "title": "FA 시장 — 경력직 인재 영입"
+  }
+ },
+ "S7_screenshots": {
+  "s2f": "/workspace/hotel-architect-project/screenshots/m622_2f_unlock_and_build_ok.png",
+  "repair": "/workspace/hotel-architect-project/screenshots/m622_repair_goal_and_swap_policy.png"
+ }
+}

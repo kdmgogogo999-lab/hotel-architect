@@ -644,6 +644,8 @@
 
   /* ---------------- 4) 쉬운 모드 바 렌더 (HUD 갱신마다 시그니처 비교) ---------------- */
   function m40EasyState() {
+    /* M6.2.2 — 열려 있으나 복도·슬롯이 없는 빈 상층이면 최소 랜딩(연결 복도·계단 코어)을 먼저 보장 */
+    try { if (m40EasyOn && window.__HA_M61__ && typeof __HA_M61__.ensureLanding === 'function' && __HA_M61__.active() >= 1) __HA_M61__.ensureLanding(__HA_M61__.active()); } catch (eLand40) {}
     const key = [cityStage(), Math.round(G.cash), G.zones.length, G.instances.length, (G.goals.completed || 0), G.staff.length].join('|');
     if (key === m40QuoteKey && m40QuoteCache) return m40QuoteCache;
     const st = { room: m40FindRoomSpot(), up: m40UpgradeState(), cor: null, corIsNew: false, staffN: G.staff.length };
@@ -698,7 +700,7 @@
       f += '<span class="m40-easy-tip">💡 버튼 하나로 뚝딱! 직접 만지려면 →</span>';
     }
     if (stage >= 3) {
-      f += '<button type="button" class="m40-chip badge" data-m40="fa">🤝 FA</button>';
+      f += '<button type="button" class="m40-chip badge" data-m40="fa" title="FA 시장 — 경력직 인재 영입">🤝 인재</button>';
       f += '<button type="button" class="m40-chip" data-m40="branch">✈️ 지점</button>';
     }
     f += '<button type="button" class="m40-chip edit" data-m40="edit">🛠️ 직접 꾸미기</button>';

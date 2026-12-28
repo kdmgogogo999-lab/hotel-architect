@@ -22,14 +22,14 @@
  "S2_dining": {
   "run": {
    "served": 12,
-   "steps": 2655,
+   "steps": 3032,
    "ghostN": 0,
    "eyeServes": 0,
    "bubbleBad": 0,
-   "elevArrivals": 103,
-   "stairs": 60,
-   "elevRides": 69,
-   "elevTrips": 105,
+   "elevArrivals": 117,
+   "stairs": 115,
+   "elevRides": 62,
+   "elevTrips": 119,
    "upDiners": 12,
    "upFloorSet": [
     1,
@@ -40,7 +40,7 @@
     "3": 5
    },
    "m611": {
-    "seatPaths": 11,
+    "seatPaths": 10,
     "reroutes": 0,
     "ghostBlocked": 0,
     "ghostLoadClean": 0,
@@ -55,7 +55,29 @@
   "eventsSample": [
    {
     "t": "phase",
-    "gid": "g_67",
+    "gid": "g_105",
+    "phase": "walk",
+    "floor": 3,
+    "tf": 0,
+    "startFloor": {
+     "floor": 3,
+     "tableFloor": 0
+    }
+   },
+   {
+    "t": "phase",
+    "gid": "g_105",
+    "phase": "order",
+    "floor": 0,
+    "tf": 0,
+    "startFloor": {
+     "floor": 3,
+     "tableFloor": 0
+    }
+   },
+   {
+    "t": "phase",
+    "gid": "g_109",
     "phase": "walk",
     "floor": 1,
     "tf": 0,
@@ -66,7 +88,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_67",
+    "gid": "g_109",
     "phase": "order",
     "floor": 0,
     "tf": 0,
@@ -77,40 +99,18 @@
    },
    {
     "t": "phase",
-    "gid": "g_67",
+    "gid": "g_105",
     "phase": "eat",
     "floor": 0,
     "tf": 0,
     "startFloor": {
-     "floor": 1,
+     "floor": 3,
      "tableFloor": 0
     }
    },
    {
     "t": "phase",
-    "gid": "g_81",
-    "phase": "walk",
-    "floor": 1,
-    "tf": 0,
-    "startFloor": {
-     "floor": 1,
-     "tableFloor": 0
-    }
-   },
-   {
-    "t": "phase",
-    "gid": "g_81",
-    "phase": "order",
-    "floor": 0,
-    "tf": 0,
-    "startFloor": {
-     "floor": 1,
-     "tableFloor": 0
-    }
-   },
-   {
-    "t": "phase",
-    "gid": "g_81",
+    "gid": "g_109",
     "phase": "eat",
     "floor": 0,
     "tf": 0,
@@ -181,7 +181,7 @@
   },
   "stairsOnly": {
    "z2": {
-    "zid": "z_15",
+    "zid": "z_18",
     "status": "valid",
     "reasons": []
    },
@@ -264,12 +264,12 @@
    "2F": {
     "floor": 1,
     "text": "🛏️ 2층 객실/복도를 지어 보세요",
-    "at": 1798494101636
+    "at": 1798501645345
    },
    "3F": {
     "floor": 2,
     "text": "🛏️ 3층 객실/복도를 지어 보세요",
-    "at": 1798494102303
+    "at": 1798501646135
    }
   },
   "costCopy": {
@@ -378,7 +378,7 @@
     "jobs": 1
    },
    "2F": {
-    "zid": "z_16",
+    "zid": "z_19",
     "status": "valid",
     "reasons": [],
     "m34": "CLEANING",

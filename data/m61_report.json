@@ -149,21 +149,21 @@
    {
     "kind": "clean",
     "fid": 1,
-    "zid": "z_60"
+    "zid": "z_69"
    },
    {
     "kind": "clean",
     "fid": 3,
-    "zid": "z_64"
+    "zid": "z_73"
    }
   ],
   "z1": {
-   "id": "z_60",
+   "id": "z_69",
    "fid": 1,
    "status": "valid"
   },
   "z3": {
-   "id": "z_64",
+   "id": "z_73",
    "fid": 3,
    "status": "valid"
   },
@@ -223,38 +223,8 @@
    ],
    "states": [
     {
-     "uid": "i_11",
-     "item": "COM02",
-     "fid": 0,
-     "st": "ready"
-    },
-    {
-     "uid": "i_14",
-     "item": "COM02",
-     "fid": 0,
-     "st": "ready"
-    },
-    {
-     "uid": "i_17",
-     "item": "COM02",
-     "fid": 0,
-     "st": "ready"
-    },
-    {
-     "uid": "i_26",
-     "item": "COM01",
-     "fid": 0,
-     "st": "ready"
-    },
-    {
      "uid": "i_20",
      "item": "COM02",
-     "fid": 0,
-     "st": "ready"
-    },
-    {
-     "uid": "i_29",
-     "item": "COM01",
      "fid": 0,
      "st": "ready"
     },
@@ -265,7 +235,37 @@
      "st": "ready"
     },
     {
+     "uid": "i_26",
+     "item": "COM02",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_35",
+     "item": "COM01",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_29",
+     "item": "COM02",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_38",
+     "item": "COM01",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
      "uid": "i_32",
+     "item": "COM02",
+     "fid": 0,
+     "st": "ready"
+    },
+    {
+     "uid": "i_41",
      "item": "COM01",
      "fid": 0,
      "st": "ready"
@@ -278,7 +278,7 @@
     "zy": 1
    },
    "zone": {
-    "id": "z_34",
+    "id": "z_43",
     "fid": 4,
     "status": "valid",
     "res": [],
@@ -286,7 +286,7 @@
    },
    "rate": 168,
    "bed": {
-    "uid": "i_36",
+    "uid": "i_45",
     "fid": 4,
     "x": 4,
     "y": 1
@@ -310,7 +310,7 @@
    },
    "rate5": 168,
    "rev0": 0,
-   "rev1": 0,
+   "rev1": 168,
    "cleanStaffFloors": [
     "0",
     "1",
@@ -336,14 +336,14 @@
      "rate": 168,
      "bonus": 0.12,
      "extra": 18,
-     "at": 67.19999999999833
+     "at": 69.79999999999818
     },
-    "lastNewAt": 1798494130519,
+    "lastNewAt": 1798501670939,
     "railClicks": 5,
     "lastElevTrip": {
      "from": 3,
      "to": 4,
-     "at": 128.69999999999501
+     "at": 116.39999999999553
     }
    }
   },
@@ -399,7 +399,7 @@
     "active": 0,
     "guests": [
      "toRoom@2",
-     "toRoom@0"
+     "checkin@0"
     ],
     "elev": "moving@4 r0"
    },
@@ -409,7 +409,7 @@
      "inRoom@4",
      "toRoom@1"
     ],
-    "cash": 168341.32,
+    "cash": 168340.47,
     "rev": 336
    }
   },
@@ -418,21 +418,21 @@
     {
      "kind": "clean",
      "fid": 1,
-     "zid": "z_60"
+     "zid": "z_69"
     },
     {
      "kind": "clean",
      "fid": 3,
-     "zid": "z_64"
+     "zid": "z_73"
     }
    ],
    "z1": {
-    "id": "z_60",
+    "id": "z_69",
     "fid": 1,
     "status": "valid"
    },
    "z3": {
-    "id": "z_64",
+    "id": "z_73",
     "fid": 3,
     "status": "valid"
    },
@@ -456,22 +456,22 @@
   },
   "reload": {
    "ready": true,
-   "cash": 168139,
+   "cash": 168138,
    "day": 2,
    "active": 0,
    "room5": {
-    "id": "z_34",
+    "id": "z_43",
     "fid": 4,
     "status": "valid",
     "rate": 168,
     "clean": 100
    },
    "transits": [
-    1,
-    1,
     2,
     2,
-    2
+    3,
+    3,
+    3
    ]
   },
   "shot5f_path": "/workspace/hotel-architect-project/screenshots/m61_5f_active_guest.png",

@@ -24,7 +24,7 @@
   "setup": {
    "active": 4,
    "z0": {
-    "id": "z_20",
+    "id": "z_29",
     "type": "restaurant",
     "name": "레스토랑 1",
     "floorId": 0,
@@ -120,7 +120,7 @@
   "mirror5Fonly": {
    "any1F": true,
    "z5": {
-    "id": "z_44",
+    "id": "z_53",
     "type": "restaurant",
     "name": "레스토랑 1",
     "floorId": 4,
@@ -315,8 +315,8 @@
     "stockBuyDay": 1,
     "total": 5
    },
-   "reviewsTotal": 0,
-   "grade": 50
+   "reviewsTotal": 2,
+   "grade": 52
   },
   "afterRestore": {
    "ok": true,
@@ -338,7 +338,7 @@
     "normalized": 0,
     "markPrunes": 0,
     "lastReset": {
-     "at": 1798493981438,
+     "at": 1798501529831,
      "day": 1,
      "cleared": {
       "paid": 2,
@@ -376,8 +376,8 @@
      "at": 0.1
     }
    },
-   "reviewsTotal": 0,
-   "grade": 50
+   "reviewsTotal": 2,
+   "grade": 52
   },
   "afterTick2": {
    "rewards": {
@@ -389,8 +389,8 @@
      "at": 0.1
     }
    },
-   "reviewsTotal": 0,
-   "grade": 50
+   "reviewsTotal": 2,
+   "grade": 52
   },
   "normal": {
    "ok2": true,
@@ -414,18 +414,18 @@
  },
  "S6_bar_cook": {
   "bar5Fto1F": {
-   "gid": "g_102",
+   "gid": "g_52",
    "paidAt": {
     "barServed": 1,
     "floor": 0,
-    "zoneId": "z_20",
+    "zoneId": "z_29",
     "svcOk": [
      "bar"
     ],
     "paid": 207,
     "tips": 3,
     "barTotal": 39,
-    "steps": 1782
+    "steps": 322
    },
    "barServed0": 0,
    "barServed": 1,
@@ -436,7 +436,7 @@
    "stock0": 10,
    "stock": 10,
    "left": true,
-   "steps": 1831,
+   "steps": 371,
    "t": 38
   },
   "barSameFloor1F": {
@@ -518,7 +518,7 @@
       "fac:restaurant": {
        "key": "restaurant",
        "zoneId": "z_9",
-       "baseline": true,
+       "baseline": false,
        "day": 1,
        "at": 26.85
       }
@@ -608,30 +608,18 @@
   },
   "barPaid": {
    "ok": true,
-   "steps": 1365,
-   "gid": "g_98",
+   "steps": 330,
+   "gid": "g_77",
    "barServed": 1,
    "fees": [
     "🥬 식자재 -40원 (+12)",
     "+168원",
-    "팁 +11원",
+    "팁 +2원",
     "⭐ 3",
-    "팁 +1원",
+    "팁 +2원",
     "+168원",
-    "팁 +7원",
-    "+168원",
-    "⭐ 3",
-    "+168원",
-    "⭐ 3",
-    "+168원",
-    "⭐ 4",
-    "+168원",
-    "⭐ 3",
-    "+168원",
-    "⭐ 4",
-    "+168원",
-    "⭐ 3",
-    "+39원"
+    "+39원",
+    "팁 +3원"
    ]
   },
   "shot": "/workspace/hotel-architect-project/screenshots/m613_stock_5f_and_bar_paid.png"

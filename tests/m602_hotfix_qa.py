@@ -114,16 +114,16 @@ def run_static(report):
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     notes = PROJ / 'M6_0_2_NOTES.md'
     st = {
-        'build_tag': ('BUILD=M6.2.1' in html and 'data-build-end="M6.2.1"' in html),
-        'diag_build': "build: 'M6.2.1'" in html,
+        'build_tag': ('BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html),
+        'diag_build': "build: 'M6.2.2'" in html,
         'm602_part_in_html': 'M6.0.2 — 핫픽스' in html,
         'm602_features': all(s in m602 for s in ['m602AutoCleanTick', 'm602RoomStatus', 'm602ReasonLabel', 'm602RoomInspectorHtml', 'm602SyncBedBar', 'm602HaneulPortrait', 'm602ZoneCleanJobs', 'M602.stats', '__HA_M602__']),
         'winter_couple_guard': ('첫눈 커플' in m601 and "q.key === 'winter'" in m601 and 'm60SpawnParty' in m601),
         'opening_start_next': ('m49StartNext' in (PROJ / 'm2_parts' / 'm49_extras.js').read_text(encoding='utf-8')),
         'm602_no_external': ('src="http' not in m602 and 'fetch(' not in m602 and m602.count('http://') == 1),
         'notes_exists': notes.exists() and 'M6.0.2' in notes.read_text(encoding='utf-8'),
-        'roadmap_m602': 'BUILD=M6.2.1' in roadmap and 'M6.2.1' in roadmap,
-        'readme_m602': 'BUILD=M6.2.1' in readme and 'M6.2.1' in readme and 'tests/m602_hotfix_qa.py' in readme,
+        'roadmap_m602': 'BUILD=M6.2.2' in roadmap and 'M6.2.2' in roadmap,
+        'readme_m602': 'BUILD=M6.2.2' in readme and 'M6.2.2' in readme and 'tests/m602_hotfix_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'readme_size_units': ('MiB' in readme and 'MB' in readme),
     }

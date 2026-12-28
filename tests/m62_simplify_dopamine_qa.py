@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """M6.2 QA — 조작 단순화(패키지 3탭) · 미구현 시설 완전 숨김 · 도파민(몽글타임·단골·폴라로이드) · 카운터만 시작
 
-  S1 정적 검사 (BUILD=M6.2.1 · m62_simplify_dopamine.js · __HA_M62__ · 문서/노트)
+  S1 정적 검사 (BUILD=M6.2.2 · m62_simplify_dopamine.js · __HA_M62__ · 문서/노트)
   S2 방 만들기 3탭 이내(테마 패키지 3종) + 기존 방 패키지 교체 + 개별 조작 0으로 입실·결제·청소
   S3 미구현 시설 완전 숨김 — 모든 탭·목록·모달·목표·알림·툴팁·토스트·계절 패널 스캔: 수영장/pool/준비 중 0건
   S4 몽글타임 — 만족 5연속 → 20초 팁 ×2.0 → 종료 원복(재로드 안전, 중복 0)
@@ -34,7 +34,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.2.1'
+BUILD = 'M6.2.2'
 BAD_RE = re.compile(r'수영장|pool|준비\s?중|파도풀|인피니티풀|미러볼|비트 플로어|DJ 몽글|댄스', re.I)
 
 
@@ -128,17 +128,17 @@ def run_static(report):
     notes = PROJ / 'M6_2_NOTES.md'
     qa = PROJ / 'tests' / 'm62_simplify_dopamine_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.2.1' in html and 'data-build-end="M6.2.1"' in html,
-        'diag_build': "build: 'M6.2.1'" in html and "copyVersion = 'M6.2.1'" in html,
-        'm62_part_in_html': 'window.__HA_M62__ = {' in html and "build: 'M6.2.1'" in m62,
+        'build_tag': 'BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html,
+        'diag_build': "build: 'M6.2.2'" in html and "copyVersion = 'M6.2.2'" in html,
+        'm62_part_in_html': 'window.__HA_M62__ = {' in html and "build: 'M6.2.2'" in m62,
         'm62_no_external': ('http://' not in m62) and ('https://' not in m62),
-        'm613_part_bumped': 'window.__HA_M613__ = {' in html and "build: 'M6.2.1'" in m613,
+        'm613_part_bumped': 'window.__HA_M613__ = {' in html and "build: 'M6.2.2'" in m613,
         'm62_features': all(s in m62 for s in ['M62_VERIFIED_FACILITIES', 'M62_HIDDEN_FACILITIES', "['pool', 'dance']", 'M62_PACKAGES', 'M62_FEVER_STREAK = 5', 'M62_FEVER_SEC = 20', 'M62_FEVER_MULT = 2.0', 'M62_REG_BONUS_PCT = 0.25', 'M62_POLAROIDS', 'm62BuildCounterStart', 'M62_REST_MIN = 60', 'M62_REST_MAX = 120', 'm62MissionTick', 'compatSeedRoom', 'm62SwapPackage']),
         'm62_fever_wraps': all(s in m62 for s in ['staffWorkReward', 'checkinDone', 'reviewAfter', 'addRevenue']),
         'm62_no_pool_ui': ('M37_ADS' in m62 and 'openPanel' in m62 and 'm37ZoneOrder' in m62 and 'm40OpenFacilities' in m62 and 'm33RenderSheet' in m62),
         'notes_exists': notes.exists() and 'M6.2' in notes.read_text(encoding='utf-8'),
-        'roadmap_m62': 'BUILD=M6.2.1' in roadmap and 'M6.2.1' in roadmap,
-        'readme_m62': 'BUILD=M6.2.1' in readme and 'M6.2.1' in readme and 'tests/m62_simplify_dopamine_qa.py' in readme,
+        'roadmap_m62': 'BUILD=M6.2.2' in roadmap and 'M6.2.2' in roadmap,
+        'readme_m62': 'BUILD=M6.2.2' in readme and 'M6.2.2' in readme and 'tests/m62_simplify_dopamine_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -515,7 +515,7 @@ def scenario_s5_regular_polaroid(b, URL, report):
     print('[S5 regular re]', json.dumps(r1, ensure_ascii=False)[:500])
     assert_true(r1['tip'] is not None, ('S5: 단골 재방문 발생', r1))
     tip = r1['tip']
-    assert_true(tip['pct'] == 0.25 and tip['actualTip'] == 1 and abs(tip['bonus'] - round(tip['actualTip'] * 0.25 * 100) / 100) < 1e-9, ('S5: 단골 보너스 팁 = 실제 팁×25% (M6.2.1)', tip))
+    assert_true(tip['pct'] == 0.25 and tip['actualTip'] == 1 and abs(tip['bonus'] - round(tip['actualTip'] * 0.25 * 100) / 100) < 1e-9, ('S5: 단골 보너스 팁 = 실제 팁×25% (M6.2.2)', tip))
     assert_true(r1['regularTips'] == tip['bonus'] and r1['regularVisits'] == 1, ('S5: 단골 팁 1회만 지급', r1['regularTips'], r1['regularVisits']))
     assert_true('firstRegular' in r1['polaroids'], ('S5: 첫 단골 재방문 폴라로이드', r1['polaroids']))
 
@@ -632,7 +632,7 @@ def scenario_s6_counter_start(b, URL, report):
     assert_true(r2['mission']['shown'] is False and r2['mission']['visible'] is False, ('S6: 첫 방 완성 직후 미션 미등장', r2['mission']))
     assert_true(r2['tutDone'] is True, ('S6: 첫 방 완성 시 튜토리얼 완료', r2))
 
-    # active 60~120초(기본 90초) 뒤 등장 — M6.2.1: 배속 무관 실제 활성 wall-clock(restRemainingMs)
+    # active 60~120초(기본 90초) 뒤 등장 — M6.2.2: 배속 무관 실제 활성 wall-clock(restRemainingMs)
     r3 = pg.evaluate("""() => {
       const G = __HA.G; G.spawnT = 99999; G.guests.length = 0;
       __HA_M62__.advanceActiveMs(59000);
@@ -648,7 +648,7 @@ def scenario_s6_counter_start(b, URL, report):
     assert_true(r3['at91']['title'].find('미션') != -1 and r3['at91']['title'].find('손님 3명') != -1, ('S6: 첫 계절 미션 문구', r3['at91']['title']))
     assert_true(r3['ui'] and r3['ui']['hidden'] is False and '미션' in r3['ui']['text'], ('S6: 미션 카드 UI 표시', r3['ui']))
 
-    # 미션 완료: 손님 3명 맞이 → 보너스 +150원 (M6.2.1 계절 퀘스트와 통일)
+    # 미션 완료: 손님 3명 맞이 → 보너스 +150원 (M6.2.2 계절 퀘스트와 통일)
     r4 = pg.evaluate("""() => {
       const G = __HA.G;
       const cash0 = G.cash; const before = __HA_M62__.mission().progress;

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""M6.2.1 QA — Round 8 P1 4건 + P2 핵심 (허니팁·구세이브 초기화·교체 보안·진짜 연속 + 새 시설 실화면)
+"""M6.2.2 QA — Round 8 P1 4건 + P2 핵심 (허니팁·구세이브 초기화·교체 보안·진짜 연속 + 새 시설 실화면)
 
-  S1 정적 검사 (BUILD=M6.2.1 · m62 M6.2.1 기능 상수/API · 문서/노트)
+  S1 정적 검사 (BUILD=M6.2.2 · m62 M6.2.2 기능 상수/API · 문서/노트)
   S2 P1-1 허니 우드 "팁 +15%" 실측 — natural vs honey 동일 조건 비교 (체크인 1→1.15 · 서빙 3→3.45 · 청소 1→1.15 · 단골 37.5→43.13 · 피버 ×2.0)
   S3 P1-2 구 세이브 같은 세션 로드 시 G.m62 전체 초기화 (feverUntil/streak/regulars/polaroids/restUntil/mission…)
   S4 P1-3 패키지 교체 보안 — 사전 검증(실패 시 차감 0) · 같은 테마 차단(모달 비활성) · paidCost 실제 지불 기준 분배 · 추가 가구 확인+환급 · 다운그레이드 기준 유지
@@ -37,7 +37,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.2.1'
+BUILD = 'M6.2.2'
 BAD_RE = re.compile(r'수영장|pool|댄스|dance', re.I)
 
 
@@ -138,9 +138,9 @@ def run_static(report):
     notes = PROJ / 'M6_2_1_NOTES.md'
     qa = PROJ / 'tests' / 'm621_round8_fixes_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.2.1' in html and 'data-build-end="M6.2.1"' in html,
-        'diag_build': "build: 'M6.2.1'" in html and "copyVersion = 'M6.2.1'" in html,
-        'm62_part_in_html': 'window.__HA_M62__ = {' in html and "build: 'M6.2.1'" in m62 and 'var M62_BUILD = \'M6.2.1\'' in m62,
+        'build_tag': 'BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html,
+        'diag_build': "build: 'M6.2.2'" in html and "copyVersion = 'M6.2.2'" in html,
+        'm62_part_in_html': 'window.__HA_M62__ = {' in html and "build: 'M6.2.2'" in m62 and 'var M62_BUILD = \'M6.2.2\'' in m62,
         'm62_no_external': ('http://' not in m62) and ('https://' not in m62),
         'm62_p1_features': all(s in m62 for s in [
             'M62_HONEY_TIP_MULT = 1.15', 'm62ApplyTipBonus', 'm62ZoneHoneyMult', 'm62GuestHoneyMult', 'm62JobHoneyMult',
@@ -152,8 +152,8 @@ def run_static(report):
         'm62_item_fullscan': ("d.allowedZones.indexOf('*') === -1" in m62) and ('for (var az = 0; az < d.allowedZones.length; az++)' in m62) and ('/수영장|수영|파도풀|인피니티풀|풀장|댄스|미러볼|비트\\s*플로어|DJ\\s*몽글|pool|dance/i.test(hay)' in m62),
         'm62_api': all(s in m62 for s in ['precheckSwap:', 'tipInfo:', 'polaroidDays:', 'itemVisible:', 'scanServices:']),
         'notes_exists': notes.exists() and 'M6.2.1' in notes.read_text(encoding='utf-8') and '허니' in notes.read_text(encoding='utf-8'),
-        'roadmap_m621': 'BUILD=M6.2.1' in roadmap and 'M6.2.1' in roadmap,
-        'readme_m621': 'BUILD=M6.2.1' in readme and 'M6.2.1' in readme and 'tests/m621_round8_fixes_qa.py' in readme,
+        'roadmap_m621': 'BUILD=M6.2.2' in roadmap and 'M6.2.2' in roadmap,
+        'readme_m621': 'BUILD=M6.2.2' in readme and 'M6.2.2' in readme and 'tests/m621_round8_fixes_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
         'qa_relative_path': str(PROJ) not in qa.read_text(encoding='utf-8'),
@@ -164,7 +164,7 @@ def run_static(report):
         assert_true(v is True, ('S1 static ' + k, st))
     # m62 기존 QA 정적(회귀)도 그대로 통과해야
     old = (PROJ / 'tests' / 'm62_simplify_dopamine_qa.py').read_text(encoding='utf-8')
-    assert_true('M6.2.1' in old and 'BUILD = \'M6.2.1\'' in old, ('S1: m62 QA 버전 갱신', None))
+    assert_true('M6.2.2' in old and 'BUILD = \'M6.2.2\'' in old, ('S1: m62 QA 버전 갱신', None))
 
 
 # =============================================================================
@@ -651,9 +651,10 @@ def scenario_s8_gpt_round8(b, URL, report):
     okb = r['okBonus']
     assert_true(okb['regTipsDelta'] == 0.25 and okb['lastTip'] and okb['lastTip']['actualTip'] == 1 and okb['lastTip']['bonus'] == 0.25 and okb['totalDelta'] == 1.25 and okb['paid'] is True, ('S8 ②: 결제 성공 체크인만 실제 팁 1원×25%=0.25 보너스(총 1.25)', okb))
     assert_true(r['noDouble']['regSame'] == 0 and r['noDouble']['visits'] == 1, ('S8 ②: 단골 보너스 중복 지급 0', r['noDouble']))
-    assert_true(r['missionDone'] is True and all(r['f5']['unlocks']) and r['f5']['active'] == 1 and r['f5']['activeZones'] == [], ('S8 ④: 2~5F 해금·2F 보기(빈 층)', r['f5']))
+    # M6.2.2 — 빈 상층 해금 시 최소 연결 복도(landing)가 자동 보장되므로 2F에는 복도만 있고 객실은 없다
+    assert_true(r['missionDone'] is True and all(r['f5']['unlocks']) and r['f5']['active'] == 1 and all(t == 'corridor' for t in r['f5']['activeZones']) and len(r['f5']['activeZones']) >= 1, ('S8 ④: 2~5F 해금·2F 보기(객실 없는 층 + 랜딩 복도)', r['f5']))
     assert_true(len([1 for z in r['f5']['allZones'] if z == 'room:valid']) >= 2 and '방 2개' not in r['f5']['nextGoal'] and '방 2개' not in r['f1']['nextGoal'], ('S8 ④: 전층 집계로 2F에서도 방 2개 회귀 0', r['f5'], r['f1']))
-    assert_true(r['f5']['nextGoal'] == r['f1']['nextGoal'] and r['f5']['nextGoal'] == '🍽️ 레스토랑 만들기 — [✨ 새 시설]', ('S8 ④: 층과 무관하게 같은 다음 목표(레스토랑)', r['f5']['nextGoal'], r['f1']['nextGoal']))
+    assert_true(r['f5']['nextGoal'] == r['f1']['nextGoal'] and r['f5']['nextGoal'] == '🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용', ('S8 ④: 층과 무관하게 같은 다음 목표(레스토랑)', r['f5']['nextGoal'], r['f1']['nextGoal']))
     report['S8_gpt_round8'] = r
     assert_true(len(errs) == 0, ('S8 errs', errs[:4]))
     ctx.close()
@@ -697,7 +698,7 @@ def scenario_s7_shot(b, URL, report):
     pg.wait_for_timeout(350)
     raw = tmp / 'm621_new_facilities_raw.png'
     pg.screenshot(path=str(raw))
-    out = compose([str(raw)], 'M6.2.1 — 새 시설 실화면 (수영장 0건)',
+    out = compose([str(raw)], 'M6.2.2 — 새 시설 실화면 (수영장 0건)',
                   '패키지 모달을 닫은 뒤 연 진짜 새 시설 목록',
                   ['새 시설 — 레스토랑·바·스파·헬스장 4종'],
                   'CATALOG 126종 중 미구현 6종 숨김 · 가구 시트 0건',
@@ -719,7 +720,7 @@ def main():
     os.makedirs(DATA, exist_ok=True)
     os.makedirs(SHOTS, exist_ok=True)
     rp = DATA / 'm621_report.json'
-    report = {'build': BUILD, 'title': 'M6.2.1 Round 8 P1 4건(허니팁·구세이브 초기화·교체 보안·진짜 연속) + P2 핵심 QA'}
+    report = {'build': BUILD, 'title': 'M6.2.2 Round 8 P1 4건(허니팁·구세이브 초기화·교체 보안·진짜 연속) + P2 핵심 QA'}
     if kinds is not None and rp.exists():
         try:
             old = json.loads(rp.read_text(encoding='utf-8'))
@@ -753,9 +754,9 @@ def main():
     srv.shutdown()
     rp.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     if kinds is None:
-        print('\n[ALL PASS] M6.2.1 QA — report:', str(rp))
+        print('\n[ALL PASS] M6.2.2 QA — report:', str(rp))
     else:
-        print('\n[PASS] M6.2.1 QA (%s)' % only)
+        print('\n[PASS] M6.2.2 QA (%s)' % only)
 
 
 if __name__ == '__main__':

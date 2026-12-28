@@ -1199,8 +1199,12 @@
       }
       // M3.1 — empty-lot onboarding: soft pulse highlight over the recommended first lobby spot (Muse #311-1)
       // M6.1.1 — 빈 2F~5F 에서는 '여기에 로비 자리를 그려요' 대신 상층 안내('N층 객실/복도를 지어 보세요')
-      if (!G.zones.length && !G.instances.length) {
-        const _m611f = (typeof window !== 'undefined' && window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready()) ? (__HA_M61__.active() | 0) : 0;
+      // M6.2.2 — 상층은 자동 랜딩(연결 복도·계단)이 생겨도 객실이 없으면 상층 안내를 계속 보여준다
+      const _m611fEarly = (typeof window !== 'undefined' && window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready()) ? (__HA_M61__.active() | 0) : 0;
+      const _m611HasRoom = (G.zones || []).some(function (z) { return z && z.type === 'room'; });
+      const _m611ShowHint = _m611fEarly > 0 ? !_m611HasRoom : (!G.zones.length && !G.instances.length);
+      if (_m611ShowHint) {
+        const _m611f = _m611fEarly;
         const px1 = clamp(G.entry.x - 1, 0, Math.max(0, G.cols - 4));
         const py2 = Math.max(0, G.rows - 2), py1 = Math.max(0, py2 - 1);
         const pw = Math.min(4, G.cols - px1), ph = py2 - py1 + 1;
@@ -2001,7 +2005,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.2.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.2.2', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

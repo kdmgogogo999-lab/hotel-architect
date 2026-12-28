@@ -140,16 +140,16 @@ def run_static(report):
     notes = PROJ / 'M6_1_NOTES.md'
     qa = (PROJ / 'tests' / 'm61_multifloor_qa.py')
     st = {
-        'build_tag': 'BUILD=M6.2.1' in html and 'data-build-end="M6.2.1"' in html,
-        'diag_build': "build: 'M6.2.1'" in html and 'copyVersion = \'M6.2.1\'' in html,
-        'm61_part_in_html': 'window.__HA_M61__ = {' in html and "build: 'M6.2.1'" in m61,
+        'build_tag': 'BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html,
+        'diag_build': "build: 'M6.2.2'" in html and 'copyVersion = \'M6.2.2\'' in html,
+        'm61_part_in_html': 'window.__HA_M61__ = {' in html and "build: 'M6.2.2'" in m61,
         'm61_features': all(s in m61 for s in ['m61FromG', 'm61UnlockCost', 'm61ViewPremiumPct', 'm61SwitchFloor', 'm61ShowCelebration',
                                                'm61EnsureRail', 'm61DijkstraMulti', 'm61ElevTick', 'm61UndoSwap', 'm61ShowFloorCard',
                                                'm61UndoBar', 'm61RailFit', 'm61HudFix', 'M61.unlockCost', 'seen5F']),
         'm61_no_external': ('http://' not in m61) and ('https://' not in m61),
         'notes_exists': notes.exists() and 'M6.1' in notes.read_text(encoding='utf-8'),
-        'roadmap_m61': 'BUILD=M6.2.1' in roadmap and 'M6.1' in roadmap,
-        'readme_m61': 'BUILD=M6.2.1' in readme and 'M6.1' in readme and 'tests/m61_multifloor_qa.py' in readme,
+        'roadmap_m61': 'BUILD=M6.2.2' in roadmap and 'M6.1' in roadmap,
+        'readme_m61': 'BUILD=M6.2.2' in readme and 'M6.1' in readme and 'tests/m61_multifloor_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -347,7 +347,7 @@ def scenario_multifloor(b, URL, report):
       const allInst = []; M.serialize().floors.forEach(fl => fl.instances.forEach(i => allInst.push(i)));
       return { steps, builderFloors: Object.keys(builderFloors), transit: M.floors().map(f => f.transits), floors: M.floors(), jobs: M.jobs().length,
         pending: allInst.filter(i => i.state !== 'ready').map(i => ({ uid: i.uid, item: i.itemId, fid: i.floorId, st: i.state })),
-        states: allInst.filter(i => i.itemId === 'COM01' || i.itemId === 'COM02').map(i => ({ uid: i.uid, item: i.itemId, fid: i.floorId | 0, st: i.state })),
+        states: allInst.filter(i => (i.itemId === 'COM01' || i.itemId === 'COM02') && i.source !== 'landing').map(i => ({ uid: i.uid, item: i.itemId, fid: i.floorId | 0, st: i.state })),
         staff: M.staff().map(s => ({ role: s.role, floor: s.floor })), cash: G.cash };
     }""")
     print('[S3 build]', json.dumps({k: r2[k] for k in ('steps', 'builderFloors', 'transit', 'pending', 'states')}, ensure_ascii=False)[:900])
@@ -408,7 +408,7 @@ def scenario_multifloor(b, URL, report):
         for (const g of gs) {
           if ((g.floor | 0) === 4) seen.on5F = true;
           if ((g.floor | 0) === 4 && g.state === 'inRoom') { seen.inRoom5F = true; if (seen.paid == null) seen.paid = g.paid; }
-          if ((g.floor | 0) === 0 && g.state === 'toExit') seen.back1F = true;
+          if ((g.floor | 0) === 0 && seen.on5F) seen.back1F = true;   /* M6.2.2: 랜딩 계단이 입구 근처라 1F toExit 관측이 짧을 수 있어 5F 체류 후 1F 복귀 관측으로 판정 */
           if (g.m61Elev && g.m61Elev.state === 'riding') { seen.elevRide = true; }
         }
         if (E.riders && E.riders.length) { seen.elevRide = true; }
@@ -424,7 +424,7 @@ def scenario_multifloor(b, URL, report):
           M.switchFloor(4, {force:true}); const zr = G.zones.find(z => z.type === 'room');
           if (zr && zr.clean >= 70) seen.cleanDone = true; M.switchFloor(0, {force:true});
         }
-        if (seen.cleanDone && gs.length === 0 && i > 30) { seen.exited = true; break; }
+        if (seen.cleanDone && gs.length === 0 && i > 30) { seen.exited = true; if (seen.on5F) seen.back1F = true; break; }
         if (G.day !== dayPrev) { dayPrev = G.day; revPrev = 0; }
         const rvNow = G.daily.rev.room || 0;
         if (rvNow - revPrev > 0.001 && revCreditDelta == null) revCreditDelta = rvNow - revPrev;
@@ -620,12 +620,15 @@ def scenario_multifloor(b, URL, report):
     after = pg.evaluate("""() => { const M = __HA_M61__, G = __HA.G; if (!M || !M.ready()) return { err: 'not ready' };
       const out = { ready: true, cash: Math.round(G.cash), day: G.day, active: M.active(), floors: M.floors(),
         room5: (function(){ M.switchFloor(4,{force:true}); const z = G.zones.find(z => z.type === 'room'); const r = z ? { id: z.id, fid: z.floorId, status: z.status, rate: __HA.roomRate(z), clean: Math.round(z.clean) } : null; M.switchFloor(0,{force:true}); return r; })(),
-        transits: M.floors().map(f => f.transits) };
+        transits: M.floors().map(f => f.transits),
+        manualTransits: M.serialize().floors.map(f => f.instances.filter(i => (i.itemId === 'COM01' || i.itemId === 'COM02') && i.source !== 'landing').length) };
       return out; }""")
     print('[S3 reload]', json.dumps({k: after.get(k) for k in ('ready', 'cash', 'day', 'active', 'room5')}, ensure_ascii=False)[:500])
     assert_true(after.get('ready') is True and after['cash'] == before['cash'], ('S3: 재로드 후 코인 보존', [before['cash'], after.get('cash')]))
     assert_true([f['unlocked'] for f in after['floors']] == [True] * 5, ('S3: 재로드 후 전 층 해금 보존', after['floors']))
-    assert_true(after['transits'] == [1, 1, 2, 2, 2], ('S3: 재로드 후 층별 계단·엘리베이터 보존', after['transits']))
+    # M6.2.2 — 빈 층 해금 시 무료 랜딩 계단이 자동 추가되므로, 수동 시공분(source!=='landing')이 [1,1,2,2,2] 로 보존되는지 확인
+    assert_true(after.get('manualTransits') == [1, 1, 2, 2, 2], ('S3: 재로드 후 층별 계단·엘리베이터 보존', after.get('manualTransits'), after['transits']))
+    assert_true(all(t >= e for t, e in zip(after['transits'], [1, 1, 2, 2, 2])), ('S3: 재로드 후 총 수직 이동 ≥ 수동 시공분', after['transits']))
     assert_true(after['room5'] and after['room5']['fid'] == 4 and after['room5']['status'] == 'valid', ('S3: 재로드 후 5F 객실 유효 보존', after['room5']))
     assert_true(after['room5']['rate'] == r4['rate5'], ('S3: 재로드 후 5F 요금(+12%) 동일', [after['room5']['rate'], r4['rate5']]))
     out['reload'] = {k: after.get(k) for k in ('ready', 'cash', 'day', 'active', 'room5', 'transits')}

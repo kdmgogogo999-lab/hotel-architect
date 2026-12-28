@@ -1168,6 +1168,8 @@
       }
       var bonusSat = q === 'super' ? 12 : q === 'tasty' ? 8 : 5;
       g.satisfaction = Math.min(100, g.satisfaction + bonusSat);
+      /* M6.2.2 — svcOk 완료 시점의 체감 만족도를 즉시 기록(틱 스캔 지연·손님 조기 퇴장 누락 방지) */
+      try { if (typeof window.__m62SvcDone === 'function') window.__m62SvcDone(g, 'restaurant', g.satisfaction); } catch (e62svc) {}
       var eatSec = m51EatSeconds(q);
       m51PushState(o, g, 'SERVED');
       m51PushState(o, g, 'PAID');
@@ -2365,7 +2367,7 @@
 
     /* ---------------- 11) 공개 API ---------------- */
     window.__HA_M51__ = {
-      build: 'M6.2.1',
+      build: 'M6.2.2',
       keys: M51_KEYS.slice(),
       dishes: function () { return M51_DISHES.map(function (d) { return { id: d.id, no: d.no, cat: d.cat, name: d.name, star: d.star, min: d.min, price: d.price, form: d.form }; }); },
       categories: function () { return M51_CATS.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; }); },
