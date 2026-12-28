@@ -667,10 +667,12 @@
         const p = project(ax, 0, az);
         let si = 0;
         try { si = Math.max(0, (typeof HAIR_STYLES !== 'undefined' ? HAIR_STYLES : ['short', 'bun', 'bob', 'spiky']).indexOf(s.profile && s.profile.style)); } catch (e) {}
-        /* M5.8 — 요리사는 기존 흰 조리복·조리모 스프라이트(staff:server) 사용 · 서빙(server)은 콩이 Canvas 2D */
+        /* M6.0 — 요리사는 기존 흰 조리복·조리모 스프라이트(staff:server) · 서빙(server) 「콩이」는 전용 3D 아틀라스(kong:<dir> / kongs:<dir> 서빙) */
         const roleKey = (s.role === 'chef') ? 'server' : s.role;
         const isKong = (s.role === 'server');
-        cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: (isKong ? null : charFrameKey('staff:' + roleKey + ':' + si, st.dir)), baseKey: (isKong ? null : ('staff:' + roleKey + ':' + si)), dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, role: s.role, kong: isKong, m58chefSlot: m58chefSlot, m54inside: (dOver !== null && !m58chefSlot), yLift: (dOver !== null ? (m58chefSlot ? 0.58 : 0.26) : 0) });
+        let kongBase = 'kong';
+        try { if (isKong && typeof window !== 'undefined' && window.__HA_M60__ && window.__HA_M60__.kongBase) kongBase = window.__HA_M60__.kongBase(s) || 'kong'; } catch (eKBase) {}
+        cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: (isKong ? charFrameKey(kongBase, st.dir) : charFrameKey('staff:' + roleKey + ':' + si, st.dir)), baseKey: (isKong ? kongBase : ('staff:' + roleKey + ':' + si)), dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, role: s.role, kong: isKong, m58chefSlot: m58chefSlot, m54inside: (dOver !== null && !m58chefSlot), yLift: (dOver !== null ? (m58chefSlot ? 0.58 : 0.26) : 0) });
       }
       for (let i = 0; i < cdraw.length; i++) {
         const c = cdraw[i];
@@ -715,12 +717,16 @@
           drawShadow(o.sx, o.sy + 0.02 * cam.ppu, shW, (o.m58chefSlot ? 0.45 : 0.85));
           let bobPx = o.bob * cam.ppu;
           if (o.working) bobPx += Math.abs(Math.sin(t * 6.5 + o.sx * 0.03)) * 0.022 * cam.ppu;
+          /* M6.0 — 콩이도 다른 손님·직원과 같은 3D 베이크 아틀라스 스프라이트(kong:<dir> / kongs:<dir>)를 그대로 블릿 */
+          blitKey(o.key, o.sx, o.sy - bobPx + yOff - (o.yLift || 0) * CEL * cam.ppu, sc, { rot: o.tilt });
+          drawCharWork(o, t, dt);
           if (o.kong) {
-            /* M5.8 — 서빙 전담 콩이: 크림 토끼 벡터 캐릭터 (Canvas 2D) */
-            try { if (typeof window !== 'undefined' && window.__HA_M58_DRAW__ && window.__HA_M58_DRAW__.staff) window.__HA_M58_DRAW__.staff({ ctx: ctx, project: project, cam: cam, t: t, ppu: cam.ppu, o: o, sx: o.sx, sy: o.sy - bobPx + yOff - (o.yLift || 0) * CEL * cam.ppu, W: W, H: H }); } catch (eM58d) {}
-          } else {
-            blitKey(o.key, o.sx, o.sy - bobPx + yOff - (o.yLift || 0) * CEL * cam.ppu, sc, { rot: o.tilt });
-            drawCharWork(o, t, dt);
+            try {
+              if (typeof window !== 'undefined' && window.__HA_M60__ && window.__HA_M60__.kongDrawStat && window.__HA_M58__ && window.__HA_M58__.kongDrawStat) {
+                var _ksInfo = window.__HA_M60__.kongDrawStat(o, cam.ppu, o.sy - bobPx + yOff - (o.yLift || 0) * CEL * cam.ppu);
+                if (_ksInfo) window.__HA_M58__.kongDrawStat(_ksInfo);
+              }
+            } catch (eKStat) {}
           }
           if (typeof window !== 'undefined' && window.__HA_M51_DRAW__) { try { window.__HA_M51_DRAW__.char({ ctx: ctx, project: project, cam: cam, t: t, sc: sc, o: o, sx: o.sx, sy: o.sy - bobPx + yOff - (o.yLift || 0) * CEL * cam.ppu, W: W, H: H }); } catch (eM51c) {} }
           // M3.5 — 걷는 동안 진행 방향을 가리키는 작은 발끝 먼지(속도 비례)
@@ -1302,7 +1308,12 @@
       const speech = [];
       for (let i = 0; i < guestOv.length; i++) {
         const o = guestOv[i], g = o.g;
-        if (g.bubbleT > 0 && g.bubble) speech.push({ kind: 'guest', id: g.id, text: g.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: g.bubbleT, size: 12, bg: 'rgba(255,255,255,0.96)', border: g.kind.isCritic ? '#8865d6' : 'rgba(232,107,88,0.55)', fg: '#3a2a20' });
+        if (g.bubbleT > 0 && g.bubble) {
+          let gBorder = g.kind.isCritic ? '#8865d6' : 'rgba(232,107,88,0.55)';
+          let gBg = 'rgba(255,255,255,0.96)';
+          try { if (typeof window !== 'undefined' && window.__HA_M60__ && window.__HA_M60__.bubbleStyle) { const bs = window.__HA_M60__.bubbleStyle(g); if (bs) { if (bs.border) gBorder = bs.border; if (bs.bg) gBg = bs.bg; } } } catch (eM60bs) {}
+          speech.push({ kind: 'guest', id: g.id, text: g.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: g.bubbleT, size: 12, bg: gBg, border: gBorder, fg: '#3a2a20' });
+        }
       }
       for (let i = 0; i < staffOv.length; i++) {
         const o = staffOv[i], s = o.s;
@@ -1925,7 +1936,14 @@
       allLabels: function () { return lastLabels.slice(); },
       /* M5.2 — 포즈 드로잉용 프레임 조회 */
       frame: function (key) { const f = FR[key]; if (!f) return null; const im = imgs[f[0]]; if (!im || !im.complete || !im.naturalWidth) return null; return { im: im, f: f }; },
+      frameMeta: function (key) { return FR[key] || null; },
       charKey: function (base, dir) { return charFrameKey(base, dir); },
+      /* M6.0 — 말풍선 앵커용: 캐릭터 현재 방향·프레임 메타 */
+      charMeta: function (id, base) {
+        const st = charStates[id]; const dir = st ? (st.dir | 0) : 0;
+        const key = charFrameKey(base, dir); const f = FR[key] || null;
+        return f ? { dir: dir, key: key, f: f } : { dir: dir, key: key, f: null };
+      },
       /* M5.2 — 월드 좌표 → 뷰포트(캔버스) 픽셀 (QA 탭 좌표용) */
       projectToScreen: function (wx, wy, wz) { const p = project(wx, wy, wz); return { x: p.x, y: p.y }; },
       zoomStep: zoomStep, rotateCam: rotateCam, project: project,
@@ -1953,7 +1971,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M5.9', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.0', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

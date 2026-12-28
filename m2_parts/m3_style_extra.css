@@ -1883,3 +1883,10 @@ body.m53-cut-hide-guide #m46Guide { display: none !important; }
 @media (max-height: 520px) {
   .pill.season { font-size: 9px; padding: 2px 5px; }
 }
+
+/* ===== M6.0 — 손님 HUD(객실/투숙/대기) 384px 예산 · 객실 카드 ===== */
+.toprow .stats { gap: 4px; }
+.toprow .stats .pill.guest { font-size: 10px; padding-left: 5px; padding-right: 5px; letter-spacing: -0.2px; white-space: nowrap; }
+.m60-roomcard-wrap { line-height: 1.4; }
+.m60-roomcard b { font-weight: 800; }
+.m60-roomcard-note { color: #7a6a56; }

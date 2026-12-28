@@ -255,219 +255,10 @@
         steam: Math.max(pickAge < 1600 ? 1 - pickAge / 1600 : 0, serveAge < 900 ? 1 - serveAge / 900 : 0)
       };
     }
-    function m58Rr(ctx, x, y, w, h, r) {
-      var rr = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(x, y, w, h, rr);
-      else {
-        ctx.moveTo(x + rr, y); ctx.lineTo(x + w - rr, y); ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
-        ctx.lineTo(x + w, y + h - rr); ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-        ctx.lineTo(x + rr, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
-        ctx.lineTo(x, y + rr); ctx.quadraticCurveTo(x, y, x + rr, y); ctx.closePath();
-      }
-    }
-    /* M5.9 — 콩이 리디자인 (뮤즈 #451 수용 기준):
-     *  ① 귀 제외 몸통 0.85~0.95배(손님 1.0 기준) · 귀 끝 포함 ≤ 1.1배 — 아기 토끼 비율로 축소
-     *  ② 항상 3/4 방향(얼굴·볼터치·민트 앞치마·트레이/돔 뚜껑이 읽힘) — 뒷모습 없음
-     *  ③ 외곽선 1단계 + 몸통 아래쪽 그라데이션 음영 + 발밑 그림자 · 민트 앞치마 면적 확대
-     *  ④ 귀 사이 막대 제거 (머리·귀·앞치마끈이 머리 위로 튀어나오지 않음) */
-    function m58DrawKong(a) {
-      try {
-        var ctx = a.ctx, ppu = a.ppu || (a.cam && a.cam.ppu) || 48;
-        var sx = a.sx, sy = a.sy, t = a.t || 0;
-        var o = a.o || {};
-        var s = null;
-        try { s = (typeof staffById === 'function') ? staffById(o.id) : null; } catch (eS) { s = null; }
-        var dir = o.dir | 0;
-        var mirror = (dir >= 5 && dir <= 7) ? -1 : 1;      /* 좌우 3/4만 전환 — 뒤통수 없음 */
-        var fx = m58KongFxOf(o.id);
-        var carrying = !!(s && s.m58carry);
-        var working = !!(s && s.state === 'working');
-        var u = ppu;                                        /* 1.0u = 손님 키 1.0배 */
-        var ph = (o.phase || 0) + (String(o.id || '').length % 7) * 0.9;
-        var stepBob = o.moving ? Math.abs(Math.sin(t * 12 + ph)) * 0.028 * u : Math.abs(Math.sin(t * 2.2 + ph)) * 0.006 * u;
-        var gy = sy - stepBob;
-        var LINE = 'rgba(122,88,58,0.62)';
-        var LW = Math.max(1.1, u * 0.013);
-
-        /* 발밑 그림자 (지면 기준) */
-        ctx.save();
-        ctx.fillStyle = 'rgba(48,34,22,0.20)';
-        ctx.beginPath(); ctx.ellipse(sx, sy + 0.015 * u, 0.245 * u, 0.068 * u, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-
-        ctx.save();
-        ctx.translate(sx, gy);
-        ctx.scale(mirror, 1);
-        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-
-        /* --- 발 (작은 앞발 두 개) --- */
-        var fg = ctx.createLinearGradient(0, -0.07 * u, 0, 0.01 * u);
-        fg.addColorStop(0, '#f7e3c4'); fg.addColorStop(1, '#e6cba4');
-        ctx.fillStyle = fg; ctx.strokeStyle = LINE; ctx.lineWidth = LW;
-        ctx.beginPath(); ctx.ellipse(-0.09 * u, -0.028 * u, 0.068 * u, 0.040 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(0.09 * u, -0.028 * u, 0.068 * u, 0.040 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        /* --- 꼬리 (3/4 옆 뒤) --- */
-        ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = LINE; ctx.lineWidth = LW;
-        ctx.beginPath(); ctx.arc(-0.185 * u, -0.20 * u, 0.062 * u, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        /* --- 몸통 (짧고 둥글게 · 아래쪽 그라데이션 음영) --- */
-        var bg = ctx.createLinearGradient(0, -0.58 * u, 0, -0.06 * u);
-        bg.addColorStop(0, '#fffaf0'); bg.addColorStop(0.55, '#fbeedd'); bg.addColorStop(1, '#e6cba7');
-        ctx.fillStyle = bg; ctx.strokeStyle = LINE; ctx.lineWidth = LW;
-        ctx.beginPath(); ctx.ellipse(0, -0.33 * u, 0.200 * u, 0.255 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        /* --- 민트 앞치마 (면적 확대: 가슴~배 전체 덮음) --- */
-        var ag = ctx.createLinearGradient(0, -0.535 * u, 0, -0.105 * u);
-        ag.addColorStop(0, '#c9f4e6'); ag.addColorStop(0.55, '#9fe3cf'); ag.addColorStop(1, '#7bd0b9');
-        ctx.fillStyle = ag; ctx.strokeStyle = 'rgba(58,128,110,0.62)'; ctx.lineWidth = LW;
-        ctx.beginPath();
-        ctx.moveTo(-0.135 * u, -0.535 * u); ctx.lineTo(0.135 * u, -0.535 * u);
-        ctx.quadraticCurveTo(0.185 * u, -0.34 * u, 0.160 * u, -0.115 * u);
-        ctx.quadraticCurveTo(0, -0.075 * u, -0.160 * u, -0.115 * u);
-        ctx.quadraticCurveTo(-0.185 * u, -0.34 * u, -0.135 * u, -0.535 * u);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        /* 앞치마 흰 레이스 단 + 주머니 */
-        ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = Math.max(1, u * 0.014);
-        ctx.beginPath(); ctx.moveTo(-0.145 * u, -0.52 * u); ctx.quadraticCurveTo(0, -0.488 * u, 0.145 * u, -0.52 * u); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.strokeStyle = 'rgba(58,128,110,0.55)'; ctx.lineWidth = Math.max(1, u * 0.011);
-        m58Rr(ctx, -0.072 * u, -0.315 * u, 0.144 * u, 0.085 * u, 0.032 * u); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = Math.max(1, u * 0.012);
-        ctx.beginPath(); ctx.moveTo(-0.12 * u, -0.34 * u); ctx.lineTo(0.12 * u, -0.34 * u); ctx.stroke();
-
-        /* --- 피치 목수건 (목 둘레, 머리 위로 튀어나오지 않음) --- */
-        var tg = ctx.createLinearGradient(-0.12 * u, -0.56 * u, 0.12 * u, -0.47 * u);
-        tg.addColorStop(0, '#ffd8bd'); tg.addColorStop(1, '#ffab84');
-        ctx.fillStyle = tg; ctx.strokeStyle = 'rgba(186,112,74,0.58)'; ctx.lineWidth = LW;
-        m58Rr(ctx, -0.115 * u, -0.565 * u, 0.23 * u, 0.070 * u, 0.034 * u); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.42)'; m58Rr(ctx, -0.088 * u, -0.55 * u, 0.176 * u, 0.016 * u, 0.008 * u); ctx.fill();
-        /* 허리 리본 (앞 옆) */
-        ctx.fillStyle = '#ffe2c6'; ctx.strokeStyle = 'rgba(186,112,74,0.6)'; ctx.lineWidth = Math.max(1, u * 0.010);
-        ctx.beginPath(); ctx.ellipse(-0.168 * u, -0.30 * u, 0.036 * u, 0.024 * u, -0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(-0.19 * u, -0.268 * u, 0.036 * u, 0.022 * u, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        /* --- 트레이 든 팔 (화면 오른쪽 3/4 — 항상 옆으로 실루엣 노출) --- */
-        var tx = 0.315 * u, ty = -0.505 * u - Math.sin(t * 2.4 + ph) * 0.007 * u;
-        ctx.strokeStyle = '#f2d9b8'; ctx.lineWidth = Math.max(2, u * 0.055);
-        ctx.beginPath(); ctx.moveTo(0.145 * u, -0.365 * u); ctx.quadraticCurveTo(0.245 * u, -0.375 * u, tx - 0.03 * u, ty + 0.035 * u); ctx.stroke();
-        ctx.strokeStyle = LINE; ctx.lineWidth = LW;
-        ctx.beginPath(); ctx.moveTo(0.165 * u, -0.33 * u); ctx.quadraticCurveTo(0.245 * u, -0.34 * u, tx - 0.012 * u, ty + 0.062 * u); ctx.stroke();
-        /* 은색 트레이 */
-        var tgr = ctx.createLinearGradient(tx - 0.13 * u, ty, tx + 0.13 * u, ty);
-        tgr.addColorStop(0, '#f9fbfd'); tgr.addColorStop(0.5, '#dfe7ee'); tgr.addColorStop(1, '#b3c0cd');
-        ctx.fillStyle = tgr; ctx.strokeStyle = '#8493a3'; ctx.lineWidth = LW;
-        ctx.beginPath(); ctx.ellipse(tx, ty, 0.132 * u, 0.048 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        /* 돔 뚜껑 (서빙 순간 열림) */
-        var open = fx.domeOpen;
-        var domeLift = open * 0.16 * u;
-        if (open < 0.98) {
-          ctx.save(); ctx.globalAlpha = Math.max(0, 1 - open * 0.85);
-          ctx.translate(tx, ty - 0.01 * u - domeLift); ctx.rotate(-open * 0.5);
-          var dg = ctx.createLinearGradient(-0.11 * u, -0.10 * u, 0.11 * u, 0.01 * u);
-          dg.addColorStop(0, '#ffffff'); dg.addColorStop(0.5, '#e5edf4'); dg.addColorStop(1, '#aab7c6');
-          ctx.fillStyle = dg; ctx.strokeStyle = '#8493a3'; ctx.lineWidth = LW;
-          ctx.beginPath(); ctx.ellipse(0, 0, 0.108 * u, 0.085 * u, 0, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#f7fafc'; ctx.beginPath(); ctx.arc(0, -0.108 * u, 0.022 * u, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = Math.max(1, u * 0.013);
-          ctx.beginPath(); ctx.ellipse(0, -0.006 * u, 0.072 * u, 0.058 * u, 0, Math.PI * 1.12, Math.PI * 1.62); ctx.stroke();
-          ctx.restore();
-        }
-        /* 김 몽글 */
-        var steam = Math.max(fx.steam, carrying ? 0.42 : 0);
-        if (steam > 0.02) {
-          for (var k = 0; k < 3; k++) {
-            var sph = (t * 0.85 + k * 0.33) % 1;
-            var px = tx + Math.sin((t + k) * 2.4) * 0.04 * u + (k - 1) * 0.04 * u;
-            var py = ty - (0.10 + sph * 0.26) * u;
-            ctx.globalAlpha = Math.max(0, (1 - sph)) * 0.72 * Math.min(1, steam * 1.3);
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath(); ctx.arc(px, py, (0.024 + 0.03 * sph) * u, 0, Math.PI * 2); ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-        }
-
-        /* --- 머리 (몸통 위에 둥글게) --- */
-        var hx = 0.008 * u, hy = -0.70 * u, hrx = 0.205 * u, hry = 0.195 * u;
-        var hg = ctx.createRadialGradient(hx - 0.07 * u, hy - 0.09 * u, 0.02 * u, hx, hy, hrx * 1.2);
-        hg.addColorStop(0, '#fffdf8'); hg.addColorStop(0.62, '#fdf2e0'); hg.addColorStop(1, '#ecd3b4');
-        ctx.fillStyle = hg; ctx.strokeStyle = LINE; ctx.lineWidth = LW;
-        ctx.beginPath(); ctx.ellipse(hx, hy, hrx, hry, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        /* --- 짧은 아기 토끼 귀 (한쪽 끝 살짝 접힘) — 귀 끝 포함 ≤ 1.1u --- */
-        function drawEar(bx, by, ang, len, fold) {
-          ctx.save(); ctx.translate(bx, by); ctx.rotate(ang);
-          var ew = 0.070 * u;
-          var eg = ctx.createLinearGradient(-ew, 0, ew, 0);
-          eg.addColorStop(0, '#fbeedb'); eg.addColorStop(0.5, '#fffaf0'); eg.addColorStop(1, '#efd8b8');
-          ctx.fillStyle = eg; ctx.strokeStyle = LINE; ctx.lineWidth = LW;
-          ctx.beginPath();
-          ctx.moveTo(-ew * 0.80, 0);
-          ctx.quadraticCurveTo(-ew * 1.15, -len * 0.55, -ew * 0.40, -len);
-          ctx.lineTo(ew * 0.40, -len);
-          ctx.quadraticCurveTo(ew * 1.15, -len * 0.55, ew * 0.80, 0);
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#ffcdbd'; ctx.globalAlpha = 0.9;
-          ctx.beginPath();
-          ctx.moveTo(-ew * 0.38, -len * 0.12);
-          ctx.quadraticCurveTo(-ew * 0.58, -len * 0.55, -ew * 0.16, -len * 0.82);
-          ctx.lineTo(ew * 0.16, -len * 0.82);
-          ctx.quadraticCurveTo(ew * 0.58, -len * 0.55, ew * 0.38, -len * 0.12);
-          ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
-          if (fold) {
-            ctx.fillStyle = '#fff7ea'; ctx.strokeStyle = LINE; ctx.lineWidth = LW;
-            ctx.beginPath();
-            ctx.moveTo(-ew * 0.40, -len);
-            ctx.quadraticCurveTo(ew * 0.50, -len - 0.004 * u, ew * 0.78, -len * 0.72);
-            ctx.quadraticCurveTo(ew * 0.18, -len * 0.86, -ew * 0.40, -len);
-            ctx.closePath(); ctx.fill(); ctx.stroke();
-          }
-          ctx.restore();
-        }
-        drawEar(hx - 0.092 * u, hy - hry * 0.80, -0.16, 0.185 * u, false);
-        drawEar(hx + 0.100 * u, hy - hry * 0.79, 0.22, 0.175 * u, true);
-
-        /* --- 얼굴 (3/4 방향: 살짝 옆을 보는 눈·볼터치·코·입) --- */
-        var lookX = mirror < 0 ? -0.012 * u : 0.012 * u;
-        ctx.fillStyle = 'rgba(255,168,148,0.62)';
-        ctx.beginPath(); ctx.ellipse(hx - 0.135 * u + lookX, hy + 0.052 * u, 0.046 * u, 0.030 * u, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(hx + 0.138 * u + lookX, hy + 0.052 * u, 0.046 * u, 0.030 * u, 0, 0, Math.PI * 2); ctx.fill();
-        var blink = (Math.sin(t * 1.3 + ph) > 0.985) ? 0.25 : 1;
-        ctx.fillStyle = '#3a2a22';
-        ctx.beginPath(); ctx.ellipse(hx - 0.072 * u + lookX, hy + 0.004 * u, 0.028 * u, 0.036 * u * blink, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(hx + 0.082 * u + lookX, hy + 0.004 * u, 0.028 * u, 0.036 * u * blink, 0, 0, Math.PI * 2); ctx.fill();
-        if (blink > 0.5) {
-          ctx.fillStyle = 'rgba(255,255,255,0.95)';
-          ctx.beginPath(); ctx.arc(hx - 0.080 * u + lookX, hy - 0.008 * u, 0.010 * u, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(hx + 0.074 * u + lookX, hy - 0.008 * u, 0.010 * u, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.fillStyle = '#e88b8b';
-        ctx.beginPath(); ctx.ellipse(hx + 0.008 * u + lookX, hy + 0.046 * u, 0.015 * u, 0.011 * u, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#b97a6a'; ctx.lineWidth = Math.max(1, u * 0.011);
-        var smile = working ? 1.3 : 1;
-        ctx.beginPath();
-        ctx.moveTo(hx - 0.028 * u + lookX, hy + 0.070 * u);
-        ctx.quadraticCurveTo(hx + 0.008 * u + lookX, hy + (0.070 + 0.032 * smile) * u, hx + 0.044 * u + lookX, hy + 0.070 * u);
-        ctx.stroke();
-        if (fx.domeOpen > 0.15) {
-          ctx.fillStyle = 'rgba(255,244,170,' + (0.9 * fx.domeOpen).toFixed(3) + ')';
-          ctx.font = Math.round(0.15 * u) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('✨', 0.20 * u, hy - 0.13 * u);
-        }
-
-        ctx.restore();
-        m58Kong.drawn++;
-        /* 마지막 드로잉 치수(px) 기록 — QA: 귀 포함 1.025u ≤ 손님 1.15배, 몸통 0.895u */
-        m58Kong.last = { id: o.id || null, dir: dir, view: '3/4', mirror: mirror, carrying: carrying, domeOpen: Math.round(fx.domeOpen * 100) / 100,
-          x: Math.round(sx), y: Math.round(gy), ppu: Math.round(ppu * 10) / 10,
-          bodyV: 0.895, earsV: 1.045, bodyPx: Math.round(0.895 * ppu * 10) / 10, earsPx: Math.round(1.045 * ppu * 10) / 10, footShadow: true };
-      } catch (e) { try { m58Kong.err = String(e && e.stack || e); } catch (e2) {} }
-    }
-    try {
-      window.__HA_M58_DRAW__ = window.__HA_M58_DRAW__ || {};
-      window.__HA_M58_DRAW__.staff = m58DrawKong;
-    } catch (eDraw) {}
-
+    /* M6.0 — Canvas 2D 도형 드로잉(구 토끼 벡터 드로잉·보조 함수) 완전 제거.
+     *   콩이는 이제 다른 손님·직원과 같은 Three.js r160 3D 모델 파이프라인으로 구워진
+     *   전용 아틀라스(m60_kong_atlas.webp · 프레임 kong:<dir> / kongs:<dir> · 8방향) 스프라이트다.
+     *   드로잉 통계(kongStat)는 m3_view 가 3D 스프라이트를 그릴 때 이 훅으로 갱신한다. */
     /* ---------------- 7-b) 구형 저장 호환: 기존 요리사(server) → chef 승계 + 레스토랑 호텔에 콩이 1명 합류 ----------------
      *  · M5.8 이전 저장(슬롯 state.m58mig 없음)에만 1회 적용 · 새 호텔(newGoshiwonGame/newEmptyGame)은 m58mig=1 로 생성
      *  · 저장값 규칙: 기존 직원의 role 문자열만 chef 로 승계(이름·스탯·경력 유지), 레스토랑이 있는데 server 가 없으면
@@ -556,7 +347,7 @@
     /* ---------------- 8) 공개 API ---------------- */
     try {
       window.__HA_M58__ = {
-        build: 'M5.9',
+        build: 'M6.0',
         simPaused: m58SimPaused,
         introOpen: m58IntroOpen,
         hud: m58HudInfo,
@@ -576,6 +367,7 @@
         migStat: function () { return Object.assign({}, m58Stat2); },
         kongEvent: m58KongEvent,
         kongStat: function () { return JSON.parse(JSON.stringify(m58Kong)); },
+        kongDrawStat: function (info) { try { m58Kong.drawn++; m58Kong.last = info; } catch (eKd) {} return m58Kong.drawn; },
         stats: function () { return Object.assign({}, m58Stat, { kong: m58Kong.drawn, kongErr: m58Kong.err || null }); },
         starterInfo: function () {
           var validRooms = 0, lobby = 0, corridor = 0;

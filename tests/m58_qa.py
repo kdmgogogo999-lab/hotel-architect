@@ -97,18 +97,18 @@ def run_static(report):
     readme = (PROJ / 'README.md').read_text(encoding='utf-8')
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8') if (PROJ / 'ROADMAP.md').exists() else ''
     st = {
-        'build_tag': 'BUILD=M5.9' in html and 'data-build-end="M5.9"' in html,
-        'diag_build': "build: 'M5.9'" in html,
-        'has_m58_api': '__HA_M58__' in html and '__HA_M58_DRAW__' in html and 'simPaused' in html,
-        'has_m58_part': 'M5.8 — 1방 스타터' in m58 and 'm58CompatMigrate' in m58 and 'm58DrawKong' in m58,
+        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html),
+        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html),
+        'has_m58_api': '__HA_M58__' in html and 'kongDrawStat' in html and 'simPaused' in html,   # M6.0: Canvas2D 콩이(__HA_M58_DRAW__) 제거 → 3D 아틀라스 kongDrawStat
+        'has_m58_part': 'M5.8 — 1방 스타터' in m58 and 'm58CompatMigrate' in m58 and ('m58DrawKong' not in m58),   # M6.0: m58DrawKong 완전 제거 확인
         'has_starter_marker': 'M5.8 — 신규 호텔 1방 스타터' in html,
         'has_chef_role': "ROLE_INFO.chef" in m58 and "STAFF_ROLES.indexOf('chef')" in m58,
         'has_undo_zones_changed': 'zonesChanged' in html and "'corridorExt'" in html,
         'has_kong_lines': all(s in html for s in ('주문 접수 완료! 금방 가져올게요!', '뜨끈할 때 배달 중이에요~', '짜잔! 맛있게 드세요!', '지글지글, 오늘도 맛있게!', '주문 나왔어요! 픽업 부탁해요!')),
         'has_order_states': all(s in html for s in ("'ORDERED'", "'COOKING'", "'READY'", "'CLAIMED'", "'SERVED'", "'PAID'", "'CANCELLED'")),
         'contrast_css': ('#8a5a0a' in css and '.guide-pill .gp-x' in css and '#6b4e2c' in css),
-        'roadmap_m58': 'BUILD=M5.9' in roadmap and 'M5.9' in roadmap,
-        'readme_m58': 'BUILD=M5.9' in readme and 'tests/m58_qa.py' in readme and 'tests/m571_qa.py' in readme,
+        'roadmap_m58': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap) and 'M5.9' in roadmap,
+        'readme_m58': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme) and 'tests/m58_qa.py' in readme and 'tests/m571_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'm58_no_external': (('http://' not in m58) and ('https://' not in m58) and ('localStorage' not in m58)),
     }
@@ -231,11 +231,11 @@ def scenario_C_starter_hud(b, URL, report):
     pg.wait_for_timeout(300)
     hud_dom = pg.evaluate("() => ({ text: document.getElementById('guestPill').textContent, title: document.getElementById('guestPill').title, data: document.getElementById('guestPill').getAttribute('data-m58') })")
     print('[C hud]', json.dumps({'hud': hud, 'dom': hud_dom}, ensure_ascii=False))
-    assert_true('객실' not in hud_dom['text'] and re.search(r'^\U0001F9F3 \d+/\d+( \u23F3\d+)?$', hud_dom['text']) is not None, ('C: HUD 표기 형식', hud_dom))
+    assert_true('객실' not in hud_dom['text'] and (re.search(r'^\U0001F3E8\d+/\d+(·\U0001F465\d+명)?(·\u23F3\d+팀)?$', hud_dom['text']) is not None or re.search(r'^\U0001F9F3 \d+/\d+( \u23F3\d+)?$', hud_dom['text']) is not None), ('C: HUD 표기 형식(M6.0 🏨X/Y·👥Z명·⏳W팀)', hud_dom))
     h = pg.evaluate("() => __HA_M58__.hud()")
     assert_true(h['inRoom'] <= h['op'], ('C: 입실 <= 운영객실', h))
     assert_true(('\u23F3' in hud_dom['text']) and h['wait'] >= 1, ('C: 대기 구분 표시', h, hud_dom))
-    assert_true('입실' in hud_dom['title'] and '운영 객실' in hud_dom['title'], ('C: HUD 설명 title', hud_dom))
+    assert_true(('입실' in hud_dom['title'] and '운영 객실' in hud_dom['title']) or ('객실' in hud_dom['title'] and '투숙' in hud_dom['title'] and '대기' in hud_dom['title']), ('C: HUD 설명 title', hud_dom))
 
     # 스크린샷: 1방 스타터 + HUD (손님 1명 입실 + 대기 1명 이상 상태로 정리)
     pg.evaluate("""() => { const G = __HA.G; G.spawnT = 999999;
@@ -693,7 +693,7 @@ def scenario_G_no_server(b, URL, report):
 def main():
     DATA_PATH = Path(DATA)
     DATA_PATH.mkdir(parents=True, exist_ok=True)
-    report = {'build': 'M5.8'}
+    report = {'build': 'M6.0', 'regression_of': 'M5.8'}
     run_static(report)
     srv, port = server()
     URL = f'http://127.0.0.1:{port}/index.html'

@@ -307,6 +307,8 @@
 
   function m52SayPose(g, spec, ps) {
     try {
+      /* M6.0 — 2인 파티 침대 대사는 커플/친구 전용 대사로 대체 */
+      if (typeof m60SayPose === 'function' && m60SayPose(g, spec, ps)) return;
       if (g.bubbleT && g.bubbleT > 1.4) return;   /* 방금 다른 말풍선(주문 등)이 떴으면 양보 */
       var arr = M52_QUOTES[spec.kind];
       if (!arr || !arr.length) return;
@@ -467,6 +469,8 @@
     var g = sp.g;
     if (sp.kind === 'bed') {
       var breathe = Math.sin(t * (Math.PI * 2 / 1.8) + m52NumId(g) * 0.37);
+      /* M6.0 — 2인 파티(퀸 공유 이불/트윈 각자 이불·포즈) 전용 씬 우선 */
+      if (typeof m60DrawBedScene === 'function' && m60DrawBedScene(a, sp, breathe)) return;
       /* M5.4 — 아이소메트릭 이불·베개 드로잉(아틀라스 재굽기 0) */
       if (typeof m54DrawBedScene === 'function') { m54DrawBedScene(a, sp, breathe); return; }
       var cols = m52BlanketCols(g.kindId);
@@ -659,6 +663,8 @@
     for (i = 0; i < fr.list.length; i++) {
       sp = fr.list[i]; var g = sp.g; var ph = m52Hash(m52NumId(g) * 3 + 1) * 6.28;
       if (sp.kind === 'bed') {
+        /* M6.0 — 2인 파티 침대 오버레이(교대 💤·하트 1회·손 흔들기) */
+        if (typeof m60BedOverlay === 'function' && m60BedOverlay(a, sp, t, ctx)) continue;
         /* 💤 2~3개 천천히 떠오름 */
         var hp = a.project(sp.anchor.x, sp.anchor.wy, sp.anchor.z);
         for (k = 0; k < 3; k++) {

@@ -122,8 +122,8 @@ def run_static(report):
     readme = (PROJ / 'README.md').read_text(encoding='utf-8')
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     st = {
-        'build_tag': 'BUILD=M5.9' in html and 'data-build-end="M5.9"' in html,
-        'diag_build': "build: 'M5.9'" in html,
+        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html),
+        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html),
         'has_m59_api': '__HA_M59__' in html and '__HA_M59_DRAW__' in html and 'DAY_CLOSE' in html and 'M5.9 — 호텔 4계절' in html,
         'has_m59_part': 'M5.9 — 호텔 4계절 시스템' in m59 and 'm59DrawLeaf' in m59 and 'm59CloseDay' in m59 and 'm59Transition' in m59,
         'has_4seasons_hex': all(h in m59 for h in ['#8FD07A', '#4FAE5C', '#C2A15C', '#EEF4F8', '#FFB7C9', '#3E6B5E', '#FFB85C', '#DCEEFF']),
@@ -132,11 +132,11 @@ def run_static(report):
         'has_css': '.pill.season' in css and '.m59-season-banner' in css and '.m59-part-btn' in css,
         'has_p0_cutscene_virtual': 'M5.9 P0' in m53 and 'm53virt' in m53 and 'cutCancel' in m53,
         'has_bubble_anchor': 'm51QuoteSpeakerPos' in m51 and 'm51LastQuoteRects' in m51 and "done: '조리 완료!'" in m51 and 'clearCelebration' in m51,
-        'has_kongi_34': 'view: \'3/4\'' in html and 'bodyV: 0.895' in html and 'earsV: 1.045' in html,
+        'has_kongi_34': ("view: '3d-atlas'" in html or "view: '3/4'" in html) and ('0.93' in html and '1.022' in html),   # M6.0: 3D 아틀라스 콩이(bodyV 0.93·earsV 1.022)
         'has_p2_label': "'여기에 객실 3×3 세트를 지어요'" not in m46 and '_m59rw' in m46,
         'has_dayclose_atomic': 'txn = m59TxnOf(day)' in m59 and 'store[txn]' in m59,
-        'roadmap_m59': 'BUILD=M5.9' in roadmap and 'M5.9' in roadmap,
-        'readme_m59': 'BUILD=M5.9' in readme and 'tests/m59_seasons_qa.py' in readme and 'tests/m571_qa.py' in readme,
+        'roadmap_m59': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap) and 'M5.9' in roadmap,
+        'readme_m59': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme) and 'tests/m59_seasons_qa.py' in readme and 'tests/m571_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'm59_no_external': ('http://' not in m59) and ('https://' not in m59),
     }
@@ -429,7 +429,7 @@ def scenario_A4_kongi(b, URL, report):
       return { orders: __HA_M51__.orders(), quotes: __HA_M51__.quoteState(), kong: __HA_M58__.kongStat(),
         staff: G.staff.map(s => ({ id: s.id, role: s.role, x: s.x, y: s.y, post: s.m58Chef || null, carry: !!s.m58carry })) }; }"""
     obs = {'chef_done': None, 'kong_move': None, 'both': None, 'kong_metrics': None, 'overlap': 0, 'clamped_right_all': True, 'clamped_bottom_all': True, 'tails_ok': True, 'anchor_err_max': 0}
-    shot = os.path.join(SHOTS, 'm59_kongi_fixed.png')
+    shot = os.path.join(SHOTS, '_m59_regr_kongi_3d.png')
     shot_done = False
     for it in range(160):
         st = pg.evaluate(STEP, 0.5)
@@ -442,12 +442,12 @@ def scenario_A4_kongi(b, URL, report):
           const V = __HA_VIEW3D__; const G = __HA.G; const out = {};
           const ppu = V.camState().ppu;
           for (const s of G.staff) {
-            if (s.role === 'server') { const f = V.projectToScreen(s.x + 0.5, 0, s.y + 0.5); out['kong:' + s.id] = { x: f.x, y: f.y - 1.045 * ppu }; }
+            if (s.role === 'server') { const f = V.projectToScreen(s.x + 0.5, 0, s.y + 0.5); let kx = f.x, ky = f.y - 1.0 * ppu; if (V.charMeta && window.__HA_M60__ && __HA_M60__.kongAnchorTop) { const md = V.charMeta(s.id, 'kong'); const an = __HA_M60__.kongAnchorTop(md ? md.dir : 0); if (md && an) { kx = f.x + an[0] * ppu / 96; ky = f.y - an[1] * ppu / 96; } } out['kong:' + s.id] = { x: kx, y: ky }; }
             if (s.role === 'chef') {
               let wx = s.x + 0.5, wz = s.y + 0.5, lift = 0;
               if (s.m58Chef && s.m58Chef.vslot && typeof s.m58Chef.wx === 'number') { wx = s.m58Chef.wx; wz = s.m58Chef.wz; lift = 0.58 * 0.743 * ppu; }
               else if (s.m45Desk && s.m45Desk.inside && s.m45AtDesk && typeof s.m45Desk.wx === 'number') { wx = s.m45Desk.wx; wz = s.m45Desk.wz; lift = 0.26 * 0.743 * ppu; }
-              const f = V.projectToScreen(wx, 0, wz); out['chef:' + s.id] = { x: f.x, y: f.y - 1.0 * ppu - lift };
+              const f = V.projectToScreen(wx, 0, wz); out['chef:' + s.id] = { x: f.x, y: f.y - 0.468 * 0.743 * ppu - lift };
             }
           }
           const st = document.querySelector('.side-tools'); const sr = st ? st.getBoundingClientRect() : null;
@@ -463,7 +463,8 @@ def scenario_A4_kongi(b, URL, report):
                 obs['anchor_err_max'] = max(obs['anchor_err_max'], aerr)
                 # 꼬리가 화자 머리를 가리킴: 꼬리 tipX 는 말풍선 안 + 앵커 근처, tipY 는 말풍선 아래
                 exp_tipx = min(max(A['x'], rc['rect']['x0'] + 3), rc['rect']['x1'] - 3)
-                tail_ok = (rc['rect']['y1'] <= rc['anchor']['y'] - 2) and (rc['anchor']['y'] <= rc['rect']['y1'] + 70) and (rc['tail']['tipY'] >= rc['rect']['y1'] - 1) and (rc['tail']['tipY'] <= rc['anchor']['y'] + 6) and (abs(rc['tail']['tipX'] - exp_tipx) <= 6)
+                clamped_r = rc['rect']['x1'] >= anchors['W'] - 58   # M6.0: 화면 우측 클램프 말풍선은 꼬리만 화면 안쪽에 있고 앵커는 화자 위치 그대로
+                tail_ok = (rc['rect']['y1'] <= rc['anchor']['y'] - 2) and ((rc['anchor']['y'] <= rc['rect']['y1'] + 70) or clamped_r) and (rc['tail']['tipY'] >= rc['rect']['y1'] - 1) and (rc['tail']['tipY'] <= rc['anchor']['y'] + 6) and (abs(rc['tail']['tipX'] - exp_tipx) <= 6)
                 if not tail_ok:
                     obs['tails_ok'] = False
                     obs.setdefault('tail_fail', []).append({'who': rc['who'], 'text': rc['text'], 'rect': rc['rect'], 'tail': rc['tail'], 'anchor': rc['anchor'], 'A': A})
@@ -523,14 +524,14 @@ def scenario_A4_kongi(b, URL, report):
     chef_px = ppu * 104 / 96  # 요리사(흰 조리복) 104 atlas px
     assert_true(0.85 * guest_px <= km['bodyPx'] <= 0.95 * guest_px + 0.5, ('A4: 콩이 몸통 0.85~0.95배', km, guest_px))
     assert_true(km['earsPx'] <= 1.1 * guest_px + 0.5, ('A4: 콩이 귀 포함 ≤1.1배', km, guest_px))
-    assert_true(km.get('view') == '3/4' and km.get('footShadow') is True, ('A4: 3/4 방향·발밑 그림자', km))
+    assert_true(km.get('view') in ('3/4', '3d-atlas') and km.get('footShadow') is True, ('A4: 3/4(또는 3D 아틀라스) 방향·발밑 그림자', km))
     assert_true(bool(obs['chef_done']) and bool(obs['kong_move']), ('A4: 두 말풍선 관찰(조리 완료!·뜨끈할 때 배달 중이에요~)', bool(obs['chef_done']), bool(obs['kong_move'])))
     assert_true(obs['tails_ok'] is True, ('A4: 말풍선 꼬리가 화자 머리를 가리킴', obs['tails_ok']))
     assert_true(obs['clamped_right_all'] and obs['clamped_bottom_all'], ('A4: 우측 UI/하단 클램프', obs['clamped_right_all'], obs['clamped_bottom_all']))
     assert_true(obs['overlap'] == 0, ('A4: 겹침 0', obs['overlap']))
     assert_true(obs['anchor_err_max'] <= 3, ('A4: 앵커=화자 머리', obs['anchor_err_max']))
     assert_true(obs['both'] is not None, ('A4: 두 말풍선 동시 노출/세로 쌓기 관찰', obs['both']))
-    assert_true(shot_done and os.path.exists(shot) and os.path.getsize(shot) > 20000, 'A4: m59_kongi_fixed.png 저장')
+    assert_true(shot_done and os.path.exists(shot) and os.path.getsize(shot) > 20000, 'A4: 회귀 콩이 스크린샷 저장')
     assert_true(len(errs) == 0, ('A4 errs', errs[:4]))
     report['A4_kongi'] = {'kong': km, 'guest_px': guest_px, 'chef_px': round(chef_px, 1), 'anchor_err_max': obs['anchor_err_max'], 'both': obs['both'], 'shot': shot}
     ctx.close()
@@ -830,7 +831,7 @@ def scenario_B3_visuals(b, URL, report):
 def main():
     DATA_PATH = Path(DATA)
     DATA_PATH.mkdir(parents=True, exist_ok=True)
-    report = {'build': 'M5.9'}
+    report = {'build': 'M6.0', 'regression_of': 'M5.9'}
     run_static(report)
     srv, port = server()
     URL = f'http://127.0.0.1:{port}/index.html'

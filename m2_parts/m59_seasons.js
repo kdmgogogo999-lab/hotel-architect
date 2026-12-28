@@ -202,7 +202,7 @@
         for (var i = 0; i < G.instances.length; i++) {
           var inst = G.instances[i]; var d = ITEM_BY_ID[inst.itemId]; if (!d) continue;
           maint += (d.maint || 0);
-          if (inst.state === 'ready' || inst.state === 'in_use' || inst.state === 'dirty') power += (d.power || 0) * 0.25;
+          if (inst.state === 'ready' || inst.state === 'in_use' || inst.state === 'dirty') power += (d.power || 0) * 0.25 * (typeof m60PowerMultForInst === 'function' ? m60PowerMultForInst(inst) : 1);   /* M6.0 — 2인 파티 숙박 객실 전력 ×1.25 */
         }
       } catch (e) {}
       return { maint: maint, power: power };
@@ -1041,7 +1041,7 @@
     /* ---------------- 13) 공개 API ---------------- */
     try {
       window.__HA_M59__ = {
-        build: 'M5.9',
+        build: 'M6.0',
         seasons: function () { return M59_SEASONS.map(function (s) { return { key: s.key, name: s.name, emoji: s.emoji, grass: s.grass, tree: s.tree, treeAlt: s.treeAlt, roof: s.roof, tint: s.tint, win: s.win, demand: s.demand, tip: s.tip, power: s.power, maint: s.maint, theme: s.theme.slice(), mongsil: s.mongsil, guest: s.guest }; }); },
         seasonOf: m59SeasonOfDay,
         current: function () { return m59Info(); },

@@ -1,5 +1,6 @@
 {
-  "build": "M5.8",
+  "build": "M6.0",
+  "regression_of": "M5.8",
   "A_static": {
     "build_tag": true,
     "diag_build": true,
@@ -18,10 +19,10 @@
   },
   "B_title_pause": {
     "t_paused": 0,
-    "pausedFrames": 299,
+    "pausedFrames": 298,
     "resumeCount": 1,
     "after": {
-      "t": 6.699999999999984,
+      "t": 6.649999999999984,
       "guests": 2
     }
   },
@@ -38,8 +39,8 @@
       "cash": 3000
     },
     "slots_unchanged": true,
-    "hud_text": "🧳 0/1 ⏳2",
-    "hud_title": "입실 0 / 운영 객실 1 · 대기 2명",
+    "hud_text": "🏨0/1·⏳2팀",
+    "hud_title": "객실 0/1 · 투숙 0명 · 대기 2팀(2명)",
     "shot": "/workspace/hotel-architect-project/screenshots/m58_starter_one_room.png"
   },
   "D_corridor_undo": {
@@ -203,7 +204,7 @@
     "order": {
       "orderId": "g_26#1",
       "gid": "g_26",
-      "dishId": "d48",
+      "dishId": "d50",
       "state": "PAID",
       "states": [
         "ORDERED",
@@ -233,7 +234,7 @@
       "deliver",
       "eat"
     ],
-    "claim_cook": 2,
+    "claim_cook": 1,
     "claim_server": 4,
     "says": [
       "주문 접수 완료! 금방 가져올게요!",
@@ -250,18 +251,21 @@
       "last": {
         "id": "s_11",
         "dir": 4,
-        "view": "3/4",
-        "mirror": 1,
+        "view": "3d-atlas",
+        "source": "3d-atlas",
+        "frameKey": "kongs:4",
         "carrying": false,
-        "domeOpen": 0.33,
+        "domeOpen": 1,
         "x": 221,
         "y": 320,
         "ppu": 104,
-        "bodyV": 0.895,
-        "earsV": 1.045,
-        "bodyPx": 93.1,
-        "earsPx": 108.7,
-        "footShadow": true
+        "bodyV": 0.93,
+        "earsV": 1.022,
+        "bodyPx": 96.7,
+        "earsPx": 106.3,
+        "footShadow": true,
+        "atlas": "m60_kong_atlas.webp",
+        "scale3d": 0.74
       }
     },
     "shot": "/workspace/hotel-architect-project/screenshots/m58_chef_inside_and_kongi.png",

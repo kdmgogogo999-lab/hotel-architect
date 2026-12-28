@@ -15,8 +15,8 @@
  },
  "boot": {
   "mode": "3d-iso",
-  "build": "M5.9",
-  "diag": "M5.9",
+  "build": "M6.0",
+  "diag": "M6.0",
   "errs": 0,
   "m55": true,
   "api": [
@@ -642,7 +642,7 @@
     true
    ],
    "restore": {
-    "at": 1798428180289,
+    "at": 1798432051491,
     "zoneId": "z_11",
     "restored": [
      [
@@ -668,7 +668,7 @@
     false
    ],
    "restore": {
-    "at": 1798428181072,
+    "at": 1798432052267,
     "zoneId": "z_11",
     "restored": [
      [

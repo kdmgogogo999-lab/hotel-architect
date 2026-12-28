@@ -1441,15 +1441,30 @@
           for (var j = 0; j < G.staff.length; j++) if (G.staff[j] && G.staff[j].role === 'server') { s = G.staff[j]; break; }
         }
         if (s) {
-          var wx = s.x + 0.5, wz = s.y + 0.5, liftPx = 0;
+          var wx = s.x + 0.5, wz = s.y + 0.5, liftPx = 0, anchorDx = 0;
           /* 스프라이트 머리 높이(px) — iso 투영의 세로 계수(CEL)와 별개로 스프라이트는 ppu 픽셀 높이 */
-          var hpx = (s.role === 'server') ? 1.045 * ppu : 1.0 * ppu;
+          var hpx = 1.0 * ppu;
           try {
             if (s.role === 'chef' && s.m58Chef && s.m58Chef.vslot && typeof s.m58Chef.wx === 'number') { wx = s.m58Chef.wx; wz = s.m58Chef.wz; liftPx = 0.58 * 0.743 * ppu; }
             else if (s.m45Desk && s.m45Desk.inside && s.m45AtDesk && typeof s.m45Desk.wx === 'number') { wx = s.m45Desk.wx; wz = s.m45Desk.wz; liftPx = 0.26 * 0.743 * ppu; }
           } catch (eS) {}
+          if (s.role === 'server') {
+            /* M6.0 — 3D 콩이: 현재 방향의 아틀라스 프레임 실제 귀 끝 정점 좌표에 꼬리 앵커 */
+            try {
+              var V0 = (typeof window !== 'undefined') ? window.__HA_VIEW3D__ : null;
+              var md = (V0 && V0.charMeta) ? V0.charMeta(s.id, 'kong') : null;
+              var an = (window.__HA_M60__ && window.__HA_M60__.kongAnchorTop) ? window.__HA_M60__.kongAnchorTop(md ? md.dir : 0) : null;
+              if (an) { hpx = an[1] * ppu / 96; anchorDx = an[0] * ppu / 96; }
+              else hpx = 1.0 * ppu;
+            } catch (eKA) { hpx = 1.0 * ppu; }
+          } else if (s.role === 'chef') {
+            /* M6.0 — 뮤즈 #462: '조리 완료!' 꼬리는 요리사 머리 중앙을 정확히 가리킨다 (머리 중심 y=0.468 world) */
+            hpx = 0.468 * 0.743 * ppu;
+          } else {
+            hpx = 1.0 * ppu;
+          }
           var feetP = a.project(wx, 0, wz);
-          return { x: feetP.x, y: feetP.y - hpx - liftPx, id: s.id, role: s.role, wx: wx, wz: wz };
+          return { x: feetP.x + anchorDx, y: feetP.y - hpx - liftPx, id: s.id, role: s.role, wx: wx, wz: wz };
         }
         if (q.who === 'guest') {
           var gg = null;
@@ -1486,16 +1501,29 @@
         var cx = clamp(sp.x, SAFE_L + tw / 2, SAFE_R - tw / 2);
         var by = sp.y - 14 - th / 2;
         by = clamp(by, SAFE_TOP + th / 2, SAFE_BOT - th / 2);
-        var tries = 0;
-        while (tries < 4) {
+        /* M6.0 (뮤즈 #462) — '+3원' 같은 플로팅 팁 글자와 겹치면 말풍선을 한 칸 위로 밀어 올린다 */
+        var floatsObs = [];
+        try {
+          var ff0 = (typeof window !== 'undefined') ? window.__HA_M52_FLOATS__ : null;
+          if (ff0 && ff0.length) for (var fi0 = 0; fi0 < ff0.length; fi0++) { var fr0 = ff0[fi0]; if (fr0 && fr0.text) floatsObs.push({ x0: fr0.x0, x1: fr0.x1, y0: fr0.y0, y1: fr0.y1, float: true }); }
+        } catch (eFO) {}
+        var tries = 0, pushedUp = 0;
+        while (tries < 6) {
           var rect0 = { x0: cx - tw / 2, y0: by - th / 2, x1: cx + tw / 2, y1: by + th / 2 };
           var hit = null;
           for (var pi2 = 0; pi2 < placed.length; pi2++) {
             var b2 = placed[pi2];
             if (rect0.x0 < b2.x1 + 2 && rect0.x1 > b2.x0 - 2 && rect0.y0 < b2.y1 + 2 && rect0.y1 > b2.y0 - 2) { hit = b2; break; }
           }
+          if (!hit) {
+            for (var fi2 = 0; fi2 < floatsObs.length; fi2++) {
+              var fb2 = floatsObs[fi2];
+              if (rect0.x0 < fb2.x1 + 2 && rect0.x1 > fb2.x0 - 2 && rect0.y0 < fb2.y1 + 2 && rect0.y1 > fb2.y0 - 2) { hit = fb2; break; }
+            }
+          }
           if (!hit) break;
-          var ny = hit.y0 - th / 2 - 4;
+          var ny = Math.min(hit.y0 - th / 2 - 4, by - (th + 4));
+          if (hit.float) pushedUp++;
           if (ny - th / 2 < SAFE_TOP) { by = hit.y1 + th / 2 + 4; break; }
           by = ny; tries++;
         }
@@ -1518,7 +1546,7 @@
         ctx.fillText(txt, cx, by + 0.5);
         ctx.restore();
         placed.push({ x0: x0, y0: y0, x1: x1, y1: y1 });
-        m51LastQuoteRects.push({ who: wq, speaker: q.speaker || wq, lineKind: q.lineKind || null, text: q.text, staffId: sp.id, role: sp.role,
+        m51LastQuoteRects.push({ who: wq, speaker: q.speaker || wq, lineKind: q.lineKind || null, text: q.text, staffId: sp.id, role: sp.role, pushedUp: pushedUp,
           anchor: { x: Math.round(sp.x), y: Math.round(sp.y) },
           rect: { x0: Math.round(x0), y0: Math.round(y0), x1: Math.round(x1), y1: Math.round(y1) },
           tail: { x: Math.round(tailX), tipX: Math.round(tipX), tipY: Math.round(tailTipY) },
@@ -1951,7 +1979,7 @@
 
     /* ---------------- 11) 공개 API ---------------- */
     window.__HA_M51__ = {
-      build: 'M5.9',
+      build: 'M6.0',
       keys: M51_KEYS.slice(),
       dishes: function () { return M51_DISHES.map(function (d) { return { id: d.id, no: d.no, cat: d.cat, name: d.name, star: d.star, min: d.min, price: d.price, form: d.form }; }); },
       categories: function () { return M51_CATS.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; }); },
