@@ -97,6 +97,9 @@
 `build` · `stats()` · `resetStats()` · `quests()` · `questDefs()` · `goalText()` · `adjustQuote` · `onAfterSuccess` · `onServiceUse` · `onDailyQuote` · `classifyBubble` · `pushEmote` · `tick()` · `openQuestPopup(id)` · `startBuild(id)` · `facilityUnlocked(kind)` · `ensureTopCorridors()` · `ensureTopCorridor(f)` · `lastBonus()` · `lastCorr()` · `prices()` · `presets()` · `probe()`
 - `__HA_M63__` 추가: `pillRects()` · `__HA_M601__._forceCut(idx)` · `__HA_M633__.forceRemove/exitFails()` · `__HA_DEBUG__().emotions`.
 
-## 12. 배포
-- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update --file /workspace/mini-apps/hotel-tycoon/index.html` (저장값 154/154 보존 · pull md5 일치)
-- GitHub `kdmgogogo999-lab/hotel-architect` main 푸시 + Release `v6.4.0` (`hotel-architect-m640-runnable.zip`, HTTP 200, 64자 sha256)
+## 12. 배포 · 저장값 · 릴리스 (검증 실측)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update --file /workspace/mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBeaLc4hhNkY1ri-UzRrkELQ` → `ok:true, code:updated` (9 files) · **표시명 `귀여운 호텔 키우기`** 로 갱신(페이지 `<title>` 기반).
+- pull 검증: 로컬·배포본 md5 동일 `352e7f81fa5a9ba973d3e77bb4781e1e` (backup/m64_local_md5.txt).
+- 저장값: 배포 전 162키 → 후 162키 · 누락 0 · 삭제 0 · 신규 0 · 큰 값 31개는 placeholder(chars 동일)만 다르고 원문 tool-results 파일 md5 동일(표본 확인) → **162/162 보존** (backup/m64_state_compare.json).
+- GitHub `kdmgogogo999-lab/hotel-architect` main push `2190c70..fc841dc` · Release **v6.4.0** (`hotel-architect-m640-runnable.zip`, 3,702,178 bytes, HTTP 200, sha256 `671866057ee8de2a332b193a2bd435451b54b00f02d5fa8450256a593ca4385d` 64자) · 구성: index.html + hotel_lobby_bgm_loop.mp3 + 아틀라스 8장(개인정보·백업 없음).
+- 참고: `tests/m58_qa.py` B 시나리오(타이틀 중 손님 0 · 재개 후 4.2초 내 첫 손님)는 M6.3 "카운터만 시작"(첫 방 전 spawnT=60 · 손님 0)과 헤드리스 프레임률 조건으로 M6.4 이전부터 미충족 — M6.4 변경과 무관(테스트 파일의 build 토큰·프레임 임계만 정합).
