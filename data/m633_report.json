@@ -1,6 +1,6 @@
 {
- "build": "M6.5.2",
- "ts": "2026-12-30 06:31:13",
+ "build": "M6.5.3",
+ "ts": "2026-12-30 08:24:01",
  "S0_static": {
   "build_tag": true,
   "diag_build": true,
@@ -170,7 +170,7 @@
     "save": {
      "found": true,
      "n": 128,
-     "id": "g_64",
+     "id": "g_63",
      "paid": 150,
      "roomUid": "i_7",
      "stayZoneId": "z_13",
@@ -199,7 +199,7 @@
      "bed": {
       "state": "in_use",
       "reserved": [
-       "g_64"
+       "g_63"
       ]
      },
      "guestCap": null
@@ -207,7 +207,7 @@
     "after": {
      "active": 1,
      "g": {
-      "id": "g_64",
+      "id": "g_63",
       "state": "toRoom",
       "floor": 0,
       "pathLen": 14,
@@ -303,7 +303,7 @@
       },
       "lastRecovery": null
      },
-     "t": 83.15,
+     "t": 83.2,
      "day": 1,
      "diagErrs": []
     }
@@ -312,7 +312,7 @@
     "save": {
      "found": true,
      "n": 128,
-     "id": "g_76",
+     "id": "g_75",
      "paid": 150,
      "roomUid": "i_7",
      "stayZoneId": "z_13",
@@ -341,7 +341,7 @@
      "bed": {
       "state": "in_use",
       "reserved": [
-       "g_76"
+       "g_75"
       ]
      },
      "guestCap": null
@@ -349,7 +349,7 @@
     "after": {
      "active": 4,
      "g": {
-      "id": "g_76",
+      "id": "g_75",
       "state": "toRoom",
       "floor": 0,
       "pathLen": 14,
@@ -445,7 +445,7 @@
       },
       "lastRecovery": null
      },
-     "t": 125,
+     "t": 125.05,
      "day": 2,
      "diagErrs": []
     }
@@ -455,16 +455,16 @@
    "save": {
     "found": true,
     "n": 656,
-    "id": "g_97",
+    "id": "g_96",
     "paid": 150,
-    "serviceUid": "i_90",
+    "serviceUid": "i_89",
     "serviceType": "gym",
-    "serviceZoneId": "z_94",
+    "serviceZoneId": "z_93",
     "floor": 0,
     "snapG": {
      "state": "toService",
-     "serviceUid": "i_90",
-     "serviceZoneId": "z_94",
+     "serviceUid": "i_89",
+     "serviceZoneId": "z_93",
      "serviceType": "gym",
      "paid": 150,
      "floor": 0
@@ -475,13 +475,13 @@
    "after": {
     "active": 1,
     "g": {
-     "id": "g_97",
+     "id": "g_96",
      "state": "toService",
      "floor": 0,
      "pathLen": 27,
      "paid": 150,
      "roomUid": "i_7",
-     "serviceUid": "i_90",
+     "serviceUid": "i_89",
      "zoneId": null,
      "stayZoneId": "z_13",
      "timer": 0,
@@ -606,7 +606,7 @@
      "isGuest": true
     },
     "lastLoad633": {
-     "at": 6.6,
+     "at": 6.55,
      "day": 1,
      "rooms": 1,
      "service": 0,
@@ -637,7 +637,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.6,
+      "at": 6.55,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -676,7 +676,7 @@
     "nGuests": 0,
     "reserved": [],
     "lastLoad633": {
-     "at": 6.6,
+     "at": 6.55,
      "day": 1,
      "rooms": 1,
      "service": 0,
@@ -706,7 +706,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.6,
+      "at": 6.55,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -719,7 +719,7 @@
      },
      "lastRecovery": null
     },
-    "t": 41.6,
+    "t": 41.55,
     "day": 1,
     "diagErrs": []
    }
@@ -1465,7 +1465,7 @@
    }
   ],
   "pillStats": {
-   "total": 100,
+   "total": 136,
    "clipped": 0,
    "minX": 7,
    "maxX": 333

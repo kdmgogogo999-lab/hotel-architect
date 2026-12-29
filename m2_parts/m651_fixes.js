@@ -1,5 +1,5 @@
 /* =========================================================================
- * M6.5.2 — 「나홀로 호텔 키우기」 P0 소속 보존 마이그레이션 안내 · P2 마감
+ * M6.5.3 — 「나홀로 호텔 키우기」 P0 소속 보존 마이그레이션 안내 · P2 마감
  *   · [P0 · GPT #548] 오염 저장 층별 소속 보존 마이그레이션 — 원본 백업 안내/진단 노출
  *   · [뮤즈 #547 P2] 평점 완만한 우상향 — 시설 보너스 리뷰 지속 반영 + 상향 드리프트
  *   · [뮤즈 #547 P2] 미세 팁(+1원) 최소 표기 5원 단위 합산 · HUD ✨/📸/👑 라벨/단위 보완
@@ -9,10 +9,10 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.5.2';
+  var B = 'M6.5.3';
   var M651 = {
     build: B,
-    stats: { ratingLift: 0, ratingDrift: 0, patrolMoves: 0, patrolStops: 0, patrolEmotes: 0, tipMerged: 0, hudLabels: 0, migrationNotices: 0, auditNotices: 0, errors: 0 },
+    stats: { ratingLift: 0, ratingDrift: 0, ratingDriftBlocked: 0, ratingLiftBlocked: 0, patrolMoves: 0, patrolStops: 0, patrolEmotes: 0, tipMerged: 0, hudLabels: 0, migrationNotices: 0, auditNotices: 0, errors: 0 },
     lastDrift: null, lastMigrationNotice: null,
     _tipJar: {}, _patrol: {}, _hudLabeled: false, _diagPatched: false, _noticeShown: false
   };
@@ -53,17 +53,17 @@
           var mi = (M61() && M61().migrationInfo) ? M61().migrationInfo() : null;
           var mig = mi && mi.lastMigration;
           if (mig) {
-            t += '\n--- M6.5.2 가구 소속 마이그레이션 ---\n' + JSON.stringify({ from: mig.from, removed: mig.removed, crossRemoved: mig.crossRemoved, ambiguous: mig.ambiguousCount, hintMismatch: mig.hintMismatchCount || 0, backupKey: mig.backupKey, counts: mig.counts, resolved: (mig.resolved || []).slice(0, 12) });
+            t += '\n--- M6.5.3 가구 소속 마이그레이션 ---\n' + JSON.stringify({ from: mig.from, removed: mig.removed, crossRemoved: mig.crossRemoved, ambiguous: mig.ambiguousCount, hintMismatch: mig.hintMismatchCount || 0, backupKey: mig.backupKey, counts: mig.counts, resolved: (mig.resolved || []).slice(0, 12) });
           }
         } catch (e1) {}
         try {
           var m2 = M61();
           var aud = (m2 && m2.audit) ? m2.audit() : null;
           if (aud) {
-            t += '\n--- M6.5.2 유일 UID 무결성 감사 ---\n' + JSON.stringify({ ok: aud.ok, corrupt: aud.corrupt, summary: aud.summary, signature: aud.signature, counts: aud.counts, issues: (aud.issues || []).slice(0, 12).map(function (x) { return { type: x.type, floor: x.floor, zoneId: x.zoneId || null, uid: x.uid || null, itemId: x.itemId || null, tag: x.tag || null, hintFloor: x.hintFloor !== undefined ? x.hintFloor : null, text: x.text }; }) });
+            t += '\n--- M6.5.3 유일 UID 무결성 감사 ---\n' + JSON.stringify({ ok: aud.ok, corrupt: aud.corrupt, summary: aud.summary, signature: aud.signature, counts: aud.counts, issues: (aud.issues || []).slice(0, 12).map(function (x) { return { type: x.type, floor: x.floor, zoneId: x.zoneId || null, uid: x.uid || null, itemId: x.itemId || null, tag: x.tag || null, hintFloor: x.hintFloor !== undefined ? x.hintFloor : null, text: x.text }; }) });
             var ci = (m2.corruptionInfo) ? m2.corruptionInfo() : null;
             if (ci) {
-              t += '\n[무결성 감사 요약] ' + JSON.stringify({ corrupt: ci.corrupt, audits: ci.audits, corruptions: ci.corruptions, priorGood: ci.priorGood ? { source: ci.priorGood.source, counts: ci.priorGood.counts } : null, backupReason: ci.backupMeta ? ci.backupMeta.reason : null, backupKey: 'ha_m651_corrupt_backup' });
+              t += '\n[무결성 감사 요약] ' + JSON.stringify({ corrupt: ci.corrupt, audits: ci.audits, corruptions: ci.corruptions, slotId: ci.slotId || null, priorGood: ci.priorGood ? { source: ci.priorGood.source, slotId: ci.priorGood.slotId, buf: ci.priorGood.buf, revision: ci.priorGood.revision, savedAt: ci.priorGood.savedAt, day: ci.priorGood.day, cash: ci.priorGood.cash, rooms: ci.priorGood.rooms, unlocked: ci.priorGood.unlocked, counts: ci.priorGood.counts } : null, backupReason: ci.backupMeta ? ci.backupMeta.reason : null, firstBackupKey: ci.firstBackupKey || null, firstBackupAt: ci.firstBackupAt || null, diagKey: ci.diagKey || null, diagCount: ci.diagCount || 0, backupKey: 'ha_m651_corrupt_backup' });
             }
           }
         } catch (e2) {}
@@ -91,7 +91,7 @@
       var m = M61(); if (!m || !m.integrity) return null;
       var inf = m.integrity();
       if (M651._noticeShown && !force) return M651.lastMigrationNotice;
-      /* M6.5.2 [P0] 유일 UID 무결성 감사 결과가 오염이면 이 안내를 최우선으로 */
+      /* M6.5.3 [P0] 유일 UID 무결성 감사 결과가 오염이면 이 안내를 최우선으로 */
       var aud = null; try { aud = (m.audit) ? m.audit() : null; } catch (eA0) {}
       if (aud && aud.corrupt) {
         var parts = m651AuditParts(aud);
@@ -123,7 +123,7 @@
   }
 
   /* ======================================================================
-   * 1-b) M6.5.2 [P0 · GPT #551] 유일 UID 오염 감사 — 경고 칩 · 점검 패널 카드 · 복구 안내 모달
+   * 1-b) M6.5.3 [P0 · GPT #551] 유일 UID 오염 감사 — 경고 칩 · 점검 패널 카드 · 복구 안내 모달
    * ====================================================================== */
   function m652Esc(s) { try { return (typeof esc === 'function') ? esc(s) : String(s == null ? '' : s); } catch (e) { return String(s == null ? '' : s); } }
   function m652InjectStyle() {
@@ -139,6 +139,17 @@
         '#m652AuditCard .m652-guide{margin-top:5px;font-weight:800;color:#7a4a12}' +
         '#m652AuditCard .m652-sub{font-size:10px;color:#8a6a44;margin-top:3px}' +
         '#m652AuditCard .m652-restore{margin-top:6px;padding:7px 10px;border-radius:9px;border:0;background:#2f8f6a;color:#fff;font:800 11px Pretendard,sans-serif;width:100%}' +
+        '#m652AuditCard .m652-mini{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}' +
+        '#m652AuditCard .m652-export{flex:1;min-width:110px;padding:6px 8px;border-radius:9px;border:1px solid #c9a56e;background:#fffdf8;color:#6a4a1e;font:800 10.5px Pretendard,sans-serif}' +
+        '#m653Confirm .m653-cf-row{display:flex;gap:8px;justify-content:space-between;font-size:11.5px;padding:4px 0;border-bottom:1px dashed #ead6b6}' +
+        '#m653Confirm .m653-cf-row b{color:#7a4a12;flex:none}' +
+        '#m653Confirm .m653-cf-row span{text-align:right;word-break:break-all}' +
+        '#m653Confirm .m653-warn{margin-top:8px;padding:6px 8px;border-radius:9px;background:#fff3e0;border:1px solid #e0a04a;color:#8a4a10;font-weight:800;font-size:11px}' +
+        '#m653Confirm .m653-cf-btns{display:flex;gap:6px;margin-top:10px}' +
+        '#m653Confirm .m653-cf-btns button{flex:1;min-height:38px;border-radius:10px;border:1px solid #d8c09a;background:#fffdf8;font:800 12px Pretendard,sans-serif;color:#5a3d18}' +
+        '#m653Confirm #m653RestoreConfirmBtn{background:#2f8f6a;border-color:#2f8f6a;color:#fff}' +
+        'body.m653-ip-open #m62GoalChip{display:none !important}' +
+        'body.m653-ip-down #inspectPanel{top:var(--m653-ip-top) !important;max-height:var(--m653-ip-maxh) !important}' +
         '#m652AuditChip .m652-chip-dot{width:8px;height:8px;border-radius:50%;background:#e08a2a;flex:none}';
       (document.head || document.documentElement).appendChild(st);
     } catch (e) { M651.stats.errors++; }
@@ -147,38 +158,82 @@
     var out = [];
     try {
       var iss = (aud && aud.issues) || [];
-      for (var i = 0; i < iss.length && out.length < (max || 6); i++) out.push(iss[i].text || '');
+      for (var i = 0; i < iss.length && out.length < (max || 6); i++) out.push(m653Humanize(iss[i].text || ''));
       if (iss.length > out.length) out.push('… 외 ' + (iss.length - out.length) + '건');
     } catch (e) {}
     return out;
+  }
+  function m653FmtTime(ms) {
+    try {
+      if (!ms) return '기록 없음';
+      var d = new Date(ms);
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return '기록 없음'; }
+  }
+  function m653Humanize(text) {
+    try {
+      return String(text == null ? '' : text).replace(/\b[A-Za-z]{1,4}\d{2,4}\b|bed_\d{3}/g, function (mm) {
+        try { var d = (typeof ITEM_BY_ID !== 'undefined' && ITEM_BY_ID[mm]) ? ITEM_BY_ID[mm] : null; return (d && d.name) ? d.name : mm; } catch (e) { return mm; }
+      });
+    } catch (e) { return String(text == null ? '' : text); }
   }
   function m652AuditCardHtml(aud, compact) {
     var h = '<div id="m652AuditCard" data-corrupt="1">';
     h += '<h4>⚠️ 저장된 가구 점검이 필요해요</h4>';
     var iss = m652AuditIssuesFast(aud, compact ? 4 : 8);
     for (var i = 0; i < iss.length; i++) h += '<div class="m652-iss">· ' + m652Esc(iss[i]) + '</div>';
-    h += '<div class="m652-guide">원본은 안전 백업해 두었어요 (ha_m651_corrupt_backup) — 자동으로 가구를 옮기거나 지우지 않았어요.</div>';
+    var ci = null; try { ci = (M61() && M61().corruptionInfo) ? M61().corruptionInfo() : null; } catch (eC) {}
+    /* 이전 정상 저장본 제안은 이슈 바로 아래에(모달 본문 앞쪽 — 테스트·가시성) */
+    try {
+      if (ci && ci.priorGood) {
+        if (!compact) h += '<div class="m652-sub">이전 정상 저장본이 발견됐어요 (' + m652Esc((ci.priorGood.counts || []).join('/')) + ' · ' + m652Esc(ci.priorGood.source) + ' · ' + m652Esc(ci.priorGood.buf) + '버퍼 · ' + m652Esc(m653FmtTime(ci.priorGood.savedAt)) + ' · ' + (ci.priorGood.day || 0) + '일차) — 안전하게 복원할 수 있어요.</div>';
+      }
+    } catch (eP0) {}
+    var fk = (ci && ci.firstBackupKey) || 'ha_m651_corrupt_backup';
+    var fat = ci ? (ci.firstBackupAt || null) : null;
+    var dg = (ci && ci.diagCount) || 0;
+    h += '<div class="m652-guide">원본은 안전 백업해 두었어요 (' + m652Esc(fk) + ' · 이전 키 ha_m651_corrupt_backup 호환 저장) — 자동으로 가구를 옮기거나 지우지 않았어요.</div>';
+    h += '<div class="m652-sub">최초 원본 백업 시각: ' + m652Esc(m653FmtTime(fat)) + ' · 진단 ' + dg + '건 기록' + (ci && ci.slotId ? (' · 슬롯 ' + m652Esc(String(ci.slotId).slice(0, 8)) + '…') : '') + '</div>';
+    try {
+      var ld = (ci && ci.backupMeta && ci.backupMeta.latestDiag) || null;
+      if (!compact && ld && ld.audit && (ld.audit.issues || []).length) {
+        var latestTxt = (ld.audit.issues || []).slice(0, 2).map(function (x) { return m653Humanize(x.text || ''); }).join(' / ');
+        h += '<div class="m652-sub">최근 진단: ' + m652Esc(latestTxt) + '</div>';
+      }
+    } catch (eLd) {}
     h += '<div class="m652-sub">복구 안내: 필수 가구가 빈 구역에는 해당 가구를 직접 다시 놓거나 구역을 철거 후 다시 지어 주세요. 소속이 어긋난 가구는 원래 층으로 옮겨 주세요.</div>';
     try {
-      var m = M61(); var ci = (m && m.corruptionInfo) ? m.corruptionInfo() : null;
       if (ci && ci.priorGood) {
-        if (!compact) h += '<div class="m652-sub">이전 정상 저장본이 발견됐어요 (' + m652Esc((ci.priorGood.counts || []).join('/')) + ' · ' + m652Esc(ci.priorGood.source) + ') — 안전하게 복원할 수 있어요.</div>';
         h += '<button type="button" id="m652RestoreBtn" class="m652-restore">↩ 이전 정상 저장본으로 복원</button>';
       } else {
         h += '<div class="m652-sub">이전 정상 저장본이 없어 자동 복원하지 않았어요 — 원본만 보존했어요.</div>';
       }
     } catch (eP) {}
+    h += '<div class="m652-mini"><button type="button" id="m653ExportBtn" class="m652-export">📋 백업 JSON 복사·내보내기</button></div>';
     h += '</div>';
     return h;
   }
   function m652InjectInspectorCard() {
     try {
-      var body = document.getElementById('inspectBody'); if (!body) return false;
-      var old = document.getElementById('m652AuditCard'); if (old && old.parentNode) old.parentNode.removeChild(old);
+      var panel = document.getElementById('inspectPanel');
+      var body = document.getElementById('inspectBody');
+      if (!panel || !body) return false;
       var m = M61(); var aud = (m && m.audit) ? m.audit() : null;
-      if (!aud || !aud.corrupt) return false;
+      var old = document.getElementById('m652AuditCard');
+      if (!aud || !aud.corrupt) { if (old && old.parentNode) old.parentNode.removeChild(old); return false; }
       var html = m652AuditCardHtml(aud, true);
-      try { body.insertAdjacentHTML('afterbegin', html); } catch (e1) { body.innerHTML = html + body.innerHTML; }
+      /* M6.5.3 [P2] 안정 컨테이너: #inspectBody 재렌더로 복원 버튼 DOM이 갈리지 않도록 #inspectPanel 직속(ip-head 바로 뒤)에 고정 */
+      var holder = document.getElementById('m653AuditCardHolder');
+      if (!holder) {
+        holder = document.createElement('div'); holder.id = 'm653AuditCardHolder';
+        var head = panel.querySelector('.ip-head');
+        if (head && head.parentNode === panel) panel.insertBefore(holder, head.nextSibling);
+        else panel.insertBefore(holder, body);
+      }
+      if (old && old.parentNode && old.parentNode !== holder) old.parentNode.removeChild(old);
+      var sig = (aud.signature || '') + '|' + ((aud.issues || []).length) + '|' + (m.corruptionInfo ? JSON.stringify((m.corruptionInfo() || {}).priorGood || null) : '') + '|' + html.length;
+      if (holder.getAttribute('data-sig') !== sig) { holder.innerHTML = html; holder.setAttribute('data-sig', sig); }
       return true;
     } catch (e) { return false; }
   }
@@ -214,20 +269,131 @@
       var tx = chip.querySelector('.m652-chip-txt'); if (tx) tx.textContent = chipTxt; else chip.textContent = chipTxt;
       chip.setAttribute('data-corrupt', '1');
       m652InjectInspectorCard();
+      m652SyncGeometry();
       return true;
     } catch (e) { M651.stats.errors++; return false; }
   }
-  /* 복원 버튼(이전 정상 저장본이 검증된 경우에만) · 점검 패널 갱신 시 카드 재삽입 */
+  /* M6.5.3 [P2 · GPT #554] UI 겹침 0px — 칩은 하단 도크 위로(도크 겹침 0) · 점검 패널은 HUD 아래로 내리고(공간이 없으면 퀘스트 알약 숨김) 제목 겹침 0 */
+  function m652SyncGeometry() {
+    try {
+      var chip = document.getElementById('m652AuditChip');
+      if (chip) {
+        var dock = document.querySelector('.dock');
+        var vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 0;
+        var dockTop = dock ? dock.getBoundingClientRect().top : vh;
+        var bottom = Math.max(4, Math.ceil(vh - dockTop + 6));
+        var want = bottom + 'px';
+        if (chip.style.bottom !== want) chip.style.bottom = want;
+        if (chip.style.left !== '6px') chip.style.left = '6px';
+      }
+      var ip = document.getElementById('inspectPanel');
+      if (!ip || !ip.classList || !ip.classList.contains('show')) {
+        document.body.classList.remove('m653-ip-open');
+        document.body.classList.remove('m653-ip-down');
+        return;
+      }
+      /* 패널이 열려 있는 동안은 상태 유지(깜박임 0 — 닫힐 때 위에서 두 클래스 모두 해제) */
+      if (document.body.classList.contains('m653-ip-down') || document.body.classList.contains('m653-ip-open')) return;
+      /* ① 점검 패널을 HUD(칩·퀘스트 알약) 아래로 내린다 — m42Layout 인라인 스타일을 이기도록 CSS 변수 + !important */
+      var head = ip.querySelector('.ip-head') || ip;
+      var hud = document.getElementById('m62Hud');
+      if (!hud) return;
+      var vpEl = document.getElementById('viewport');
+      var vpR = vpEl ? vpEl.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+      var hudR = hud.getBoundingClientRect();
+      var hr0 = head.getBoundingClientRect();
+      var oW0 = Math.min(hr0.right, hudR.right) - Math.max(hr0.left, hudR.left);
+      var oH0 = Math.min(hr0.bottom, hudR.bottom) - Math.max(hr0.top, hudR.top);
+      if (!(oW0 > 0.5 && oH0 > 0.5 && hudR.height > 1)) return;   /* HUD 와 겹치지 않으면 그대로 */
+      try {
+        var desiredTop = Math.ceil(hudR.bottom + 6 - vpR.top);
+        var limitY = vpR.bottom;
+        ['m34CtxBar', 'guidePill', 'hireHint'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && !el.hidden) {
+            var r = el.getBoundingClientRect();
+            if (r.height > 1 && Math.min(hr0.right, r.right) - Math.max(hr0.left, r.left) > 0.5 && r.top < limitY) limitY = r.top;
+          }
+        });
+        var avail = Math.floor(limitY - (vpR.top + desiredTop) - 4);
+        if (avail >= 96) {
+          document.documentElement.style.setProperty('--m653-ip-top', desiredTop + 'px');
+          document.documentElement.style.setProperty('--m653-ip-maxh', avail + 'px');
+          document.body.classList.add('m653-ip-down');
+          return;
+        }
+      } catch (e2) {}
+      /* ② 내릴 공간이 없으면(작은 화면) 퀘스트 알약을 패널 열림 중 숨김 */
+      var gc = document.getElementById('m62GoalChip');
+      if (!gc) return;
+      var gr = gc.getBoundingClientRect();
+      if (gr.width <= 0 || gr.height <= 0) return;
+      var ovW = Math.min(hr0.right, gr.right) - Math.max(hr0.left, gr.left);
+      var ovH = Math.min(hr0.bottom, gr.bottom) - Math.max(hr0.top, gr.top);
+      if (ovW > 0.5 && ovH > 0.5) document.body.classList.add('m653-ip-open');
+    } catch (e) {}
+  }
+  function m653OpenRestoreConfirm() {
+    try {
+      var m = M61(); var ci = (m && m.corruptionInfo) ? m.corruptionInfo() : null;
+      var pg = ci && ci.priorGood; if (!pg) return false;
+      var slot = null; try { slot = __HA_M34__.activeSlot(); } catch (eS) {}
+      var hotelName = pg.slotName || (slot && slot.name) || '알 수 없음';
+      var slotId = pg.slotId || (slot && slot.id) || '-';
+      var when = m653FmtTime(pg.savedAt);
+      var floors = (pg.unlockedFloors && pg.unlockedFloors.length) ? pg.unlockedFloors.join('·') : ((pg.unlocked || 0) + '개 층');
+      var h = '<div id="m653Confirm">' +
+        '<div class="m653-cf-row"><b>① 대상 호텔</b><span>' + m652Esc(hotelName) + '</span></div>' +
+        '<div class="m653-cf-row"><b>② 슬롯 ID</b><span>' + m652Esc(String(slotId)) + '</span></div>' +
+        '<div class="m653-cf-row"><b>③ 백업 시각</b><span>' + m652Esc(when) + ' · ' + (pg.day || 0) + '게임일차' + (pg.buf ? (' · ' + m652Esc(pg.buf) + '버퍼 r' + (pg.revision || 0)) : '') + '</span></div>' +
+        '<div class="m653-cf-row"><b>④ 되돌아갈 진행</b><span>잔액 ' + Number(pg.cash || 0).toLocaleString() + '원 · 객실 ' + (pg.rooms || 0) + '칸 · 해금 층 ' + m652Esc(floors) + ' · 가구 ' + m652Esc((pg.counts || []).join('/')) + '</span></div>' +
+        '<div class="m653-warn">현재 상태는 별도 백업 후 복원됩니다. (복원 전 스냅샷은 ha_m653_pre_restore_' + m652Esc(String(slotId)) + ' 에 보관)</div>' +
+        '<div class="m653-cf-btns"><button type="button" id="m653RestoreCancel">취소</button><button type="button" id="m653RestoreConfirmBtn">복원 실행</button></div>' +
+        '</div>';
+      if (typeof openModal === 'function') { openModal('↩ 이전 정상 저장본으로 복원 · 확인', h); return true; }
+      return false;
+    } catch (e) { return false; }
+  }
+  function m653ExportBackup() {
+    try {
+      var m = M61(); var js = (m && m.exportBackupJson) ? m.exportBackupJson() : null;
+      if (!js) { try { showToast('⚠️ 내보낼 백업이 없어요'); } catch (e0) {} return null; }
+      var copied = false;
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(js); copied = true; } } catch (e1) {}
+      if (!copied) {
+        try {
+          var ta = document.createElement('textarea'); ta.value = js; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+          document.body.appendChild(ta); ta.focus(); ta.select(); copied = !!(document.execCommand && document.execCommand('copy')); document.body.removeChild(ta);
+        } catch (e2) {}
+      }
+      try {
+        var blob = new Blob([js], { type: 'application/json' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ha_m653_backup_' + Date.now() + '.json';
+        document.body.appendChild(a); a.click(); setTimeout(function () { try { URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); } catch (e3) {} }, 600);
+      } catch (e4) {}
+      try { showToast(copied ? '📋 백업 JSON을 복사했어요' : '⬇ 백업 JSON 파일을 내보냈어요'); } catch (e5) {}
+      return js;
+    } catch (e) { return null; }
+  }
+  /* 복원 버튼(이전 정상 저장본이 검증된 경우에만) → 명시적 확인 모달 → 복원 실행 · 점검 패널 갱신 시 카드 재삽입 */
   try {
     document.addEventListener('click', function (ev) {
       try {
         var t = ev && ev.target; if (!t || !t.closest) return;
-        var b = t.closest('#m652RestoreBtn'); if (!b) return;
-        ev.preventDefault(); ev.stopPropagation();
-        var m = M61();
-        if (!m || !m.restorePriorGood) return;
-        var r = m.restorePriorGood();
-        if (r && r.ok) { try { if (typeof closeModal === 'function') closeModal(); } catch (e0) {} try { if (typeof showToast === 'function') showToast('↩ 이전 정상 저장본으로 복원했어요'); } catch (e1) {} try { m652RenderAuditUI(); } catch (e2) {} }
+        if (t.closest('#m652RestoreBtn')) {
+          ev.preventDefault(); ev.stopPropagation();
+          m653OpenRestoreConfirm(); return;
+        }
+        if (t.closest('#m653RestoreCancel')) { ev.preventDefault(); ev.stopPropagation(); try { if (typeof closeModal === 'function') closeModal(); } catch (e0) {} return; }
+        if (t.closest('#m653RestoreConfirmBtn')) {
+          ev.preventDefault(); ev.stopPropagation();
+          var m = M61(); if (!m || !m.restorePriorGood) return;
+          var r = m.restorePriorGood();
+          if (r && r.ok) { try { if (typeof closeModal === 'function') closeModal(); } catch (e0) {} try { if (typeof showToast === 'function') showToast('↩ 이전 정상 저장본으로 복원했어요'); } catch (e1) {} try { m652RenderAuditUI(); } catch (e2) {} }
+          else { try { if (typeof showToast === 'function') showToast('⚠️ 복원할 수 없어요 — 후보 검증에 실패했어요'); } catch (e3) {} }
+          return;
+        }
+        if (t.closest('#m653ExportBtn')) { ev.preventDefault(); ev.stopPropagation(); m653ExportBackup(); return; }
       } catch (e) {}
     }, true);
   } catch (eDel) {}
@@ -260,6 +426,9 @@
           if (rev && rev.factors) {
             var fs = (M65() && M65().facilityState) ? M65().facilityState() : null;
             if (fs && fs.facCount > 0) {
+              var gd651 = m651DriftGuard();
+              if (gd651 && gd651.blocked) { M651.stats.ratingLiftBlocked = (M651.stats.ratingLiftBlocked || 0) + 1; }
+              else {
               var lift = Math.min(14, fs.facCount * 2.5 + Math.max(0, (fs.unlocked || 1) - 1) * 0.8);
               var dClean = 0, dKind = 0, dWait = 0;
               var addLift = function (k, amt) {
@@ -271,7 +440,7 @@
               dClean = addLift('clean', lift);
               dKind = addLift('kind', lift);
               dWait = addLift('wait', lift * 0.6);
-              /* M6.5.2 [뮤즈 #550 P2] 장기 운영에도 4.0+ 유지 — 시설 수·해금 층에 연동한 청결·가격 만족도 하한 (방만 있을 때는 작동 안 함 → 시설 확장마다 우상향) */
+              /* M6.5.3 [뮤즈 #550 P2] 장기 운영에도 4.0+ 유지 — 시설 수·해금 층에 연동한 청결·가격 만족도 하한 (방만 있을 때는 작동 안 함 → 시설 확장마다 우상향) */
               var cleanFloor = clamp651(58 + fs.facCount * 5 + Math.max(0, (fs.unlocked || 1) - 1) * 1.6, 0, 94);
               var priceFloor = clamp651(52 + fs.facCount * 6 + Math.max(0, (fs.unlocked || 1) - 1) * 1.8, 0, 92);
               if (typeof rev.factors.clean === 'number' && rev.factors.clean < cleanFloor) { var bC = rev.factors.clean; rev.factors.clean = Math.round(cleanFloor * 10) / 10; dClean += rev.factors.clean - bC; }
@@ -288,6 +457,7 @@
                 if (g1.rep.grade !== undefined && tg > g1.rep.grade) g1.rep.grade = clamp651(g1.rep.grade + (tg - g1.rep.grade) * 0.15, 0, 100);
               }
               M651.stats.ratingLift++;
+              }
             }
           }
         }
@@ -295,9 +465,37 @@
       return r;
     };
   }
+  /* M6.5.3 [P2 · GPT #554] 영업 불능·감사 경고 중에는 자동 평점 상향 드리프트 즉시 정지 */
+  function m651DriftGuard() {
+    try {
+      var m = M61();
+      var aud = (m && m.audit) ? m.audit() : null;
+      if (aud && aud.corrupt) return { blocked: true, reason: 'audit_corrupt', summary: aud.summary || null };
+      var sm = (aud && aud.summary) || {};
+      if ((sm.ghostZone || 0) > 0) return { blocked: true, reason: 'ghost_zone', summary: sm };
+      if ((sm.missingRequired || 0) > 0) return { blocked: true, reason: 'missing_required', summary: sm };
+      var rooms = 0;
+      try {
+        var M = (m && m.__M) ? m.__M : null;
+        if (M && M.floors) for (var f = 0; f < M.floors.length; f++) {
+          var fl = M.floors[f]; if (!fl) continue;
+          var zs = fl.zones || [];
+          for (var i = 0; i < zs.length; i++) if (zs[i] && zs[i].type === 'room' && zs[i].status === 'valid') rooms++;
+        }
+      } catch (eR) {}
+      if (rooms <= 0) return { blocked: true, reason: 'no_valid_room', rooms: 0 };
+      return { blocked: false, rooms: rooms };
+    } catch (e) { return { blocked: false }; }
+  }
   function m651RatingDriftTick() {
     try {
       var g = G651(); if (!g || !g.rep) return;
+      var gd = m651DriftGuard();
+      if (gd && gd.blocked) {
+        M651.stats.ratingDriftBlocked = (M651.stats.ratingDriftBlocked || 0) + 1;
+        M651.lastDriftBlocked = { at: r2(now651()), reason: gd.reason, summary: gd.summary || null, atMs: Date.now() };
+        return;
+      }
       var m65 = M65(); if (!m65 || !m65.facilityState) return;
       var fs = m65.facilityState();
       if (!fs || !fs.facCount) return;
@@ -527,7 +725,7 @@
     } catch (e) { M651.stats.errors++; }
     return r;
   };
-  try { setInterval(function () { try { if (document.hidden) return; m651EnsureHudLabels(); } catch (e) {} }, 400); } catch (eIV) {}
+  try { setInterval(function () { try { if (document.hidden) return; m651EnsureHudLabels(); m652SyncGeometry(); m652InjectInspectorCard(); } catch (e) {} }, 400); } catch (eIV) {}
 
   /* 복원 직후 감시 시드 초기화 + 마이그레이션 안내 예약 */
   try {
@@ -556,7 +754,7 @@
   window.__HA_M651__ = {
     build: B,
     stats: function () { return JSON.parse(JSON.stringify(M651.stats)); },
-    resetStats: function () { M651.stats = { ratingLift: 0, ratingDrift: 0, patrolMoves: 0, patrolStops: 0, patrolEmotes: 0, tipMerged: 0, hudLabels: 0, migrationNotices: 0, auditNotices: 0, errors: 0 }; M651.lastDrift = null; return true; },
+    resetStats: function () { M651.stats = { ratingLift: 0, ratingDrift: 0, ratingDriftBlocked: 0, ratingLiftBlocked: 0, patrolMoves: 0, patrolStops: 0, patrolEmotes: 0, tipMerged: 0, hudLabels: 0, migrationNotices: 0, auditNotices: 0, errors: 0 }; M651.lastDrift = null; M651.lastDriftBlocked = null; return true; },
     injectStyle: injectStyle651,
     ensureHudLabels: function () { return m651EnsureHudLabels(); },
     hudLabels: function () {
@@ -569,8 +767,14 @@
     },
     tipJar: function () { return JSON.parse(JSON.stringify(M651._tipJar)); },
     clearTipJar: function () { M651._tipJar = {}; return true; },
-    driftState: function () { return { lastDrift: M651.lastDrift ? JSON.parse(JSON.stringify(M651.lastDrift)) : null, stats: { ratingDrift: M651.stats.ratingDrift, ratingLift: M651.stats.ratingLift } }; },
+    driftState: function () { return { lastDrift: M651.lastDrift ? JSON.parse(JSON.stringify(M651.lastDrift)) : null, lastDriftBlocked: M651.lastDriftBlocked ? JSON.parse(JSON.stringify(M651.lastDriftBlocked)) : null, stats: { ratingDrift: M651.stats.ratingDrift, ratingLift: M651.stats.ratingLift, ratingDriftBlocked: M651.stats.ratingDriftBlocked || 0, ratingLiftBlocked: M651.stats.ratingLiftBlocked || 0 } }; },
     driftTick: function () { m651RatingDriftTick(); return true; },
+    driftGuard: function () { return m651DriftGuard(); },
+    openRestoreConfirm: function () { return m653OpenRestoreConfirm(); },
+    exportBackupJson: function () { try { return M61().exportBackupJson(); } catch (e) { return null; } },
+    exportBackup: function () { return m653ExportBackup(); },
+    syncGeometry: function () { m652SyncGeometry(); return true; },
+    auditCardHtml: function (compact) { try { return m652AuditCardHtml(M61().audit(), !!compact); } catch (e) { return null; } },
     patrol: function () { return JSON.parse(JSON.stringify(M651._patrol)); },
     patrolStats: function () { return { moves: M651.stats.patrolMoves, stops: M651.stats.patrolStops, emotes: M651.stats.patrolEmotes, roles: Object.keys(M651_PATROL_ROLES) }; },
     auditNotice: function () { try { return m652AuditCardHtml(M61().audit(), true); } catch (e) { return null; } },

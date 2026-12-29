@@ -1,6 +1,6 @@
 {
- "build": "M6.5.2",
- "ts": "2026-12-30 06:34:48",
+ "build": "M6.5.3",
+ "ts": "2026-12-30 08:27:12",
  "S1_static": {
   "build_tag": true,
   "diag_build": true,
@@ -24,7 +24,7 @@
  },
  "S2_corridor_first": {
   "fresh": {
-   "build": "M6.5.2",
+   "build": "M6.5.3",
    "cols": 36,
    "rows": 22,
    "entry": {
@@ -160,14 +160,14 @@
  "S5_longrun": {
   "run": {
    "daysRun": 12,
-   "checkins": 157,
+   "checkins": 159,
    "stallDays": 0,
    "blocked": 0,
    "lastBlock": null,
    "wallBlocks": 0,
    "minCash": 186,
-   "cash": 22729,
-   "rep": 2.92,
+   "cash": 23184,
+   "rep": 2.74,
    "goal": "🎯 🍽️ 레스토랑 짓기 — 완공 보상 요리사 1명 무료!",
    "zones": [
     "lobby:valid",
@@ -178,18 +178,18 @@
     "room:valid"
    ],
    "diag": [
-    "🧹 청소 대기 2개"
+    "🧹 청소 대기 1개"
    ]
   },
   "trace": {
-   "segments": 4029,
+   "segments": 3879,
    "segCross": 0,
    "pathNodesWall": 0,
-   "samples": 4029,
+   "samples": 3879,
    "curCross": 0,
    "guestCross": 0,
    "staffCross": 0,
-   "checkins0": 158,
+   "checkins0": 160,
    "samplesBad": [],
    "checkins": 5
   }

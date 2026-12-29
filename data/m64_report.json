@@ -1,6 +1,6 @@
 {
- "build": "M6.5.2",
- "ts": "2026-12-30 06:25:44",
+ "build": "M6.5.3",
+ "ts": "2026-12-30 08:22:40",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -85,7 +85,7 @@
   "restaurant": {
    "cashDelta": 4500,
    "ledger": {
-    "at": 3.4499999999999957,
+    "at": 3.2499999999999964,
     "day": 1,
     "roles": [
      "chef",
@@ -109,8 +109,8 @@
     {
      "id": "s_69",
      "m64": "q_bar",
-     "x": 15.213453742061366,
-     "y": 11.07115124735379
+     "x": 15,
+     "y": 11
     }
    ]
   },
@@ -119,15 +119,15 @@
     "state": "done",
     "openedAt": 0.1,
     "prompted": true,
-    "builtAt": 3.4499999999999957,
+    "builtAt": 3.2499999999999964,
     "used0": 0,
-    "doneAt": 14.600000000000072
+    "doneAt": 14.45000000000007
    },
    "q_bar": {
     "state": "done",
-    "openedAt": 14.600000000000072,
+    "openedAt": 14.45000000000007,
     "prompted": true,
-    "builtAt": 15.500000000000085,
+    "builtAt": 15.550000000000086,
     "used0": 0,
     "doneAt": 17.90000000000012
    },
@@ -155,7 +155,7 @@
   "build": {
    "cashDelta": 6000,
    "staff": [
-    "dj@7.213453742061366,10.07115124735379:f3:q_dancehall"
+    "dj@6.840900974233027,10.159099025766974:f3:q_dancehall"
    ],
    "doors": [
     [
@@ -175,15 +175,21 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798579587481,
+    "at": 1798586599079,
     "type": "dancehall",
     "role": "dj",
     "fee": 64,
     "bonus": 16,
     "sat": 8,
-    "gid": "g_m64_dancehall_4181"
+    "gid": "g_m64_dancehall_3440"
    },
-   "reviews": [],
+   "reviews": [
+    {
+     "stars": 5,
+     "text": "DJ 음악에 맞춰 다 같이 춤추니 여행이 꿈같아요!",
+     "facility": "dancehall"
+    }
+   ],
    "after": {
     "state": "using",
     "svcOk": [
@@ -207,7 +213,7 @@
   "build": {
    "cashDelta": 8700,
    "staff": [
-    "loungemgr@6.840900974233027,11.159099025766974:f4:q_skylounge"
+    "loungemgr@7.426907484122731,11.142302494707577:f4:q_skylounge"
    ],
    "doors": [
     [
@@ -227,18 +233,18 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798579604586,
+    "at": 1798586613139,
     "type": "skylounge",
     "role": "loungemgr",
     "fee": 72,
     "bonus": 14,
     "sat": 8,
-    "gid": "g_m64_skylounge_4670"
+    "gid": "g_m64_skylounge_1944"
    },
    "reviews": [
     {
      "stars": 5,
-     "text": "구름 위에서 본 노을과 야경이 정말 최고였어요!",
+     "text": "별똥별이 쏟아지는 창가 자리, 꼭 다시 오고 싶어요.",
      "facility": "skylounge"
     }
    ],
@@ -261,7 +267,7 @@
    ],
    "mgr": 1,
    "ledger": {
-    "at": 1.1000000000000003,
+    "at": 1.2000000000000004,
     "day": 1,
     "roles": [
      "loungemgr"
@@ -448,14 +454,14 @@
     "id": "g_m64_icon0",
     "icon": "💖",
     "x": 137,
-    "y": 226
+    "y": 227
    },
    {
     "kind": "guest",
     "id": "g_m64_icon1",
     "icon": "💢",
     "x": 192,
-    "y": 263
+    "y": 261
    },
    {
     "kind": "guest",
@@ -469,7 +475,7 @@
     "id": "g_m64_icon3",
     "icon": "😄",
     "x": 302,
-    "y": 334
+    "y": 336
    }
   ],
   "bubbles": [],

@@ -1,5 +1,5 @@
 {
- "build": "M6.5.2",
+ "build": "M6.5.3",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -96,10 +96,12 @@
   "notice": "⚠️ 저장된 가구 점검이 필요해요 — 허용 구역 밖 가구 1개 · 원본은 자동 백업했어요",
   "priorGood": {
    "source": "v4",
-   "slotId": "6f5689ea-135a-5d47",
+   "slotId": "8aea1b1a-b581-6f06",
+   "slotName": "나의 첫 호텔",
    "buf": "A",
    "revision": 41,
-   "savedAt": 1798578997147,
+   "savedAt": 1798586305435,
+   "checksum": "298f5618",
    "counts": [
     26,
     1,
@@ -107,7 +109,18 @@
     1,
     7
    ],
-   "zones": 11
+   "zones": 11,
+   "day": 1,
+   "cash": 299600,
+   "rooms": 5,
+   "unlocked": 5,
+   "unlockedFloors": [
+    "1F",
+    "2F",
+    "3F",
+    "4F",
+    "5F"
+   ]
   },
   "restoreApplied": {
    "ok": true,
@@ -153,27 +166,27 @@
  "S5": {
   "days": 160,
   "minStars": 4.21,
-  "maxStars": 4.71,
+  "maxStars": 4.74,
   "last": {
    "day": 161,
-   "stars": 4.46,
+   "stars": 4.63,
    "rep": {
-    "clean": 84,
-    "wait": 82,
-    "grade": 88,
+    "clean": 88,
+    "wait": 91,
+    "grade": 94,
     "kind": 100,
-    "price": 81
+    "price": 83
    },
    "guests": 4,
-   "reviews": 1483
+   "reviews": 1477
   },
   "patrol": {
    "samples": 1500,
    "bad": 0,
    "stats": {
-    "moves": 820,
-    "stops": 54,
-    "emotes": 54,
+    "moves": 825,
+    "stops": 53,
+    "emotes": 53,
     "roles": [
      "gymkeeper",
      "dj",
@@ -182,10 +195,10 @@
     ]
    },
    "bubbles": {
+    "bartender": "🍸 칵테일",
     "gymkeeper": "🤸 스트레칭",
-    "loungemgr": "🥂 서빙",
     "dj": "💿 선곡",
-    "bartender": "🍸 칵테일"
+    "loungemgr": "🥂 서빙"
    }
   },
   "shot": "m652_longterm_rating_and_patrol.png"

@@ -23,7 +23,7 @@
   'use strict';
 
   var M633 = {
-    build: 'M6.5.2',
+    build: 'M6.5.3',
     stats: {
       snapshots: 0, restores: 0, restoredToRoom: 0, restoredToService: 0, restoredToFront: 0,
       legacyRecovered: 0, kindRestored: 0, safeExits: 0, timerFixes: 0,

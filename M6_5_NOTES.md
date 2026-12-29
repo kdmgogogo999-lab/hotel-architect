@@ -80,3 +80,5 @@
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m65_integrity_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
 
 > M6.5.2 회귀 유지: BUILD=M6.5.2 에서도 `tests/m65_integrity_qa.py` ALL PASS (유일 UID 감사·장기 평점 보강 후 기능·표기·저장 호환 유지 확인).
+
+> M6.5.3 회귀 유지: BUILD=M6.5.3 에서도 `tests/m65_integrity_qa.py` ALL PASS (복원 후보 출처검증·슬롯별 백업 보강 후 기능·표기·저장 호환 유지 확인).

@@ -109,3 +109,5 @@
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m64_topfloors_and_quests_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
 
 > M6.5.2 회귀 유지: BUILD=M6.5.2 에서도 `tests/m64_topfloors_and_quests_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
+
+> M6.5.3 회귀 유지: BUILD=M6.5.3 에서도 `tests/m64_topfloors_and_quests_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).

@@ -1,0 +1,315 @@
+{
+ "build": "M6.5.3",
+ "S0": {
+  "build_tag": true,
+  "diag_build": true,
+  "m651_part_in_html": true,
+  "p0_slot_tokens": true,
+  "p1_backup_tokens": true,
+  "p2_ui_tokens": true,
+  "html_tokens": true,
+  "docs_readme": true,
+  "docs_roadmap": true,
+  "docs_notes": true,
+  "readme_clean": true
+ },
+ "S1": {
+  "slotA": "304ce1f2-f05a-4d1b",
+  "slotB": "7cc81102-ccc0-319f",
+  "audit": {
+   "corrupt": true,
+   "summary": {
+    "floorMismatch": 0,
+    "missingRequired": 1,
+    "ghostZone": 1,
+    "zoneViolation": 0,
+    "orphanNoHint": 0,
+    "dupUid": 0,
+    "misplacedRequired": 0,
+    "surplusRequired": 1
+   }
+  },
+  "priorGood": null,
+  "scan": {
+   "slotId": "304ce1f2-f05a-4d1b",
+   "checked": 0,
+   "rejected": [
+    {
+     "buf": "A",
+     "reason": "audit_corrupt"
+    },
+    {
+     "buf": "B",
+     "reason": "audit_corrupt"
+    }
+   ],
+   "reasons": []
+  },
+  "restoreTry": {
+   "ok": false,
+   "reason": "no_prior_good"
+  },
+  "slotBUntouched": true,
+  "keys": [
+   "ha_m653_latest_diag_304ce1f2-f05a-4d1b",
+   "ha_m651_corrupt_backup_meta",
+   "ha_m651_corrupt_backup",
+   "ha_m653_first_backup_304ce1f2-f05a-4d1b"
+  ]
+ },
+ "S2": {
+  "a": {
+   "rejected": {
+    "A": "checksum_fail",
+    "B": "audit_corrupt"
+   },
+   "priorGood": null
+  },
+  "b": {
+   "rejected": {
+    "A": "slot_mismatch",
+    "B": "audit_corrupt"
+   },
+   "priorGood": null
+  },
+  "diagCount": 2
+ },
+ "S3": {
+  "slotId": "2f8bdbad-86ec-6abe",
+  "priorGood": {
+   "source": "v4",
+   "slotId": "2f8bdbad-86ec-6abe",
+   "buf": "B",
+   "revision": 42,
+   "savedAt": 1798587618379,
+   "day": 1,
+   "cash": 299600,
+   "rooms": 5,
+   "unlocked": 5,
+   "unlockedFloors": [
+    "1F",
+    "2F",
+    "3F",
+    "4F",
+    "5F"
+   ]
+  },
+  "modal": {
+   "title": "↩ 이전 정상 저장본으로 복원 · 확인",
+   "cancel": "취소",
+   "confirm": "복원 실행",
+   "body": "① 대상 호텔 새벽 호텔 A ② 슬롯 ID 2f8bdbad-86ec-6abe ③ 백업 시각 2026-12-30 08:40 · 1게임일차 · B버퍼 r42 ④ 되돌아갈 진행 잔액 299,600원 · 객실 5칸 · 해금 층 1F·2F·3F·4F·5F · 가구 26/1/1/1/7 현재 상태는 별도 백업 후 복원됩니다. (복원 전 스냅샷은 ha_m653_pre_restore_2f8bdbad-86ec-6abe 에 보관) 취소 복원 실행"
+  },
+  "cancelLeavesState": {
+   "show": false,
+   "corrupt": true,
+   "pg": {
+    "source": "v4",
+    "slotId": "2f8bdbad-86ec-6abe",
+    "slotName": "새벽 호텔 A",
+    "buf": "B",
+    "revision": 42,
+    "savedAt": 1798587618379,
+    "checksum": "62209ea0",
+    "counts": [
+     26,
+     1,
+     1,
+     1,
+     7
+    ],
+    "zones": 11,
+    "day": 1,
+    "cash": 299600,
+    "rooms": 5,
+    "unlocked": 5,
+    "unlockedFloors": [
+     "1F",
+     "2F",
+     "3F",
+     "4F",
+     "5F"
+    ]
+   }
+  },
+  "restored": {
+   "counts": [
+    26,
+    1,
+    1,
+    1,
+    7
+   ],
+   "corrupt": false,
+   "preRestore": {
+    "at": 1798587624018,
+    "slotId": "2f8bdbad-86ec-6abe",
+    "hasState": true,
+    "checksum": "62e67f8c"
+   }
+  },
+  "checkin": {
+   "before": 0,
+   "after": 32,
+   "guests": 6,
+   "day": 3,
+   "cash": 304135,
+   "stays": 5,
+   "reviews": 34,
+   "errs": []
+  },
+  "shot": "m653_restore_confirm_and_ui.png"
+ },
+ "S4": {
+  "slotA": "3cab1fe5-2b0b-e706",
+  "slotB": {
+   "firstBackupAt": 1798587636426,
+   "diagCount": 1,
+   "independent": true
+  },
+  "firstA": {
+   "firstBackupAt": 1798587631746,
+   "len": 42564
+  },
+  "afterSecondLoad": {
+   "sameFirst": true,
+   "diagCount": 2
+  },
+  "legacyIsolation": {
+   "readSlotId": null,
+   "readAfter": "88197444-8c5a-f1f8",
+   "restored": true
+  },
+  "export": {
+   "len": 28359,
+   "slotId": "88197444-8c5a-f1f8",
+   "firstBackupAt": 1798587636426,
+   "hasFirst": true,
+   "diagCount": 1,
+   "legacy": "ha_m651_corrupt_backup"
+  },
+  "shot": "m653_immutable_backup_and_names.png"
+ },
+ "S5": {
+  "names": {
+   "bed": {
+    "id": "bed_001",
+    "name": "간이 매트"
+   },
+   "sk": {
+    "id": "SK01",
+    "name": "노을 전망창"
+   },
+   "issues": [
+    "1F에 있는 간이 매트가 원래 5F 소속으로 기록돼 있어요",
+    "5F에 있는 노을 전망창가 원래 1F 소속으로 기록돼 있어요",
+    "4F의 🛏️ 간이 매트이 구역 밖에 있어요"
+   ]
+  },
+  "geometry": {
+   "chipDockOverlap": [
+    210,
+    0
+   ],
+   "headGoalOverlap": [
+    148,
+    0
+   ],
+   "goalHiddenWhilePanelOpen": false,
+   "chipDockOverlapShot": [
+    210,
+    0
+   ],
+   "headGoalOverlapShot": [
+    148,
+    0
+   ]
+  },
+  "stableButton": {
+   "ok": true,
+   "same": true
+  },
+  "clickAfterRerender": {
+   "show": true,
+   "confirm": true
+  },
+  "driftBlocked": {
+   "guard": {
+    "blocked": true,
+    "reason": "audit_corrupt",
+    "summary": {
+     "floorMismatch": 2,
+     "missingRequired": 0,
+     "ghostZone": 0,
+     "zoneViolation": 1,
+     "orphanNoHint": 1,
+     "dupUid": 0,
+     "misplacedRequired": 0,
+     "surplusRequired": 0
+    }
+   },
+   "stats": {
+    "ratingDrift": 0,
+    "ratingLift": 0,
+    "ratingDriftBlocked": 6,
+    "ratingLiftBlocked": 0
+   },
+   "rep": {
+    "clean": 60,
+    "kind": 60,
+    "wait": 60,
+    "price": 50,
+    "grade": 50
+   },
+   "lastBlocked": {
+    "at": 10.55,
+    "reason": "audit_corrupt",
+    "summary": {
+     "floorMismatch": 2,
+     "missingRequired": 0,
+     "ghostZone": 0,
+     "zoneViolation": 1,
+     "orphanNoHint": 1,
+     "dupUid": 0,
+     "misplacedRequired": 0,
+     "surplusRequired": 0
+    },
+    "atMs": 1798587663131
+   }
+  },
+  "driftClean": {
+   "guard": {
+    "blocked": false,
+    "rooms": 4
+   },
+   "stats": {
+    "ratingDrift": 6,
+    "ratingLift": 0,
+    "ratingDriftBlocked": 0,
+    "ratingLiftBlocked": 0
+   },
+   "rep": {
+    "clean": 60.84,
+    "kind": 60.84,
+    "wait": 60.65,
+    "price": 50.9,
+    "grade": 50.9
+   }
+  },
+  "shot": "m653_immutable_backup_and_names.png",
+  "noValidRoom": {
+   "guard": {
+    "blocked": true,
+    "reason": "no_valid_room",
+    "rooms": 0
+   },
+   "stats": {
+    "ratingDrift": 0,
+    "ratingLift": 0,
+    "ratingDriftBlocked": 4,
+    "ratingLiftBlocked": 0
+   },
+   "corrupt": false
+  }
+ }
+}

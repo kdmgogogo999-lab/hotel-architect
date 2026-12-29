@@ -1003,7 +1003,7 @@
   /* ---------------- 11) 공개 API ---------------- */
   try {
     window.__HA_M60__ = {
-      build: 'M6.5.2',
+      build: 'M6.5.3',
       bedKind: m60BedKind,
       bedInfo: m60BedInfo,
       findCandidates: function (type) { return m60FindCandidates(type).map(function (c) { return { zoneId: c.zone.id, family: c.family, bedUids: c.beds.map(function (b) { return b.uid; }), slots: c.slots.slice(), tier: c.tier }; }); },

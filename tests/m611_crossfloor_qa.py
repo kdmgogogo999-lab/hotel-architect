@@ -104,9 +104,9 @@ def run_static(report):
     notes = PROJ / 'M6_1_1_NOTES.md'
     qa = PROJ / 'tests' / 'm611_crossfloor_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.5.2' in html and 'data-build-end="M6.5.2"' in html,
-        'diag_build': "build: 'M6.5.2'" in html and 'copyVersion = \'M6.5.2\'' in html,
-        'm611_part_in_html': 'window.__HA_M611__ = {' in html and "build: 'M6.5.2'" in m611,
+        'build_tag': 'BUILD=M6.5.3' in html and 'data-build-end="M6.5.3"' in html,
+        'diag_build': "build: 'M6.5.3'" in html and 'copyVersion = \'M6.5.3\'' in html,
+        'm611_part_in_html': 'window.__HA_M611__ = {' in html and "build: 'M6.5.3'" in m611,
         'm611_features': all(s in m611 for s in ['m611SeatPath', 'm611ReachAt', 'm611ValidateServiceStates', 'm611CleanupGhostsOnLoad',
                                                  'm611FixTopOverlays', 'm611AdjustElevBadge', 'm611UpdateRoadmapCopy', 'm611SyncRoomStatusAll',
                                                  'badgeVsInspect', 'overlayState', 'pingElev']),
@@ -118,8 +118,8 @@ def run_static(report):
         'm51_floor_guard': 'm51TargetOk' in m51 and 'm51SeatPath' in m51 and 'm51FloorOf' in m51,
         'm611_no_external': ('http://' not in m611) and ('https://' not in m611),
         'notes_exists': notes.exists() and 'M6.1.1' in notes.read_text(encoding='utf-8'),
-        'roadmap_m611': (('BUILD=M6.5.2' in roadmap or 'BUILD=M6.2.3' in roadmap)) and ('M6.2.3' in roadmap),
-        'readme_m611': (('BUILD=M6.5.2' in readme or 'BUILD=M6.2.3' in readme)) and 'tests/m611_crossfloor_qa.py' in readme,
+        'roadmap_m611': (('BUILD=M6.5.3' in roadmap or 'BUILD=M6.2.3' in roadmap)) and ('M6.2.3' in roadmap),
+        'readme_m611': (('BUILD=M6.5.3' in readme or 'BUILD=M6.2.3' in readme)) and 'tests/m611_crossfloor_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }

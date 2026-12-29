@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.5.2 QA — 벽 딱 붙임 · 복도 문 우선 · 시설 유도 퀘스트(무료 직원 합류) · 전 시설 전담 직원
+"""M6.5.3 QA — 벽 딱 붙임 · 복도 문 우선 · 시설 유도 퀘스트(무료 직원 합류) · 전 시설 전담 직원
               · 4F 몽글 댄스홀 · 5F 구름 위 스카이라운지 · 2~5F 기본 중앙 복도
               · 일상 대사 숨김+감정 아이콘 · toExit 강제 안전 퇴장 P1 · 3F 방2 라벨 히트박스 P2
 
-  S0  정적 검사 (BUILD=M6.5.2 · m64 토큰 · 문서 README/ROADMAP/M6_4_NOTES)
+  S0  정적 검사 (BUILD=M6.5.3 · m64 토큰 · 문서 README/ROADMAP/M6_4_NOTES)
   S1  [P0/P1] 1F 방 5~8 확장: 빈 잔디 틈 0칸(벽 1장 공유) · 모든 방(특히 남측 방) 문이 복도 타일에 직교 인접
       · 문 막힘 0 · 벽 교차 0 · 스크린샷 screenshots/m64_tight_rooms_and_corridor_doors.png
   S2  [핵심] 방 4개 완성 → 레스토랑 유도 퀘스트 창(진행바·[나중에]·칩 유지) → 완공 → 요리사+서빙 무료 합류
@@ -37,7 +37,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.2'
+BUILD = 'M6.5.3'
 COLORS = (72, 48, 30)
 
 
@@ -179,7 +179,7 @@ def scenario_s0_static(report):
         'restaurant_layout': "'layout': [['RES03', 0, 2, 0]" in html or '["RES03",0,2,0]' in html or "'RES03', 0, 2, 0" in html,
         'docs_readme': 'M6.4' in readme and 'tests/m64_topfloors_and_quests_qa.py' in readme,
         'docs_roadmap': 'M6.4' in roadmap and 'M64' in roadmap.upper(),
-        'docs_notes': len(notes) > 500 and 'M6.5.2' in notes,
+        'docs_notes': len(notes) > 500 and 'M6.5.3' in notes,
         'readme_clean': ('backup/' not in readme) and ('@gmail' not in readme) and ('user_saved_values' not in readme),
     }
     bad = [k for k, v in chk.items() if not v]
@@ -315,7 +315,7 @@ def scenario_s1_tight_rooms(b, URL, report):
     pg.screenshot(path=str(shot))
     compose([str(shot)], 'M6.4 방 5~8 — 벽 딱 붙임(잔디 틈 0) + 문 전부 복도 쪽',
             '방 5·6·7 남측 방 → 복도 연장 → 방 8 · 모든 방 문이 복도 타일에 직교 인접',
-            ['1F 방 8개 전체(빈 잔디 틈 0 · 문 막힘 0)'], 'BUILD=M6.5.2 · tests/m64_topfloors_and_quests_qa.py S1',
+            ['1F 방 8개 전체(빈 잔디 틈 0 · 문 막힘 0)'], 'BUILD=M6.5.3 · tests/m64_topfloors_and_quests_qa.py S1',
             str(SHOTS / 'm64_tight_rooms_and_corridor_doors.png'), panel_w=420)
     report['S1'] = {'rooms': [r['r'] for r in g['rooms']], 'doors': g['doors'], 'shot': 'screenshots/m64_tight_rooms_and_corridor_doors.png'}
     ctx.close()
@@ -562,7 +562,7 @@ def scenario_s2_quest_chain(b, URL, report):
             'M6.4 방 4개 → 레스토랑 퀘스트 · 요리사+서빙 무료 합류',
             '진행바 [나중에]/[지금 짓기] → 완공 보상 무료 합류(계약비 0원) → 다음 바 퀘스트 연계',
             ['레스토랑 퀘스트 창(3,200/4,500원)', '설치 확인 — 완공 보상 무료 합류', '첫 손님 이용 → 바 퀘스트로 연계'],
-            'BUILD=M6.5.2 · tests/m64_topfloors_and_quests_qa.py S2',
+            'BUILD=M6.5.3 · tests/m64_topfloors_and_quests_qa.py S2',
             str(SHOTS / 'm64_restaurant_quest_and_rewards.png'), panel_w=300)
     report['S2'] = {'popup': {k: pop[k] for k in ('shown', 'hasTitle', 'hasProg', 'hasLater', 'hasReward', 'hasNote')},
                    'restaurant': {'cashDelta': cash_before - after['cash'], 'ledger': led},
@@ -735,7 +735,7 @@ def scenario_s4_skylounge(b, URL, report):
             'M6.4 4F 몽글 댄스홀 + 5F 구름 위 스카이라운지 실운영',
             '별빛 무대·네온 플로어·DJ 부스 / 노을 전망창·구름 소파·별빛 티테이블 · 전담 직원(DJ·매니저) 보너스',
             ['4F 몽글 댄스홀 (DJ 호스트)', '5F 구름 위 스카이라운지 (라운지 매니저)'],
-            'BUILD=M6.5.2 · tests/m64_topfloors_and_quests_qa.py S3·S4',
+            'BUILD=M6.5.3 · tests/m64_topfloors_and_quests_qa.py S3·S4',
             str(SHOTS / 'm64_4f_dance_and_5f_skylounge.png'), panel_w=320)
     report['S4'] = {'build': {'cashDelta': cb - res['cash'], 'staff': res['staff'], 'doors': res['doors']}, 'use': use, 'reload': {k: re[k] for k in ('active', 'z', 'insts', 'mgr', 'ledger')},
                    'shot': 'screenshots/m64_4f_dance_and_5f_skylounge.png'}
@@ -986,7 +986,7 @@ def scenario_s6_corridors_and_icons(b, URL, report):
             'M6.4 튜토리얼 첫 손님 초상화 + 머리 위 감정 아이콘 배지',
             '컷1 몽실 지배인 · 컷2 첫 손님 하늘(파스텔 일러스트) · 일상 대사 0줄 + 💖·💢·🌧️·😄 배지',
             ['오프닝 컷1 — 몽실 지배인', '오프닝 컷2 — 첫 손님 하늘', '머리 위 감정 아이콘 배지 (말풍선 0줄)'],
-            'BUILD=M6.5.2 · tests/m64_topfloors_and_quests_qa.py S6',
+            'BUILD=M6.5.3 · tests/m64_topfloors_and_quests_qa.py S6',
             str(SHOTS / 'm64_cute_tutorial_guests.png'), panel_w=300)
     report['S6'] = {'corridors': setup['floors'], 'icons': dbg['emotions'], 'bubbles': dbg['bubbles'], 'shot': 'screenshots/m64_cute_tutorial_guests.png'}
     ctx.close()
@@ -1002,7 +1002,7 @@ def main():
     report = {'build': BUILD, 'ts': time.strftime('%Y-%m-%d %H:%M:%S')}
     srv, port = server()
     URL = f'http://127.0.0.1:{port}/index.html'
-    print(f'[M6.5.2 QA] {URL}')
+    print(f'[M6.5.3 QA] {URL}')
     t0 = time.time()
     with sync_playwright() as p:
         b = p.chromium.launch(args=WEBGL_OFF)
@@ -1021,7 +1021,7 @@ def main():
     srv.shutdown()
     out = DATA / 'm64_report.json'
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
-    print(f'\n[ALL PASS] M6.5.2 QA — report: {out} ({time.time() - t0:.1f}s)')
+    print(f'\n[ALL PASS] M6.5.3 QA — report: {out} ({time.time() - t0:.1f}s)')
 
 
 if __name__ == '__main__':

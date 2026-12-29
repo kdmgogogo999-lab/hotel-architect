@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.5.2 QA — 재접속 이동 손님 idle 정지 P1 + 다층 방치수익 전 층 집계 P2 + 뮤즈 P2 마감
+"""M6.5.3 QA — 재접속 이동 손님 idle 정지 P1 + 다층 방치수익 전 층 집계 P2 + 뮤즈 P2 마감
 
-  S0  정적 검사 (BUILD=M6.5.2 · m633 토큰 · m40 전 층 방치수익 · m3_view pillRightLimit · m63 시설등급 다음 행동 · 문서)
+  S0  정적 검사 (BUILD=M6.5.3 · m633 토큰 · m40 전 층 방치수익 · m3_view pillRightLimit · m63 시설등급 다음 행동 · 문서)
   S1  [P1] 이동 중(toRoom·toService·결제 직후) 유료 손님 저장 → 재로드 (1F/2F/5F 화면):
         · 정지(idle/stuck/resume) 손님 0명 · 스냅샷 필드(state/roomUid/paid/floor/timerMax) 보존
         · 재로드 직후 같은 손님이 목표 객실/시설로 정상 재개 → 입실(inRoom) → 체크아웃 완료(퇴장)
@@ -35,7 +35,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.2'
+BUILD = 'M6.5.3'
 COLORS = (72, 48, 30)
 
 
@@ -388,9 +388,9 @@ def scenario_s0_static(report):
     notes = PROJ / 'M6_3_3_NOTES.md'
     qa = PROJ / 'tests' / 'm633_idle_guest_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.5.2' in html and 'data-build-end="M6.5.2"' in html,
-        'diag_build': "build: 'M6.5.2'" in html and "h3DiagSet('build', 'M6.5.2')" in html,
-        'm633_part_in_html': 'window.__HA_M633__ = {' in html and "build: 'M6.5.2'" in m633,
+        'build_tag': 'BUILD=M6.5.3' in html and 'data-build-end="M6.5.3"' in html,
+        'diag_build': "build: 'M6.5.3'" in html and "h3DiagSet('build', 'M6.5.3')" in html,
+        'm633_part_in_html': 'window.__HA_M633__ = {' in html and "build: 'M6.5.3'" in m633,
         'm633_injected_in_build': 'm633_fixes.js' in bld and 'm633extras' in bld,
         'm633_no_external': ('http://' not in m633) and ('https://' not in m633),
         'm633_tokens': all(s in m633 for s in ['m633AfterRestore', 'm633ResumeToRoom', 'm633ResumeService', 'm633RecoverGuest', 'm633SafeExit', 'm633GuardTick', 'm633PillRightLimit', 'idleReport', 'pillRightLimit']),
@@ -401,12 +401,12 @@ def scenario_s0_static(report):
         'm40_offline_all_floors': ('__HA_M61__.__M.floors' in m40) and ('fl.unlocked' in m40) and ('m40OfflineRooms' in m40),
         'm3v_pill_right_limit': ('pillRightLimit' in m3v) and ('m633SafeR' in m3v),
         'm63_grade_next_action': ('청결·가구·시설 추가' in m63) and ("name: '시설등급'" in m63),
-        'notes_exists': notes.exists() and ('M6.5.2' in notes.read_text(encoding='utf-8')) and ('m633_idle_guest_qa.py' in notes.read_text(encoding='utf-8')),
-        'roadmap_m633': 'M6.5.2' in roadmap and 'tests/m633_idle_guest_qa.py' in roadmap,
-        'readme_m633': 'M6.5.2' in readme and 'tests/m633_idle_guest_qa.py' in readme,
+        'notes_exists': notes.exists() and ('M6.5.3' in notes.read_text(encoding='utf-8')) and ('m633_idle_guest_qa.py' in notes.read_text(encoding='utf-8')),
+        'roadmap_m633': 'M6.5.3' in roadmap and 'tests/m633_idle_guest_qa.py' in roadmap,
+        'readme_m633': 'M6.5.3' in readme and 'tests/m633_idle_guest_qa.py' in readme,
         'readme_clean': ('backup/' not in readme) and ('user_saved_values' not in readme) and ('@gmail' not in readme),
         'qa_exists': qa.exists(),
-        'qa_build_const': ("BUILD = 'M6.5.2'" in qa.read_text(encoding='utf-8')),
+        'qa_build_const': ("BUILD = 'M6.5.3'" in qa.read_text(encoding='utf-8')),
     }
     report['S0_static'] = st
     bad = [k for k, v in st.items() if v is not True]
@@ -865,10 +865,10 @@ def scenario_s5_label_tip_screenshot(b, URL, report):
     assert_true(len(errsA) == 0 and len(errsC) == 0, ('S5 shot errs', errsA[:2], errsC[:2]))
 
     compose([str(shot_a), str(shot_3f), str(shot_c)],
-            'M6.5.2 — 재접속 이동 손님 정상 재개 · 3F 라벨 가림 0 · 방치수익 전 층 합산 (384×824)',
+            'M6.5.3 — 재접속 이동 손님 정상 재개 · 3F 라벨 가림 0 · 방치수익 전 층 합산 (384×824)',
             '5F 보는 중 저장→재로드: 결제 손님 toRoom 정상 재개(idle 0) · 3F 방 라벨 우측 툴바 겹침 0px · 1F/5F 어느 화면에서도 방치수익 7실 합산 동일',
             ['1. 5F 재접속 — 결제 손님 toRoom 재개 (정지 0)', '2. 3F 방 슬롯 라벨 — 툴바 뒤 가림 0px', '3. 방치수익 — 1F+2F+5F 7실 합산 (화면 무관 동일)'],
-            'tests/m633_idle_guest_qa.py · S1/S4/S5 · BUILD=M6.5.2',
+            'tests/m633_idle_guest_qa.py · S1/S4/S5 · BUILD=M6.5.3',
             str(SHOTS / 'm633_idle_recovery_and_offline.png'))
     for f in [shot_a, shot_3f, shot_c]:
         try:
@@ -890,7 +890,7 @@ def main():
     report = {'build': BUILD, 'ts': time.strftime('%Y-%m-%d %H:%M:%S')}
     srv, port = server()
     URL = f'http://127.0.0.1:{port}/index.html'
-    print(f'[M6.5.2 QA] {URL}')
+    print(f'[M6.5.3 QA] {URL}')
     t0 = time.time()
     with sync_playwright() as p:
         b = p.chromium.launch(args=WEBGL_OFF)
@@ -908,7 +908,7 @@ def main():
     srv.shutdown()
     out = DATA / 'm633_report.json'
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'\n[ALL PASS] M6.5.2 QA — report: {out} ({time.time() - t0:.1f}s)')
+    print(f'\n[ALL PASS] M6.5.3 QA — report: {out} ({time.time() - t0:.1f}s)')
 
 
 if __name__ == '__main__':
