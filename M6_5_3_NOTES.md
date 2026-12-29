@@ -41,10 +41,10 @@
   - (b) 반대 버퍼 정상 체크섬 + `record.slotId` 를 타 슬롯 B id 로 변조 → 거절 사유 **`slot_mismatch`** · `priorGood:null` · `verifySlotRecord` → `slot_mismatch` · 오염 2회 → `diagCount 2`.
 - **S3 동일 슬롯 정상 이전본 복원(명시 확인 모달)**: 후보 `{source:'v4', slotId:A, slotName:'새벽 호텔 A', buf:'B', revision:42, counts:[26,1,1,1,7], zones:11, day:1, cash:299600, rooms:5, unlocked:5, unlockedFloors:['1F'..'5F']}`.
   - 확인 모달: 제목 `↩ 이전 정상 저장본으로 복원 · 확인` · ① 대상 호텔 `새벽 호텔 A` ② 슬롯 ID ③ `백업 시각 2026-12-30 08:36 · 1게임일차 · B버퍼 r42` ④ `잔액 299,600원 · 객실 5칸 · 해금 층 1F·2F·3F·4F·5F · 가구 26/1/1/1/7` ⑤ `현재 상태는 별도 백업 후 복원됩니다…` · `[취소]`/`[복원 실행]` 버튼(높이 38px) 노출.
-  - `[취소]` → 모달 닫힘 · audit corrupt 유지 · 후보 유지. `[복원 실행]` → `audit.corrupt:false` · counts `[26,1,1,1,7]` 복귀 · 칩 제거 · `ha_m653_pre_restore_<A>` 에 현재 상태 보관(hasState·checksum) · 진단에 `lastRestoreAt` 기록 · 재로드 후에도 clean · **체크인 0 → 32회**(6명 · 3일차 · 잔액 304,135원 · 체류 5 · 리뷰 30).
+  - `[취소]` → 모달 닫힘 · audit corrupt 유지 · 후보 유지. `[복원 실행]` → `audit.corrupt:false` · counts `[26,1,1,1,7]` 복귀 · 칩 제거 · `ha_m653_pre_restore_<A>` 에 현재 상태 보관(hasState·checksum) · 진단에 `lastRestoreAt` 기록 · 재로드 후에도 clean · **체크인 0 → 32회**(6명 · 3일차 · 잔액 304,135원 · 체류 5 · 리뷰 34).
   - 스크린샷: `screenshots/m653_restore_confirm_and_ui.png`.
 - **S4 슬롯별 immutable 최초 백업 · 최신 진단 분리**:
-  - A 1차 오염 → `ha_m653_first_backup_A`(42,567B · firstBackupAt T1) · `ha_m653_latest_diag_A` diagCount 1 · 구 `ha_m651_corrupt_backup` 미러 1회(slotId A).
+  - A 1차 오염 → `ha_m653_first_backup_A`(42,564B · firstBackupAt T1) · `ha_m653_latest_diag_A` diagCount 1 · 구 `ha_m651_corrupt_backup` 미러 1회(slotId A).
   - A 2차 오염(다른 내용) → 최초 백업 **문자열 byte 동일 · firstBackupAt T1 동일** · `latest_diag_A` diagCount **2** · 구 키 길이 불변 · `backupMeta.firstBackupAt:T1 · diagCount:2`.
   - B 오염 1회 → `ha_m653_first_backup_B`(slotId B · firstBackupAt T2) · `latest_diag_B` diagCount 1 · **A 최초 백업·A 진단 원문 그대로** · `readBackup()` → B 최초 백업 · `backupMeta` B 기준 · B 최초 백업 제거 시 구 단일 키(slotId A)는 **B 에 읽히지 않음(누출 0)** · `exportBackupJson()` 28,359B(슬롯 B · firstBackupAt · 최초 백업 · 진단 1) · 카드 `최초 원본 백업 시각·진단 1건·백업 JSON` 표시.
   - 스크린샷: `screenshots/m653_immutable_backup_and_names.png`.
