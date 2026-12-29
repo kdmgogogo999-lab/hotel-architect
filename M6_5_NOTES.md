@@ -71,4 +71,8 @@
 `__HA_M61__` 추가: `integrity()` · `dedupeNow()`. `__HA_M51__` 추가: `seatPath · cancelOrder · tableAt · dropGuestJobs · floorOf · guestFloorOf · targetOk`.
 
 ## 8. 배포 · 저장값 · 릴리스 (검증 실측)
-(배포·릴리스 후 기재)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update --file /workspace/mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBRdbB-Mq9UQVmsn2vpVzICs` → `ok:true, code:updated` (19 files) · **표시명 `나홀로 호텔 키우기`** 로 갱신(페이지 `<title>` 기반).
+- pull 검증: 로컬·배포본 md5 동일 `4074f5ea57e4cb69b1ea30738391275a` (backup/m65_local_md5.txt · backup/m65_pulled.html).
+- 저장값: 배포 전 162키 → 후 162키 · 누락 0 · 삭제 0 · 신규 0 · 크기 변화 0 → **162/162 보존** (backup/m65_state_before.json · m65_state_after.json · m65_state_compare.json).
+- GitHub `kdmgogogo999-lab/hotel-architect` main push `cdfef98..e0fefe7` · Release **v6.5.0** (`hotel-architect-m650-runnable.zip`, 3,773,113 bytes, HTTP 200, sha256 `95b8fc4259db480e60543d266b405a16edf77cbdf5ec1829f4259e6691992620` 64자) · 구성: index.html + hotel_lobby_bgm_loop.mp3 + 아틀라스 8장 + OpenAssets SFX 10종(개인정보 0건·백업 제외).
+- 태그 대상: `e0fefe7` (feat M6.5.0), 릴리스 노트에 sha256 기재.
