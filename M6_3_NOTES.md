@@ -75,3 +75,11 @@
 - 신규: `tests/m63_simple_ux_qa.py` S1~S13 ALL PASS (300게임일 헤드리스: 체크인 정지 0일 · 벽 교차 0 · 잔액 증가 · 구역 전부 valid)
 - 회귀: m623 ALL PASS · m622 ALL PASS · m621 ALL PASS · m62 ALL PASS · m613 ALL PASS · m612 ALL PASS · m611 ALL PASS · m61 ALL PASS · m602 ALL PASS · m601 ALL PASS · m60 ALL PASS · m59 ALL PASS · verify_m1 18/18 PASS · m42_overlap_audit 173상태 0 issue PASS
 - 스크린샷 3장 (위 목록) · 384×824 HUD 흔들림 0.00px · 겹침 0 (토스트↔목표칩 포함)
+
+## 4. 배포 · 릴리스 기록
+- 미니앱 배포: `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html` → ok(updated, 138 saved values kept)
+- 배포 전 백업: `backup/m63_state_predeploy_fulldump.json` · `backup/m63_state_predeploy_values.json` (138키) · `backup/m63_update_result.txt`
+- 검증: `mini-app pull` 후 md5 `c6e6d14c7fa5ddb1b029afcb5e2c7cdc` 로컬과 일치 · 저장값 138/138 전체 내용 바이트 동일(포인터 파일 md5 비교) · 페이지 `BUILD=M6.3.0` / `data-build-end="M6.3.0"` / `window.__HA_M63__` 1개 확인
+- GitHub: main 커밋 `c4020df` push · Release **v6.3.0** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.3.0
+  - 자산 `hotel-architect-m63-runnable.zip` (3,648,964 bytes) · sha256 `9bb2f99410c62b330371e284b5dc6ab275b37bf8ec2d28c03f91eec2c308a68f` · 다운로드 HTTP 200·sha256 일치 확인
+  - 개인정보·백업·저장값 파일은 커밋/자산에 포함하지 않음(noreply 이메일 사용)
