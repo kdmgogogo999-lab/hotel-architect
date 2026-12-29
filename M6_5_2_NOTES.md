@@ -53,3 +53,12 @@
 - `tests/m62_simplify_dopamine_qa.py` ALL PASS
 - `tests/verify_m1.py` **18/18 passed**
 - `tests/m42_overlap_audit.py` **states 173 · issues 0 · errors 0**
+
+## 5. 배포 · 저장값 · 릴리스 (실측)
+- 로컬 `index.html` **2,718,056 bytes** · md5 **`9ce46a39c3119ccfcc0552a33dbcb9c9`** (`backup/m652_local_md5.txt`).
+- `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file /workspace/mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBe8DTG9gZ0EwuAhqAi0MLlY` → `ok:true, code:updated` (19 files · 표시명 `나홀로 호텔 키우기` · 162 saved values kept · 새 seen `p4IerbzxtRaSaJRCLhanBBXpGnDDWuUQflpCYrhsQmM4`).
+- `mini-app pull` → `backup/m652_pulled.html` md5 **`9ce46a39c3119ccfcc0552a33dbcb9c9` = 로컬 md5** (일치).
+- 저장값: 배포 전 162키 → 후 162키 · **누락 0 · 추가 0 · 삭제 0 · 크기 변화 0** (`backup/m652_state_compare.json`). 값 차이 31건은 전부 라이브 자동저장 슬롯(`ha_v4_slot_*` 30 + `ha_v1_map` 1)의 실시간 저장분으로, 키·크기는 동일.
+- GitHub `kdmgogogo999-lab/hotel-architect` `main` 푸시 `52a4d92..bb59795` · feat 커밋 **`bb59795ba381fbd28763d5f7c000607be843ca13`**.
+- Release **v6.5.2**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.5.2 (release id `503065035` · target `bb59795ba381fbd28763d5f7c000607be843ca13`).
+- 에셋 `hotel-architect-m652-runnable.zip` (asset id `967646990`, state `uploaded`): 재다운로드 **HTTP 200** · **3,792,473 bytes** · sha256 **`be1f0f7da071d71095a8e342ea98204159cf017aa54862be480c31fce93f4eaa`** (64자 · 로컬 ZIP과 일치) · 개인정보 0건(`@gmail`·전화번호·`user_saved_values` 미포함).
