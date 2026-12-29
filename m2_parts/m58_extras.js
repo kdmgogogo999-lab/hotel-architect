@@ -347,7 +347,7 @@
     /* ---------------- 8) 공개 API ---------------- */
     try {
       window.__HA_M58__ = {
-        build: 'M6.3.0',
+        build: 'M6.3.1',
         simPaused: m58SimPaused,
         introOpen: m58IntroOpen,
         hud: m58HudInfo,

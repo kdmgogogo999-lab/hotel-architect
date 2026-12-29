@@ -1,0 +1,425 @@
+{
+ "build": "M6.3.1",
+ "ts": "2026-12-29 15:04:36",
+ "S1_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "m63_part_in_html": true,
+  "m63_no_external": true,
+  "m631_tokens": true,
+  "plot_36x22": true,
+  "landing_anchor_fixed": true,
+  "no_room_limit_text": true,
+  "corridor_first_quote_total": true,
+  "tutorial_plus_room": true,
+  "wait_serve_upper_floor": true,
+  "gym_floor_note": true,
+  "hidden_facilities_not_exposed": true,
+  "notes_exists": true,
+  "roadmap_m631": true,
+  "readme_m631": true,
+  "readme_clean": true,
+  "qa_exists": true,
+  "qa_build_const": true
+ },
+ "S2_corridor_first": {
+  "fresh": {
+   "build": "M6.3.1",
+   "cols": 36,
+   "rows": 22,
+   "entry": {
+    "x": 7,
+    "y": 21
+   },
+   "cash": 3000,
+   "zones": [
+    "lobby"
+   ],
+   "slots": [
+    "f0_cor:corridor:1515"
+   ],
+   "corridorFirst": true,
+   "goal": "🎯 🚪 중앙 복도 먼저 놓기 — [+ 방] 1,515원",
+   "dock": 3,
+   "dockText": "🛏️ ＋ 방 400원~ · 2탭 🍽️ 시설 2단계 해금 👷 직원 2명 근무 중"
+  },
+  "card": {
+   "title": "🚪 중앙 복도 — 복도 설치",
+   "cards": [
+    {
+     "k": "corridor",
+     "t": "🚪중앙 복도1,515원 (바닥·벽 1,480원 + 자동 문 35원) · 보유 3,000원 → 1,485원미리보기 ›"
+    }
+   ]
+  },
+  "built": {
+   "cash": 1485,
+   "zones": [
+    "lobby:valid:6,10,9,12",
+    "corridor:valid:4,7,19,8"
+   ],
+   "slots": [
+    "f0_room1:room",
+    "f0_room2:room",
+    "f0_room3:room",
+    "f0_room4:room"
+   ],
+   "goal": "🎯 🛏️ 첫 방 만들기 — [+ 방] 400원~",
+   "dock": 3,
+   "dockHidden": false,
+   "ghost": false,
+   "modal": false,
+   "firsts": 1,
+   "corridorFirst": false
+  }
+ },
+ "S3_rooms": {
+  "after3": 285,
+  "room4": {
+   "earnedTo": 586,
+   "t": 7,
+   "goal": "🎯 🌸 봄 미션 · 손님 3명 맞이하기",
+   "rooms": [
+    "4,2,7,5:valid",
+    "9,2,12,5:valid",
+    "14,2,17,5:valid",
+    "19,2,22,5:valid"
+   ],
+   "cashAfter": 186
+  }
+ },
+ "S4_expansion": {
+  "after4": {
+   "rooms": [
+    "4,2,7,5",
+    "9,2,12,5",
+    "14,2,17,5",
+    "19,2,22,5"
+   ],
+   "slots": [
+    {
+     "id": "derived_ext_20_7",
+     "k": "corridor_ext",
+     "r": [
+      20,
+      7,
+      24,
+      8
+     ],
+     "q": 390
+    },
+    {
+     "id": "derived_next_13_10",
+     "k": "room",
+     "r": [
+      13,
+      10,
+      16,
+      13
+     ],
+     "q": 400
+    },
+    {
+     "id": "derived_next_1_10",
+     "k": "room",
+     "r": [
+      1,
+      10,
+      4,
+      13
+     ],
+     "q": 400
+    }
+   ]
+  },
+  "ext": {
+   "title": "🚪 복도 연장 — 다음 방 자리",
+   "cards": [
+    "corridor_ext|🚪복도 연장복도 +5칸 확장 390원 (벽 환급 40원 포함) · 보유 3,800원 → 3,410원미리보기 ›"
+   ],
+   "barText": "👀 🚪 복도 연장 · 복도 +5칸 확장 390원 (벽 환급 40원 포함) · 잔액 3,410원 ✅ 여기에 짓기 (390원) 취소",
+   "barHidden": false
+  },
+  "afterExt": {
+   "cors": [
+    "4,7,24,8:valid"
+   ],
+   "cash": 3410,
+   "slots": [
+    "derived_ext_25_7:corridor_ext:25,7,29,8",
+    "derived_next_18_10:room:18,10,21,13",
+    "derived_next_26_3:room:26,3,29,6"
+   ],
+   "dock": 3,
+   "dockHidden": false,
+   "ghost": false,
+   "barHidden": true,
+   "texts": 2
+  }
+ },
+ "S5_longrun": {
+  "run": {
+   "daysRun": 12,
+   "checkins": 157,
+   "stallDays": 0,
+   "blocked": 0,
+   "lastBlock": null,
+   "wallBlocks": 0,
+   "minCash": 186,
+   "cash": 22729,
+   "rep": 2.91,
+   "goal": "🎯 🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용",
+   "zones": [
+    "lobby:valid",
+    "corridor:valid",
+    "room:valid",
+    "room:valid",
+    "room:valid",
+    "room:valid"
+   ],
+   "diag": [
+    "🧹 청소 대기 2개"
+   ]
+  },
+  "trace": {
+   "segments": 4029,
+   "segCross": 0,
+   "pathNodesWall": 0,
+   "samples": 4029,
+   "curCross": 0,
+   "guestCross": 0,
+   "staffCross": 0,
+   "checkins0": 158,
+   "samplesBad": [],
+   "checkins": 5
+  }
+ },
+ "S6_facility": {
+  "confirm": {
+   "title": "🍽️ 레스토랑 — 설치 확인",
+   "open": true,
+   "ghost": false,
+   "barHidden": true,
+   "dockCls": "dock m40-easy-on",
+   "dockHidden": false,
+   "okBtn": true,
+   "body": "추천 빈 자리에 자동으로 짓고, 필요한 인력까지 함께 확인해요. 대상 🍽️ 레스토랑 · 2F (5,10) 추천 자리 설치비 4,500원 인력 요리사 190원 + 콩이(서빙) 170원 = 360원 총액 설치 4,500원 + 인력 360원 = 최소 4,860원 보유 → 후 잔액 43,885원 → 39,025원 🍽️ 레스토랑: 설치 4,500원 + 인력 360원(요리사 190 + 콩이 170) = 최소 4,860원 기준이에요. 🍽️ 짓기 (4,860원) 취소"
+  },
+  "after": {
+   "zone": "valid:5,10,10,12",
+   "cash": 39025,
+   "ghost": false,
+   "barHidden": true,
+   "cancelHidden": true,
+   "dockCls": "dock m40-easy-on",
+   "dockHidden": false,
+   "dockBtns": 3,
+   "modal": false,
+   "visibleTexts": [
+    "🍽️ 레스토랑 세트 완성! · 4,500원 ↩ 되돌리기"
+   ],
+   "roles": [
+    "reception",
+    "cleaner",
+    "chef",
+    "server"
+   ],
+   "slots": [
+    "f1_room1:room",
+    "f1_room2:room"
+   ]
+  },
+  "later": {
+   "ghost": false,
+   "dockCls": "dock m40-easy-on",
+   "dockHidden": false,
+   "dockBtns": 3,
+   "barHidden": true,
+   "ghostText": 0
+  }
+ },
+ "S6_gym": {
+  "unlock": {
+   "stage": 2,
+   "gymOpen": true,
+   "floor": 2,
+   "slots": [
+    {
+     "id": "f2_room1",
+     "k": "room",
+     "r": [
+      7,
+      2,
+      10,
+      5
+     ],
+     "q": 400
+    },
+    {
+     "id": "f2_room2",
+     "k": "room",
+     "r": [
+      12,
+      2,
+      15,
+      5
+     ],
+     "q": 400
+    },
+    {
+     "id": "f2_gym",
+     "k": "gym",
+     "r": [
+      7,
+      10,
+      10,
+      12
+     ],
+     "q": 15000
+    }
+   ],
+   "landing": [
+    "corridor:valid"
+   ]
+  },
+  "card": {
+   "title": "✨ 헬스장 자리 — 무엇을 지을까요?",
+   "cards": [
+    {
+     "k": "gym",
+     "dis": false,
+     "t": "🏋️헬스장총 설치비 15,000원 · 보유 79,285원 → 64,285원미리보기 ›"
+    },
+    {
+     "k": "room",
+     "dis": false,
+     "t": "🛏️방🌿 포근 내추럴 400원 (바닥·벽·문·가구 포함) · 보유 79,285원 → 78,885원미리보기 ›"
+    },
+    {
+     "k": "restaurant",
+     "dis": true,
+     "t": "🍽️식당문 달 자리가 없어요–"
+    },
+    {
+     "k": "bar",
+     "dis": true,
+     "t": "🍸바🔒 3단계 해금–"
+    },
+    {
+     "k": "corridor",
+     "dis": false,
+     "t": "🚪복도635원 (바닥·벽 600원 + 자동 문 35원) · 보유 79,285원 → 78,650원미리보기 ›"
+    }
+   ],
+   "barText": "👀 gym · 총 설치비 15,000원 · 잔액 64,285원 ✅ 여기에 짓기 (15,000원) 취소"
+  },
+  "built": {
+   "gym": "valid:7,10,10,12",
+   "cash": 64285,
+   "zones3f": [
+    "corridor:valid",
+    "room:valid",
+    "room:valid",
+    "gym:valid"
+   ],
+   "dock": 3,
+   "dockHidden": false
+  },
+  "chooser": [
+   "🍽️레스토랑테이블+조리 설비 필수🛠️ 짓기",
+   "🛠️ 짓기",
+   "🍸바 🔒 3단계바카운터 필수3단계",
+   "♨️스파 🔒 4단계마사지베드·족욕탕·사우나 필수 (셀프서비스)4단계",
+   "🏋️헬스장운동 기구 필수 (셀프서비스)🛠️ 짓기",
+   "🛠️ 짓기"
+  ]
+ },
+ "S8_p2": {
+  "toast": {
+   "toast": {
+    "l": 19.3125,
+    "t": 142,
+    "r": 316.6875,
+    "b": 166.375,
+    "h": 24.375
+   },
+   "hud": {
+    "l": 6,
+    "t": 87,
+    "r": 252,
+    "b": 136,
+    "h": 49
+   },
+   "chip": {
+    "l": 6,
+    "t": 117,
+    "r": 252,
+    "b": 136,
+    "h": 19
+   },
+   "ovHud": 0,
+   "ovChip": 0,
+   "mt": "55px",
+   "hudText": "✨ 0/5 📸 0/6 👑 0 🎯 🧳 손님 3명 맞이하기 (0/3)"
+  },
+  "review": {
+   "normal": {
+    "hidden": false,
+    "cls": "show",
+    "z": 14
+   },
+   "ipShow": true,
+   "ipZ": 18,
+   "blocked": true
+  },
+  "occupancy": {
+   "full": [],
+   "dirty": [
+    "⛔ 체크인 정지 — 들어갈 수 있는 객실 0 (청결 70 미만)"
+   ]
+  },
+  "direct": {
+   "moreHasEdit": true,
+   "directVis": false,
+   "directCount": 0
+  }
+ },
+ "S9_alerts": {
+  "broken2f": {
+   "floor": 1,
+   "curBroken": 0,
+   "totalBroken": 1,
+   "diag": [
+    "🔧 고장 1개 (다른 층 1개 포함) · 수리공 없음 (180원)"
+   ]
+  },
+  "badges": {
+   "badges": [
+    "🔧 다른 층 고장 1개 · 수리"
+   ],
+   "other": true
+  },
+  "modal": {
+   "title": "🔧 고장 수리 — 방법을 골라 주세요",
+   "body": "🔧 고장 난 가구 1개 · 객실 1 · 1F — 수리 방법을 골라 주세요. 대상 🛏️ 객실 1 · 1F 수리공 고용 180원 · 보유 43,885원 → 43,705원 원터치 수리 수리공 고용 시 180원 🔧 수리공 고용 (180원) ⚡ 원터치 수리 (180원) 취소",
+   "hire": true
+  },
+  "repair": {
+   "spent": 180,
+   "brokenLeft": 0,
+   "rep": 1,
+   "modal": false
+  },
+  "goalTap": {
+   "attr": "1",
+   "pe": "auto",
+   "title": "🔧 고장 수리 — 방법을 골라 주세요",
+   "modal": true
+  },
+  "rating": {
+   "rep": 3.8,
+   "toast": "🎯 다음 목표: 손님이 쉴 객실을 하나 만들어요⭐ 평점 3.5★ 돌파! 4.5★까지 가중 18점",
+   "shown": true
+  }
+ }
+}

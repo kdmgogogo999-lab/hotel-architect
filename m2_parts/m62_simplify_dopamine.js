@@ -1072,6 +1072,8 @@
           var roomBtn = t.closest('#m40Easy [data-m40="room"]');
           if (roomBtn) {
             e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            /* M6.3.1 [P1-1] — 간단 모드 신규 1F(복도 없음)에서는 중앙 복도 우선 모달을 먼저 연다 */
+            try { if (window.__HA_M63__ && __HA_M63__.onRoomButton && __HA_M63__.onRoomButton()) return; } catch (eRf) {}
             m62OpenPackageModal('new', null); return;
           }
           var zr = t.closest('.tool-card[data-tool="zone:room"]');
@@ -1127,8 +1129,11 @@
 
     function m62BuildCounterStart() {
       if (typeof G === 'undefined' || !G) return false;
-      var cols = 26, rows = 16;
-      G.cols = cols; G.rows = rows; G.entry = { x: 7, y: 15 }; G.expandCount = 0;
+      /* M6.3.1 [동명님 #13468] — 첫 시작 부지 확장: 26×16 → 36×22 (가로 +10 · 세로 +6).
+         기존 청사진 좌표(중앙 복도 4..19,7..8 · 방 1~4 y2..5 · 로비 6..9,10..12)와 2~5F 좌표는 그대로 두고
+         오른쪽(x 23..35)과 아래쪽(y 14..20) 여유 땅을 넓혔다. 방 개수 제한은 없다. */
+      var cols = 36, rows = 22;
+      G.cols = cols; G.rows = rows; G.entry = { x: 7, y: rows - 1 }; G.expandCount = 0;
       G.seq = 0; G.zones.length = 0; G.instances.length = 0; G.jobs.length = 0; G.guests.length = 0; G.staff.length = 0; G.reviews.length = 0;
       G.hireCounts = { reception: 0, cleaner: 0, builder: 0, repair: 0, server: 0, chef: 0 };
       G.stats = initialStats();
@@ -1150,6 +1155,8 @@
       for (var wx = 5; wx <= 10; wx++) { putWall(wx, 9); putWall(wx, 13); }
       for (var wy = 10; wy <= 12; wy++) { putWall(5, wy); putWall(10, wy); }
       putDoor(7, 13);
+      /* M6.3.1 — 확장 부지 정문 길: 로비 문(7,13) ↔ 도로(맨 아래 줄)까지 대리석 산책로 3칸 폭 */
+      putFloor(6, 14, 8, rows - 2, 'marble');
       var z = { id: 'z_' + (++G.seq), type: 'lobby', name: '로비 1', x1: 6, y1: 10, x2: 9, y2: 12, clean: 100, status: 'invalid', reasonCodes: [], grade: 1, comfort: 0, area: 0, amenityTags: [], cells: [] };
       for (var zy = 10; zy <= 12; zy++) for (var zx = 6; zx <= 9; zx++) z.cells.push([zx, zy]);
       z.area = z.cells.length;
@@ -1182,6 +1189,7 @@
       try { refreshZones(); } catch (eRZ) {}
       try { if (window.__HA_M61__ && __HA_M61__.refreshAll) __HA_M61__.refreshAll(); } catch (eR61) {}
       try { if (window.__HA_M61__ && __HA_M61__.railSync) __HA_M61__.railSync(); } catch (eR61b) {}
+      try { if (typeof centerCamera === 'function') centerCamera(); } catch (eCam) {}
       try { updateHud(); } catch (eH) {}
       return true;
     }
@@ -1313,12 +1321,12 @@
       m46SolveTarget = function (info) {
         try {
           if (info && info.key === 'm62room') {
-            /* M6.2.3 [동명님 Android P1②] — 첫 방 튜토리얼은 쉬운 모드 [+ 방 붙이기] 버튼을 정확히 가리킨다.
+            /* M6.2.3 [동명님 Android P1②] — 첫 방 튜토리얼은 쉬운 모드 ＋ 방 붙이기 버튼을 정확히 가리킨다.
              * 이전에 '직접 꾸미기' 모드를 저장해 둔 기기에서 '구역' 탭을 가리키던 불일치 제거. */
             var easyOn = (typeof m40EasyOn !== 'undefined') ? m40EasyOn : false;
             if (!easyOn) { try { if (m62EnsureFirstRoomEasy()) easyOn = true; } catch (eEF) {} }
             if (m46FindVisible('#m40Easy [data-m40="room"]')) return { sel: '#m40Easy [data-m40="room"]', label: '' };
-            if (m46FindVisible('#m46ActBtn')) return { sel: '#m46ActBtn', label: '🛏️ 첫 방 붙이기', act: 'room1' };
+            if (m46FindVisible('#m46ActBtn')) return { sel: '#m46ActBtn', label: '🛏️ 첫 방', act: 'room1' };
             return { sel: null, label: '' };
           }
         } catch (e0) {}
@@ -1328,7 +1336,8 @@
       m46StepText = function (info) {
         try {
           if (info && info.key === 'm62room') {
-            return '1/1 · [＋ 방 붙이기] → 마음에 드는 테마를 고르면 첫 방이 뚝딱 완성돼요! 🛏️';
+            /* M6.3.1 — 문구 통일: ＋ 방 붙이기 → [+ 방] (첫 탭은 중앙 복도, 이어서 테마 선택) */
+            return '1/1 · [+ 방] → 중앙 복도 → 마음에 드는 테마를 고르면 첫 방이 뚝딱 완성돼요! 🛏️';
           }
         } catch (e0) {}
         return __m62PrevM46StepText.apply(this, arguments);
@@ -1341,8 +1350,8 @@
           var m = __m62PrevDecorate.apply(this, arguments);
           try {
             if (m && m.mode === 'tutorial' && m.key === 'm62room') {
-              m.text = '첫 단골손님이 오늘 밤 방을 꼭 예약하고 싶대요!\n[＋ 방 붙이기]에서 테마를 고르면 첫 방이 완성돼요.';
-              m.tip = '👉 [＋ 방 붙이기] → 테마 하나만 고르면 2탭 만에 첫 방 완성!';
+              m.text = '첫 단골손님이 오늘 밤 방을 꼭 예약하고 싶대요!\n[+ 방]으로 중앙 복도 → 테마를 고르면 첫 방이 완성돼요.';
+              m.tip = '👉 [+ 방] → 중앙 복도 → 테마 하나만 고르면 첫 방 완성!';
               m.mood = 'welcome';
             }
           } catch (e0) {}
@@ -1720,6 +1729,8 @@
     var m62ReviewCardTimer = null;
     function m62ShowReviewCard(review) {
       try {
+        /* M6.3.1 [P2] — 점검 패널·모달이 열려 있으면 리뷰 팝업을 띄우지 않는다 (패널을 덮지 않음) */
+        try { if (window.__HA_M63__ && __HA_M63__.reviewCardBlocked && __HA_M63__.reviewCardBlocked()) return; } catch (eRb) {}
         var el = document.getElementById('m62ReviewCard');
         if (!el) return;
         var stars = Math.max(1, Math.min(5, review.stars || 5));
@@ -1749,8 +1760,21 @@
     function m62NextGoal() {
       try {
         var s = m62Ensure();
-        if (s && s.counterStart && !s.firstRoomDone) return '🛏️ 첫 방 만들기 — [＋ 방 붙이기]';
-        if (s && s.counterStart && s.firstRoomDone && !s.missionShown) return '🌿 잠시 쉬어가요 — 곧 첫 계절 미션이 도착해요';
+        if (s && s.counterStart && !s.firstRoomDone) {
+          /* M6.3.1 [P1-1] — 신규 1F 는 중앙 복도 청사진 우선: 복도가 없으면 [+ 방] 첫 탭이 복도 설치 */
+          try { if (window.__HA_M63__ && __HA_M63__.needsCorridorFirst && __HA_M63__.needsCorridorFirst()) return '🚪 중앙 복도 먼저 놓기 — [+ 방] 1,515원'; } catch (eCf) {}
+          return '🛏️ 첫 방 만들기 — [+ 방] 400원~';
+        }
+        if (s && s.counterStart && s.firstRoomDone && !s.missionShown) {
+          /* M6.3.1 [P2] — 쉬는 안내는 실제 휴식 타이머가 남아 있고 아직 방이 1개일 때만.
+             방을 더 지었거나 타이머가 끝나면 바로 다음 행동을 안내한다(‘잠시 쉬어가요’ 장기 잔존 0). */
+          if ((s.restRemainingMs || 0) > 0) {
+            var rmRest = 0, flRest = 0;
+            try { for (var ri0 = 0; ri0 < G.zones.length; ri0++) if (G.zones[ri0] && G.zones[ri0].type === 'room') rmRest++; } catch (eRm0) {}
+            try { flRest = (window.__HA_M61__ && __HA_M61__.active) ? (__HA_M61__.active() | 0) : 0; } catch (eRm1) {}
+            if (flRest === 0 && rmRest <= 1) return '🌿 잠시 쉬어가요 — 곧 첫 계절 미션이 도착해요';
+          }
+        }
         if (s && s.counterStart && s.missionShown && !s.missionDone) return m62MissionTitle(m62SeasonInfo());
         var zAll = m62AllFloorZones();
         /* M6.2.2 — 존재하는 전체 객실(고장 포함)과 고장 객실을 구분: 고장 ≥1 이면 '방 2개 만들기' 회귀 없이 수리 목표 최우선 */
@@ -1780,10 +1804,27 @@
           }
           if (isBroken) roomsBroken++;
         }
-        if (roomsAll < 1) return '🛏️ 방 만들기 — [＋ 방 붙이기]';
+        if (roomsAll < 1) return '🛏️ 방 만들기 — [+ 방]';
         if (roomsBroken > 0) return '🔧 고장난 객실 수리 — 수리공 고용·원터치 수리';
-        if (roomsAll < 2) return '🛏️ 방 2개 만들기 — [＋ 방 붙이기]';
+        if (roomsAll < 2) return '🛏️ 방 2개 만들기 — [+ 방]';
         if (((G.stats && G.stats.checkins) || 0) < 3) return '🧳 손님 3명 맞이하기 (' + ((G.stats && G.stats.checkins) || 0) + '/3)';
+        /* M6.3.1 — 청사진 1F: 방 3실을 채웠으면 방 4는 영업 수익(400원)으로 열도록 안내 (방 4실 이후는 제한 없음) */
+        if (s && s.counterStart) {
+          try {
+            var r1f = 0, hasCor = false;
+            for (var ri2 = 0; ri2 < zAll.length; ri2++) {
+              var zr2 = zAll[ri2]; if (!zr2) continue;
+              var fid2 = (typeof zr2.floorId === 'number') ? zr2.floorId : 0;
+              if (fid2 !== 0) continue;
+              if (zr2.type === 'room') r1f++;
+              if (zr2.type === 'corridor') hasCor = true;
+            }
+            if (hasCor && r1f === 3) {
+              if (G.cash < 400) return '🛏️ 방 4 만들기 — 영업 수익으로 400원 모으기 (보유 ' + Math.floor(G.cash).toLocaleString() + '원)';
+              return '🛏️ 방 4 만들기 — [+ 방] 400원';
+            }
+          } catch (eR4) {}
+        }
         var rest = 0; for (var j = 0; j < zAll.length; j++) if (zAll[j].type === 'restaurant' && zAll[j].status === 'valid') rest++;
         if (rest < 1) return '🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용';
         /* M6.3 [GPT #515 P2] — 식당을 지었어도 조리사·콩이(서빙)가 0명이면 2F 목표로 넘어가지 않는다 */
@@ -2131,7 +2172,7 @@
     } catch (eGP62) {}
 
     /* ---------------- 10-b) M6.2.3 — Android 튜토리얼 P1 2건 · GPT #509 P1②/P2③ ---------------- */
-    /* 첫 방 만들기 튜토리얼 단계에서는 쉬운 모드 [+ 방 붙이기] 버튼이 보이는 상태를 유지.
+    /* 첫 방 만들기 튜토리얼 단계에서는 쉬운 모드 ＋ 방 붙이기 버튼이 보이는 상태를 유지.
        (예전에 '직접 꾸미기' 모드를 저장해 둔 기기에서 구역 탭 고스트를 가리키는 불일치 방지) */
     var m62LastGuideStepKey = '';
     function m62EnsureFirstRoomEasy() {
@@ -2151,7 +2192,7 @@
       try {
         if (typeof openModal !== 'function') return false;
         var st = null; try { st = (window.__HA_M40__ && __HA_M40__.upgradeState) ? __HA_M40__.upgradeState() : null; } catch (e0) { st = null; }
-        if (!st || st.none) { m62Toast('⬆ 업그레이드할 침대가 없어요 — 먼저 ＋ 방 붙이기!'); return false; }
+        if (!st || st.none) { m62Toast('⬆ 업그레이드할 침대가 없어요 — 먼저 [+ 방]!'); return false; }
         if (st.locked) { m62Toast('🔒 ' + st.info.next.name + '은(는) ' + st.info.next.unlockStage + '단계에 해금돼요'); return false; }
         if (G.cash < st.priceDiff) { m62Toast('💰 코인이 부족해요 — 객실 업그레이드 차액 ' + m62Num(st.priceDiff) + '원 (지금 ' + m62Num(G.cash) + '원)'); return false; }
         var curDef = (typeof ITEM_BY_ID !== 'undefined' && ITEM_BY_ID[st.inst.itemId]) ? ITEM_BY_ID[st.inst.itemId] : null;

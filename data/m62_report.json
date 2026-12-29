@@ -24,9 +24,9 @@
   ],
   "build": {
    "modal": false,
-   "cash": 2600,
+   "cash": 1085,
    "zone": {
-    "id": "z_12",
+    "id": "z_13",
     "status": "valid",
     "clean": 100
    },
@@ -40,7 +40,7 @@
     "room_004:ready"
    ],
    "pkg": {
-    "z_12": "natural"
+    "z_13": "natural"
    },
    "pkgOf": {
     "key": "natural",
@@ -60,8 +60,8 @@
    "sawInRoom": true,
    "sawDirty": true,
    "sawCleaned": true,
-   "cash": 2902,
-   "reviews": 1,
+   "cash": 1387,
+   "reviews": 0,
    "zone": {
     "status": "valid",
     "clean": 100
@@ -92,12 +92,12 @@
    "reasons": [],
    "swaps": 1,
    "items": [
-    "bed_001@7,7r2",
-    "room_007@9,7r1",
-    "room_010@6,8r2",
-    "room_011@9,8r1",
-    "room_017@8,8r2",
-    "room_005@7,6r0"
+    "bed_001@5,4r2",
+    "room_007@7,4r1",
+    "room_010@4,5r2",
+    "room_011@7,5r1",
+    "room_017@6,5r2",
+    "room_005@5,3r0"
    ],
    "notBed": 1
   }
@@ -121,7 +121,7 @@
   "facModal": {
    "show": true,
    "title": "✨ 새 시설 — 단계별 해금",
-   "text": "단계가 오르면 새 시설이 열려요 · 지금 3단계 🍽️ 레스토랑 테이블+조리 설비 필수 🛠️ 짓기 🍸 바 바카운터 필수 🛠️ 짓기 ♨️ 스파 🔒 4단계 마사지베드·족욕탕·사우나 필수 (셀프서비스) 4단계 🏋️ 헬스장 🔒 4단계 운동 기구 필수 (셀프서비스) 4단계 ⭐ 리뷰 확장: 손님이 시설의 불만·칭찬을 리뷰로 남겨요. ⭐ 리뷰 버튼에서 확인할 수 있어요. 🛠️ 직접 꾸미기로 전체 보기"
+   "text": "단계가 오르면 새 시설이 열려요 · 지금 3단계 🍽️ 레스토랑 테이블+조리 설비 필수 🛠️ 짓기 🍸 바 바카운터 필수 🛠️ 짓기 ♨️ 스파 🔒 4단계 마사지베드·족욕탕·사우나 필수 (셀프서비스) 4단계 🏋️ 헬스장 🔒 4단계 운동 기구 필수 (셀프서비스) 4단계 ⭐ 리뷰 확장: 손님이 시설의 불만·칭찬을 리뷰로 남겨요. ⭐ 리뷰 버튼에서 확인할 수 있어요."
   }
  },
  "S4_fever": {
@@ -130,7 +130,7 @@
    "feverTip": 6,
    "f5": {
     "active": true,
-    "until": 20.4,
+    "until": 20.5,
     "remain": 20,
     "count": 1,
     "streak": 0,
@@ -150,7 +150,7 @@
   "end": {
    "f": {
     "active": false,
-    "until": 20.4,
+    "until": 20.5,
     "remain": 0,
     "count": 1,
     "streak": 0,
@@ -168,7 +168,7 @@
   },
   "reload": {
    "active": true,
-   "until": 41.200000000000166,
+   "until": 41.30000000000017,
    "remain": 19.3,
    "count": 2,
    "streak": 0,
@@ -185,7 +185,7 @@
     "kindId": 0,
     "name": "#001 민지 (토끼)",
     "day": 1,
-    "at": 0.39999999999999997
+    "at": 0.49999999999999994
    }
   ],
   "tip": {
@@ -198,7 +198,7 @@
    "honeyMult": 1,
    "feverMult": 1,
    "day": 1,
-   "at": 4.549999999999992
+   "at": 7.349999999999982
   },
   "polaroids": [
    "firstRegular",
@@ -221,7 +221,7 @@
      "kindId": 0,
      "name": "#001 민지 (토끼)",
      "day": 1,
-     "at": 0.39999999999999997
+     "at": 0.49999999999999994
     }
    ],
    "badge": "2/6",
@@ -297,21 +297,21 @@
   "firstRoom": {
    "cards": 3,
    "zone": {
-    "id": "z_12",
+    "id": "z_13",
     "status": "valid"
    },
-   "cashDelta": 400,
+   "cashDelta": 1915,
    "firstRoomDone": true,
-   "doneAt": 180.70000000000684,
-   "restUntil": 270.70000000000687,
-   "now": 180.70000000000684,
-   "t0": 180.70000000000684,
+   "doneAt": 180.80000000000686,
+   "restUntil": 270.8000000000069,
+   "now": 180.80000000000686,
+   "t0": 180.80000000000686,
    "restLen": 90.00000000000003,
    "mission": {
     "counterStart": true,
     "firstRoomDone": true,
-    "firstRoomDoneAt": 180.70000000000684,
-    "restUntil": 270.70000000000687,
+    "firstRoomDoneAt": 180.80000000000686,
+    "restUntil": 270.8000000000069,
     "restRemainingMs": 90000,
     "restMin": 60,
     "restMax": 120,
@@ -334,9 +334,9 @@
    "at59": {
     "counterStart": true,
     "firstRoomDone": true,
-    "firstRoomDoneAt": 180.70000000000684,
-    "restUntil": 270.70000000000687,
-    "restRemainingMs": 30750.1,
+    "firstRoomDoneAt": 180.80000000000686,
+    "restUntil": 270.8000000000069,
+    "restRemainingMs": 30773.8,
     "restMin": 60,
     "restMax": 120,
     "restDefault": 90,
@@ -354,8 +354,8 @@
    "at91": {
     "counterStart": true,
     "firstRoomDone": true,
-    "firstRoomDoneAt": 180.70000000000684,
-    "restUntil": 270.70000000000687,
+    "firstRoomDoneAt": 180.80000000000686,
+    "restUntil": 270.8000000000069,
     "restRemainingMs": 0,
     "restMin": 60,
     "restMax": 120,
@@ -381,8 +381,8 @@
    "m": {
     "counterStart": true,
     "firstRoomDone": true,
-    "firstRoomDoneAt": 180.70000000000684,
-    "restUntil": 270.70000000000687,
+    "firstRoomDoneAt": 180.80000000000686,
+    "restUntil": 270.8000000000069,
     "restRemainingMs": 0,
     "restMin": 60,
     "restMax": 120,

@@ -33,7 +33,7 @@
       "carrying": true,
       "domeOpen": 0,
       "x": 162,
-      "y": 318,
+      "y": 319,
       "ppu": 140,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -149,11 +149,11 @@
       },
       "bookCount": 1,
       "stats": {
-        "spawnedSingle": 8,
+        "spawnedSingle": 7,
         "spawnedParty": 2,
         "spawnedCouple": 2,
         "spawnedFriend": 0,
-        "noRoomDrops": 10,
+        "noRoomDrops": 9,
         "bookings": 1,
         "bookingFails": 0,
         "rollbacks": 0,
@@ -353,21 +353,21 @@
           {
             "who": "g_9",
             "text": "퀸 침대라 둘이 딱 붙어 잘 수 있겠다!",
-            "at": 12.35
+            "at": 15.05
           },
           {
             "who": "g_10",
             "text": "잘 자, 내일 조식도 같이 먹자.",
-            "at": 17.55
+            "at": 20.25
           }
         ],
         "hearts": 2,
         "stats": {
-          "spawnedSingle": 8,
+          "spawnedSingle": 7,
           "spawnedParty": 205,
           "spawnedCouple": 203,
           "spawnedFriend": 2,
-          "noRoomDrops": 10,
+          "noRoomDrops": 9,
           "bookings": 104,
           "bookingFails": 0,
           "rollbacks": 0,
@@ -382,7 +382,7 @@
             "family": "queen"
           },
           "hearts": 2,
-          "lastHeartAt": 16.850000000000104,
+          "lastHeartAt": 19.550000000000143,
           "linesSaid": 2,
           "waves": 0,
           "tips": 1.3,
@@ -395,14 +395,14 @@
           },
           "cleanJobs": 1,
           "checkouts": 2,
-          "powerMultTicks": 184,
+          "powerMultTicks": 190,
           "lastPose": {
             "bookingId": "bk_2",
             "pose": 2,
-            "at": 21.35
+            "at": 24.05
           },
           "lastEvent": {
-            "t": 30.2,
+            "t": 33.2,
             "txt": "ready",
             "data": {
               "id": "bk_2",
@@ -419,7 +419,7 @@
       "total": 240,
       "partyGuests": 0,
       "spawned": 60,
-      "noRoomDrops": 21
+      "noRoomDrops": 20
     }
   },
   "A3_visuals": {
@@ -434,7 +434,7 @@
           {
             "who": "g_9",
             "text": "퀸 침대라 둘이 딱 붙어 잘 수 있겠다!",
-            "at": 14.35
+            "at": 17.05
           }
         ],
         "payCount": 1
@@ -447,7 +447,7 @@
           {
             "who": "g_11",
             "text": "트윈이라 다행이다, 너 코 골잖아.",
-            "at": 13.85
+            "at": 16.55
           }
         ],
         "payCount": 1
@@ -455,11 +455,11 @@
     },
     "overlay": {
       "o1": {
-        "frames": 296,
-        "heartsDrawn": 86,
-        "zzDrawn": 444,
+        "frames": 288,
+        "heartsDrawn": 74,
+        "zzDrawn": 432,
         "waveDrawn": 0,
-        "lastHeartAt": 19.000000000000135,
+        "lastHeartAt": 21.100000000000165,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -470,11 +470,11 @@
         }
       },
       "o2": {
-        "frames": 416,
-        "heartsDrawn": 86,
-        "zzDrawn": 624,
+        "frames": 408,
+        "heartsDrawn": 74,
+        "zzDrawn": 612,
         "waveDrawn": 0,
-        "lastHeartAt": 19.000000000000135,
+        "lastHeartAt": 21.100000000000165,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -485,7 +485,7 @@
         }
       },
       "lb1": {
-        "t": 8.109600000000558,
+        "t": 7.9099000000003725,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -495,7 +495,7 @@
         "shared": false
       },
       "lb2": {
-        "t": 8.609700000000187,
+        "t": 8.409700000000186,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -509,34 +509,34 @@
           {
             "who": "g_9",
             "text": "퀸 침대라 둘이 딱 붙어 잘 수 있겠다!",
-            "at": 14.35
+            "at": 17.05
           },
           {
             "who": "g_10",
             "text": "잘 자, 내일 조식도 같이 먹자.",
-            "at": 19.55
+            "at": 22.25
           }
         ],
         "f": [
           {
             "who": "g_11",
             "text": "트윈이라 다행이다, 너 코 골잖아.",
-            "at": 13.85
+            "at": 16.55
           },
           {
             "who": "g_12",
             "text": "각자 침대인데 왜 네 이불이 내 쪽에 와 있어?",
-            "at": 19.05
+            "at": 21.75
           }
         ]
       }
     },
     "poseState": {
-      "stayAt": 14.350000000000069,
+      "stayAt": 17.050000000000107,
       "pose": 1,
       "lastPose": 0,
-      "poseAt": 18.850000000000133,
-      "heartUntil": 20.25000000000013,
+      "poseAt": 21.55000000000017,
+      "heartUntil": 22.95000000000017,
       "heartShows": 2,
       "said2": true,
       "staggered": true,
@@ -573,7 +573,7 @@
         "powerBase": 2,
         "powerTarget": 2.7,
         "mult": 1,
-        "tick": 438,
+        "tick": 431,
         "day": 10,
         "season": "summer"
       },
@@ -581,7 +581,7 @@
         "powerBase": 2.5,
         "powerTarget": 3.4,
         "mult": 1.25,
-        "tick": 527,
+        "tick": 532,
         "day": 10,
         "season": "summer"
       }
@@ -617,8 +617,8 @@
       "hearts0": 1,
       "heartsPose1": 2,
       "heartsPose2": 2,
-      "heartUntil2": 18.250000000000103,
-      "gameTime": 22.000000000000178,
+      "heartUntil2": 20.95000000000014,
+      "gameTime": 25.00000000000022,
       "hist": [
         "RESERVING",
         "RESERVED",
@@ -659,8 +659,8 @@
       "singleBoundToZone": 0,
       "maxSingleRes": 0,
       "singleStates": {
-        "toFront": 13,
-        "waitFront": 27
+        "toFront": 18,
+        "waitFront": 22
       },
       "singleBubble": "",
       "hudText": "🏨1/1·👥2명·⏳1팀",

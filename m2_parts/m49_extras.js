@@ -316,7 +316,7 @@
       }
       if (k === 'room') {
         if (sel === '#m43BuildBtn') return '👉 [✅ 확정]를 누르면 객실 완성! 다른 빈 칸을 탭하면 자리를 옮겨요.';
-        if (sel === '#m40Easy [data-m40="room"]') return '👉 [＋ 방 붙이기]를 누르면 객실 3×3이 한 번에 지어져요.';
+        if (sel === '#m40Easy [data-m40="room"]') return '👉 [+ 방]을 누르면 객실 3×3이 한 번에 지어져요.';
         if (sel === '#toolStrip [data-m43preset="room1"]') return '👉 [객실 1★ 세트] 카드를 눌러요.';
         if (sel === '.mode-btn[data-mode="zone"]') return '👉 [구역] 탭에서 객실 세트를 골라요.';
         return '👉 아래 [객실 세트 놓기]를 눌러요.';
@@ -627,7 +627,7 @@
 
     try {
       window.__HA_M49__ = {
-        build: 'M6.3.0',
+        build: 'M6.3.1',
         lines: function () { return M49_LINES.slice(); },
         moods: function () { return M49_LINE_MOODS.slice(); },
         story: function () { return JSON.parse(JSON.stringify(M49_STORY)); },
@@ -661,6 +661,6 @@
         resetGuideObserver: function () { m49LastObsKey = null; return true; },
         pending: function () { return !!m49PendingNew; }
       };
-      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.3.0'; } catch (eV) {}
+      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.3.1'; } catch (eV) {}
     } catch (eAPI) {}
   })();

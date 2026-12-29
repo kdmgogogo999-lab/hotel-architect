@@ -37,7 +37,7 @@
    "honeyMult": 1,
    "feverMult": 1,
    "day": 1,
-   "at": 0.39999999999999997
+   "at": 0.49999999999999994
   },
   "regHon": {
    "guestId": "g_reg_hon",
@@ -49,7 +49,7 @@
    "honeyMult": 1.15,
    "feverMult": 1,
    "day": 1,
-   "at": 0.39999999999999997
+   "at": 0.49999999999999994
   },
   "regNatFever": {
    "guestId": "g_reg_nat2",
@@ -61,7 +61,7 @@
    "honeyMult": 1,
    "feverMult": 2,
    "day": 1,
-   "at": 0.39999999999999997
+   "at": 0.49999999999999994
   },
   "regHonFever": {
    "guestId": "g_reg_hon2",
@@ -73,7 +73,7 @@
    "honeyMult": 1.15,
    "feverMult": 2,
    "day": 1,
-   "at": 0.39999999999999997
+   "at": 0.49999999999999994
   },
   "regNatDelta": 1.25,
   "regHonDelta": 1.44,
@@ -215,7 +215,7 @@
   "extraModal": {
    "title": "🔄 테마 교체 — 추가 가구 확인",
    "hasConfirm": true,
-   "body": "🪑 이 방에 패키지 외 직접 추가한 가구 1개가 있어요. 교체하면 추가 가구는 환급 +20원하고 ☁️ 클라우드 화이트(으)로 새 단장해요. (추가 결제 600원) 💡 다운그레이드 차액은 환급 없이 재업그레이드에 그대로 써요 · 올릴 땐 이미 낸 금액을 빼고 차액만 결제. 🔄 교체하기 취소"
+   "body": "🪑 이 방에 패키지 외 직접 추가한 가구 1개가 있어요. 교체하면 추가 가구는 환급 +20원하고 ☁️ 클라우드 화이트(으)로 새 단장해요. (추가 결제 600원) 💡 다운그레이드 차액은 환급 없이 재업그레이드에 그대로 써요 · 올릴 땐 이미 낸 금액을 빼고 차액만 결제. 🔄 교체하기"
   },
   "extraNoChargeYet": true,
   "after2": {
@@ -259,7 +259,7 @@
   "preFever": 4,
   "fever": {
    "active": true,
-   "until": 320.4,
+   "until": 320.5,
    "remain": 20,
    "count": 1,
    "streak": 0,
@@ -296,7 +296,7 @@
   "polaroid": {
    "got": {
     "day": 1,
-    "at": 0.39999999999999997
+    "at": 0.49999999999999994
    },
    "text": " 📸 몽글 폴라로이드 앨범 1/6 — 특별한 순간을 한 장씩 모아요! 🏨 첫 손님 체크인 📅 1일차 획득 ❔ ??? 퀸·트윈 침대에 커플이 묵으면 ❔ ??? 바에서 첫 한 잔을 대접하면 ❔ ??? 만족 5연속으로 몽글타임이 터지면 ❔ ??? 2층을 열면 ❔ ??? 단골 손님이 다시 오면 모은 사진은 저장·재로드해도 그대로 남아 있어요 ✨ ",
    "has1": true,
@@ -314,7 +314,7 @@
  },
  "S8_gpt_round8": {
   "rest0": 90000,
-  "restAfterGameTime": 89677,
+  "restAfterGameTime": 89632.1,
   "missionAt300game": false,
   "quest": {
    "hidden": true,
@@ -322,7 +322,7 @@
    "tick": null
   },
   "at59": {
-   "remain": 30677,
+   "remain": 30632.1,
    "shown": false,
    "visible": false,
    "pending": true
@@ -352,7 +352,7 @@
     "honeyMult": 1,
     "feverMult": 1,
     "day": 3,
-    "at": 300.400000000034
+    "at": 300.50000000003405
    },
    "totalDelta": 1.25,
    "paid": true

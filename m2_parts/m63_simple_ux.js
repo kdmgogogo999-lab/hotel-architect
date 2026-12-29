@@ -17,7 +17,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M63_BUILD = 'M6.3.0';
+    var M63_BUILD = 'M6.3.1';
     var UX_KEY = 'ha_ux_mode';
     var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
     var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
@@ -34,6 +34,95 @@
     function hireC(role) { try { return (typeof hireCost === 'function') ? hireCost(role) : 0; } catch (e) { return 0; } }
     function toolNow() { try { return (window.__HA_M34__ && __HA_M34__.getTool) ? __HA_M34__.getTool() : 'pan'; } catch (e) { return 'pan'; } }
     function modalOpen() { try { var mb = document.getElementById('modalBg'); return !!(mb && mb.classList && mb.classList.contains('show')); } catch (e) { return false; } }
+
+    /* ---------------- 0-b) M6.3.1 도우미: 3F 헬스장 해금 정합 · 층 무관 고장 목록 · 확장 청사진 ---------------- */
+    /* [P1-3] 3F(인덱스 2)가 열렸거나 4단계면 헬스장 해금 — ZONE_TYPES.gym.unlockStage 와 헬스장 아이템 unlockStage 를 동기화.
+       3F 를 열었는데 헬스장이 4단계 잠금으로 남아 3F 청사진(헬스장+방2)을 완성 못하던 문제 수정. */
+    function m63GymOpen() {
+      try {
+        if (typeof cityStage === 'function' && cityStage() >= 4) return true;
+        var M = (window.__HA_M61__ && __HA_M61__.__M) ? __HA_M61__.__M : null;
+        if (M && M.floors && M.floors[2] && M.floors[2].unlocked) return true;
+      } catch (e) {}
+      return false;
+    }
+    function m63SyncGymUnlock() {
+      try {
+        if (typeof ZONE_TYPES === 'undefined' || !ZONE_TYPES.gym) return;
+        var want = m63GymOpen() ? 1 : 4;
+        if (ZONE_TYPES.gym.unlockStage !== want) ZONE_TYPES.gym.unlockStage = want;
+        if (!M63._gymItems) {
+          var arr = [];
+          try {
+            for (var i = 0; i < CATALOG.length; i++) {
+              var d = CATALOG[i]; if (!d) continue;
+              if ((d.allowedZones && d.allowedZones.indexOf('gym') !== -1) || (d.zoneTags && d.zoneTags.indexOf('gym_equip') !== -1)) { arr.push({ d: d, orig: d.unlockStage }); }
+            }
+          } catch (e0) {}
+          M63._gymItems = arr;
+        }
+        for (var j = 0; j < M63._gymItems.length; j++) {
+          var it = M63._gymItems[j];
+          if (it.d.unlockStage !== want) it.d.unlockStage = want;
+        }
+      } catch (e) {}
+    }
+    /* 층 무관 고장 가구 목록 (M61 allInstances → {inst, floorId}) */
+    function m63BrokenAll(zoneId) {
+      var out = [];
+      try {
+        var z = null;
+        if (zoneId) { try { z = zoneById(zoneId); } catch (eZ) { z = null; } }
+        var list = [];
+        if (window.__HA_M61__ && __HA_M61__.allInstances) list = __HA_M61__.allInstances();
+        else list = G.instances || [];
+        for (var i = 0; i < list.length; i++) {
+          var it = list[i];
+          if (!it || it.state !== 'broken') continue;
+          if (z) {
+            var fz = (typeof z.floorId === 'number') ? z.floorId : 0;
+            var fi = (typeof it.floorId === 'number') ? it.floorId : 0;
+            if (fi !== fz) continue;
+            if (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2) continue;
+          }
+          out.push(it);
+        }
+      } catch (e) {}
+      return out;
+    }
+    function m63ZoneOfInst(it) {
+      try {
+        var f = (typeof it.floorId === 'number') ? (it.floorId | 0) : floorNow();
+        var M = (window.__HA_M61__ && __HA_M61__.__M) ? __HA_M61__.__M : null;
+        if (M && M.zMap && M.zMap[f]) {
+          var id = M.zMap[f].get(key2(it.x, it.y));
+          if (id && M.zoneAll) return M.zoneAll.get(id) || null;
+        }
+      } catch (e) {}
+      try { return (typeof zoneAt === 'function') ? zoneAt(it.x, it.y) : null; } catch (e2) { return null; }
+    }
+    function m63FloorHasCorridor() {
+      try { for (var i = 0; i < G.zones.length; i++) if (G.zones[i] && G.zones[i].type === 'corridor') return true; } catch (e) {}
+      return false;
+    }
+    function m63RoomsOnFloor0() {
+      try { var n = 0; for (var i = 0; i < G.zones.length; i++) if (G.zones[i] && G.zones[i].type === 'room') n++; return n; } catch (e) { return 0; }
+    }
+    /* 1F ‘복도 연장’ 후보 (기존 m40 확장 산식 재사용 · 5칸 단위) */
+    function m63CorridorExtList() {
+      try { if (typeof m40CorridorExtList === 'function') return m40CorridorExtList(); } catch (e) {}
+      return [];
+    }
+    function m63FindExtQ(rect) {
+      try {
+        var l = m63CorridorExtList();
+        for (var i = 0; i < l.length; i++) {
+          var q = l[i];
+          if (q.x1 === rect.x1 && q.y1 === rect.y1 && q.x2 === rect.x2 && q.y2 === rect.y2) return q;
+        }
+      } catch (e) {}
+      return null;
+    }
 
     /* ---------------- 0) CSS ---------------- */
     function m63InjectCss() {
@@ -112,6 +201,16 @@ body.m63-simple #m44SelX,
 body.m63-simple #ipEraseZone,
 body.m63-simple #toolStrip [data-tool="demolish"],
 body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
+
+/* M6.3.1 [P2] — 방/시설 메뉴의 중복 '직접 꾸미기' 정리: 간단 모드에서는 ⋯ 더보기에만 노출 */
+body.m63-simple .m62-pm-direct,
+body.m63-simple .m40-sq-extra-btn[data-m40="edit"],
+body.m63-simple .m40-sq-extra { display: none !important; }
+/* M6.3.1 [P2] — 고장 목표 칩은 탭하면 수리 모달(층 무관) */
+body.m63-simple #m62GoalChip[data-m63goalrepair="1"] { pointer-events: auto; cursor: pointer; }
+/* M6.3.1 [P2] — 리뷰 팝업은 점검 패널(z18+)보다 아래 · 패널 열림 중에는 숨김 */
+body.m63-simple #m62ReviewCard { z-index: 14; }
+body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
 `;
         (document.head || document.documentElement).appendChild(st);
       } catch (e) {}
@@ -339,10 +438,16 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
     }
     function m63QuoteKindAt(kind, rect) {
       var stage = stageNow();
+      try { m63SyncGymUnlock(); } catch (eG0) {}
+      if (kind === 'corridor_ext') {
+        var qe = m63FindExtQ(rect);
+        if (!qe) return { ok: false, reason: '복도 확장 자리가 없어요' };
+        return { ok: true, total: qe.cost, staff: [], staffTotal: 0, grand: qe.cost, grandTxt: '복도 +5칸 확장 ' + num63(qe.cost) + '원' + (qe.refund ? (' (벽 환급 ' + num63(qe.refund) + '원 포함)') : ''), reason: '' };
+      }
       if (kind === 'corridor') {
         var qc = m63CorridorQuote(rect);
         if (!qc.ok) return { ok: false, reason: qc.reason };
-        return { ok: true, total: qc.floorCost + qc.wallCost, staff: [], staffTotal: 0, grand: qc.total, grandTxt: '바닥·벽 ' + num63(qc.floorCost + qc.wallCost) + '원 + 자동 문 ' + num63(DOOR_COST) + '원', reason: '' };
+        return { ok: true, total: qc.floorCost + qc.wallCost, staff: [], staffTotal: 0, grand: qc.total, grandTxt: num63(qc.total) + '원 (바닥·벽 ' + num63(qc.floorCost + qc.wallCost) + '원 + 자동 문 ' + num63(DOOR_COST) + '원)', reason: '' };
       }
       if (kind === 'room') {
         var pk = (window.__HA_M62__ && __HA_M62__.quotePackageAt) ? __HA_M62__.quotePackageAt('natural', rect) : null;
@@ -376,14 +481,71 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
     function m63ZoneOverlapsRect(z, rect) {
       return !(z.x2 < rect.x1 || z.x1 > rect.x2 || z.y2 < rect.y1 || z.y1 > rect.y2);
     }
+    /* M6.3.1 — 복도 주변 다음 방 추천 자리(4×4 패키지) 스캔. 추천 방 1~4 를 다 채운 뒤에도 방을 계속 지을 수 있게.
+       다른 구역·가구·벽·도로·확장 복도 자리와 겹치지 않는 곳만 견적이 통과한 자리로 돌려준다. */
+    function m63NextRoomCandidates(limit, avoidRects) {
+      var out = [];
+      try {
+        var f = floorNow();
+        var cors = [];
+        for (var i = 0; i < G.zones.length; i++) if (G.zones[i] && G.zones[i].type === 'corridor') cors.push(G.zones[i]);
+        if (!cors.length) return out;
+        var bp = M63_BLUEPRINTS[f] || [];
+        var planned = [];
+        for (var b = 0; b < bp.length; b++) if (bp[b].planned) planned.push(bp[b].rect);
+        var ax = 0, ay = 0, nn = 0;
+        for (var c = 0; c < cors.length; c++) { ax += (cors[c].x1 + cors[c].x2) / 2; ay += (cors[c].y1 + cors[c].y2) / 2; nn++; }
+        ax /= Math.max(1, nn); ay /= Math.max(1, nn);
+        var seen = {};
+        var cands = [];
+        for (var ci = 0; ci < cors.length; ci++) {
+          var cz = cors[ci];
+          var minX = Math.max(0, cz.x1 - 4), maxX = Math.min(G.cols - 4, cz.x2 + 2);
+          var minY = Math.max(0, cz.y1 - 4), maxY = Math.min(G.rows - 4, cz.y2 + 2);
+          for (var y1 = minY; y1 <= maxY; y1++) for (var x1 = minX; x1 <= maxX; x1++) {
+            var rect = { x1: x1, y1: y1, x2: x1 + 3, y2: y1 + 3 };
+            if (!(rect.x2 < cz.x1 || rect.x1 > cz.x2 || rect.y2 < cz.y1 || rect.y1 > cz.y2)) continue;
+            var dx = rect.x1 > cz.x2 ? rect.x1 - cz.x2 : (cz.x1 > rect.x2 ? cz.x1 - rect.x2 : 0);
+            var dy = rect.y1 > cz.y2 ? rect.y1 - cz.y2 : (cz.y1 > rect.y2 ? cz.y1 - rect.y2 : 0);
+            if (Math.max(dx, dy) > 2) continue;
+            var k = x1 + ',' + y1; if (seen[k]) continue; seen[k] = 1;
+            if (!m63RectFreeForSlot(rect)) continue;
+            var bad = false;
+            for (var p = 0; p < planned.length; p++) if (m63ZoneOverlapsRect(planned[p], rect)) { bad = true; break; }
+            if (!bad && avoidRects) for (var a = 0; a < avoidRects.length; a++) if (m63ZoneOverlapsRect(avoidRects[a], rect)) { bad = true; break; }
+            if (bad) continue;
+            var q = null;
+            try { q = (window.__HA_M62__ && __HA_M62__.quotePackageAt) ? __HA_M62__.quotePackageAt('natural', rect) : null; } catch (eQ) { q = null; }
+            if (!q || !q.ok) continue;
+            var d = q.door || null;
+            var score = (d ? (Math.abs(d.x - ax) + Math.abs(d.y - ay)) : 60) + (rect.y1 > cz.y2 ? 0.5 : 0);
+            cands.push({ rect: rect, score: score });
+          }
+        }
+        cands.sort(function (a, b2) { return a.score - b2.score; });
+        for (var s = 0; s < cands.length && out.length < limit; s++) {
+          var r2 = cands[s].rect;
+          var clash = false;
+          for (var o = 0; o < out.length; o++) {
+            var orr = out[o].rect;
+            /* 링(사방 1칸)까지 겹치지 않게 서로 띄운다 */
+            if (!(r2.x2 + 1 < orr.x1 || r2.x1 - 1 > orr.x2 || r2.y2 + 1 < orr.y1 || r2.y1 - 1 > orr.y2)) { clash = true; break; }
+          }
+          if (clash) continue;
+          out.push({ rect: r2, score: cands[s].score });
+        }
+      } catch (e) {}
+      return out;
+    }
     function m63ActiveSlots(force) {
       try {
         if (!G || !G.tiles) return [];
+        try { m63SyncGymUnlock(); } catch (eSG) {}
         var f = floorNow();
         /* 서명: 바뀌면 재계산 (프레임마다 견적 계산 금지) */
         var wallN = 0, doorN = 0;
         for (var yy = 0; yy < G.rows; yy++) { var row = G.tiles[yy]; for (var xx = 0; xx < G.cols; xx++) { var tt = row[xx]; if (!tt) continue; if (tt.wall) wallN++; if (tt.door) doorN++; } }
-        var sig = [f, G.seq, G.zones.length, G.instances.length, wallN, doorN, stageNow(), Math.round(G.cash)].join('|');
+        var sig = [f, G.seq, G.zones.length, G.instances.length, wallN, doorN, stageNow()].join('|');
         if (!force && M63.slotCache && M63.slotCache.sig === sig) return M63.slotCache.slots;
         var slots = [];
         var bp = M63_BLUEPRINTS[f] || [];
@@ -415,16 +577,32 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
           if (!q || !q.ok) continue;
           slots.push({ id: b.id, floor: f, kind: b.kind, label: b.label, canvasLabel: '✨ ' + b.label, hint: b.hint || '', rect: rect, state: 'ready', quote: q });
         }
-        /* 청사진 슬롯이 하나도 없으면 기존 배치에서 파생 계산(폴백) */
-        if (!slots.length) {
-          try {
-            var qr = window.__HA_M40__ && __HA_M40__.quoteRoom ? __HA_M40__.quoteRoom() : null;
-            if (qr && qr.ok && qr.x1 !== undefined) {
-              var rr = { x1: qr.x1, y1: qr.y1, x2: qr.x2, y2: qr.y2 };
-              var qrk = m63QuoteKindAt('room', rr);
-              if (qrk.ok) slots.push({ id: 'derived_room', floor: f, kind: 'room', label: '추천 방 자리', canvasLabel: '✨ 추천 방 자리', hint: '복도 옆 추천 자리', rect: rr, state: 'ready', quote: qrk, derived: true });
-            }
-          } catch (eDr) {}
+        /* M6.3.1 [동명님 #13468] — 청사진 방 1~4 는 ‘첫 4실 추천’일 뿐 제한이 아니다.
+           추천 방을 다 채우면 복도 연장 + 다음 방 추천 자리(방 5·6 …)를 계속 내준다. */
+        var baseRoomLeft = 0;
+        for (var si = 0; si < slots.length; si++) if (slots[si].kind === 'room' && !slots[si].derived) baseRoomLeft++;
+        if (f === 0 && hasCorridor && baseRoomLeft === 0) {
+          var extList = m63CorridorExtList();
+          var extRects = [];
+          for (var ei = 0; ei < extList.length; ei++) extRects.push({ x1: extList[ei].x1, y1: extList[ei].y1, x2: extList[ei].x2, y2: extList[ei].y2 });
+          if (extList.length) {
+            var eq = extList[0];
+            slots.push({ id: 'derived_ext_' + eq.x1 + '_' + eq.y1, floor: f, kind: 'corridor_ext', label: '복도 연장', canvasLabel: '✨ 복도 연장', hint: '방 5·6 자리를 위해 복도를 늘려요', rect: { x1: eq.x1, y1: eq.y1, x2: eq.x2, y2: eq.y2 }, state: 'ready', derived: true, quote: { ok: true, total: eq.cost, grand: eq.cost, grandTxt: '복도 +5칸 확장 ' + num63(eq.cost) + '원' } });
+          }
+          var nc = m63NextRoomCandidates(2, extRects);
+          var nRoom = m63RoomsOnFloor0();
+          for (var ni = 0; ni < nc.length; ni++) {
+            var qn = m63QuoteKindAt('room', nc[ni].rect);
+            if (!qn || !qn.ok) continue;
+            slots.push({ id: 'derived_next_' + nc[ni].rect.x1 + '_' + nc[ni].rect.y1, floor: f, kind: 'room', label: '방 ' + (nRoom + ni + 1), canvasLabel: '✨ 방 ' + (nRoom + ni + 1), hint: '복도 옆 다음 방 자리', rect: nc[ni].rect, state: 'ready', quote: qn, derived: true });
+          }
+        } else if (f >= 1 && hasCorridor && baseRoomLeft === 0 && slots.length === 0) {
+          var nc2 = m63NextRoomCandidates(1, []);
+          for (var nj = 0; nj < nc2.length; nj++) {
+            var qn2 = m63QuoteKindAt('room', nc2[nj].rect);
+            if (!qn2 || !qn2.ok) continue;
+            slots.push({ id: 'derived_next_' + nc2[nj].rect.x1 + '_' + nc2[nj].rect.y1, floor: f, kind: 'room', label: '추천 방 자리', canvasLabel: '✨ 추천 방 자리', hint: '복도 옆 다음 방 자리', rect: nc2[nj].rect, state: 'ready', quote: qn2, derived: true });
+          }
         }
         M63.slotCache = { sig: sig, slots: slots };
         return slots;
@@ -535,11 +713,33 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         var s = m63FindSlot(slotId);
         if (!s) { toast63('이 자리는 이미 채워졌어요'); return false; }
         if (s.planned) { toast63('🏗️ ' + (s.label || '이 자리') + '는 다음 업데이트에 열려요'); return false; }
+        /* M6.3.1 [P1-1] — 중앙 복도 슬롯은 복도 설치만 노출 (방·식당·바 옵션 숨김) */
+        var kinds = M63_SLOT_KINDS;
+        if (s.kind === 'corridor') {
+          kinds = [{ kind: 'corridor', emoji: '🚪', name: '중앙 복도', desc: '방 1~4가 문으로 자동 연결 · 이동 +20%' }];
+        } else if (s.kind === 'corridor_ext') {
+          kinds = [{ kind: 'corridor_ext', emoji: '🚪', name: '복도 연장', desc: '복도를 +5칸 늘려 방 5·6 자리를 열어요' }];
+        } else if (s.kind !== 'room') {
+          /* M6.3.1 [P1-3] — 청사진 시설 슬롯(헬스장 등)은 해당 시설 카드를 최우선으로 노출 */
+          var hasOwn = false; for (var ki = 0; ki < kinds.length; ki++) if (kinds[ki].kind === s.kind) { hasOwn = true; break; }
+          if (!hasOwn && ZONE_TYPES[s.kind]) {
+            var ztk = ZONE_TYPES[s.kind];
+            kinds = [{ kind: s.kind, emoji: ztk.emoji, name: ztk.name, desc: ztk.hint || '' }].concat(kinds);
+          }
+        }
+        var lead = (s.kind === 'corridor')
+          ? ('✨ <b>' + esc63(s.label) + '</b> 자리 — 먼저 복도를 놓고, 이어서 방을 붙여요.<br>복도가 있어야 방이 문으로 자동 연결돼요 (문 막힘 0).')
+          : (s.kind === 'corridor_ext'
+            ? ('✨ <b>' + esc63(s.label) + '</b> — 복도를 이어 늘려 방을 더 지을 자리를 만들어요.<br>1탭 미리보기 → 2탭 확정 · 취소하면 아무것도 달라지지 않아요.')
+            : ('✨ <b>' + esc63(s.label) + '</b> 자리 — 무엇을 지을까요?<br>1탭 미리보기 → 2탭 확정 · 취소하면 아무것도 달라지지 않아요.'));
+        var title = (s.kind === 'corridor') ? ('🚪 ' + esc63(s.label) + ' — 복도 설치')
+          : (s.kind === 'corridor_ext' ? ('🚪 복도 연장 — 다음 방 자리')
+            : ('✨ ' + esc63(s.label) + ' 자리 — 무엇을 지을까요?'));
         var html = '<div class="m63-slot-modal">' +
-          '<p class="m63-fc-lead">✨ <b>' + esc63(s.label) + '</b> 자리 — 무엇을 지을까요?<br>1탭 미리보기 → 2탭 확정 · 취소하면 아무것도 달라지지 않아요.</p>' +
+          '<p class="m63-fc-lead">' + lead + '</p>' +
           '<div class="m63-cards">';
-        for (var i = 0; i < M63_SLOT_KINDS.length; i++) {
-          var kd = M63_SLOT_KINDS[i];
+        for (var i = 0; i < kinds.length; i++) {
+          var kd = kinds[i];
           var q = m63QuoteKindAt(kd.kind, s.rect);
           /* 이미 이 층에 같은 시설(식당/바)이 있으면 2번째는 흐리게 안내 */
           var dupFac = (kd.kind === 'restaurant' || kd.kind === 'bar') && (function () { for (var z = 0; z < G.zones.length; z++) if (G.zones[z].type === kd.kind && G.zones[z].status === 'valid') return true; return false; })();
@@ -551,13 +751,13 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
             line = q.grandTxt + ' · 보유 ' + num63(G.cash) + '원 → ' + num63(after) + '원' + (after < 0 ? (' · 부족 ' + num63(-after) + '원') : '');
             go = after < 0 ? '코인 부족' : '미리보기 ›';
           }
-          html += '<button type="button" class="m63-card' + (off ? ' m63-off' : '') + (kd.kind === s.kind && !off ? ' m63-primary' : '') + '" data-m63slotkind="' + kd.kind + '"' + (off ? ' disabled aria-disabled="true"' : '') + '>' +
+          html += '<button type="button" class="m63-card' + (off ? ' m63-off' : '') + ((kd.kind === s.kind || s.kind === 'corridor') && !off ? ' m63-primary' : '') + '" data-m63slotkind="' + kd.kind + '"' + (off ? ' disabled aria-disabled="true"' : '') + '>' +
             '<span class="m63-c-ico">' + kd.emoji + '</span>' +
             '<span class="m63-c-main"><b>' + kd.name + '</b><small>' + esc63(line) + (dupFac ? ' · 이미 1개 운영 중' : '') + '</small></span>' +
             '<span class="m63-c-go">' + go + '</span></button>';
         }
         html += '</div><div class="m63-acts"><button type="button" class="m63-no" data-m63slotclose="1">취소</button></div></div>';
-        openModal('✨ ' + esc63(s.label) + ' 자리 — 무엇을 지을까요?', html, function (body) {
+        openModal(title, html, function (body) {
           try {
             var cs = body.querySelectorAll('[data-m63slotkind]');
             for (var ci = 0; ci < cs.length; ci++) {
@@ -594,6 +794,7 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         if (!q || !q.ok) { toast63('❌ ' + ((q && q.reason) || '이 자리에는 지을 수 없어요')); return null; }
         if (G.cash < q.grand) { toast63('💰 코인이 부족해요 — ' + (q.grandTxt || '') + ' (지금 ' + num63(G.cash) + '원)'); return null; }
         var kd = null; for (var i = 0; i < M63_SLOT_KINDS.length; i++) if (M63_SLOT_KINDS[i].kind === kind) kd = M63_SLOT_KINDS[i];
+        if (kind === 'corridor_ext') kd = { kind: 'corridor_ext', emoji: '🚪', name: '복도 연장' };
         M63.preview = { slotId: slotId, kind: kind, rect: s.rect, quote: q, label: (kd ? kd.emoji + ' ' + kd.name : kind) };
         stat.previews++;
         var bar = m63EnsureSlotBar();
@@ -618,6 +819,18 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
     }
     function m63BuildKindAt(kind, rect, opts) {
       opts = opts || {};
+      /* M6.3.1 [P1-2] — 건설 단일 트랜잭션: 어떤 경로로 들어와도 남아 있는 m43 프리셋/고스트를 먼저 정리 */
+      try { if (typeof m43CancelPreset === 'function') m43CancelPreset(true); } catch (eP0) {}
+      if (kind === 'corridor_ext') {
+        var qe = m63FindExtQ(rect);
+        if (!qe) { toast63('❌ 복도 확장 자리가 없어요'); return null; }
+        var re = null;
+        try { re = m40ApplyCorridorExt(qe); } catch (eE) { re = null; }
+        if (!re) return null;
+        stat.slotBuilds++; stat.extBuilds = (stat.extBuilds || 0) + 1;
+        var ze = null; try { ze = zoneById(re.zoneId); } catch (eZ2) { ze = null; }
+        return { kind: 'corridor_ext', zone: ze, cost: re.cost };
+      }
       if (kind === 'corridor') {
         var r = m63BuildCorridorAt(rect);
         if (!r || !r.zone) return null;
@@ -666,6 +879,7 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         var bar = document.getElementById('m63SlotBar'); if (bar) bar.hidden = true;
         if (!r || !r.zone) { return null; }
         var kd = null; for (var i = 0; i < M63_SLOT_KINDS.length; i++) if (M63_SLOT_KINDS[i].kind === pv.kind) kd = M63_SLOT_KINDS[i];
+        if (pv.kind === 'corridor_ext') kd = { emoji: '🚪', name: '복도 연장' };
         var nm = kd ? (kd.emoji + ' ' + kd.name) : pv.kind;
         toast63('✅ ' + nm + ' 완성! ' + num63(q.grand) + '원' + (r.hired && r.hired.length ? ' · ' + r.hired.map(function (x) { return x === 'chef' ? '요리사' : '콩이'; }).join('·') + ' 합류' : ''));
         m63AfterSuccess(pv.kind, r.zone);
@@ -679,6 +893,13 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         M63.preview = null;
         var sb = document.getElementById('m63SlotBar'); if (sb) sb.hidden = true;
         try { closeModal(); } catch (e0) {}
+        /* M6.3.1 [P1-2] — 두 경로(지도 슬롯 · 하단 [시설]) 모두 동일한 단일 정리: m43 프리셋/고스트/바 완전 종료 + 3버튼 도크 복귀 */
+        try { if (typeof m43CancelPreset === 'function') m43CancelPreset(true); } catch (eP1) {}
+        try { if (window.__HA_M43__ && __HA_M43__.cancelPreset) __HA_M43__.cancelPreset(true); } catch (eP2) {}
+        try { if (typeof m43SetGhost === 'function') m43SetGhost(null); } catch (eP3) {}
+        try { var dockEl = document.querySelector('.dock'); if (dockEl && dockEl.classList) { dockEl.classList.remove('m43-preset-on'); dockEl.classList.remove('m43-item-on'); } } catch (eP4) {}
+        try { var easyBar = document.getElementById('m40Easy'); if (easyBar && isSimple()) easyBar.hidden = false; } catch (eP5) {}
+        try { renderStrip(); } catch (eP6) {}
         try { selected = null; inspectorOpen = false; } catch (e1) {}
         try { var ip = document.getElementById('inspectPanel'); if (ip && ip.classList) ip.classList.remove('show'); } catch (e2) {}
         try { var cb = document.getElementById('m34CtxBar'); if (cb) cb.hidden = true; } catch (e3) {}
@@ -698,9 +919,14 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
       try { var cb = document.getElementById('m34CtxBar'); if (cb) cb.hidden = true; } catch (e1) {}
       try { var b43 = document.getElementById('m43Bar'); if (b43) b43.hidden = true; } catch (e2) {}
       try { var c43 = document.getElementById('m43Cancel'); if (c43) c43.hidden = true; } catch (e3) {}
-      try { var ip = document.getElementById('inspectPanel'); if (ip && ip.classList) ip.classList.remove('show'); } catch (e4) {}
+      /* M6.3.1 — 건설 직후 자동 정리는 사용자가 방금 연 점검 패널·모달을 닫지 않는다 */
+      var keepInspect = false;
+      try { keepInspect = !!(M63.inspectOpenedAt && (Date.now() - M63.inspectOpenedAt) < 3500) || modalOpen(); } catch (ek) {}
+      if (!keepInspect) {
+        try { var ip = document.getElementById('inspectPanel'); if (ip && ip.classList) ip.classList.remove('show'); } catch (e4) {}
+        try { selected = null; inspectorOpen = false; } catch (e6) {}
+      }
       try { var sb = document.getElementById('m63SlotBar'); if (sb && !M63.preview) sb.hidden = true; } catch (e5) {}
-      try { selected = null; inspectorOpen = false; } catch (e6) {}
     }
 
     /* ---------------- 5) 시설 [시설] — 3탭 이하 완성 (추천 자리 + 총액 확인) ---------------- */
@@ -732,6 +958,9 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
       try {
         stat.facOpens++;
         if (!ZONE_TYPES[type]) return false;
+        try { m63SyncGymUnlock(); } catch (eG1) {}
+        /* M6.3.1 [P1-2] — m46StartZoneSet 이 먼저 띄운 m43 프리셋 고스트를 단일 확정 모달로 넘어오면서 조용히 정리 */
+        try { if (typeof m43CancelPreset === 'function') m43CancelPreset(true); } catch (eP0) {}
         var stage = stageNow();
         var zt = ZONE_TYPES[type];
         if (zt.unlockStage > stage) { toast63('🔒 ' + zt.name + '은 ' + zt.unlockStage + '단계에 해금돼요'); return false; }
@@ -764,8 +993,10 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
             if (ok) ok.addEventListener('click', function (ev) {
               try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
               try { closeModal(); } catch (e1) {}
+              try { if (typeof m43CancelPreset === 'function') m43CancelPreset(true); } catch (eP1) {}
               var r = m63BuildKindAt(type, rect);
               if (r && r.zone) { toast63('✅ ' + zt.name + ' 완성!'); m63AfterSuccess(type, r.zone); }
+              else { try { m63AfterSuccess(type, null); } catch (eF) {} }
             });
             var no = body.querySelector('[data-m63faccancel]');
             if (no) no.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {} try { closeModal(); } catch (e1) {} });
@@ -783,26 +1014,109 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
       return false;
     }
 
-    /* ---------------- 6) GPT #515 P1 — 고장 알림 → 수리 단일 모달 + 철거 숨김 ---------------- */
-    function m63BrokenList(zoneId) {
-      var out = [];
+    /* ---------------- 5-b) M6.3.1 [P1-1] 중앙 복도 우선 루트 (신규 1F) ---------------- */
+    /* 신규 게임: 1F 에 복도가 없고 방도 아직 없다(또는 카운터만 시작) → [+ 방] 첫 탭은 중앙 복도 설치.
+       기존 자유 배치 세이브(방이 이미 깔린 세이브)는 이 루트를 강제하지 않는다(무변환 보존). */
+    function m63NeedsCorridorFirst() {
       try {
-        for (var i = 0; i < G.instances.length; i++) {
-          var it = G.instances[i]; if (!it || it.state !== 'broken') continue;
-          if (zoneId) { var z = zoneById(zoneId); if (z && (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2)) continue; }
-          out.push(it);
-        }
-      } catch (e) {}
-      return out;
+        if (typeof G === 'undefined' || !G || !G.tiles) return false;
+        if (floorNow() !== 0) return false;
+        if (m63FloorHasCorridor()) return false;
+        var roomN = m63RoomsOnFloor0();
+        var cs = !!(G.m62 && G.m62.counterStart && !G.m62.firstRoomDone);
+        if (roomN > 0 && !cs) return false;
+        var bp = M63_BLUEPRINTS[0] && M63_BLUEPRINTS[0][0];
+        if (!bp) return false;
+        /* 기존 구역·가구가 복도 청사진 자리를 막고 있으면 강제하지 않는다 */
+        for (var z = 0; z < G.zones.length; z++) if (m63ZoneOverlapsRect(G.zones[z], bp.rect)) return false;
+        if (!m63RectFreeForSlot(bp.rect)) return false;
+        return true;
+      } catch (e) { return false; }
     }
+    function m63CorridorFirstQuote() {
+      try {
+        var bp = M63_BLUEPRINTS[0] && M63_BLUEPRINTS[0][0];
+        if (!bp) return null;
+        var q = m63CorridorQuote(bp.rect);
+        if (!q || !q.ok) return null;
+        return { rect: bp.rect, q: q, label: bp.label || '중앙 복도' };
+      } catch (e) { return null; }
+    }
+    function m63OpenCorridorFirst() {
+      try {
+        var cf = m63CorridorFirstQuote();
+        if (!cf) { toast63('🚪 복도를 놓을 자리를 찾지 못했어요'); return false; }
+        stat.corridorFirstOpens = (stat.corridorFirstOpens || 0) + 1;
+        var q = cf.q;
+        var after = Math.round((G.cash - q.total) * 100) / 100;
+        var shortage = Math.max(0, q.total - G.cash);
+        var r = cf.rect;
+        var html = '<div class="m63-cf">' +
+          '<p class="m63-fc-lead">🛏️ 방은 복도에 <b>문으로 자동 연결</b>돼요. 먼저 <b>중앙 복도</b>를 깔면 방 1~4가 막힘 없이 붙어요!</p>' +
+          '<div class="m63-row"><span>1단계</span><b>🚪 중앙 복도 · 1F (' + r.x1 + ',' + r.y1 + ') 추천 자리 (' + (r.x2 - r.x1 + 1) + '×' + (r.y2 - r.y1 + 1) + ')</b></div>' +
+          '<div class="m63-row"><span>복도 비용</span><b>' + num63(q.floorCost) + '원 (바닥) + ' + num63(q.wallCost) + '원 (벽) + ' + num63(q.doorCost) + '원 (자동 문) = ' + num63(q.total) + '원</b></div>' +
+          '<div class="m63-row"><span>보유 → 후 잔액</span><b class="' + (shortage > 0 ? 'm63-short' : '') + '">' + num63(G.cash) + '원 → ' + num63(after) + '원' + (shortage > 0 ? (' · 부족 ' + num63(shortage) + '원') : '') + '</b></div>' +
+          '<p class="m63-fc-lead" style="margin-top:6px">💡 복도 다음에는 <b>[+ 방]</b> → 테마 선택으로 방 1~4를 이어서 지어요. 시작 자금 3,000원이면 복도 + 방 3실까지 바로 가능해요.</p>' +
+          '<div class="m63-acts"><button type="button" class="m63-ok" data-m63corfirstok="1"' + (shortage > 0 ? ' disabled' : '') + '>🚪 중앙 복도 짓기 (' + num63(q.total) + '원)</button>' +
+          '<button type="button" class="m63-no" data-m63corfirstcancel="1">취소</button></div></div>';
+        openModal('🚪 중앙 복도 먼저 — 방이 문으로 자동 연결돼요', html, function (body) {
+          try {
+            var ok = body.querySelector('[data-m63corfirstok]');
+            if (ok) ok.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              try { closeModal(); } catch (e1) {}
+              var res = m63BuildKindAt('corridor', cf.rect);
+              if (res && res.zone) {
+                stat.corridorFirsts = (stat.corridorFirsts || 0) + 1;
+                toast63('✅ 중앙 복도 완성! 이제 [+ 방]으로 방을 붙여요 (' + num63(q.total) + '원)');
+                m63AfterSuccess('corridor', res.zone);
+              }
+            });
+            var no = body.querySelector('[data-m63corfirstcancel]');
+            if (no) no.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {} try { closeModal(); } catch (e1) {} });
+          } catch (eB) {}
+        });
+        return true;
+      } catch (e) { return false; }
+    }
+    /* m62 [+ 방] 클릭 가로채기 진입점: true 를 돌려주면 m62 기본(테마 모달)을 열지 않는다 */
+    function m63OnRoomButton() {
+      try {
+        if (!isSimple()) return false;
+        if (m63NeedsCorridorFirst()) return m63OpenCorridorFirst();
+        return false;
+      } catch (e) { return false; }
+    }
+    /* 리뷰 팝업 차단: 점검 패널·모달이 열려 있으면 리뷰 카드를 띄우지 않음 */
+    function m63ReviewCardBlocked() {
+      try {
+        var ip = document.getElementById('inspectPanel');
+        if (ip && ip.classList && ip.classList.contains('show')) return true;
+        if (modalOpen()) return true;
+      } catch (e) {}
+      return false;
+    }
+    function m63HideReviewCard() {
+      try {
+        var el = document.getElementById('m62ReviewCard');
+        if (!el) return;
+        if (m63ReviewCardBlocked()) { el.hidden = true; if (el.classList) el.classList.remove('show'); }
+      } catch (e) {}
+    }
+
+    /* ---------------- 6) GPT #515 P1 — 고장 알림 → 수리 단일 모달 + 철거 숨김 ---------------- */
+    /* M6.3.1 [P2] — 고장 목록은 전 층 기준(2F·3F 에서도 1F 고장 알림 → 수리 모달 접근) */
+    function m63BrokenList(zoneId) { return m63BrokenAll(zoneId); }
     function m63RepairInfo(zoneId) {
-      var broken = m63BrokenList(zoneId);
+      var broken = m63BrokenAll(zoneId);
       var repairN = staffN('repair');
       var cost = hireC('repair') || 180;
       var pay = repairN < 1 ? cost : 0;
       var first = broken[0] || null;
-      var zid = zoneId || (first ? ((zoneAt(first.x, first.y) || {}).id || null) : null);
-      return { broken: broken.length, zoneId: zid, repairN: repairN, hireCost: cost, pay: pay, canAfford: G.cash >= pay, instUid: first ? first.uid : null };
+      var fz = first ? m63ZoneOfInst(first) : null;
+      var zid = zoneId || (fz ? fz.id : null);
+      var fls = (typeof first.floorId === 'number') ? (first.floorId | 0) : 0;
+      return { broken: broken.length, zoneId: zid, repairN: repairN, hireCost: cost, pay: pay, canAfford: G.cash >= pay, instUid: first ? first.uid : null, floors: fls };
     }
     function m63OpenRepairModal(zoneId) {
       try {
@@ -810,10 +1124,12 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         if (!inf.broken) { toast63('🔧 고장 난 가구가 없어요'); return false; }
         stat.repairModals++;
         var z = inf.zoneId ? zoneById(inf.zoneId) : null;
+        var zFloor = (z && typeof z.floorId === 'number') ? (z.floorId | 0) : 0;
+        var zLabel = z ? (esc63(z.name) + (zFloor !== floorNow() ? (' · ' + (zFloor + 1) + 'F') : '')) : '';
         var after = Math.round((G.cash - inf.pay) * 100) / 100;
         var html = '<div class="m63-rep">' +
-          '<p class="m63-fc-lead">🔧 고장 난 가구 <b>' + inf.broken + '개</b>' + (z ? (' · ' + esc63(z.name)) : '') + ' — 수리 방법을 골라 주세요.</p>' +
-          '<div class="m63-row"><span>대상</span><b>' + (z ? ('🛏️ ' + esc63(z.name)) : '🔧 고장 가구 ' + inf.broken + '개') + '</b></div>' +
+          '<p class="m63-fc-lead">🔧 고장 난 가구 <b>' + inf.broken + '개</b>' + (z ? (' · ' + zLabel) : '') + ' — 수리 방법을 골라 주세요.</p>' +
+          '<div class="m63-row"><span>대상</span><b>' + (z ? ('🛏️ ' + zLabel) : ('🔧 고장 가구 ' + inf.broken + '개 (전 층)')) + '</b></div>' +
           '<div class="m63-row"><span>수리공 고용</span><b>' + (inf.repairN < 1 ? (num63(inf.hireCost) + '원 · 보유 ' + num63(G.cash) + '원 → ' + num63(after) + '원' + (inf.canAfford ? '' : ' · 부족 ' + num63(-after) + '원')) : '이미 근무 중 (' + inf.repairN + '명)') + '</b></div>' +
           '<div class="m63-row"><span>원터치 수리</span><b class="m63-ok-txt">' + (inf.repairN < 1 ? ('수리공 고용 시 ' + num63(inf.hireCost) + '원') : '무료 — 바로 고쳐요') + '</b></div>' +
           '<div class="m63-acts">' +
@@ -825,8 +1141,8 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
             var hb = body.querySelector('[data-m63rep="hire"]');
             if (hb) hb.addEventListener('click', function (ev) {
               try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
-              var r = null; try { r = (window.__HA_M601__ && __HA_M601__.callRepair) ? __HA_M601__.callRepair(inf.zoneId || '') : null; } catch (e1) { r = null; }
-              if (!r || r.ok === false) { if (r && r.reason === 'cash') { /* toast shown */ } }
+              var r = m63HireThenRepair(inf.zoneId);
+              if (!r || !r.ok) { if (r && r.reason === 'cash') { /* toast shown */ } return; }
               stat.repairDone++;
               try { closeModal(); } catch (e2) {}
               m63AfterSuccess('repair', null);
@@ -844,21 +1160,41 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         return true;
       } catch (e) { return false; }
     }
+    function m63RepairAllNow(zoneId, label) {
+      var list = m63BrokenAll(zoneId);
+      for (var i = 0; i < list.length; i++) { list[i].state = 'ready'; list[i].broken = false; }
+      try { refreshZones(); } catch (eR) {}
+      try { if (window.__HA_M61__ && __HA_M61__.refreshAll) __HA_M61__.refreshAll(); } catch (eR2) {}
+      try { updateInspector(); } catch (eI) {}
+      try { updateHud(); } catch (eH) {}
+      try { saveState(true); } catch (eS) {}
+      stat.repairDone++;
+      toast63((label || '⚡ 원터치 수리 완료') + ' — ' + list.length + '개 고장 가구를 바로 고쳤어요');
+      return list.length;
+    }
     function m63InstantRepair(zoneId) {
       try {
         var inf = m63RepairInfo(zoneId);
         if (!inf.broken) return { ok: false, reason: 'none' };
         if (inf.repairN < 1 && G.cash < inf.hireCost) { toast63('💰 코인이 부족해요 — 수리공 고용 ' + num63(inf.hireCost) + '원'); return { ok: false, reason: 'cash' }; }
-        if (inf.repairN < 1) { var hired = hireStaff('repair'); if (!hired) return { ok: false, reason: 'hire' }; }
-        var list = m63BrokenList(zoneId);
-        for (var i = 0; i < list.length; i++) { list[i].state = 'ready'; list[i].broken = false; }
-        try { refreshZones(); } catch (eR) {}
-        try { updateInspector(); } catch (eI) {}
-        try { updateHud(); } catch (eH) {}
-        save63();
-        stat.repairDone++;
-        toast63('⚡ 원터치 수리 완료 — ' + list.length + '개 고장 가구를 바로 고쳤어요');
-        return { ok: true, repaired: list.length, hired: inf.repairN < 1, cost: inf.pay };
+        if (inf.repairN < 1) { var hired = hireStaff('repair'); if (!hired) return { ok: false, reason: 'hire' }; try { bumpTopology(); } catch (eB) {} }
+        var n = m63RepairAllNow(zoneId, '⚡ 원터치 수리 완료');
+        return { ok: true, repaired: n, hired: inf.repairN < 1, cost: inf.pay };
+      } catch (e) { return { ok: false }; }
+    }
+    /* 수리공 고용 버튼: 고용(180원) → 전 층 고장 가구 즉시 수리 (2F·3F 에서 1F 고장도 해결) */
+    function m63HireThenRepair(zoneId) {
+      try {
+        var inf = m63RepairInfo(zoneId);
+        if (!inf.broken) return { ok: false, reason: 'none' };
+        if (inf.repairN < 1) {
+          if (G.cash < inf.hireCost) { toast63('💰 코인이 부족해요 — 수리공 고용 ' + num63(inf.hireCost) + '원'); return { ok: false, reason: 'cash' }; }
+          var hired = null; try { hired = hireStaff('repair'); } catch (eH) { hired = null; }
+          if (!hired) return { ok: false, reason: 'hire' };
+          try { bumpTopology(); } catch (eB2) {}
+        }
+        var n = m63RepairAllNow(zoneId, '🔧 수리공 고용 완료 — 고장 가구 수리');
+        return { ok: true, hired: inf.repairN < 1, cost: inf.pay, repaired: n, queued: 0 };
       } catch (e) { return { ok: false }; }
     }
 
@@ -891,12 +1227,14 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
           out.push({ code: 'zone', text: '⚠ 「' + z.name + '」 미완성' + (why ? (' — ' + why) : ''), btn: btn, act: act, zoneId: z.id });
         }
         if (inv.length > 3) out.push({ code: 'zone_more', text: '⚠ 미완성 구역 외 ' + (inv.length - 3) + '개', btn: '', act: '' });
-        /* 2) 고장 */
-        var broken = 0;
-        for (var b = 0; b < G.instances.length; b++) if (G.instances[b] && G.instances[b].state === 'broken') broken++;
+        /* 2) 고장 — M6.3.1: 전 층 기준(2F·3F 에서도 1F 고장 표시·수리 모달 접근) */
+        var brokenAll = m63BrokenAll(null);
+        var broken = brokenAll.length;
         if (broken > 0) {
           var repN = staffN('repair');
-          out.push({ code: 'broken', text: '🔧 고장 ' + broken + '개' + (repN < 1 ? (' · 수리공 없음 (' + num63(hireC('repair') || 180) + '원)') : ' · 수리공 ' + repN + '명'), btn: repN < 1 ? '🔧 수리공 고용' : '🔧 수리', act: 'repair' });
+          var otherF = 0;
+          for (var bf = 0; bf < brokenAll.length; bf++) if (((brokenAll[bf].floorId | 0) || 0) !== floorNow()) otherF++;
+          out.push({ code: 'broken', text: '🔧 고장 ' + broken + '개' + (otherF > 0 ? (' (다른 층 ' + otherF + '개 포함)') : '') + (repN < 1 ? (' · 수리공 없음 (' + num63(hireC('repair') || 180) + '원)') : ' · 수리공 ' + repN + '명'), btn: repN < 1 ? '🔧 수리공 고용' : '🔧 수리', act: 'repair' });
         }
         /* 3) 청소 대기 */
         var dirty = 0, dirtyUid = null;
@@ -948,13 +1286,31 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         if (M63.lastBlock && (G.gameTime || 0) - M63.lastBlock.at < 90) {
           out.push({ code: 'block_event', text: '🚧 손님이 「문이 막혔어요」로 체크인 실패 (' + M63.lastBlock.floor + 'F ' + M63.lastBlock.x + ',' + M63.lastBlock.y + ' 부근)', btn: '🚪 문 자동', act: 'autodoor' });
         }
-        /* 7) 체크인 정지 — 유효 객실은 있는데 지금 들어갈 수 있는 침대 0 */
+        /* 7) 체크인 정지 — M6.3.1 [P2]: ‘모든 침대 사용 중(만실)’은 정상 대기이므로 장애로 표기하지 않는다.
+           빈 유효 객실이 있는데도 배정이 실패하는 경우(청결 70 미만 · 유효 객실 0)만 장애로 진단. */
         if (rooms > 0) {
           var freeN = 0; try { freeN = (typeof freeRooms === 'function') ? freeRooms().length : 0; } catch (eF2) {}
-          var brokenRoom = false;
           if (freeN === 0 && broken === 0 && dirty === 0) {
-            for (var z4 = 0; z4 < zs.length; z4++) if (zs[z4].type === 'room' && zs[z4].status === 'valid' && zs[z4].clean < 70) { brokenRoom = true; }
-            out.push({ code: 'checkin_stall', text: '⛔ 체크인 정지 — 들어갈 수 있는 객실 0' + (brokenRoom ? ' (청결 70 미만)' : ' (모든 침대 사용 중)'), btn: brokenRoom ? '🧹 청소 부르기' : '🔧 점검', act: brokenRoom ? 'clean' : 'autodoor' });
+            var validRooms = 0, cleanBlocked = 0, freeBedBlocked = 0, occBeds = 0;
+            for (var z4 = 0; z4 < zs.length; z4++) {
+              var zr4 = zs[z4]; if (!zr4 || zr4.type !== 'room' || zr4.status !== 'valid') continue;
+              validRooms++;
+              if ((zr4.clean || 0) < 70) { cleanBlocked++; continue; }
+              for (var b4 = 0; b4 < G.instances.length; b4++) {
+                var it4 = G.instances[b4]; if (!it4) continue;
+                if (it4.x < zr4.x1 || it4.x > zr4.x2 || it4.y < zr4.y1 || it4.y > zr4.y2) continue;
+                var dd4 = ITEM_BY_ID[it4.itemId]; if (!dd4 || (dd4.zoneTags || []).indexOf('bed') === -1) continue;
+                var cap4 = Math.max(1, dd4.capacity || 1);
+                if (it4.state === 'in_use' || (it4.reserved && it4.reserved.length >= cap4)) occBeds++;
+                else if (it4.state === 'ready') freeBedBlocked++;
+              }
+            }
+            if (validRooms === 0) {
+              out.push({ code: 'checkin_stall', text: '⛔ 체크인 정지 — 유효 객실 0', btn: '🔧 점검', act: 'autodoor' });
+            } else if (cleanBlocked > 0 || freeBedBlocked > 0) {
+              out.push({ code: 'checkin_stall', text: '⛔ 체크인 정지 — 들어갈 수 있는 객실 0 (청결 70 미만)', btn: '🧹 청소 부르기', act: 'clean' });
+            }
+            /* 그 외: 모든 침대 사용 중(만실) = 정상 대기 → 장애 아님(진단 0) */
           }
         }
         /* 8) 바 영업 0/1 — 전 층 바 기준(위층 바 포함) */
@@ -1204,7 +1560,7 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
       } catch (e) { return false; }
     }
     function m63OpenInspectPanel() {
-      try { inspectorOpen = true; inspectPanel.classList.add('show'); updateInspector(); return true; } catch (e) { return false; }
+      try { inspectorOpen = true; inspectPanel.classList.add('show'); M63.inspectOpenedAt = Date.now(); updateInspector(); m63HideReviewCard(); return true; } catch (e) { return false; }
     }
 
     /* ---------------- 9) 이벤트 위임 (클릭) ---------------- */
@@ -1273,6 +1629,14 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         }
         /* 별점 알약 탭 → 평점 가이드 */
         if (t.closest('#starPill')) { m63OpenRatingGuide(); return; }
+        /* M6.3.1 [P2] — 고장 목표 칩을 탭하면 (어느 층에서든) 수리 단일 모달 */
+        var gcTap = t.closest('#m62GoalChip');
+        if (gcTap && isSimple() && /고장/.test(gcTap.textContent || '')) {
+          ev.preventDefault(); ev.stopPropagation();
+          var infG = m63RepairInfo(null);
+          if (infG && infG.broken) m63OpenRepairModal(infG.zoneId);
+          return;
+        }
         /* [Muse #518 P2] 직원 고용 행 전체(설명 영역) 탭 가능 — 고용 버튼으로 위임 */
         var sqrow = t.closest('.m40-sq-row');
         if (sqrow && !t.closest('[data-m40hire]')) {
@@ -1319,9 +1683,34 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
       updateHud = function () {
         var r = __m63PrevUpdateHud.apply(this, arguments);
         try { if (isSimple()) m63SyncDock(); } catch (e1) {}
+        try { m63EnhanceTopAlerts(); } catch (e2) {}
         return r;
       };
     } catch (eUH) {}
+    /* M6.3.1 [P2] — 다른 층(예: 2F에서 본 1F)의 고장도 상단 알림 배지로 보여주고 탭하면 수리 모달(층 무관) */
+    function m63EnhanceTopAlerts() {
+      try {
+        if (!isSimple()) return;
+        var strip = document.getElementById('alertStrip'); if (!strip) return;
+        var curBroken = 0;
+        for (var i = 0; i < G.instances.length; i++) if (G.instances[i] && G.instances[i].state === 'broken') curBroken++;
+        var all = m63BrokenAll(null);
+        var other = all.length - curBroken;
+        var exist = strip.querySelector('.m63-otherfloor-broken');
+        if (other > 0 && !exist) {
+          var sp = document.createElement('span');
+          sp.className = 'alert-badge warn m63-otherfloor-broken';
+          sp.setAttribute('role', 'button'); sp.setAttribute('tabindex', '0');
+          sp.textContent = '🔧 다른 층 고장 ' + other + '개 · 수리';
+          strip.appendChild(sp);
+        } else if (other <= 0 && exist) {
+          if (exist.parentNode) exist.parentNode.removeChild(exist);
+        } else if (other > 0 && exist) {
+          var tx = '🔧 다른 층 고장 ' + other + '개 · 수리';
+          if (exist.textContent !== tx) exist.textContent = tx;
+        }
+      } catch (e) {}
+    }
     /* 10-5) zone inspector — 바 영업/객실 상태 한 줄 추가 */
     try {
       var H63 = window.__HA_M34_H__;
@@ -1399,8 +1788,44 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         if (G.cash < 0) { stat.negTicks++; m63MaybeRescue(); }
         else { stat.negSince = 0; }
         m63BrokenGuard();
+        try { m63SyncGymUnlock(); } catch (eG) {}
+        try { m63RatingMilestone(); } catch (eRm) {}
       } catch (e) {}
     }
+    /* M6.3.1 [P2] — 평점 3.5★ 이상 경로 체감 강화: 3.0 / 3.5 / 4.0 / 4.5★ 돌파 순간을 토스트로 알려 주고,
+       3.5★ 미만이 오래 정체하면 가장 약한 항목 + 한 줄 해법을 가끔(45게임초 쿨다운) 보여준다. */
+    function m63RatingMilestone() {
+      try {
+        if (!G || window.__HA_HEADLESS__) return;
+        var st = Math.round(repStars() * 100) / 100;
+        var marks = [3.0, 3.5, 4.0, 4.5];
+        if (M63._repLastStar === undefined) M63._repLastStar = st;
+        if (st > (M63._repLastStar || 0) + 1e-9) {
+          for (var i = marks.length - 1; i >= 0; i--) {
+            var mk = marks[i];
+            if (st >= mk && (M63._repLastStar || 0) < mk) {
+              var inf0 = m63RatingInfo();
+              toast63('⭐ 평점 ' + mk.toFixed(1) + '★ 돌파! ' + (mk < 4.5 ? ('4.5★까지 가중 ' + num63(Math.max(0, 87.5 - inf0.weighted)) + '점') : '최고 등급 경로 완주'));
+              break;
+            }
+          }
+        }
+        M63._repLastStar = st;
+        if (st < 3.5 && (G.stats && G.stats.reviewsTotal || 0) >= 3) {
+          var now = G.gameTime || 0;
+          if (!M63._repTipAt || now - M63._repTipAt > 45) {
+            if (!M63._repTipAt) M63._repTipAt = now;
+            else {
+              M63._repTipAt = now;
+              var inf = m63RatingInfo();
+              var wk = ''; for (var k = 0; k < inf.factors.length; k++) if (inf.factors[k].name === inf.weakest) wk = inf.factors[k];
+              if (wk) toast63('⭐ ' + st.toFixed(1) + '★ 정체 — 약점 ' + wk.name + ' ' + wk.v + '점 · ' + (wk.tip || '').split(' — ')[0]);
+            }
+          }
+        }
+      } catch (e) {}
+    }
+    function mjGap(mk) { return Math.round((mk - 1) / 4 * 100 * 10) / 10; }
     /* M6.3 [Muse #518 P1] 고장 가구 방치 → 체크인 영구 정지(소프트락) 방지 안전망.
        · 수리공이 없으면 8초 후 1회 안내 토스트, 25초 이상 방치 & 코인 충분하면 수리공을 자동 긴급 고용한다. */
     function m63BrokenGuard() {
@@ -1530,16 +1955,24 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         if (!t) return;
         var applied = parseFloat(t.getAttribute('data-m63mt')) || 0;
         var shown = !t.hidden && t.classList.contains('show') && getComputedStyle(t).display !== 'none';
+        /* M6.3.1 [동명님 #13443] — 상단 검은 토스트가 좌상단 HUD(✨ 단골·사진첩·만족도 · 🎯 목표 칩)를 덮지 않도록
+           겹치면 HUD 바로 아래로 내린다. HUD 자체는 절대 움직이지 않음(흔들림 0px). */
+        var hud = document.getElementById('m62Hud');
         var c = document.getElementById('m62GoalChip');
         var chipShown = c && getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().height > 1;
-        if (shown && isSimple() && chipShown) {
+        var hudShown = hud && getComputedStyle(hud).display !== 'none' && hud.getBoundingClientRect().height > 1;
+        if (shown && isSimple() && (chipShown || hudShown)) {
           var tr = t.getBoundingClientRect();
-          var cr = c.getBoundingClientRect();
+          var cr = c ? c.getBoundingClientRect() : null;
+          var hr = hud ? hud.getBoundingClientRect() : null;
+          var blockBottom = -1e9, bLeft = 1e9, bRight = -1e9, bTop = 1e9;
+          if (chipShown) { blockBottom = Math.max(blockBottom, cr.bottom); bLeft = Math.min(bLeft, cr.left); bRight = Math.max(bRight, cr.right); bTop = Math.min(bTop, cr.top); }
+          if (hudShown) { blockBottom = Math.max(blockBottom, hr.bottom); bLeft = Math.min(bLeft, hr.left); bRight = Math.max(bRight, hr.right); bTop = Math.min(bTop, hr.top); }
           var natTop = tr.top - applied;
-          var ovW = Math.min(tr.right, cr.right) - Math.max(tr.left, cr.left);
-          var ovH = Math.min(natTop + tr.height, cr.bottom) - Math.max(natTop, cr.top);
+          var ovW = Math.min(tr.right, bRight) - Math.max(tr.left, bLeft);
+          var ovH = Math.min(natTop + tr.height, blockBottom) - Math.max(natTop, bTop);
           if (tr.height > 1 && ovW > 0.5 && ovH > 0.5) {
-            var shift = Math.max(0, Math.ceil(cr.bottom + 6 - natTop));
+            var shift = Math.max(0, Math.ceil(blockBottom + 6 - natTop));
             if (shift > 0 && Math.abs(shift - applied) > 0.5) { t.style.marginTop = shift + 'px'; t.setAttribute('data-m63mt', String(shift)); }
             return;
           }
@@ -1583,6 +2016,9 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
         try {
           if (!isSimple()) return;
           m63SyncDock();
+          try { m63HideReviewCard(); } catch (eRc) {}
+          try { m63SyncGymUnlock(); } catch (eGu) {}
+          try { var gcEl = document.getElementById('m62GoalChip'); if (gcEl) { if (/고장/.test(gcEl.textContent || '')) gcEl.setAttribute('data-m63goalrepair', '1'); else gcEl.removeAttribute('data-m63goalrepair'); } } catch (eGc) {}
           /* 간단 모드: 철거 버튼만 있는 컨텍스트 바는 숨김 */
           var cb = document.getElementById('m34CtxBar');
           if (cb && !cb.hidden) {
@@ -1638,6 +2074,17 @@ body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
       openRepairModal: m63OpenRepairModal,
       repairInfo: m63RepairInfo,
       instantRepair: m63InstantRepair,
+      hireThenRepair: m63HireThenRepair,
+      brokenAll: function (zoneId) { return m63BrokenAll(zoneId || null).map(function (it) { return { uid: it.uid, itemId: it.itemId, x: it.x, y: it.y, floorId: (it.floorId | 0) || 0, state: it.state }; }); },
+      needsCorridorFirst: m63NeedsCorridorFirst,
+      corridorFirstQuote: function () { var cf = m63CorridorFirstQuote(); return cf ? JSON.parse(JSON.stringify({ rect: cf.rect, total: cf.q.total, floorCost: cf.q.floorCost, wallCost: cf.q.wallCost, doorCost: cf.q.doorCost, label: cf.label })) : null; },
+      openCorridorFirst: m63OpenCorridorFirst,
+      onRoomButton: m63OnRoomButton,
+      reviewCardBlocked: m63ReviewCardBlocked,
+      hideReviewCard: m63HideReviewCard,
+      syncGymUnlock: m63SyncGymUnlock,
+      gymOpen: m63GymOpen,
+      corridorExtList: function () { return JSON.parse(JSON.stringify(m63CorridorExtList())); },
       diagnose: m63Diagnose,
       recover: m63Recover,
       rescueState: m63RescueState,

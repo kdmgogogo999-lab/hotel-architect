@@ -1271,7 +1271,9 @@
         for (var yy2 = cy; yy2 <= cy + 1 && ok; yy2++) for (var xx2 = cx - 2; xx2 <= cx + 2; xx2++) { if (!free(xx2, yy2)) { ok = false; break; } }
         if (!ok) continue;
         if (needCore && !free(cx, cy + 3)) continue;
-        var sc = Math.abs(cx - (cols - 1) / 2) + Math.abs(cy - (rows - 1) / 2) * 1.1 + (cy > rows / 2 ? 1.5 : 0);
+        /* M6.3.1 — 부지 확장(36×22) 뒤에도 2~5F 고정 청사진(랜딩 복도 x10..14,y7..8 · 문 (12,9) · 코어 (12,10))과 좌표가 맞도록
+           중앙 정렬 대신 청사진 기준점 (cx=12, cy=7)을 고정 앵커로 쓴다 (기존 26×16 에서도 같은 자리였음). */
+        var sc = Math.abs(cx - 12) + Math.abs(cy - 7) * 1.1 + (cy > rows / 2 ? 1.5 : 0);
         if (!best || sc < best.sc) best = { cx: cx, cy: cy, sc: sc };
       }
     }
@@ -1539,6 +1541,7 @@
         '<div class="m61-fm-ava">' + (m61Win && window.__HA_M49__ && window.__HA_M49__.portraitSvg ? (function(){ try { return window.__HA_M49__.portraitSvg('welcome'); } catch(e){ return '🏗️'; } })() : '🏗️') + '</div>' +
         '<div class="m61-fm-say">여기는 아직 공사 중이에요. <b>' + m61Num(cost) + '원</b> 모으면 문을 열 수 있어요!</div>' +
         '<div class="m61-fm-cost">' + (f + 1) + '층 여는 비용 <b>' + m61Num(cost) + '원</b> · 보유 ' + m61Num(G.cash) + '원</div>' +
+        (f === 2 ? '<div class="m61-fm-need" data-m631-gymnote="1">🏋️ 3층을 열면 헬스장도 함께 해금돼요 — 3F 청사진(헬스장 + 방 2)을 바로 지을 수 있어요.</div>' : '') +
         '<div class="m61-fm-acts"><button type="button" class="m61-fm-ok" data-m61confirm="' + f + '">🔓 문 열기 (' + m61Num(cost) + '원)</button>' +
         '<button type="button" class="m61-fm-no" data-m61cancel="1">취소</button></div></div>';
     } else {
@@ -1570,6 +1573,7 @@
     var el = m61EnsureFloorModal(); if (!el) return null;
     M61.modalMode = 'celebrate';
     var extra = (f === 4) ? '<div class="m61-fm-5f">🏆 5층 달성! 꼭대기 층까지 올라온 몽글 호텔 — 계속 플레이할 수 있어요!</div>' : '';
+    if (f === 2) extra += '<div class="m61-fm-need" data-m631-gymnote="1">🏋️ 3층 해금과 함께 헬스장도 열렸어요 — 3F 청사진(헬스장 + 방 2)을 지어 보세요.</div>';
     var html = '<div class="m61-fm-card celebrate" data-celebrate="' + f + '">' +
       '<div class="m61-fm-ribbon">🎉 ' + (f + 1) + '층 해금!</div>' +
       '<div class="m61-fm-ava">🎊</div>' +
@@ -1975,7 +1979,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.3.0',
+        build: 'M6.3.1',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },

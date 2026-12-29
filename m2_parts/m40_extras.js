@@ -233,7 +233,7 @@
   function m40EasyUpgrade() {
     if (!G) return null;
     const cand = m40UpgradeState();
-    if (!cand || cand.none) { showToast('⬆ 업그레이드할 침대가 없어요 — 먼저 ＋ 방 붙이기!'); return null; }
+    if (!cand || cand.none) { showToast('⬆ 업그레이드할 침대가 없어요 — 먼저 [+ 방]!'); return null; }
     if (cand.locked) { showToast('🔒 ' + cand.info.next.name + '은(는) ' + cand.info.next.unlockStage + '단계에 해금돼요'); return null; }
     if (G.cash < cand.priceDiff) { showToast('코인이 부족해요 (객실 업그레이드 차액 ' + cand.priceDiff.toLocaleString() + '원)'); return null; }
     const inst = cand.inst;

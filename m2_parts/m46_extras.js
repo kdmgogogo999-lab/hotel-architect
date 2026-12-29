@@ -331,7 +331,7 @@
   var m46Replay = null;
   var M46_REPLAY = [
     { n: 1, text: '1/5 · 첫 손님을 프런트 직원이 반갑게 맞이해요 😊' },
-    { n: 2, text: '2/5 · [방 붙이기]로 객실 3×3을 한 번에 지어요 🛏️' },
+    { n: 2, text: '2/5 · [+ 방]으로 객실을 한 번에 지어요 🛏️' },
     { n: 3, text: '3/5 · [복도 확장]으로 복도를 5칸 늘려요 🚪' },
     { n: 4, text: '4/5 · [새 시설] → [레스토랑]으로 식당을 완성해요 🍽️' },
     { n: 5, text: '5/5 · [객실 업그레이드]로 침대를 올리면 1층 완성! 🎉' }
@@ -449,7 +449,7 @@
       if (m43Preset && m43Preset.preset && m43Preset.preset.zone === 'room') {
         return '여기! [✅ 확정]를 누르면 객실 3×3 완성! 다른 빈 칸을 탭하면 자리를 옮겨요.';
       }
-      return '2/5 · [＋ 방 붙이기]를 누르면 객실 3×3이 한 번에 지어져요.';
+      return '2/5 · [+ 방]을 누르면 객실 3×3이 한 번에 지어져요.';
     }
     if (k === 'corridor') return '3/5 · [＋ 복도 확장]으로 복도를 5칸 늘려요.';
     if (k === 'restaurant') {
@@ -1380,7 +1380,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M6.3.0',
+      build: 'M6.3.1',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1486,6 +1486,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M6.3.0';
+      window.__HA_M46__.copyVersion = 'M6.3.1';
     }
   } catch (eEx47) {}

@@ -169,7 +169,11 @@ def scenario_s2_package(b, URL, report):
       const b = document.querySelector('#m40Easy [data-m40="room"]');
       if (!b) return { err: 'no room btn' };
       b.click();
-      return { modal: document.getElementById('modalBg').classList.contains('show'), title: document.getElementById('modalTitle').textContent,
+      /* M6.3.1 복도우선 루트 적응: 신규 1F 첫 [+ 방] 은 중앙 복도(1,515원) 설치 모달 → 확정 후 다시 [+ 방] → 테마 모달 */
+      const cf = document.querySelector('[data-m63corfirstok]');
+      const cfTitle = document.getElementById('modalTitle').textContent;
+      if (cf) { cf.click(); document.querySelector('#m40Easy [data-m40="room"]').click(); }
+      return { corridorFirstTitle: cfTitle, hadCorridorFirst: !!cf, modal: document.getElementById('modalBg').classList.contains('show'), title: document.getElementById('modalTitle').textContent,
         cards: Array.from(document.querySelectorAll('[data-m62pkg]')).map(e => e.getAttribute('data-m62pkg')),
         cardText: Array.from(document.querySelectorAll('[data-m62pkg]')).map(e => e.textContent.replace(/\\s+/g, ' ').trim()),
         presetActive: !!(window.__HA_M46__ && __HA_M46__.presetState && __HA_M46__.presetState()) };
@@ -194,7 +198,7 @@ def scenario_s2_package(b, URL, report):
     print('[S2 build]', json.dumps(r2, ensure_ascii=False)[:500])
     assert_true(r2['modal'] is False, ('S2: 선택 후 모달 닫힘', r2))
     assert_true(r2['zone'] is not None and r2['zone']['status'] == 'valid' and r2['zone']['clean'] >= 70, ('S2: 2탭 만에 객실 영업 가능(유효·청결)', r2['zone']))
-    assert_true(r2['cash'] == 2600, ('S2: 포근 내추럴 400원 결제', r2['cash']))
+    assert_true(r2['cash'] == 1085, ('S2: 중앙 복도 1,515원 + 포근 내추럴 400원 결제 (3,000 → 1,085)', r2['cash']))
     assert_true(len([x for x in r2['insts'] if x.endswith(':ready')]) == 7 and 'bed_001:ready' in r2['insts'], ('S2: 바닥·벽·문·필수 가구 일괄 완성(ready)', r2['insts']))
     assert_true(r2['pkgOf'] and r2['pkgOf']['key'] == 'natural' and r2['rate'] == 150, ('S2: 테마 기록·객실료 150', r2['pkgOf'], r2['rate']))
     assert_true(r2['firstRoomDone'] is True and r2['tutDone'] is True, ('S2: 첫 방 완성 인식', r2))
@@ -622,6 +626,8 @@ def scenario_s6_counter_start(b, URL, report):
     r2 = pg.evaluate("""() => {
       const G = __HA.G, t0 = G.gameTime, cash0 = G.cash;
       const b = document.querySelector('#m40Easy [data-m40="room"]'); b && b.click();
+      /* M6.3.1 복도우선 루트 적응: 첫 [+ 방] → 중앙 복도(1,515원) 확정 → 다시 [+ 방] → 테마 카드 */
+      const cf = document.querySelector('[data-m63corfirstok]'); if (cf) { cf.click(); document.querySelector('#m40Easy [data-m40="room"]').click(); }
       const cards = document.querySelectorAll('[data-m62pkg]').length;
       document.querySelector('[data-m62pkg="natural"]').click();
       const s = __HA_M62__.state(), z = G.zones.find(x => x.type === 'room');
@@ -631,7 +637,7 @@ def scenario_s6_counter_start(b, URL, report):
     }""")
     print('[S6 first room]', json.dumps(r2, ensure_ascii=False)[:500])
     assert_true(r2['cards'] == 3 and r2['zone'] and r2['zone']['status'] == 'valid', ('S6: 첫 방 패키지 개설', r2))
-    assert_true(r2['firstRoomDone'] is True and abs(r2['cashDelta'] - 400) < 0.01, ('S6: 첫 방 완성·400원 결제', r2))
+    assert_true(r2['firstRoomDone'] is True and abs(r2['cashDelta'] - 1915) < 0.01, ('S6: 중앙 복도 1,515원 + 첫 방 400원 결제', r2))
     assert_true(60 <= r2['restLen'] <= 120, ('S6: 휴식 60~120초 범위', r2['restLen']))
     assert_true(r2['mission']['shown'] is False and r2['mission']['visible'] is False, ('S6: 첫 방 완성 직후 미션 미등장', r2['mission']))
     assert_true(r2['tutDone'] is True, ('S6: 첫 방 완성 시 튜토리얼 완료', r2))

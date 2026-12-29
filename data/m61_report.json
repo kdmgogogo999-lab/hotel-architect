@@ -45,8 +45,8 @@
    "zonesEqual": true,
    "instEqual": true,
    "tilesEqual": true,
-   "tilesW": 26,
-   "tilesH": 16,
+   "tilesW": 36,
+   "tilesH": 22,
    "saved": true
   },
   "reload": {
@@ -149,21 +149,21 @@
    {
     "kind": "clean",
     "fid": 1,
-    "zid": "z_69"
+    "zid": "z_70"
    },
    {
     "kind": "clean",
     "fid": 3,
-    "zid": "z_73"
+    "zid": "z_74"
    }
   ],
   "z1": {
-   "id": "z_69",
+   "id": "z_70",
    "fid": 1,
    "status": "valid"
   },
   "z3": {
-   "id": "z_73",
+   "id": "z_74",
    "fid": 3,
    "status": "valid"
   },
@@ -213,7 +213,7 @@
    }
   ],
   "build": {
-   "steps": 115,
+   "steps": 120,
    "builderFloors": [
     "0",
     "1",
@@ -310,7 +310,7 @@
    },
    "rate5": 168,
    "rev0": 0,
-   "rev1": 168,
+   "rev1": 0,
    "cleanStaffFloors": [
     "0",
     "1",
@@ -326,7 +326,7 @@
     "elevTrips": 13,
     "swapsUndone": 0,
     "autoCleanAll": 0,
-    "openingFrozen": 24,
+    "openingFrozen": 29,
     "undoCalls": 0,
     "crossPaths": 41,
     "premiumCharged": 0,
@@ -337,14 +337,14 @@
      "rate": 168,
      "bonus": 0.12,
      "extra": 18,
-     "at": 69.74999999999818
+     "at": 74.7999999999979
     },
-    "lastNewAt": 1798516543931,
+    "lastNewAt": 1798523552919,
     "railClicks": 5,
     "lastElevTrip": {
      "from": 3,
      "to": 4,
-     "at": 116.24999999999554
+     "at": 121.29999999999525
     }
    }
   },
@@ -419,21 +419,21 @@
     {
      "kind": "clean",
      "fid": 1,
-     "zid": "z_69"
+     "zid": "z_70"
     },
     {
      "kind": "clean",
      "fid": 3,
-     "zid": "z_73"
+     "zid": "z_74"
     }
    ],
    "z1": {
-    "id": "z_69",
+    "id": "z_70",
     "fid": 1,
     "status": "valid"
    },
    "z3": {
-    "id": "z_73",
+    "id": "z_74",
     "fid": 3,
     "status": "valid"
    },

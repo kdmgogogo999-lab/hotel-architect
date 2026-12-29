@@ -142,9 +142,9 @@ def run_static(report):
     notes = PROJ / 'M6_1_3_NOTES.md'
     qa = PROJ / 'tests' / 'm613_p1_sweep_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.3.0' in html and 'data-build-end="M6.3.0"' in html,
-        'diag_build': "build: 'M6.3.0'" in html and "copyVersion = 'M6.3.0'" in html,
-        'm613_part_in_html': 'window.__HA_M613__ = {' in html and "build: 'M6.3.0'" in m613,
+        'build_tag': 'BUILD=M6.3.1' in html and 'data-build-end="M6.3.1"' in html,
+        'diag_build': "build: 'M6.3.1'" in html and "copyVersion = 'M6.3.1'" in html,
+        'm613_part_in_html': 'window.__HA_M613__ = {' in html and "build: 'M6.3.1'" in m613,
         'm613_no_external': ('http://' not in m613) and ('https://' not in m613),
         'm51_allfloors': all(s in m51 for s in ['m51AnyRestaurantBuilt', '__HA_M61__.__M.floors', 'stockBuyDay', 'm51OnNewDay']),
         'm51_allfloors_body': ('floors = window.__HA_M61__.__M.floors' in m51.split('function m51AnyRestaurantBuilt')[1].split('var M51_STOCK_BUY_DAY_KEEP')[0]),
@@ -155,8 +155,8 @@ def run_static(report):
         'm613_no_legacy_full': 'm613Json' in m613 and 'normalizeStore' in m613,
         'notes_exists': notes.exists() and 'M6.1.3' in notes.read_text(encoding='utf-8'),
         'notes_baseline': notes.exists() and 'baseline' in notes.read_text(encoding='utf-8'),
-        'roadmap_m613': ('BUILD=M6.3.0' in roadmap or 'BUILD=M6.2.3' in roadmap) and 'M6.2.3' in roadmap,
-        'readme_m613': ('BUILD=M6.3.0' in readme or 'BUILD=M6.2.3' in readme) and 'M6.2.3' in readme and 'tests/m613_p1_sweep_qa.py' in readme,
+        'roadmap_m613': ('BUILD=M6.3.1' in roadmap or 'BUILD=M6.2.3' in roadmap) and 'M6.2.3' in roadmap,
+        'readme_m613': ('BUILD=M6.3.1' in readme or 'BUILD=M6.2.3' in readme) and 'M6.2.3' in readme and 'tests/m613_p1_sweep_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }

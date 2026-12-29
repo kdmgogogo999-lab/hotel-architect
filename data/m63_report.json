@@ -1,5 +1,5 @@
 {
- "build": "M6.3.0",
+ "build": "M6.3.1",
  "title": "M6.3 합친 C안(3버튼 도크+청사진 슬롯) · GPT #515 P1/P2 · 300일 안전망 · P0 벽 뚫기 수정",
  "S1_static": {
   "build_tag": true,
@@ -342,12 +342,12 @@
   "built": {
    "built": "valid",
    "bars": 1,
-   "servers": 1,
+   "servers": 0,
    "audit": {
     "barZones": 1,
     "validBar": 1,
     "served": 0,
-    "servers": 1,
+    "servers": 0,
     "chefs": 1,
     "restaurants": 1,
     "seats": 2,
@@ -361,24 +361,24 @@
    "diag": [
     {
      "code": "bar",
-     "text": "🍸 바 매출 0 — 서버 1명 (식당·바 겸용 부족)",
-     "btn": "🐰 콩이 추가 고용 (272원)",
+     "text": "🍸 바 매출 0 — 서버 0명 (식당·바 겸용 부족)",
+     "btn": "🐰 콩이 추가 고용 (170원)",
      "act": "hire:server"
     }
    ]
   },
   "fixed": {
-   "servers1": 2,
-   "barServed": 1,
+   "servers1": 1,
+   "barServed": 6,
    "audit": {
     "barZones": 1,
     "validBar": 1,
-    "served": 1,
-    "servers": 2,
+    "served": 6,
+    "servers": 1,
     "chefs": 1,
     "restaurants": 1,
     "seats": 2,
-    "seatFree": 1,
+    "seatFree": 2,
     "needServer": false,
     "status": "ok"
    }
@@ -390,10 +390,10 @@
   "minCash": 199820,
   "final": {
    "day": 301,
-   "cash": 810658,
-   "checkins": 3743,
-   "servedR": 1357,
-   "rev": 647323,
+   "cash": 809083,
+   "checkins": 3803,
+   "servedR": 1230,
+   "rev": 647198,
    "rep": 2.85,
    "autoRepair": 0,
    "zonesAll": [
@@ -409,18 +409,18 @@
     "restaurant:valid"
    ],
    "diag": [
-    "🧹 청소 대기 1개"
+    "⛔ 체크인 정지 — 들어갈 수 있는 객실 0 (청결 70 미만)"
    ]
   },
   "wb": 0,
-  "elapsed_s": 25.4
+  "elapsed_s": 30.4
  },
  "S10_wall": {
   "trace": {
-   "segments": 2516,
+   "segments": 3504,
    "segCross": 0,
    "pathNodesWall": 0,
-   "samples": 2516,
+   "samples": 3504,
    "curCross": 0,
    "guestCross": 0,
    "staffCross": 0,
@@ -558,9 +558,11 @@
    "instTotal": 66,
    "cash": 466485,
    "day": 1,
-   "slots": 1,
+   "slots": 3,
    "slotsList": [
-    "derived_room:room"
+    "derived_ext_20_7:corridor_ext",
+    "derived_next_14_10:room",
+    "derived_next_1_10:room"
    ],
    "ux": "simple",
    "same": true
@@ -571,5 +573,5 @@
   "repair_facility": "/workspace/hotel-architect-project/screenshots/m63_repair_modal_and_facility.png",
   "advanced_longrun": "/workspace/hotel-architect-project/screenshots/m63_advanced_menu_and_longrun.png"
  },
- "elapsed_s": 118.4
+ "elapsed_s": 120.5
 }

@@ -629,7 +629,7 @@
   }
   /* 다른 위젯과 겹치지 않게: ① 하단 위젯 위로 쌓기 → ② 안 되면 좌상단 → ③ 둘 다 막히면 숨김 */
   function m53GradeObstacles() {
-    var out = [], ids = ['toast', 'guidePill', 'm34CtxBar', 'hireHint', 'inspectPanel', 'm46Bubble', 'm43Bar', 'm52SetBar', 'alertStrip'];
+    var out = [], ids = ['toast', 'guidePill', 'm34CtxBar', 'hireHint', 'inspectPanel', 'm46Bubble', 'm43Bar', 'm52SetBar', 'alertStrip', 'm62Hud'];
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]); if (!el || el.hidden) continue;
       var cs = getComputedStyle(el);
@@ -1470,7 +1470,7 @@
    * 7) 공개 API (테스트 · 진단)
    * ================================================================ */
   window.__HA_M53__ = {
-    build: 'M6.3.0',
+    build: 'M6.3.1',
     coreTags: M53_CORE_TAGS.slice(),
     labels: JSON.parse(JSON.stringify(M53_LABEL)),
     toasts: JSON.parse(JSON.stringify(M53_TOAST)),

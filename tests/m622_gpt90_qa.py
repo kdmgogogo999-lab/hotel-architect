@@ -505,6 +505,9 @@ def scenario_s5_panel_autoclose(b, URL, report):
       const ip = document.getElementById('inspectPanel');
       out.panelBefore = { cls: ip.className, show: ip.classList.contains('show') };
       document.querySelector('#m40Easy [data-m40="room"]').click();
+      const _cf = document.querySelector('[data-m63corfirstok]');
+      if (_cf) { _cf.click(); }   /* M6.3.1 복도우선 루트 적응: 신규 1F 첫 [+ 방] 은 중앙 복도 설치 */
+      document.querySelector('#m40Easy [data-m40="room"]').click();
       document.querySelector('[data-m62pkg="natural"]').click();
       out.panelAfter = { cls: ip.className, show: ip.classList.contains('show'), disp: getComputedStyle(ip).display };
       out.stats0 = __HA_M62__.stats();

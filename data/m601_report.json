@@ -40,7 +40,7 @@
             "key": "staff:s_10",
             "text": "조리 완료!",
             "merged": 2,
-            "at": 5561
+            "at": 5596
           }
         },
         "isActiveChef": true,
@@ -150,8 +150,8 @@
           "state": {
             "visible": true,
             "big": true,
-            "shownAt": 6560.9000000003725,
-            "until": 9060.900000000373,
+            "shownAt": 6606.799999999814,
+            "until": 9106.799999999814,
             "season": 1,
             "seasonKey": "summer",
             "day": 8,
@@ -163,7 +163,7 @@
             "idx": 1,
             "day": 8,
             "big": true,
-            "at": 1798516633208,
+            "at": 1798523646725,
             "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
           },
           "rect": {
@@ -193,8 +193,8 @@
           "state": {
             "visible": true,
             "big": false,
-            "shownAt": 6562.4000000003725,
-            "until": 9062.400000000373,
+            "shownAt": 6608.5,
+            "until": 9108.5,
             "season": 2,
             "seasonKey": "autumn",
             "day": 16,
@@ -206,7 +206,7 @@
             "idx": 2,
             "day": 16,
             "big": false,
-            "at": 1798516633210,
+            "at": 1798523646727,
             "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요."
           },
           "rect": {
@@ -354,8 +354,8 @@
       "cashAfter": 2345.54,
       "dayAfter": 2,
       "repCash": 2345.54,
-      "repTxn": "ba8e4bfa-77d4-57ce:1:DAY_CLOSE",
-      "txn": "ba8e4bfa-77d4-57ce:1:DAY_CLOSE",
+      "repTxn": "8c565f9f-ac4c-1da0:1:DAY_CLOSE",
+      "txn": "8c565f9f-ac4c-1da0:1:DAY_CLOSE",
       "revBefore": 9,
       "revAfter": 10,
       "snapDay": 2,
@@ -365,17 +365,17 @@
         "day": 1,
         "cash": 2345.54,
         "reportCash": 2345.54,
-        "txn": "ba8e4bfa-77d4-57ce:1:DAY_CLOSE"
+        "txn": "8c565f9f-ac4c-1da0:1:DAY_CLOSE"
       },
       "legacyKey": null,
       "lastClose": {
-        "txn": "ba8e4bfa-77d4-57ce:1:DAY_CLOSE",
+        "txn": "8c565f9f-ac4c-1da0:1:DAY_CLOSE",
         "day": 1,
         "ok": true,
         "cash": 2345.54,
         "saveRev": 6,
         "journal": true,
-        "at": 1798516639767
+        "at": 1798523653647
       },
       "cashCent": true,
       "repCashCent": true
@@ -385,7 +385,7 @@
         "day": 2,
         "cash": 2345.54,
         "journalKeys": [
-          "ba8e4bfa-77d4-57ce:1:DAY_CLOSE"
+          "8c565f9f-ac4c-1da0:1:DAY_CLOSE"
         ],
         "hasTxn": true,
         "repCash": 2345.54
@@ -415,7 +415,7 @@
         "day": 2,
         "cash": 5000,
         "journalKeys": [
-          "ba8e4bfa-77d4-57ce:1:DAY_CLOSE"
+          "8c565f9f-ac4c-1da0:1:DAY_CLOSE"
         ],
         "lastReportCash": 2345.54
       }
@@ -476,7 +476,7 @@
       "bedState": "ready",
       "bedBroken": false,
       "zStatus": "valid",
-      "steps": 18,
+      "steps": 23,
       "rsAfter": {
         "zoneId": "z_5",
         "open": true,
@@ -1265,7 +1265,7 @@
       "state": {
         "heartsDrawn": 4,
         "zzDrawn": 6,
-        "lastHeartAt": 13.150000000000052,
+        "lastHeartAt": 16.150000000000095,
         "last": {
           "bookingId": "bk_2",
           "family": "queen",

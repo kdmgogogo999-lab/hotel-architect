@@ -22,24 +22,24 @@
  },
  "S2_paid_reload": {
   "base": {
-   "gid": "g_33",
-   "orderId": "g_33#1",
-   "eatT": 0.7999999999999998,
+   "gid": "g_82",
+   "orderId": "g_82#1",
+   "eatT": 2.95,
    "orders": 1,
-   "paid": 189,
+   "paid": 191,
    "svcPaid": true,
-   "cash": 499066,
-   "revRest": 39,
+   "cash": 500285.51,
+   "revRest": 41,
    "served": 1,
-   "stock": 11,
-   "day": 1,
+   "stock": 23,
+   "day": 2,
    "serves": 1,
    "payments": 1,
    "stockDeducts": 1,
    "log": {
-    "orderId": "g_33#1",
-    "gid": "g_33",
-    "dishId": "d40",
+    "orderId": "g_82#1",
+    "gid": "g_82",
+    "dishId": "d14",
     "state": "PAID",
     "states": [
      "ORDERED",
@@ -52,9 +52,9 @@
     "claims": 4,
     "payments": 1,
     "stockDeduct": 1,
-    "createdAt": 22.700000000000188
+    "createdAt": 171.95000000000485
    },
-   "reviewsTotal": 0
+   "reviewsTotal": 11
   },
   "reloads": {
    "count": 10,
@@ -73,7 +73,7 @@
   },
   "exit": {
    "left": true,
-   "steps": 239,
+   "steps": 248,
    "maxJobs": 0,
    "dbg": {
     "serves": 0,
@@ -85,11 +85,11 @@
     "lastQuote": null,
     "lastBudget": null
    },
-   "cash": 499066,
-   "revRest": 39,
+   "cash": 500285.51,
+   "revRest": 41,
    "served": 1,
-   "stock": 11,
-   "reviewsTotal": 3
+   "stock": 23,
+   "reviewsTotal": 14
   },
   "legacy": {
    "after": {
@@ -97,11 +97,11 @@
     "hasM51": false,
     "state": "using",
     "svcPaid": true,
-    "cash": 499066,
-    "revRest": 39,
+    "cash": 500285.51,
+    "revRest": 41,
     "served": 1,
-    "stock": 11,
-    "reviewsTotal": 2
+    "stock": 23,
+    "reviewsTotal": 13
    },
    "left": true,
    "maxJobs": 0,
@@ -115,9 +115,9 @@
     "lastQuote": null,
     "lastBudget": null
    },
-   "cash": 499066,
-   "revRest": 39,
-   "stock": 11
+   "cash": 500285.51,
+   "revRest": 41,
+   "stock": 23
   }
  },
  "S3_ghost_cleanup": {
@@ -359,7 +359,7 @@
   "trip": {
    "gid": "g_35",
    "paidAt": {
-    "cash": 495949,
+    "cash": 495948,
     "barPaidTotal": 39,
     "barServed": 1,
     "paid": 194,
@@ -402,8 +402,8 @@
    },
    "barPaidTotal": 39,
    "barServed": 1,
-   "steps": 159,
-   "t": 29.3,
+   "steps": 179,
+   "t": 31.5,
    "left": true
   }
  },
@@ -460,7 +460,7 @@
      "total": 12,
      "count": 4,
      "merged": true,
-     "at": 4438
+     "at": 4373
     }
    },
    "cap": {

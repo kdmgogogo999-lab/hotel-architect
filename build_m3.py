@@ -22,10 +22,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M6.3.0', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M6.3.1', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M6.3.0 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M6.3.1 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -56,7 +56,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M6.3.0 · 3D ISO';
+      if (line) line.textContent = 'M6.3.1 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -191,7 +191,7 @@ function newEmptyGame() {
 function newGoshiwonGame() {
   G = {
     schemaVersion: SCHEMA_VERSION, catalogVersion: CATALOG_VERSION, saveRev: 0, seq: 0,
-    gameTime: 0, day: 1, cash: 0, cols: 26, rows: 16, entry: { x: 7, y: 15 }, expandCount: 0,
+    gameTime: 0, day: 1, cash: 0, cols: 36, rows: 22, entry: { x: 7, y: 21 }, expandCount: 0,
     tiles: [], zones: [], instances: [], jobs: [], staff: [], guests: [], reviews: [],
     goals: { completed: 0, achieved: [] },
     stats: initialStats(),
@@ -470,9 +470,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M6.3.0 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M6.3.1 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.3.0 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.3.1 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -485,7 +485,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M6.3.0" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M6.3.1" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -846,6 +846,12 @@ def main():
         "          g.state = 'waitServe'; g.timer = 9;",
         "          g.state = 'waitServe'; g.timer = 9; g.timerMax = 9;",
         label='M3.4 waitServe timerMax')
+    # M6.3.1 — 다른 층 시설(위층 바·식당) 주문 대기: 서버가 계단·엘리베이터로 이동하는 시간만큼 대기 여유(층당 +5초).
+    #            같은 층 주문은 기존 9초 그대로(변화 0).
+    src = must_replace(src,
+        "          g.state = 'waitServe'; g.timer = 9; g.timerMax = 9;",
+        "          g.state = 'waitServe'; var _m631z = g.serviceZoneId ? zoneById(g.serviceZoneId) : null; var _m631zf = _m631z ? (_m631z.floorId | 0) : (g.floor | 0); g.timer = 9 + Math.max(0, _m631zf) * 5; g.timerMax = g.timer;",
+        label='M6.3.1 multi-floor waitServe travel allowance')
     src = must_replace(src,
         "          g.state = 'using'; g.timer = g.serviceType === 'spa' ? 8 : 6;",
         "          g.state = 'using'; g.timer = g.serviceType === 'spa' ? 8 : 6; g.timerMax = g.timer;",

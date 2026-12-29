@@ -1022,7 +1022,7 @@
               if (m43Preset && m43Preset.preset && m43Preset.preset.zone === 'room') {
                 return '2/5 · 객실 ' + cnt + '/3 — 여기! [✅ 확정]을 누르면 ' + rw + '×' + rh + ' 객실 완성!' + costTxt + ' 다른 빈 칸을 탭하면 자리를 옮겨요.';
               }
-              return '2/5 · 객실 ' + cnt + '/3 — [＋ 방 붙이기]로 ' + rw + '×' + rh + ' 객실을 한 번에 지어요' + costTxt;
+              return '2/5 · 객실 ' + cnt + '/3 — [+ 방]으로 ' + rw + '×' + rh + ' 객실을 한 번에 지어요' + costTxt;
             }
           } catch (e0) {}
           return s;
@@ -1053,7 +1053,7 @@
               if (m43Preset && m43Preset.preset && m43Preset.preset.zone === 'room') {
                 m.text = '객실 ' + cnt + '/3 — 목표 3실! 여기! [✅ 확정]을 누르면 ' + rw + '×' + rh + ' 객실 완성!' + costTxt;
               } else {
-                m.text = '객실 ' + cnt + '/3 — 목표 3실! [＋ 방 붙이기]로 ' + rw + '×' + rh + ' 객실을 지어요' + costTxt;
+                m.text = '객실 ' + cnt + '/3 — 목표 3실! [+ 방]으로 ' + rw + '×' + rh + ' 객실을 지어요' + costTxt;
               }
               if (m.tip) m.tip = String(m.tip).replace(/3×3/g, rw + '×' + rh);
             }
@@ -1066,7 +1066,7 @@
     /* ---------------- 13) 공개 API ---------------- */
     try {
       window.__HA_M59__ = {
-        build: 'M6.3.0',
+        build: 'M6.3.1',
         seasons: function () { return M59_SEASONS.map(function (s) { return { key: s.key, name: s.name, emoji: s.emoji, grass: s.grass, tree: s.tree, treeAlt: s.treeAlt, roof: s.roof, tint: s.tint, win: s.win, demand: s.demand, tip: s.tip, power: s.power, maint: s.maint, theme: s.theme.slice(), mongsil: s.mongsil, guest: s.guest }; }); },
         seasonOf: m59SeasonOfDay,
         current: function () { return m59Info(); },
