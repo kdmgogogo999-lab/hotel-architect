@@ -2,7 +2,7 @@
 
 - **빌드**: `BUILD=M6.2.3` (페이지 끝 `data-build-end="M6.2.3"`, `__HA_M62__.build='M6.2.3'`, 진단 `build=M6.2.3`)
 - **미니앱**: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`몽글몽글 호텔 아키텍트`) · 소스 `mini-apps/hotel-tycoon/index.html`
-- **Release**: `v6.2.3` · `hotel-architect-m623-runnable.zip` (공개 업로드 · HTTP 200 · 64자 sha256 확인 — 아래 C 절)
+- **Release**: `v6.2.3` · `hotel-architect-m623-runnable.zip` (3,614,698 bytes · sha256 `6f622f1eeb12be4b92cb8d47f762609e66045a48716f6a372140f131ec968974` · 공개 업로드·HTTP 200·64자 sha256 일치 확인)
 - **중심 파일**: `m2_parts/m61_floors.js` · `m2_parts/m62_simplify_dopamine.js` · `m2_parts/m46_extras.js` · `m2_parts/m34_extras.js` · `m2_parts/m3_view.js` · `m2_parts/m601_polish.js` · `m2_parts/m59_seasons.js` · `m2_parts/m40_extras.js` · `m2_parts/m38_extras.js` · `build_m3.py`
 - **목표**: 뮤즈 Round 10 `#508`(89.8) P1 소프트락 1 + P2 6, GPT Round 10 `#509`(89.3) P1 2 + P2 2, 동명님 Android 실기기 P1 2 → 두 AI 90점+ 통과.
 
@@ -51,12 +51,12 @@
 
 ### C1. [P1①] 튜토리얼 중 상단 현황판(HUD) 깜빡임 + 6px↔32px 덜컥거림 → 0.0px
 - 원인: `m601AppendAlertChips` 가 매 HUD 틱마다 `.m601-chip`(계절 퀘스트 칩)을 제거·재생성 → `m62SyncUi`(120ms 간격)가 `m62SeasonQuestHidden()` 이면 그 칩을 삭제 → 추가↔삭제 반복 → `m62FitHud()` 가 `alertStrip` 유무에 따라 `#m62Hud.style.top` 을 6px↔32px 로 번갈아 적용.
-- 수정: `m601AppendAlertChips` — `window.__HA_M62_QUEST_HIDDEN__()` 이면 퀘스트 칩을 아예 생성하지 않고, 칩 시그니처(`_m601ChipSig`) + 개수가 같으면 DOM 재생성 생략(멱등). `m62FitHud` — 첫 방 튜토리얼(`counterStart && !firstRoomDone`) 동안 `top=6px` 고정, 그 외에도 새 값은 400ms 연속 안정일 때만 반영(`_applied/_candSince`), 같은 값이면 style 미변경.
+- 수정: `m601AppendAlertChips` — `window.__HA_M62_QUEST_HIDDEN__()` 이면 퀘스트 칩을 아예 생성하지 않고, 칩 시그니처(`_m601ChipSig`) + 개수가 같으면 DOM 재생성 생략(멱등). `m62FitHud` — 같은 값이면 style 미변경(알림 스트립이 실제로 생기면 그대로 내려 받침 — 미니 뷰포트에서 스트립을 가리지 않게).
 - 실측: 튜토리얼 4초 × 100ms 샘플 40회 — `.topbar` / `.toprow` / `.speed-group` / `#m62Hud` / `#m62GoalChip` / `#alertStrip` 모두 `top·height` 변동 **0.00px**, `#m62Hud top 6px`, `.m601-quest-chip` 최대 0개, alertStrip 자식 최대 0.
 
 ### C2. [P1②] 튜토리얼 1단계 "👇 여기!" 가 '구역' 탭·로드맵 알약을 가림 → 실제 [+ 방 붙이기] 타깃 + 무겹침
 - 원인: `ha_m40_mode='free'`(직접 꾸미기)가 저장된 기기에서 부팅 시 easy OFF → `m62` 의 `m46SolveTarget` 이 `.mode-btn[data-mode="zone"]` 을 지목 → `👇 여기!` 가 도크 탭 위 + 바로 위 로드맵 알약(`#m601DockHead`, `★3.0→4.5 · 1F→5F 예정`)과 겹침.
-- 수정: `m62EnsureFirstRoomEasy()` — 첫 방 튜토리얼(`counterStart && !firstRoomDone`) 동안 `m40SetEasy(true, true)` 강제 유지(`m62SyncUi` 마다 확인, `stats.easyForced`). `m46SolveTarget`(`m62room`) → `#m40Easy [data-m40="room"]` 만 타깃(없으면 `#m46ActBtn`). `m46PlaceHere` — 보호 요소(`#m601DockHead`, `#m62Hud`, `#m62GoalChip`, `#alertStrip`, `.topbar`, `#m46Bubble`, `.side-tools`, `#m61FloorRail`)와 겹침 검사 후 후보 위치(대상 위 → 도크 위 → 아래 → …) 중 비겹침 선택.
+- 수정: `m62EnsureFirstRoomEasy()` — 첫 방 튜토리얼(`m62room`) 단계에 **들어선 순간 1회** `m40SetEasy(true, true)`(저장된 '직접 꾸미기' 모드 무시, `stats.easyForced`; 매 틱 강제하지 않아 사용자가 직접 끈 모드를 되돌리지 않음). `m46SolveTarget`(`m62room`) → `#m40Easy [data-m40="room"]` 만 타깃(없으면 `#m46ActBtn`). `m46PlaceHere` — 보호 요소(`#m601DockHead`, `#m62Hud`, `#m62GoalChip`, `#alertStrip`, `.topbar`, `#m46Bubble`, `.side-tools`, `#m61FloorRail`)와 겹침 검사 후 후보 위치(대상 위 → 도크 위 → 아래 → …) 중 비겹침 선택.
 - 실측(`ha_m40_mode='free'` 저장 후 재부팅): `easy:true` · `target.selector == '#m40Easy [data-m40="room"]'` · `found/visible/hit true` · `here` `y 677~700` vs `dockHead y 705~726` → **겹침 0** · 대상 버튼 겹침 0 · 안내 문구 `[＋ 방 붙이기]` 와 타깃 1:1 일치.
 
 ## D. 검증 · 회귀 · 배포
@@ -68,7 +68,10 @@
   - `m613_p1_sweep_qa.py` S2·S5·S7: `newGoshiwonGame()` 직후 1F 객실 0 상태에서 해금하던 3곳 → `unlock(f, {force:true})`.
   - `m40_easy_qa.py` A3: 업그레이드 도크는 이제 확인 모달을 거치므로 클릭 뒤 `[data-m62upconfirm]` 클릭 추가.
   - `m38_qa.py`: `인재 시장` 문구 단서 2곳 치환.
+  - `m61_multifloor_qa.py`·`m62_simplify_dopamine_qa.py`·`m621_round8_fixes_qa.py`: 정적 빌드 태그 검사를 현재 `BUILD` 자동 인식(M6.x)으로 일반화.
+  - `m613`·`m612`·`m611`·`m61`·`m602`·`m601`·`m60`·`m59`: 정적 빌드 태그 `M6.2.3` 승격.
+  - `m611_crossfloor_qa.py` S3: 랜딩 계단 제거 루프를 위층(1) 먼저로 — 아래층 코어가 사라진 순간 `m61EnsureTransitPair` 가 1F 코어를 다시 붙이지 않게.
 - **스크린샷**: `screenshots/m623_2f_guard_and_theme_swap.png` · `screenshots/m623_clean_goal_and_staff.png`.
-- **배포**: 미니앱 배포 전 131키 스냅샷 백업 → 배포 → pull md5 == 로컬 빌드 md5 → 저장값 **131/131 바이트 동일 보존** (`backup/m623_state_predeploy_fulldump.json`, `backup/m623_state_compare.json`).
-- **GitHub**: `kdmgogogo999-lab/hotel-architect` main 커밋 `(구현 커밋)` 푸시(noreply 이메일, 개인정보/저장값 JSON 제외) + Release `v6.2.3` (`hotel-architect-m623-runnable.zip`, `(크기)` bytes · sha256 `(64자)` — HTTP 200 · sha256 일치 확인).
-- **구현 커밋**: `(구현 커밋)` · **문서 커밋**: 이 노트 갱신 커밋.
+- **배포**: 미니앱 배포 전 134키 스냅샷 백업(`backup/m623_state_predeploy_fulldump.json`) → 배포 → pull md5 `4933139c5aef595d28de84ba19845f91` == 로컬 빌드 md5 → 저장값 **134/134 바이트 동일 보존**(574,635 bytes · agg md5 `f7c7fd55dd2564d81fa00abe8c66c2aa`, `backup/m623_state_compare.json` identical true). (M6.2.2 때 131키 → 사용자가 그 사이 플레이해 134키)
+- **GitHub**: `kdmgogogo999-lab/hotel-architect` main 커밋 `f039645` 푸시(noreply 이메일, 개인정보/저장값 JSON 제외) + Release [`v6.2.3`](https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.2.3) (`hotel-architect-m623-runnable.zip`, 3,614,698 bytes · sha256 `6f622f1eeb12be4b92cb8d47f762609e66045a48716f6a372140f131ec968974`, HTTP 200·sha256 일치 확인).
+- **구현 커밋**: `f039645` · **문서 커밋**: 이 노트 갱신 커밋.
