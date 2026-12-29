@@ -50,4 +50,13 @@
 
 ## 4. 배포 기록 (2026-12-29)
 
-- (배포 후 기재)
+- **커밋**: `f3145c6` (feat, `main` push `85fce3f..f3145c6`) · 후속 문서 커밋은 이 노트의 이 절만 갱신.
+- **미니앱 배포**: `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file /workspace/mini-apps/hotel-tycoon/index.html` → `ok: updated` (page + 9 files, 151 saved values kept, stored bytes verified).
+  - `mini-app pull` md5 일치: `c5bc532d2d75d9ca9749fed0baf55d8f` (2,485,830 bytes · `BUILD=M6.3.2` ×2 · `data-build-end="M6.3.2"`).
+  - 배포 전 값 백업: `backup/m632_state_predeploy_values.json` (151키 · full dump 는 `too_large` 1,274 KB 라 `backup/m632_state_predeploy_keys.json` 에 keys+seen 보존) → 배포 후 `backup/m632_state_after_values.json`.
+  - **저장값 보존: 151 → 151키, 누락 0 · 삭제 0 · 신규 0.** 26키는 배포가 아니라 **페이지가 살아서 저장 중**(`ha3d_lastSaved`·`ha_m40_off_*.lastSeenAt`·`ha_v4_index activeId` 등 타임스탬프/진행 변경)이라 내용이 달라짐 — `backup/m632_state_compare.json`. 배포 명령은 state 를 쓰지 않음.
+- **GitHub Release**: `v6.3.2` — https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.3.2
+  - 자산 `hotel-architect-m632-runnable.zip` · 3,664,407 bytes · sha256 `dfe7312361c5142294e17385a519ce173f254b5a2139fcd1584d46787095ac43` (GitHub digest 일치 · HTTP 200 · 재다운로드 해시 일치)
+  - 구성 10파일: `index.html` · `hotel_lobby_bgm_loop.mp3` · `m3_atlas_0..5.webp` · `m3_atlas_shadow.webp` · `m60_kong_atlas.webp` (개인정보·백업 파일 0)
+- 증빙: `backup/m632_update_result.txt`, `backup/m632_pull_result.txt`, `backup/m632_release_final.json`, `backup/m632_release_notes.md`, `data/m632_report.json`.
+
