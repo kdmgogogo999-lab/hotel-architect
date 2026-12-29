@@ -37,7 +37,7 @@
    "honeyMult": 1,
    "feverMult": 1,
    "day": 1,
-   "at": 0.3
+   "at": 0.49999999999999994
   },
   "regHon": {
    "guestId": "g_reg_hon",
@@ -49,7 +49,7 @@
    "honeyMult": 1.15,
    "feverMult": 1,
    "day": 1,
-   "at": 0.3
+   "at": 0.49999999999999994
   },
   "regNatFever": {
    "guestId": "g_reg_nat2",
@@ -61,7 +61,7 @@
    "honeyMult": 1,
    "feverMult": 2,
    "day": 1,
-   "at": 0.3
+   "at": 0.49999999999999994
   },
   "regHonFever": {
    "guestId": "g_reg_hon2",
@@ -73,7 +73,7 @@
    "honeyMult": 1.15,
    "feverMult": 2,
    "day": 1,
-   "at": 0.3
+   "at": 0.49999999999999994
   },
   "regNatDelta": 1.25,
   "regHonDelta": 1.44,
@@ -93,12 +93,12 @@
  "S3_legacy_reset": {
   "ok": true,
   "before": {
-   "feverUntil": 20.3,
+   "feverUntil": 20.5,
    "streak": 0,
    "feverCount": 1,
    "regulars": 1,
    "polaroids": 4,
-   "restUntil": 90.3,
+   "restUntil": 90.5,
    "missionShown": false,
    "pkgKeys": 1
   },
@@ -259,7 +259,7 @@
   "preFever": 4,
   "fever": {
    "active": true,
-   "until": 320.3,
+   "until": 320.5,
    "remain": 20,
    "count": 1,
    "streak": 0,
@@ -272,15 +272,18 @@
  },
  "S6_p2": {
   "item": {
-   "total": 126,
-   "visible": 120,
+   "total": 132,
+   "visible": 123,
    "hidden": [
     "POL01",
     "POL02",
     "POL03",
     "DAN01",
     "DAN02",
-    "DAN03"
+    "DAN03",
+    "DH01",
+    "DH02",
+    "DH03"
    ],
    "fake": [
     false,
@@ -291,12 +294,12 @@
    "visBad": [],
    "visUnverified": [],
    "sheetBad": false,
-   "sheetN": 120
+   "sheetN": 123
   },
   "polaroid": {
    "got": {
     "day": 1,
-    "at": 0.3
+    "at": 0.49999999999999994
    },
    "text": " 📸 몽글 폴라로이드 앨범 1/6 — 특별한 순간을 한 장씩 모아요! 🏨 첫 손님 체크인 📅 1일차 획득 ❔ ??? 퀸·트윈 침대에 커플이 묵으면 ❔ ??? 바에서 첫 한 잔을 대접하면 ❔ ??? 만족 5연속으로 몽글타임이 터지면 ❔ ??? 2층을 열면 ❔ ??? 단골 손님이 다시 오면 모은 사진은 저장·재로드해도 그대로 남아 있어요 ✨ ",
    "has1": true,
@@ -314,7 +317,7 @@
  },
  "S8_gpt_round8": {
   "rest0": 90000,
-  "restAfterGameTime": 89482.2,
+  "restAfterGameTime": 89629,
   "missionAt300game": false,
   "quest": {
    "hidden": true,
@@ -322,7 +325,7 @@
    "tick": null
   },
   "at59": {
-   "remain": 30482.2,
+   "remain": 30629,
    "shown": false,
    "visible": false,
    "pending": true
@@ -352,7 +355,7 @@
     "honeyMult": 1,
     "feverMult": 1,
     "day": 3,
-    "at": 300.200000000034
+    "at": 300.50000000003405
    },
    "totalDelta": 1.25,
    "paid": true

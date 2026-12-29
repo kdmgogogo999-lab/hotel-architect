@@ -17,7 +17,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M63_BUILD = 'M6.3.3';
+    var M63_BUILD = 'M6.4.0';
     var UX_KEY = 'ha_ux_mode';
     var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
     var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
@@ -350,11 +350,11 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       3: [
         { id: 'f3_room1', kind: 'room', label: '방 1', hint: '4F 방', rect: { x1: 7, y1: 2, x2: 10, y2: 5 } },
         { id: 'f3_room2', kind: 'room', label: '방 2', hint: '4F 방', rect: { x1: 12, y1: 2, x2: 15, y2: 5 } },
-        { id: 'f3_venue', kind: 'venue', label: '연회·댄스 예정', canvasLabel: '🏛️ 4F 연회·댄스 예정', planned: true, hint: '4F 연회·댄스 예정 (다음 업데이트)', rect: { x1: 5, y1: 10, x2: 10, y2: 12 } }
+        { id: 'f3_dancehall', kind: 'dancehall', label: '몽글 댄스홀', hint: '4F 몽글 댄스홀', rect: { x1: 5, y1: 10, x2: 10, y2: 12 } }
       ],
       4: [
         { id: 'f4_room1', kind: 'room', label: '방 1', hint: '5F 방', rect: { x1: 7, y1: 2, x2: 10, y2: 5 } },
-        { id: 'f4_lounge', kind: 'lounge', label: '스카이라운지 예정', canvasLabel: '🌇 5F 스카이라운지 예정', planned: true, hint: '5F 스카이라운지 예정 (다음 업데이트)', rect: { x1: 5, y1: 10, x2: 10, y2: 12 } }
+        { id: 'f4_skylounge', kind: 'skylounge', label: '구름 위 스카이라운지', hint: '5F 구름 위 스카이라운지', rect: { x1: 5, y1: 10, x2: 10, y2: 12 } }
       ]
     };
 
@@ -473,7 +473,10 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       var st = 0; for (var i = 0; i < staff.length; i++) st += staff[i].cost || 0;
       var grand = q.total + st;
       var grandTxt = st > 0 ? ('설치 ' + num63(q.total) + '원 + 인력 ' + num63(st) + '원 = 최소 ' + num63(grand) + '원') : ('총 설치비 ' + num63(q.total) + '원');
-      return { ok: true, total: q.total, staff: staff, staffTotal: st, grand: grand, grandTxt: grandTxt, preset: p, reason: '' };
+      var outQ = { ok: true, total: q.total, staff: staff, staffTotal: st, grand: grand, grandTxt: grandTxt, preset: p, reason: '' };
+      /* M6.4 — 시설 유도 퀘스트 보상(계약비 0원 무료 합류) 안내·금액 보정 훅 */
+      try { if (window.__HA_M64__ && typeof window.__HA_M64__.adjustQuote === 'function') window.__HA_M64__.adjustQuote(kind, outQ, rect); } catch (eM64q) {}
+      return outQ;
     }
 
     function m63RectFreeForSlot(rect, excludeZones) {
@@ -515,7 +518,12 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
             if (!(rect.x2 < cz.x1 || rect.x1 > cz.x2 || rect.y2 < cz.y1 || rect.y1 > cz.y2)) continue;
             var dx = rect.x1 > cz.x2 ? rect.x1 - cz.x2 : (cz.x1 > rect.x2 ? cz.x1 - rect.x2 : 0);
             var dy = rect.y1 > cz.y2 ? rect.y1 - cz.y2 : (cz.y1 > rect.y2 ? cz.y1 - rect.y2 : 0);
-            if (Math.max(dx, dy) > 2) continue;
+            /* M6.4 [동명님 #13662] — 복도와 '빈 잔디 틈 0칸'으로 딱 붙는 자리만: 맞닿은 변이 겹치고 직교 거리 2칸(=공유 벽 1장).
+               기존 max(dx,dy)<=2 는 대각(2,2)·엇갈림 자리를 허용해 복도 옆에 한 칸 띄운 듯 어긋난 방이 지어졌다. */
+            var xOverlap = (rect.x1 <= cz.x2 && rect.x2 >= cz.x1);
+            var yOverlap = (rect.y1 <= cz.y2 && rect.y2 >= cz.y1);
+            var flush = (xOverlap && dy === 2) || (yOverlap && dx === 2);
+            if (!flush) continue;
             var k = x1 + ',' + y1; if (seen[k]) continue; seen[k] = 1;
             if (!m63RectFreeForSlot(rect)) continue;
             var bad = false;
@@ -536,7 +544,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
           var clash = false;
           for (var o = 0; o < out.length; o++) {
             var orr = out[o].rect;
-            /* 링(사방 1칸)까지 겹치지 않게 서로 띄운다 */
+            /* M6.4 — 추천 자리끼리 겹치지 않게. (rect 는 벽 링 제외 좌표라 가장자리 2칸 차이 = 벽 1장 공유 딱 붙음 · 잔디 틈 0) */
             if (!(r2.x2 + 1 < orr.x1 || r2.x1 - 1 > orr.x2 || r2.y2 + 1 < orr.y1 || r2.y1 - 1 > orr.y2)) { clash = true; break; }
           }
           if (clash) continue;
@@ -639,6 +647,8 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         var ctx = a.ctx, project = a.project, t = a.t || 0;
         var pulse = 0.5 + 0.5 * Math.sin(t * 3.4);
         var drawn = 0;
+        /* M6.4 — 화면에 그린(클램프된) 슬롯 라벨의 최종 좌표를 탭 hit-test 용으로 기록 */
+        M63.pillRects = [];
         for (var i = 0; i < slots.length; i++) {
           var s = slots[i]; var r = s.rect;
           var pts = [project(r.x1, 0.07, r.y1), project(r.x2 + 1, 0.07, r.y1), project(r.x2 + 1, 0.07, r.y2 + 1), project(r.x1, 0.07, r.y2 + 1)];
@@ -664,6 +674,10 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
           if (s.quote && s.quote.grand && !s.planned) label += ' · ' + num63(s.quote.grand || s.quote.total) + '원';
           var lw = ctx.measureText ? 0 : 0;
           if (a.pill) a.pill(label, Math.round(cx), Math.round(pts[0].y - 6), { bg: s.planned ? 'rgba(255,247,232,0.92)' : 'rgba(255,251,236,0.96)', border: s.planned ? '#d9c39a' : '#efa43a', fg: s.planned ? '#7a6244' : '#6b4a20', size: 10 });
+          try {
+            var _lr = (typeof window !== 'undefined') ? window.__HA_LAST_PILL_RECT__ : null;
+            if (_lr && _lr.text === String(label)) M63.pillRects.push({ slotId: s.id, kind: s.kind, planned: !!s.planned, x0: _lr.x0, y0: _lr.y0, x1: _lr.x1, y1: _lr.y1, text: String(label) });
+          } catch (eLR) {}
           ctx.restore();
           drawn++;
         }
@@ -696,6 +710,20 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       try {
         if (!isSimple()) return false;
         if (toolNow() !== 'pan') return false;
+        /* M6.4 [GPT #534 P2] — 클램프돼 다시 그려진 라벨의 최종 렌더 좌표로 먼저 hit-test (방 2 라벨을 눌렀는데 방 1 이 열리던 문제) */
+        var prs = M63.pillRects || [];
+        for (var pi = prs.length - 1; pi >= 0; pi--) {
+          var pr = prs[pi];
+          if (typeof pr.x0 !== 'number') continue;
+          if (sx >= pr.x0 - 2 && sx <= pr.x1 + 2 && sy >= pr.y0 - 2 && sy <= pr.y1 + 2) {
+            var sp = m63FindSlot(pr.slotId);
+            if (!sp) continue;
+            stat.slotTaps++; stat.pillHits = (stat.pillHits || 0) + 1;
+            if (sp.planned) { toast63('🏗️ ' + (sp.label || '이 자리') + '는 다음 업데이트에 열려요'); return true; }
+            m63OpenSlotCard(sp.id);
+            return true;
+          }
+        }
         if (!tt) return false;
         var s = m63SlotByTile(tt.x, tt.y);
         if (!s) return false;
@@ -920,6 +948,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         try { updateHud(); } catch (e9) {}
         stat.tidy++;
         try { if (window.__HA_M62__ && __HA_M62__.scheduleTidy) __HA_M62__.scheduleTidy(); } catch (e10) {}
+        try { if (window.__HA_M64__ && typeof window.__HA_M64__.onAfterSuccess === 'function') window.__HA_M64__.onAfterSuccess(kind, zone); } catch (eM64s) {}
         setTimeout(function () { try { m63TidyBars(); } catch (e) {} }, 3300);
       } catch (e) {}
     }
@@ -989,10 +1018,11 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
           '<p class="m63-fc-lead">추천 빈 자리에 자동으로 짓고, 필요한 인력까지 함께 확인해요.</p>' +
           '<div class="m63-row"><span>대상</span><b>' + esc63(zt.emoji + ' ' + zt.name) + ' · ' + f + 'F (' + rect.x1 + ',' + rect.y1 + ') 추천 자리</b></div>' +
           '<div class="m63-row"><span>설치비</span><b>' + num63(q.total) + '원</b></div>' +
-          '<div class="m63-row"><span>인력</span><b>' + (staffLine || '추가 인력 없음') + '</b></div>' +
+          '<div class="m63-row"><span>인력</span><b>' + (staffLine || (q.rewardTxt ? '🎁 완공 보상으로 무료 합류 (계약비 0원)' : '추가 인력 없음')) + '</b></div>' +
           '<div class="m63-row"><span>총액</span><b>' + esc63(q.grandTxt) + '</b></div>' +
           '<div class="m63-row"><span>보유 → 후 잔액</span><b class="' + (shortage > 0 ? 'm63-short' : '') + '">' + num63(G.cash) + '원 → ' + num63(after) + '원' + (shortage > 0 ? (' · 부족 ' + num63(shortage) + '원') : '') + '</b></div>' +
-          (type === 'restaurant' ? '<p class="m63-fc-lead" style="margin-top:6px">🍽️ 레스토랑: <b>설치 4,500원 + 인력 360원(요리사 190 + 콩이 170) = 최소 4,860원</b> 기준이에요.</p>' : '') +
+          (q.rewardTxt ? '<p class="m63-fc-lead m64-reward-line" style="margin-top:6px">🎁 완공 보상: <b>' + esc63(q.rewardTxt) + '</b><br>계약비는 호텔이 낼게요 · 일당은 내일부터 나가요</p>' : '') +
+          (type === 'restaurant' && !q.rewardTxt ? '<p class="m63-fc-lead" style="margin-top:6px">🍽️ 레스토랑: <b>설치 4,500원 + 인력 360원(요리사 190 + 콩이 170) = 최소 4,860원</b> 기준이에요.</p>' : '') +
           '<div class="m63-acts"><button type="button" class="m63-ok" data-m63facok="1"' + (shortage > 0 ? ' disabled' : '') + '>' + zt.emoji + ' 짓기 (' + num63(q.grand) + '원)</button>' +
           '<button type="button" class="m63-no" data-m63faccancel="1">취소</button></div></div>';
         openModal(zt.emoji + ' ' + zt.name + ' — 설치 확인', html, function (body) {
@@ -1092,6 +1122,17 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       try {
         if (!isSimple()) return false;
         if (m63NeedsCorridorFirst()) return m63OpenCorridorFirst();
+        /* M6.4 — 추천 방 자리가 없으면 자유 배치로 새지 않고 복도 연장/안내로 닫는다 */
+        var slots = m63ActiveSlots(true);
+        var hasRoom = false, ext = null;
+        for (var i = 0; i < slots.length; i++) {
+          if (slots[i].kind === 'room' && slots[i].state === 'ready' && !slots[i].planned) hasRoom = true;
+          if (slots[i].kind === 'corridor_ext') ext = slots[i];
+        }
+        if (!hasRoom) {
+          if (ext) { toast63('🚪 방 자리가 가득 찼어요 — 복도를 먼저 늘려요'); m63OpenSlotCard(ext.id); return true; }
+          toast63('🛏️ 지을 자리가 없어요 — 복도·층을 넓혀 주세요'); return true;
+        }
         return false;
       } catch (e) { return false; }
     }
@@ -2088,6 +2129,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       slots: function (force) { return m63ActiveSlots(!!force).map(function (s) { return JSON.parse(JSON.stringify(s)); }); },
       slotCount: function () { return m63ActiveSlots().length; },
       slotAt: function (tx, ty) { var s = m63SlotByTile(tx, ty); return s ? JSON.parse(JSON.stringify(s)) : null; },
+      pillRects: function () { return JSON.parse(JSON.stringify(M63.pillRects || [])); },
       openSlotCard: m63OpenSlotCard,
       previewSlot: m63PreviewSlot,
       confirmPreview: m63ConfirmPreview,

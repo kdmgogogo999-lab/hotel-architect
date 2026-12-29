@@ -487,9 +487,76 @@
     }
     return n === cells.length;
   }
-  function m43PresetLayout(p, rect) {
+  /* M6.4 — 복도와 맞닿은 경계벽/안쪽 칸 목록 (복도 쪽 문 후보 · 중앙에 가까운 순) */
+  function m43CorridorEntries(rect) {
+    const out = [];
+    const seen = {};
+    if (!rect) return out;
+    const cx = (rect.x1 + rect.x2 + 1) / 2, cy = (rect.y1 + rect.y2 + 1) / 2;
+    for (let y = rect.y1 - 1; y <= rect.y2 + 1; y++) for (let x = rect.x1 - 1; x <= rect.x2 + 1; x++) {
+      if (x >= rect.x1 && x <= rect.x2 && y >= rect.y1 && y <= rect.y2) continue;
+      if (!m43InBounds(x, y)) continue;
+      for (let di = 0; di < DIRS.length; di++) {
+        const ix = x - DIRS[di][0], iy = y - DIRS[di][1];
+        const ox = x + DIRS[di][0], oy = y + DIRS[di][1];
+        if (ix < rect.x1 || ix > rect.x2 || iy < rect.y1 || iy > rect.y2) continue;
+        if (ox >= rect.x1 && ox <= rect.x2 && oy >= rect.y1 && oy <= rect.y2) continue;
+        if (!m43InBounds(ox, oy)) continue;
+        const oz = zoneAt(ox, oy);
+        if (!oz || oz.type !== 'corridor') continue;
+        const kk = key2(x, y) + '|' + key2(ix, iy);
+        if (seen[kk]) continue; seen[kk] = 1;
+        out.push({ wx: x, wy: y, ix: ix, iy: iy, ox: ox, oy: oy, dist: Math.abs(x + 0.5 - cx) + Math.abs(y + 0.5 - cy) });
+      }
+    }
+    out.sort(function (a, b) { return a.dist - b.dist; });
+    return out;
+  }
+  function m43PresetLayout(p, rect, opts) {
+    opts = opts || {};
+    /* M6.4 — 복도 쪽 문 앞 칸은 가구가 막지 않게 자동으로 비워 둔다 (문=복도 인접 벽 최우선) */
+    if (!opts.noAutoReserve && !opts.reserve && p && p.zone !== 'corridor') {
+      const ce = m43CorridorEntries(rect);
+      for (let ci = 0; ci < ce.length; ci++) {
+        const rv = {}; rv[key2(ce[ci].ix, ce[ci].iy)] = 1;
+        const l0 = m43PresetLayout(p, rect, { reserve: rv, noAutoReserve: true });
+        if (l0 && l0.ok) return l0;
+      }
+    }
+    const reserve = opts.reserve || null;
     const occ = {};
     const items = [];
+    /* M6.4 — 프리셋에 고정 배치(layout: [[itemId, dx, dy, rot], ...])가 있으면 그 좌표를 그대로 쓴다.
+       (레스토랑 홀·조리대 정렬, 4F 댄스홀·5F 스카이라운지의 깔끔한 대칭 배치)
+       자리가 막혔거나 reserve(문 앞 칸)와 겹치면 null 을 돌려 자동 배치로 넘긴다. */
+    if (p.layout && p.layout.length) {
+      const occL = {};
+      const itemsL = [];
+      let okL = true;
+      for (let li = 0; li < p.layout.length; li++) {
+        const L = p.layout[li];
+        const defL = ITEM_BY_ID[L[0]];
+        if (!defL) { okL = false; break; }
+        const oxL = rect.x1 + L[1], oyL = rect.y1 + L[2], rotL = L[3] || 0;
+        const cellsL = footprintWorld(defL, rotL, oxL, oyL);
+        for (let ci = 0; ci < cellsL.length; ci++) {
+          const cx = cellsL[ci][0], cy = cellsL[ci][1];
+          const kk = key2(cx, cy);
+          if (cx < rect.x1 || cx > rect.x2 || cy < rect.y1 || cy > rect.y2) { okL = false; break; }
+          if (!m43InBounds(cx, cy)) { okL = false; break; }
+          const tt = G.tiles[cy][cx];
+          if (tt.wall || tt.door || tt.floor === 'road') { okL = false; break; }
+          if (INST_AT.has(kk) || occL[kk]) { okL = false; break; }
+          if (reserve && reserve[kk]) { okL = false; break; }
+        }
+        if (!okL) break;
+        for (let ci2 = 0; ci2 < cellsL.length; ci2++) occL[key2(cellsL[ci2][0], cellsL[ci2][1])] = 1;
+        itemsL.push({ id: defL.id, x: oxL, y: oyL, rot: rotL, cells: cellsL });
+      }
+      if (okL && itemsL.length && m43InteriorConnected(rect, occL)) {
+        return { ok: true, items: itemsL, occ: occL, fixed: true };
+      }
+    }
     const ids = p.items || [];
     for (let i = 0; i < ids.length; i++) {
       const def = ITEM_BY_ID[ids[i]];
@@ -501,6 +568,7 @@
         for (let ri = 0; ri < rots.length; ri++) {
           const ev = m43EvalItem(def, rots[ri], ox, oy, null, null, { rect: rect, blocked: occ, noZone: true });
           if (!ev) continue;
+          if (reserve) { let hitR = false; for (let ci2 = 0; ci2 < ev.cells.length; ci2++) if (reserve[key2(ev.cells[ci2][0], ev.cells[ci2][1])]) { hitR = true; break; } if (hitR) continue; }
           const occ2 = {};
           for (let k in occ) occ2[k] = 1;
           for (let j = 0; j < ev.cells.length; j++) occ2[key2(ev.cells[j][0], ev.cells[j][1])] = 1;
@@ -631,6 +699,8 @@
       if (ZONE_AT.has(key2(x, y))) { out.reason = '이미 구역이 있는 자리예요'; return out; }
     }
     const ring = [];
+    const ringDoors = {};
+    let ringDoorCount = 0;
     for (let y = rect.y1 - 1; y <= rect.y2 + 1; y++) for (let x = rect.x1 - 1; x <= rect.x2 + 1; x++) {
       if (x >= rect.x1 && x <= rect.x2 && y >= rect.y1 && y <= rect.y2) continue;
       if (!m43InBounds(x, y)) { out.reason = '부지 가장자리예요'; return out; }
@@ -639,9 +709,20 @@
       if (INST_AT.has(key2(x, y))) { out.reason = '둘레에 가구가 있어요'; return out; }
       if (ZONE_AT.has(key2(x, y))) { out.reason = '둘레에 다른 구역이 있어요'; return out; }
       ring.push([x, y]);
-      if (t.door) out.hasDoor = true;
+      if (t.door) { out.hasDoor = true; ringDoors[key2(x, y)] = 1; ringDoorCount++; }
     }
     out.ring = ring;
+    /* M6.4 — 문은 복도와 맞닿은 벽 최우선: 복도 쪽 기존 문이 있으면 그 문을 쓰고,
+       다른 방향(잔디·다른 구역) 문뿐이면 복도 쪽에 문을 새로 낸다 */
+    const corrEntries = (p.zone !== 'corridor') ? m43CorridorEntries(rect) : [];
+    let corrDoor = null;
+    for (let cei = 0; cei < corrEntries.length; cei++) {
+      if (ringDoors[key2(corrEntries[cei].wx, corrEntries[cei].wy)]) { corrDoor = corrEntries[cei]; break; }
+    }
+    if (corrEntries.length > 0) out.hasDoor = !!corrDoor;
+    else out.hasDoor = ringDoorCount > 0;
+    out.corrEntries = corrEntries;
+    out.corrDoor = corrDoor;
     const F = FLOORS[p.floor];
     for (let y = rect.y1; y <= rect.y2; y++) for (let x = rect.x1; x <= rect.x2; x++) {
       if (G.tiles[y][x].floor !== p.floor) { out.floorCells.push([x, y]); out.floorCost += F.cost; }
@@ -651,9 +732,27 @@
       if (!t.wall && !t.door) out.newWalls.push(c);
     }
     out.wallCost = out.newWalls.length * WALL_COST;
-    const layout = m43PresetLayout(p, rect);
+    /* M6.4 — 복도 쪽 문 앞 칸을 비워 가구 배치 (문이 복도로 나오도록) */
+    let layout = null;
+    let reserveUsed = null;
+    if (corrDoor) {
+      const rv = {}; rv[key2(corrDoor.ix, corrDoor.iy)] = 1;
+      layout = m43PresetLayout(p, rect, { reserve: rv, noAutoReserve: true });
+      if (layout && layout.ok) reserveUsed = rv;
+      else { out.hasDoor = false; corrDoor = null; out.corrDoor = null; layout = null; }
+    }
+    if (!layout) {
+      if (corrEntries.length > 0) {
+        for (let cj = 0; cj < corrEntries.length; cj++) {
+          const rv2 = {}; rv2[key2(corrEntries[cj].ix, corrEntries[cj].iy)] = 1;
+          const l2 = m43PresetLayout(p, rect, { reserve: rv2, noAutoReserve: true });
+          if (l2 && l2.ok) { layout = l2; reserveUsed = rv2; out.corrDoor = corrEntries[cj]; break; }
+        }
+      }
+      if (!layout) layout = m43PresetLayout(p, rect);
+    }
     if (!layout.ok) { out.reason = layout.reason || '필수 가구를 놓을 자리가 없어요'; return out; }
-    out.items = layout.items; out.occ = layout.occ || {};
+    out.items = layout.items; out.occ = layout.occ || {}; out.reserveUsed = reserveUsed;
     for (let i = 0; i < layout.items.length; i++) out.furnCost += ITEM_BY_ID[layout.items[i].id].price;
     const occ = out.occ;
     const plannedWalls = {};

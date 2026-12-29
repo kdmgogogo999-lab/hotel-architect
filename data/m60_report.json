@@ -26,14 +26,14 @@
   "A1_kong3d": {
     "kong": {
       "id": "s_10",
-      "dir": 4,
+      "dir": 2,
       "view": "3d-atlas",
       "source": "3d-atlas",
-      "frameKey": "kong:4",
+      "frameKey": "kong:2",
       "carrying": true,
       "domeOpen": 0,
       "x": 162,
-      "y": 317,
+      "y": 321,
       "ppu": 140,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -46,6 +46,7 @@
     "dirs": [
       1,
       4,
+      3,
       2,
       0,
       6
@@ -53,40 +54,41 @@
     "keys": [
       "kong:1",
       "kong:4",
+      "kong:3",
       "kong:2",
       "kong:0",
       "kong:6"
     ],
-    "anchor_err_max": 0.5722636822537766,
+    "anchor_err_max": 0.9239996867626132,
     "float_avoid": {
       "tile": {
-        "tx": 12,
-        "ty": 8
+        "tx": 11,
+        "ty": 12
       },
       "pushedUp": 1,
       "rect": {
-        "x0": 106,
+        "x0": 133,
         "y0": 120,
-        "x1": 253,
+        "x1": 280,
         "y1": 142
       },
       "floats": [
         {
-          "x0": 223.35849503222263,
-          "x1": 258.64650467577735,
-          "y0": 145.75649194994904,
-          "y1": 164.75649194994904,
-          "x": 241.00249985399998,
-          "y": 160.75649194994904,
+          "x0": 223.35849503222255,
+          "x1": 258.64650467577724,
+          "y0": 145.7564919499491,
+          "y1": 164.7564919499491,
+          "x": 241.0024998539999,
+          "y": 160.7564919499491,
           "text": "+3원",
           "clampedX": false
         }
       ],
       "baseRect": {
-        "x0": 106,
-        "y0": 165,
-        "x1": 253,
-        "y1": 187
+        "x0": 133,
+        "y0": 166,
+        "x1": 280,
+        "y1": 188
       }
     },
     "shot": "/workspace/hotel-architect-project/screenshots/m60_kongi_3d.png"
@@ -455,11 +457,11 @@
     },
     "overlay": {
       "o1": {
-        "frames": 276,
-        "heartsDrawn": 74,
-        "zzDrawn": 414,
+        "frames": 292,
+        "heartsDrawn": 80,
+        "zzDrawn": 438,
         "waveDrawn": 0,
-        "lastHeartAt": 21.050000000000164,
+        "lastHeartAt": 21.150000000000166,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -470,11 +472,11 @@
         }
       },
       "o2": {
-        "frames": 400,
-        "heartsDrawn": 74,
-        "zzDrawn": 600,
+        "frames": 412,
+        "heartsDrawn": 80,
+        "zzDrawn": 618,
         "waveDrawn": 0,
-        "lastHeartAt": 21.050000000000164,
+        "lastHeartAt": 21.150000000000166,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -485,7 +487,7 @@
         }
       },
       "lb1": {
-        "t": 8.48189999999851,
+        "t": 8.239899999999441,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -495,7 +497,7 @@
         "shared": false
       },
       "lb2": {
-        "t": 8.99860000000149,
+        "t": 8.739899999999441,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -573,7 +575,7 @@
         "powerBase": 2,
         "powerTarget": 2.7,
         "mult": 1,
-        "tick": 434,
+        "tick": 433,
         "day": 10,
         "season": "summer"
       },
@@ -581,7 +583,7 @@
         "powerBase": 2.5,
         "powerTarget": 3.4,
         "mult": 1.25,
-        "tick": 535,
+        "tick": 534,
         "day": 10,
         "season": "summer"
       }

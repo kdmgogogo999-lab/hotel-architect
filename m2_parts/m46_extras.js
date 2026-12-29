@@ -21,8 +21,12 @@
       items: ['bed_007', 'room_009', 'room_011', 'room_010', 'room_005'], sub: '원목침대+소품' },
     { key: 'room3', zone: 'room', name: '객실 3★ 세트', short: '객실 3★', emoji: '🛏️', w: 3, h: 3, floor: 'wood',
       items: ['bed_014', 'room_009', 'room_011', 'room_015', 'room_014'], sub: '헤드보드+냉장고' },
+    /* M6.4 [동명님 #13836] — 레스토랑 재배치: 윗줄 테이블 2+2 대칭(가운데 1칸 통로) · 가운데 줄 전체 통로 · 아랫줄 주방 라인 정렬
+       (주방카운터 2칸 + 화구 + 냉장고 … 식기선반, x4 는 주방 출입 통로). 문 앞 칸은 프리셋 견적이 자동으로 비워 둔다. */
     { key: 'restaurant', zone: 'restaurant', name: '레스토랑 세트', short: '레스토랑', emoji: '🍽️', w: 6, h: 3, floor: 'marble',
-      items: ['RES03', 'RES04', 'RES05', 'RES01', 'RES01', 'RES01', 'RES01', 'RES01', 'RES07', 'RES08'], sub: '주방+테이블 5', m46Rotates: true },
+      items: ['RES03', 'RES04', 'RES05', 'RES01', 'RES01', 'RES01', 'RES01', 'RES07'], sub: '주방 줄 + 테이블 4',
+      layout: [['RES03', 0, 2, 0], ['RES04', 2, 2, 0], ['RES05', 3, 2, 0], ['RES07', 5, 2, 0], ['RES01', 0, 0, 0], ['RES01', 1, 0, 0], ['RES01', 3, 0, 0], ['RES01', 4, 0, 0]],
+      m46Rotates: true },
     { key: 'bar', zone: 'bar', name: '바 세트', short: '바', emoji: '🍸', w: 4, h: 3, floor: 'carpet',
       items: ['BAR01', 'BAR02', 'BAR02', 'BAR03', 'BAR05'], sub: '카운터+스툴+네온' },
     { key: 'spa', zone: 'spa', name: '스파 세트', short: '스파', emoji: '♨️', w: 4, h: 3, floor: 'spa',
@@ -1424,7 +1428,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M6.3.3',
+      build: 'M6.4.0',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1530,6 +1534,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M6.3.3';
+      window.__HA_M46__.copyVersion = 'M6.4.0';
     }
   } catch (eEx47) {}

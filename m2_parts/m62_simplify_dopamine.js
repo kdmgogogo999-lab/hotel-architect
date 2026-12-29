@@ -20,7 +20,8 @@
 
     /* ---------------- 0) 상수 ---------------- */
     /* B. 실제 설치·이용·결제·재로드가 검증된 시설만 노출(화이트리스트) */
-    var M62_VERIFIED_FACILITIES = ['room', 'lobby', 'corridor', 'restaurant', 'bar', 'spa', 'gym', 'backoffice'];
+    /* M6.4 — 4F 몽글 댄스홀 · 5F 구름 위 스카이라운지 실제 구현(해당 층 해금 후에만 노출) */
+    var M62_VERIFIED_FACILITIES = ['room', 'lobby', 'corridor', 'restaurant', 'bar', 'spa', 'gym', 'backoffice', 'dancehall', 'skylounge'];
     var M62_HIDDEN_FACILITIES = ['pool', 'dance'];
     var M62_HIDDEN_ZONE_LABEL = { pool: '수영장', dance: '댄스 스테이지' };
 
@@ -233,6 +234,10 @@
         }
       }
       if (d.zoneTags) { for (var i = 0; i < d.zoneTags.length; i++) { if (d.zoneTags[i] === 'pool_core' || d.zoneTags[i] === 'dance_core') return false; } }
+      /* M6.4 — 새로 구현한 시설(dancehall/skylounge) 아이템은 해당 층(4F/5F) 해금 후에만 노출 (미구현 pool/dance 는 위에서 계속 차단) */
+      if (d.zone === 'dancehall' || d.zone === 'skylounge') {
+        try { return !!(window.__HA_M64__ && __HA_M64__.facilityUnlocked && __HA_M64__.facilityUnlocked(d.zone)); } catch (eM64iv) { return false; }
+      }
       /* P2 — 아이템 이름·설명·존 표기까지 검사해 수영장/댄스 누수 0건 */
       var hay = String(d.id || '') + ' ' + String(d.name || '') + ' ' + String(d.desc || '') + ' ' + String(d.zone || '') + ' ' + String(d.categoryId || '');
       if (/수영장|수영|파도풀|인피니티풀|풀장|댄스|미러볼|비트\s*플로어|DJ\s*몽글|pool|dance/i.test(hay)) return false;
@@ -310,6 +315,14 @@
       m40OpenFacilities = function () {
         var stage = cityStage();
         var types = ['restaurant', 'bar', 'spa', 'gym'];
+        /* M6.4 — 4F/5F 해금 시에만 새 시설 추가 노출 (잠긴 층·새 게임에서는 기존 4종 그대로) */
+        try {
+          if (window.__HA_M61__ && typeof window.__HA_M61__.floor === 'function') {
+            var m64f3 = window.__HA_M61__.floor(3), m64f4 = window.__HA_M61__.floor(4);
+            if (m64f3 && m64f3.unlocked) types.push('dancehall');
+            if (m64f4 && m64f4.unlocked) types.push('skylounge');
+          }
+        } catch (eM64fn) {}
         /* M6.3.2 [P2] — 헤더 단계 표기 ↔ 3F 헬스장 조기 해금·보는 층 정합 안내 */
         var m632note = '';
         try { if (window.__HA_M632__ && __HA_M632__.facilityStageNote) m632note = __HA_M632__.facilityStageNote(); } catch (eSn32) { m632note = ''; }
@@ -729,7 +742,25 @@
         var bound = m62BoundaryCells(z);
         var doors = [], walls = [];
         for (var bi = 0; bi < bound.length; bi++) { if (bound[bi][2]) doors.push(bound[bi]); else walls.push(bound[bi]); }
-        var cands = doors.concat(walls);
+        /* M6.4 — 문 후보 우선순위: ① 복도와 직교 인접한 기존 문 → ② 복도와 직교 인접한 벽 → ③ 기타 기존 문 → ④ 기타 외부 도달 벽 */
+        var m64DoorRank = function (c, isDoor) {
+          try {
+            var bx = c[0], by = c[1];
+            var dz = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+            for (var di = 0; di < 4; di++) {
+              var zx = bx + dz[di][0], zy = by + dz[di][1];
+              if (zx < z.x1 || zx > z.x2 || zy < z.y1 || zy > z.y2) continue;
+              var ox = bx - dz[di][0], oy = by - dz[di][1];
+              if (ox >= z.x1 && ox <= z.x2 && oy >= z.y1 && oy <= z.y2) continue;
+              var oz = null; try { oz = zoneAt(ox, oy); } catch (eZ) { oz = null; }
+              if (oz && oz.type === 'corridor') return isDoor ? 0 : 1;
+            }
+          } catch (eR) {}
+          return isDoor ? 2 : 3;
+        };
+        var allCands = doors.concat(walls);
+        allCands.sort(function (a, b) { return m64DoorRank(a, !!a[2]) - m64DoorRank(b, !!b[2]); });
+        var cands = allCands;
         var reach = null;
         try { reach = computeReach(null); } catch (er) { reach = null; }
         var W = G.cols;
@@ -1044,6 +1075,8 @@
               var ok = false;
               if (ctx.mode === 'swap' && ctx.zoneId) ok = !!m62SwapPackage(ctx.zoneId, key);
               else if (m62PkgModalCtx && m62PkgModalCtx._m63Handled) ok = true;
+              /* M6.4 — 간편 모드에서는 추천 슬롯 밖 자유 배치(m62BuildPackage)로 새지 않는다 (잔디 틈·복도 반대 문 방지) */
+              else if (window.__HA_M63__ && __HA_M63__.isSimple && __HA_M63__.isSimple() && window.__HA_M63_CHOOSE_PKG__) { ok = !!window.__HA_M63_CHOOSE_PKG__(key); if (ok) { try { closeModal(); } catch (e63) {} } }
               else if (window.__HA_M63_CHOOSE_PKG__ && window.__HA_M63_CHOOSE_PKG__(key)) { ok = true; try { closeModal(); } catch (e63) {} }
               else ok = !!m62BuildPackage(key);
               if (ok && !(ok && ok.needConfirm)) { try { closeModal(); } catch (e1) {} }
@@ -1761,6 +1794,8 @@
       return (typeof G !== 'undefined' && G && G.zones) ? G.zones : [];
     }
     function m62NextGoal() {
+      /* M6.4 — 시설 유도 퀘스트가 진행 중이면 퀘스트 칩 문구를 최우선으로 보여준다 */
+      try { if (window.__HA_M64__ && typeof window.__HA_M64__.goalText === 'function') { var m64g = window.__HA_M64__.goalText(); if (m64g) return m64g; } } catch (eM64g) {}
       try {
         var s = m62Ensure();
         if (s && s.counterStart && !s.firstRoomDone) {

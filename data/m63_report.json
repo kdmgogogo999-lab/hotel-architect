@@ -1,5 +1,5 @@
 {
- "build": "M6.3.3",
+ "build": "M6.4.0",
  "title": "M6.3 합친 C안(3버튼 도크+청사진 슬롯) · GPT #515 P1/P2 · 300일 안전망 · P0 벽 뚫기 수정",
  "S1_static": {
   "build_tag": true,
@@ -194,7 +194,7 @@
  "S4_facility_guard": {
   "guard": "1층 객실 1개 이상이고 해금 후 400원 이상 필요",
   "built": {
-   "cashDelta": 4860,
+   "cashDelta": 4500,
    "z": {
     "st": "valid",
     "rect": [
@@ -369,11 +369,11 @@
   },
   "fixed": {
    "servers1": 1,
-   "barServed": 6,
+   "barServed": 5,
    "audit": {
     "barZones": 1,
     "validBar": 1,
-    "served": 6,
+    "served": 5,
     "servers": 1,
     "chefs": 1,
     "restaurants": 1,
@@ -390,11 +390,11 @@
   "minCash": 199820,
   "final": {
    "day": 301,
-   "cash": 809083,
-   "checkins": 3803,
-   "servedR": 1230,
-   "rev": 647198,
-   "rep": 2.84,
+   "cash": 862935,
+   "checkins": 3791,
+   "servedR": 1951,
+   "rev": 691719,
+   "rep": 2.79,
    "autoRepair": 0,
    "zonesAll": [
     "lobby:valid",
@@ -409,11 +409,11 @@
     "restaurant:valid"
    ],
    "diag": [
-    "⛔ 체크인 정지 — 들어갈 수 있는 객실 0 (청결 70 미만)"
+    "🧹 청소 대기 2개"
    ]
   },
   "wb": 0,
-  "elapsed_s": 46.2
+  "elapsed_s": 29.3
  },
  "S10_wall": {
   "trace": {
@@ -573,5 +573,5 @@
   "repair_facility": "/workspace/hotel-architect-project/screenshots/m63_repair_modal_and_facility.png",
   "advanced_longrun": "/workspace/hotel-architect-project/screenshots/m63_advanced_menu_and_longrun.png"
  },
- "elapsed_s": 156.9
+ "elapsed_s": 120.5
 }

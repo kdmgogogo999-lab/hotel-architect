@@ -22,10 +22,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M6.3.3', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M6.4.0', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M6.3.3 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M6.4.0 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -56,7 +56,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M6.3.3 · 3D ISO';
+      if (line) line.textContent = 'M6.4.0 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -356,7 +356,7 @@ M34_DIALOGS_HTML = '''
 <div class="m34-intro" id="m34Intro" hidden>
   <div class="m34-intro-card">
     <div class="m34-studio">DM소프트</div>
-    <h1 class="m34-title">몽글몽글 호텔 아키텍트</h1>
+    <h1 class="m34-title">귀여운 호텔 키우기</h1>
     <p class="m34-copy">몽글몽글 호텔에 오신 걸 환영해요<br>작은 호텔이 반짝이는 이야기로 자라나요</p>
     <div class="m34-slotbox">
       <div class="m34-slotbox-title">🏨 내 호텔</div>
@@ -397,6 +397,8 @@ M34_DIALOGS_HTML = '''
 
 def main():
     src = read(M1)
+    # M6.4 [동명님 #13953] 게임 이름 변경 — "몽글몽글 호텔 아키텍트" → "귀여운 호텔 키우기" (저장 키 ha_* 는 그대로)
+    src = must_replace(src, '<title>몽글몽글 호텔 아키텍트</title>', '<title>귀여운 호텔 키우기</title>', label='title-name')
 
     # ---------- 1. CSS ----------
     css = read(PROJ / 'm15_style.css')
@@ -470,9 +472,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M6.3.3 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M6.4.0 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.3.3 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.4.0 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -485,7 +487,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M6.3.3" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M6.4.0" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -584,10 +586,11 @@ def main():
     m63extras = read(PARTS / 'm63_simple_ux.js')
     m632extras = read(PARTS / 'm632_fixes.js')
     m633extras = read(PARTS / 'm633_fixes.js')
+    m64extras = read(PARTS / 'm64_quests_and_topfloors.js')
     marker = '  // ---------- 입력 ----------\n'
     if src.count(marker) != 1:
         raise SystemExit('[build] input marker count ' + str(src.count(marker)))
-    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + m59extras + '\n' + m60extras + '\n' + m601extras + '\n' + m602extras + '\n' + m61extras + '\n' + m611extras + '\n' + m612extras + '\n' + m613extras + '\n' + m62extras + '\n' + m63extras + '\n' + m632extras + '\n' + m633extras + '\n' + marker)
+    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + m59extras + '\n' + m60extras + '\n' + m601extras + '\n' + m602extras + '\n' + m61extras + '\n' + m611extras + '\n' + m612extras + '\n' + m613extras + '\n' + m62extras + '\n' + m63extras + '\n' + m632extras + '\n' + m633extras + '\n' + m64extras + '\n' + marker)
 
     # ---------- 4e. rename 2D render and add dispatcher ----------
     src = must_replace(src, '\n  function render() {\n    const w = viewport.clientWidth, h = viewport.clientHeight;\n    ctx.clearRect(0, 0, w, h);',
@@ -855,9 +858,9 @@ def main():
         "          g.state = 'waitServe'; var _m631z = g.serviceZoneId ? zoneById(g.serviceZoneId) : null; var _m631zf = _m631z ? (_m631z.floorId | 0) : (g.floor | 0); g.timer = 9 + Math.max(0, _m631zf) * 5; g.timerMax = g.timer;",
         label='M6.3.1 multi-floor waitServe travel allowance')
     src = must_replace(src,
-        "          g.state = 'using'; g.timer = g.serviceType === 'spa' ? 8 : 6;",
-        "          g.state = 'using'; g.timer = g.serviceType === 'spa' ? 8 : 6; g.timerMax = g.timer;",
-        label='M3.4 using timerMax')
+        "          g.state = 'using'; g.timer = g.serviceType === 'spa' ? 8 : 6;\n          g.bubble = g.serviceType === 'spa' ? '♨️ 힐링 중' : '🏋️ 운동 중'; g.bubbleT = g.timer;",
+        "          g.state = 'using'; g.timer = (g.serviceType === 'spa' || g.serviceType === 'dancehall') ? 8 : (g.serviceType === 'skylounge' ? 10 : 6); g.timerMax = g.timer;\n          g.bubble = g.serviceType === 'spa' ? '♨️ 힐링 중' : g.serviceType === 'dancehall' ? '🪩 신나게 한 곡!' : g.serviceType === 'skylounge' ? '🌇 야경 한 잔!' : '🏋️ 운동 중'; g.bubbleT = g.timer;",
+        label='M3.4/M6.4 using timerMax + dancehall/skylounge bubble')
     src = must_replace(src,
         "  g.state = 'using'; g.timer = 2.5;",
         "  g.state = 'using'; g.timer = 2.5; g.timerMax = 2.5;",
@@ -992,6 +995,29 @@ def main():
         "const FIRST_NAMES = ['민지', '하준', '서연', '도윤', '지우', '시우', '수아', '예준', '채원', '지호', '하은', '주원', '서아', '건우', '윤서', '현우', '다은', '선우', '유나', '연우', '소율', '준서', '지민', '은우', '보라', '태민', '나연', '재원', '아린', '승현', '하율', '동혁', '수빈', '민재', '세아', '진우', '예린', '시헌', '라온', '유진'];",
         "const FIRST_NAMES = ['민지', '하준', '서연', '도윤', '지우', '시우', '수아', '예준', '채원', '지호', '하은', '주원', '서아', '건우', '윤서', '현우', '다은', '선우', '유나', '연우', '소율', '준서', '지민', '은우', '보라', '태민', '나연', '재원', '아린', '승현', '하늘', '동혁', '수빈', '민재', '세아', '진우', '예린', '시헌', '라온', '유진'];",
         label='M6.2.3 guest name 하율→하늘')
+
+    # ===================== M6.4 =====================
+    # 신규 시설(4F 몽글 댄스홀 · 5F 구름 위 스카이라운지) 셀프서비스 파이프라인 확장 (기존 4종 동작 불변)
+    src = must_replace(src,
+        "function serviceSeatTag(type) { return type === 'restaurant' ? 'table' : type === 'bar' ? 'seat' : type === 'spa' ? 'spa_core' : 'gym_equip'; }",
+        "function serviceSeatTag(type) { return type === 'restaurant' ? 'table' : type === 'bar' ? 'seat' : type === 'spa' ? 'spa_core' : type === 'dancehall' ? 'dancehall_core' : type === 'skylounge' ? 'skylounge_core' : 'gym_equip'; }",
+        label='M6.4 serviceSeatTag dancehall/skylounge')
+    src = must_replace(src,
+        "  if (ar === 'photo' && zone.type === 'spa') p += 0.2;\n  return p;",
+        "  if (ar === 'photo' && zone.type === 'spa') p += 0.2;\n  if (zone.type === 'dancehall') { p = 0.30; if (ar === 'music' || ar === 'vip' || ar === 'photo') p += 0.40; }\n  if (zone.type === 'skylounge') { p = 0.26; if (ar === 'vip' || ar === 'photo' || ar === 'music') p += 0.38; }\n  return p;",
+        label='M6.4 serviceChance dancehall/skylounge')
+    src = must_replace(src,
+        "  if (zone.type === 'spa') return 18 + g * 10 + def.tier * 3;\n  return 8 + g * 4 + def.tier;",
+        "  if (zone.type === 'spa') return 18 + g * 10 + def.tier * 3;\n  if (zone.type === 'dancehall') return 20 + g * 8 + def.tier * 3;\n  if (zone.type === 'skylounge') return 24 + g * 9 + def.tier * 3;\n  return 8 + g * 4 + def.tier;",
+        label='M6.4 serviceFee dancehall/skylounge')
+    src = must_replace(src,
+        "          const src = z.type === 'restaurant' ? 'restaurant' : z.type === 'bar' ? 'bar' : z.type === 'spa' ? 'spa' : 'gym';\n          addRevenue(src, fee); g.paid += fee;\n          if (z.type === 'spa') G.stats.spaUsed++; else if (z.type === 'gym') G.stats.gymUsed++;",
+        "          const src = z.type === 'restaurant' ? 'restaurant' : z.type === 'bar' ? 'bar' : z.type === 'spa' ? 'spa' : z.type === 'dancehall' ? 'dancehall' : z.type === 'skylounge' ? 'skylounge' : 'gym';\n          addRevenue(src, fee); g.paid += fee;\n          if (z.type === 'spa') G.stats.spaUsed++; else if (z.type === 'gym') G.stats.gymUsed++; else if (z.type === 'dancehall') G.stats.dancehallUsed = (G.stats.dancehallUsed || 0) + 1; else if (z.type === 'skylounge') G.stats.skyloungeUsed = (G.stats.skyloungeUsed || 0) + 1;\n          try { if (window.__HA_M64__ && typeof window.__HA_M64__.onServiceUse === 'function') window.__HA_M64__.onServiceUse(g, z, inst, fee); } catch (eM64a) {}",
+        label='M6.4 using branch src/stats/hook')
+    src = must_replace(src,
+        "    if (['restaurant', 'bar', 'spa', 'gym'].indexOf(z.type) === -1) continue;",
+        "    if (['restaurant', 'bar', 'spa', 'gym', 'dancehall', 'skylounge'].indexOf(z.type) === -1) continue;",
+        label='M6.4 base chooseService list')
 
     OUT.write_text(src, encoding='utf-8')
     # M4.6 — 호텔 로비 BGM 루프본을 미니앱 폴더로 동봉 (상대경로 src="hotel_lobby_bgm_loop.mp3")

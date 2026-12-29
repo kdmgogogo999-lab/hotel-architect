@@ -1,6 +1,6 @@
 {
- "build": "M6.3.3",
- "ts": "2026-12-29 19:09:09",
+ "build": "M6.4.0",
+ "ts": "2026-12-29 21:24:58",
  "S0_static": {
   "build_tag": true,
   "diag_build": true,
@@ -27,7 +27,7 @@
    "1F": {
     "save": {
      "found": true,
-     "n": 112,
+     "n": 106,
      "id": "g_51",
      "paid": 150,
      "roomUid": "i_7",
@@ -144,6 +144,9 @@
       "maxStaleSeen": 0,
       "toastCount": 0,
       "errors": 0,
+      "forceExits": 0,
+      "exitRecoveries": 0,
+      "forceRemovedIds": [],
       "lastLoad": {
        "at": 6.3,
        "day": 1,
@@ -283,6 +286,9 @@
       "maxStaleSeen": 0,
       "toastCount": 0,
       "errors": 0,
+      "forceExits": 0,
+      "exitRecoveries": 0,
+      "forceRemovedIds": [],
       "lastLoad": {
        "at": 47.8,
        "day": 1,
@@ -306,7 +312,7 @@
     "save": {
      "found": true,
      "n": 128,
-     "id": "g_75",
+     "id": "g_76",
      "paid": 150,
      "roomUid": "i_7",
      "stayZoneId": "z_13",
@@ -335,7 +341,7 @@
      "bed": {
       "state": "in_use",
       "reserved": [
-       "g_75"
+       "g_76"
       ]
      },
      "guestCap": null
@@ -343,7 +349,7 @@
     "after": {
      "active": 4,
      "g": {
-      "id": "g_75",
+      "id": "g_76",
       "state": "toRoom",
       "floor": 0,
       "pathLen": 14,
@@ -359,7 +365,7 @@
       "isGuest": true
      },
      "lastLoad633": {
-      "at": 89.75,
+      "at": 89.6,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -396,7 +402,7 @@
      "nGuests": 0,
      "reserved": [],
      "lastLoad633": {
-      "at": 89.75,
+      "at": 89.6,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -422,8 +428,11 @@
       "maxStaleSeen": 0,
       "toastCount": 0,
       "errors": 0,
+      "forceExits": 0,
+      "exitRecoveries": 0,
+      "forceRemovedIds": [],
       "lastLoad": {
-       "at": 89.75,
+       "at": 89.6,
        "day": 1,
        "rooms": 1,
        "service": 0,
@@ -436,7 +445,7 @@
       },
       "lastRecovery": null
      },
-     "t": 125.1,
+     "t": 125,
      "day": 2,
      "diagErrs": []
     }
@@ -446,16 +455,16 @@
    "save": {
     "found": true,
     "n": 656,
-    "id": "g_96",
+    "id": "g_97",
     "paid": 150,
-    "serviceUid": "i_89",
+    "serviceUid": "i_90",
     "serviceType": "gym",
-    "serviceZoneId": "z_93",
+    "serviceZoneId": "z_94",
     "floor": 0,
     "snapG": {
      "state": "toService",
-     "serviceUid": "i_89",
-     "serviceZoneId": "z_93",
+     "serviceUid": "i_90",
+     "serviceZoneId": "z_94",
      "serviceType": "gym",
      "paid": 150,
      "floor": 0
@@ -466,13 +475,13 @@
    "after": {
     "active": 1,
     "g": {
-     "id": "g_96",
+     "id": "g_97",
      "state": "toService",
      "floor": 0,
      "pathLen": 27,
      "paid": 150,
      "roomUid": "i_7",
-     "serviceUid": "i_89",
+     "serviceUid": "i_90",
      "zoneId": null,
      "stayZoneId": "z_13",
      "timer": 0,
@@ -482,7 +491,7 @@
      "isGuest": true
     },
     "lastLoad633": {
-     "at": 158.5,
+     "at": 158.15,
      "day": 2,
      "rooms": 0,
      "service": 1,
@@ -519,7 +528,7 @@
     "nGuests": 0,
     "reserved": [],
     "lastLoad633": {
-     "at": 158.5,
+     "at": 158.15,
      "day": 2,
      "rooms": 0,
      "service": 1,
@@ -545,8 +554,11 @@
      "maxStaleSeen": 0,
      "toastCount": 0,
      "errors": 0,
+     "forceExits": 0,
+     "exitRecoveries": 0,
+     "forceRemovedIds": [],
      "lastLoad": {
-      "at": 158.5,
+      "at": 158.15,
       "day": 2,
       "rooms": 0,
       "service": 1,
@@ -559,7 +571,7 @@
      },
      "lastRecovery": null
     },
-    "t": 208.8,
+    "t": 208.55,
     "day": 2,
     "diagErrs": []
    }
@@ -621,6 +633,9 @@
      "maxStaleSeen": 0,
      "toastCount": 0,
      "errors": 0,
+     "forceExits": 0,
+     "exitRecoveries": 0,
+     "forceRemovedIds": [],
      "lastLoad": {
       "at": 6.6,
       "day": 1,
@@ -687,6 +702,9 @@
      "maxStaleSeen": 0,
      "toastCount": 0,
      "errors": 0,
+     "forceExits": 0,
+     "exitRecoveries": 0,
+     "forceRemovedIds": [],
      "lastLoad": {
       "at": 6.6,
       "day": 1,
@@ -761,6 +779,9 @@
      "maxStaleSeen": 0,
      "toastCount": 0,
      "errors": 0,
+     "forceExits": 0,
+     "exitRecoveries": 0,
+     "forceRemovedIds": [],
      "lastLoad": {
       "at": 6.6,
       "day": 1,
@@ -827,6 +848,9 @@
      "maxStaleSeen": 0,
      "toastCount": 0,
      "errors": 0,
+     "forceExits": 0,
+     "exitRecoveries": 0,
+     "forceRemovedIds": [],
      "lastLoad": {
       "at": 6.6,
       "day": 1,
@@ -874,7 +898,7 @@
      "isGuest": true
     },
     "lastLoad633": {
-     "at": 6.6,
+     "at": 6.55,
      "day": 1,
      "rooms": 0,
      "service": 0,
@@ -901,8 +925,11 @@
      "maxStaleSeen": 0,
      "toastCount": 1,
      "errors": 0,
+     "forceExits": 0,
+     "exitRecoveries": 0,
+     "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.6,
+      "at": 6.55,
       "day": 1,
       "rooms": 0,
       "service": 0,
@@ -914,7 +941,7 @@
       "guests": 1
      },
      "lastRecovery": {
-      "at": 6.6,
+      "at": 6.55,
       "gid": "g_51",
       "why": "load-legacy-idle",
       "state": "toExit",
@@ -945,7 +972,7 @@
     "nGuests": 0,
     "reserved": [],
     "lastLoad633": {
-     "at": 6.6,
+     "at": 6.55,
      "day": 1,
      "rooms": 0,
      "service": 0,
@@ -971,8 +998,11 @@
      "maxStaleSeen": 0,
      "toastCount": 1,
      "errors": 0,
+     "forceExits": 0,
+     "exitRecoveries": 0,
+     "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.6,
+      "at": 6.55,
       "day": 1,
       "rooms": 0,
       "service": 0,
@@ -984,14 +1014,14 @@
       "guests": 1
      },
      "lastRecovery": {
-      "at": 6.6,
+      "at": 6.55,
       "gid": "g_51",
       "why": "load-legacy-idle",
       "state": "toExit",
       "day": 1
      }
     },
-    "t": 10.7,
+    "t": 10.65,
     "day": 1,
     "diagErrs": []
    }
@@ -1087,6 +1117,9 @@
      "maxStaleSeen": 0,
      "toastCount": 1,
      "errors": 0,
+     "forceExits": 0,
+     "exitRecoveries": 0,
+     "forceRemovedIds": [],
      "lastLoad": {
       "at": 6.5,
       "day": 1,
@@ -1170,6 +1203,9 @@
     "maxStaleSeen": 1.1,
     "toastCount": 0,
     "errors": 0,
+    "forceExits": 0,
+    "exitRecoveries": 0,
+    "forceRemovedIds": [],
     "lastLoad": {
      "at": 6.3,
      "day": 1,
@@ -1293,29 +1329,20 @@
   "overlaps": [],
   "roomPills": [
    {
-    "text": "✨ 방 1 · 400원",
-    "x0": 194.6,
-    "x1": 265.4,
-    "raw0": 194.6,
-    "y": 75,
-    "clamped": false,
-    "hit": false
-   },
-   {
     "text": "✨ 방 2 · 400원",
     "x0": 262.3,
     "x1": 333,
-    "raw0": 345.6,
-    "y": 176,
+    "raw0": 264.6,
+    "y": 251,
     "clamped": true,
     "hit": false
    },
    {
     "text": "✨ 방 1 · 400원",
-    "x0": 194.6,
-    "x1": 265.4,
-    "raw0": 194.6,
-    "y": 75,
+    "x0": 184.6,
+    "x1": 255.4,
+    "raw0": 184.6,
+    "y": 198,
     "clamped": false,
     "hit": false
    },
@@ -1323,17 +1350,17 @@
     "text": "✨ 방 2 · 400원",
     "x0": 262.3,
     "x1": 333,
-    "raw0": 345.6,
-    "y": 176,
+    "raw0": 264.6,
+    "y": 251,
     "clamped": true,
     "hit": false
    },
    {
     "text": "✨ 방 1 · 400원",
-    "x0": 194.6,
-    "x1": 265.4,
-    "raw0": 194.6,
-    "y": 75,
+    "x0": 184.6,
+    "x1": 255.4,
+    "raw0": 184.6,
+    "y": 198,
     "clamped": false,
     "hit": false
    },
@@ -1341,17 +1368,17 @@
     "text": "✨ 방 2 · 400원",
     "x0": 262.3,
     "x1": 333,
-    "raw0": 345.6,
-    "y": 176,
+    "raw0": 264.6,
+    "y": 251,
     "clamped": true,
     "hit": false
    },
    {
     "text": "✨ 방 1 · 400원",
-    "x0": 194.6,
-    "x1": 265.4,
-    "raw0": 194.6,
-    "y": 75,
+    "x0": 184.6,
+    "x1": 255.4,
+    "raw0": 184.6,
+    "y": 198,
     "clamped": false,
     "hit": false
    },
@@ -1359,16 +1386,88 @@
     "text": "✨ 방 2 · 400원",
     "x0": 262.3,
     "x1": 333,
-    "raw0": 345.6,
-    "y": 176,
+    "raw0": 264.6,
+    "y": 251,
+    "clamped": true,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 1 · 400원",
+    "x0": 184.6,
+    "x1": 255.4,
+    "raw0": 184.6,
+    "y": 198,
+    "clamped": false,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 2 · 400원",
+    "x0": 262.3,
+    "x1": 333,
+    "raw0": 264.6,
+    "y": 251,
+    "clamped": true,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 1 · 400원",
+    "x0": 184.6,
+    "x1": 255.4,
+    "raw0": 184.6,
+    "y": 198,
+    "clamped": false,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 2 · 400원",
+    "x0": 262.3,
+    "x1": 333,
+    "raw0": 264.6,
+    "y": 251,
+    "clamped": true,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 1 · 400원",
+    "x0": 184.6,
+    "x1": 255.4,
+    "raw0": 184.6,
+    "y": 198,
+    "clamped": false,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 2 · 400원",
+    "x0": 262.3,
+    "x1": 333,
+    "raw0": 264.6,
+    "y": 251,
+    "clamped": true,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 1 · 400원",
+    "x0": 184.6,
+    "x1": 255.4,
+    "raw0": 184.6,
+    "y": 198,
+    "clamped": false,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 2 · 400원",
+    "x0": 262.3,
+    "x1": 333,
+    "raw0": 264.6,
+    "y": 251,
     "clamped": true,
     "hit": false
    }
   ],
   "pillStats": {
-   "total": 16,
+   "total": 144,
    "clipped": 0,
-   "minX": 3,
+   "minX": 7,
    "maxX": 333
   },
   "ratingTip": {

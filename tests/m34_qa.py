@@ -94,7 +94,7 @@ def main():
         print('[intro]', json.dumps({k: intro[k] for k in ['open', 'w', 'h', 'title', 'copyright', 'startTxt', 'slotCount']}, ensure_ascii=False))
         assert_true(intro['present'] and intro['open'] and not intro['hidden'], intro)
         assert_true(intro['w'] == 390 and intro['h'] == 844, intro)
-        assert_true(intro['title'] == '몽글몽글 호텔 아키텍트', intro['title'])
+        assert_true(intro['title'] == '귀여운 호텔 키우기', intro['title'])   # M6.4 [동명님 #13953] 게임 이름 변경
         assert_true('몽글몽글 호텔에 오신 걸 환영해요' in intro['copy'] and '작은 호텔이 반짝이는 이야기로 자라나요' in intro['copy'], intro['copy'])
         assert_true(intro['studio'] == 'DM소프트', intro['studio'])
         assert_true(intro['copyright'] == '© 2026 DM소프트 · K.D.M', intro['copyright'])

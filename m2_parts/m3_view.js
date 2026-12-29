@@ -109,7 +109,7 @@
     let lastDrawOrder = [];
     const SAFE_X = 6, SAFE_Y = 6;
     // M3.7 — 라벨/말풍선 겹침 정리용 상태
-    let lastBubbles = [], lastDrops = 0, lastOverlaps = 0;
+    let lastBubbles = [], lastDrops = 0, lastOverlaps = 0, lastEmotions = [];
     let m37EnvCache = null;
     function inViewRect(x0, y0, w, h, m) {
       const mm = m === undefined ? 140 : m;
@@ -1058,6 +1058,7 @@
       if (px < m632Mg) px = m632Mg;
       const pcx = px + tw / 2;
       const py = y - hh / 2;
+      try { if (typeof window !== 'undefined') window.__HA_LAST_PILL_RECT__ = { x0: px, y0: py, x1: px + tw, y1: py + hh, cx: pcx, cy: y, text: String(text) }; } catch (eLPR) {}
       ctx.fillStyle = opts.bg || 'rgba(255,253,247,0.94)';
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(px, py, tw, hh, hh / 2); else ctx.rect(px, py, tw, hh);
@@ -1123,7 +1124,7 @@
     function drawOverlays(t, dt) {
       const sc = cam.ppu / S;
       lastLabels = []; labelClampCount = 0;
-      lastGauges = []; lastThoughts = []; lastRoomBadges = []; lastStaffTags = []; lastBubbles = []; lastDrops = 0; lastOverlaps = 0;
+      lastGauges = []; lastThoughts = []; lastRoomBadges = []; lastStaffTags = []; lastBubbles = []; lastEmotions = []; lastDrops = 0; lastOverlaps = 0;
       let thShown = 0;
       // M3.7 — 라벨·말풍선 겹침 전면 정리
       //  ① safe-area 가 우측 사이드 툴 폭·가이드 카드·토스트·컨텍스트 바를 피한다 (끝 글자 잘림 0)
@@ -1368,7 +1369,7 @@
           let gBorder = g.kind.isCritic ? '#8865d6' : 'rgba(232,107,88,0.55)';
           let gBg = 'rgba(255,255,255,0.96)';
           try { if (typeof window !== 'undefined' && window.__HA_M60__ && window.__HA_M60__.bubbleStyle) { const bs = window.__HA_M60__.bubbleStyle(g); if (bs) { if (bs.border) gBorder = bs.border; if (bs.bg) gBg = bs.bg; } } } catch (eM60bs) {}
-          speech.push({ kind: 'guest', id: g.id, text: g.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: g.bubbleT, size: 12, bg: gBg, border: gBorder, fg: '#3a2a20' });
+          speech.push({ kind: 'guest', id: g.id, obj: g, text: g.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: g.bubbleT, size: 12, bg: gBg, border: gBorder, fg: '#3a2a20' });
         }
       }
       for (let i = 0; i < staffOv.length; i++) {
@@ -1377,11 +1378,32 @@
           const _sk = 'staff|' + s.id + '|' + s.bubble;
           if (m601SpeechSeen[_sk] || (m601QuoteActive && m601QuoteActive('staff', s.id, s.bubble))) continue;
           m601SpeechSeen[_sk] = 1;
-          speech.push({ kind: 'staff', id: s.id, text: s.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: s.bubbleT, size: 11.5, bg: 'rgba(235,250,246,0.96)', border: 'rgba(47,158,127,0.5)', fg: '#1f5a4a' });
+          speech.push({ kind: 'staff', id: s.id, obj: s, text: s.bubble, x: o.headP.x, y: (o.gp2 ? o.gy - 16 : o.headP.y - 8), t: s.bubbleT, size: 11.5, bg: 'rgba(235,250,246,0.96)', border: 'rgba(47,158,127,0.5)', fg: '#1f5a4a' });
         }
       }
+      /* M6.4 [동명님 #13824] — 일상 텍스트 대사는 기본 숨김 · 머리 위 감정 아이콘 배지(💖💥🌧️💢😄)로 대체.
+         텍스트는 이벤트·미션/퀘스트·직원 합류 첫 인사·중요 경고만 허용하고 동시 1줄로 제한한다. */
+      let m64Active = false;
+      const m64iconList = [];
+      try {
+        if (typeof window !== 'undefined' && !window.__HA_M64_LEGACY_QUOTES__ && window.__HA_M64__ && typeof window.__HA_M64__.classifyBubble === 'function') {
+          m64Active = true;
+          const ess = [];
+          for (let si = 0; si < speech.length; si++) {
+            const c = speech[si];
+            let v = null;
+            try { v = window.__HA_M64__.classifyBubble(c.kind, c.id, c.text, c.obj); } catch (eCB) { v = { keep: true }; }
+            if (!v) { ess.push(c); continue; }
+            if (v.keep) ess.push(c);
+            if (v.icon) m64iconList.push({ kind: c.kind, id: c.id, icon: v.icon, x: c.x, y: c.y, t: c.t });
+          }
+          speech.length = 0;
+          for (let sj = 0; sj < ess.length; sj++) speech.push(ess[sj]);
+        }
+      } catch (eM64f) {}
       speech.sort(function (a, b) { return b.t - a.t; });
-      const speechCap = Math.min(m571BubbleTotalCap, speech.length);
+      const m64Cap = m64Active ? 1 : m571BubbleTotalCap;
+      const speechCap = Math.min(m64Cap, speech.length);
       for (let i = 0; i < speechCap; i++) {
         const c = speech[i];
         const w = measureW(c.text, c.size, 12);
@@ -1390,11 +1412,38 @@
         pill(c.text, lp.x, lp.y, { bg: c.bg, border: c.border, fg: c.fg, size: c.size });
         lastBubbles.push({ kind: c.kind, id: c.id, text: c.text, x: Math.round(lp.x), y: Math.round(lp.y), size: c.size });
       }
+      /* M6.4 — 머리 위 감정 아이콘 배지 (작은 원형 배지 + 살짝 둥실 애니메이션 · 최대 5개) */
+      try {
+        if (m64Active && m64iconList.length) {
+          m64iconList.sort(function (a, b) { return b.t - a.t; });
+          const seenIc = {};
+          let drawnIc = 0;
+          for (let ii = 0; ii < m64iconList.length && drawnIc < 5; ii++) {
+            const ic = m64iconList[ii];
+            const kI = ic.kind + '|' + ic.id; if (seenIc[kI]) continue; seenIc[kI] = 1;
+            const bob = Math.sin(t * 5.2 + ii * 1.7) * 2.0;
+            const bx = clamp(ic.x, 14, W - 14), by = clamp(ic.y - 4 + bob, 16, H - 14);
+            const bgI = ic.icon === '💖' ? 'rgba(255,226,238,0.97)' : ic.icon === '💥' ? 'rgba(255,232,214,0.97)' : ic.icon === '🌧️' ? 'rgba(226,238,252,0.97)' : ic.icon === '💢' ? 'rgba(255,238,224,0.97)' : 'rgba(255,248,214,0.97)';
+            const bdI = ic.icon === '💖' ? '#f08bb0' : ic.icon === '💥' ? '#e2703a' : ic.icon === '🌧️' ? '#7d9fd0' : ic.icon === '💢' ? '#d9603a' : '#e6b43c';
+            ctx.save();
+            ctx.beginPath(); ctx.arc(bx, by, 11, 0, Math.PI * 2);
+            ctx.fillStyle = bgI; ctx.fill();
+            ctx.lineWidth = 1.6; ctx.strokeStyle = bdI; ctx.stroke();
+            ctx.font = '13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(ic.icon, bx, by + 0.5);
+            ctx.restore();
+            lastEmotions.push({ kind: ic.kind, id: ic.id, icon: ic.icon, x: Math.round(bx), y: Math.round(by) });
+            drawnIc++;
+          }
+        }
+      } catch (eM64ic) {}
       // 객실 AI 생각 말풍선 (M5.0 — 말풍선 총합 상한의 남은 슬롯 안에서만 · 낮은 우선순위)
       const m571ThoughtCap = Math.max(0, m571BubbleTotalCap - lastBubbles.length);
+      const m64HideThoughts = m64Active;
       for (let i = 0; i < guestOv.length; i++) {
         const o = guestOv[i], g = o.g;
         if ((g.m34ThoughtT || 0) > 0 && g.m34Thought && thShown < m571ThoughtCap) {
+          if (m64HideThoughts) { lastThoughts.push({ id: g.id, text: g.m34Thought, hidden: true }); thShown++; continue; }
           const txt = '💭 ' + g.m34Thought;
           const tw = measureW(txt, 11, 12);
           const tp = project(o.gv.x + 0.5, 1.12, o.gv.z + 0.5);
@@ -2055,12 +2104,12 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.3.3', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.4.0', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,
           labels: lastLabels.slice(0, 24), labelClamped: labelClampCount, safeX: SAFE_X, safeY: SAFE_Y,
-          bubbles: lastBubbles.slice(0, 8), bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleTotal: lastBubbles.length + lastThoughts.length, bubbleMinPx: 11, labelDrops: lastDrops, labelOverlaps: lastOverlaps,
+          bubbles: lastBubbles.slice(0, 8), emotions: lastEmotions.slice(0, 8), bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleTotal: lastBubbles.length + lastThoughts.length, bubbleMinPx: 11, labelDrops: lastDrops, labelOverlaps: lastOverlaps,
           safeRight: (m37EnvCache && m37EnvCache.env) ? Math.round(m37EnvCache.env.r) : (W - SAFE_X),
           obstacles: (m37EnvCache && m37EnvCache.env) ? m37EnvCache.env.obs.map(function (o) { return { x0: Math.round(o.x0), y0: Math.round(o.y0), x1: Math.round(o.x1), y1: Math.round(o.y1) }; }) : [],
           glow: selUid, glowFrames: selGlowFrames, cull: lastCull,

@@ -529,7 +529,7 @@ def scenario_s6_p2(b, URL, report):
           __HA_M62__.itemVisible({ id: 'F4', name: '평범한 의자', allowedZones: ['room'] })
         ],
         visBad: vis.filter(d => /수영장|pool|댄스|dance/i.test(String(d.id) + ' ' + String(d.name) + ' ' + String(d.desc || ''))).map(d => d.id),
-        visUnverified: vis.filter(d => d.allowedZones && d.allowedZones.length && d.allowedZones.indexOf('*') === -1 && d.allowedZones.some(a => ['room','lobby','corridor','restaurant','bar','spa','gym','backoffice'].indexOf(a) === -1)).map(d => d.id)
+        visUnverified: vis.filter(d => d.allowedZones && d.allowedZones.length && d.allowedZones.indexOf('*') === -1 && d.allowedZones.some(a => ['room','lobby','corridor','restaurant','bar','spa','gym','backoffice','dancehall','skylounge'].indexOf(a) === -1)).map(d => d.id)
       };
       // 가구 시트 실화면에도 숨김 0
       try { __HA_M33__.openSheet(); } catch (e) {}
@@ -566,7 +566,9 @@ def scenario_s6_p2(b, URL, report):
     }""")
     print('[S6 p2]', json.dumps(r, ensure_ascii=False)[:1200])
     it = r['item']
-    assert_true(it['visible'] == 120 and sorted(it['hidden']) == ['DAN01', 'DAN02', 'DAN03', 'POL01', 'POL02', 'POL03'], ('S6: CATALOG 126종 중 미구현 6종만 숨김(120 노출)', it))
+    # M6.4 의도적 사양 변경: 4F 몽글 댄스홀·5F 스카이라운지 아이템(DH01~03·SK01~03) 6종 추가 → CATALOG 132종.
+    #   미구현 POL/DAN 6종은 항상 숨김 · DH/SK 는 해당 층 해금 전에는 숨김(이 시나리오는 4F 미해금 상태라 DH 3종 숨김 · 5F 해금 시 SK 노출)
+    assert_true(it['total'] == 132 and sorted(it['hidden']) == ['DAN01', 'DAN02', 'DAN03', 'DH01', 'DH02', 'DH03', 'POL01', 'POL02', 'POL03'] and it['visible'] == 123, ('S6: CATALOG 132종 — 미구현 6종 + 잠긴 4F 댄스홀 3종 숨김(123 노출)', it))
     assert_true(it['fake'] == [False, False, False, True], ('S6: allowedZones 전체 배열·이름/설명 검사', it['fake']))
     assert_true(it['visBad'] == [] and it['visUnverified'] == [] and it['sheetBad'] is False, ('S6: 노출 아이템 수영장/댄스 0건', it))
     assert_true(r['polaroid']['got'] and r['polaroid']['got']['day'] == 1 and r['polaroid']['has1'] is True and r['polaroid']['has5'] is False, ('S6: 폴라로이드 앨범은 실제 획득일(1일차) 표시', r['polaroid']))

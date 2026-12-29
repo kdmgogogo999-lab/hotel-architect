@@ -50,8 +50,7 @@
       "overCap": 0,
       "sawWaitWithIn": true,
       "texts": [
-        "🏨0/1",
-        "🏨0/1·⏳4팀"
+        "🏨0/1·⏳1팀"
       ]
     },
     "eatcheck": {
@@ -96,13 +95,13 @@
       "state": "watch",
       "stepKey": "corridor",
       "n": 3,
-      "guestId": "c53_0072feb774553566_m53_3",
+      "guestId": "c53_f716a008c3353543_m53_3",
       "guestFound": true,
       "guestConverted": false,
       "guestState": "enter",
       "guestBubble": "",
       "elapsed": 0,
-      "totalElapsed": 1,
+      "totalElapsed": 0,
       "taps": 0,
       "skipped": 0,
       "useKind": null,
@@ -121,7 +120,7 @@
     },
     "cash": 5000,
     "lastCancel": {
-      "at": 1798536971065,
+      "at": 1798546106475,
       "reason": "undo",
       "stepKey": "corridor",
       "n": 3
@@ -145,14 +144,14 @@
   "A4_kongi": {
     "kong": {
       "id": "s_10",
-      "dir": 4,
+      "dir": 2,
       "view": "3d-atlas",
       "source": "3d-atlas",
-      "frameKey": "kong:4",
+      "frameKey": "kong:2",
       "carrying": true,
       "domeOpen": 0,
-      "x": 300,
-      "y": 349,
+      "x": 220,
+      "y": 381,
       "ppu": 22.6,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -164,7 +163,7 @@
     },
     "guest_px": 22.6,
     "chef_px": 24.5,
-    "anchor_err_max": 0.5722636822537766,
+    "anchor_err_max": 0.9239996867626132,
     "both": [
       {
         "who": "chef",
@@ -173,21 +172,21 @@
         "text": "지글지글, 오늘도 맛있게!",
         "staffId": "s_9",
         "role": "chef",
-        "pushedUp": 0,
+        "pushedUp": 3,
         "anchor": {
-          "x": 316,
-          "y": 289
+          "x": 213,
+          "y": 347
         },
         "rect": {
-          "x0": 183,
-          "y0": 253,
-          "x1": 328,
-          "y1": 275
+          "x0": 140,
+          "y0": 214,
+          "x1": 285,
+          "y1": 236
         },
         "tail": {
-          "x": 316,
-          "tipX": 316,
-          "tipY": 287
+          "x": 213,
+          "tipX": 213,
+          "tipY": 248
         },
         "clampedRight": true,
         "clampedBottom": true
@@ -199,21 +198,21 @@
         "text": "주문 접수 완료! 금방 가져올게요!",
         "staffId": "s_10",
         "role": "server",
-        "pushedUp": 0,
+        "pushedUp": 3,
         "anchor": {
-          "x": 298,
-          "y": 313
+          "x": 223,
+          "y": 346
         },
         "rect": {
-          "x0": 147,
-          "y0": 277,
-          "x1": 328,
-          "y1": 299
+          "x0": 132,
+          "y0": 188,
+          "x1": 313,
+          "y1": 210
         },
         "tail": {
-          "x": 298,
-          "tipX": 298,
-          "tipY": 311
+          "x": 223,
+          "tipX": 223,
+          "tipY": 222
         },
         "clampedRight": true,
         "clampedBottom": true
@@ -349,7 +348,7 @@
       "c1": 4936.95,
       "c2": 4936.95,
       "dupCloses": 9,
-      "txn": "c302c852-e8be-6350:8:DAY_CLOSE"
+      "txn": "6e1af799-c98a-71ca:8:DAY_CLOSE"
     },
     "winter": {
       "season": "winter",
@@ -424,7 +423,7 @@
         "after": 800,
         "need": 100,
         "day": 8,
-        "at": 1798537009075
+        "at": 1798546141088
       }
     },
     "opsCard": {
@@ -443,7 +442,7 @@
     },
     "grid": "/workspace/hotel-architect-project/screenshots/m59_four_seasons_grid.png",
     "pair": "/workspace/hotel-architect-project/screenshots/m59_seasons_spring_winter.png",
-    "mean_abs_diff_spring_winter": 34.43,
+    "mean_abs_diff_spring_winter": 34.94,
     "renderDebug": {
       "poolSize": 48,
       "cap": 48,

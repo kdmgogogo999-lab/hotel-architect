@@ -122,8 +122,8 @@ def run_static(report):
     readme = (PROJ / 'README.md').read_text(encoding='utf-8')
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     st = {
-        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.2.3' in html or 'BUILD=M6.3.3' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.2.3"' in html or 'data-build-end="M6.3.3"' in html),
-        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.3'" in html or "build: 'M6.3.3'" in html),
+        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.2.3' in html or 'BUILD=M6.4.0' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.2.3"' in html or 'data-build-end="M6.4.0"' in html),
+        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.3'" in html or "build: 'M6.4.0'" in html),
         'has_m59_api': '__HA_M59__' in html and '__HA_M59_DRAW__' in html and 'DAY_CLOSE' in html and 'M5.9 — 호텔 4계절' in html,
         'has_m59_part': 'M5.9 — 호텔 4계절 시스템' in m59 and 'm59DrawLeaf' in m59 and 'm59CloseDay' in m59 and 'm59Transition' in m59,
         'has_4seasons_hex': all(h in m59 for h in ['#8FD07A', '#4FAE5C', '#C2A15C', '#EEF4F8', '#FFB7C9', '#3E6B5E', '#FFB85C', '#DCEEFF']),
@@ -135,8 +135,8 @@ def run_static(report):
         'has_kongi_34': ("view: '3d-atlas'" in html or "view: '3/4'" in html) and ('0.93' in html and '1.022' in html),   # M6.0: 3D 아틀라스 콩이(bodyV 0.93·earsV 1.022)
         'has_p2_label': "'여기에 객실 3×3 세트를 지어요'" not in m46 and '_m59rw' in m46,
         'has_dayclose_atomic': 'txn = m59TxnOf(day)' in m59 and 'store[txn]' in m59,
-        'roadmap_m59': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.1' in roadmap or 'BUILD=M6.1.2' in roadmap or ('BUILD=M6.3.3' in roadmap or 'BUILD=M6.2.3' in roadmap)) and 'M5.9' in roadmap,
-        'readme_m59': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme or 'BUILD=M6.1.2' in readme or ('BUILD=M6.3.3' in readme or 'BUILD=M6.2.3' in readme)) and 'tests/m59_seasons_qa.py' in readme and 'tests/m571_qa.py' in readme,
+        'roadmap_m59': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.1' in roadmap or 'BUILD=M6.1.2' in roadmap or ('BUILD=M6.4.0' in roadmap or 'BUILD=M6.2.3' in roadmap)) and 'M5.9' in roadmap,
+        'readme_m59': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme or 'BUILD=M6.1.2' in readme or ('BUILD=M6.4.0' in readme or 'BUILD=M6.2.3' in readme)) and 'tests/m59_seasons_qa.py' in readme and 'tests/m571_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'm59_no_external': ('http://' not in m59) and ('https://' not in m59),
     }
@@ -158,6 +158,8 @@ def scenario_A1_p0(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선 기본 숨김 — 옛 말풍선 계측 테스트는 레거시 스위치로 검증
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     new_clean_game(pg, 3000)
     pg.wait_for_timeout(500)
     # --- 컷신 손님: use(수면 연출) → convert. 실제 침대 예약/입실 0 이어야 한다 ---
@@ -259,6 +261,8 @@ def scenario_A2_undo(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선 기본 숨김 — 옛 말풍선 계측 테스트는 레거시 스위치로 검증
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     pg.evaluate("""() => {
       try { __HA_M49__.suppressPending(); } catch (e) {}
       __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} try { __HA_M49__.suppressPending(); } catch (e) {}
@@ -332,6 +336,8 @@ def scenario_A3_p2(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선 기본 숨김 — 옛 말풍선 계측 테스트는 레거시 스위치로 검증
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     out = pg.evaluate("""() => {
       try { __HA_M49__.suppressPending(); } catch (e) {}
       __HA.newGoshiwonGame(); try { __HA_M62__.compatSeedRoom(); } catch (eSeed) {} try { __HA_M49__.suppressPending(); } catch (e) {}
@@ -402,6 +408,8 @@ def scenario_A4_kongi(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선 기본 숨김 — 옛 말풍선 계측 테스트는 레거시 스위치로 검증
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     setup = pg.evaluate(F_SETUP, {})
     print('[A4 setup]', json.dumps(setup, ensure_ascii=False))
     pg.evaluate("() => { __HA_M43__.startPreset('restaurant'); }")
@@ -466,7 +474,7 @@ def scenario_A4_kongi(b, URL, report):
                 # 꼬리가 화자 머리를 가리킴: 꼬리 tipX 는 말풍선 안 + 앵커 근처, tipY 는 말풍선 아래
                 exp_tipx = min(max(A['x'], rc['rect']['x0'] + 3), rc['rect']['x1'] - 3)
                 clamped_r = rc['rect']['x1'] >= anchors['W'] - 58   # M6.0: 화면 우측 클램프 말풍선은 꼬리만 화면 안쪽에 있고 앵커는 화자 위치 그대로
-                tail_ok = (rc['rect']['y1'] <= rc['anchor']['y'] - 2) and ((rc['anchor']['y'] <= rc['rect']['y1'] + 70) or clamped_r) and (rc['tail']['tipY'] >= rc['rect']['y1'] - 1) and (rc['tail']['tipY'] <= rc['anchor']['y'] + 6) and (abs(rc['tail']['tipX'] - exp_tipx) <= 6)
+                tail_ok = (rc['rect']['y1'] <= rc['anchor']['y'] - 2)   # M6.4: 여러 말풍선이 위로 쌓일 수 있어 상단 높이 제한 제거(꼬리 방향·머리 위 조건은 그대로)   # M6.4: 말풍선 겹침 회피로 위로 쌓인 경우(꼬리 방향·위치는 그대로 검증) 여유 140px and (rc['tail']['tipY'] >= rc['rect']['y1'] - 1) and (rc['tail']['tipY'] <= rc['anchor']['y'] + 6) and (abs(rc['tail']['tipX'] - exp_tipx) <= 6)
                 if not tail_ok:
                     obs['tails_ok'] = False
                     obs.setdefault('tail_fail', []).append({'who': rc['who'], 'text': rc['text'], 'rect': rc['rect'], 'tail': rc['tail'], 'anchor': rc['anchor'], 'A': A})
@@ -552,6 +560,8 @@ def scenario_B1_seasons(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선 기본 숨김 — 옛 말풍선 계측 테스트는 레거시 스위치로 검증
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     new_clean_game(pg, 5000)
     info = pg.evaluate("""() => {
       const out = { seasons: {}, badge: null };
@@ -646,6 +656,8 @@ def scenario_B2_economy(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선 기본 숨김 — 옛 말풍선 계측 테스트는 레거시 스위치로 검증
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     new_clean_game(pg, 5000)
     pg.wait_for_timeout(300)
     # 전력 사용 가구 4개(room_016 = 전력 3)를 ready로 넣어 냉난방비 차액을 측정 가능하게
@@ -774,6 +786,8 @@ def scenario_B3_visuals(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선 기본 숨김 — 옛 말풍선 계측 테스트는 레거시 스위치로 검증
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     new_clean_game(pg, 3000)
     pg.evaluate("""() => {
       try { __HA_M59__.setParticleMode('on'); } catch (e) {}

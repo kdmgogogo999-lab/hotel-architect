@@ -41,7 +41,7 @@
    "day": 7,
    "gameTime": 123.5,
    "clean": 100,
-   "legacyKeys": 39,
+   "legacyKeys": 40,
    "zonesEqual": true,
    "instEqual": true,
    "tilesEqual": true,
@@ -326,7 +326,7 @@
     "elevTrips": 13,
     "swapsUndone": 0,
     "autoCleanAll": 0,
-    "openingFrozen": 19,
+    "openingFrozen": 31,
     "undoCalls": 0,
     "crossPaths": 41,
     "premiumCharged": 0,
@@ -337,14 +337,14 @@
      "rate": 168,
      "bonus": 0.12,
      "extra": 18,
-     "at": 73.69999999999796
+     "at": 72.19999999999804
     },
-    "lastNewAt": 1798536721280,
+    "lastNewAt": 1798545537839,
     "railClicks": 5,
     "lastElevTrip": {
      "from": 3,
      "to": 4,
-     "at": 120.19999999999531
+     "at": 118.6999999999954
     }
    }
   },
@@ -410,7 +410,7 @@
      "inRoom@4",
      "toRoom@1"
     ],
-    "cash": 168340.42,
+    "cash": 168340.37,
     "rev": 336
    }
   },
@@ -635,7 +635,7 @@
   ],
   "after": {
    "vis": false,
-   "gt": 0.3,
+   "gt": 0.39999999999999997,
    "meta": {
     "opening3Done": true,
     "firstGuest": "하늘"

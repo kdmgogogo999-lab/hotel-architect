@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.3.3 QA — 상층 재접속 프런트 예약 영구 고착 P1 + P2 표기/라벨/층 정합
+"""M6.4.0 QA — 상층 재접속 프런트 예약 영구 고착 P1 + P2 표기/라벨/층 정합
 
-  S1  정적 검사 (BUILD=M6.3.3 · m632 토큰 · 문서/노트/ROADMAP/README)
+  S1  정적 검사 (BUILD=M6.4.0 · m632 토큰 · 문서/노트/ROADMAP/README)
   S2  [P1] 1F / 2F / 5F 화면에서 체크인 중 저장 → 재접속:
         · snapshot 손님 frontUid 완전 보존
         · 재로드 직후 유령 예약 0 (lastLoad.removed == 0 · front == 0)
@@ -33,7 +33,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.3.3'
+BUILD = 'M6.4.0'
 COLORS = (72, 48, 30)
 
 
@@ -295,27 +295,27 @@ def scenario_s1_static(report):
     notes = PROJ / 'M6_3_2_NOTES.md'
     qa = PROJ / 'tests' / 'm632_inactive_floor_save_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.3.3' in html and 'data-build-end="M6.3.3"' in html,
-        'diag_build': "build: 'M6.3.3'" in html,
-        'm632_part_in_html': 'window.__HA_M632__ = {' in html and "build: 'M6.3.3'" in m632,
+        'build_tag': 'BUILD=M6.4.0' in html and 'data-build-end="M6.4.0"' in html,
+        'diag_build': "build: 'M6.4.0'" in html,
+        'm632_part_in_html': 'window.__HA_M632__ = {' in html and "build: 'M6.4.0'" in m632,
         'm632_injected_in_build': 'm632_fixes.js' in bld and 'm632extras' in bld,
         'm632_no_external': ('http://' not in m632) and ('https://' not in m632),
         'm632_tokens': all(s in m632 for s in ['m632Reconcile', 'm632Salvage', 'm632GhostReport', 'm632FloorQuest', 'm632FacilityStageNote', 'frontUid', 'm632Keep']),
         'm632_snapshot_frontuid': 't.frontUid = g.frontUid' in m632,
         'm632_periodic_hook': 'M632.acc >= 1.0' in m632 and 'm632Reconcile({ periodic: true })' in m632,
         'm632_save_hook': 'm632Reconcile({ save: true })' in m632,
-        'm63_build': "M63_BUILD = 'M6.3.3'" in m63,
+        'm63_build': "M63_BUILD = 'M6.4.0'" in m63,
         'm63_diagnose_front_stall': ('front_stall' in m63) and ('프런트 예약 고착' in m63) and ('reservefix' in m63) and ('ghostReport' in m63),
         'm63_dock_corridor_first_label': ('복도 먼저 · ' in m63) and ('roomSub' in m63),
         'm62_floor_quest_branch': 'floorQuest' in m62 and 'facilityStageNote' in m62,
         'm43_toast_total': 'm632StaffAdd' in m43 and 'm632TotTxt' in m43,
         'm3v_pill_clamp': ('m632Mg' in m3v) and ('__HA_PILL_LOG__' in m3v) and ('maxPx' in m3v),
         'notes_exists': notes.exists() and ('M6.3.2' in notes.read_text(encoding='utf-8')) and ('m632_inactive_floor_save_qa.py' in notes.read_text(encoding='utf-8')),
-        'roadmap_m632': 'M6.3.3' in roadmap and 'tests/m632_inactive_floor_save_qa.py' in roadmap,
-        'readme_m632': 'M6.3.3' in readme and 'tests/m632_inactive_floor_save_qa.py' in readme,
+        'roadmap_m632': 'M6.4.0' in roadmap and 'tests/m632_inactive_floor_save_qa.py' in roadmap,
+        'readme_m632': 'M6.4.0' in readme and 'tests/m632_inactive_floor_save_qa.py' in readme,
         'readme_clean': ('backup/' not in readme) and ('user_saved_values' not in readme) and ('@gmail' not in readme),
         'qa_exists': qa.exists(),
-        'qa_build_const': ("BUILD = 'M6.3.3'" in qa.read_text(encoding='utf-8')),
+        'qa_build_const': ("BUILD = 'M6.4.0'" in qa.read_text(encoding='utf-8')),
     }
     report['S1_static'] = st
     bad = [k for k, v in st.items() if v is not True]
@@ -362,7 +362,7 @@ def scenario_s2_inactive_save_cycles(b, URL, report):
         res = pg.evaluate(RESUME_CHECKIN_JS, r['gid'])
         print(f'[S2 {name} resume]', json.dumps({k: res.get(k) for k in ('n', 'g', 'stillReserved', 'fronts', 'ghosts', 'checkins', 'checkinBlocked')}, ensure_ascii=False)[:500])
         assert_true(res['stillReserved'] is False, (f'S2 {name}: 체크인 완료 후 카운터 예약 해제', res))
-        # M6.3.3 의도적 적응: 이동 중이던 유료 손님이 정상 재개(toRoom)되면서 4실이 실제로 만실이면
+        # M6.4.0 의도적 적응: 이동 중이던 유료 손님이 정상 재개(toRoom)되면서 4실이 실제로 만실이면
         # 체크인 손님은 '빈 방 없음'으로 정상 퇴장할 수 있다(정지 아님 — 경로 막힘 카운트 0 은 아래에서 확인).
         assert_true(res['g'] is None or res['g']['state'] in ('toRoom', 'inRoom', 'toService', 'toExit', 'waitServe', 'using', 'm51', 'waitClean'), (f'S2 {name}: 체크인 손님 계속 진행(고착 0)', res['g']))
         assert_true(res['ghosts']['total'] == 0, (f'S2 {name}: 체크인 진행 후에도 유령 0', res['ghosts']))
@@ -448,7 +448,8 @@ def scenario_s4_toast_total(b, URL, report):
     c = pg.evaluate("""() => ({ title: document.getElementById('modalTitle').textContent, body: document.getElementById('modalBody').innerText.replace(/\\s+/g,' '),
       ok: !!document.querySelector('[data-m63facok]'), ghost: !!window.__M43_GHOST__ })""")
     print('[S4 confirm]', json.dumps(c, ensure_ascii=False)[:400])
-    assert_true(c['ok'] is True and '4,860원' in c['body'] and '4,500원' in c['body'] and '360원' in c['body'] and c['ghost'] is False, ('S4: 식당 확정 모달 4,860 (4,500+360)', c['body'][:300]))
+    # M6.4 의도적 사양 변경 [동명님 #13679]: 방 4개 완성 → 레스토랑 유도 퀘스트 보상(요리사·서빙 무료 합류 · 계약비 0원) → 설치비 4,500원 안내
+    assert_true(c['ok'] is True and '4,500원' in c['body'] and '완공 보상' in c['body'] and '무료 합류' in c['body'] and '계약비는 호텔이 낼게요' in c['body'] and c['ghost'] is False, ('S4: 식당 확정 모달 4,500 + 완공 보상 무료 합류', c['body'][:300]))
 
     # 확정 클릭 → 토스트를 2.6초간 수집 (m63 토스트 → m43 120ms 토스트 덮어쓰기까지)
     res = pg.evaluate("""async () => {
@@ -463,10 +464,9 @@ def scenario_s4_toast_total(b, URL, report):
     print('[S4 toasts]', json.dumps(res, ensure_ascii=False)[:600])
     joined = ' || '.join(res['toasts'])
     assert_true(res['zone'] == 'valid' and 'chef' in res['roles'] and 'server' in res['roles'], ('S4: 레스토랑 완성 + 요리사·콩이 합류', res))
-    assert_true(any(('레스토랑 완성! 4,860원' in t and '4,500' in t and '360' in t) for t in res['toasts']), ('S4: 즉시 완성 토스트 = 총액 4,860원 (설치 4,500 + 인력 360)', res['toasts']))
-    assert_true(any(('레스토랑 세트 완성! · 4,860원' in t and '설치 4,500' in t and '인력 360' in t) for t in res['toasts']), ('S4: 되돌리기 토스트도 총액 4,860원 (4,500 + 360)', res['toasts']))
-    assert_true(all(('완성! · 4,500원' not in t) and ('완성! 4,500원' not in t) for t in res['toasts']), ('S4: 구 4,500원 완성 토스트 0', res['toasts']))
-    assert_true('완성! · 4,500원' not in joined and '완성! 4,500원' not in joined, ('S4: 토스트에 4,500원 단독 완성 0', res['toasts']))
+    # M6.4 의도적 사양 변경: 보상 인력 무료 합류(계약비 0원) → 완성 토스트는 설치비 4,500원 기준 (유료 인력 360원 합산 없음)
+    assert_true(any(('레스토랑 완성! 4,500원' in t) for t in res['toasts']), ('S4: 즉시 완성 토스트 = 설치 4,500원 (보상 인력 무료)', res['toasts']))
+    assert_true(any(('레스토랑 세트 완성!' in t and '4,500' in t) for t in res['toasts']), ('S4: 되돌리기 토스트도 4,500원 기준', res['toasts']))
     assert_true(len(errs) == 0, ('S4 errs', errs[:5]))
     report['S4_toast_total'] = res
     ctx.close()
@@ -484,7 +484,20 @@ def scenario_s5_label_header_quest(b, URL, report):
       __HA_M61__.unlock(1, {force: true}); __HA_M61__.unlock(2, {force: true}); __HA_M61__.switchFloor(2, {force: true});
       window.__HA_PILL_LOG_ON__ = true; window.__HA_PILL_LOG__ = []; window.__HA_PILL_STATS__ = { total: 0, clipped: 0, minX: 9999, maxX: -1 }; }""")
     pg.wait_for_timeout(800)
-    pl = pg.evaluate("() => ({ pills: window.__HA_PILL_LOG__, stats: window.__HA_PILL_STATS__, slots: __HA_M63__.slots(true).map(s => s.id + ':' + s.kind), floor: __HA_M61__.active() })")
+    # M6.4 의도적 사양 변경: 3F 기본 중앙 복도(4..19) 확장으로 기본 카메라 중심이 달라져
+    #   헬스장 라벨이 좌측 가장자리에 걸리도록 카메라를 오른쪽으로 살짝 팬해 전제(raw0<3)를 만든다.
+    # M6.4: 방 4개 완성 → 레스토랑 퀘스트 팝업 등 '안내' 모달이 떠 있으면 슬롯 라벨이 숨겨지므로 닫고 측정
+    pg.evaluate("() => { try { const S = __HA.G.m64; if (S) { S.pendingPopup = null; for (const k in S.quests) S.quests[k].prompted = true; } } catch(e){} try { const mb = document.getElementById('modalBg'); if (mb) mb.classList.remove('show'); } catch(e2){} window.__HA_PILL_LOG__ = []; }")
+    pg.wait_for_timeout(250)
+    pl = None
+    for dxp in [0.0, 1.0, 1.8, 2.4, 3.0, 3.6, 4.2]:
+        if dxp > 0:
+            pg.evaluate("(dx) => { try { __HA_VIEW3D__.setCam({ gx: 12 + dx, gz: 8.75, snap: true }); window.__HA_PILL_LOG__ = []; } catch(e){} }", dxp)
+            pg.wait_for_timeout(300)
+        pl = pg.evaluate("() => ({ pills: window.__HA_PILL_LOG__, stats: window.__HA_PILL_STATS__, slots: __HA_M63__.slots(true).map(s => s.id + ':' + s.kind), floor: __HA_M61__.active(), draw: window.__HA_M63_DRAW_STATE__, modal: document.getElementById('modalBg').classList.contains('show'), cam: __HA_VIEW3D__.camState(), m64: __HA_M64__.stats().errors })")
+        gp = [x for x in pl['pills'] if '헬스장' in x['text'] and '15,000원' in x['text']]
+        if gp and gp[-1]['raw0'] < 3:
+            break
     gym_pills = [x for x in pl['pills'] if '헬스장' in x['text'] and '15,000원' in x['text']]
     print('[S5 pills]', json.dumps({'n': len(pl['pills']), 'stats': pl['stats'], 'gym': gym_pills[-2:]}, ensure_ascii=False)[:500])
     assert_true(pl['floor'] == 2 and 'f2_gym:gym' in pl['slots'], ('S5: 3F 헬스장 슬롯 존재', pl['slots']))
@@ -675,10 +688,10 @@ def scenario_s7_screenshots(b, URL, report):
     shot3 = SHOTS / '_m632_s3.png'
     pg.screenshot(path=str(shot3))
     compose([str(shot1), str(shot2), str(shot3)],
-            'M6.3.3 — 상층(2F·5F) 재접속 프런트 예약 고착 P1 해결 (384×824)',
+            'M6.4.0 — 상층(2F·5F) 재접속 프런트 예약 고착 P1 해결 (384×824)',
             '2F 보는 중 체크인 저장 → 재로드: frontUid 보존 · 유령 예약 0 · 체크인 계속 → 5F 화면에서 100회 유료 입실~퇴실 통과',
             ['1. 2F 보는 중 — 1F 카운터 체크인(g) 저장', '2. 재로드 직후 — 같은 2F · 유령 0 · 체크인 이어서 진행', '3. 5F 보는 중 100회 유료 사이클 (고착 0 · 중복 결제 0)'],
-            'tests/m632_inactive_floor_save_qa.py · S2 · BUILD=M6.3.3',
+            'tests/m632_inactive_floor_save_qa.py · S2 · BUILD=M6.4.0',
             str(SHOTS / 'm632_inactive_save_ok.png'))
     for f in [shot1, shot2, shot3]:
         try:
@@ -718,13 +731,13 @@ def scenario_s7_screenshots(b, URL, report):
       for (let i = 0; i < 60; i++) {
         const t = document.getElementById('toast');
         const txt = t ? (t.textContent || '') : '';
-        if (txt.indexOf('4,860원') !== -1 && txt.indexOf('완성') !== -1) return { hit: true, txt: txt };
+        if (txt.indexOf('4,500원') !== -1 && txt.indexOf('완성') !== -1) return { hit: true, txt: txt };
         await new Promise(r => setTimeout(r, 8));
       }
       return { hit: false, txt: (document.getElementById('toast') || {}).textContent || '' };
     }""")
     print('[S7 shot2 toast]', json.dumps(hit, ensure_ascii=False)[:200])
-    assert_true(hit['hit'] is True and '4,860원' in hit['txt'], ('S7: 토스트 컷 4,860원', hit))
+    assert_true(hit['hit'] is True and '4,500원' in hit['txt'], ('S7: 토스트 컷 4,500원 (M6.4 보상 인력 무료)', hit))
     p2 = SHOTS / '_m632_l2.png'
     pgB.screenshot(path=str(p2))
     t2 = pgB.evaluate("() => (document.getElementById('toast') || {}).textContent || ''")
@@ -765,10 +778,10 @@ def scenario_s7_screenshots(b, URL, report):
     ctxD.close()
 
     compose([str(p1), str(p2), str(p3), str(p4)],
-            'M6.3.3 — 표기·라벨 정합 (복도 1,515원 · 식당 토스트 4,860원 · 3F 헬스장 라벨 · 예약 고착 복구)',
+            'M6.4.0 — 표기·라벨 정합 (복도 1,515원 · 식당 토스트 4,860원 · 3F 헬스장 라벨 · 예약 고착 복구)',
             '첫 [+ 방] 복도 먼저 1,515원 → 복도 후 400원~ · 식당 완성 토스트 총액 4,860원 · 3F 헬스장 라벨 좌측 잘림 0 · 점검 패널 원클릭',
             ['1. 첫 [+ 방] — 복도 먼저 · 1,515원', '2. 식당 완성 토스트 — 4,860원 (4,500+360)', '3. 3F 헬스장 슬롯 라벨 — 좌측 잘림 0', '4. 점검 패널 — 프런트 예약 고착 + 🧹 예약 정리'],
-            'tests/m632_inactive_floor_save_qa.py · S3~S6 · BUILD=M6.3.3',
+            'tests/m632_inactive_floor_save_qa.py · S3~S6 · BUILD=M6.4.0',
             str(SHOTS / 'm632_labels_and_toast_fixed.png'), panel_w=250)
     for f in [p1, p2, p3, p4]:
         try:
@@ -789,7 +802,7 @@ def main():
     report = {'build': BUILD, 'ts': time.strftime('%Y-%m-%d %H:%M:%S')}
     srv, port = server()
     URL = f'http://127.0.0.1:{port}/index.html'
-    print(f'[M6.3.3 QA] {URL}')
+    print(f'[M6.4.0 QA] {URL}')
     t0 = time.time()
     with sync_playwright() as p:
         b = p.chromium.launch(args=WEBGL_OFF)
@@ -808,7 +821,7 @@ def main():
     srv.shutdown()
     out = DATA / 'm632_report.json'
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'\n[ALL PASS] M6.3.3 QA — report: {out} ({time.time() - t0:.1f}s)')
+    print(f'\n[ALL PASS] M6.4.0 QA — report: {out} ({time.time() - t0:.1f}s)')
 
 
 if __name__ == '__main__':

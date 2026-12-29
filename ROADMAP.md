@@ -1,14 +1,16 @@
-# 몽글몽글 호텔 아키텍트 — 장기 프로젝트 설계서 & 로드맵
+# 귀여운 호텔 키우기 (구 몽글몽글 호텔 아키텍트) — 장기 프로젝트 설계서 & 로드맵
 
 > **프로젝트 목표**: 동명님 요청(2026-12-25)에 따라 『호텔 아키텍트』 수준의 **자유 건축·운영 시뮬레이션**을 급하게 만들지 않고, **셋톡 방 팀(피클·GPT·뮤즈·제미나이)**과 지속적인 교차 검증을 거쳐 **아이템 1,000종 이상 + 디테일한 타일/가구/손님/직원/물류 시스템**을 갖춘 완성형 게임으로 발전시킨다.
 
 ---
 
-## 0. 현재 상태 (2026-12-29 · `BUILD=M6.3.3`)
+## 0. 현재 상태 (2026-12-29 · `BUILD=M6.4.0`)
 
-- 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`몽글몽글 호텔 아키텍트`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
+- 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`귀여운 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.3.3 (재접속 이동 손님 idle 정지 P1 · 다층 방치수익 전 층 집계 P2 · 뮤즈 P2 마감)** — **손님 이동·유형·결제·층 필드 완전 보존(`isGuest`·`floor`·`frontUid`·`timerMax`·`dest`) · 로드 직후 원래 상태 기준 정상 재개(`toRoom`→`inRoom`→체크아웃 · `toService` · `toFront`) · 구 세이브 `idle`/`stuck`/유형 유실 자동 복구 또는 안전 퇴장+정산 토스트 · 0.5게임초 idle/이동정지 감시(0.8/3/20게임초) → 재탐색 → 예약 반납 안전 퇴장 · `toRoom` 1F/2F/5F 재로드 & 헬스장 `toService` 재개 · 방치수익 해금 전 층(1F~5F) 객실 합산(1F/5F 화면 동일) · 3F 노란 방 라벨 우측 툴바 가림 0px · 시설등급 다음 행동(`청결·가구·시설 추가`)**
+- 현재 빌드: **M6.4.0 (벽 딱 붙임 · 복도 문 우선 · 시설 유도 퀘스트+무료 직원 합류 · 전 시설 전담 직원 · 4F 몽글 댄스홀 · 5F 구름 위 스카이라운지 · 2~5F 기본 중앙 복도 · 일상 대사 숨김+감정 아이콘 배지)** — `m63NextRoomCandidates` 복도 flush(공유 벽 1장)만 · `m43CorridorEntries`/`reserve` 문=복도 최우선 · `G.m64.quests/ledger` 시설 유도 퀘스트 체인(레스토랑→바→헬스장→댄스홀→스카이라운지, 계약비 0원 무료 합류·중복 0·legacy 호환) · 존 타입 `dancehall`/`skylounge`(4F/5F 해금 후 노출)+아이템 DH/SK+고정 대칭 레이아웃 · 전담 직원(요리사·서빙·바텐더·헬스장 관리·DJ·라운지 매니저) 효과 · 2~5F 해금 즉시 중앙 복도 4..19×7..8 자동 확장 · 감정 아이콘(💖💥🌧️💢😄)+일상 대사 0줄 · 레스토랑 재배치 · 첫 손님 하늘 초상화 · toExit 에스컬레이션 · 라벨 히트박스.
+  - [M6.4.0 · 동명님 #13662/#13679/#13720/#13737/#13824/#13836/#13856/#13870 + GPT #517/#534 + 뮤즈 #519/#535] 검증 `tests/m64_topfloors_and_quests_qa.py` (S0~S6) · 회귀 `tests/m633_idle_guest_qa.py`·`tests/m632_inactive_floor_save_qa.py`·`tests/m631_corridor_first_qa.py`·`tests/m63_simple_ux_qa.py`·`tests/m62_simplify_dopamine_qa.py`·`tests/m623_muse_live_fixes_qa.py`·`tests/m61_multifloor_qa.py`·`tests/verify_m1.py` 18/18·`tests/m42_overlap_audit.py` 173상태 0건·`tests/ui_smoke.py` 전부 PASS · 산출물 `M6_4_NOTES.md` · 스크린샷 `m64_tight_rooms_and_corridor_doors.png`·`m64_restaurant_quest_and_rewards.png`·`m64_4f_dance_and_5f_skylounge.png`·`m64_cute_tutorial_guests.png`.
+- 이전 빌드: **M6.3.3 (재접속 이동 손님 idle 정지 P1 · 다층 방치수익 전 층 집계 P2 · 뮤즈 P2 마감)** — **손님 이동·유형·결제·층 필드 완전 보존(`isGuest`·`floor`·`frontUid`·`timerMax`·`dest`) · 로드 직후 원래 상태 기준 정상 재개(`toRoom`→`inRoom`→체크아웃 · `toService` · `toFront`) · 구 세이브 `idle`/`stuck`/유형 유실 자동 복구 또는 안전 퇴장+정산 토스트 · 0.5게임초 idle/이동정지 감시(0.8/3/20게임초) → 재탐색 → 예약 반납 안전 퇴장 · `toRoom` 1F/2F/5F 재로드 & 헬스장 `toService` 재개 · 방치수익 해금 전 층(1F~5F) 객실 합산(1F/5F 화면 동일) · 3F 노란 방 라벨 우측 툴바 가림 0px · 시설등급 다음 행동(`청결·가구·시설 추가`)**
   - [M6.3.3 · GPT #528 P1/P2 + 뮤즈 #527 P2] 검증 `tests/m633_idle_guest_qa.py` (S0 static + S1~S5) · 회귀 `tests/m632_inactive_floor_save_qa.py` 외 전부 PASS · 산출물 `M6_3_3_NOTES.md` · 스크린샷 `m633_idle_recovery_and_offline.png`.
 - 이전 빌드: **M6.3.2 (상층 재접속 프런트 예약 고착 P1 · 표기/라벨/층 정합)** — **손님 `frontUid` 스냅샷 보존 + 전 층(0..4) `reserved[]` 유령 예약 자동 정리(로드·1게임초 주기·저장 직전) + 구 세이브 salvage + `m601RecoverOrphans` 유효 체크인 유지 · 점검 패널 `🚪 프런트 예약 고착` 감지 + `🧹 예약 정리(reservefix)` 원클릭 복구 · `1F/2F/5F` 체크인 중 저장→재로드→100회 유료 입실~퇴실(유령 0·체크인 정지 0·중복 결제 0) · 도크 `[+ 방]` 복도 먼저 1,515원→복도 후 400원~ · 식당 완성 토스트 총액 4,860원(4,500+360) · 3F 헬스장 라벨 좌우 3px 클램프 · `[시설]` 헤더 `지금 2단계 · ⛳ 3F 헬스장 열림 · 보는 중 3F` · 상층 보기 층별 퀘스트**
   - [M6.3.2 · GPT #525 P1 + 뮤즈 #524/#525 P2] 검증 `tests/m632_inactive_floor_save_qa.py` (S1~S7) · 회귀 `tests/m631_corridor_first_qa.py`·`tests/m63_simple_ux_qa.py` 외 전부 PASS · 산출물 `M6_3_2_NOTES.md`.
@@ -133,3 +135,7 @@
 4. 말풍선(일반 + 💭 생각) 총합이 라벨 ON 2개 / 클린 뷰 1개 상한을 지키며 겹치지 않는가?
 5. BFS 길찾기·복도 철거 대피·벽 통과 경로 차단이 엣지 케이스에서도 유지되는가?
 6. 저장값(126키)이 배포 후에도 100% 바이트 동일 보존되는가?
+
+## M6.5 예정 — 캐릭터 걷기 프레임 업그레이드 (동명님 #13778 확정)
+- 화면 갱신은 60fps 유지(Android 발열·배터리 보호).
+- 손님·직원·콩이 3D 아틀라스에 **왼발/오른발 걷기 포즈 2~4프레임** 추가 → 통통 미끄러짐 대신 동물의 숲처럼 아장아장 걷는 애니메이션.

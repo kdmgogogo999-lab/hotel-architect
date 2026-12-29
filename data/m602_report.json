@@ -346,7 +346,7 @@
         },
         "guestId": "g_9",
         "day": 22,
-        "at": 1798539385201
+        "at": 1798545587008
       },
       "lastFee": {
         "base": 150,
@@ -439,14 +439,14 @@
       "open": true,
       "rect": {
         "x": 94,
-        "y": 112,
+        "y": 89,
         "w": 236,
-        "h": 589,
-        "bottom": 701
+        "h": 556,
+        "bottom": 645
       },
       "scrollTop": 0,
       "scrollHeight": 643,
-      "clientHeight": 587,
+      "clientHeight": 554,
       "bodyH": 592
     },
     "scroll": [
@@ -503,7 +503,7 @@
         "bedSwaps": 1,
         "openingCuts": 3,
         "barShows": 1,
-        "inspCalls": 11,
+        "inspCalls": 12,
         "lastInsp": {
           "pst": 89,
           "after": 89,
@@ -694,7 +694,7 @@
       },
       "m49": {
         "opened": true,
-        "openedAt": 1798539410653,
+        "openedAt": 1798545609040,
         "openedCount": 1,
         "lastResult": "skip",
         "skippedOpen": true

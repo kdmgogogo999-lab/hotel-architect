@@ -54,3 +54,6 @@
 - 미니앱 배포: `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file /workspace/mini-apps/hotel-tycoon/index.html --seen …` → `ok: updated` (9 files, 저장값 154개 유지) · `mini-app pull` md5 **fcfc2fc537e33546e36eebda9f6ac297** = 로컬 md5 일치 (`backup/m633_pulled_index.html`).
 - 저장값 보존: 배포 전 154키 백업 → 배포 후 154키 · **누락 0 · 삭제 0 · 신규 0** (변경 27키는 사용자 플레이 중 자동저장 진화분만 — `backup/m633_state_compare.json`).
 - GitHub Release **v6.3.3**: `hotel-architect-m633-runnable.zip` **3,671,740 bytes** (3.50 MiB / 3.67 MB) · HTTP 200 · sha256 **072ac2a024585f895066a906aa60163e7b50be30350ff31600eb193c24aa716f** (64자, 재다운로드 해시 일치 · digest 필드 일치) · 구성 10파일(index.html + bgm + 아틀라스 8장, 백업/개인정보 0).
+
+---
+> M6.4.0 회귀 유지: BUILD=M6.4.0 에서도 `tests/m633_idle_guest_qa.py` S0~S5 ALL PASS (toExit 3회 실패 강제 안전 제거 추가, recoveries≤4·잔존 0·중복 결제 0).

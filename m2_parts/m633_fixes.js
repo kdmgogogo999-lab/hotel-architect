@@ -23,14 +23,15 @@
   'use strict';
 
   var M633 = {
-    build: 'M6.3.3',
+    build: 'M6.4.0',
     stats: {
       snapshots: 0, restores: 0, restoredToRoom: 0, restoredToService: 0, restoredToFront: 0,
       legacyRecovered: 0, kindRestored: 0, safeExits: 0, timerFixes: 0,
       guardTicks: 0, recoveries: 0, maxStaleSeen: 0, toastCount: 0, errors: 0,
+      forceExits: 0, exitRecoveries: 0, forceRemovedIds: [],
       lastLoad: null, lastRecovery: null
     },
-    lastLoad: null, acc: 0, paused: false, track: {}
+    lastLoad: null, acc: 0, paused: false, track: {}, exitFails: {}
   };
 
   var M633_KNOWN = { enter: 1, toFront: 1, waitFront: 1, checkin: 1, toRoom: 1, inRoom: 1, toService: 1, waitServe: 1, using: 1, m51: 1, waitClean: 1, toExit: 1, resume: 1 };
@@ -361,6 +362,7 @@
       if (ok && typeof G !== 'undefined' && G) {
         M633.stats.restores++;
         M633.track = {};
+        M633.exitFails = {};
         M633.acc = 0;
         m633AfterRestore(snapArg);
       }
@@ -378,9 +380,44 @@
     return false;
   }
   function m633Sig(g) {
+    /* M6.4 [GPT #534 · 뮤즈 #535 P1] — 엘리베이터 대기 상태(state:target)를 sig 에 포함해 대기 중 오탐·누락을 구분 */
     return (g.state || '?') + '|' + (g.floor | 0) + '|' + Math.round((g.x || 0) * 10) + '|' + Math.round((g.y || 0) * 10) + '|' + (g.path ? g.path.length : 0) +
       '|' + (isFinite(g.timer) ? Math.round((g.timer || 0) * 10) : 'x') + '|' + (g.m51 && g.m51.phase ? g.m51.phase : '') +
-      '|' + (g.m61Wait ? Math.round(g.m61Wait * 10) : '');
+      '|' + (g.m61Wait ? Math.round(g.m61Wait * 10) : '') +
+      '|' + (g.m61Elev ? ('el:' + (g.m61Elev.state || '') + ':' + (g.m61Elev.target | 0)) : '');
+  }
+  /* M6.4 — toExit 복구가 연속 3회 실패한 손님을 실제로 손님 목록에서 안전 제거 (예약·대기열 전부 해제 · 중복 결제 0) */
+  function m633ForceRemoveGuest(ge) {
+    try {
+      if (!ge) return false;
+      var g = g633();
+      m633ReleaseHolds(ge);
+      ge.serviceUid = null; ge.serviceZoneId = null; ge.serviceType = null; ge.zoneId = null;
+      try {
+        for (var ji = g.jobs.length - 1; ji >= 0; ji--) {
+          var j = g.jobs[ji];
+          if (j && j.guestId === ge.id) {
+            if (j.assignedStaffId) {
+              for (var si = 0; si < g.staff.length; si++) {
+                var stf = g.staff[si];
+                if (stf && stf.jobId === j.id) { stf.jobId = null; stf.state = 'idle'; stf.path = []; stf.bubble = ''; stf.bubbleT = 0; }
+              }
+            }
+            g.jobs.splice(ji, 1);
+          }
+        }
+      } catch (eJ) {}
+      try { if (ge.roomUid) { var ri = inst633(ge.roomUid); if (ri && typeof releaseSeat === 'function') releaseSeat(ri, ge.id); } } catch (eR) {}
+      var idx = -1;
+      for (var i = 0; i < g.guests.length; i++) if (g.guests[i] && g.guests[i].id === ge.id) { idx = i; break; }
+      if (idx !== -1) g.guests.splice(idx, 1);
+      M633.stats.forceExits++;
+      if (M633.stats.forceRemovedIds.length < 20) M633.stats.forceRemovedIds.push(ge.id);
+      M633.stats.lastForceExit = { at: Math.round(now633() * 100) / 100, gid: ge.id, x: Math.round((ge.x || 0) * 100) / 100, y: Math.round((ge.y || 0) * 100) / 100, day: (g && g.day) || 1 };
+      toast633('⚠️ 이동이 막힌 손님 1명을 안전하게 정산하고 내보냈어요 (중복 결제 0)');
+      M633.stats.safeExits++;
+      return true;
+    } catch (e) { M633.stats.errors++; return false; }
   }
   function m633GuardTick() {
     var g = g633(); if (!g || !g.guests) return;
@@ -413,6 +450,20 @@
       var dueAny = (!vertical && stale >= 20.0) || (vertical && stale >= 45.0);
       if (!(dueBad || dueMove || dueAny)) continue;
       var why = dueBad ? ('bad-state:' + st) : (dueMove ? ('stalled:' + st) : ('max-stale:' + st));
+      if (st === 'toExit') {
+        /* M6.4 [GPT #534 · 뮤즈 #535 P1] — toExit 경로 재계산 복구가 연속 3회 실패하면 반복하지 않고 강제 안전 퇴장으로 에스컬레이션 */
+        M633.exitFails[key] = (M633.exitFails[key] || 0) + 1;
+        M633.stats.exitRecoveries++;
+        if (M633.exitFails[key] >= 3) {
+          m633ForceRemoveGuest(ge);
+          delete M633.track[key]; delete M633.exitFails[key];
+          continue;
+        }
+        m633RecoverGuest(ge, why);
+        M633.track[key] = { sig: m633Sig(ge), since: now, state: ge.state };
+        continue;
+      }
+      M633.exitFails[key] = 0;
       var res = m633RecoverGuest(ge, why);
       if (res === 'exit') {
         toast633('⚠️ 이동이 막힌 손님 1명을 안전하게 정산하고 내보냈어요 (중복 결제 0)');
@@ -420,7 +471,7 @@
       /* 복구 직후 다시 타이머를 재기 시작 */
       M633.track[key] = { sig: m633Sig(ge), since: now, state: ge.state };
     }
-    for (var k in M633.track) if (Object.prototype.hasOwnProperty.call(M633.track, k) && !seen[k]) delete M633.track[k];
+    for (var k in M633.track) if (Object.prototype.hasOwnProperty.call(M633.track, k) && !seen[k]) { delete M633.track[k]; delete M633.exitFails[k]; }
   }
 
   var __m633PrevSimulate = simulate;
@@ -463,10 +514,12 @@
     window.__HA_M633__ = {
       build: M633.build,
       stats: function () { return json633(M633.stats) || {}; },
-      resetStats: function () { M633.stats = { snapshots: 0, restores: 0, restoredToRoom: 0, restoredToService: 0, restoredToFront: 0, legacyRecovered: 0, kindRestored: 0, safeExits: 0, timerFixes: 0, guardTicks: 0, recoveries: 0, maxStaleSeen: 0, toastCount: 0, errors: 0, lastLoad: null, lastRecovery: null }; M633.lastLoad = null; return true; },
+      resetStats: function () { M633.stats = { snapshots: 0, restores: 0, restoredToRoom: 0, restoredToService: 0, restoredToFront: 0, legacyRecovered: 0, kindRestored: 0, safeExits: 0, timerFixes: 0, guardTicks: 0, recoveries: 0, maxStaleSeen: 0, toastCount: 0, errors: 0, forceExits: 0, exitRecoveries: 0, forceRemovedIds: [], lastLoad: null, lastRecovery: null }; M633.lastLoad = null; M633.exitFails = {}; return true; },
       lastLoad: function () { return M633.lastLoad ? json633(M633.lastLoad) : null; },
       pause: function (on) { M633.paused = !!on; return M633.paused; },
       guard: m633GuardTick,
+      forceRemove: m633ForceRemoveGuest,
+      exitFails: function () { return json633(M633.exitFails) || {}; },
       recoverGuest: m633RecoverGuest,
       resumeToRoom: m633ResumeToRoom,
       resumeService: m633ResumeService,

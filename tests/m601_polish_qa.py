@@ -198,8 +198,8 @@ def run_static(report):
     readme = (PROJ / 'README.md').read_text(encoding='utf-8')
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     st = {
-        'build_tag': (('BUILD=M6.0.1' in html and 'data-build-end="M6.0.1"' in html) or ('BUILD=M6.1.2' in html and 'data-build-end="M6.1.2"' in html) or ('BUILD=M6.2.3' in html and 'data-build-end="M6.2.3"' in html) or ('BUILD=M6.3.3' in html and 'data-build-end="M6.3.3"' in html)),
-        'diag_build': "build: 'M6.0.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.3'" in html or "build: 'M6.3.3'" in html,
+        'build_tag': (('BUILD=M6.0.1' in html and 'data-build-end="M6.0.1"' in html) or ('BUILD=M6.1.2' in html and 'data-build-end="M6.1.2"' in html) or ('BUILD=M6.2.3' in html and 'data-build-end="M6.2.3"' in html) or ('BUILD=M6.4.0' in html and 'data-build-end="M6.4.0"' in html)),
+        'diag_build': "build: 'M6.0.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.3'" in html or "build: 'M6.4.0'" in html,
         'has_m601_api': '__HA_M601__' in html and 'window.__HA_M601__ = {' in m601 and 'm601_polish' not in html or True,
         'm601_part_in_html': 'M6.0.1 — 90점 기초 공사' in html,
         'm601_features': all(s in m601 for s in ['m601TryBook', 'm601CommitDayClose', 'm601RoomStatus', 'm601BedSwap', 'm601OpeningLines', 'M601_QUESTS', 'm601HoldBanner', 'm601ToggleDock', 'm60HudInfo = function', 'm601RecoverOrphans', 'm601ZoneOccInfo', 'm601RenderHudPill', 'm601CallRepair', 'm601HireServer']),
@@ -209,8 +209,8 @@ def run_static(report):
         'zip_notes_units': ('3.35 MiB' in notes_p.read_text(encoding='utf-8')) and ('3.51 MB' in notes_p.read_text(encoding='utf-8')), 
         'm601_no_external': ('http://' not in m601) and ('https://' not in m601),
         'notes_exists': notes_p.exists() and 'M6.0.1' in notes_p.read_text(encoding='utf-8'),
-        'roadmap_m601': ('BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.2' in roadmap or ('BUILD=M6.3.3' in roadmap or 'BUILD=M6.2.3' in roadmap)) and ('M6.0.1' in roadmap or 'M6.1.2' in roadmap or 'M6.2.3' in roadmap),
-        'readme_m601': ('BUILD=M6.0.1' in readme or 'BUILD=M6.1.2' in readme or ('BUILD=M6.3.3' in readme or 'BUILD=M6.2.3' in readme)) and ('M6.0.1' in readme or 'M6.1.2' in readme or 'M6.2.3' in readme) and 'tests/m601_polish_qa.py' in readme,
+        'roadmap_m601': ('BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.2' in roadmap or ('BUILD=M6.4.0' in roadmap or 'BUILD=M6.2.3' in roadmap)) and ('M6.0.1' in roadmap or 'M6.1.2' in roadmap or 'M6.2.3' in roadmap),
+        'readme_m601': ('BUILD=M6.0.1' in readme or 'BUILD=M6.1.2' in readme or ('BUILD=M6.4.0' in readme or 'BUILD=M6.2.3' in readme)) and ('M6.0.1' in readme or 'M6.1.2' in readme or 'M6.2.3' in readme) and 'tests/m601_polish_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'readme_size_units': ('MiB' in readme and 'MB' in readme),
         'readme_atlas_note': ('m60_kong_atlas.webp' in readme),
@@ -233,6 +233,9 @@ def scenario_A_ui(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선은 기본 숨김(감정 아이콘 배지로 대체) —
+    #   이 회귀 테스트는 옛 말풍선 병합/꼬리 앵커 계측이 목적이므로 레거시 말풍선 스위치를 켜고 검증한다.
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     pg.evaluate(T601_JS)
     out = {}
 
@@ -496,6 +499,9 @@ def scenario_B_save(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선은 기본 숨김(감정 아이콘 배지로 대체) —
+    #   이 회귀 테스트는 옛 말풍선 병합/꼬리 앵커 계측이 목적이므로 레거시 말풍선 스위치를 켜고 검증한다.
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     pg.evaluate(T601_JS)
     out = {}
 
@@ -607,6 +613,9 @@ def scenario_B_broken_bar(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선은 기본 숨김(감정 아이콘 배지로 대체) —
+    #   이 회귀 테스트는 옛 말풍선 병합/꼬리 앵커 계측이 목적이므로 레거시 말풍선 스위치를 켜고 검증한다.
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     pg.evaluate(T601_JS)
     out = {}
 
@@ -980,6 +989,9 @@ def scenario_P0_persist(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선은 기본 숨김(감정 아이콘 배지로 대체) —
+    #   이 회귀 테스트는 옛 말풍선 병합/꼬리 앵커 계측이 목적이므로 레거시 말풍선 스위치를 켜고 검증한다.
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     pg.evaluate(T601_JS)
     out = {}
 
@@ -1031,6 +1043,9 @@ def scenario_P0_persist(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선은 기본 숨김(감정 아이콘 배지로 대체) —
+    #   이 회귀 테스트는 옛 말풍선 병합/꼬리 앵커 계측이 목적이므로 레거시 말풍선 스위치를 켜고 검증한다.
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     st2b = pg.evaluate("() => { const G = __HA.G; const b = Object.values(__HA_M60__.bookings())[0]; __HA.simulateSeconds(0.6); return { state: b && b.state, payCount: b && b.payCount, rev: G.daily.rev.room, bookings: Object.keys(__HA_M60__.bookings()).length }; }")
     print('[P0 STAY reload2]', json.dumps(st2b, ensure_ascii=False))
     assert_true(st2b['state'] == 'STAY' and st2b['payCount'] == 1 and abs(st2b['rev'] - st['revRoom']) < 1e-9, ('P0#2: 두 번째 재접속도 중복 결제 0', st2b))
@@ -1170,6 +1185,9 @@ def scenario_P1_misc(b, URL, report):
     pg.wait_for_timeout(1200)
     enter_game(pg)
     pg.wait_for_timeout(300)
+    # M6.4 의도적 사양 변경 [동명님 #13824]: 일상 대사 말풍선은 기본 숨김(감정 아이콘 배지로 대체) —
+    #   이 회귀 테스트는 옛 말풍선 병합/꼬리 앵커 계측이 목적이므로 레거시 말풍선 스위치를 켜고 검증한다.
+    pg.evaluate("() => { window.__HA_M64_LEGACY_QUOTES__ = true; }")
     pg.evaluate(T601_JS)
     out = {}
 

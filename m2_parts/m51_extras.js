@@ -549,6 +549,16 @@
     }
     function m51QuotePush(qrec) {
       var now = m51Ms();
+      /* M6.4 [동명님 #13824] — 일상 대사 말풍선(요리·주문·서빙·손님 한마디)은 기본 숨김 → 머리 위 감정 아이콘(💖💥🌧️💢😄)으로 대체.
+         중요 경고·이벤트·첫 인사는 m3_view speech 경로(essential)로만 표시한다.
+         옛 말풍선 꼬리/앵커 기하 계측용 레거시 스위치: window.__HA_M64_LEGACY_QUOTES__ = true */
+      try {
+        if (typeof window !== 'undefined' && !window.__HA_M64_LEGACY_QUOTES__ && !qrec.essential) {
+          if (window.__HA_M64__ && typeof window.__HA_M64__.onDailyQuote === 'function') { try { window.__HA_M64__.onDailyQuote(qrec); } catch (e0) {} }
+          m51QuoteMergeStat.muted = (m51QuoteMergeStat.muted || 0) + 1;
+          return 'muted';
+        }
+      } catch (eM64q) {}
       m51QuotePrune(now);
       var key = m51QuoteSpeakerKey(qrec);
       for (var i = 0; i < m51Quotes.length; i++) {
@@ -2367,7 +2377,7 @@
 
     /* ---------------- 11) 공개 API ---------------- */
     window.__HA_M51__ = {
-      build: 'M6.3.3',
+      build: 'M6.4.0',
       keys: M51_KEYS.slice(),
       dishes: function () { return M51_DISHES.map(function (d) { return { id: d.id, no: d.no, cat: d.cat, name: d.name, star: d.star, min: d.min, price: d.price, form: d.form }; }); },
       categories: function () { return M51_CATS.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; }); },

@@ -1,0 +1,478 @@
+{
+ "build": "M6.4.0",
+ "ts": "2026-12-29 21:19:41",
+ "S0": {
+  "build_tag": true,
+  "diag_build": true,
+  "m64_part": true,
+  "m64_tokens": true,
+  "new_facilities": true,
+  "emotion_icons": true,
+  "tight_candidates": true,
+  "corridor_door_first": true,
+  "top_corridor": true,
+  "toexit_escalation": true,
+  "pill_hittest": true,
+  "restaurant_layout": true,
+  "docs_readme": true,
+  "docs_roadmap": true,
+  "docs_notes": true,
+  "readme_clean": true
+ },
+ "S1": {
+  "rooms": [
+   [
+    4,
+    2,
+    7,
+    5
+   ],
+   [
+    9,
+    2,
+    12,
+    5
+   ],
+   [
+    14,
+    2,
+    17,
+    5
+   ],
+   [
+    19,
+    2,
+    22,
+    5
+   ],
+   [
+    11,
+    10,
+    14,
+    13
+   ],
+   [
+    16,
+    10,
+    19,
+    13
+   ],
+   [
+    1,
+    10,
+    4,
+    13
+   ],
+   [
+    21,
+    10,
+    24,
+    13
+   ]
+  ],
+  "doors": 10,
+  "shot": "screenshots/m64_tight_rooms_and_corridor_doors.png"
+ },
+ "S2": {
+  "popup": {
+   "shown": true,
+   "hasTitle": true,
+   "hasProg": true,
+   "hasLater": true,
+   "hasReward": true,
+   "hasNote": true
+  },
+  "restaurant": {
+   "cashDelta": 4500,
+   "ledger": {
+    "at": 3.099999999999997,
+    "day": 1,
+    "roles": [
+     "chef",
+     "server"
+    ],
+    "staffIds": [
+     "s_54",
+     "s_55"
+    ],
+    "skipped": [],
+    "names": [
+     "요리사 1명",
+     "서빙 직원 1명"
+    ],
+    "legacy": false
+   }
+  },
+  "bar": {
+   "cashDelta": 8000,
+   "bartender": [
+    {
+     "id": "s_69",
+     "m64": "q_bar",
+     "x": 15,
+     "y": 11
+    }
+   ]
+  },
+  "questsAfterReload": {
+   "q_restaurant": {
+    "state": "done",
+    "openedAt": 0.1,
+    "prompted": true,
+    "builtAt": 3.099999999999997,
+    "used0": 0,
+    "doneAt": 14.250000000000068
+   },
+   "q_bar": {
+    "state": "done",
+    "openedAt": 14.250000000000068,
+    "prompted": true,
+    "builtAt": 15.450000000000085,
+    "used0": 0,
+    "doneAt": 17.800000000000118
+   },
+   "q_gym": {
+    "state": "open",
+    "openedAt": 17.90000000000012,
+    "prompted": true
+   }
+  },
+  "legacy": {
+   "q_restaurant": {
+    "state": "done",
+    "legacyDone": true,
+    "doneAt": 0.2
+   },
+   "q_bar": {
+    "state": "open",
+    "openedAt": 0.2,
+    "prompted": true
+   }
+  },
+  "shot": "screenshots/m64_restaurant_quest_and_rewards.png"
+ },
+ "S3": {
+  "build": {
+   "cashDelta": 6000,
+   "staff": [
+    "dj@7,10:f3:q_dancehall"
+   ],
+   "doors": [
+    [
+     7,
+     9
+    ],
+    [
+     12,
+     9
+    ]
+   ]
+  },
+  "use": {
+   "used": 1,
+   "rev": 80,
+   "paid": 80,
+   "satDelta": 18,
+   "bonusDelta": 1,
+   "lastBonus": {
+    "at": 1798546818767,
+    "type": "dancehall",
+    "role": "dj",
+    "fee": 64,
+    "bonus": 16,
+    "sat": 8,
+    "gid": "g_m64_dancehall_6993"
+   },
+   "reviews": [
+    {
+     "stars": 5,
+     "text": "댄스홀에서 신나게 춤추고 왔어요! 밤이 반짝였어요 ✨",
+     "facility": "dancehall"
+    }
+   ],
+   "after": {
+    "state": "using",
+    "svcOk": [
+     "dancehall"
+    ]
+   }
+  },
+  "reload": {
+   "active": 3,
+   "z": "valid",
+   "insts": [
+    "DH01:ready",
+    "DH02:ready",
+    "DH03:ready"
+   ],
+   "dj": 1,
+   "ghosts": 0
+  }
+ },
+ "S4": {
+  "build": {
+   "cashDelta": 8700,
+   "staff": [
+    "loungemgr@7,11:f4:q_skylounge"
+   ],
+   "doors": [
+    [
+     7,
+     9
+    ],
+    [
+     12,
+     9
+    ]
+   ]
+  },
+  "use": {
+   "used": 1,
+   "rev": 86,
+   "paid": 86,
+   "satDelta": 18,
+   "bonusDelta": 1,
+   "lastBonus": {
+    "at": 1798546830792,
+    "type": "skylounge",
+    "role": "loungemgr",
+    "fee": 72,
+    "bonus": 14,
+    "sat": 8,
+    "gid": "g_m64_skylounge_768"
+   },
+   "reviews": [],
+   "after": {
+    "state": "using",
+    "svcOk": [
+     "skylounge"
+    ]
+   }
+  },
+  "reload": {
+   "active": 4,
+   "z": "valid",
+   "insts": [
+    "SK01:ready",
+    "SK03:ready",
+    "SK02:ready",
+    "SK02:ready",
+    "SK03:ready"
+   ],
+   "mgr": 1,
+   "ledger": {
+    "at": 1.1500000000000004,
+    "day": 1,
+    "roles": [
+     "loungemgr"
+    ],
+    "staffIds": [
+     "s_21"
+    ],
+    "skipped": [],
+    "names": [
+     "라운지 매니저 1명"
+    ],
+    "legacy": false,
+    "bonus": 300
+   }
+  },
+  "shot": "screenshots/m64_4f_dance_and_5f_skylounge.png"
+ },
+ "S5_inv_538": {
+  "g_m64_inv_rest": {
+   "init": null,
+   "after30": null,
+   "left": true,
+   "progressed": true
+  },
+  "g_m64_inv_room": {
+   "init": "m51",
+   "after30": "m51",
+   "left": false,
+   "progressed": false
+  },
+  "g_m64_inv_front": {
+   "init": "waitFront",
+   "after30": "waitFront",
+   "left": false,
+   "progressed": false
+  },
+  "g_m64_inv_waitfront": {
+   "init": "checkin",
+   "after30": "m51",
+   "left": false,
+   "progressed": true
+  },
+  "g_m64_inv_exit": {
+   "init": "toFront",
+   "after30": "inRoom",
+   "left": false,
+   "progressed": true
+  }
+ },
+ "S5": {
+  "pillHit": {
+   "slot": "f2_room2",
+   "modal": {
+    "shown": true,
+    "title": "✨ 방 2 자리 — 무엇을 지을까요?",
+    "body": "📅 1일차 08:38\n💰 80,485\n⭐ 3.0\n(0)\n🏨0/0\n🗺️\n🔊\n⏸\n1x\n2x\n3x\n🌸 봄\n5단계 「도시의 랜드마크」\n＋\n－\n⌖\n🎬\n🗺️\n📋\n🏷️\n⋯\n🚪 문이 알맞은 자리에 자동으로 달렸어요!\n5F\n🔒12천\n4F\n🔒8천\n3F\n보는 중\n2F\n1F\n✨\n0/5\n📸\n1/6\n👑\n0\n🎯 🛏️ 첫 방 만들기 — [+ 방] 400원~\n⭐3.0→4.5 · 🏨 1F→5F 예정\n▼ 접기\n🛏️\n＋ 방\n400원~ · 2탭\n🍽️\n시설\n식당·바·스파·헬스\n👷\n직원\n2명 근무 중\n✨ 방 2 자리 — 무엇을 지을까요"
+   }
+  },
+  "toExit": {
+   "residual": 0,
+   "recoveries": 2,
+   "exitRecoveries": 3,
+   "forceExits": 1,
+   "forceIds": [
+    "g_m64_toexit"
+   ],
+   "snaps": [
+    {
+     "i": 0,
+     "still": true,
+     "rec": 0,
+     "exitRec": 0,
+     "fe": 0,
+     "st": "toExit"
+    },
+    {
+     "i": 1,
+     "still": true,
+     "rec": 1,
+     "exitRec": 1,
+     "fe": 0,
+     "st": "toExit"
+    },
+    {
+     "i": 2,
+     "still": true,
+     "rec": 2,
+     "exitRec": 2,
+     "fe": 0,
+     "st": "toExit"
+    },
+    {
+     "i": 3,
+     "still": false,
+     "rec": 2,
+     "exitRec": 3,
+     "fe": 1,
+     "st": null
+    }
+   ],
+   "errs": 0
+  },
+  "reload": {
+   "f0": {
+    "n": 6,
+    "bad": 0,
+    "cor": [
+     [
+      4,
+      7,
+      19,
+      8
+     ]
+    ]
+   },
+   "f2": {
+    "n": 6,
+    "bad": 0,
+    "cor": [
+     [
+      4,
+      7,
+      19,
+      8
+     ]
+    ]
+   }
+  }
+ },
+ "S6": {
+  "corridors": {
+   "f1": {
+    "cor": [
+     [
+      4,
+      7,
+      19,
+      8
+     ]
+    ],
+    "doors": 1,
+    "blocked": 0
+   },
+   "f2": {
+    "cor": [
+     [
+      4,
+      7,
+      19,
+      8
+     ]
+    ],
+    "doors": 1,
+    "blocked": 0
+   },
+   "f3": {
+    "cor": [
+     [
+      4,
+      7,
+      19,
+      8
+     ]
+    ],
+    "doors": 1,
+    "blocked": 0
+   },
+   "f4": {
+    "cor": [
+     [
+      4,
+      7,
+      19,
+      8
+     ]
+    ],
+    "doors": 1,
+    "blocked": 0
+   }
+  },
+  "icons": [
+   {
+    "kind": "guest",
+    "id": "g_m64_icon0",
+    "icon": "💖",
+    "x": 137,
+    "y": 226
+   },
+   {
+    "kind": "guest",
+    "id": "g_m64_icon1",
+    "icon": "💢",
+    "x": 192,
+    "y": 263
+   },
+   {
+    "kind": "guest",
+    "id": "g_m64_icon2",
+    "icon": "🌧️",
+    "x": 247,
+    "y": 297
+   },
+   {
+    "kind": "guest",
+    "id": "g_m64_icon3",
+    "icon": "😄",
+    "x": 302,
+    "y": 335
+   }
+  ],
+  "bubbles": [],
+  "shot": "screenshots/m64_cute_tutorial_guests.png"
+ }
+}

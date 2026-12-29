@@ -660,7 +660,7 @@
         for (var zi = 0; zi < fl.zones.length; zi++) {
           var z = fl.zones[zi];
           if (!z || z.status !== 'valid') continue;
-          if (['restaurant', 'bar', 'spa', 'gym'].indexOf(z.type) === -1) continue;
+          if (['restaurant', 'bar', 'spa', 'gym', 'dancehall', 'skylounge'].indexOf(z.type) === -1) continue;
           if (g.triedZones.indexOf(z.id) !== -1) continue;
           if (ZONE_TYPES[z.type].unlockStage > cityStage()) continue;
           zones.push(z);
@@ -1979,7 +1979,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.3.3',
+        build: 'M6.4.0',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },
