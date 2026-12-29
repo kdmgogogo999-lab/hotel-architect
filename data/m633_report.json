@@ -1,6 +1,6 @@
 {
- "build": "M6.4.0",
- "ts": "2026-12-29 21:24:58",
+ "build": "M6.5.0",
+ "ts": "2026-12-29 23:22:08",
  "S0_static": {
   "build_tag": true,
   "diag_build": true,
@@ -27,7 +27,7 @@
    "1F": {
     "save": {
      "found": true,
-     "n": 106,
+     "n": 108,
      "id": "g_51",
      "paid": 150,
      "roomUid": "i_7",
@@ -223,7 +223,7 @@
       "isGuest": true
      },
      "lastLoad633": {
-      "at": 47.8,
+      "at": 47.75,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -260,7 +260,7 @@
      "nGuests": 0,
      "reserved": [],
      "lastLoad633": {
-      "at": 47.8,
+      "at": 47.75,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -290,7 +290,7 @@
       "exitRecoveries": 0,
       "forceRemovedIds": [],
       "lastLoad": {
-       "at": 47.8,
+       "at": 47.75,
        "day": 1,
        "rooms": 1,
        "service": 0,
@@ -312,7 +312,7 @@
     "save": {
      "found": true,
      "n": 128,
-     "id": "g_76",
+     "id": "g_75",
      "paid": 150,
      "roomUid": "i_7",
      "stayZoneId": "z_13",
@@ -341,7 +341,7 @@
      "bed": {
       "state": "in_use",
       "reserved": [
-       "g_76"
+       "g_75"
       ]
      },
      "guestCap": null
@@ -349,7 +349,7 @@
     "after": {
      "active": 4,
      "g": {
-      "id": "g_76",
+      "id": "g_75",
       "state": "toRoom",
       "floor": 0,
       "pathLen": 14,
@@ -491,7 +491,7 @@
      "isGuest": true
     },
     "lastLoad633": {
-     "at": 158.15,
+     "at": 158.25,
      "day": 2,
      "rooms": 0,
      "service": 1,
@@ -528,7 +528,7 @@
     "nGuests": 0,
     "reserved": [],
     "lastLoad633": {
-     "at": 158.15,
+     "at": 158.25,
      "day": 2,
      "rooms": 0,
      "service": 1,
@@ -558,7 +558,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 158.15,
+      "at": 158.25,
       "day": 2,
       "rooms": 0,
       "service": 1,
@@ -606,7 +606,7 @@
      "isGuest": true
     },
     "lastLoad633": {
-     "at": 6.6,
+     "at": 6.55,
      "day": 1,
      "rooms": 1,
      "service": 0,
@@ -637,7 +637,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.6,
+      "at": 6.55,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -676,7 +676,7 @@
     "nGuests": 0,
     "reserved": [],
     "lastLoad633": {
-     "at": 6.6,
+     "at": 6.55,
      "day": 1,
      "rooms": 1,
      "service": 0,
@@ -706,7 +706,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.6,
+      "at": 6.55,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -719,7 +719,7 @@
      },
      "lastRecovery": null
     },
-    "t": 41.6,
+    "t": 41.55,
     "day": 1,
     "diagErrs": []
    }
@@ -1167,7 +1167,7 @@
    ],
    "before": {
     "state": "toRoom",
-    "x": 7.770000000000002,
+    "x": 7.880000000000003,
     "y": 10,
     "pathLen": 13
    },
@@ -1180,7 +1180,7 @@
    "gone": true,
    "final": null,
    "bad": [],
-   "maxStale": 1.15,
+   "maxStale": 1.2,
    "paidDelta": 0,
    "paidChanges": 0,
    "checkinsDelta": 0,
@@ -1221,7 +1221,7 @@
     "lastRecovery": null
    },
    "wallBlocks": 31,
-   "t": 8.85
+   "t": 8.9
   }
  },
  "S4_offline_all_floors": {
@@ -1465,7 +1465,7 @@
    }
   ],
   "pillStats": {
-   "total": 144,
+   "total": 148,
    "clipped": 0,
    "minX": 7,
    "maxX": 333
@@ -1476,7 +1476,7 @@
    "stars": 3
   },
   "ratingToast": {
-   "text": "🏨 몽글몽글 호텔에 오신 걸 환영해요!⭐ 3.0★ 정체 — 약점 시설등급 20점 · 청결·가구·시설 추가",
+   "text": "🏨 몽글몽글 호텔에 오신 걸 환영해요!⭐ 3.0★ — 새 시설을 열면 별점이 쑥 올라가요!",
    "stars": 3
   },
   "offlineModal": {

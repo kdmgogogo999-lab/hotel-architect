@@ -103,3 +103,5 @@
 - 저장값: 배포 전 162키 → 후 162키 · 누락 0 · 삭제 0 · 신규 0 · 큰 값 31개는 placeholder(chars 동일)만 다르고 원문 tool-results 파일 md5 동일(표본 확인) → **162/162 보존** (backup/m64_state_compare.json).
 - GitHub `kdmgogogo999-lab/hotel-architect` main push `2190c70..fc841dc` · Release **v6.4.0** (`hotel-architect-m640-runnable.zip`, 3,702,178 bytes, HTTP 200, sha256 `671866057ee8de2a332b193a2bd435451b54b00f02d5fa8450256a593ca4385d` 64자) · 구성: index.html + hotel_lobby_bgm_loop.mp3 + 아틀라스 8장(개인정보·백업 없음).
 - 참고: `tests/m58_qa.py` B 시나리오(타이틀 중 손님 0 · 재개 후 4.2초 내 첫 손님)는 M6.3 "카운터만 시작"(첫 방 전 spawnT=60 · 손님 0)과 헤드리스 프레임률 조건으로 M6.4 이전부터 미충족 — M6.4 변경과 무관(테스트 파일의 build 토큰·프레임 임계만 정합).
+
+> M6.5.0 회귀 유지: BUILD=M6.5.0 에서도 `tests/m64_topfloors_and_quests_qa.py` S0~S6 ALL PASS (결론형 설치 확인 모달·퀘스트 팝업 문구 변경 반영, 퀘스트·무료 합류·4F/5F 이용 로직 불변).

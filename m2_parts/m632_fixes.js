@@ -16,7 +16,7 @@
   'use strict';
 
   var M632 = {
-    build: 'M6.4.0',
+    build: 'M6.5.0',
     stats: { restores: 0, snapshots: 0, savesWithFrontUid: 0, janitorTicks: 0, janitorRuns: 0, ghostsRemoved: 0, statesFixed: 0, salvaged: 0, lastReconcile: null, lastSalvage: null, errors: 0, manualFixes: 0 },
     lastLoad: null, acc: 0, lastTickAt: 0, paused: false
   };
@@ -235,10 +235,10 @@
       else facs.push(s.label || s.kind);
     }
     var facTxt = facs.length ? (facs[0] + (facs.length > 1 ? (' 외 ' + (facs.length - 1)) : '')) : '';
-    if (!rooms && !facTxt) return '🏢 ' + lbl + ' 방 더 짓기 — [+ 방] 400원~';
-    if (facTxt && rooms) return '🏢 ' + lbl + ' ' + facTxt + '·방 ' + rooms + ' — [+ 방]·[시설]';
-    if (facTxt) return '🏢 ' + lbl + ' ' + facTxt + ' — [시설]';
-    return '🏢 ' + lbl + ' 방 ' + rooms + ' — [+ 방]';
+    if (!rooms && !facTxt) return '🏢 ' + lbl + ' 방 더 짓기 — + 방 400원~';
+    if (facTxt && rooms) return '🏢 ' + lbl + ' ' + facTxt + '·방 ' + rooms + ' — + 방·시설';
+    if (facTxt) return '🏢 ' + lbl + ' ' + facTxt + ' — 시설';
+    return '🏢 ' + lbl + ' 방 ' + rooms + ' — + 방';
   }
   /* ---------------- P2: 시설 목록 헤더 단계 표기 ↔ 3F 헬스장 조기 해금 안내 ---------------- */
   function m632FacilityStageNote() {

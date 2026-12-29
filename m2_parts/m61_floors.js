@@ -29,8 +29,80 @@
     elev: { floor: 0, state: 'idle', timer: 0, doorT: 0, target: 0, riders: [], wait: [], display: null, lastDing: null, trips: 0, maxRiders: 0 },
     lastSwapUndo: null, lastUnlock: null, lastUnlockBlock: null, modalFloor: null, modalMode: null,
     railBuilt: false, lastToastAt: 0, toastTimer: null, swapUndoBar: null,
+    restoring: false, combined: false,
+    integrity: { repairs: 0, lastRepair: null, lastCheck: null, deduped: 0 },
     test: {}
   };
+
+  /* ---------------- 1-b) M6.5 [P0] 층별 가구 무결성 — UID 중복 0 · floorId 불변식 ---------------- */
+  function m61InstInZone(fl, it) {
+    try {
+      if (!fl || !fl.zones || !it) return false;
+      var d = ITEM_BY_ID[it.itemId];
+      var tags = (d && d.zoneTags) || [];
+      var inCor = false;
+      for (var i = 0; i < fl.zones.length; i++) {
+        var z = fl.zones[i]; if (!z) continue;
+        if (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2) continue;
+        if (z.type === 'corridor') { inCor = true; continue; }
+        if (tags.indexOf('bed') !== -1 && z.type !== 'room') continue;
+        return true;
+      }
+      return inCor && tags.indexOf('bed') === -1 && tags.indexOf('table') === -1;
+    } catch (e) { return false; }
+  }
+  function m61DedupeFloors(floors) {
+    var log = { removed: 0, dedupedSame: 0, floorFix: 0, details: [], counts: [] };
+    try {
+      if (!floors || !floors.length) return log;
+      var size = floors.map(function (fl) { return (fl && fl.instances) ? fl.instances.length : 0; });
+      for (var f = 0; f < floors.length; f++) {
+        var fl = floors[f]; if (!fl || !fl.instances) continue;
+        var seen = {};
+        for (var i = fl.instances.length - 1; i >= 0; i--) {
+          var it = fl.instances[i];
+          if (!it || !it.uid) { fl.instances.splice(i, 1); log.removed++; continue; }
+          if (seen[it.uid]) { fl.instances.splice(i, 1); log.dedupedSame++; continue; }
+          seen[it.uid] = 1;
+        }
+      }
+      var where = {};
+      for (var f1 = 0; f1 < floors.length; f1++) {
+        var fl1 = floors[f1]; if (!fl1 || !fl1.instances) continue;
+        for (var j = 0; j < fl1.instances.length; j++) { var u = fl1.instances[j].uid; (where[u] = where[u] || []).push(f1); }
+      }
+      var owner = {};
+      for (var uid in where) {
+        if (!Object.prototype.hasOwnProperty.call(where, uid)) continue;
+        var fs = where[uid];
+        if (fs.length < 2) { owner[uid] = fs[0]; continue; }
+        var pick = -1;
+        for (var k = 0; k < fs.length; k++) {
+          var flk = floors[fs[k]]; var itk = null;
+          for (var m = 0; m < flk.instances.length; m++) if (flk.instances[m].uid === uid) { itk = flk.instances[m]; break; }
+          if (itk && m61InstInZone(flk, itk)) { pick = fs[k]; break; }
+        }
+        if (pick === -1) { pick = fs[0]; for (var k2 = 1; k2 < fs.length; k2++) if (size[fs[k2]] < size[pick]) pick = fs[k2]; }
+        owner[uid] = pick;
+      }
+      for (var f2 = floors.length - 1; f2 >= 0; f2--) {
+        var fl2 = floors[f2]; if (!fl2 || !fl2.instances) continue;
+        for (var i2 = fl2.instances.length - 1; i2 >= 0; i2--) {
+          var it2 = fl2.instances[i2];
+          if (owner[it2.uid] !== f2) {
+            fl2.instances.splice(i2, 1); log.removed++;
+            if (log.details.length < 12) log.details.push({ uid: it2.uid, itemId: it2.itemId, from: f2, to: owner[it2.uid] });
+          }
+        }
+      }
+      for (var f3 = 0; f3 < floors.length; f3++) {
+        var fl3 = floors[f3]; if (!fl3 || !fl3.instances) continue;
+        for (var i3 = 0; i3 < fl3.instances.length; i3++) { var it3 = fl3.instances[i3]; if (it3.floorId !== f3) { it3.floorId = f3; log.floorFix++; } }
+        log.counts.push(fl3.instances.length);
+      }
+    } catch (e) {}
+    return log;
+  }
 
   function m61Num(n) { try { return Math.round(Number(n) || 0).toLocaleString(); } catch (e) { return String(Math.round(Number(n) || 0)); } }
   function m61Esc(v) { try { return (typeof esc === 'function') ? esc(v) : String(v == null ? '' : v); } catch (e) { return String(v == null ? '' : v); } }
@@ -327,8 +399,10 @@
   var __m61BaseReindexZones = reindexZones, __m61BaseReindexInstances = reindexInstances;
   reindexZones = function () {
     if (!M61.ready || !M61.floors || !M61.floors.length) return __m61BaseReindexZones.apply(this, arguments);
+    /* M6.5 [P0] 복원 중 · 자정 합산(전 층 통합 배열) 중에는 G.instances 채택 금지 — 다른 층 가구가 섞여 영구 저장되는 경로 차단 */
+    if (M61.restoring) return;
     var fl = M61.floors[M61.ctx | 0];
-    if (fl) {
+    if (fl && !M61.combined) {
       /* 외부 코드가 G.zones/instances/tiles 배열을 교체(filter 등)한 경우 그 배열을 층 데이터로 채택 */
       if (G && G.zones && G.zones !== fl.zones) fl.zones = G.zones;
       if (G && G.instances && G.instances !== fl.instances) fl.instances = G.instances;
@@ -338,8 +412,9 @@
   };
   reindexInstances = function () {
     if (!M61.ready || !M61.floors || !M61.floors.length) return __m61BaseReindexInstances.apply(this, arguments);
+    if (M61.restoring) return;
     var fl = M61.floors[M61.ctx | 0];
-    if (fl) {
+    if (fl && !M61.combined) {
       if (G && G.zones && G.zones !== fl.zones) fl.zones = G.zones;
       if (G && G.instances && G.instances !== fl.instances) fl.instances = G.instances;
       if (G && G.tiles && G.tiles !== fl.tiles) fl.tiles = G.tiles;
@@ -996,9 +1071,11 @@
     var all = [];
     for (var f = 0; f < 5; f++) { var fl = M61.floors[f]; if (!fl || (!fl.unlocked && f > 0)) continue; for (var i = 0; i < fl.instances.length; i++) all.push(fl.instances[i]); }
     G.instances = all;
+    /* M6.5 [P0] 합산 배열 상태 표시 — 이 순간의 reindex·snapshot 이 합산 배열을 층 데이터로 채택/저장하지 않게 */
+    M61.combined = true;
     var rep = null;
     try { rep = __m61PrevRollDay.apply(this, arguments); }
-    finally { G.instances = savedInst; m61UseFloor(cur); }
+    finally { M61.combined = false; G.instances = savedInst; m61UseFloor(cur); }
     return rep;
   };
 
@@ -1082,10 +1159,35 @@
   snapshot = function () {
     if (!M61.ready) return __m61PrevSnapshot.apply(this, arguments);
     var sv = M61.ctx | 0;
-    if (sv !== M61.active) m61UseFloor(M61.active);
-    var snap = __m61PrevSnapshot.apply(this, arguments);
+    /* M6.5 [P0] 저장 전 층별 가구 무결성(UID 중복 제거·floorId) 보정 + 최상위 instances 는 활성 층만 */
+    var rep0 = null;
+    try {
+      rep0 = m61DedupeFloors(M61.floors);
+      if (rep0.removed || rep0.dedupedSame || rep0.floorFix) {
+        M61.integrity.repairs += rep0.removed;
+        M61.integrity.deduped += rep0.dedupedSame;
+        M61.integrity.lastRepair = { at: Date.now(), from: 'snapshot', removed: rep0.removed, dedupedSame: rep0.dedupedSame, floorFix: rep0.floorFix, details: rep0.details, counts: rep0.counts };
+      }
+    } catch (eR0) {}
+    var prevInst = G.instances, prevTiles = G.tiles, prevZones = G.zones;
+    var flAct = M61.floors[M61.active] || M61.floors[sv];
+    var bound = false;
+    if (flAct && (prevInst !== flAct.instances || prevTiles !== flAct.tiles || prevZones !== flAct.zones)) {
+      M61.ctx = M61.active;
+      m61BindCtxMaps(M61.active);
+      bound = true;
+    }
+    var snap = null;
+    try { snap = __m61PrevSnapshot.apply(this, arguments); }
+    finally {
+      if (bound) {
+        M61.ctx = sv;
+        m61BindCtxMaps(sv);
+        G.instances = prevInst; G.tiles = prevTiles; G.zones = prevZones;
+      }
+    }
     try { snap.m61 = m61SerializeAll(); } catch (e) {}
-    if (sv !== M61.active) m61UseFloor(sv);
+    try { M61.integrity.lastCheck = { at: m61Now(), active: M61.active, counts: snap && snap.m61 && snap.m61.floors ? snap.m61.floors.map(function (fl) { return fl.instances.length; }) : null, repairs: M61.integrity.repairs, deduped: M61.integrity.deduped }; } catch (eI) {}
     return snap;
   };
   var __m61PrevRestoreSnap = restoreSnap;
@@ -1097,6 +1199,15 @@
       try {
         var cols = (snap.tiles && snap.tiles.w) || 20, rows = (snap.tiles && snap.tiles.h) || 16;
         pre = m61DecodeFloors(sm, cols, rows);
+        /* M6.5 [P0] 이미 오염된 저장본(다른 층 가구가 섞여 중복) 자동 복구 — 원래 소속 층 기준 중복 제거 */
+        try {
+          var repR = m61DedupeFloors(pre.floors);
+          if (repR.removed || repR.dedupedSame || repR.floorFix) {
+            M61.integrity.repairs += repR.removed;
+            M61.integrity.deduped += repR.dedupedSame;
+            M61.integrity.lastRepair = { at: Date.now(), from: 'restore', removed: repR.removed, dedupedSame: repR.dedupedSame, floorFix: repR.floorFix, details: repR.details, counts: repR.counts };
+          }
+        } catch (eRepR) {}
         M61.floors = pre.floors;
         M61.active = pre.active | 0; M61.ctx = pre.active | 0;
         M61.seen5F = !!pre.seen5F;
@@ -1109,8 +1220,10 @@
       M61.ready = false;
     }
     var ok;
+    M61.restoring = true;
     try { ok = __m61PrevRestoreSnap.apply(this, arguments); }
-    catch (e) { if (!pre) M61.ready = false; throw e; }
+    catch (e) { M61.restoring = false; if (!pre) M61.ready = false; throw e; }
+    M61.restoring = false;
     if (!ok) { M61.ready = false; return ok; }
     if (pre) {
       /* base restore 가 만든 G 의 active 층 배열을 preloaded 층 객체로 재결속 */
@@ -1979,7 +2092,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.4.0',
+        build: 'M6.5.0',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },
@@ -2041,6 +2154,18 @@
         hud: m61HudMetrics,
         serialize: function () { return m61SerializeAll(); },
         refreshAll: m61RefreshAll,
+        integrity: function () {
+          var dup = 0, where = {};
+          try {
+            for (var f = 0; f < 5; f++) { var fl = M61.floors[f]; if (!fl) continue; for (var i = 0; i < fl.instances.length; i++) { var u = fl.instances[i].uid; if (where[u] !== undefined) dup++; else where[u] = f; } }
+          } catch (e) {}
+          return JSON.parse(JSON.stringify({ repairs: M61.integrity.repairs, deduped: M61.integrity.deduped, lastRepair: M61.integrity.lastRepair, lastCheck: M61.integrity.lastCheck, dupAcrossFloors: dup, counts: M61.floors.map(function (fl) { return fl ? fl.instances.length : 0; }) }));
+        },
+        dedupeNow: function () {
+          var rep = m61DedupeFloors(M61.floors);
+          if (rep.removed || rep.dedupedSame || rep.floorFix) { M61.integrity.repairs += rep.removed; M61.integrity.deduped += rep.dedupedSame; M61.integrity.lastRepair = { at: Date.now(), from: 'manual', removed: rep.removed, dedupedSame: rep.dedupedSame, floorFix: rep.floorFix, details: rep.details, counts: rep.counts }; }
+          m61RebuildMaps(); return rep;
+        },
         zoneById: function (id) { var z = M61.zoneAll.get(id); return z ? { id: z.id, type: z.type, name: z.name, floorId: z.floorId | 0, status: z.status, clean: z.clean } : null; },
         instByUid: function (uid) { var i = M61.instAll.get(uid); return i ? { uid: i.uid, itemId: i.itemId, floorId: i.floorId | 0, x: i.x, y: i.y, state: i.state, paidCost: i.paidCost } : null; },
         guest: function (id) { for (var i = 0; i < G.guests.length; i++) if (G.guests[i] && G.guests[i].id === id) { var g = G.guests[i]; return { id: g.id, state: g.state, floor: g.floor | 0, x: Math.round(g.x * 100) / 100, y: Math.round(g.y * 100) / 100, roomUid: g.roomUid, zoneId: g.zoneId, stayZoneId: g.stayZoneId, pathLen: g.path ? g.path.length : 0, paid: g.paid, timer: g.timer, m61Elev: g.m61Elev || null }; } return null; },

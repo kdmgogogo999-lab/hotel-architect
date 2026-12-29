@@ -944,7 +944,9 @@
       const tag = (after >= M34_MAX_LEVEL) ? ('Lv.' + after + ' MAX') : ('Lv.' + after);
       let remark = '';
       try { remark = m47StaffRemark(s, after); } catch (eR) {}
-      showToast('⬆️ ' + m34StaffLabel(s) + ' ' + tag + ' 달성! 스탯 ↑' + (remark ? (' · "' + remark + '"') : ''));
+      /* M6.5 [동명님 #13993] 직원 레벨업 토스트 결론형 — 레벨 숫자·개발 용어 제거, 결과만 */
+      const m65UpMsg = ({ reception: '체크인이 더 빨라졌어요!', cleaner: '청소가 빨라졌어요!', builder: '공사가 빨라졌어요!', repair: '수리가 빨라졌어요!', server: '서빙이 빨라졌어요!', chef: '요리가 빨라졌어요!', bartender: '바 서빙이 빨라졌어요!', gymkeeper: '헬스장 관리가 더 꼼꼼해졌어요!', dj: '분위기가 더 신나졌어요!', loungemgr: '라운지 응대가 더 다정해졌어요!' })[s.role] || '일 처리가 더 빨라졌어요!';
+      showToast('⬆️ ' + m34StaffLabel(s) + ' — ' + m65UpMsg);
       try { AudioFX.play('fanfare'); } catch (e0) {}
     }
   }

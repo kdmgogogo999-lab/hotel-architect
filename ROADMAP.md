@@ -1,14 +1,16 @@
-# 귀여운 호텔 키우기 (구 몽글몽글 호텔 아키텍트) — 장기 프로젝트 설계서 & 로드맵
+# 나홀로 호텔 키우기 (구 몽글몽글 호텔 아키텍트 · 귀여운 호텔 키우기) — 장기 프로젝트 설계서 & 로드맵
 
 > **프로젝트 목표**: 동명님 요청(2026-12-25)에 따라 『호텔 아키텍트』 수준의 **자유 건축·운영 시뮬레이션**을 급하게 만들지 않고, **셋톡 방 팀(피클·GPT·뮤즈·제미나이)**과 지속적인 교차 검증을 거쳐 **아이템 1,000종 이상 + 디테일한 타일/가구/손님/직원/물류 시스템**을 갖춘 완성형 게임으로 발전시킨다.
 
 ---
 
-## 0. 현재 상태 (2026-12-29 · `BUILD=M6.4.0`)
+## 0. 현재 상태 (2026-12-29 · `BUILD=M6.5.0`)
 
-- 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`귀여운 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
+- 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.4.0 (벽 딱 붙임 · 복도 문 우선 · 시설 유도 퀘스트+무료 직원 합류 · 전 시설 전담 직원 · 4F 몽글 댄스홀 · 5F 구름 위 스카이라운지 · 2~5F 기본 중앙 복도 · 일상 대사 숨김+감정 아이콘 배지)** — `m63NextRoomCandidates` 복도 flush(공유 벽 1장)만 · `m43CorridorEntries`/`reserve` 문=복도 최우선 · `G.m64.quests/ledger` 시설 유도 퀘스트 체인(레스토랑→바→헬스장→댄스홀→스카이라운지, 계약비 0원 무료 합류·중복 0·legacy 호환) · 존 타입 `dancehall`/`skylounge`(4F/5F 해금 후 노출)+아이템 DH/SK+고정 대칭 레이아웃 · 전담 직원(요리사·서빙·바텐더·헬스장 관리·DJ·라운지 매니저) 효과 · 2~5F 해금 즉시 중앙 복도 4..19×7..8 자동 확장 · 감정 아이콘(💖💥🌧️💢😄)+일상 대사 0줄 · 레스토랑 재배치 · 첫 손님 하늘 초상화 · toExit 에스컬레이션 · 라벨 히트박스.
+- 현재 빌드: **M6.5.0 「나홀로 호텔 키우기」 (P0 자정 가구중복 · P1 식당이동 정지 · OpenAssets SFX 10종 · 결론형 8곳 · 전체손님 집계 · 걷기프레임 + 직원 작업모션 · 평점 성장)** — `m61_floors.js` 층별 스냅샷 유일 기준·전층 UID 중복 0·`floorId` 불변식·오염 세이브 자동 복구(`m61DedupeFloors`, `M61.combined/restoring` 가드) · `m65_fixes.js` m51 walk stall guard(2.5게임초→재탐색 3회→안전 정리 결제 중복 0) · 상단 `👥 N명` 전체 손님 실시간 집계 · 결론형 8곳(설치 확인·중앙 복도·테마 카드·팁 토스트·퀘스트 팝업·직원 토스트·평점 토스트·퀘스트 칩/HUD 툴팁) · `assets/m65_sfx` OpenAssets CC0 SFX 10종 + AudioFX unlock/suspend/동시재생 5/무음·볼륨 저장 · 절차적 걷기 프레임+헬스·DJ·라운지·바텐더 작업 모션 · 평점 성장 가중치(시설·다층) · 바 보너스 `G.cash` 가산 · 오프닝 컷2 1인칭·초상화 입체감 · 상층 몽실 카드 숨김 · 팝업 조작 차단 해소 · 상층 완공 자동 포커스.
+  - [M6.5.0 · 동명님 #13993/#14021/#14033/#13778 + GPT #545 + 뮤즈 #542] 검증 `tests/m65_integrity_qa.py` (S0~S7) · 회귀 `tests/m64_topfloors_and_quests_qa.py`·`tests/m633_idle_guest_qa.py`·`tests/m632_inactive_floor_save_qa.py`·`tests/m631_corridor_first_qa.py`·`tests/m63_simple_ux_qa.py`·`tests/m62_simplify_dopamine_qa.py`·`tests/m623_muse_live_fixes_qa.py`·`tests/m61_multifloor_qa.py`·`tests/verify_m1.py` 18/18·`tests/m42_overlap_audit.py` 173상태 0건·`tests/ui_smoke.py` 전부 PASS · 산출물 `M6_5_NOTES.md` · 스크린샷 `m65_title_and_simple_modal.png`·`m65_total_guests_and_rating_up.png`·`m65_walk_frames_and_staff_motion.png`·`m65_midnight_save_integrity.png`.
+- 이전 빌드: **M6.4.0 (벽 딱 붙임 · 복도 문 우선 · 시설 유도 퀘스트+무료 직원 합류 · 전 시설 전담 직원 · 4F 몽글 댄스홀 · 5F 구름 위 스카이라운지 · 2~5F 기본 중앙 복도 · 일상 대사 숨김+감정 아이콘 배지)** — `m63NextRoomCandidates` 복도 flush(공유 벽 1장)만 · `m43CorridorEntries`/`reserve` 문=복도 최우선 · `G.m64.quests/ledger` 시설 유도 퀘스트 체인(레스토랑→바→헬스장→댄스홀→스카이라운지, 계약비 0원 무료 합류·중복 0·legacy 호환) · 존 타입 `dancehall`/`skylounge`(4F/5F 해금 후 노출)+아이템 DH/SK+고정 대칭 레이아웃 · 전담 직원(요리사·서빙·바텐더·헬스장 관리·DJ·라운지 매니저) 효과 · 2~5F 해금 즉시 중앙 복도 4..19×7..8 자동 확장 · 감정 아이콘(💖💥🌧️💢😄)+일상 대사 0줄 · 레스토랑 재배치 · 첫 손님 하늘 초상화 · toExit 에스컬레이션 · 라벨 히트박스.
   - [M6.4.0 · 동명님 #13662/#13679/#13720/#13737/#13824/#13836/#13856/#13870 + GPT #517/#534 + 뮤즈 #519/#535] 검증 `tests/m64_topfloors_and_quests_qa.py` (S0~S6) · 회귀 `tests/m633_idle_guest_qa.py`·`tests/m632_inactive_floor_save_qa.py`·`tests/m631_corridor_first_qa.py`·`tests/m63_simple_ux_qa.py`·`tests/m62_simplify_dopamine_qa.py`·`tests/m623_muse_live_fixes_qa.py`·`tests/m61_multifloor_qa.py`·`tests/verify_m1.py` 18/18·`tests/m42_overlap_audit.py` 173상태 0건·`tests/ui_smoke.py` 전부 PASS · 산출물 `M6_4_NOTES.md` · 스크린샷 `m64_tight_rooms_and_corridor_doors.png`·`m64_restaurant_quest_and_rewards.png`·`m64_4f_dance_and_5f_skylounge.png`·`m64_cute_tutorial_guests.png`.
 - 이전 빌드: **M6.3.3 (재접속 이동 손님 idle 정지 P1 · 다층 방치수익 전 층 집계 P2 · 뮤즈 P2 마감)** — **손님 이동·유형·결제·층 필드 완전 보존(`isGuest`·`floor`·`frontUid`·`timerMax`·`dest`) · 로드 직후 원래 상태 기준 정상 재개(`toRoom`→`inRoom`→체크아웃 · `toService` · `toFront`) · 구 세이브 `idle`/`stuck`/유형 유실 자동 복구 또는 안전 퇴장+정산 토스트 · 0.5게임초 idle/이동정지 감시(0.8/3/20게임초) → 재탐색 → 예약 반납 안전 퇴장 · `toRoom` 1F/2F/5F 재로드 & 헬스장 `toService` 재개 · 방치수익 해금 전 층(1F~5F) 객실 합산(1F/5F 화면 동일) · 3F 노란 방 라벨 우측 툴바 가림 0px · 시설등급 다음 행동(`청결·가구·시설 추가`)**
   - [M6.3.3 · GPT #528 P1/P2 + 뮤즈 #527 P2] 검증 `tests/m633_idle_guest_qa.py` (S0 static + S1~S5) · 회귀 `tests/m632_inactive_floor_save_qa.py` 외 전부 PASS · 산출물 `M6_3_3_NOTES.md` · 스크린샷 `m633_idle_recovery_and_offline.png`.
@@ -139,3 +141,11 @@
 ## M6.5 예정 — 캐릭터 걷기 프레임 업그레이드 (동명님 #13778 확정)
 - 화면 갱신은 60fps 유지(Android 발열·배터리 보호).
 - 손님·직원·콩이 3D 아틀라스에 **왼발/오른발 걷기 포즈 2~4프레임** 추가 → 통통 미끄러짐 대신 동물의 숲처럼 아장아장 걷는 애니메이션.
+
+## M6.5 추가 요구사항 (동명님 직접 지시 + 자체 검수)
+- [#13993] 설치 확인 팝업 단순화: 영수증형 6줄 → 결론형(`레스토랑 짓기 · 4,500원` + `🎁 요리사·서빙 무료 합류!` + `[짓기]/[취소]`).
+- [#14021] 상단 HUD `👥 N명` 실시간 집계: 객실뿐 아니라 식당·바·헬스장·4F 댄스홀·5F 스카이라운지·프런트 등 **호텔 안에 머물고 있는 전체 손님 총수**(전 층 합산, `toExit` 제외).
+- [자체 검수] 오프닝 컷2 `하늘` 대사 컷1 복제 수정, 상층(4F/5F) 이동 시 `몽실 1/5` 안내 카드 숨김.
+- [도파민/완성도] 사운드·타격감 손맛 강화 + 평점 성장 체감 개선.
+
+- [#14033] 게임 이름 변경: `귀여운 호텔 키우기` → **`나홀로 호텔 키우기`** (`<title>`, 타이틀 h1, README, ROADMAP, NOTES, GitHub Release 설명 전부 반영 · 저장 키 `ha_*` 불변).

@@ -3,18 +3,18 @@
  *        4F 몽글 댄스홀 · 5F 구름 위 스카이라운지 · 2~5F 기본 중앙 복도 ·
  *        일상 대사 숨김 + 머리 위 감정 아이콘 배지
  *   [동명님 #13679·#13720·#13737·#13824·#13856·#13870 · GPT #517 · 뮤즈 #519 · GPT #534/뮤즈 #535]
- *   · BUILD=M6.4.0
+ *   · BUILD=M6.5.0
  * ========================================================================= */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.4.0';
+  var B = 'M6.5.0';
   var M64 = {
     build: B,
     stats: { questOpens: 0, questDones: 0, rewards: 0, skippedRoles: 0, popups: 0, legacySkip: 0,
       bonusPays: 0, forceCorr: 0, corrFloors: [], quoteWaives: 0, dailyMuted: 0, emotes: 0, errors: 0 },
-    _tickAcc: 0, _lastGoalAttr: '', _corrMemo: {}, _corrTimer: null, _popupPending: null, _popupOpen: false, _initAt: Date.now(),
+    _tickAcc: 0, _lastGoalAttr: '', _corrMemo: {}, _corrTimer: null, _popupPending: null, _popupOpen: false, _popupTimer: null, _initAt: Date.now(),
     _lastBonus: null, _lastCorr: null
   };
 
@@ -427,12 +427,20 @@
           break;
         }
       }
-      /* 대기 중인 팝업을 띄운다 */
+      /* 대기 중인 팝업을 띄운다 — M6.5 [뮤즈 #542] 방4 완공 직후 m63AfterSuccess 의 closeModal 이 새 팝업을 바로 닫아버리지 않게 120ms 뒤에 연다 */
       if (S.pendingPopup) {
         var Dp = questById(S.pendingPopup);
         var stp = Dp ? S.quests[Dp.id] : null;
         if (Dp && stp && stp.state === 'open' && !stp.prompted) {
-          if (!m64ModalBusy()) m64OpenQuestPopup(Dp);
+          if (!m64ModalBusy() && !M64._popupTimer) {
+            M64._popupTimer = setTimeout(function () {
+              M64._popupTimer = null;
+              try {
+                var S2 = ensure64(); var Dp2 = questById(S2 && S2.pendingPopup); var stp2 = Dp2 ? S2.quests[Dp2.id] : null;
+                if (Dp2 && stp2 && stp2.state === 'open' && !stp2.prompted && !m64ModalBusy()) m64OpenQuestPopup(Dp2);
+              } catch (ePt) {}
+            }, 120);
+          }
         } else S.pendingPopup = null;
       }
       /* 진행 중 퀘스트 시설의 해금 단계 완화 (퀘스트가 열려 있으면 바로 지을 수 있게) */
@@ -495,7 +503,7 @@
         '<p class="m64q-sub">' + esc64(D.sub) + '</p>' +
         '<div class="m64q-reward">🎁 완공 보상: <b>' + esc64(D.rewardTxt) + '</b><br>' + frag + '</div>' +
         '<p class="m64q-note">계약비는 호텔이 낼게요 · 일당은 내일부터 나가요</p>' +
-        '<div class="m64q-prog-txt">지금 모은 돈 <b>' + num64(cash) + '원</b> / ' + num64(tgt) + '원</div>' +
+        '<div class="m64q-prog-txt">보유 <b>' + num64(cash) + '원</b> · 짓기 <b>' + num64(tgt) + '원</b></div>' +
         '<div class="m64q-bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="m64q-acts">' +
         '<button type="button" class="m64q-go" data-m64qgo="1"' + (canGo ? '' : ' disabled') + '>' + (canGo ? ('🏗️ 지금 짓기 (' + num64(tgt) + '원)') : ('모으는 중 ' + pct + '%')) + '</button>' +
@@ -685,6 +693,8 @@
       try {
         if (src === 'bar' && amt > 0 && staffN64('bartender') >= 1 && G && G.daily && G.daily.rev) {
           var bonus = Math.max(1, Math.round(amt * 0.15));
+          /* M6.5 [GPT #545 P2] 바 보너스 잔액 미반영 수정 — 장부·통계와 함께 실제 G.cash 에도 가산 */
+          G.cash = Math.round((G.cash + bonus) * 100) / 100;
           G.daily.rev.bar += bonus;
           if (G.stats) G.stats.totalRevenue = (G.stats.totalRevenue || 0) + bonus;
           M64.stats.bonusPays++;

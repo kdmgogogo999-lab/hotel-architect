@@ -2377,7 +2377,7 @@
 
     /* ---------------- 11) 공개 API ---------------- */
     window.__HA_M51__ = {
-      build: 'M6.4.0',
+      build: 'M6.5.0',
       keys: M51_KEYS.slice(),
       dishes: function () { return M51_DISHES.map(function (d) { return { id: d.id, no: d.no, cat: d.cat, name: d.name, star: d.star, min: d.min, price: d.price, form: d.form }; }); },
       categories: function () { return M51_CATS.map(function (c) { return { key: c.key, name: c.name, emoji: c.emoji }; }); },
@@ -2436,6 +2436,14 @@
       },
       queueWaitSec: m51QueueWaitSec,
       resumeAfterLoad: m51ResumeAfterLoad,
+      /* M6.5 [P1] 식당 이동 stall guard 용 */
+      seatPath: m51SeatPath,
+      cancelOrder: m51Cancel,
+      tableAt: m51TableAt,
+      dropGuestJobs: m51DropGuestJobs,
+      floorOf: m51FloorOf,
+      guestFloorOf: m51GuestFloorOf,
+      targetOk: m51TargetOk,
       store: function () { var s = m51Store(); return s ? JSON.parse(JSON.stringify(s)) : {}; },
       paidMarked: m51PaidMarked, deductMarked: m51DeductMarked,
       /* M6.1.3 — 전층 식당 판정 · 날짜별 1회 식자재 구매 마커 · 멱등 마커 상한 정리 */

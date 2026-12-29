@@ -17,7 +17,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M63_BUILD = 'M6.4.0';
+    var M63_BUILD = 'M6.5.0';
     var UX_KEY = 'ha_ux_mode';
     var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
     var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
@@ -1014,8 +1014,13 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
           staffLine = sp.join(' + ') + ' = ' + num63(q.staffTotal) + '원';
         }
         var shortage = Math.max(0, q.grand - G.cash);
-        var html = '<div class="m63-fc">' +
-          '<p class="m63-fc-lead">추천 빈 자리에 자동으로 짓고, 필요한 인력까지 함께 확인해요.</p>' +
+        /* M6.5 [동명님 #13993 · 뮤즈 #542] 설치 확인 결론형 — 핵심 한 줄 + 상세는 접힘 */
+        var m65RewardShort = q.rewardTxt ? String(q.rewardTxt).replace(/\s*1명/g, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim() : '';
+        var html = '<div class="m63-fc m65-concl">' +
+          '<p class="m63-fc-lead m65-concl-main"><b>' + esc63(zt.name) + ' 짓기 · ' + num63(q.grand) + '원</b></p>' +
+          (m65RewardShort ? '<p class="m65-concl-reward">🎁 완공 보상 — ' + esc63(m65RewardShort) + '</p>' : '') +
+          (q.rewardTxt ? '<p class="m65-concl-sub">계약비 0원 · 일당은 내일부터</p>' : '') +
+          '<details class="m65-det"><summary>상세 보기</summary>' +
           '<div class="m63-row"><span>대상</span><b>' + esc63(zt.emoji + ' ' + zt.name) + ' · ' + f + 'F (' + rect.x1 + ',' + rect.y1 + ') 추천 자리</b></div>' +
           '<div class="m63-row"><span>설치비</span><b>' + num63(q.total) + '원</b></div>' +
           '<div class="m63-row"><span>인력</span><b>' + (staffLine || (q.rewardTxt ? '🎁 완공 보상으로 무료 합류 (계약비 0원)' : '추가 인력 없음')) + '</b></div>' +
@@ -1023,6 +1028,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
           '<div class="m63-row"><span>보유 → 후 잔액</span><b class="' + (shortage > 0 ? 'm63-short' : '') + '">' + num63(G.cash) + '원 → ' + num63(after) + '원' + (shortage > 0 ? (' · 부족 ' + num63(shortage) + '원') : '') + '</b></div>' +
           (q.rewardTxt ? '<p class="m63-fc-lead m64-reward-line" style="margin-top:6px">🎁 완공 보상: <b>' + esc63(q.rewardTxt) + '</b><br>계약비는 호텔이 낼게요 · 일당은 내일부터 나가요</p>' : '') +
           (type === 'restaurant' && !q.rewardTxt ? '<p class="m63-fc-lead" style="margin-top:6px">🍽️ 레스토랑: <b>설치 4,500원 + 인력 360원(요리사 190 + 콩이 170) = 최소 4,860원</b> 기준이에요.</p>' : '') +
+          '</details>' +
           '<div class="m63-acts"><button type="button" class="m63-ok" data-m63facok="1"' + (shortage > 0 ? ' disabled' : '') + '>' + zt.emoji + ' 짓기 (' + num63(q.grand) + '원)</button>' +
           '<button type="button" class="m63-no" data-m63faccancel="1">취소</button></div></div>';
         openModal(zt.emoji + ' ' + zt.name + ' — 설치 확인', html, function (body) {
@@ -1089,12 +1095,16 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         var after = Math.round((G.cash - q.total) * 100) / 100;
         var shortage = Math.max(0, q.total - G.cash);
         var r = cf.rect;
-        var html = '<div class="m63-cf">' +
-          '<p class="m63-fc-lead">🛏️ 방은 복도에 <b>문으로 자동 연결</b>돼요. 먼저 <b>중앙 복도</b>를 깔면 방 1~4가 막힘 없이 붙어요!</p>' +
+        var html = '<div class="m63-cf m65-concl">' +
+          /* M6.5 [동명님 #13993 · 뮤즈 #542] 중앙 복도 창 결론형 — "중앙 복도 설치 · 1,515원" */
+          '<p class="m63-fc-lead m65-concl-main"><b>중앙 복도 설치 · ' + num63(q.total) + '원</b></p>' +
+          '<p class="m65-concl-sub">방은 복도에 문으로 자동 연결돼요 · 1F (' + r.x1 + ',' + r.y1 + ')</p>' +
+          '<p class="m63-row m65-bal"><span>보유 → 후 잔액</span><b class="' + (shortage > 0 ? 'm63-short' : '') + '">' + num63(G.cash) + '원 → ' + num63(after) + '원' + (shortage > 0 ? (' · 부족 ' + num63(shortage) + '원') : '') + '</b></p>' +
+          '<details class="m65-det"><summary>상세 보기</summary>' +
           '<div class="m63-row"><span>1단계</span><b>🚪 중앙 복도 · 1F (' + r.x1 + ',' + r.y1 + ') 추천 자리 (' + (r.x2 - r.x1 + 1) + '×' + (r.y2 - r.y1 + 1) + ')</b></div>' +
           '<div class="m63-row"><span>복도 비용</span><b>' + num63(q.floorCost) + '원 (바닥) + ' + num63(q.wallCost) + '원 (벽) + ' + num63(q.doorCost) + '원 (자동 문) = ' + num63(q.total) + '원</b></div>' +
-          '<div class="m63-row"><span>보유 → 후 잔액</span><b class="' + (shortage > 0 ? 'm63-short' : '') + '">' + num63(G.cash) + '원 → ' + num63(after) + '원' + (shortage > 0 ? (' · 부족 ' + num63(shortage) + '원') : '') + '</b></div>' +
           '<p class="m63-fc-lead" style="margin-top:6px">💡 복도 다음에는 <b>[+ 방]</b> → 테마 선택으로 방 1~4를 이어서 지어요. 시작 자금 3,000원이면 복도 + 방 3실까지 바로 가능해요.</p>' +
+          '</details>' +
           '<div class="m63-acts"><button type="button" class="m63-ok" data-m63corfirstok="1"' + (shortage > 0 ? ' disabled' : '') + '>🚪 중앙 복도 짓기 (' + num63(q.total) + '원)</button>' +
           '<button type="button" class="m63-no" data-m63corfirstcancel="1">취소</button></div></div>';
         openModal('🚪 중앙 복도 먼저 — 방이 문으로 자동 연결돼요', html, function (body) {
@@ -1887,7 +1897,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
               M63._repTipAt = now;
               var inf = m63RatingInfo();
               var wk = ''; for (var k = 0; k < inf.factors.length; k++) if (inf.factors[k].name === inf.weakest) wk = inf.factors[k];
-              if (wk) toast63('⭐ ' + st.toFixed(1) + '★ 정체 — 약점 ' + wk.name + ' ' + wk.v + '점 · ' + (wk.tip || '').split(' — ')[0]);
+              if (wk) toast63('⭐ ' + st.toFixed(1) + '★ — 새 시설을 열면 별점이 쑥 올라가요!');
             }
           }
         }

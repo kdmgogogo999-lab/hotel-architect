@@ -646,7 +646,7 @@
         const st = charState(g.id, g.x, g.y, dt);
         const ax = st.vx + 0.5, az = st.vz + 0.5;
         const p = project(ax, 0, az);
-        cdraw.push({ d: ax + az + 0.32, t: 2, u: 'c:' + g.id, k: 'char', sx: p.x, sy: p.y, key: charFrameKey('guest:' + g.kindId, st.dir), baseKey: 'guest:' + g.kindId, dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: false, kind: 'guest', id: g.id });
+        cdraw.push({ d: ax + az + 0.32, t: 2, u: 'c:' + g.id, k: 'char', sx: p.x, sy: p.y, key: charFrameKey('guest:' + g.kindId, st.dir), baseKey: 'guest:' + g.kindId, dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: false, kind: 'guest', id: g.id, phase: st.phase, amp: st.amp });
       }
       for (let i = 0; i < G.staff.length; i++) {
         const s = G.staff[i];
@@ -680,7 +680,7 @@
         const isKong = (s.role === 'server');
         let kongBase = 'kong';
         try { if (isKong && typeof window !== 'undefined' && window.__HA_M60__ && window.__HA_M60__.kongBase) kongBase = window.__HA_M60__.kongBase(s) || 'kong'; } catch (eKBase) {}
-        cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: (isKong ? charFrameKey(kongBase, st.dir) : charFrameKey('staff:' + roleKey + ':' + si, st.dir)), baseKey: (isKong ? kongBase : ('staff:' + roleKey + ':' + si)), dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, role: s.role, kong: isKong, m58chefSlot: m58chefSlot, m54inside: (dOver !== null && !m58chefSlot), yLift: (dOver !== null ? (m58chefSlot ? 0.58 : 0.26) : 0) });
+        cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: (isKong ? charFrameKey(kongBase, st.dir) : charFrameKey('staff:' + roleKey + ':' + si, st.dir)), baseKey: (isKong ? kongBase : ('staff:' + roleKey + ':' + si)), dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, role: s.role, kong: isKong, m58chefSlot: m58chefSlot, m54inside: (dOver !== null && !m58chefSlot), yLift: (dOver !== null ? (m58chefSlot ? 0.58 : 0.26) : 0), phase: st.phase, amp: st.amp });
       }
       for (let i = 0; i < cdraw.length; i++) {
         const c = cdraw[i];
@@ -723,10 +723,28 @@
           // M3.5 — 발 디딤 높이에 따른 그림자 크기 연동 + 걷기 바운스/방향 기울기 + 작업 중 몸 리듬
           const shW = 0.58 * (o.moving ? Math.max(0.72, 1 - Math.abs(o.bob) * 2.6) : 1);
           drawShadow(o.sx, o.sy + 0.02 * cam.ppu, shW, (o.m58chefSlot ? 0.45 : 0.85));
+          /* M6.5 [#13778] 걷기 프레임(절차적 2~4포즈) — 좌/우 발 교차 셰도우 + 상체 좌우 스웨이(팔 흔들) + 스쿼시 */
+          const _ph = (typeof o.phase === 'number') ? o.phase : 0;
+          const _wAmp = (o.moving && typeof o.amp === 'number') ? Math.min(1, o.amp) : 0;
+          const _sw = Math.sin(_ph), _sw2 = Math.sin(_ph * 2);
+          if (_wAmp > 0.08) {
+            try {
+              const _fo = _sw * 0.115 * cam.ppu * _wAmp;
+              ctx.save();
+              ctx.fillStyle = 'rgba(70,48,26,0.26)';
+              ctx.beginPath(); ctx.ellipse(o.sx + _fo, o.sy + 0.015 * cam.ppu, 0.075 * cam.ppu, 0.03 * cam.ppu, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.globalAlpha = 0.65;
+              ctx.beginPath(); ctx.ellipse(o.sx - _fo, o.sy + 0.015 * cam.ppu, 0.065 * cam.ppu, 0.026 * cam.ppu, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            } catch (eWf) {}
+          }
           let bobPx = o.bob * cam.ppu;
           if (o.working) bobPx += Math.abs(Math.sin(t * 6.5 + o.sx * 0.03)) * 0.022 * cam.ppu;
+          const _swayPx = _wAmp ? (_sw * 0.032 * cam.ppu * _wAmp) : 0;
+          const _walkSq = _wAmp ? (1 - Math.abs(_sw2) * 0.05 * _wAmp) : 1;
+          const _walkTilt = o.tilt + (_wAmp ? _sw * 0.045 * _wAmp : 0);
           /* M6.0 — 콩이도 다른 손님·직원과 같은 3D 베이크 아틀라스 스프라이트(kong:<dir> / kongs:<dir>)를 그대로 블릿 */
-          blitKey(o.key, o.sx, o.sy - bobPx + yOff - (o.yLift || 0) * CEL * cam.ppu, sc, { rot: o.tilt });
+          blitKey(o.key, o.sx + _swayPx, o.sy - bobPx + yOff - (o.yLift || 0) * CEL * cam.ppu, sc, { rot: _walkTilt, syScale: _walkSq });
           drawCharWork(o, t, dt);
           if (o.kong) {
             try {
@@ -793,7 +811,8 @@
       for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
       return ((h >>> 0) % 628) / 100;   // 0..6.28 — 캐릭터마다 다른 발걸음 위상(동시에 통통 뛰지 않게)
     }
-    const M34_WORK_ACCENT = { reception: 'front', cleaner: 'clean', builder: 'build', repair: 'repair', server: 'serve', chef: 'cook' };
+    const M34_WORK_ACCENT = { reception: 'front', cleaner: 'clean', builder: 'build', repair: 'repair', server: 'serve', chef: 'cook', bartender: 'bartender', gymkeeper: 'gym', dj: 'dj', loungemgr: 'lounge' };
+    const M65_MOTION_ROLES = { bartender: 1, gymkeeper: 1, dj: 1, loungemgr: 1 };
     function charState(id, x, y, dt, facing) {
       let st = charStates[id];
       if (!st) st = charStates[id] = { vx: x, vz: y, pvx: x, pvz: y, dir: 1, phase: charHashPhase(id), amp: 0, speed: 0, bob: 0, moving: false, tilt: 0 };
@@ -872,14 +891,55 @@
       const j = s.jobId ? jobById(s.jobId) : null;
       const working = s.state === 'working' && !!j;
       const frontBusy = s.role === 'reception' && !working && (typeof m34GuestAtCheckin === 'function' && m34GuestAtCheckin());
-      if (!working && !frontBusy) return;
+      /* M6.5 [#13778/GPT #545] 헬스·DJ·라운지·바텐더 직원은 idle 이어도 작업 모션(스트레칭/DJ 스크래치/서빙 바운스) 상시 */
+      const roleMotion = !!M65_MOTION_ROLES[s.role];
+      if (!working && !frontBusy && !roleMotion) return;
       const ppu = cam.ppu;
       const acc = M34_WORK_ACCENT[s.role] || 'front';
       const sx = o.sx, sy = o.sy;
       const hx = sx + 0.34 * ppu, hy = sy - 0.40 * ppu;
       ctx.save();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      if (acc === 'cook') {
+      if (acc === 'dj') {
+        /* M6.5 — DJ 스크래치: 💿 좌우 회전 + 음표 상승 */
+        const sc1 = Math.sin(t * 10.5);
+        ctx.font = Math.round(0.30 * ppu) + 'px serif';
+        ctx.save(); ctx.translate(hx, hy + 0.02 * ppu); ctx.rotate(sc1 * 0.55); ctx.fillText('💿', 0, 0); ctx.restore();
+        for (let k = 0; k < 2; k++) {
+          const ph = (t * 0.8 + k * 0.5) % 1;
+          ctx.globalAlpha = (1 - ph) * 0.8;
+          ctx.font = Math.round(0.17 * ppu) + 'px serif';
+          ctx.fillText(k ? '♫' : '♪', hx + Math.sin(t * 4 + k * 2) * 0.12 * ppu, hy - 0.14 * ppu - ph * 0.30 * ppu);
+        }
+        ctx.globalAlpha = 1;
+      } else if (acc === 'gym') {
+        /* M6.5 — 헬스장 관리 직원 스트레칭: 몸 좌우 기울기 + 발끝 닿기 바운스 */
+        const st1 = Math.sin(t * 3.4);
+        ctx.font = Math.round(0.28 * ppu) + 'px serif';
+        ctx.save(); ctx.translate(hx, hy - 0.02 * ppu + Math.abs(st1) * 0.05 * ppu); ctx.rotate(st1 * 0.5); ctx.fillText('🤸', 0, 0); ctx.restore();
+        ctx.globalAlpha = 0.75;
+        ctx.font = Math.round(0.14 * ppu) + 'px serif';
+        ctx.fillText('✨', hx - 0.16 * ppu, hy - 0.10 * ppu + (1 - Math.abs(st1)) * 0.12 * ppu);
+        ctx.globalAlpha = 1;
+      } else if (acc === 'lounge') {
+        /* M6.5 — 라운지 매니저 서빙 바운스: 트레이 통통 + 잔 반짝 */
+        const b = Math.abs(Math.sin(t * 5.6));
+        ctx.font = Math.round(0.28 * ppu) + 'px serif';
+        ctx.save(); ctx.translate(hx, hy + 0.04 * ppu - b * 0.07 * ppu); ctx.rotate(Math.sin(t * 5.6) * 0.18); ctx.fillText('🥂', 0, 0); ctx.restore();
+        ctx.globalAlpha = 0.4 + 0.5 * b;
+        ctx.font = Math.round(0.14 * ppu) + 'px serif';
+        ctx.fillText('⭐', hx + 0.15 * ppu, hy - 0.09 * ppu);
+        ctx.globalAlpha = 1;
+      } else if (acc === 'bartender') {
+        /* M6.5 — 바텐더 셰이킹: 🍸 흔들기 */
+        const shk = Math.sin(t * 11);
+        ctx.font = Math.round(0.28 * ppu) + 'px serif';
+        ctx.save(); ctx.translate(hx, hy + 0.03 * ppu - Math.abs(shk) * 0.04 * ppu); ctx.rotate(shk * 0.38); ctx.fillText('🍸', 0, 0); ctx.restore();
+        ctx.globalAlpha = 0.55 + 0.4 * Math.abs(Math.cos(t * 9));
+        ctx.font = Math.round(0.14 * ppu) + 'px serif';
+        ctx.fillText('✨', hx - 0.15 * ppu, hy - 0.10 * ppu);
+        ctx.globalAlpha = 1;
+      } else if (acc === 'cook') {
         const wob = Math.sin(t * 9 + o.sx * 0.01);
         ctx.font = Math.round(0.30 * ppu) + 'px serif';
         ctx.save(); ctx.translate(hx, hy + wob * 0.05 * ppu); ctx.rotate(-0.2 + wob * 0.22);
@@ -2104,7 +2164,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.4.0', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.5.0', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

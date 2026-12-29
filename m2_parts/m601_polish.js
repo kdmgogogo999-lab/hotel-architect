@@ -80,7 +80,7 @@
     '야근을 마치고 꿀맛 같은 잠을 원해요.'
   ];
   var M601_REVISIT_LINE = '지난번 그 방, 또 주세요!';
-  var M601_OPENING_GUEST = { name: '하늘', story: '먼 길을 달려와 문 앞에서 숨을 고르고 있어요.' };
+  var M601_OPENING_GUEST = { name: '하늘', story: '저… 먼 길 달려왔어요! 오늘 밤 묵을 수 있는 방 한 칸 있을까요? ☺️' };
 
   function m601AssignGuest(g) {
     try {
@@ -1156,7 +1156,7 @@
       var gm = M601_OPENING_GUEST;
       return [
         '이 호텔, 다시 열어보자!',
-        '첫 손님 「' + gm.name + '」 — ' + gm.story,
+        '「' + gm.name + '」 — ' + gm.story,
         '첫 팁 +3원 — 작은 팁 하나가 호텔의 첫 마음이 돼요!'
       ];
     } catch (e) { return null; }
@@ -1614,7 +1614,7 @@
   try {
     if (m601Win) {
       window.__HA_M601__ = {
-        build: 'M6.4.0',
+        build: 'M6.5.0',
         cent: m601Cent,
         stats: function () { return JSON.parse(JSON.stringify(M601.stats)); },
         ui: function () { return JSON.parse(JSON.stringify(M601.ui)); },

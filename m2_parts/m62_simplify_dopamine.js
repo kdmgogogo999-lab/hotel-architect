@@ -1040,16 +1040,18 @@
         html += '<button type="button" class="m62-pm-card' + (cur ? ' cur' : '') + '" data-m62pkg="' + k + '"' + (cur ? ' disabled aria-disabled="true" data-m62cur="1"' : '') + '>' +
           '<span class="m62-pm-emoji">' + P.emoji + '</span>' +
           '<span class="m62-pm-main">' +
-            '<span class="m62-pm-name">' + esc(P.name) + ' <span class="m62-pm-badge">' + esc(P.badge) + '</span></span>' +
+            /* M6.5 [동명님 #13993 · 뮤즈 #542] 테마 카드 결론형 — "따뜻한 우드 · 1,200원" 핵심 한 줄 + 보너스 태그, 상세는 접힘 */
+            '<span class="m62-pm-name">' + esc(P.name) + ' · ' + lineHtml + ' <span class="m62-pm-badge">' + esc(P.badge) + '</span></span>' +
             '<span class="m62-pm-tag">' + esc(P.tag) + '</span>' +
-            '<span class="m62-pm-line">' + lineHtml + '</span>' +
-            '<span class="m62-pm-bal" data-m62bal="' + k + '">' + (function () {
-              if (cur) return '보유 ' + m62Num(G.cash) + '원';
-              var after = Math.round((G.cash - (isSwap ? diff : P.price)) * 100) / 100;
-              return '보유 ' + m62Num(G.cash) + '원 → 완성 후 ' + m62Num(after) + '원' + (after < 0 ? ' · 부족 ' + m62Num(-after) + '원' : '');
-            })() + '</span>' +
-            '<span class="m62-pm-comp">구성: ' + esc(P.comp) + '</span>' +
-            '<span class="m62-pm-inc">예상 1박 수익: <b>' + esc(P.incomeTxt) + '</b></span>' +
+            '<details class="m62-pm-det"><summary>보유 잔액 · 구성 · 예상 수익</summary>' +
+              '<span class="m62-pm-bal" data-m62bal="' + k + '">' + (function () {
+                if (cur) return '보유 ' + m62Num(G.cash) + '원';
+                var after = Math.round((G.cash - (isSwap ? diff : P.price)) * 100) / 100;
+                return '보유 ' + m62Num(G.cash) + '원 → 완성 후 ' + m62Num(after) + '원' + (after < 0 ? ' · 부족 ' + m62Num(-after) + '원' : '');
+              })() + '</span>' +
+              '<span class="m62-pm-comp">구성: ' + esc(P.comp) + '</span>' +
+              '<span class="m62-pm-inc">예상 1박 수익: <b>' + esc(P.incomeTxt) + '</b></span>' +
+            '</details>' +
           '</span>' +
           '<span class="m62-pm-go">' + (cur ? '✓ 적용 중' : '고르기 ›') + '</span>' +
         '</button>';
@@ -1658,7 +1660,7 @@
                   honeyMult: hm, feverMult: feverMult, day: G.day || 1, at: G.gameTime || 0 };
                 try { g.bubble = '👑 단골이라니! 또 와줘서 고마워요 ♥'; g.bubbleT = 3; } catch (e2) {}
                 m62Polaroid('firstRegular');
-                m62Toast('👑 단골 손님 재방문! 실제 팁 +' + honeyTip + '원의 +25% = 보너스 +' + regBonus + '원');
+                m62Toast('👑 단골 팁 +' + honeyTip + '원!');
                 m62Sound('fanfare');
               }
               var preFever = Math.round((honeyTip + regBonus) * 100) / 100;
@@ -1964,9 +1966,9 @@
           var hud = document.createElement('div');
           hud.id = 'm62Hud';
           hud.innerHTML =
-            '<button type="button" class="m62-chip" id="m62FeverChip" title="몽글타임 게이지 — 만족 5연속이면 20초 동안 팁 ×2.0!"><span>✨</span><span class="m62-dots" id="m62FeverDots"><i></i><i></i><i></i><i></i><i></i></span><span id="m62FeverTxt">0/5</span></button>' +
-            '<button type="button" class="m62-chip" id="m62AlbumBtn" title="몽글 폴라로이드 앨범"><span>📸</span><span id="m62AlbumN">0/6</span></button>' +
-            '<button type="button" class="m62-chip" id="m62RegChip" title="단골 손님 명단"><span>👑</span><span id="m62RegN">0</span></button>' +
+            '<button type="button" class="m62-chip" id="m62FeverChip" title="몽글타임 — 만족 5번 채우면 팁 2배!" aria-label="몽글타임 게이지 0/5 — 만족 5번 채우면 팁 2배"><span>✨</span><span class="m62-dots" id="m62FeverDots"><i></i><i></i><i></i><i></i><i></i></span><span id="m62FeverTxt">0/5</span></button>' +
+            '<button type="button" class="m62-chip" id="m62AlbumBtn" title="추억 앨범 — 특별한 순간 모아보기" aria-label="추억 앨범 0/6"><span>📸</span><span id="m62AlbumN">0/6</span></button>' +
+            '<button type="button" class="m62-chip" id="m62RegChip" title="단골 손님 — 다시 오면 팁 +25%" aria-label="단골 손님 0명"><span>👑</span><span id="m62RegN">0</span></button>' +
             '<span class="m62-goal" id="m62GoalChip">🎯 다음 목표</span>';
           vp.appendChild(hud);
           var fb = hud.querySelector('#m62FeverChip');

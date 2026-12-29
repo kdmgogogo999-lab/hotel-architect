@@ -57,3 +57,5 @@
 
 ---
 > M6.4.0 회귀 유지: BUILD=M6.4.0 에서도 `tests/m633_idle_guest_qa.py` S0~S5 ALL PASS (toExit 3회 실패 강제 안전 제거 추가, recoveries≤4·잔존 0·중복 결제 0).
+
+> M6.5.0 회귀 유지: BUILD=M6.5.0 에서도 `tests/m633_idle_guest_qa.py` S0~S5 ALL PASS (m51 walk stall guard 추가, 재로드 정지 0·결제 중복 0).

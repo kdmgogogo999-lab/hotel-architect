@@ -1,6 +1,6 @@
 {
- "build": "M6.4.0",
- "ts": "2026-12-29 21:19:41",
+ "build": "M6.5.0",
+ "ts": "2026-12-29 23:23:30",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -85,7 +85,7 @@
   "restaurant": {
    "cashDelta": 4500,
    "ledger": {
-    "at": 3.099999999999997,
+    "at": 3.149999999999997,
     "day": 1,
     "roles": [
      "chef",
@@ -119,7 +119,7 @@
     "state": "done",
     "openedAt": 0.1,
     "prompted": true,
-    "builtAt": 3.099999999999997,
+    "builtAt": 3.149999999999997,
     "used0": 0,
     "doneAt": 14.250000000000068
    },
@@ -127,13 +127,13 @@
     "state": "done",
     "openedAt": 14.250000000000068,
     "prompted": true,
-    "builtAt": 15.450000000000085,
+    "builtAt": 15.350000000000083,
     "used0": 0,
-    "doneAt": 17.800000000000118
+    "doneAt": 17.700000000000117
    },
    "q_gym": {
     "state": "open",
-    "openedAt": 17.90000000000012,
+    "openedAt": 17.800000000000118,
     "prompted": true
    }
   },
@@ -175,18 +175,18 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798546818767,
+    "at": 1798554248200,
     "type": "dancehall",
     "role": "dj",
     "fee": 64,
     "bonus": 16,
     "sat": 8,
-    "gid": "g_m64_dancehall_6993"
+    "gid": "g_m64_dancehall_7215"
    },
    "reviews": [
     {
      "stars": 5,
-     "text": "댄스홀에서 신나게 춤추고 왔어요! 밤이 반짝였어요 ✨",
+     "text": "미러볼 아래에서 한 곡, 최고의 밤이었어요!",
      "facility": "dancehall"
     }
    ],
@@ -201,7 +201,7 @@
    "active": 3,
    "z": "valid",
    "insts": [
-    "DH01:ready",
+    "DH01:in_use",
     "DH02:ready",
     "DH03:ready"
    ],
@@ -233,13 +233,13 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798546830792,
+    "at": 1798554261841,
     "type": "skylounge",
     "role": "loungemgr",
     "fee": 72,
     "bonus": 14,
     "sat": 8,
-    "gid": "g_m64_skylounge_768"
+    "gid": "g_m64_skylounge_6324"
    },
    "reviews": [],
    "after": {
@@ -253,7 +253,7 @@
    "active": 4,
    "z": "valid",
    "insts": [
-    "SK01:ready",
+    "SK01:in_use",
     "SK03:ready",
     "SK02:ready",
     "SK02:ready",
@@ -261,7 +261,7 @@
    ],
    "mgr": 1,
    "ledger": {
-    "at": 1.1500000000000004,
+    "at": 1.2000000000000004,
     "day": 1,
     "roles": [
      "loungemgr"
@@ -455,21 +455,21 @@
     "id": "g_m64_icon1",
     "icon": "💢",
     "x": 192,
-    "y": 263
+    "y": 260
    },
    {
     "kind": "guest",
     "id": "g_m64_icon2",
     "icon": "🌧️",
     "x": 247,
-    "y": 297
+    "y": 298
    },
    {
     "kind": "guest",
     "id": "g_m64_icon3",
     "icon": "😄",
     "x": 302,
-    "y": 335
+    "y": 337
    }
   ],
   "bubbles": [],

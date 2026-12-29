@@ -1,0 +1,167 @@
+{
+ "build": "M6.5.0",
+ "S0": {
+  "build_tag": true,
+  "diag_build": true,
+  "name_title": true,
+  "m65_part_in_html": true,
+  "m65_tokens": true,
+  "p0_tokens": true,
+  "sfx_files": true,
+  "sfx_tokens": true,
+  "walk_tokens": true,
+  "ui_simplify_tokens": true,
+  "rating_tokens": true,
+  "docs_readme": true,
+  "docs_roadmap": true,
+  "docs_notes": true,
+  "readme_clean": true
+ },
+ "S1": {
+  "base": {
+   "counts": [
+    26,
+    9,
+    1,
+    1,
+    7
+   ],
+   "zones": [
+    6,
+    2,
+    1,
+    1,
+    2
+   ],
+   "total": 44,
+   "active": 4
+  },
+  "root": {
+   "activeInstances": 7,
+   "snapInstances": 7,
+   "allLen": 44,
+   "err": null,
+   "snap61": [
+    26,
+    9,
+    1,
+    1,
+    7
+   ]
+  },
+  "rounds": {
+   "rounds": 30,
+   "dupMax": 0,
+   "maxInstSeen": 26
+  },
+  "repair": {
+   "removed": 37,
+   "counts": [
+    26,
+    9,
+    1,
+    1,
+    7
+   ]
+  }
+ },
+ "S2": {
+  "walk": {
+   "seen": [
+    "m51:walk",
+    "m51:order",
+    "m51:cook",
+    "m51:ready",
+    "m51:deliver",
+    "using:eat",
+    "toExit",
+    "gone"
+   ],
+   "maxM51Stale": 0,
+   "repaths": 0,
+   "cancels": 0
+  },
+  "dine": {
+   "st0": "using",
+   "gone": true,
+   "paidDelta": 0
+  },
+  "stall": {
+   "found": true,
+   "repaths": 0,
+   "tries": 3,
+   "cancels": 1,
+   "last": {
+    "at": 227.95,
+    "gid": "g_151",
+    "why": "m51-walk-stall",
+    "phase": "walk",
+    "floor": 0
+   },
+   "state": "toExit",
+   "m51": false,
+   "paidDelta": 0,
+   "reservedBefore": [
+    "g_151"
+   ],
+   "reservedAfter": [],
+   "jobsAfter": 0
+  }
+ },
+ "S3": {
+  "total": 9,
+  "pill": "🏨0/4·👥8명·⏳3팀"
+ },
+ "S4": {
+  "unlocked": true,
+  "loaded": 10,
+  "muteToggle": [
+   "1",
+   "0"
+  ],
+  "maxPoly": 5
+ },
+ "S5": {
+  "title": {
+   "title": "나홀로 호텔 키우기",
+   "h1": "나홀로 호텔 키우기"
+  },
+  "corridor": "중앙 복도 설치 · 1,515원 방은 복도에 문으로 자동 연결돼요 · 1F (4,7) 보유 → 후 잔액 3,000원 → 1,485원 상세 보기 ",
+  "confirm": "레스토랑 짓기 · 4,500원 🎁 완공 보상 — 👨‍🍳 요리사 + 🐰 서빙 직원 무료 합류! 계약비 0원 · 일당은 내일부터 상세 보기 🍽️ 짓",
+  "staffToast": "⬆️ 청소 — 청소가 빨라졌어요!",
+  "ratingToast": "⭐ 2.6★ — 새 시설을 열면 별점이 쑥 올라가요!",
+  "floorQuest": "🏢 2F 식당·방 2 — + 방·시설"
+ },
+ "S6": {
+  "earlyStars": 3.53,
+  "lateStars": 4.61,
+  "gradeTargetAvg": 87,
+  "bar": {
+   "cashDelta": 46,
+   "revBar": 46,
+   "statDelta": 46,
+   "bonus": 6
+  },
+  "upfloor": {
+   "on": true,
+   "off": false
+  },
+  "popupClick": {
+   "isRail": true,
+   "overlapModalCard": false,
+   "elTag": "B."
+  },
+  "focus": {
+   "at": 7.15,
+   "floor": 4,
+   "zoneId": "z_95",
+   "type": "skylounge",
+   "cx": 8,
+   "cz": 11.5
+  },
+  "rateModal": "⭐ 지금 평점 4.61★ · 목표 4.5★까지 가중점수 0점 부족해요 (4.5★ = 5요소 가중평균 87.5"
+ },
+ "S7": {
+  "shot": "m65_walk_frames_and_staff_motion.png"
+ }
+}
