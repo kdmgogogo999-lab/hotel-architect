@@ -1345,11 +1345,17 @@
     if (!m601Dom) return;
     try {
       var strip = document.getElementById('alertStrip'); if (!strip) return;
-      var olds = strip.querySelectorAll('.m601-chip'); for (var i = 0; i < olds.length; i++) olds[i].parentNode.removeChild(olds[i]);
       var chips = [];
       var aq = m601ActiveQuest();
-      if (aq && !aq.rec.done) chips.push({ cls: 'm601-quest-chip', txt: aq.def.emoji + ' ' + aq.def.short + ' +' + aq.def.reward + '원' });
+      /* M6.2.3 — m62 첫 방 휴식/첫 계절 미션 중에는 계절 퀘스트 칩을 아예 만들지 않는다(매 틱 추가→삭제 깜빡임 0). */
+      var qHid = false; try { qHid = !!(window.__HA_M62_QUEST_HIDDEN__ && window.__HA_M62_QUEST_HIDDEN__()); } catch (eQ) {}
+      if (aq && !aq.rec.done && !qHid) chips.push({ cls: 'm601-quest-chip', txt: aq.def.emoji + ' ' + aq.def.short + ' +' + aq.def.reward + '원' });
       if (m601BarSplitNeeded()) chips.push({ cls: 'm601-bar-chip', txt: '🍹 바 서버 추천', act: 'bar' });
+      /* 멱등 갱신 — 원하는 칩 목록이 이미 그대로면 DOM 을 다시 만들지 않는다(깜빡임·리플로우 0) */
+      var sig = ''; for (var si = 0; si < chips.length; si++) sig += (si ? '|' : '') + chips[si].cls + ':' + chips[si].txt + ':' + (chips[si].act || '');
+      if (strip._m601ChipSig === sig && strip.querySelectorAll('.m601-chip').length === chips.length) return;
+      strip._m601ChipSig = sig;
+      var olds = strip.querySelectorAll('.m601-chip'); for (var i = 0; i < olds.length; i++) olds[i].parentNode.removeChild(olds[i]);
       for (var j = 0; j < chips.length; j++) {
         var el = document.createElement('div');
         el.className = 'alert-badge m601-chip ' + chips[j].cls;
@@ -1600,7 +1606,7 @@
   try {
     if (m601Win) {
       window.__HA_M601__ = {
-        build: 'M6.2.2',
+        build: 'M6.2.3',
         cent: m601Cent,
         stats: function () { return JSON.parse(JSON.stringify(M601.stats)); },
         ui: function () { return JSON.parse(JSON.stringify(M601.ui)); },

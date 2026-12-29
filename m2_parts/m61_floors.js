@@ -25,9 +25,9 @@
     unlockBtns: ['', '2층에 방 만들기', '3층 둘러보기', '4층에 방 만들기', '5층 둘러보기'],
     seen5F: false,
     stats: { unlocks: 0, switches: 0, stairRides: 0, elevRides: 0, elevTrips: 0, swapsUndone: 0, autoCleanAll: 0,
-      openingFrozen: 0, undoCalls: 0, crossPaths: 0, premiumCharged: 0, lastPremium: null },
+      openingFrozen: 0, undoCalls: 0, crossPaths: 0, premiumCharged: 0, unlockBlocked: 0, lastPremium: null },
     elev: { floor: 0, state: 'idle', timer: 0, doorT: 0, target: 0, riders: [], wait: [], display: null, lastDing: null, trips: 0, maxRiders: 0 },
-    lastSwapUndo: null, lastUnlock: null, modalFloor: null, modalMode: null,
+    lastSwapUndo: null, lastUnlock: null, lastUnlockBlock: null, modalFloor: null, modalMode: null,
     railBuilt: false, lastToastAt: 0, toastTimer: null, swapUndoBar: null,
     test: {}
   };
@@ -1110,12 +1110,38 @@
   /* ---------------- 7) 해금 · 층 전환 · 레일 UI ---------------- */
   function m61Unlocked(f) { return !!(M61.floors[f] && M61.floors[f].unlocked); }
   function m61UnlockCost(f) { return M61.unlockCost[f | 0] || 0; }
-  function m61Unlock(f) {
+  /* M6.2.3 — 상층 해금 사전 가드(소프트락 차단): 1F 객실 ≥1 · 해금 후 잔고 ≥ 400원(최소 방 개설비) */
+  var M61_UNLOCK_RESERVE = 400;
+  var M61_UNLOCK_GUARD_MSG = '1층에 객실 1개를 먼저 만들거나 방 만들 돈 400원이 남아야 해요';
+  function m61FloorRoomCount(f) {
+    try { var fl = M61.floors[f | 0]; if (!fl) return 0; var n = 0; for (var i = 0; i < fl.zones.length; i++) if (fl.zones[i] && fl.zones[i].type === 'room') n++; return n; } catch (e) { return 0; }
+  }
+  function m61UnlockGuard(f) {
+    f = f | 0;
+    var cost = m61UnlockCost(f);
+    var room1 = m61FloorRoomCount(0);
+    var reserve = M61_UNLOCK_RESERVE;
+    var after = G ? Math.round((G.cash - cost) * 100) / 100 : 0;
+    var out = { ok: false, reason: '', msg: M61_UNLOCK_GUARD_MSG, cost: cost, room1: room1, reserve: reserve, after: after };
+    if (room1 < 1) { out.reason = 'need_room1'; return out; }
+    if (!G || G.cash < cost + reserve) { out.reason = (G && G.cash < cost) ? 'cash' : 'need_reserve'; return out; }
+    out.ok = true; return out;
+  }
+  function m61Unlock(f, opts) {
+    opts = opts || {};
     f = f | 0;
     if (f < 1 || f > 4) return { ok: false, reason: 'range' };
     if (!M61.floors[f]) return { ok: false, reason: 'nofloor' };
     if (M61.floors[f].unlocked) return { ok: true, already: true, floor: f };
     if (!M61.floors[f - 1].unlocked) return { ok: false, reason: 'prev' };
+    var guard = m61UnlockGuard(f);
+    if (!guard.ok && !opts.force) {
+      try {
+        M61.stats.unlockBlocked = (M61.stats.unlockBlocked || 0) + 1;
+        M61.lastUnlockBlock = { floor: f, reason: guard.reason, msg: guard.msg, room1: guard.room1, reserve: guard.reserve, cost: guard.cost, cash: G.cash, after: guard.after, at: Date.now() };
+      } catch (eG) {}
+      return { ok: false, reason: guard.reason, msg: guard.msg, cost: guard.cost, room1: guard.room1, reserve: guard.reserve, after: guard.after, guard: true };
+    }
     var cost = m61UnlockCost(f);
     if (G.cash < cost) return { ok: false, reason: 'cash', cost: cost };
     G.cash = m61Cent(G.cash - cost);
@@ -1127,6 +1153,8 @@
     if (f === 4) M61.seen5F = true;
     /* M6.2.2 — 빈 상층 자동 랜딩: 최소 연결 복도 + 계단 코어(무료) — 해금 직후 '자리 없음' 막힘 해소 */
     try { m61EnsureLanding(f); } catch (eLand0) {}
+    /* M6.2.3 — 빈 1F(구역 0) 상태에서도 위층과 실제로 이어지도록 1F 연결 코어 100% 보장 */
+    try { m61EnsureTransitPair(f); } catch (eLandPair) {}
     try { m61RefreshFloor(f); } catch (e0) {}
     try { if (typeof saveState === 'function') saveState(true); } catch (e1) {}
     try { m61RailSync(); } catch (e2) {}
@@ -1246,6 +1274,8 @@
       for (var h = 0; h < fl.zones.length; h++) if (fl.zones[h].type === order[pass]) hubs.push(fl.zones[h]);
     }
     if (!hubs.length) for (var h0 = 0; h0 < fl.zones.length; h0++) hubs.push(fl.zones[h0]);
+    /* M6.2.3 — 구역이 하나도 없는 빈 층(예: 강제 빈 1F·구 세이브)도 계단 코어를 100% 보장 */
+    if (!hubs.length) { try { return m61AddLandingTransitFree(f); } catch (eFree) { return null; } }
     var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
     var best = null;
     for (var hi = 0; hi < hubs.length; hi++) {
@@ -1276,6 +1306,79 @@
     m61RebuildMaps();
     return { core: inst, door: [best.rx, best.ry], coreCell: [best.ox, best.oy] };
   }
+  /* M6.2.3 — 구역·허브가 없는 빈 층에도 무료 계단 코어를 자유 배치(입구 근처)
+   * 강제 호출·구 세이브로 빈 1F 에 상층이 열려 있어도 1F↔상층 실제 연결을 100% 보장한다. */
+  function m61AddLandingTransitFree(f) {
+    if (f < 0 || f > 4 || !M61.floors[f]) return null;
+    var fl = M61.floors[f];
+    if (f > 0 && !fl.unlocked) return null;
+    if (m61FloorHasReadyTransit(f)) return null;
+    var rows = fl.tiles.length;
+    var cols = (fl.tiles[0] && fl.tiles[0].length) || G.cols;
+    var fm = m61FloorMaps(fl);
+    var ex = (G.entry && G.entry.x) || Math.floor(cols / 2), ey = (G.entry && G.entry.y) || (rows - 1);
+    var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    var cands = [];
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      if (!m61FloorFreeCell(fl, x, y, fm)) continue;
+      var t = fl.tiles[y][x]; if (!t || t.floor === 'road') continue;
+      var hasNb = false;
+      for (var d = 0; d < 4; d++) {
+        var nx = x + dirs[d][0], ny = y + dirs[d][1];
+        if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+        var nt = fl.tiles[ny][nx];
+        if (nt && !nt.wall && !nt.door && nt.floor !== 'road' && !fm.is[nx + ',' + ny]) { hasNb = true; break; }
+      }
+      if (!hasNb) continue;
+      cands.push({ x: x, y: y, dist: Math.abs(x - ex) + Math.abs(y - ey) + (y >= rows - 1 ? 50 : 0) });
+    }
+    if (!cands.length) return null;
+    cands.sort(function (a, b) { return a.dist - b.dist; });
+    var c = cands[0];
+    var tc = fl.tiles[c.y][c.x]; tc.floor = 'wood'; tc.wall = false; tc.door = false; tc.pw = false; tc.pd = false; tc.pf = false;
+    var def = ITEM_BY_ID['COM02'];
+    var inst = { uid: 'i_' + (++G.seq), itemId: 'COM02', x: c.x, y: c.y, rot: 0, state: 'ready', paidPrice: def ? def.price : 0,
+      paidTxId: 'tx_landing_' + f + '_' + G.seq, paidCost: 0, source: 'landing', reserved: [], progress: 1, broken: false, floorId: f, freeStanding: true };
+    try { if (G.paidTxIds) G.paidTxIds.push(inst.paidTxId); } catch (eP2) {}
+    fl.instances.push(inst);
+    m61RebuildMaps();
+    return { core: inst, coreCell: [c.x, c.y], door: null, free: true };
+  }
+  /* M6.2.3 — 위층에 ready 코어가 있는데 아래층(또는 1F)에 코어가 없으면 연결 코어를 함께 보장 */
+  function m61EnsureTransitPair(f) {
+    try {
+      f = f | 0;
+      if (!M61.ready || f < 1 || f > 4) return null;
+      var fl = M61.floors[f]; if (!fl || !fl.unlocked) return null;
+      /* M6.2.3 — 캐시(transits) 대신 실제 인스턴스에서 다시 계산(코어를 직접 지운 레거시·테스트 상태 오판 방지) */
+      try { m61RebuildMaps(); } catch (eRb) {}
+      if (!m61FloorHasReadyTransit(f)) return null;
+      if (m61FloorHasReadyTransit(f - 1)) return null;
+      var r = m61AddLandingTransitNearHub(f - 1);
+      if (r) { try { m61RebuildMaps(); } catch (eR) {} try { m61RefreshFloor(f - 1); } catch (eR2) {} }
+      return r;
+    } catch (e) { return null; }
+  }
+  /* M6.2.3 — 빈 1F(객실 0·구역 0)에 상층이 열려 있는 레거시/강제 상태 감지 → 상층 랜딩 + 1F 연결 코어 보장 */
+  function m61EnsureEmptyFirstFloorLanding() {
+    try {
+      if (!M61.ready) return null;
+      var fl0 = M61.floors[0]; if (!fl0) return null;
+      try { m61RebuildMaps(); } catch (eRb0) {}
+      if (m61FloorRoomCount(0) > 0) return null;
+      var out = null;
+      for (var f = 1; f < 5; f++) {
+        var fl = M61.floors[f]; if (!fl || !fl.unlocked) continue;
+        if (m61FloorNeedsLanding(f)) { var r = m61EnsureLanding(f); if (r) out = r; }
+        if (!m61FloorHasReadyTransit(0)) {
+          var fb = null;
+          try { fb = m61FloorHasReadyTransit(f) ? m61AddLandingTransitNearHub(0) : m61AddLandingTransitFree(0); } catch (eF) { fb = null; }
+          if (fb) { out = out || fb; try { m61RebuildMaps(); } catch (eR) {} try { m61RefreshFloor(0); } catch (eR2) {} }
+        }
+      }
+      return out;
+    } catch (e) { return null; }
+  }
   function m61EnsureLanding(f, opts) {
     f = f | 0; opts = opts || {};
     if (!M61.ready || f < 1 || f > 4) return null;
@@ -1293,6 +1396,7 @@
       m61RebuildMaps();
       try { m61RefreshAll(); } catch (eR) {}
       res.below = below ? { coreCell: below.coreCell, door: below.door } : null;
+      if (!below) { try { m61EnsureTransitPair(f); } catch (eTP) {} }
       res.floor = f;
       m61LandingLog.push({ f: f, zoneId: res.zone.id, coreUid: res.core ? res.core.uid : null, cx: res.cx, cy: res.cy, hasCore: !!res.core, at: Date.now() });
       if (m61LandingLog.length > 40) m61LandingLog.shift();
@@ -1312,6 +1416,9 @@
     m61UseFloor(f);
     /* M6.2.2 — 이미 열려 있으나 복도·슬롯이 없는 빈 층 감지 시 최소 랜딩 자동 보장 */
     try { if (f >= 1) m61EnsureLanding(f); } catch (eLand1) {}
+    /* M6.2.3 — 상층 이동 시 1F↔상층 연결 코어 / 빈 1F 레거시 랜딩 보장 */
+    try { if (f >= 1) m61EnsureTransitPair(f); } catch (eLandPair1) {}
+    try { m61EnsureEmptyFirstFloorLanding(); } catch (eLandPair2) {}
     try { selected = null; } catch (eS) {}
     try { if (typeof inspectorOpen !== 'undefined') { inspectorOpen = false; if (inspectPanel && inspectPanel.classList) inspectPanel.classList.remove('show'); } } catch (eI) {}
     try { M61.lastSwapUndo = null; } catch (eU) {}
@@ -1376,9 +1483,12 @@
     var prevOk = f > 0 && M61.floors[f - 1].unlocked;
     var afford = G.cash >= cost;
     var transitOk = true;   /* 해금 후 계단·엘리베이터를 설치하면 객실·시설 오픈 가능 (없으면 ⚠ 경고) */
+    /* M6.2.3 — 해금 사전 가드: 1F 객실 ≥1 + 해금 후 잔고 ≥ 400원(최소 방 개설비) */
+    var guard = m61UnlockGuard(f);
+    if (prevOk && afford && transitOk && !guard.ok) { try { m61Toast(M61_UNLOCK_GUARD_MSG); } catch (eTg) {} }
     M61.modalFloor = f;
     var html = '';
-    if (prevOk && afford && transitOk) {
+    if (prevOk && afford && transitOk && guard.ok) {
       M61.modalMode = 'confirm';
       html = '<div class="m61-fm-card">' +
         '<div class="m61-fm-ribbon">🏢 ' + (f + 1) + '층 공사 현장</div>' +
@@ -1389,11 +1499,14 @@
         '<button type="button" class="m61-fm-no" data-m61cancel="1">취소</button></div></div>';
     } else {
       M61.modalMode = 'deny';
-      var msg = !prevOk ? ('먼저 ' + f + '층을 열어야 해요!') : (!transitOk ? '⚠ 계단·엘리베이터가 없으면 이 층의 객실·시설을 열 수 없어요!' : '조금만 더 모으면 열려요. 손님 몇 분만 더 모셔볼까요?');
+      var msg = !prevOk ? ('먼저 ' + f + '층을 열어야 해요!') : (!transitOk ? '⚠ 계단·엘리베이터가 없으면 이 층의 객실·시설을 열 수 없어요!' : (!guard.ok ? M61_UNLOCK_GUARD_MSG : '조금만 더 모으면 열려요. 손님 몇 분만 더 모셔볼까요?'));
+      var guardLine = (!guard.ok && prevOk && afford && transitOk)
+        ? '<div class="m61-fm-need">🔒 1층 객실 ' + guard.room1 + '개 · 해금 후 잔고 ' + m61Num(guard.after) + '원 → 1층 객실 1개 이상 + 해금 후 400원 이상 필요</div>'
+        : '';
       html = '<div class="m61-fm-card">' +
         '<div class="m61-fm-ribbon">🏢 ' + (f + 1) + '층 공사 현장</div>' +
         '<div class="m61-fm-ava">🏗️</div>' +
-        '<div class="m61-fm-say">' + m61Esc(msg) + '</div>' +
+        '<div class="m61-fm-say">' + m61Esc(msg) + '</div>' + guardLine +
         '<div class="m61-fm-cost">' + (f + 1) + '층 여는 비용 <b>' + m61Num(cost) + '원</b> · 보유 ' + m61Num(G.cash) + '원' + (afford ? '' : (' · 부족 ' + m61Num(cost - G.cash) + '원')) + '</div>' +
         '<div class="m61-fm-acts"><button type="button" class="m61-fm-no" data-m61cancel="1">닫기</button></div></div>';
     }
@@ -1405,7 +1518,7 @@
   function m61ConfirmUnlock() {
     var f = M61.modalFloor | 0;
     var res = m61Unlock(f);
-    if (!res.ok) { m61ShowFloorCard(f); return res; }
+    if (!res.ok) { if (res.msg) { try { m61Toast(res.msg); } catch (ePm) {} } m61ShowFloorCard(f); return res; }
     m61ShowCelebration(f, res);
     return res;
   }
@@ -1818,7 +1931,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.2.2',
+        build: 'M6.2.3',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },
@@ -1835,7 +1948,15 @@
         showFloorCard: m61ShowFloorCard,
         confirmUnlock: m61ConfirmUnlock,
         unlock: m61Unlock,
+        unlockGuard: m61UnlockGuard,
+        floorRoomCount: m61FloorRoomCount,
+        unlockReserve: function () { return M61_UNLOCK_RESERVE; },
+        unlockGuardMsg: function () { return M61_UNLOCK_GUARD_MSG; },
+        lastUnlockBlock: function () { return M61.lastUnlockBlock ? JSON.parse(JSON.stringify(M61.lastUnlockBlock)) : null; },
         ensureLanding: m61EnsureLanding,
+        ensureTransitPair: m61EnsureTransitPair,
+        ensureEmptyFirstFloorLanding: m61EnsureEmptyFirstFloorLanding,
+        addLandingTransitFree: m61AddLandingTransitFree,
         lastChoose: function () { return M61.lastChoose ? JSON.parse(JSON.stringify(M61.lastChoose)) : null; },
         landingLog: function () { return JSON.parse(JSON.stringify(m61LandingLog)); },
         landingInfo: function (f) {

@@ -160,10 +160,14 @@ def run_static(report):
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     notes = PROJ / 'M6_2_2_NOTES.md'
     qa = PROJ / 'tests' / 'm622_gpt90_qa.py'
+    # M6.2.3 — 현재 빌드 태그는 최신 마일스톤(m623)이 세부 검증, 여기서는 M6.x 빌드 태그 형식 존재만 확인
+    import re as _re
+    _cm = _re.search(r'BUILD=(M6\.[0-9.]+)', html)
+    CUR = _cm.group(1) if _cm else 'M6.2.2'
     st = {
-        'build_tag': 'BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html,
-        'diag_build': "build: 'M6.2.2'" in html and "copyVersion = 'M6.2.2'" in html,
-        'm62_part_in_html': 'window.__HA_M62__ = {' in html and "build: 'M6.2.2'" in m62 and "var M62_BUILD = 'M6.2.2'" in m62,
+        'build_tag': ('BUILD=' + CUR) in html and ('data-build-end="' + CUR + '"') in html,
+        'diag_build': ("build: '" + CUR + "'") in html and ("copyVersion = '" + CUR + "'") in html,
+        'm62_part_in_html': 'window.__HA_M62__ = {' in html and ("build: '" + CUR + "'") in m62 and ("var M62_BUILD = '" + CUR + "'") in m62,
         'm61_landing': all(s in m61 for s in [
             'm61EnsureLanding', 'm61AddLandingCorridor', 'm61AddLandingTransitNearHub', 'm61FloorNeedsLanding',
             "source: 'landing'", 'm62landing', 'landed', 'ensureLanding:', 'landingInfo:', 'landingLog:',
@@ -178,11 +182,11 @@ def run_static(report):
             'function m62SvcDone', 'window.__m62SvcDone', 'svcImmediate', 'panelCloses',
         ]),
         'm51_svc_hook': "__m62SvcDone" in m51 and "m62SvcDone(g, 'restaurant'" in m51,
-        'm40_korean_label': '🤝 인재</button>' in m40 and 'data-m40="fa" title="FA 시장 — 경력직 인재 영입">🤝 인재' in m40 and '>🤝 FA</button>' not in m40,
+        'm40_korean_label': '🤝 인재</button>' in m40 and ('data-m40="fa" title="FA 시장 — 경력직 인재 영입">🤝 인재' in m40 or 'data-m40="fa" title="인재 시장 — 경력직 인재 영입">🤝 인재' in m40) and '>🤝 FA</button>' not in m40,
         'm3view_upper_hint': '_m611HasRoom' in m3v and '!_m611HasRoom' in m3v,
         'notes_exists': notes.exists() and 'M6.2.2' in notes.read_text(encoding='utf-8'),
-        'roadmap_m622': 'BUILD=M6.2.2' in roadmap and 'M6.2.2' in roadmap,
-        'readme_m622': 'BUILD=M6.2.2' in readme and 'M6.2.2' in readme and 'tests/m622_gpt90_qa.py' in readme,
+        'roadmap_m622': 'M6.2.2' in roadmap,
+        'readme_m622': 'M6.2.2' in readme and 'tests/m622_gpt90_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
         'qa_relative_path': str(PROJ) not in qa.read_text(encoding='utf-8'),
@@ -204,7 +208,7 @@ def scenario_s2_2f_landing(b, URL, report):
       const out = {};
       const cash0 = G.cash;
       out.floor0Before = { li: __HA_M61__.landingInfo(0), transit: __HA_M61__.floors()[0].transits };
-      const u = __HA_M61__.unlock(1);
+      const u = __HA_M61__.unlock(1, {force:true});
       out.unlock = { ok: !!u.ok, cashAfter: G.cash, cost: cash0 - G.cash };
       out.li1 = __HA_M61__.landingInfo(1);
       out.li0 = __HA_M61__.landingInfo(0);
@@ -632,7 +636,7 @@ def scenario_s7_screenshots(b, URL, report):
     ctx, pg, errs = boot(b, URL)
     pg.evaluate("""() => {
       %s
-      __HA_M61__.unlock(1);
+      __HA_M61__.unlock(1, {force:true});
       __HA_M61__.switchFloor(1, {force:true});
       try { const gc = document.getElementById('guideClose'); if (gc) gc.click(); } catch(e) {}
     }""" % FRESH_JS)

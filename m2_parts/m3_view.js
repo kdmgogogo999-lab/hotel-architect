@@ -1547,6 +1547,18 @@
       // M5.2 — 플로팅 수익 글자 Y 스태거: 겹치면 위로 한 줄씩 쌓아 비겹침
       {
         const placedF = [];
+        /* M6.2.3 [뮤즈 #508 P2⑤] — 허니 우드 ×1.15 팁 등 플로팅 텍스트가 우측 층 레일/아이콘 영역과 겹치거나 잘리지 않도록
+           안전 우측 여백(rect.right 클램프)을 적용한다. */
+        let floatSafeR = W - 5;
+        let floatSafeL = 5;
+        try {
+          const vpEl = (typeof viewport !== 'undefined' && viewport) ? viewport : document.getElementById('viewport');
+          const vpr = vpEl && vpEl.getBoundingClientRect ? vpEl.getBoundingClientRect() : { left: 0, right: W };
+          const rlEl = document.getElementById('m61FloorRail');
+          if (rlEl && rlEl.getBoundingClientRect) { const rr = rlEl.getBoundingClientRect(); if (rr.width > 0 && rr.left > vpr.left + 20 && rr.left < vpr.right) floatSafeR = Math.min(floatSafeR, rr.left - vpr.left - 5); }
+          const stEl = document.querySelector('.side-tools');
+          if (stEl && stEl.getBoundingClientRect) { const sr = stEl.getBoundingClientRect(); if (sr.width > 0 && sr.left > vpr.left + 20 && sr.left < vpr.right) floatSafeR = Math.min(floatSafeR, sr.left - vpr.left - 5); }
+        } catch (eFR) {}
         /* M5.4 — 라벨·게이지(placed)를 장애물로 시드: 플로팅 텍스트가 '프런트데스크' 같은 이름표와 겹치지 않고 위로 쌓인다 */
         for (let pj = 0; pj < placed.length; pj++) { const r0 = placed[pj]; placedF.push({ x0: r0.x0 - 2, x1: r0.x1 + 2, y0: r0.y0 - 2, y1: r0.y1 + 2, seed: true }); }
         for (let i = 0; i < floats.length; i++) {
@@ -1554,26 +1566,30 @@
           const p = project(f.x / TILE, 0.95, f.y / TILE);
           ctx.font = 'bold 13px Pretendard, sans-serif';
           const tw = ctx.measureText(f.text).width;
+          /* 좌우 클램프 — 텍스트 오른쪽 끝이 우측 레일/아이콘 왼쪽을 넘지 않게, 왼쪽 끝도 화면 밖으로 나가지 않게 */
+          let fx = p.x;
+          if (fx + tw / 2 + 4 > floatSafeR) fx = floatSafeR - tw / 2 - 4;
+          if (fx - tw / 2 - 4 < floatSafeL) fx = floatSafeL + tw / 2 + 4;
           let py = p.y;
           for (let tries = 0; tries < 10; tries++) {
             let hit = false;
             for (let j = 0; j < placedF.length; j++) {
               const r = placedF[j];
-              if (p.x - tw / 2 - 4 < r.x1 && p.x + tw / 2 + 4 > r.x0 && py - 15 < r.y1 && py + 4 > r.y0) { hit = true; break; }
+              if (fx - tw / 2 - 4 < r.x1 && fx + tw / 2 + 4 > r.x0 && py - 15 < r.y1 && py + 4 > r.y0) { hit = true; break; }
             }
             if (!hit) break;
             py -= 20;
           }
-          placedF.push({ x0: p.x - tw / 2 - 4, x1: p.x + tw / 2 + 4, y0: py - 15, y1: py + 4, x: p.x, y: py, text: f.text });
+          placedF.push({ x0: fx - tw / 2 - 4, x1: fx + tw / 2 + 4, y0: py - 15, y1: py + 4, x: fx, y: py, text: f.text, clampedX: fx !== p.x });
           ctx.globalAlpha = Math.max(0, Math.min(1, f.life));
           ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
           ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.94)';
-          ctx.strokeText(f.text, p.x, py);
+          ctx.strokeText(f.text, fx, py);
           ctx.fillStyle = f.color || '#d9931c';
-          ctx.fillText(f.text, p.x, py);
+          ctx.fillText(f.text, fx, py);
           ctx.globalAlpha = 1;
         }
-        try { if (typeof window !== 'undefined') window.__HA_M52_FLOATS__ = placedF; } catch (eM52f) {}
+        try { if (typeof window !== 'undefined') { window.__HA_M52_FLOATS__ = placedF; window.__HA_FLOAT_SAFE_R__ = floatSafeR; } } catch (eM52f) {}
       }
       // selection box (item) — M3.1 gold glow halo + pulsing gold box (Gemini #310-3)
       if (selected && selected.kind === 'inst') {
@@ -2005,7 +2021,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.2.2', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.2.3', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

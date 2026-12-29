@@ -60,7 +60,7 @@
    "count": 10,
    "all_eat_paid": true,
    "reload1_eatT": 58.9,
-   "reload10_eatT": 49.95,
+   "reload10_eatT": 49.45,
    "resume1": {
     "ok": true,
     "resumed": 1,
@@ -73,7 +73,7 @@
   },
   "exit": {
    "left": true,
-   "steps": 239,
+   "steps": 237,
    "maxJobs": 0,
    "dbg": {
     "serves": 0,
@@ -460,7 +460,7 @@
      "total": 12,
      "count": 4,
      "merged": true,
-     "at": 4658
+     "at": 5102
     }
    },
    "cap": {

@@ -187,6 +187,8 @@ def main():
         print('[A3 before]', json.dumps(up0, ensure_ascii=False))
         assert_true(up0 and up0['item'] == 'bed_001' and up0['next'] == 'bed_007' and up0['nextTier'] == 2 and up0['diff'] == 79 and up0['locked'] is False, up0)
         jsclick(pg, '#m40Easy [data-m40="up"]')
+        pg.wait_for_timeout(150)
+        pg.evaluate("() => { const b = document.querySelector('[data-m62upconfirm]'); if (b) b.click(); }")
         pg.wait_for_timeout(450)
         up1 = pg.evaluate("""() => { const G = __HA.G; const inst = G.instances.find(i => i.x === 2 && i.y === 4 && i.itemId.indexOf('bed_') === 0);
           return { item: inst ? inst.itemId : null, cash: Math.round(G.cash), toast: document.getElementById('toast').textContent, st: window.__HA_M40__.stats() }; }""")
@@ -195,6 +197,8 @@ def main():
         assert_true('2★' in up1['toast'], up1['toast'])
         # 한 번 더 → 다른 1★ 침대가 2★로 (가장 낮은 등급 순서)
         jsclick(pg, '#m40Easy [data-m40="up"]')
+        pg.wait_for_timeout(150)
+        pg.evaluate("() => { const b = document.querySelector('[data-m62upconfirm]'); if (b) b.click(); }")
         pg.wait_for_timeout(400)
         up2 = pg.evaluate("() => { const G = __HA.G; return { beds: G.instances.filter(i => i.itemId.indexOf('bed_') === 0).map(i => i.itemId + '@' + i.x + ',' + i.y), upgrades: window.__HA_M40__.stats().upgrades }; }")
         print('[A3 second]', json.dumps(up2, ensure_ascii=False))

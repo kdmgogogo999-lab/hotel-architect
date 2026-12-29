@@ -2305,7 +2305,15 @@
       } catch (e2) {}
       return true;
     }
+    /* M6.2.3 [GPT #509 P1②] — '식당 바로 짓기' 가 기존 객실 위에 자유 구역 고스트를 겹쳐 놓지 않도록,
+       새 시설 안내 모달(총 설치비 + 조리/서빙 인력 비용)로 바로 연결한다. */
     try {
+      if (window.__HA_M62__ && typeof window.__HA_M62__.openFacilityGuide === 'function') {
+        window.__HA_M62__.openFacilityGuide(f.zone);
+        try { if (typeof AudioFX !== 'undefined' && AudioFX.play) AudioFX.play('tap'); } catch (eA) {}
+        return true;
+      }
+      if (typeof m40OpenFacilities === 'function') { m40OpenFacilities(); return true; }
       setMode('zone');
       tool = 'zone:' + f.zone;
       renderStrip();

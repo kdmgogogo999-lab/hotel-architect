@@ -8,7 +8,7 @@
    *   ② 오프라인 방치 수익: 마지막 저장 뒤 5분 이상 → 최대 8시간 캡 → 🌙 수령 팝업
    *      (이중 수령 가드 · lastSeenAt 즉시 갱신 · 슬롯별 원장)
    *   ③ 단계별 UI 해금: 1단계 핵심 버튼만 → 2단계+ ✨ 새 시설 · ⭐ 리뷰
-   *      → 3단계+ 🤝 FA 시장 · ✈️ 지점 이적
+   *      → 3단계+ 🤝 인재 시장 · ✈️ 지점 이적
    * ================================================================== */
   const M40_MAX_HOURS = 8;
   const M40_MIN_MS = 5 * 60 * 1000;
@@ -453,9 +453,9 @@
     }
     html += '</div><div class="m40-sq-extra">';
     html += '<button type="button" class="m40-sq-extra-btn" data-m40staff="recruit">📣 구인광고 <small>블라인드 3명 · 경력직</small></button>';
-    if (stage >= 3) html += '<button type="button" class="m40-sq-extra-btn" data-m40staff="fa">🤝 FA 시장 <small>경력직 스카우트</small></button>';
+    if (stage >= 3) html += '<button type="button" class="m40-sq-extra-btn" data-m40staff="fa">🤝 인재 시장 <small>경력직 스카우트</small></button>';
     html += '</div>';
-    html += '<p class="m40-sq-note">' + (stage >= 3 ? '🤝 FA 시장에서 경력직을 스카우트할 수 있어요.' : '3단계가 되면 🤝 FA 시장이 열려요.') + ' 📣 구인광고는 매일 새 후보 3명이 와요.</p>';
+    html += '<p class="m40-sq-note">' + (stage >= 3 ? '🤝 인재 시장에서 경력직을 스카우트할 수 있어요.' : '3단계가 되면 🤝 인재 시장이 열려요.') + ' 📣 구인광고는 매일 새 후보 3명이 와요.</p>';
     openModal('👷 직원 빠른 고용', html);
   }
 
@@ -700,7 +700,7 @@
       f += '<span class="m40-easy-tip">💡 버튼 하나로 뚝딱! 직접 만지려면 →</span>';
     }
     if (stage >= 3) {
-      f += '<button type="button" class="m40-chip badge" data-m40="fa" title="FA 시장 — 경력직 인재 영입">🤝 인재</button>';
+      f += '<button type="button" class="m40-chip badge" data-m40="fa" title="인재 시장 — 경력직 인재 영입">🤝 인재</button>';
       f += '<button type="button" class="m40-chip" data-m40="branch">✈️ 지점</button>';
     }
     f += '<button type="button" class="m40-chip edit" data-m40="edit">🛠️ 직접 꾸미기</button>';

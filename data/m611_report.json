@@ -55,7 +55,7 @@
   "eventsSample": [
    {
     "t": "phase",
-    "gid": "g_105",
+    "gid": "g_106",
     "phase": "walk",
     "floor": 3,
     "tf": 0,
@@ -66,7 +66,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_105",
+    "gid": "g_106",
     "phase": "order",
     "floor": 0,
     "tf": 0,
@@ -77,7 +77,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_109",
+    "gid": "g_111",
     "phase": "walk",
     "floor": 1,
     "tf": 0,
@@ -88,7 +88,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_109",
+    "gid": "g_111",
     "phase": "order",
     "floor": 0,
     "tf": 0,
@@ -99,7 +99,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_105",
+    "gid": "g_106",
     "phase": "eat",
     "floor": 0,
     "tf": 0,
@@ -110,7 +110,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_109",
+    "gid": "g_111",
     "phase": "eat",
     "floor": 0,
     "tf": 0,
@@ -264,12 +264,12 @@
    "2F": {
     "floor": 1,
     "text": "🛏️ 2층 객실/복도를 지어 보세요",
-    "at": 1798501645345
+    "at": 1798508926967
    },
    "3F": {
     "floor": 2,
     "text": "🛏️ 3층 객실/복도를 지어 보세요",
-    "at": 1798501646135
+    "at": 1798508927821
    }
   },
   "costCopy": {

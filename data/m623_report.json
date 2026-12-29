@@ -1,0 +1,336 @@
+{
+ "build": "M6.2.3",
+ "title": "M6.2.3 뮤즈 #508 P1+P2 · GPT #509 P1 2+P2 2 · Android P1 2",
+ "S1_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "m62_part_in_html": true,
+  "m61_guard": true,
+  "m61_empty_landing": true,
+  "m62_guard_landing": true,
+  "m62_theme_swap": true,
+  "m62_tidy": true,
+  "m62_goal_refresh": true,
+  "m62_upgrade_confirm": true,
+  "m62_facility_guide": true,
+  "m62_first_room_easy": true,
+  "m62_fit_hud_stable": true,
+  "m46_here_avoid": true,
+  "m46_restaurant_guide": true,
+  "m34_jump_guide": true,
+  "float_clamp": true,
+  "m601_quest_hidden": true,
+  "m59_bridge_aware": true,
+  "fa_removed": true,
+  "guest_name_unified": true,
+  "notes_exists": true,
+  "roadmap_m623": true,
+  "readme_m623": true,
+  "readme_clean": true,
+  "qa_exists": true,
+  "qa_relative_path": true,
+  "qa_build_const": true
+ },
+ "S2_unlock_guard": {
+  "unlock": {
+   "ok": false,
+   "reason": "need_room1",
+   "msg": "1층에 객실 1개를 먼저 만들거나 방 만들 돈 400원이 남아야 해요",
+   "cost": 3000,
+   "room1": 0,
+   "reserve": 400,
+   "after": 0,
+   "guard": true
+  },
+  "blocked": {
+   "ok": false,
+   "reason": "need_reserve",
+   "msg": "1층에 객실 1개를 먼저 만들거나 방 만들 돈 400원이 남아야 해요",
+   "cash": 3399,
+   "after": 399
+  },
+  "okRes": {
+   "ok": true,
+   "cost": 3000,
+   "cash": 400
+  }
+ },
+ "S3_empty_first_floor": {
+  "li1": {
+   "floor": 1,
+   "landed": true,
+   "zones": [
+    {
+     "id": "z_5",
+     "type": "corridor",
+     "status": "valid",
+     "x1": 10,
+     "y1": 7,
+     "x2": 14,
+     "y2": 8,
+     "landing": true
+    }
+   ],
+   "landingCores": [
+    {
+     "uid": "i_6",
+     "itemId": "COM02",
+     "x": 12,
+     "y": 10,
+     "state": "ready"
+    }
+   ],
+   "transits": 1
+  },
+  "li0": {
+   "floor": 0,
+   "landed": true,
+   "zones": [],
+   "landingCores": [
+    {
+     "uid": "i_7",
+     "itemId": "COM02",
+     "x": 7,
+     "y": 14,
+     "state": "ready"
+    }
+   ],
+   "transits": 1
+  },
+  "cor2": {
+   "x1": 10,
+   "y1": 7,
+   "x2": 14,
+   "y2": 8,
+   "w": 5,
+   "h": 2,
+   "landing": true
+  },
+  "pathLen": 3
+ },
+ "S4_theme_swap": {
+  "btn": "🔄 테마 교체",
+  "title": "🔄 테마 교체",
+  "cards": [
+   "natural",
+   "honey",
+   "cloud"
+  ]
+ },
+ "S5_tidy": {
+  "before": {
+   "toastCls": "toast show m612-stack m44-has-undo",
+   "toastShow": true,
+   "hasUndo": true,
+   "ipCls": "inspect-panel show",
+   "ipShow": true,
+   "setBarHidden": false,
+   "tidyMs": 3200,
+   "scheduled": 1
+  },
+  "after": {
+   "toastShow": false,
+   "hasUndo": false,
+   "ipShow": false,
+   "setBarHidden": true,
+   "ctxBarHidden": true,
+   "runs": 1,
+   "last": {
+    "toast": true,
+    "panel": true,
+    "setBar": true,
+    "ctxBar": true,
+    "m43Bar": false
+   }
+  }
+ },
+ "S6_goal_staff_float": {
+  "goal": "🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용",
+  "chip": "🎯 🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용",
+  "staff": {
+   "hasFA": false,
+   "hasJaesa": true,
+   "txt": "· 픽업 · 서빙을 전담해요170원🧑‍🍳요리사 0명 · 조리대 안쪽에서 조리·플레이팅 전담 (서빙은 콩이가 해요)190원📣 구인광고 블라인드 3명 · 경력직🤝 인재 시장 경력직 스카우트🤝 인재 시장에서 경력직을 스카우트할 수 있어요. 📣 구인광고는 매일 새 후보 3명이 와요."
+  },
+  "float": {
+   "safeR": 327,
+   "railLeft": 332,
+   "f": {
+    "x0": 161,
+    "x1": 327,
+    "clamped": true,
+    "text": "🍯 허니 우드 ×1.15 · 팁 +9원"
+   },
+   "overlapWithRail": false
+  }
+ },
+ "S7_price_boundary": {
+  "399": {
+   "cash": 399,
+   "ok": false,
+   "cashAfter": 399,
+   "toast": "💰 코인이 부족해요 — 🌿 포근 내추럴 400원 (지금 399원)",
+   "rooms": [],
+   "pkg": null
+  },
+  "400": {
+   "cash": 400,
+   "ok": true,
+   "cashAfter": 0,
+   "toast": "🛏️ 첫 방 완성! 잠깐 숨을 고르고 있어요 — 곧 첫 계절 미션이 도착해요",
+   "rooms": [
+    {
+     "status": "valid"
+    }
+   ],
+   "pkg": {
+    "key": "natural",
+    "name": "포근 내추럴",
+    "emoji": "🌿",
+    "price": 400
+   }
+  },
+  "619": {
+   "cash": 619,
+   "ok": true,
+   "cashAfter": 219,
+   "toast": "🛏️ 첫 방 완성! 잠깐 숨을 고르고 있어요 — 곧 첫 계절 미션이 도착해요",
+   "rooms": [
+    {
+     "status": "valid"
+    }
+   ],
+   "pkg": {
+    "key": "natural",
+    "name": "포근 내추럴",
+    "emoji": "🌿",
+    "price": 400
+   }
+  },
+  "900": {
+   "cash": 900,
+   "ok": true,
+   "cashAfter": 500,
+   "toast": "🛏️ 첫 방 완성! 잠깐 숨을 고르고 있어요 — 곧 첫 계절 미션이 도착해요",
+   "rooms": [
+    {
+     "status": "valid"
+    }
+   ],
+   "pkg": {
+    "key": "natural",
+    "name": "포근 내추럴",
+    "emoji": "🌿",
+    "price": 400
+   }
+  }
+ },
+ "S8_facility_guide": {
+  "title": "🍽️ 레스토랑 — 식당 짓기 안내",
+  "txt": "실제 자리에 세트를 놓기 전에 비용을 먼저 확인해요.시설🍽️ 레스토랑 · 레스토랑 세트 6×3설치비총 설치비 4,500원인력조리·서빙 인력 요리사 190원 · 콩이(서빙) 170원 (합계 360원)보유5,000원🍽️ 세트 놓기✨ 새 시설 카드 열기닫기",
+  "card": {
+   "title": "✨ 새 시설 — 단계별 해금",
+   "hasZoneBtns": true
+  }
+ },
+ "S9_upgrade_confirm": {
+  "modal": "잘못 누르면 바로 차감되니, 대상과 차액을 먼저 확인해요.대상🛏️ 객실 1 · 간이 매트 → 원목 싱글침대차액800원보유 → 업그레이드 후4,600원 → 3,800원⬆ 업그레이드 (800원)취소",
+  "confirm": {
+   "cashDelta": -800,
+   "item": "bed_007",
+   "bedUp": 1
+  }
+ },
+ "S10_guest_name": {
+  "hayulInHtml": false,
+  "firstNamesHasHaneul": true
+ },
+ "S11_hud_stable": {
+  "var": {
+   ".topbar": {
+    "tops": [
+     0
+    ],
+    "heights": [
+     81
+    ],
+    "dTop": 0,
+    "dH": 0
+   },
+   ".toprow": {
+    "tops": [
+     6
+    ],
+    "heights": [
+     32
+    ],
+    "dTop": 0,
+    "dH": 0
+   },
+   ".speed-group": {
+    "tops": [
+     42
+    ],
+    "heights": [
+     32
+    ],
+    "dTop": 0,
+    "dH": 0
+   },
+   "#m62Hud": {
+    "tops": [
+     87
+    ],
+    "heights": [
+     49
+    ],
+    "dTop": 0,
+    "dH": 0
+   },
+   "#m62GoalChip": {
+    "tops": [
+     117
+    ],
+    "heights": [
+     19
+    ],
+    "dTop": 0,
+    "dH": 0
+   },
+   "#alertStrip": {
+    "tops": [
+     85
+    ],
+    "heights": [
+     2
+    ],
+    "dTop": 0,
+    "dH": 0
+   }
+  },
+  "qchipsMax": 0,
+  "alertKidsMax": 0
+ },
+ "S12_tutorial_target": {
+  "target": "#m40Easy [data-m40=\"room\"]",
+  "here": {
+   "x0": 27,
+   "y0": 676.9920654296875,
+   "x1": 87.421875,
+   "y1": 699.9920654296875,
+   "w": 60.421875,
+   "h": 23
+  },
+  "dockHead": {
+   "x0": 14,
+   "y0": 705.34375,
+   "x1": 370,
+   "y1": 726.34375
+  },
+  "ovDockHead": 0
+ },
+ "S13_screenshots": {
+  "guard_swap": "/workspace/hotel-architect-project/screenshots/m623_2f_guard_and_theme_swap.png",
+  "goal_staff": "/workspace/hotel-architect-project/screenshots/m623_clean_goal_and_staff.png"
+ }
+}

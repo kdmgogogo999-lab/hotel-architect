@@ -2239,3 +2239,6 @@ body.m601-first5 .goal-chip { display: none !important; }
 }
 .toast.m612-stack .m612-toast-line.m612-toast-old { opacity: 0.86; font-size: 0.92em; font-weight: 700; }
 .toast.m612-stack .m612-toast-line + .m612-toast-line { margin-top: 2px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+
+/* M6.2.3 — 상층 해금 사전 가드 안내 한 줄 (1F 객실 ≥1 · 해금 후 잔고 400원) */
+.m61-fm-need { margin-top: 5px; font-size: 10.5px; font-weight: 800; color: #8a4b12; background: #fff1d6; border: 1px solid #e8b96a; border-radius: 9px; padding: 4px 8px; line-height: 1.35; }

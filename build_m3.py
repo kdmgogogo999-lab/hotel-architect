@@ -22,10 +22,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M6.2.2', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M6.2.3', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M6.2.2 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M6.2.3 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -56,7 +56,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M6.2.2 · 3D ISO';
+      if (line) line.textContent = 'M6.2.3 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -322,7 +322,7 @@ NEW_M33_STRIP = r'''  function renderFilterBar() {
         const cnt = staffCount(r);
         const cost = hireCost(r);
         return cardHtml('hire:' + r, info.emoji, M33_STAFF_SHORT[r] || info.name, cnt + '명 · ' + cost.toLocaleString() + '원', '', '');
-      }).join('') + cardHtml('staff:recruit', '📣', '구인광고', '블라인드 3명', '', '') + cardHtml('staff:fa', '🤝', 'FA 시장', '매각·스카우트', '', '');
+      }).join('') + cardHtml('staff:recruit', '📣', '구인광고', '블라인드 3명', '', '') + cardHtml('staff:fa', '🤝', '인재 시장', '매각·스카우트', '', '');
     } else if (mode === 'ops') {
       cols = 4;
       html = [
@@ -470,9 +470,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M6.2.2 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M6.2.3 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.2.2 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.2.3 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -485,7 +485,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M6.2.2" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M6.2.3" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -975,6 +975,14 @@ def main():
         "    G.reviews.push(review);\n    if (G.reviews.length > 60) G.reviews.shift();\n    G.stats.reviewsTotal++;\n    // 평판 5요소는 체크아웃 리뷰로만 갱신 (EMA)",
         "    G.reviews.push(review);\n    if (G.reviews.length > 60) G.reviews.shift();\n    G.stats.reviewsTotal++;\n    m34Hook('reviewAfter', review, g);\n    // 평판 5요소는 체크아웃 리뷰로만 갱신 (EMA)",
         label='M3.7 reviewAfter hook')
+
+
+    # ===================== M6.2.3 =====================
+    # [GPT #509 P2④] 첫 손님 이름 통일 — 손님 이름 목록의 '하율' 을 스토리 첫 손님 '하늘' 로 통일
+    src = must_replace(src,
+        "const FIRST_NAMES = ['민지', '하준', '서연', '도윤', '지우', '시우', '수아', '예준', '채원', '지호', '하은', '주원', '서아', '건우', '윤서', '현우', '다은', '선우', '유나', '연우', '소율', '준서', '지민', '은우', '보라', '태민', '나연', '재원', '아린', '승현', '하율', '동혁', '수빈', '민재', '세아', '진우', '예린', '시헌', '라온', '유진'];",
+        "const FIRST_NAMES = ['민지', '하준', '서연', '도윤', '지우', '시우', '수아', '예준', '채원', '지호', '하은', '주원', '서아', '건우', '윤서', '현우', '다은', '선우', '유나', '연우', '소율', '준서', '지민', '은우', '보라', '태민', '나연', '재원', '아린', '승현', '하늘', '동혁', '수빈', '민재', '세아', '진우', '예린', '시헌', '라온', '유진'];",
+        label='M6.2.3 guest name 하율→하늘')
 
     OUT.write_text(src, encoding='utf-8')
     # M4.6 — 호텔 로비 BGM 루프본을 미니앱 폴더로 동봉 (상대경로 src="hotel_lobby_bgm_loop.mp3")

@@ -40,7 +40,7 @@
             "key": "staff:s_10",
             "text": "조리 완료!",
             "merged": 2,
-            "at": 6154
+            "at": 7109
           }
         },
         "isActiveChef": true,
@@ -103,38 +103,16 @@
       },
       "goalInfo": {
         "text": "🛏️ 객실 2칸 모두 사용 중 — 방을 하나 더 지어요",
-        "labelRight": 89,
-        "textLeft": 95,
-        "textRight": 262,
-        "btnLeft": 267,
+        "labelRight": 0,
+        "textLeft": 0,
+        "textRight": 0,
+        "btnLeft": 0,
         "textCutX": 0,
         "textCutY": 0,
         "labelOverlap": false,
         "btnOverlap": false
       },
-      "guideContrast": {
-        "#guideText": {
-          "color": "rgb(92, 62, 28)",
-          "font": "10.5px",
-          "ratio": 8.03,
-          "visible": true,
-          "text": "🛏️ 객실 2칸 모두 사용 중 — 방을 하"
-        },
-        ".guide-pill .gp-x": {
-          "color": "rgb(79, 56, 32)",
-          "font": "10px",
-          "ratio": 9.04,
-          "visible": true,
-          "text": "건너뛰기"
-        },
-        ".guide-pill .gp-label": {
-          "color": "rgb(122, 74, 16)",
-          "font": "9.5px",
-          "ratio": 6.16,
-          "visible": true,
-          "text": "🎯 다음 목표"
-        }
-      }
+      "guideContrast": {}
     },
     "A3": {
       "modalOpen": true,
@@ -172,8 +150,8 @@
           "state": {
             "visible": true,
             "big": true,
-            "shownAt": 7309.600000000093,
-            "until": 9809.600000000093,
+            "shownAt": 8623.799999999814,
+            "until": 11123.799999999814,
             "season": 1,
             "seasonKey": "summer",
             "day": 8,
@@ -185,7 +163,7 @@
             "idx": 1,
             "day": 8,
             "big": true,
-            "at": 1798501770699,
+            "at": 1798509055301,
             "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
           },
           "rect": {
@@ -215,8 +193,8 @@
           "state": {
             "visible": true,
             "big": false,
-            "shownAt": 7311.200000000186,
-            "until": 9811.200000000186,
+            "shownAt": 8625.799999999814,
+            "until": 11125.799999999814,
             "season": 2,
             "seasonKey": "autumn",
             "day": 16,
@@ -228,7 +206,7 @@
             "idx": 2,
             "day": 16,
             "big": false,
-            "at": 1798501770700,
+            "at": 1798509055303,
             "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요."
           },
           "rect": {
@@ -376,8 +354,8 @@
       "cashAfter": 2345.54,
       "dayAfter": 2,
       "repCash": 2345.54,
-      "repTxn": "638895d4-4423-2e5a:1:DAY_CLOSE",
-      "txn": "638895d4-4423-2e5a:1:DAY_CLOSE",
+      "repTxn": "8a87a403-8851-df6d:1:DAY_CLOSE",
+      "txn": "8a87a403-8851-df6d:1:DAY_CLOSE",
       "revBefore": 9,
       "revAfter": 10,
       "snapDay": 2,
@@ -387,17 +365,17 @@
         "day": 1,
         "cash": 2345.54,
         "reportCash": 2345.54,
-        "txn": "638895d4-4423-2e5a:1:DAY_CLOSE"
+        "txn": "8a87a403-8851-df6d:1:DAY_CLOSE"
       },
       "legacyKey": null,
       "lastClose": {
-        "txn": "638895d4-4423-2e5a:1:DAY_CLOSE",
+        "txn": "8a87a403-8851-df6d:1:DAY_CLOSE",
         "day": 1,
         "ok": true,
         "cash": 2345.54,
         "saveRev": 6,
         "journal": true,
-        "at": 1798501777986
+        "at": 1798509063006
       },
       "cashCent": true,
       "repCashCent": true
@@ -407,7 +385,7 @@
         "day": 2,
         "cash": 2345.54,
         "journalKeys": [
-          "638895d4-4423-2e5a:1:DAY_CLOSE"
+          "8a87a403-8851-df6d:1:DAY_CLOSE"
         ],
         "hasTxn": true,
         "repCash": 2345.54
@@ -437,7 +415,7 @@
         "day": 2,
         "cash": 5000,
         "journalKeys": [
-          "638895d4-4423-2e5a:1:DAY_CLOSE"
+          "8a87a403-8851-df6d:1:DAY_CLOSE"
         ],
         "lastReportCash": 2345.54
       }
@@ -999,7 +977,7 @@
               "res": []
             }
           ],
-          "steps": 12,
+          "steps": 11,
           "bedErr": null
         }
       }

@@ -137,10 +137,14 @@ def run_static(report):
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     notes = PROJ / 'M6_2_1_NOTES.md'
     qa = PROJ / 'tests' / 'm621_round8_fixes_qa.py'
+    # M6.2.3 — 현재 빌드 태그는 최신 마일스톤이 세부 검증, 여기서는 M6.x 형식·동일 버전 일치만 확인
+    import re as _re
+    _cm = _re.search(r'BUILD=(M6\.[0-9.]+)', html)
+    CUR = _cm.group(1) if _cm else 'M6.2.2'
     st = {
-        'build_tag': 'BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html,
-        'diag_build': "build: 'M6.2.2'" in html and "copyVersion = 'M6.2.2'" in html,
-        'm62_part_in_html': 'window.__HA_M62__ = {' in html and "build: 'M6.2.2'" in m62 and 'var M62_BUILD = \'M6.2.2\'' in m62,
+        'build_tag': ('BUILD=' + CUR) in html and ('data-build-end="' + CUR + '"') in html,
+        'diag_build': ("build: '" + CUR + "'") in html and ("copyVersion = '" + CUR + "'") in html,
+        'm62_part_in_html': 'window.__HA_M62__ = {' in html and ("build: '" + CUR + "'") in m62 and ("var M62_BUILD = '" + CUR + "'") in m62,
         'm62_no_external': ('http://' not in m62) and ('https://' not in m62),
         'm62_p1_features': all(s in m62 for s in [
             'M62_HONEY_TIP_MULT = 1.15', 'm62ApplyTipBonus', 'm62ZoneHoneyMult', 'm62GuestHoneyMult', 'm62JobHoneyMult',
@@ -152,8 +156,8 @@ def run_static(report):
         'm62_item_fullscan': ("d.allowedZones.indexOf('*') === -1" in m62) and ('for (var az = 0; az < d.allowedZones.length; az++)' in m62) and ('/수영장|수영|파도풀|인피니티풀|풀장|댄스|미러볼|비트\\s*플로어|DJ\\s*몽글|pool|dance/i.test(hay)' in m62),
         'm62_api': all(s in m62 for s in ['precheckSwap:', 'tipInfo:', 'polaroidDays:', 'itemVisible:', 'scanServices:']),
         'notes_exists': notes.exists() and 'M6.2.1' in notes.read_text(encoding='utf-8') and '허니' in notes.read_text(encoding='utf-8'),
-        'roadmap_m621': 'BUILD=M6.2.2' in roadmap and 'M6.2.2' in roadmap,
-        'readme_m621': 'BUILD=M6.2.2' in readme and 'M6.2.2' in readme and 'tests/m621_round8_fixes_qa.py' in readme,
+        'roadmap_m621': 'M6.2.2' in roadmap,
+        'readme_m621': 'M6.2.2' in readme and 'tests/m621_round8_fixes_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
         'qa_relative_path': str(PROJ) not in qa.read_text(encoding='utf-8'),

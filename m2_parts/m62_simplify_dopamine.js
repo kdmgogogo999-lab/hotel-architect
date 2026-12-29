@@ -16,7 +16,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M62_BUILD = 'M6.2.2';
+    var M62_BUILD = 'M6.2.3';
 
     /* ---------------- 0) 상수 ---------------- */
     /* B. 실제 설치·이용·결제·재로드가 검증된 시설만 노출(화이트리스트) */
@@ -588,6 +588,8 @@
             if (lr) m62Stat.landings = (m62Stat.landings || 0) + 1;
             return lr;
           }
+          /* M6.2.3 — 빈 1F 에 상층이 열려 있는 레거시/강제 상태여도 랜딩 복도+계단 100% 보장 */
+          try { if (typeof __HA_M61__.ensureEmptyFirstFloorLanding === 'function') __HA_M61__.ensureEmptyFirstFloorLanding(); } catch (eEL) {}
         }
       } catch (e) {}
       return null;
@@ -613,8 +615,21 @@
       try { q = m43PresetQuote(p, rect); } catch (e2) { q = null; }
       if (!q || !q.ok) { m62Toast('❌ ' + ((q && q.reason) || '여기엔 지을 수 없어요')); return null; }
       if (G.cash < P.price) { m62Toast('💰 코인이 부족해요 — ' + P.emoji + ' ' + P.name + ' ' + m62Num(P.price) + '원 (지금 ' + m62Num(G.cash) + '원)'); return null; }
+      /* M6.2.3 [GPT #509 P1①] — 표기 가격(P.price) 단일 잔고 기준.
+       * 내부 원가(q.floorCost+wallCost+furnCost+doorNet)가 표기 가격보다 커서 결제 도중 잔고가 부족해지면
+       * m41 자동 문이 건너뛰어져 '이미 구역 / 자리에 지을 수 없어요'로 실패하던 불일치 제거:
+       * 원가−표기가 차액을 잠시 선지급(브리지)해 두고, 고정가 정산(m62AfterApplyPreset) 뒤 회수한다.
+       * 최종 차감 = 항상 P.price (399 차단 / 400 성공·잔액 0 / 619 성공·잔액 219 / 900 성공·잔액 500). */
+      var m62rawPre = (q.floorCost || 0) + (q.wallCost || 0) + (q.furnCost || 0) + (q.doorNet || 0);
+      var m62bridge = Math.max(0, Math.round((m62rawPre - P.price) * 100) / 100);
+      if (m62bridge > 0) { try { window.__HA_M62_BRIDGE__ = m62bridge; } catch (eBr0) {} G.cash = Math.round((G.cash + m62bridge) * 100) / 100; }
       var res = null;
       try { res = m43ApplyPreset(p, rect); } catch (e3) { res = null; }
+      if (m62bridge > 0) {
+        try { window.__HA_M62_BRIDGE__ = 0; } catch (eBr1) {}
+        G.cash = Math.round((G.cash - m62bridge) * 100) / 100;
+        try { m62Stat.bridgeRefunded = Math.round(((m62Stat.bridgeRefunded || 0) + m62bridge) * 100) / 100; } catch (eBr2) {}
+      }
       if (!res || !res.zone) return null;
       try { if (s.pkg[res.zone.id] !== key) s.pkg[res.zone.id] = key; } catch (e4) {}
       try {
@@ -623,9 +638,56 @@
       try { if (typeof m43Preset !== 'undefined' && m43Preset) m43CancelPreset(true); } catch (e6b) {}
       try { if (window.__HA_M61__ && __HA_M61__.refreshAll) __HA_M61__.refreshAll(); } catch (e6) {}
       try { m62CloseInstallPanel(); } catch (eCp) {}
+      try { m62ScheduleTidyAfterPackage(); } catch (eTd) {}
       try { saveState(true); } catch (e7) {}
       try { m62SyncUi(); } catch (e8) {}
       return res;
+    }
+
+    /* ---------------- M6.2.3 P2② — 패키지 완성/교체 후 3초 뒤 자동 정리 ----------------
+     * 완성 토스트(되돌리기 토스트 포함) · 불필요한 검사 칩(점검 패널/컨텍스트 칩) · 하단 임시 테마 바(m52SetBar)가
+     * 3~4초 뒤에도 화면 아래를 계속 차지하지 않게 자동으로 닫거나 접는다. */
+    var M62_TIDY_MS = 3200;
+    var m62TidyTimer = null;
+    function m62TidyAfterPackage() {
+      var did = { toast: false, panel: false, setBar: false, ctxBar: false, m43Bar: false };
+      try {
+        var t = document.getElementById('toast');
+        if (t && t.classList && (t.classList.contains('show') || t.classList.contains('m44-has-undo'))) {
+          t.classList.remove('show'); t.classList.remove('m44-has-undo');
+          try { t.removeAttribute('data-m44-undo'); } catch (e0) {}
+          try { var ub = t.querySelector('#m44UndoBtn'); if (ub && ub.parentNode) ub.parentNode.removeChild(ub); } catch (e1) {}
+          did.toast = true;
+        }
+      } catch (e2) {}
+      try {
+        var ip = document.getElementById('inspectPanel');
+        if (ip && ip.classList && ip.classList.contains('show')) { m62CloseInstallPanel(); did.panel = true; }
+        else { try { selected = null; inspectorOpen = false; } catch (eS0) {} }
+      } catch (e3) {}
+      try {
+        var sb = document.getElementById('m52SetBar');
+        if (sb && !sb.hidden) { sb.hidden = true; did.setBar = true; }
+        try { if (window.__HA_M52__ && __HA_M52__.setMode) __HA_M52__.setMode('root'); } catch (eM52m) {}
+      } catch (e4) {}
+      try {
+        var cb = document.getElementById('m34CtxBar');
+        if (cb && !cb.hidden) { cb.hidden = true; did.ctxBar = true; }
+      } catch (e5) {}
+      try {
+        var b43 = document.getElementById('m43Bar');
+        if (b43 && !b43.hidden && (typeof m43Preset === 'undefined' || !m43Preset)) { b43.hidden = true; did.m43Bar = true; }
+      } catch (e6) {}
+      try { if (typeof updateHud === 'function') updateHud(); } catch (e7) {}
+      m62Stat.tidyRuns = (m62Stat.tidyRuns || 0) + 1;
+      m62Stat.tidyLast = did;
+      m62Stat.tidyAt = (typeof performance !== 'undefined' && performance.now) ? Math.round(performance.now()) : Date.now();
+      return did;
+    }
+    function m62ScheduleTidyAfterPackage() {
+      try { if (m62TidyTimer) clearTimeout(m62TidyTimer); } catch (e0) {}
+      m62TidyTimer = setTimeout(function () { m62TidyTimer = null; try { m62TidyAfterPackage(); } catch (e) {} }, M62_TIDY_MS);
+      m62Stat.tidyScheduled = (m62Stat.tidyScheduled || 0) + 1;
     }
 
     /* P1-3 — 패키지 교체: 사전 검증(배치·문 위치) → 추가 가구 확인/환급 → paidCost 실제 지불 기준 분배 → 같은 테마 차단 */
@@ -748,7 +810,7 @@
         '<button type="button" class="m62-pm-go m62-confirm-btn" data-m62swapconfirm="1">🔄 교체하기</button>' +
         '<button type="button" class="m62-pm-direct" data-m62swapcancel="1">취소</button>' +
         '</div></div>';
-      openModal('🔄 패키지 교체 — 추가 가구 확인', html, function (body) {
+      openModal('🔄 테마 교체 — 추가 가구 확인', html, function (body) {
         try {
           var okb = body.querySelector('[data-m62swapconfirm]');
           if (okb) okb.addEventListener('click', function (ev) {
@@ -910,6 +972,7 @@
         try { m62Float((z.x1 + z.x2) / 2, z.y1, '🔄 ' + P.name + ' 완성!', '#3d7fd0'); } catch (eF) {}
         m62Sound('place');
         try { m62CloseInstallPanel(); } catch (eCP) {}
+        try { m62ScheduleTidyAfterPackage(); } catch (eTdS) {}
         m62SyncUi();
         return { zone: z, key: newKey, diff: diff, refund: 0, paidBasisBefore: curPaid, price: P.price, paidTotal: totalBasis, extras: extras.length, extraRefund: extraRefund, door: pre.door, paidCostSum: totalBasis };
       } catch (e2) { return null; }
@@ -960,7 +1023,7 @@
       }
       html += '<div class="m62-pm-foot"><button type="button" class="m62-pm-direct" data-m62direct="1">🛠️ 직접 꾸미기 — 바닥·가구 하나씩 놓기</button></div>';
       html += '</div>';
-      var title = isSwap ? '🔄 패키지 교체' : '🛏️ 방 만들기 — 테마 3종';
+      var title = isSwap ? '🔄 테마 교체' : '🛏️ 방 만들기 — 테마 3종';
       openModal(title, html, function (body) {
         try {
           var cards = body.querySelectorAll('[data-m62pkg]');
@@ -1009,6 +1072,12 @@
             e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
             m62OpenPackageModal('new', null); return;
           }
+          /* M6.2.3 [GPT #509 P2③] — 객실 업그레이드 도크 오터치 방지: 1탭 즉시 차감 대신 대상·차액 확인 모달 */
+          var upBtn = t.closest('#m40Easy [data-m40="up"]');
+          if (upBtn) {
+            e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            m62OpenUpgradeConfirm(); return;
+          }
         } catch (e0) {}
       }, true);
     } catch (eCap62) {}
@@ -1031,9 +1100,9 @@
           var pk = pkKey && M62_PACKAGES[pkKey] ? M62_PACKAGES[pkKey] : null;
           var btn = document.createElement('button');
           btn.type = 'button'; btn.id = 'm62SwapBtn'; btn.className = 'm62-hd-swap';
-          btn.textContent = '🔄 패키지 교체';
-          btn.title = '테마: ' + (pk ? pk.emoji + ' ' + pk.name : '직접 꾸민 방') + ' · 눌러서 1탭 교체';
-          btn.setAttribute('aria-label', '패키지 교체 — 현재 테마 ' + (pk ? pk.name : '직접 꾸민 방'));
+          btn.textContent = '🔄 테마 교체';
+          btn.title = '테마 교체 — 현재 ' + (pk ? pk.emoji + ' ' + pk.name : '직접 꾸민 방') + ' · 눌러서 1탭 교체';
+          btn.setAttribute('aria-label', '테마 교체 — 현재 테마 ' + (pk ? pk.name : '직접 꾸민 방'));
           btn.addEventListener('click', function (ev) {
             try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
             m62OpenPackageModal('swap', z.id);
@@ -1210,6 +1279,13 @@
       var sn = m62SeasonInfo();
       m62Toast('🎉 ' + ((sn.emoji || '🌸')) + ' ' + ((sn.name || '봄')) + ' 미션 완료! 보너스 +' + M62_MISSION_REWARD + '원');
       m62Sound('fanfare');
+      /* M6.2.3 P2③ — 미션 완료 즉시 다음 목표로 교체: 기존 '다음 목표' 알약을 닫고(목표 칩 단일 표시)
+       * m62 목표 칩을 안전한 다음 진행 목표로 지금 바로 갱신한다. */
+      try { var gp = document.getElementById('guidePill'); if (gp && gp.classList) gp.classList.remove('show'); } catch (eGp) {}
+      try {
+        var gc = document.getElementById('m62GoalChip');
+        if (gc) { gc.textContent = '🎯 ' + m62NextGoal(); gc.style.display = 'block'; }
+      } catch (eGc) {}
       m62SaveSoon(); m62SyncUi();
     }
 
@@ -1230,9 +1306,12 @@
       m46SolveTarget = function (info) {
         try {
           if (info && info.key === 'm62room') {
+            /* M6.2.3 [동명님 Android P1②] — 첫 방 튜토리얼은 쉬운 모드 [+ 방 붙이기] 버튼을 정확히 가리킨다.
+             * 이전에 '직접 꾸미기' 모드를 저장해 둔 기기에서 '구역' 탭을 가리키던 불일치 제거. */
             var easyOn = (typeof m40EasyOn !== 'undefined') ? m40EasyOn : false;
-            if (easyOn && m46FindVisible('#m40Easy [data-m40="room"]')) return { sel: '#m40Easy [data-m40="room"]', label: '' };
-            if (m46FindVisible('.mode-btn[data-mode="zone"]')) return { sel: '.mode-btn[data-mode="zone"]', label: '' };
+            if (!easyOn) { try { if (m62EnsureFirstRoomEasy()) easyOn = true; } catch (eEF) {} }
+            if (m46FindVisible('#m40Easy [data-m40="room"]')) return { sel: '#m40Easy [data-m40="room"]', label: '' };
+            if (m46FindVisible('#m46ActBtn')) return { sel: '#m46ActBtn', label: '🛏️ 첫 방 붙이기', act: 'room1' };
             return { sel: null, label: '' };
           }
         } catch (e0) {}
@@ -1767,6 +1846,13 @@
 .m62-pol-title { font-size:11px; font-weight:900; color:#4a3320; }
 .m62-pol-hint { font-size:9.5px; font-weight:700; color:#7a6048; line-height:1.25; }
 .m62-album-foot { margin:8px 0 0; font-size:10px; font-weight:700; color:#7a6048; text-align:center; }
+.m62-upc-lead, .m62-fg-lead { margin:0 0 8px; font-size:11.5px; font-weight:800; color:#6b4a20; line-height:1.35; }
+.m62-upc-row, .m62-fg-row { display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px dotted #e6d5b8; font-size:11px; font-weight:700; color:#6b5540; }
+.m62-upc-row b, .m62-fg-row b { color:#4a2f14; font-weight:900; text-align:right; }
+.m62-upc-acts, .m62-fg-acts { display:flex; gap:6px; justify-content:flex-end; margin-top:10px; flex-wrap:wrap; }
+.m62-upc-ok, .m62-fg-ok { border:none; border-radius:999px; padding:8px 14px; background:#f0a53a; color:#fff; font-size:11.5px; font-weight:900; cursor:pointer; }
+.m62-upc-no, .m62-fg-no, .m62-fg-card { border:1.4px solid #d9c39a; border-radius:999px; padding:8px 12px; background:#fbf5e8; color:#6b4a20; font-size:11px; font-weight:800; cursor:pointer; }
+.m62-fg-warn { margin:6px 0 0; font-size:10.5px; font-weight:800; color:#a94438; line-height:1.35; }
 `;
         (document.head || document.documentElement).appendChild(st);
       } catch (e) {}
@@ -1837,13 +1923,26 @@
         /* M6.2.2: 휴식 중 계절 퀘스트 배지 숨김으로 알림 스트립이 사라질 때 구역 토글과 겹치지 않도록 */
         var zt = document.getElementById('m46ZoneToggle');
         if (zt && !zt.hidden) { var zr = zt.getBoundingClientRect(); if (zr.height > 2 && zr.width > 2) top = Math.max(top, zr.bottom - vpr.top + 5); }
-        hud.style.top = Math.round(top) + 'px';
+        /* M6.2.3 [동명님 P1] — 상단 HUD 위아래 덜컥임 방지: 알림 스트립 높이에 맞춰 바로 내리되 같은 값이면 style 미변경.
+         * (깜빡임의 원인이던 계절 퀘스트 칩 추가/삭제 반복은 m601AppendAlertChips 멱등 + __HA_M62_QUEST_HIDDEN__ 로 제거) */
+        top = Math.round(top);
+        var useTop = top;
+        var cur = hud.style.top;
+        if (cur !== useTop + 'px') hud.style.top = useTop + 'px';
       } catch (e) {}
     }
     function m62SyncUi() {
       try {
         m62InitDom();
         var s = m62Ensure(); if (!s) return;
+        /* M6.2.3 — 첫 방 튜토리얼('m62room')에 들어선 순간 1회만 쉬운 모드로 맞춘다(저장된 '직접 꾸미기' 모드 무시).
+         * 매 틱 강제하면 사용자가 직접 끈 쉬운 모드를 되돌리므로 엣지 트리거로 1회만. */
+        try {
+          var si0 = (typeof m46StepInfo === 'function') ? m46StepInfo() : null;
+          var sk0 = (si0 && si0.key) ? si0.key : '';
+          if (sk0 === 'm62room' && m62LastGuideStepKey !== 'm62room') m62EnsureFirstRoomEasy();
+          m62LastGuideStepKey = sk0;
+        } catch (eEf) {}
         var active = m62FeverActive();
         var fc = document.getElementById('m62FeverChip');
         if (fc) { if (fc.classList) fc.classList.toggle('m62-on', active); }
@@ -1999,7 +2098,8 @@
       } catch (e) {}
     }
 
-    /* 카운터만 시작: 첫 방 전 튜토리얼 · 휴식 · 첫 계절 미션 동안에는 기존 '다음 목표' 알약 숨김 (단일 초점) */
+    /* 카운터만 시작: 첫 방 전 튜토리얼 · 휴식 · 첫 계절 미션 동안에는 기존 '다음 목표' 알약 숨김 (단일 초점)
+     * M6.2.3 P2③ — 첫 계절 미션 완료 뒤에도 옛 '다음 목표' 알약 대신 m62 목표 칩(즉시 갱신된 다음 목표)을 단일 표시 */
     try {
       if (typeof updateGuidePill === 'function') {
         var __m62PrevUpdateGuidePill = updateGuidePill;
@@ -2010,12 +2110,158 @@
             if (pill && s && s.counterStart) {
               if (!s.firstRoomDone) pill.classList.remove('show');
               else if (!s.missionShown || (s.missionShown && !s.missionDone)) pill.classList.remove('show');
+              else if (s.missionShown && s.missionDone) pill.classList.remove('show');
             }
           } catch (e0) {}
           return r;
         };
       }
     } catch (eGP62) {}
+
+    /* ---------------- 10-b) M6.2.3 — Android 튜토리얼 P1 2건 · GPT #509 P1②/P2③ ---------------- */
+    /* 첫 방 만들기 튜토리얼 단계에서는 쉬운 모드 [+ 방 붙이기] 버튼이 보이는 상태를 유지.
+       (예전에 '직접 꾸미기' 모드를 저장해 둔 기기에서 구역 탭 고스트를 가리키는 불일치 방지) */
+    var m62LastGuideStepKey = '';
+    function m62EnsureFirstRoomEasy() {
+      try {
+        var s = m62Ensure(); if (!s || !s.counterStart || s.firstRoomDone) return false;
+        if (typeof m40EasyOn !== 'undefined' && m40EasyOn) return false;
+        if (typeof m40SetEasy === 'function') { m40SetEasy(true, true); m62Stat.easyForced = (m62Stat.easyForced || 0) + 1; return true; }
+        try { if (window.__HA_M40__ && __HA_M40__.setEasy) { __HA_M40__.setEasy(true); m62Stat.easyForced = (m62Stat.easyForced || 0) + 1; return true; } } catch (e1) {}
+      } catch (e) {}
+      return false;
+    }
+
+    /* M6.2.3 [GPT #509 P2③] — 객실 업그레이드 도크 오터치 방지: 대상·차액 확인 모달 */
+    function m62OpenUpgradeConfirm() {
+      try {
+        if (typeof openModal !== 'function') return false;
+        var st = null; try { st = (window.__HA_M40__ && __HA_M40__.upgradeState) ? __HA_M40__.upgradeState() : null; } catch (e0) { st = null; }
+        if (!st || st.none) { m62Toast('⬆ 업그레이드할 침대가 없어요 — 먼저 ＋ 방 붙이기!'); return false; }
+        if (st.locked) { m62Toast('🔒 ' + st.info.next.name + '은(는) ' + st.info.next.unlockStage + '단계에 해금돼요'); return false; }
+        if (G.cash < st.priceDiff) { m62Toast('💰 코인이 부족해요 — 객실 업그레이드 차액 ' + m62Num(st.priceDiff) + '원 (지금 ' + m62Num(G.cash) + '원)'); return false; }
+        var curDef = (typeof ITEM_BY_ID !== 'undefined' && ITEM_BY_ID[st.inst.itemId]) ? ITEM_BY_ID[st.inst.itemId] : null;
+        var nextDef = st.info && st.info.next ? st.info.next : null;
+        var zname = st.zone ? (st.zone.name || '객실') : '객실';
+        var diff = Math.round(st.priceDiff);
+        var html = '<div class="m62-upc">' +
+          '<p class="m62-upc-lead">잘못 누르면 바로 차감되니, 대상과 차액을 먼저 확인해요.</p>' +
+          '<div class="m62-upc-row"><span>대상</span><b>🛏️ ' + esc(zname) + ' · ' + esc(curDef ? curDef.name : '침대') + ' → ' + esc(nextDef ? nextDef.name : '다음 침대') + '</b></div>' +
+          '<div class="m62-upc-row"><span>차액</span><b>' + m62Num(diff) + '원</b></div>' +
+          '<div class="m62-upc-row"><span>보유 → 업그레이드 후</span><b>' + m62Num(G.cash) + '원 → ' + m62Num(Math.round((G.cash - diff) * 100) / 100) + '원</b></div>' +
+          '<div class="m62-upc-acts"><button type="button" class="m62-upc-ok" data-m62upconfirm="1">⬆ 업그레이드 (' + m62Num(diff) + '원)</button>' +
+          '<button type="button" class="m62-upc-no" data-m62upcancel="1">취소</button></div></div>';
+        openModal('⬆ 객실 업그레이드 — 확인', html, function (body) {
+          try {
+            var ok = body.querySelector('[data-m62upconfirm]');
+            if (ok) ok.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              try { closeModal(); } catch (e1) {}
+              var r = null; try { r = (window.__HA_M40__ && __HA_M40__.upgrade) ? __HA_M40__.upgrade() : null; } catch (e2) { r = null; }
+              if (r) { m62Stat.upgradeConfirms = (m62Stat.upgradeConfirms || 0) + 1; }
+              try { m62SyncUi(); } catch (e3) {}
+            });
+            var no = body.querySelector('[data-m62upcancel]');
+            if (no) no.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              m62Stat.upgradeCancels = (m62Stat.upgradeCancels || 0) + 1;
+              try { closeModal(); } catch (e1) {}
+            });
+          } catch (eB) {}
+        });
+        m62Stat.upgradeConfirmOpened = (m62Stat.upgradeConfirmOpened || 0) + 1;
+        return true;
+      } catch (e) { return false; }
+    }
+
+    /* M6.2.3 [GPT #509 P1②] — 시설(식당 등) 안내 모달: 고스트 겹쳐 놓기 없이 총 설치비 + 조리/서빙 인력 비용을 미리 안내 */
+    function m62FacilityGuideInfo(zoneType) {
+      var out = { zone: zoneType || 'restaurant', label: '식당', title: '🍽️ 레스토랑', best: false, total: 0, presetName: '레스토랑 세트 6×3',
+        staff: [], staffTotal: 0, installTxt: '', staffTxt: '', cash: 0, canAfford: false };
+      try {
+        out.cash = G ? (G.cash || 0) : 0;
+        if (zoneType === 'restaurant') {
+          var bs = null; try { bs = (window.__HA_M46__ && __HA_M46__.bestAny) ? __HA_M46__.bestAny('restaurant') : null; } catch (eB) { bs = null; }
+          if (bs && bs.quote && typeof bs.quote.total === 'number' && bs.quote.total > 0) { out.best = true; out.total = bs.quote.total; }
+          if (!out.total) { try { out.total = (typeof M54 !== 'undefined' && null) ? 0 : 0; } catch (eT) {} }
+          if (!out.total) out.total = 4500;   /* M5.2 경제 기준 레스토랑 세트 가격 */
+          var chefCost = 190, serverCost = 170;
+          try { if (typeof hireCost === 'function') { chefCost = hireCost('chef'); serverCost = hireCost('server'); } } catch (eH) {}
+          if (staffCountSafe('chef') >= 1) out.staff.push({ role: 'chef', name: '요리사', cost: 0, have: true });
+          else out.staff.push({ role: 'chef', name: '요리사', cost: chefCost, have: false });
+          if (staffCountSafe('server') >= 1) out.staff.push({ role: 'server', name: '콩이(서빙)', cost: 0, have: true });
+          else out.staff.push({ role: 'server', name: '콩이(서빙)', cost: serverCost, have: false });
+        } else {
+          var zt = (typeof ZONE_TYPES !== 'undefined') ? ZONE_TYPES[zoneType] : null;
+          out.title = zt ? (zt.emoji + ' ' + zt.name) : zoneType;
+          out.presetName = zt ? zt.name : zoneType;
+          out.total = 0;
+        }
+      } catch (e0) {}
+      for (var i = 0; i < out.staff.length; i++) out.staffTotal += out.staff[i].cost || 0;
+      out.canAfford = out.cash >= out.total;
+      out.installTxt = '총 설치비 ' + m62Num(out.total) + '원'; 
+      if (out.staff.length) {
+        var parts = []; for (var j = 0; j < out.staff.length; j++) parts.push(out.staff[j].name + (out.staff[j].have ? ' (이미 있음)' : ' ' + m62Num(out.staff[j].cost) + '원'));
+        out.staffTxt = '조리·서빙 인력 ' + parts.join(' · ') + (out.staffTotal ? (' (합계 ' + m62Num(out.staffTotal) + '원)') : ' (추가 비용 0원)');
+      }
+      return out;
+    }
+    function staffCountSafe(role) {
+      try { if (G && G.staff) { var n = 0; for (var i = 0; i < G.staff.length; i++) if (G.staff[i] && G.staff[i].role === role) n++; return n; } } catch (e) {}
+      return 0;
+    }
+    function m62OpenFacilityGuide(zoneType) {
+      try {
+        if (typeof openModal !== 'function') return false;
+        zoneType = zoneType || 'restaurant';
+        var inf = m62FacilityGuideInfo(zoneType);
+        try { selected = null; inspectorOpen = false; var ip0 = document.getElementById('inspectPanel'); if (ip0 && ip0.classList) ip0.classList.remove('show'); } catch (eSel) {}
+        var html = '<div class="m62-fg">' +
+          '<p class="m62-fg-lead">실제 자리에 세트를 놓기 전에 비용을 먼저 확인해요.</p>' +
+          '<div class="m62-fg-row"><span>시설</span><b>' + m62Esc(inf.title) + ' · ' + m62Esc(inf.presetName) + '</b></div>' +
+          '<div class="m62-fg-row"><span>설치비</span><b>' + m62Esc(inf.installTxt) + '</b></div>' +
+          '<div class="m62-fg-row"><span>인력</span><b>' + m62Esc(inf.staffTxt || '추가 인력 없음') + '</b></div>' +
+          '<div class="m62-fg-row"><span>보유</span><b>' + m62Num(inf.cash) + '원' + (inf.canAfford ? '' : (' · 부족 ' + m62Num(inf.total - inf.cash) + '원')) + '</b></div>' +
+          (inf.best ? '' : '<p class="m62-fg-warn">지금은 자동 설치 자리가 부족해요 — 빈 칸을 비우거나 🛠️ 직접 꾸미기로 공간을 먼저 만들어요.</p>') +
+          '<div class="m62-fg-acts">' +
+          (inf.best ? '<button type="button" class="m62-fg-ok" data-m62fgset="1">🍽️ 세트 놓기</button>' : '') +
+          '<button type="button" class="m62-fg-card" data-m62fgfac="1">✨ 새 시설 카드 열기</button>' +
+          '<button type="button" class="m62-fg-no" data-m62fgclose="1">닫기</button></div></div>';
+        openModal(m62Esc(inf.title) + ' — 식당 짓기 안내', html, function (body) {
+          try {
+            var setB = body.querySelector('[data-m62fgset]');
+            if (setB) setB.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              try { closeModal(); } catch (e1) {}
+              try { if (window.__HA_M62__ && __HA_M62__.startFacilitySet) __HA_M62__.startFacilitySet(zoneType); } catch (e2) {}
+            });
+            var facB = body.querySelector('[data-m62fgfac]');
+            if (facB) facB.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              try { closeModal(); } catch (e1) {}
+              try { if (window.__HA_M40__ && __HA_M40__.openFacilities) __HA_M40__.openFacilities(); } catch (e2) {}
+            });
+            var clB = body.querySelector('[data-m62fgclose]');
+            if (clB) clB.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              try { closeModal(); } catch (e1) {}
+            });
+          } catch (eB) {}
+        });
+        m62Stat.facilityGuides = (m62Stat.facilityGuides || 0) + 1;
+        return true;
+      } catch (e) { return false; }
+    }
+    function m62Esc(v) { try { return (typeof esc === 'function') ? esc(v) : String(v == null ? '' : v); } catch (e) { return String(v == null ? '' : v); } }
+    function m62StartFacilitySet(zoneType) {
+      try {
+        var key = (zoneType === 'restaurant') ? 'restaurant' : zoneType;
+        if (window.__HA_M46__ && __HA_M46__.startPreset) { __HA_M46__.startPreset(key); return true; }
+        if (typeof m43StartPreset === 'function') { m43StartPreset(key); return true; }
+      } catch (e) {}
+      return false;
+    }
 
     /* ---------------- 11) 호환: 회귀 테스트용 즉시 방 시드(무료 · 옛 1방 스타터와 같은 4×3 최소 객실) ---------------- */
     function m62CompatSeedRoom() {
@@ -2088,7 +2334,7 @@
 
     try {
       window.__HA_M62__ = {
-        build: 'M6.2.2',
+        build: 'M6.2.3',
         verifiedFacilities: M62_VERIFIED_FACILITIES.slice(),
         hiddenFacilities: M62_HIDDEN_FACILITIES.slice(),
         packages: function () { return m62Json(M62_PACKAGES); },
@@ -2127,6 +2373,15 @@
         frameGap: function (ms) { return m62ApplyFrameGap(ms); },
         policy: function () { return M62_SWAP_POLICY; },
         closeInstallPanel: function () { m62CloseInstallPanel(); return true; },
+        tidyAfterPackage: m62TidyAfterPackage,
+        tidyNow: function () { return m62TidyAfterPackage(); },
+        tidyMs: function () { return M62_TIDY_MS; },
+        upgradeConfirm: m62OpenUpgradeConfirm,
+        openFacilityGuide: m62OpenFacilityGuide,
+        facilityGuideInfo: m62FacilityGuideInfo,
+        startFacilitySet: m62StartFacilitySet,
+        ensureFirstRoomEasy: m62EnsureFirstRoomEasy,
+        legacyEmptyLanding: function () { try { return window.__HA_M61__ && __HA_M61__.ensureEmptyFirstFloorLanding ? __HA_M61__.ensureEmptyFirstFloorLanding() : null; } catch (e) { return null; } },
         fever: function () { var s = m62Ensure(); return { active: m62FeverActive(), until: s ? s.feverUntil : 0, remain: m62FeverRemain(), count: s ? s.feverCount : 0, streak: s ? s.streak : 0, maxStreak: s ? s.maxStreak : 0, wasOn: s ? !!s.feverWasOn : false, streakNeed: M62_FEVER_STREAK, sec: M62_FEVER_SEC, mult: M62_FEVER_MULT }; },
         regulars: function () { var s = m62Ensure(); return s ? m62Json(s.regulars) : []; },
         regularNow: function () { var s = m62Ensure(); return s ? m62Json(s.regularNow) : {}; },
@@ -2149,6 +2404,7 @@
     } catch (eAPI62) {}
 
     /* 초기화 */
+    try { if (typeof window !== 'undefined') window.__HA_M62_QUEST_HIDDEN__ = function () { try { return m62SeasonQuestHidden(); } catch (e) { return false; } }; } catch (eQH) {}
     try {
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', m62InitDom); else m62InitDom();
       setTimeout(function () { try { m62InitDom(); m62SyncUi(); } catch (e) {} }, 150);

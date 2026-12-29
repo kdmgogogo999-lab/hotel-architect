@@ -655,19 +655,41 @@
     var hw = here.offsetWidth || 52, hh = here.offsetHeight || 18;
     var cx = r.left + r.width / 2;
     var left = Math.round(Math.max(4, Math.min(window.innerWidth - hw - 4, cx - hw / 2)));
-    var top = Math.round(r.top - hh - 5);
-    if (top < 2) top = Math.round(r.bottom + 5);
-    if (top > window.innerHeight - hh - 2) top = Math.max(2, window.innerHeight - hh - 2);
-    /* 타깃 사각형과 겹치면 위/아래로 밀기 */
-    var tries = 0;
-    while (tries < 4) {
-      var hr = { x0: left, y0: top, x1: left + hw, y1: top + hh };
-      var tr = { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom };
-      if (m46RectOverlapArea(hr, tr) <= 0) break;
-      top = (top <= r.top) ? Math.round(r.top - hh - 8) : Math.round(r.bottom + 8);
-      if (top < 2) top = 2;
-      tries++;
+    /* M6.2.3 [동명님 Android P1②] — '👇 여기!' 가 로드맵 알약(#m601DockHead)·HUD·말풍선을 가리지 않도록
+     * 주변 UI 장애물을 피해 대상 위 → 도크 위 → 아래 순으로 자리를 고른다. */
+    var prot = [];
+    function addProt(el, pad) {
+      try { if (!el || !m46VisibleEl(el)) return; var b = el.getBoundingClientRect(); prot.push({ x0: b.left - pad, y0: b.top - pad, x1: b.right + pad, y1: b.bottom + pad }); } catch (e) {}
     }
+    addProt(document.getElementById('m601DockHead'), 2);
+    addProt(document.getElementById('m62Hud'), 3);
+    addProt(document.getElementById('m62GoalChip'), 3);
+    addProt(document.getElementById('alertStrip'), 1);
+    addProt(document.querySelector('.topbar'), 1);
+    addProt(document.getElementById('m46Bubble'), 3);
+    addProt(document.querySelector('.side-tools'), 1);
+    addProt(document.getElementById('m61FloorRail'), 1);
+    var tr = { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom };
+    function freeAt(top) {
+      if (top < 2 || top + hh > window.innerHeight - 2) return false;
+      var hr = { x0: left, y0: top, x1: left + hw, y1: top + hh };
+      if (m46RectOverlapArea(hr, tr) > 0) return false;
+      for (var i = 0; i < prot.length; i++) if (m46RectOverlapArea(hr, prot[i]) > 0) return false;
+      return true;
+    }
+    var dockEl = document.querySelector('.dock');
+    var dockTop = null; try { if (dockEl && m46VisibleEl(dockEl)) dockTop = dockEl.getBoundingClientRect().top; } catch (eD) {}
+    var baseTop = Math.round(r.top - hh - 5);
+    if (baseTop < 2) baseTop = Math.round(r.bottom + 5);
+    var cands = [baseTop];
+    if (dockTop !== null) cands.push(Math.round(dockTop - hh - 5));
+    cands.push(Math.round(r.bottom + 5));
+    if (dockTop !== null) cands.push(Math.round(dockTop - hh - 9));
+    cands.push(Math.round(r.top - hh - 12));
+    cands.push(Math.round(r.bottom + hh + 5));
+    var top = null;
+    for (var ci = 0; ci < cands.length; ci++) { if (freeAt(cands[ci])) { top = cands[ci]; break; } }
+    if (top === null) top = Math.max(2, Math.min(window.innerHeight - hh - 2, baseTop));
     here.style.left = left + 'px'; here.style.top = top + 'px';
     here.hidden = false;
   }
@@ -942,6 +964,13 @@
       if (kind === 'room1') { m46StartEasyRoom(); return; }
       if (kind === 'restaurant') {
         if (m43Preset) m43CancelPreset(true);
+        /* M6.2.3 [GPT #509 P1②] — 자동 자리가 없으면 기존 객실 위에 겹친 고스트를 놓지 않고
+         * 식당 안내 모달(총 설치비 + 조리/서빙 인력 비용)로 바로 연결한다. */
+        var br = m46BestAny('restaurant');
+        if (!br || !br.rect) {
+          if (window.__HA_M62__ && typeof window.__HA_M62__.openFacilityGuide === 'function') { window.__HA_M62__.openFacilityGuide('restaurant'); return; }
+          if (typeof m40OpenFacilities === 'function') { m40OpenFacilities(); return; }
+        }
         m43StartPreset('restaurant');
         return;
       }
@@ -1351,7 +1380,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M6.2.2',
+      build: 'M6.2.3',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1379,6 +1408,10 @@
         var b = m43PresetBestSpot(use);
         return b ? { rect: b.rect, total: b.quote.total, w: use.w, h: use.h, rotated: !!use.m46Rot, door: b.quote.door } : null;
       },
+      bestAny: function (key) {
+        try { var r = m46ChooseBest(key); return r.best ? Object.assign({ rotated: r.rotated, total: r.best.quote ? r.best.quote.total : 0, rect: r.best.rect, door: r.best.quote ? r.best.quote.door : null }, r.best) : null; } catch (e) { return null; }
+      },
+      solveTarget: function () { try { var i = m46StepInfo(); return i ? m46SolveTarget(i) : null; } catch (e) { return null; } },
       startPreset: function (key) { return m43StartPreset(key); },
       toggleRot: function () { return m46TogglePresetRot(); },
       buildPreset: function () { return (m43Preset && m43Preset.rect) ? m43ApplyPreset(m43Preset.preset, m43Preset.rect) : null; },
@@ -1453,6 +1486,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M6.2.2';
+      window.__HA_M46__.copyVersion = 'M6.2.3';
     }
   } catch (eEx47) {}

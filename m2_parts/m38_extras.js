@@ -1,6 +1,6 @@
 
   /* ==================================================================
-   * M3.8 — 가상 FA 이적 시장 · 2스테이지 지점 간 직원 이적 ·
+   * M3.8 — 가상 인재 시장 · 2스테이지 지점 간 직원 이적 ·
    *        수상 기록 · 테마 보너스 · 적자 경고 · 첫 5분 칭찬 단계
    *  (UI 블록 안에서만 실행 — verify_m1 헤드리스에는 영향 없음)
    * ================================================================== */
@@ -77,7 +77,7 @@
     } catch (e) {}
   })();
 
-  /* ---------------- 2) 저장 스냅샷에 FA·지점·수상 기록 포함 (A/B 체크섬 그대로) ---------------- */
+  /* ---------------- 2) 저장 스냅샷에 인재·지점·수상 기록 포함 (A/B 체크섬 그대로) ---------------- */
   const m38OrigSnapshot = snapshot;
   snapshot = function () {
     const snap = m38OrigSnapshot();
@@ -159,7 +159,7 @@
     return Math.round(m38StaffValue(s) * 1.15 / 10) * 10;
   }
 
-  /* ---------------- 4) FA 매각 · 등록 · 스카우트 ---------------- */
+  /* ---------------- 4) 인재 매각 · 등록 · 스카우트 ---------------- */
   function m38SellGuard() {
     if (!G || !G.staff || G.staff.length <= 1) {
       try { showToast('👥 직원이 마지막 1명 남으면 매각할 수 없어요'); } catch (e) {}
@@ -198,7 +198,7 @@
     saveState(true);
     try { updateHud(); } catch (eH) {}
     try {
-      showToast('🤝 ' + nm + '을(를) ' + amt.toLocaleString() + '원에 ' + (via === 'listing' ? 'FA 시장에서 ' : '') + '매각했어요!');
+      showToast('🤝 ' + nm + '을(를) ' + amt.toLocaleString() + '원에 ' + (via === 'listing' ? '인재 시장에서 ' : '') + '매각했어요!');
       AudioFX.play('ding');
     } catch (eA) {}
     try { window.__HA_M38_LAST_SALE__ = { staffId: staffId, name: s.name, nick: s.nick || '', price: amt, via: via || 'instant', level: lv }; } catch (e1) {}
@@ -209,12 +209,12 @@
     const s = G.staff.find(function (x) { return x.id === staffId; });
     if (!s) return null;
     const fa = m38Fa();
-    for (let i = 0; i < fa.listed.length; i++) if (fa.listed[i].staffId === staffId) { try { showToast('📋 이미 FA 시장에 등록된 직원이에요'); } catch (e0) {} return fa.listed[i].price; }
-    if (fa.listed.length >= 5) { try { showToast('📋 FA 등록은 최대 5명까지'); } catch (e1) {} return null; }
+    for (let i = 0; i < fa.listed.length; i++) if (fa.listed[i].staffId === staffId) { try { showToast('📋 이미 인재 시장에 등록된 직원이에요'); } catch (e0) {} return fa.listed[i].price; }
+    if (fa.listed.length >= 5) { try { showToast('📋 인재 등록은 최대 5명까지'); } catch (e1) {} return null; }
     const price = m38ListingPrice(s);
     fa.listed.push({ staffId: staffId, price: price, day: G.day });
     saveState(true);
-    try { showToast('📋 ' + m34StaffLabel(s) + ' FA 등록 — 희망가 ' + price.toLocaleString() + '원'); } catch (e2) {}
+    try { showToast('📋 ' + m34StaffLabel(s) + ' 인재 등록 — 희망가 ' + price.toLocaleString() + '원'); } catch (e2) {}
     try { window.__HA_M38_LAST_LIST__ = { staffId: staffId, price: price }; } catch (e3) {}
     return price;
   }
@@ -222,7 +222,7 @@
     const fa = m38Fa();
     const n0 = fa.listed.length;
     fa.listed = fa.listed.filter(function (L) { return L.staffId !== staffId; });
-    if (fa.listed.length !== n0) { saveState(true); try { showToast('📋 FA 등록을 취소했어요'); } catch (e) {} return true; }
+    if (fa.listed.length !== n0) { saveState(true); try { showToast('📋 인재 등록을 취소했어요'); } catch (e) {} return true; }
     return false;
   }
   function m38ScoutPrice(role, star) {
@@ -566,7 +566,7 @@
     const n = m38DeficitStreak();
     if (n < 3) return false;
     setTimeout(function () {
-      try { showToast('⚠️ ' + n + '일 연속 적자 — 일당·유지비가 수입보다 커요. 직원을 정리(FA 매각)하거나 객실을 늘려보세요'); } catch (e) {}
+      try { showToast('⚠️ ' + n + '일 연속 적자 — 일당·유지비가 수입보다 커요. 직원을 정리(인재 매각)하거나 객실을 늘려보세요'); } catch (e) {}
     }, 2300);
     return true;
   }
@@ -583,7 +583,7 @@
           const st = m38DeficitStreak();
           let extra = '';
           if (r.net < 0) {
-            extra += '<div class="m38-warn">⚠️ <b>운영비 역전:</b> 수입 ' + Math.round(r.revTotal).toLocaleString() + '원보다 지출 ' + Math.round(r.expTotal).toLocaleString() + '원(인건비 ' + Math.round(r.wages).toLocaleString() + '원)이 커서 <b>' + Math.round(Math.abs(r.net)).toLocaleString() + '원 적자</b>예요.<br><small>직원 수를 줄이거나(해고·FA 매각) 객실·시설을 늘려 수입을 키워보세요.' + (st >= 2 ? ' (' + st + '일 연속 적자)' : '') + '</small></div>';
+            extra += '<div class="m38-warn">⚠️ <b>운영비 역전:</b> 수입 ' + Math.round(r.revTotal).toLocaleString() + '원보다 지출 ' + Math.round(r.expTotal).toLocaleString() + '원(인건비 ' + Math.round(r.wages).toLocaleString() + '원)이 커서 <b>' + Math.round(Math.abs(r.net)).toLocaleString() + '원 적자</b>예요.<br><small>직원 수를 줄이거나(해고·인재 매각) 객실·시설을 늘려 수입을 키워보세요.' + (st >= 2 ? ' (' + st + '일 연속 적자)' : '') + '</small></div>';
           } else {
             extra += '<div class="m38-ok">✅ 이번 정산은 흑자예요 (순이익 +' + Math.round(r.net).toLocaleString() + '원).</div>';
           }
@@ -696,7 +696,7 @@
     } catch (e) {}
   })();
 
-  /* ---------------- 10) UI: FA 시장 모달 ---------------- */
+  /* ---------------- 10) UI: 인재 시장 모달 ---------------- */
   function m38StatChipsHtml(stats) {
     let h = '';
     for (let i = 0; i < M34_STAT_KEYS.length; i++) {
@@ -723,7 +723,7 @@
 
     // A) 스카우트 후보
     const board = m38FaBoard();
-    html += '<div class="m38-sec-title">🏨 FA 시장 — 경력직 스타 스카우트 <small>매일 새 후보 · 3~5★</small></div>';
+    html += '<div class="m38-sec-title">🏨 인재 시장 — 경력직 스타 스카우트 <small>매일 새 후보 · 3~5★</small></div>';
     if (!board.length) html += '<p class="m38-empty">오늘은 새 후보가 없어요. 내일 다시 확인해요.</p>';
     html += '<div class="m38-scout-list">';
     for (let i = 0; i < board.length; i++) {
@@ -743,9 +743,9 @@
     }
     html += '</div>';
 
-    // B) FA 등록 중인 내 직원
+    // B) 인재 등록 중인 내 직원
     if (fa.listed.length) {
-      html += '<div class="m38-sec-title">📋 FA 등록 중 <small>매일 정산 때 다른 호텔이 데려갈 수 있어요</small></div>';
+      html += '<div class="m38-sec-title">📋 인재 등록 중 <small>매일 정산 때 다른 호텔이 데려갈 수 있어요</small></div>';
       for (let i = 0; i < fa.listed.length; i++) {
         const L = fa.listed[i];
         const s = G.staff.find(function (x) { return x.id === L.staffId; });
@@ -782,7 +782,7 @@
         '</div>' +
         '<div class="m38-staff-val"><b>가치 ' + val.toLocaleString() + '원</b>' +
           '<div class="m38-staff-btns">' +
-            (isListed ? '' : '<button class="m38-btn" type="button" data-list="' + esc(s.id) + '">📋 FA 등록</button>') +
+            (isListed ? '' : '<button class="m38-btn" type="button" data-list="' + esc(s.id) + '">📋 인재 등록</button>') +
             '<button class="m38-btn go" type="button" data-sell="' + esc(s.id) + '" data-price="' + offer + '" data-buyer="' + esc(buyer) + '"' + (G.staff.length <= 1 ? ' disabled' : '') + '>💰 즉시 매각 ' + offer.toLocaleString() + '원</button>' +
           '</div>' +
           '<div class="m38-offer" data-offer="' + esc(s.id) + '"></div>' +
@@ -854,9 +854,9 @@
   function m38OpenFA() {
     try {
       const html = m38FaModalHtml();
-      openModal('🤝 FA 이적 시장 · 매각 & 스카우트', html, m38BindFA);
+      openModal('🤝 인재 시장 · 매각 & 스카우트', html, m38BindFA);
       try { AudioFX.play('tap'); } catch (eA) {}
-    } catch (e) { try { showToast('FA 시장을 여는 중 문제가 생겼어요'); } catch (e2) {} }
+    } catch (e) { try { showToast('인재 시장을 여는 중 문제가 생겼어요'); } catch (e2) {} }
   }
 
   /* ---------------- 11) UI: 지점 이적 모달 ---------------- */

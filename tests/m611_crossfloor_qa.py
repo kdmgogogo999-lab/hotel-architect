@@ -104,9 +104,9 @@ def run_static(report):
     notes = PROJ / 'M6_1_1_NOTES.md'
     qa = PROJ / 'tests' / 'm611_crossfloor_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html,
-        'diag_build': "build: 'M6.2.2'" in html and 'copyVersion = \'M6.2.2\'' in html,
-        'm611_part_in_html': 'window.__HA_M611__ = {' in html and "build: 'M6.2.2'" in m611,
+        'build_tag': 'BUILD=M6.2.3' in html and 'data-build-end="M6.2.3"' in html,
+        'diag_build': "build: 'M6.2.3'" in html and 'copyVersion = \'M6.2.3\'' in html,
+        'm611_part_in_html': 'window.__HA_M611__ = {' in html and "build: 'M6.2.3'" in m611,
         'm611_features': all(s in m611 for s in ['m611SeatPath', 'm611ReachAt', 'm611ValidateServiceStates', 'm611CleanupGhostsOnLoad',
                                                  'm611FixTopOverlays', 'm611AdjustElevBadge', 'm611UpdateRoadmapCopy', 'm611SyncRoomStatusAll',
                                                  'badgeVsInspect', 'overlayState', 'pingElev']),
@@ -118,8 +118,8 @@ def run_static(report):
         'm51_floor_guard': 'm51TargetOk' in m51 and 'm51SeatPath' in m51 and 'm51FloorOf' in m51,
         'm611_no_external': ('http://' not in m611) and ('https://' not in m611),
         'notes_exists': notes.exists() and 'M6.1.1' in notes.read_text(encoding='utf-8'),
-        'roadmap_m611': ('BUILD=M6.2.2' in roadmap) and ('M6.2.2' in roadmap),
-        'readme_m611': ('BUILD=M6.2.2' in readme) and 'tests/m611_crossfloor_qa.py' in readme,
+        'roadmap_m611': ('BUILD=M6.2.3' in roadmap) and ('M6.2.3' in roadmap),
+        'readme_m611': ('BUILD=M6.2.3' in readme) and 'tests/m611_crossfloor_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -390,8 +390,9 @@ def scenario_elevator(b, URL, report):
       __HA.refreshZones();
       const M = __HA_M61__;
       M.unlock(1);
-      /* M6.2.2 — 해금 시 자동 보장되는 랜딩 계단(ready)은 '미완공 엘리베이터뿐' 전제를 위해 제거한다 */
-      for (const f of [0, 1]) {
+      /* M6.2.2 — 해금 시 자동 보장되는 랜딩 계단(ready)은 '미완공 엘리베이터뿐' 전제를 위해 제거한다
+       * M6.2.3 — 위층(1) 먼저 제거(아래층 코어가 사라진 순간 m61EnsureTransitPair 가 1F 코어를 다시 붙이지 않도록) */
+      for (const f of [1, 0]) {
         M.switchFloor(f, {force:true});
         for (let i = G.instances.length - 1; i >= 0; i--) if (G.instances[i] && G.instances[i].source === 'landing') G.instances.splice(i, 1);
         __HA.refreshZones();

@@ -109,7 +109,7 @@ def main():
                    lastTxt: cards[cards.length-1].innerText.replace(/\\n/g, ' | '), cols: getComputedStyle(ts).gridTemplateColumns.split(' ').length, rows: rows.size };
         }""")
         print('[staff strip]', json.dumps(strip, ensure_ascii=False))
-        assert_true(strip['n'] == 7 and strip['last'] == 'staff:fa' and 'FA 시장' in strip['lastTxt'], strip)
+        assert_true(strip['n'] == 7 and strip['last'] == 'staff:fa' and '인재 시장' in strip['lastTxt'], strip)
         assert_true(strip['cols'] == 4 and strip['rows'] == 2, strip)
         report['staffStrip'] = strip
 
@@ -137,7 +137,7 @@ def main():
                    modal: [Math.round(m.top), Math.round(m.bottom), innerHeight] };
         }""")
         print('[fa modal]', json.dumps({'title': fa['title'], 'nScouts': len(fa['scouts']), 'scout0': fa['scouts'][0], 'nRows': len(fa['rows']), 'row0': fa['rows'][0]}, ensure_ascii=False))
-        assert_true('FA 이적 시장' in fa['title'] and len(fa['scouts']) == 3 and len(fa['rows']) == 3, fa)
+        assert_true('인재 시장' in fa['title'] and len(fa['scouts']) == 3 and len(fa['rows']) == 3, fa)
         for sc in fa['scouts']:
             assert_true(sc['face'] and sc['stats'] == 5 and sc['price'] > 0 and '★' in sc['stars'] and '원' in sc['btn'], sc)
             assert_true(3 <= sc['stars'].count('★') <= 5 and '출신' in sc['tag'] and len(sc['quote']) > 4, sc)

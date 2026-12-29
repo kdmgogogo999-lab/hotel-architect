@@ -338,7 +338,7 @@
     "normalized": 0,
     "markPrunes": 0,
     "lastReset": {
-     "at": 1798501529831,
+     "at": 1798508802163,
      "day": 1,
      "cleared": {
       "paid": 2,
@@ -544,7 +544,7 @@
    },
    "resume": {
     "left": true,
-    "steps": 74,
+    "steps": 73,
     "paidAt": {
      "paid": true,
      "stock": 11,

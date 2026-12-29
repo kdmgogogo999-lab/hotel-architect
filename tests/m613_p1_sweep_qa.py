@@ -142,9 +142,9 @@ def run_static(report):
     notes = PROJ / 'M6_1_3_NOTES.md'
     qa = PROJ / 'tests' / 'm613_p1_sweep_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html,
-        'diag_build': "build: 'M6.2.2'" in html and "copyVersion = 'M6.2.2'" in html,
-        'm613_part_in_html': 'window.__HA_M613__ = {' in html and "build: 'M6.2.2'" in m613,
+        'build_tag': 'BUILD=M6.2.3' in html and 'data-build-end="M6.2.3"' in html,
+        'diag_build': "build: 'M6.2.3'" in html and "copyVersion = 'M6.2.3'" in html,
+        'm613_part_in_html': 'window.__HA_M613__ = {' in html and "build: 'M6.2.3'" in m613,
         'm613_no_external': ('http://' not in m613) and ('https://' not in m613),
         'm51_allfloors': all(s in m51 for s in ['m51AnyRestaurantBuilt', '__HA_M61__.__M.floors', 'stockBuyDay', 'm51OnNewDay']),
         'm51_allfloors_body': ('floors = window.__HA_M61__.__M.floors' in m51.split('function m51AnyRestaurantBuilt')[1].split('var M51_STOCK_BUY_DAY_KEEP')[0]),
@@ -155,8 +155,8 @@ def run_static(report):
         'm613_no_legacy_full': 'm613Json' in m613 and 'normalizeStore' in m613,
         'notes_exists': notes.exists() and 'M6.1.3' in notes.read_text(encoding='utf-8'),
         'notes_baseline': notes.exists() and 'baseline' in notes.read_text(encoding='utf-8'),
-        'roadmap_m613': 'BUILD=M6.2.2' in roadmap and 'M6.2.2' in roadmap,
-        'readme_m613': 'BUILD=M6.2.2' in readme and 'M6.2.2' in readme and 'tests/m613_p1_sweep_qa.py' in readme,
+        'roadmap_m613': 'BUILD=M6.2.3' in roadmap and 'M6.2.3' in roadmap,
+        'readme_m613': 'BUILD=M6.2.3' in readme and 'M6.2.3' in readme and 'tests/m613_p1_sweep_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }
@@ -185,7 +185,7 @@ def scenario_s2_stock_allfloors(b, URL, report):
       try { __HA_M51__.resetAll(); } catch (e) {}
       __HA.refreshZones();
       const M = __HA_M61__;
-      for (const f of [1, 2, 3, 4]) M.unlock(f);
+      for (const f of [1, 2, 3, 4]) M.unlock(f, {force:true});
       """ + HELPERS_JS + """
       /* 계단(COM02) 전 층 — 5F 식당 방문 연결 확보 */
       for (const f of [0, 1, 2, 3, 4]) { const sps = findSpot(f, 1, 1); const st = __HA.tryPlaceItem('COM02', sps.x, sps.y, 0); if (st) { st.state = 'ready'; st.progress = 1; } }
@@ -624,7 +624,7 @@ def scenario_s6_bar_and_cook(b, URL, report):
       try { __HA_M51__.resetAll(); } catch (e) {}
       try { __HA_M51__.setStock(10); } catch (e) {}
       const M = __HA_M61__;
-      for (const f of [1, 2, 3, 4]) M.unlock(f);
+      for (const f of [1, 2, 3, 4]) M.unlock(f, {force:true});
       """ + HELPERS_JS + """
       /* 계단(COM02) 1F~5F 전 층 */
       for (const f of [0, 1, 2, 3, 4]) { const sp = findSpot(f, 1, 1); const st = __HA.tryPlaceItem('COM02', sp.x, sp.y, 0); if (st) { st.state = 'ready'; st.progress = 1; } }
@@ -931,7 +931,7 @@ def scenario_s7_shots(b, URL, report):
       try { __HA_M51__.resetAll(); } catch (e) {}
       try { __HA_M51__.setStock(10); } catch (e) {}
       const M = __HA_M61__;
-      for (const f of [1, 2, 3, 4]) M.unlock(f);
+      for (const f of [1, 2, 3, 4]) M.unlock(f, {force:true});
       """ + HELPERS_JS + """
       for (const f of [0, 1, 2, 3, 4]) { const sps = findSpot(f, 1, 1); const st = __HA.tryPlaceItem('COM02', sps.x, sps.y, 0); if (st) { st.state = 'ready'; st.progress = 1; } }
       const z0 = buildRest(0, findSpot(0, 6, 3) || { x: 17, y: 3 });

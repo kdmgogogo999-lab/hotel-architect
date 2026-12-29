@@ -993,7 +993,7 @@
   /* ---------------- 8) 테스트 · 진단 API ---------------- */
   try {
     window.__HA_M55__ = {
-      build: 'M6.2.2',
+      build: 'M6.2.3',
       isNoRefund: function (x, y) { return m55IsNoRefund(x, y); },
       restoredCells: function () { try { return Object.keys((G.m55 && G.m55.restored) || {}).sort(); } catch (e) { return []; } },
       hint: M55_HINT,

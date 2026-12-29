@@ -198,8 +198,8 @@ def run_static(report):
     readme = (PROJ / 'README.md').read_text(encoding='utf-8')
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     st = {
-        'build_tag': (('BUILD=M6.0.1' in html and 'data-build-end="M6.0.1"' in html) or ('BUILD=M6.1.2' in html and 'data-build-end="M6.1.2"' in html) or ('BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html)),
-        'diag_build': "build: 'M6.0.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.2'" in html,
+        'build_tag': (('BUILD=M6.0.1' in html and 'data-build-end="M6.0.1"' in html) or ('BUILD=M6.1.2' in html and 'data-build-end="M6.1.2"' in html) or ('BUILD=M6.2.3' in html and 'data-build-end="M6.2.3"' in html)),
+        'diag_build': "build: 'M6.0.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.3'" in html,
         'has_m601_api': '__HA_M601__' in html and 'window.__HA_M601__ = {' in m601 and 'm601_polish' not in html or True,
         'm601_part_in_html': 'M6.0.1 — 90점 기초 공사' in html,
         'm601_features': all(s in m601 for s in ['m601TryBook', 'm601CommitDayClose', 'm601RoomStatus', 'm601BedSwap', 'm601OpeningLines', 'M601_QUESTS', 'm601HoldBanner', 'm601ToggleDock', 'm60HudInfo = function', 'm601RecoverOrphans', 'm601ZoneOccInfo', 'm601RenderHudPill', 'm601CallRepair', 'm601HireServer']),
@@ -209,8 +209,8 @@ def run_static(report):
         'zip_notes_units': ('3.35 MiB' in notes_p.read_text(encoding='utf-8')) and ('3.51 MB' in notes_p.read_text(encoding='utf-8')), 
         'm601_no_external': ('http://' not in m601) and ('https://' not in m601),
         'notes_exists': notes_p.exists() and 'M6.0.1' in notes_p.read_text(encoding='utf-8'),
-        'roadmap_m601': ('BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.2' in roadmap or 'BUILD=M6.2.2' in roadmap) and ('M6.0.1' in roadmap or 'M6.1.2' in roadmap or 'M6.2.2' in roadmap),
-        'readme_m601': ('BUILD=M6.0.1' in readme or 'BUILD=M6.1.2' in readme or 'BUILD=M6.2.2' in readme) and ('M6.0.1' in readme or 'M6.1.2' in readme or 'M6.2.2' in readme) and 'tests/m601_polish_qa.py' in readme,
+        'roadmap_m601': ('BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.2' in roadmap or 'BUILD=M6.2.3' in roadmap) and ('M6.0.1' in roadmap or 'M6.1.2' in roadmap or 'M6.2.3' in roadmap),
+        'readme_m601': ('BUILD=M6.0.1' in readme or 'BUILD=M6.1.2' in readme or 'BUILD=M6.2.3' in readme) and ('M6.0.1' in readme or 'M6.1.2' in readme or 'M6.2.3' in readme) and 'tests/m601_polish_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'readme_size_units': ('MiB' in readme and 'MB' in readme),
         'readme_atlas_note': ('m60_kong_atlas.webp' in readme),

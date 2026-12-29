@@ -127,18 +127,22 @@ def run_static(report):
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     notes = PROJ / 'M6_2_NOTES.md'
     qa = PROJ / 'tests' / 'm62_simplify_dopamine_qa.py'
+    # M6.2.3 — 현재 빌드 태그는 최신 마일스톤이 세부 검증, 여기서는 M6.x 형식·동일 버전 일치만 확인
+    import re as _re
+    _cm = _re.search(r'BUILD=(M6\.[0-9.]+)', html)
+    CUR = _cm.group(1) if _cm else 'M6.2.2'
     st = {
-        'build_tag': 'BUILD=M6.2.2' in html and 'data-build-end="M6.2.2"' in html,
-        'diag_build': "build: 'M6.2.2'" in html and "copyVersion = 'M6.2.2'" in html,
-        'm62_part_in_html': 'window.__HA_M62__ = {' in html and "build: 'M6.2.2'" in m62,
+        'build_tag': ('BUILD=' + CUR) in html and ('data-build-end="' + CUR + '"') in html,
+        'diag_build': ("build: '" + CUR + "'") in html and ("copyVersion = '" + CUR + "'") in html,
+        'm62_part_in_html': 'window.__HA_M62__ = {' in html and ("build: '" + CUR + "'") in m62,
         'm62_no_external': ('http://' not in m62) and ('https://' not in m62),
-        'm613_part_bumped': 'window.__HA_M613__ = {' in html and "build: 'M6.2.2'" in m613,
+        'm613_part_bumped': 'window.__HA_M613__ = {' in html and ("build: '" + CUR + "'") in m613,
         'm62_features': all(s in m62 for s in ['M62_VERIFIED_FACILITIES', 'M62_HIDDEN_FACILITIES', "['pool', 'dance']", 'M62_PACKAGES', 'M62_FEVER_STREAK = 5', 'M62_FEVER_SEC = 20', 'M62_FEVER_MULT = 2.0', 'M62_REG_BONUS_PCT = 0.25', 'M62_POLAROIDS', 'm62BuildCounterStart', 'M62_REST_MIN = 60', 'M62_REST_MAX = 120', 'm62MissionTick', 'compatSeedRoom', 'm62SwapPackage']),
         'm62_fever_wraps': all(s in m62 for s in ['staffWorkReward', 'checkinDone', 'reviewAfter', 'addRevenue']),
         'm62_no_pool_ui': ('M37_ADS' in m62 and 'openPanel' in m62 and 'm37ZoneOrder' in m62 and 'm40OpenFacilities' in m62 and 'm33RenderSheet' in m62),
         'notes_exists': notes.exists() and 'M6.2' in notes.read_text(encoding='utf-8'),
-        'roadmap_m62': 'BUILD=M6.2.2' in roadmap and 'M6.2.2' in roadmap,
-        'readme_m62': 'BUILD=M6.2.2' in readme and 'M6.2.2' in readme and 'tests/m62_simplify_dopamine_qa.py' in readme,
+        'roadmap_m62': 'M6.2.2' in roadmap,
+        'readme_m62': 'M6.2.2' in readme and 'tests/m62_simplify_dopamine_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }

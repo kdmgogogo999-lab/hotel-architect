@@ -656,7 +656,12 @@
         var __m59PrevApplyPreset = m43ApplyPreset;
         m43ApplyPreset = function (p, rect) {
           try {
-            if (typeof m43PresetQuote === 'function') { var q = m43PresetQuote(p, rect); if (q && q.ok) m59WarnLowBalance(q.total, (p && (p.name || p.short)) || '세트'); }
+            if (typeof m43PresetQuote === 'function') {
+              var q = m43PresetQuote(p, rect);
+              /* M6.2.3 — 패키지 고정가 선지급 브리지(__HA_M62_BRIDGE__)가 걸려 있으면 경고 기준 잔고도 실제 최종 잔고로 보정 */
+              var br = (typeof window !== 'undefined' && window.__HA_M62_BRIDGE__) ? (Number(window.__HA_M62_BRIDGE__) || 0) : 0;
+              if (q && q.ok) m59WarnLowBalance((q.total || 0) + br, (p && (p.name || p.short)) || '세트');
+            }
           } catch (e0) {}
           return __m59PrevApplyPreset.apply(this, arguments);
         };
@@ -1061,7 +1066,7 @@
     /* ---------------- 13) 공개 API ---------------- */
     try {
       window.__HA_M59__ = {
-        build: 'M6.2.2',
+        build: 'M6.2.3',
         seasons: function () { return M59_SEASONS.map(function (s) { return { key: s.key, name: s.name, emoji: s.emoji, grass: s.grass, tree: s.tree, treeAlt: s.treeAlt, roof: s.roof, tint: s.tint, win: s.win, demand: s.demand, tip: s.tip, power: s.power, maint: s.maint, theme: s.theme.slice(), mongsil: s.mongsil, guest: s.guest }; }); },
         seasonOf: m59SeasonOfDay,
         current: function () { return m59Info(); },
