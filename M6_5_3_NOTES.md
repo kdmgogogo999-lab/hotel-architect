@@ -55,3 +55,12 @@
   - **드리프트 차단**: 감사 경고(`audit_corrupt`) 상태에서 `driftTick` 6회 → `ratingDrift 0` · `ratingDriftBlocked 6` · 평점 값(60/60/60/50/50) 변동 0. clean 복귀 후 같은 조건 → `ratingDrift 6` · 평점 상승(60→60.84 등). 유효 객실 0(clean) → `no_valid_room` 차단 · `ratingDrift 0`.
 - **회귀 전수(실측 PASS)**: `tests/m652_unique_uid_audit_qa.py` · `tests/m651_floor_migration_qa.py` · `tests/m65_integrity_qa.py` · `tests/m64_topfloors_and_quests_qa.py`(80.6s) · `tests/m633_idle_guest_qa.py`(83.5s) · `tests/m632_inactive_floor_save_qa.py`(103.3s) · `tests/m631_corridor_first_qa.py`(163.4s) · `tests/m63_simple_ux_qa.py`(128.0s) · `tests/m62_simplify_dopamine_qa.py` · `tests/verify_m1.py` **18/18** · `tests/m42_overlap_audit.py` **173상태 0건**.
   - (참고) m652 S5 스크린샷 준비의 서비스 아이콘 말풍선 검사와 m65 S2 식사 재로드 상태 검사는 타이밍 경합이 있는 기존 테스트로, 1차 실행에서 간헐 실패 후 재실행 PASS 함(코드 변경과 무관 · 해당 시나리오 로직 불변).
+
+## 5. 배포 · 저장값 · 릴리스 (실측)
+- 로컬 `index.html` **2,751,913 bytes** · md5 **`5b1f0fb91b02799e1ca740b46249899b`** (`backup/m653_local_md5.txt`).
+- `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file /workspace/mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBXpGnDDWuUQflpCYrhsQmM4` → `ok:true, code:updated` (19 files · 표시명 `나홀로 호텔 키우기` · 162 saved values kept · 새 seen `p4IerbzxtRaSaJRCLhanBBdkFCasRM0wwkE94-UP-tl8`).
+- `mini-app pull` → `backup/m653_pulled.html` md5 **`5b1f0fb91b02799e1ca740b46249899b` = 로컬 md5** (일치).
+- 저장값: 배포 전 162키 → 후 162키 · **누락 0 · 추가 0 · 삭제 0 · 크기 변화 0** (`backup/m653_state_compare.json`). 값 차이 31건은 전부 라이브 자동저장 슬롯(`ha_v4_slot_*` 30 + `ha_v1_map` 1)의 실시간 저장분(키·크기 동일).
+- GitHub `kdmgogogo999-lab/hotel-architect` `main` 푸시 `34882fc..77e16be` · feat 커밋 **`77e16be19fa729b1ceda4399ec50c9cb906651f3`**.
+- Release **v6.5.3**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.5.3 (release id `503183404` · target `77e16be19fa729b1ceda4399ec50c9cb906651f3`).
+- 에셋 `hotel-architect-m653-runnable.zip` (asset id `968199783`, state `uploaded`): 재다운로드 **HTTP 200** · **3,797,046 bytes** · sha256 **`b68494eabcc404ebd70629ce5496e06dd4e042de36f37a367591fae313c3d78f`** (64자 · 로컬 ZIP과 일치) · 개인정보 0건(`@gmail`·전화번호·`user_saved_values`·이름 미포함).
