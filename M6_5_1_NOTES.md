@@ -55,3 +55,8 @@
 - `mini-app pull` → `backup/m651_pulled.html` md5 **`61fdceebd0699a8c0df3c9cd9d1f3956` = 로컬 md5** (일치).
 - 저장값: 배포 전 162키 → 후 162키 · **누락 0 · 삭제 0 · 신규 0 · 크기 변화 0** (`backup/m651_state_compare.json`). 값 차이 31건은 전부 라이브 자동저장 슬롯(`ha_v4_slot_*` 30 + `ha_v1_map` 1)의 실시간 저장분으로, 키·크기는 동일.
 - GitHub `kdmgogogo999-lab/hotel-architect` `main` 푸시 · Release **v6.5.1** (`hotel-architect-m651-runnable.zip`, **3,782,104 bytes**, HTTP 200, sha256 `58cca9a762c31f4405a5387e4c9d32d37b58bbd04938f761e19c9487f0222e75` **64자**, 개인정보 0건 — `@gmail`·전화번호·`user_saved_values` 미포함).
+
+## 6. 커밋 · 릴리스 검증 (실측)
+- feat 커밋: `8d72387095ba497f4c301b7281bb72a868d50ffa` (`main` push `08cd1cd..8d72387`).
+- GitHub Release **v6.5.1**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.5.1 (release id `502968626` · target `8d72387095ba497f4c301b7281bb72a868d50ffa`).
+- 에셋 `hotel-architect-m651-runnable.zip` (asset id `967253077`, state `uploaded`): 재다운로드 **HTTP 200** · **3,782,104 bytes** · sha256 `58cca9a762c31f4405a5387e4c9d32d37b58bbd04938f761e19c9487f0222e75` (64자 · 로컬 ZIP과 일치).
