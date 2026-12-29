@@ -1,0 +1,1682 @@
+
+  /* ==================================================================
+   * M6.3 — 합친 C안: 설치·배치 UX 전면 단순화 + GPT #515 P1/P2 + 300일 안전망
+   *   A. 기본 하단 도크 = 딱 3버튼 [＋ 방] [시설] [직원] · 나머지는 ⋯ → 고급 꾸미기 (ha_ux_mode 기본 simple)
+   *   B. 반짝이는 빈 슬롯(층별 청사진 — 기존 배치에서 파생 · 저장값 무변환) → 방/식당/바/복도 카드
+   *      1탭 미리보기 → 2탭 확정 → 취소/되돌리기 · 첫 방 2탭 완성 · 시설 3탭 이하 완성
+   *   C. GPT #515 P1/P2 — 고장 알림 → 수리 단일 모달 + 기본 UI 철거 숨김 ·
+   *      식당 4,860원(4,500+360) 통일 · 2F 해금 차단 문구 AND · 성공 직후 자동 접힘 · 검사창 가구 슬롯 2열 정리
+   *   D. 뮤즈 #512 300일 안전망 — 점검 패널 정확 진단 + 원클릭 복구 · 잔액<0 긴급 구제 모달 ·
+   *      바 영업 0/1 점검 · 평점 2.9 벽/4.5 경로 안내
+   *   E. [P0] 벽 뚫기 수정 — walkableNear 안전 BFS · 경로 목표 벽 금지 · 퇴실 경로(zoneId null) 보정 ·
+   *      moveEntity 벽 교차 차단 · 시각 보간 벽 스냅 · 복도→방 경로 벽 교차 0
+   *   F. 층별 예쁜 고정 슬롯 청사진 — 1F 카운터→중앙복도→방1~4 · 2F 식당+방2 · 3F 헬스장+방2 ·
+   *      4F 방2(+연회·댄스 예정) · 5F 방1(+스카이라운지 예정) · 미구현 시설은 계속 숨김
+   * ================================================================== */
+  (function () {
+    'use strict';
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    var M63_BUILD = 'M6.3.0';
+    var UX_KEY = 'ha_ux_mode';
+    var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
+    var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
+      repairModals: 0, repairDone: 0, recoveries: 0, rescues: 0, rescueShown: 0, tidy: 0, ratingOpens: 0, negSince: 0, negTicks: 0, wallBlocks: 0 };
+
+    function esc63(v) { try { return (typeof esc === 'function') ? esc(v) : String(v == null ? '' : v); } catch (e) { return String(v == null ? '' : v); } }
+    function num63(n) { try { return Math.round(Number(n) || 0).toLocaleString(); } catch (e) { return String(Math.round(Number(n) || 0)); } }
+    function toast63(m) { try { showToast(m); } catch (e) {} }
+    function save63() { try { saveState(true); } catch (e) {} }
+    function isSimple() { return M63.uxMode !== 'advanced'; }
+    function floorNow() { try { return (window.__HA_M61__ && __HA_M61__.active) ? (__HA_M61__.active() | 0) : 0; } catch (e) { return 0; } }
+    function stageNow() { try { return (typeof cityStage === 'function') ? cityStage() : 1; } catch (e) { return 1; } }
+    function staffN(role) { try { var n = 0; for (var i = 0; i < (G.staff || []).length; i++) if (G.staff[i] && G.staff[i].role === role) n++; return n; } catch (e) { return 0; } }
+    function hireC(role) { try { return (typeof hireCost === 'function') ? hireCost(role) : 0; } catch (e) { return 0; } }
+    function toolNow() { try { return (window.__HA_M34__ && __HA_M34__.getTool) ? __HA_M34__.getTool() : 'pan'; } catch (e) { return 'pan'; } }
+    function modalOpen() { try { var mb = document.getElementById('modalBg'); return !!(mb && mb.classList && mb.classList.contains('show')); } catch (e) { return false; } }
+
+    /* ---------------- 0) CSS ---------------- */
+    function m63InjectCss() {
+      try {
+        if (document.getElementById('m63Style')) return;
+        var st = document.createElement('style');
+        st.id = 'm63Style';
+        st.textContent = `
+body.m63-simple .m63-dock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.m63-dock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.m63-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; padding: 5px 4px; border-radius: 14px; border: 1.6px solid #ecd2a4; background: #fffaf0; color: #4a3320; cursor: pointer; box-shadow: 0 3px 0 #e4cfa4, inset 0 1px 0 #fff; touch-action: manipulation; }
+.m63-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #e4cfa4; }
+.m63-btn .m63-ico { font-size: 17px; line-height: 1.05; }
+.m63-btn b { font-size: 13px; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+.m63-btn small { font-size: 9px; font-weight: 700; color: #7a6a58; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.m63-btn.m63-b-room { border-color: #e9b46a; background: linear-gradient(180deg, #fff8e6, #ffe9b8); box-shadow: 0 3px 0 #d6a651, inset 0 1px 0 #fff; }
+.m63-btn.m63-b-room b { font-size: 14px; }
+@media (max-width: 400px) { .m63-btn { min-height: 46px; padding: 3px 2px; border-radius: 12px; } .m63-btn .m63-ico { font-size: 15px; } .m63-btn b { font-size: 12px; } .m63-btn.m63-b-room b { font-size: 12.5px; } .m63-btn small { font-size: 8px; } }
+
+#m63MoreMenu { position: absolute; z-index: 34; min-width: 186px; max-width: 240px; background: rgba(255,253,247,.98); border: 1.6px solid #e6c48a; border-radius: 14px; box-shadow: 0 8px 22px rgba(90,60,20,.28); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+#m63MoreMenu[hidden] { display: none; }
+#m63MoreMenu .m63-mm-head { font-size: 10px; font-weight: 800; color: #8a6a40; padding: 2px 6px 1px; }
+#m63MoreMenu .m63-mm-item { display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; border: 1.3px solid #ecd6ac; background: #fffaf0; color: #4a3320; border-radius: 10px; padding: 7px 9px; font-size: 12px; font-weight: 800; cursor: pointer; min-height: 38px; }
+#m63MoreMenu .m63-mm-item small { font-size: 9.5px; color: #7a6a58; font-weight: 700; margin-left: auto; }
+#m63MoreMenu .m63-mm-item.m63-mm-main { border-color: #e0a23c; background: linear-gradient(180deg,#fff6d8,#ffe6a8); font-size: 13px; font-weight: 900; }
+#m63MoreMenu .m63-mm-item:active { transform: translateY(1px); }
+
+#m63SlotBar { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 16px); padding: 6px 8px; border-radius: 14px; background: rgba(255,251,240,.98); border: 1.6px solid #e0a23c; box-shadow: 0 6px 18px rgba(90,60,20,.28); }
+#m63SlotBar[hidden] { display: none; }
+#m63SlotBar .m63-sb-txt { font-size: 10.5px; font-weight: 800; color: #5a3d18; line-height: 1.25; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#m63SlotBar .m63-sb-ok { flex-shrink: 0; border: none; border-radius: 999px; padding: 8px 12px; background: #f0a53a; color: #fff; font-size: 11.5px; font-weight: 900; cursor: pointer; box-shadow: 0 2px 0 #c9831e; min-height: 38px; }
+#m63SlotBar .m63-sb-no { flex-shrink: 0; border: 1.3px solid #d9c39a; border-radius: 999px; padding: 7px 11px; background: #fbf5e8; color: #6b4a20; font-size: 11px; font-weight: 800; cursor: pointer; min-height: 38px; }
+
+.m63-slot-modal .m63-cards { display: flex; flex-direction: column; gap: 6px; }
+.m63-slot-modal .m63-card { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 1.5px solid #ecd2a4; background: #fffaf0; border-radius: 13px; padding: 8px 10px; cursor: pointer; color: #4a3320; min-height: 48px; }
+.m63-slot-modal .m63-card .m63-c-ico { font-size: 22px; flex-shrink: 0; }
+.m63-slot-modal .m63-card .m63-c-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.m63-slot-modal .m63-card b { font-size: 13px; font-weight: 900; }
+.m63-slot-modal .m63-card small { font-size: 10px; font-weight: 700; color: #6b5540; line-height: 1.25; }
+.m63-slot-modal .m63-card .m63-c-go { flex-shrink: 0; font-size: 11px; font-weight: 900; color: #a6761f; }
+.m63-slot-modal .m63-card:disabled, .m63-slot-modal .m63-card.m63-off { opacity: .55; cursor: default; }
+.m63-slot-modal .m63-card.m63-primary { border-color: #e0a23c; background: linear-gradient(180deg,#fff6d8,#ffedc0); }
+.m63-fc-lead { margin: 0 0 8px; font-size: 11.5px; font-weight: 800; color: #6b4a20; line-height: 1.35; }
+.m63-row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dotted #e6d5b8; font-size: 11px; font-weight: 700; color: #6b5540; }
+.m63-row b { color: #4a2f14; font-weight: 900; text-align: right; }
+.m63-row b.m63-short { color: #a94438; }
+.m63-acts { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; flex-wrap: wrap; }
+.m63-ok { border: none; border-radius: 999px; padding: 9px 14px; background: #f0a53a; color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; min-height: 42px; }
+.m63-ok:disabled { opacity: .5; }
+.m63-no { border: 1.4px solid #d9c39a; border-radius: 999px; padding: 9px 13px; background: #fbf5e8; color: #6b4a20; font-size: 11.5px; font-weight: 800; cursor: pointer; min-height: 42px; }
+.m63-warn { margin: 6px 0 0; font-size: 10.5px; font-weight: 800; color: #a94438; line-height: 1.35; }
+.m63-ok-txt { color: #2f7d4f; }
+
+#m63Diag { margin-top: 6px; padding: 6px 0 0; border-top: 1px dashed #e0c9a0; }
+#m63Diag h4 { margin: 0 0 4px; font-size: 11px; color: #7a4a20; }
+#m63Diag .m63-drow { display: flex; align-items: center; gap: 4px; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: #6b4a20; padding: 3px 0; line-height: 1.3; }
+#m63Diag .m63-drow span { flex: 1; min-width: 0; }
+#m63Diag .m63-dbtn { flex-shrink: 0; border: 1.2px solid #e0a23c; background: #fff4d9; color: #6b4713; border-radius: 999px; padding: 3px 8px; font-size: 10px; font-weight: 900; cursor: pointer; min-height: 28px; }
+#m63Diag .m63-dok { font-size: 10.5px; font-weight: 800; color: #2f7d4f; }
+
+/* GPT #515 (5) — 검사창 가구 슬롯 2열 넉넉하게: '간이 매트'·'접이식 러기지랙' 줄바꿈 정리 */
+.ip-sec .m34-slots { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px; }
+.ip-sec .m34-slot-chip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; padding: 4px 5px; line-height: 1.25; min-width: 0; }
+.ip-sec .m34-slot-chip small { font-size: 8.5px; }
+
+/* 고급 꾸미기(자유 도구) 중에는 간단 모드용 관리인 튜토리얼 말풍선을 숨겨 하단 탭과의 겹침 0 */
+body.m63-advanced #m46Guide { display: none !important; }
+/* [Muse #518 P2] 토스트가 다음 목표 칩(#m62GoalChip)을 덮지 않도록 — 토스트 표시 중에는 목표 칩을 아래로 내림 */
+/* [Muse #518 P2] 고용 행 전체 탭 가능 시각 */
+.m40-sq-row { cursor: pointer; }
+.m40-sq-row:active { background: rgba(240,165,58,.12); }
+
+/* 기본(간단) 모드에서 파괴·철거 버튼 숨김 — 고급 꾸미기에서만 노출 */
+body.m63-simple #m34CtxBar .m44-del-btn,
+body.m63-simple #m44SelX,
+body.m63-simple #ipEraseZone,
+body.m63-simple #toolStrip [data-tool="demolish"],
+body.m63-simple #toolStrip [data-tool="zoneerase"] { display: none !important; }
+`;
+        (document.head || document.documentElement).appendChild(st);
+      } catch (e) {}
+    }
+
+    /* ---------------- 1) UX 모드 (ha_ux_mode: simple 기본 / advanced 롤백) ---------------- */
+    function m63LoadMode() {
+      var v = null;
+      try { v = storageGet(UX_KEY); } catch (e) {}
+      M63.uxMode = (v === 'advanced') ? 'advanced' : 'simple';
+      return M63.uxMode;
+    }
+    function m63SaveMode() { try { storageSet(UX_KEY, M63.uxMode); } catch (e) {} }
+    function m63ApplyBodyClass() {
+      try {
+        document.body.classList.toggle('m63-simple', isSimple());
+        document.body.classList.toggle('m63-advanced', !isSimple());
+      } catch (e) {}
+    }
+    function m63SyncDock(force) {
+      try {
+        var bar = document.getElementById('m40Easy');
+        if (!bar) return;
+        if (!isSimple()) { if (!bar.hidden) bar.hidden = true; return; }
+        var staffN0 = (G && G.staff) ? G.staff.length : 0;
+        var sig = [stageNow(), Math.round((G && G.cash) || 0), staffN0, floorNow(), (G && G.zones ? G.zones.length : 0), (G && G.instances ? G.instances.length : 0)].join('|');
+        if (!force && sig === m63SyncDock._sig && !bar.hidden && bar.querySelector && bar.querySelector('.m63-dock')) return;
+        m63SyncDock._sig = sig;
+        var stagesUnlocked = stageNow();
+        var facSub = stagesUnlocked >= 4 ? '식당·바·스파·헬스' : (stagesUnlocked >= 3 ? '식당·바' : (stagesUnlocked >= 2 ? '식당' : '2단계 해금'));
+        bar.innerHTML = '<div class="m63-dock" id="m63Dock" data-ux="simple">' +
+          '<button type="button" class="m63-btn m63-b-room" data-m40="room" aria-label="＋ 방 — 테마를 골라 2탭 만에 방 완성"><span class="m63-ico">🛏️</span><b>＋ 방</b><small>400원~ · 2탭</small></button>' +
+          '<button type="button" class="m63-btn m63-b-fac" data-m40="fac" aria-label="시설 — 식당·바·스파·헬스장"><span class="m63-ico">🍽️</span><b>시설</b><small>' + facSub + '</small></button>' +
+          '<button type="button" class="m63-btn m63-b-staff" data-m40="staff" aria-label="직원 — 고용·인재"><span class="m63-ico">👷</span><b>직원</b><small>' + staffN0 + '명 근무 중</small></button>' +
+          '</div>';
+        bar.hidden = false;
+        stat.dockRenders++;
+      } catch (e) {}
+    }
+    function m63SetUxMode(mode, silent) {
+      mode = (mode === 'advanced') ? 'advanced' : 'simple';
+      if (M63.uxMode === mode && M63.ready) { m63ApplyBodyClass(); m63SyncDock(true); return M63.uxMode; }
+      M63.uxMode = mode;
+      M63.ready = true;
+      stat.modeSets++;
+      m63SaveMode();
+      m63ApplyBodyClass();
+      if (mode === 'advanced') {
+        try { m40SetEasy(false, true); } catch (e1) {}
+        try { m63CloseMore(); } catch (e2) {}
+        try { tool = 'pan'; selected = null; inspectorOpen = false; inspectPanel.classList.remove('show'); } catch (e3) {}
+        if (!silent) toast63('🛠️ 고급 꾸미기 — 건설·구역·가구·복도 도구가 열렸어요');
+      } else {
+        try { m40SetEasy(true, true); } catch (e4) {}
+        try { m63CloseMore(); } catch (e5) {}
+        if (!silent) toast63('✨ 간단 모드 — [+ 방] [시설] [직원] 3버튼만 써요');
+      }
+      try { m63SyncDock(true); } catch (e6) {}
+      try { var mmR = m63EnsureMoreMenu(); if (mmR) { mmR.innerHTML = m63MoreMenuHtml(); } } catch (e6b) {}
+      try { updateHud(); } catch (e7) {}
+      try { save63(); } catch (e8) {}
+      return M63.uxMode;
+    }
+
+    /* ---------------- 2) ⋯ → 고급 꾸미기 메뉴 ---------------- */
+    function m63EnsureMoreMenu() {
+      var vp = document.getElementById('viewport'); if (!vp) return null;
+      var mm = document.getElementById('m63MoreMenu');
+      if (mm) return mm;
+      mm = document.createElement('div');
+      mm.id = 'm63MoreMenu'; mm.hidden = true; mm.setAttribute('role', 'menu');
+      vp.appendChild(mm);
+      return mm;
+    }
+    function m63MoreMenuHtml() {
+      var adv = !isSimple();
+      return '<div class="m63-mm-head">⋯ 더보기</div>' +
+        '<button type="button" class="m63-mm-item m63-mm-main" role="menuitem" data-m63="uxmode">' + (adv ? '✨ 간단 모드로 돌아가기 <small>3버튼</small>' : '🛠️ 고급 꾸미기 <small>건설·구역·가구</small>') + '</button>' +
+        '<button type="button" class="m63-mm-item" role="menuitem" data-m63="upgrade">⬆️ 방 업그레이드 <small>차액 확인</small></button>' +
+        '<button type="button" class="m63-mm-item" role="menuitem" data-m63="rating">⭐ 평점 올리기 <small>4.5 경로</small></button>' +
+        '<button type="button" class="m63-mm-item" role="menuitem" data-m63="inspect">📋 점검 패널 <small>원클릭 복구</small></button>' +
+        '<button type="button" class="m63-mm-item" role="menuitem" data-m40="rev">⭐ 리뷰</button>' +
+        '<button type="button" class="m63-mm-item" role="menuitem" data-m40="fa" title="인재 시장 — 경력직 인재 영입">🤝 인재</button>' +
+        '<button type="button" class="m63-mm-item" role="menuitem" data-m40="branch">✈️ 지점</button>' +
+        (adv ? '' : '<button type="button" class="m63-mm-item" role="menuitem" data-m40="edit">🛠️ 직접 꾸미기</button>');
+    }
+    function m63OpenMore() {
+      var mm = m63EnsureMoreMenu(); if (!mm) return;
+      mm.innerHTML = m63MoreMenuHtml();
+      var st = document.querySelector('.side-tools');
+      var vp = document.getElementById('viewport');
+      if (st && vp) {
+        var sr = st.getBoundingClientRect(), vr = vp.getBoundingClientRect();
+        mm.style.top = Math.round(Math.max(4, sr.bottom - vr.top + 4)) + 'px';
+        mm.style.right = '6px';
+        mm.style.left = 'auto';
+      }
+      mm.hidden = false;
+      M63.moreOpen = true;
+      stat.moreOpens++;
+      try { if (window.__HA_M63_MORE_OPEN__) window.__HA_M63_MORE_OPEN__(); } catch (e) {}
+    }
+    function m63CloseMore() {
+      var mm = document.getElementById('m63MoreMenu');
+      if (mm) mm.hidden = true;
+      M63.moreOpen = false;
+    }
+    function m63ToggleMore() { if (M63.moreOpen) m63CloseMore(); else m63OpenMore(); }
+
+    /* ---------------- 3) 층별 청사진 슬롯 (기존 배치에서 파생 · 무변환) ---------------- */
+    var M63_BLUEPRINTS = {
+      0: [
+        { id: 'f0_cor', kind: 'corridor', label: '중앙 복도', hint: '카운터 앞 중앙 복도', rect: { x1: 4, y1: 7, x2: 19, y2: 8 } },
+        { id: 'f0_room1', kind: 'room', label: '방 1', hint: '복도에 딱 맞는 방', rect: { x1: 4, y1: 2, x2: 7, y2: 5 } },
+        { id: 'f0_room2', kind: 'room', label: '방 2', hint: '복도에 딱 맞는 방', rect: { x1: 9, y1: 2, x2: 12, y2: 5 } },
+        { id: 'f0_room3', kind: 'room', label: '방 3', hint: '복도에 딱 맞는 방', rect: { x1: 14, y1: 2, x2: 17, y2: 5 } },
+        { id: 'f0_room4', kind: 'room', label: '방 4', hint: '복도에 딱 맞는 방', rect: { x1: 19, y1: 2, x2: 22, y2: 5 } }
+      ],
+      1: [
+        { id: 'f1_room1', kind: 'room', label: '방 1', hint: '2F 방', rect: { x1: 7, y1: 2, x2: 10, y2: 5 } },
+        { id: 'f1_room2', kind: 'room', label: '방 2', hint: '2F 방', rect: { x1: 12, y1: 2, x2: 15, y2: 5 } },
+        { id: 'f1_rest', kind: 'restaurant', label: '식당', hint: '2F 식당', rect: { x1: 5, y1: 10, x2: 10, y2: 12 } }
+      ],
+      2: [
+        { id: 'f2_room1', kind: 'room', label: '방 1', hint: '3F 방', rect: { x1: 7, y1: 2, x2: 10, y2: 5 } },
+        { id: 'f2_room2', kind: 'room', label: '방 2', hint: '3F 방', rect: { x1: 12, y1: 2, x2: 15, y2: 5 } },
+        { id: 'f2_gym', kind: 'gym', label: '헬스장', hint: '3F 휘트니스', rect: { x1: 7, y1: 10, x2: 10, y2: 12 } }
+      ],
+      3: [
+        { id: 'f3_room1', kind: 'room', label: '방 1', hint: '4F 방', rect: { x1: 7, y1: 2, x2: 10, y2: 5 } },
+        { id: 'f3_room2', kind: 'room', label: '방 2', hint: '4F 방', rect: { x1: 12, y1: 2, x2: 15, y2: 5 } },
+        { id: 'f3_venue', kind: 'venue', label: '연회·댄스 예정', canvasLabel: '🏛️ 4F 연회·댄스 예정', planned: true, hint: '4F 연회·댄스 예정 (다음 업데이트)', rect: { x1: 5, y1: 10, x2: 10, y2: 12 } }
+      ],
+      4: [
+        { id: 'f4_room1', kind: 'room', label: '방 1', hint: '5F 방', rect: { x1: 7, y1: 2, x2: 10, y2: 5 } },
+        { id: 'f4_lounge', kind: 'lounge', label: '스카이라운지 예정', canvasLabel: '🌇 5F 스카이라운지 예정', planned: true, hint: '5F 스카이라운지 예정 (다음 업데이트)', rect: { x1: 5, y1: 10, x2: 10, y2: 12 } }
+      ]
+    };
+
+    function m63CorridorQuote(rect) {
+      var out = { ok: false, reason: '', floorCells: [], wallCells: [], floorCost: 0, wallCost: 0, doorCost: 0, total: 0 };
+      if (!G || !rect) { out.reason = '상태 없음'; return out; }
+      for (var y = rect.y1; y <= rect.y2; y++) for (var x = rect.x1; x <= rect.x2; x++) {
+        if (!inBounds(x, y)) { out.reason = '부지 밖이에요'; return out; }
+        var t = G.tiles[y][x];
+        if (t.floor === 'road') { out.reason = '도로 위에는 복도를 놓을 수 없어요'; return out; }
+        if (t.wall || t.door) { out.reason = '벽·문이 있는 자리예요'; return out; }
+        if (INST_AT.has(key2(x, y))) { out.reason = '가구가 있는 자리예요'; return out; }
+        if (ZONE_AT.has(key2(x, y))) { out.reason = '이미 구역이 있는 자리예요'; return out; }
+        if (t.floor !== 'carpet') out.floorCells.push([x, y]);
+      }
+      for (var y2 = rect.y1 - 1; y2 <= rect.y2 + 1; y2++) for (var x2 = rect.x1 - 1; x2 <= rect.x2 + 1; x2++) {
+        if (x2 >= rect.x1 && x2 <= rect.x2 && y2 >= rect.y1 && y2 <= rect.y2) continue;
+        if (!inBounds(x2, y2)) { out.reason = '부지 가장자리예요'; return out; }
+        var t2 = G.tiles[y2][x2];
+        if (t2.floor === 'road') continue;
+        if (t2.wall || t2.door) continue;
+        if (INST_AT.has(key2(x2, y2))) continue;
+        if (ZONE_AT.has(key2(x2, y2))) continue;
+        out.wallCells.push([x2, y2]);
+      }
+      out.floorCost = out.floorCells.length * FLOORS.carpet.cost;
+      out.wallCost = out.wallCells.length * WALL_COST;
+      out.doorCost = DOOR_COST;
+      out.total = out.floorCost + out.wallCost + out.doorCost;
+      out.ok = true;
+      return out;
+    }
+    function m63BuildCorridorAt(rect) {
+      var q = m63CorridorQuote(rect);
+      if (!q.ok) { toast63('🚪 ' + (q.reason || '여기에 복도를 놓을 수 없어요')); return null; }
+      if (G.cash < q.total) { toast63('💰 코인이 부족해요 — 복도 ' + num63(q.total) + '원 (지금 ' + num63(G.cash) + '원)'); return null; }
+      var bk = null;
+      try {
+        bk = { cash: G.cash, capex: G.daily.capex || 0, refunds: G.daily.refunds || 0, seq: G.seq, txLen: (G.paidTxIds || []).length, tiles: [] };
+        for (var y = rect.y1 - 1; y <= rect.y2 + 1; y++) for (var x = rect.x1 - 1; x <= rect.x2 + 1; x++) {
+          if (!inBounds(x, y)) continue; var tt = G.tiles[y][x];
+          bk.tiles.push({ x: x, y: y, floor: tt.floor, wall: !!tt.wall, door: !!tt.door, pf: !!tt.pf, pw: !!tt.pw, pd: !!tt.pd });
+        }
+      } catch (e0) { bk = null; }
+      try {
+        for (var i = 0; i < q.floorCells.length; i++) { var c = q.floorCells[i]; var tf = G.tiles[c[1]][c[0]]; tf.floor = 'carpet'; tf.pf = true; }
+        for (var j = 0; j < q.wallCells.length; j++) { var c2 = q.wallCells[j]; var tw = G.tiles[c2[1]][c2[0]]; tw.wall = true; tw.door = false; tw.pw = true; tw.pd = false; }
+        G.cash -= (q.floorCost + q.wallCost); G.daily.capex += (q.floorCost + q.wallCost);
+        var z = null;
+        try { z = paintZone('corridor', rect.x1, rect.y1, rect.x2, rect.y2); } catch (eP) { z = null; }
+        if (!z) {
+          if (bk) {
+            G.cash = bk.cash; G.daily.capex = bk.capex; G.daily.refunds = bk.refunds; G.seq = bk.seq;
+            if (G.paidTxIds && G.paidTxIds.length > bk.txLen) G.paidTxIds.length = bk.txLen;
+            for (var k = 0; k < bk.tiles.length; k++) { var s = bk.tiles[k]; var tr = G.tiles[s.y][s.x]; tr.floor = s.floor; tr.wall = s.wall; tr.door = s.door; tr.pf = s.pf; tr.pw = s.pw; tr.pd = s.pd; }
+          }
+          toast63('❌ 복도를 놓을 수 없어요'); return null;
+        }
+        var doors = 0;
+        try {
+          if (window.__HA_M39__) {
+            var dq = __HA_M39__.doorQuote(z.id);
+            if (dq && dq.spots && dq.spots.length && G.cash >= dq.cost) { var dr = __HA_M39__.autoDoors(z.id); if (dr && dr.ok) doors = dr.added; }
+          }
+        } catch (eD) {}
+        try { bumpTopology(); } catch (eB) {}
+        try { refreshZones(); } catch (eR) {}
+        save63();
+        try { updateHud(); } catch (eH) {}
+        return { zone: z, cost: q.floorCost + q.wallCost + (doors ? DOOR_COST : 0), doors: doors };
+      } catch (e) { return null; }
+    }
+
+    function m63StaffNeeds(kind) {
+      var out = [];
+      if (kind === 'restaurant') {
+        if (staffN('chef') < 1) out.push({ role: 'chef', name: '요리사', cost: hireC('chef') });
+        if (staffN('server') < 1) out.push({ role: 'server', name: '콩이(서빙)', cost: hireC('server') });
+      } else if (kind === 'bar') {
+        if (staffN('server') < 1) out.push({ role: 'server', name: '콩이(서빙)', cost: hireC('server') });
+      }
+      return out;
+    }
+    function m63StaffTxt(list) {
+      if (!list || !list.length) return '추가 인력 없음';
+      var parts = [];
+      for (var i = 0; i < list.length; i++) parts.push(list[i].name + ' ' + num63(list[i].cost) + '원');
+      return parts.join(' · ');
+    }
+    function m63QuoteKindAt(kind, rect) {
+      var stage = stageNow();
+      if (kind === 'corridor') {
+        var qc = m63CorridorQuote(rect);
+        if (!qc.ok) return { ok: false, reason: qc.reason };
+        return { ok: true, total: qc.floorCost + qc.wallCost, staff: [], staffTotal: 0, grand: qc.total, grandTxt: '바닥·벽 ' + num63(qc.floorCost + qc.wallCost) + '원 + 자동 문 ' + num63(DOOR_COST) + '원', reason: '' };
+      }
+      if (kind === 'room') {
+        var pk = (window.__HA_M62__ && __HA_M62__.quotePackageAt) ? __HA_M62__.quotePackageAt('natural', rect) : null;
+        if (!pk || !pk.ok) return { ok: false, reason: (pk && pk.reason) || '이 자리엔 방이 안 맞아요' };
+        return { ok: true, total: pk.total, staff: [], staffTotal: 0, grand: pk.total, grandTxt: '🌿 포근 내추럴 ' + num63(pk.total) + '원 (바닥·벽·문·가구 포함)', reason: '' };
+      }
+      var zt = ZONE_TYPES[kind];
+      if (!zt) return { ok: false, reason: '알 수 없는 시설' };
+      if (zt.unlockStage > stage) return { ok: false, locked: true, reason: '🔒 ' + zt.unlockStage + '단계 해금' };
+      var p = (typeof M43_PRESET_BY_KEY !== 'undefined' && M43_PRESET_BY_KEY) ? M43_PRESET_BY_KEY[kind] : null;
+      if (!p) return { ok: false, reason: '프리셋 없음' };
+      var q = m43PresetQuote(p, rect);
+      if (!q || !q.ok) return { ok: false, reason: (q && q.reason) || '이 자리엔 안 맞아요' };
+      var staff = m63StaffNeeds(kind);
+      var st = 0; for (var i = 0; i < staff.length; i++) st += staff[i].cost || 0;
+      var grand = q.total + st;
+      var grandTxt = st > 0 ? ('설치 ' + num63(q.total) + '원 + 인력 ' + num63(st) + '원 = 최소 ' + num63(grand) + '원') : ('총 설치비 ' + num63(q.total) + '원');
+      return { ok: true, total: q.total, staff: staff, staffTotal: st, grand: grand, grandTxt: grandTxt, preset: p, reason: '' };
+    }
+
+    function m63RectFreeForSlot(rect, excludeZones) {
+      for (var y = rect.y1; y <= rect.y2; y++) for (var x = rect.x1; x <= rect.x2; x++) {
+        if (!inBounds(x, y)) return false;
+        if (ZONE_AT.has(key2(x, y))) return false;
+        if (INST_AT.has(key2(x, y))) return false;
+        var t = G.tiles[y][x];
+        if (t.wall || t.door || t.floor === 'road') return false;
+      }
+      return true;
+    }
+    function m63ZoneOverlapsRect(z, rect) {
+      return !(z.x2 < rect.x1 || z.x1 > rect.x2 || z.y2 < rect.y1 || z.y1 > rect.y2);
+    }
+    function m63ActiveSlots(force) {
+      try {
+        if (!G || !G.tiles) return [];
+        var f = floorNow();
+        /* 서명: 바뀌면 재계산 (프레임마다 견적 계산 금지) */
+        var wallN = 0, doorN = 0;
+        for (var yy = 0; yy < G.rows; yy++) { var row = G.tiles[yy]; for (var xx = 0; xx < G.cols; xx++) { var tt = row[xx]; if (!tt) continue; if (tt.wall) wallN++; if (tt.door) doorN++; } }
+        var sig = [f, G.seq, G.zones.length, G.instances.length, wallN, doorN, stageNow(), Math.round(G.cash)].join('|');
+        if (!force && M63.slotCache && M63.slotCache.sig === sig) return M63.slotCache.slots;
+        var slots = [];
+        var bp = M63_BLUEPRINTS[f] || [];
+        var hasCorridor = false;
+        for (var z = 0; z < G.zones.length; z++) if (G.zones[z].type === 'corridor') hasCorridor = true;
+        for (var i = 0; i < bp.length; i++) {
+          var b = bp[i];
+          var rect = b.rect;
+          /* 기존 구역과 겹치면 이미 지은 것(또는 다른 배치) → 슬롯 숨김 */
+          var overlapped = null;
+          for (var z2 = 0; z2 < G.zones.length; z2++) { if (m63ZoneOverlapsRect(G.zones[z2], rect)) { overlapped = G.zones[z2]; break; } }
+          if (b.planned) {
+            if (overlapped) continue;
+            if (!m63RectFreeForSlot(rect)) continue;
+            slots.push({ id: b.id, floor: f, kind: b.kind, label: b.label, canvasLabel: b.canvasLabel || ('✨ ' + b.label), hint: b.hint || '', rect: rect, planned: true, state: 'planned', quote: null });
+            continue;
+          }
+          if (b.kind === 'corridor') {
+            if (hasCorridor || overlapped) continue;
+            var qc = m63CorridorQuote(rect);
+            if (!qc.ok) continue;
+            slots.push({ id: b.id, floor: f, kind: 'corridor', label: b.label, canvasLabel: '✨ ' + b.label, hint: b.hint || '', rect: rect, state: 'ready', quote: qc });
+            continue;
+          }
+          /* 방·시설 슬롯: 복도가 있어야 연결된다 (1F 는 중앙 복도 완성 후, 상층은 자동 랜딩 복도) */
+          if (!hasCorridor) continue;
+          if (overlapped) continue;
+          var q = m63QuoteKindAt(b.kind, rect);
+          if (!q || !q.ok) continue;
+          slots.push({ id: b.id, floor: f, kind: b.kind, label: b.label, canvasLabel: '✨ ' + b.label, hint: b.hint || '', rect: rect, state: 'ready', quote: q });
+        }
+        /* 청사진 슬롯이 하나도 없으면 기존 배치에서 파생 계산(폴백) */
+        if (!slots.length) {
+          try {
+            var qr = window.__HA_M40__ && __HA_M40__.quoteRoom ? __HA_M40__.quoteRoom() : null;
+            if (qr && qr.ok && qr.x1 !== undefined) {
+              var rr = { x1: qr.x1, y1: qr.y1, x2: qr.x2, y2: qr.y2 };
+              var qrk = m63QuoteKindAt('room', rr);
+              if (qrk.ok) slots.push({ id: 'derived_room', floor: f, kind: 'room', label: '추천 방 자리', canvasLabel: '✨ 추천 방 자리', hint: '복도 옆 추천 자리', rect: rr, state: 'ready', quote: qrk, derived: true });
+            }
+          } catch (eDr) {}
+        }
+        M63.slotCache = { sig: sig, slots: slots };
+        return slots;
+      } catch (e) { return []; }
+    }
+    function m63SlotsVisible() {
+      try {
+        if (!G || !G.tiles) return false;
+        var intro = document.getElementById('m34Intro'); if (intro && !intro.hidden) return false;
+        var op = document.getElementById('m49Opening'); if (op && !op.hidden) return false;
+        if (window.__HA_M50__ && __HA_M50__.cutActive && __HA_M50__.cutActive()) return false;
+        if (modalOpen()) return false;
+        if (window.__HA_M58__ && __HA_M58__.simPaused && __HA_M58__.simPaused()) return false;
+        return true;
+      } catch (e) { return false; }
+    }
+
+    /* ---------------- 4) 슬롯 렌더 (Canvas 2D 오버레이 훅) ---------------- */
+    function m63DrawOverlay(a) {
+      try {
+        if (!a || !a.ctx || !a.project) return;
+        if (window.__HA_M63_DRAW_STATE__) window.__HA_M63_DRAW_STATE__.count = 0;
+        if (!m63SlotsVisible()) return;
+        var slots = m63ActiveSlots();
+        if (!slots.length && !M63.preview) return;
+        var ctx = a.ctx, project = a.project, t = a.t || 0;
+        var pulse = 0.5 + 0.5 * Math.sin(t * 3.4);
+        var drawn = 0;
+        for (var i = 0; i < slots.length; i++) {
+          var s = slots[i]; var r = s.rect;
+          var pts = [project(r.x1, 0.07, r.y1), project(r.x2 + 1, 0.07, r.y1), project(r.x2 + 1, 0.07, r.y2 + 1), project(r.x1, 0.07, r.y2 + 1)];
+          if (!pts[0] || !pts[2]) continue;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y); for (var k = 1; k < 4; k++) ctx.lineTo(pts[k].x, pts[k].y); ctx.closePath();
+          ctx.fillStyle = 'rgba(255,214,102,' + (0.10 + 0.10 * pulse).toFixed(3) + ')';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(232,150,40,' + (0.62 + 0.34 * pulse).toFixed(3) + ')';
+          ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]); ctx.lineDashOffset = -t * 14;
+          ctx.stroke(); ctx.setLineDash([]);
+          /* 반짝이는 별 */
+          var cx = (pts[0].x + pts[1].x + pts[2].x + pts[3].x) / 4, cy = (pts[0].y + pts[1].y + pts[2].y + pts[3].y) / 4;
+          var tw = 0.55 + 0.45 * Math.sin(t * 5.2 + i * 1.3);
+          ctx.globalAlpha = 0.55 + 0.45 * tw;
+          ctx.fillStyle = '#ffd36b';
+          ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('✦', cx - 14, cy - 4); ctx.fillText('✧', cx + 16, cy + 2);
+          ctx.globalAlpha = 1;
+          /* 라벨 */
+          var label = s.canvasLabel || ('✨ ' + s.label);
+          if (s.quote && s.quote.grand && !s.planned) label += ' · ' + num63(s.quote.grand || s.quote.total) + '원';
+          var lw = ctx.measureText ? 0 : 0;
+          if (a.pill) a.pill(label, Math.round(cx), Math.round(pts[0].y - 6), { bg: s.planned ? 'rgba(255,247,232,0.92)' : 'rgba(255,251,236,0.96)', border: s.planned ? '#d9c39a' : '#efa43a', fg: s.planned ? '#7a6244' : '#6b4a20', size: 10 });
+          ctx.restore();
+          drawn++;
+        }
+        /* 1탭 미리보기 강조 */
+        if (M63.preview && M63.preview.rect) {
+          var pr = M63.preview.rect;
+          var pp = [project(pr.x1, 0.08, pr.y1), project(pr.x2 + 1, 0.08, pr.y1), project(pr.x2 + 1, 0.08, pr.y2 + 1), project(pr.x1, 0.08, pr.y2 + 1)];
+          var pcx = (pp[0].x + pp[1].x + pp[2].x + pp[3].x) / 4, pcy = (pp[0].y + pp[1].y + pp[2].y + pp[3].y) / 4;
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(pp[0].x, pp[0].y); for (var k2 = 1; k2 < 4; k2++) ctx.lineTo(pp[k2].x, pp[k2].y); ctx.closePath();
+          ctx.fillStyle = 'rgba(240,165,58,0.22)'; ctx.fill();
+          ctx.strokeStyle = '#e0891c'; ctx.lineWidth = 3; ctx.setLineDash([8, 4]); ctx.stroke(); ctx.setLineDash([]);
+          if (a.pill) a.pill('👀 미리보기 · ' + (M63.preview.label || ''), Math.round(pcx), Math.round(pp[0].y - 8), { bg: '#e0891c', fg: '#fff', size: 10.5 });
+          ctx.restore();
+        }
+        if (window.__HA_M63_DRAW_STATE__) { window.__HA_M63_DRAW_STATE__.count = drawn; window.__HA_M63_DRAW_STATE__.at = Date.now(); }
+      } catch (e) {}
+    }
+
+    /* 슬롯 탭 → 카드 모달 */
+    function m63SlotByTile(tx, ty) {
+      var slots = m63ActiveSlots();
+      for (var i = 0; i < slots.length; i++) {
+        var r = slots[i].rect;
+        if (tx >= r.x1 && tx <= r.x2 && ty >= r.y1 && ty <= r.y2) return slots[i];
+      }
+      return null;
+    }
+    function m63OnCanvasTap(sx, sy, tt) {
+      try {
+        if (!isSimple()) return false;
+        if (toolNow() !== 'pan') return false;
+        if (!tt) return false;
+        var s = m63SlotByTile(tt.x, tt.y);
+        if (!s) return false;
+        stat.slotTaps++;
+        if (s.planned) { toast63('🏗️ ' + (s.label || '이 자리') + '는 다음 업데이트에 열려요 — 지금은 방을 지어 보세요'); return true; }
+        m63OpenSlotCard(s.id);
+        return true;
+      } catch (e) { return false; }
+    }
+    function m63FindSlot(id) {
+      var slots = m63ActiveSlots();
+      for (var i = 0; i < slots.length; i++) if (slots[i].id === id) return slots[i];
+      return null;
+    }
+    var M63_SLOT_KINDS = [
+      { kind: 'room', emoji: '🛏️', name: '방', desc: '테마 1탭 — 바닥·벽·문·가구 일괄 완성' },
+      { kind: 'restaurant', emoji: '🍽️', name: '식당', desc: '레스토랑 세트 + 조리사·콩이' },
+      { kind: 'bar', emoji: '🍸', name: '바', desc: '바 카운터·스툴·네온 + 서버' },
+      { kind: 'corridor', emoji: '🚪', name: '복도', desc: '이동 속도 +20% · 방과 자동 문 연결' }
+    ];
+    function m63OpenSlotCard(slotId) {
+      try {
+        var s = m63FindSlot(slotId);
+        if (!s) { toast63('이 자리는 이미 채워졌어요'); return false; }
+        if (s.planned) { toast63('🏗️ ' + (s.label || '이 자리') + '는 다음 업데이트에 열려요'); return false; }
+        var html = '<div class="m63-slot-modal">' +
+          '<p class="m63-fc-lead">✨ <b>' + esc63(s.label) + '</b> 자리 — 무엇을 지을까요?<br>1탭 미리보기 → 2탭 확정 · 취소하면 아무것도 달라지지 않아요.</p>' +
+          '<div class="m63-cards">';
+        for (var i = 0; i < M63_SLOT_KINDS.length; i++) {
+          var kd = M63_SLOT_KINDS[i];
+          var q = m63QuoteKindAt(kd.kind, s.rect);
+          /* 이미 이 층에 같은 시설(식당/바)이 있으면 2번째는 흐리게 안내 */
+          var dupFac = (kd.kind === 'restaurant' || kd.kind === 'bar') && (function () { for (var z = 0; z < G.zones.length; z++) if (G.zones[z].type === kd.kind && G.zones[z].status === 'valid') return true; return false; })();
+          var off = !q || !q.ok;
+          var after = (q && q.ok) ? Math.round((G.cash - q.grand) * 100) / 100 : 0;
+          var line, go;
+          if (off) { line = (q && q.reason) || '이 자리에는 안 맞아요'; go = '–'; }
+          else {
+            line = q.grandTxt + ' · 보유 ' + num63(G.cash) + '원 → ' + num63(after) + '원' + (after < 0 ? (' · 부족 ' + num63(-after) + '원') : '');
+            go = after < 0 ? '코인 부족' : '미리보기 ›';
+          }
+          html += '<button type="button" class="m63-card' + (off ? ' m63-off' : '') + (kd.kind === s.kind && !off ? ' m63-primary' : '') + '" data-m63slotkind="' + kd.kind + '"' + (off ? ' disabled aria-disabled="true"' : '') + '>' +
+            '<span class="m63-c-ico">' + kd.emoji + '</span>' +
+            '<span class="m63-c-main"><b>' + kd.name + '</b><small>' + esc63(line) + (dupFac ? ' · 이미 1개 운영 중' : '') + '</small></span>' +
+            '<span class="m63-c-go">' + go + '</span></button>';
+        }
+        html += '</div><div class="m63-acts"><button type="button" class="m63-no" data-m63slotclose="1">취소</button></div></div>';
+        openModal('✨ ' + esc63(s.label) + ' 자리 — 무엇을 지을까요?', html, function (body) {
+          try {
+            var cs = body.querySelectorAll('[data-m63slotkind]');
+            for (var ci = 0; ci < cs.length; ci++) {
+              cs[ci].addEventListener('click', function (ev) {
+                try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+                if (this.disabled) return;
+                var kd = this.getAttribute('data-m63slotkind');
+                try { closeModal(); } catch (e1) {}
+                m63PreviewSlot(slotId, kd);
+              });
+            }
+            var cl = body.querySelector('[data-m63slotclose]');
+            if (cl) cl.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {} try { closeModal(); } catch (e1) {} });
+          } catch (eB) {}
+        });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    /* 1탭 미리보기 → #m63SlotBar (2탭 확정) */
+    function m63EnsureSlotBar() {
+      var vp = document.getElementById('viewport'); if (!vp) return null;
+      var bar = document.getElementById('m63SlotBar');
+      if (bar) return bar;
+      bar = document.createElement('div'); bar.id = 'm63SlotBar'; bar.hidden = true; bar.setAttribute('role', 'dialog');
+      vp.appendChild(bar);
+      return bar;
+    }
+    function m63PreviewSlot(slotId, kind) {
+      try {
+        var s = m63FindSlot(slotId);
+        if (!s) return null;
+        var q = m63QuoteKindAt(kind, s.rect);
+        if (!q || !q.ok) { toast63('❌ ' + ((q && q.reason) || '이 자리에는 지을 수 없어요')); return null; }
+        if (G.cash < q.grand) { toast63('💰 코인이 부족해요 — ' + (q.grandTxt || '') + ' (지금 ' + num63(G.cash) + '원)'); return null; }
+        var kd = null; for (var i = 0; i < M63_SLOT_KINDS.length; i++) if (M63_SLOT_KINDS[i].kind === kind) kd = M63_SLOT_KINDS[i];
+        M63.preview = { slotId: slotId, kind: kind, rect: s.rect, quote: q, label: (kd ? kd.emoji + ' ' + kd.name : kind) };
+        stat.previews++;
+        var bar = m63EnsureSlotBar();
+        var after = Math.round((G.cash - q.grand) * 100) / 100;
+        var nm = kd ? (kd.emoji + ' ' + kd.name) : kind;
+        if (bar) {
+          bar.innerHTML = '<span class="m63-sb-txt">👀 ' + esc63(nm) + ' · ' + esc63(q.grandTxt) + ' · 잔액 ' + num63(after) + '원</span>' +
+            '<button type="button" class="m63-sb-ok" data-m63confirm="1">✅ 여기에 짓기 (' + num63(q.grand) + '원)</button>' +
+            '<button type="button" class="m63-sb-no" data-m63cancel="1">취소</button>';
+          bar.hidden = false;
+        }
+        try { if (window.__HA_VIEW3D__ && __HA_VIEW3D__.focusTile) __HA_VIEW3D__.focusTile((s.rect.x1 + s.rect.x2 + 1) / 2, (s.rect.y1 + s.rect.y2 + 1) / 2, Math.max(s.rect.x2 - s.rect.x1, s.rect.y2 - s.rect.y1) / 2 + 1.2); } catch (eF) {}
+        try { updateHud(); } catch (eH) {}
+        return M63.preview;
+      } catch (e) { return null; }
+    }
+    function m63CancelPreview(silent) {
+      M63.preview = null;
+      var bar = document.getElementById('m63SlotBar'); if (bar) bar.hidden = true;
+      if (!silent) toast63('↩ 취소했어요 — 아무것도 바뀌지 않았어요');
+      return true;
+    }
+    function m63BuildKindAt(kind, rect, opts) {
+      opts = opts || {};
+      if (kind === 'corridor') {
+        var r = m63BuildCorridorAt(rect);
+        if (!r || !r.zone) return null;
+        stat.slotBuilds++;
+        return { kind: 'corridor', zone: r.zone, cost: r.cost, doors: r.doors };
+      }
+      if (kind === 'room') {
+        var key = opts.pkg || 'natural';
+        var rr = (window.__HA_M62__ && __HA_M62__.buildPackageAt) ? __HA_M62__.buildPackageAt(key, rect) : null;
+        if (!rr || !rr.zone) return null;
+        stat.slotBuilds++;
+        return { kind: 'room', zone: rr.zone, cost: 0 };
+      }
+      /* 시설 프리셋 */
+      var q = m63QuoteKindAt(kind, rect);
+      if (!q || !q.ok) { toast63('❌ ' + ((q && q.reason) || '이 자리에는 지을 수 없어요')); return null; }
+      if (G.cash < q.grand) { toast63('💰 코인이 부족해요 — ' + (q.grandTxt || '') + ' (지금 ' + num63(G.cash) + '원)'); return null; }
+      var p = q.preset || (M43_PRESET_BY_KEY && M43_PRESET_BY_KEY[kind]);
+      if (!p) return null;
+      var res = null;
+      try { res = m43ApplyPreset(p, rect); } catch (eP) { res = null; }
+      if (!res || !res.zone) return null;
+      var hired = [];
+      try {
+        for (var i = 0; i < (q.staff || []).length; i++) {
+          var need = q.staff[i];
+          if (staffN(need.role) < 1 && G.cash >= need.cost) {
+            var hs = hireStaff(need.role); if (hs) hired.push(need.role);
+          }
+        }
+      } catch (eH) {}
+      stat.slotBuilds++; stat.facBuilds++;
+      return { kind: kind, zone: res.zone, cost: res.quote ? res.quote.total : q.total, staffCost: q.staffTotal, hired: hired };
+    }
+    function m63ConfirmPreview() {
+      try {
+        var pv = M63.preview;
+        if (!pv) return null;
+        var s = m63FindSlot(pv.slotId);
+        var rect = s ? s.rect : pv.rect;
+        var q = m63QuoteKindAt(pv.kind, rect);
+        if (!q || !q.ok) { toast63('❌ ' + ((q && q.reason) || '이 자리에는 지을 수 없어요')); return null; }
+        if (G.cash < q.grand) { toast63('💰 코인이 부족해요 — ' + (q.grandTxt || '') + ' (지금 ' + num63(G.cash) + '원)'); m63CancelPreview(true); return null; }
+        var r = m63BuildKindAt(pv.kind, rect);
+        M63.preview = null;
+        var bar = document.getElementById('m63SlotBar'); if (bar) bar.hidden = true;
+        if (!r || !r.zone) { return null; }
+        var kd = null; for (var i = 0; i < M63_SLOT_KINDS.length; i++) if (M63_SLOT_KINDS[i].kind === pv.kind) kd = M63_SLOT_KINDS[i];
+        var nm = kd ? (kd.emoji + ' ' + kd.name) : pv.kind;
+        toast63('✅ ' + nm + ' 완성! ' + num63(q.grand) + '원' + (r.hired && r.hired.length ? ' · ' + r.hired.map(function (x) { return x === 'chef' ? '요리사' : '콩이'; }).join('·') + ' 합류' : ''));
+        m63AfterSuccess(pv.kind, r.zone);
+        return r;
+      } catch (e) { return null; }
+    }
+
+    /* 성공 직후 자동 접힘 — 검사창·하단 보조 바(철거/취소)·직접 꾸미기 바 정리 */
+    function m63AfterSuccess(kind, zone) {
+      try {
+        M63.preview = null;
+        var sb = document.getElementById('m63SlotBar'); if (sb) sb.hidden = true;
+        try { closeModal(); } catch (e0) {}
+        try { selected = null; inspectorOpen = false; } catch (e1) {}
+        try { var ip = document.getElementById('inspectPanel'); if (ip && ip.classList) ip.classList.remove('show'); } catch (e2) {}
+        try { var cb = document.getElementById('m34CtxBar'); if (cb) cb.hidden = true; } catch (e3) {}
+        try { var b43 = document.getElementById('m43Bar'); if (b43) b43.hidden = true; } catch (e4) {}
+        try { var c43 = document.getElementById('m43Cancel'); if (c43) c43.hidden = true; } catch (e4b) {}
+        try { var m52sb = document.getElementById('m52SetBar'); if (m52sb) m52sb.hidden = true; } catch (e5) {}
+        try { if (window.__HA_M52__ && __HA_M52__.setMode) __HA_M52__.setMode('root'); } catch (e6) {}
+        try { if (window.__HA_M61__ && __HA_M61__.refreshAll) __HA_M61__.refreshAll(); } catch (e7) {}
+        try { save63(); } catch (e8) {}
+        try { updateHud(); } catch (e9) {}
+        stat.tidy++;
+        try { if (window.__HA_M62__ && __HA_M62__.scheduleTidy) __HA_M62__.scheduleTidy(); } catch (e10) {}
+        setTimeout(function () { try { m63TidyBars(); } catch (e) {} }, 3300);
+      } catch (e) {}
+    }
+    function m63TidyBars() {
+      try { var cb = document.getElementById('m34CtxBar'); if (cb) cb.hidden = true; } catch (e1) {}
+      try { var b43 = document.getElementById('m43Bar'); if (b43) b43.hidden = true; } catch (e2) {}
+      try { var c43 = document.getElementById('m43Cancel'); if (c43) c43.hidden = true; } catch (e3) {}
+      try { var ip = document.getElementById('inspectPanel'); if (ip && ip.classList) ip.classList.remove('show'); } catch (e4) {}
+      try { var sb = document.getElementById('m63SlotBar'); if (sb && !M63.preview) sb.hidden = true; } catch (e5) {}
+      try { selected = null; inspectorOpen = false; } catch (e6) {}
+    }
+
+    /* ---------------- 5) 시설 [시설] — 3탭 이하 완성 (추천 자리 + 총액 확인) ---------------- */
+    function m63FindBestSlotFor(kind) {
+      try {
+        var slots = m63ActiveSlots();
+        for (var i = 0; i < slots.length; i++) if (slots[i].kind === kind && slots[i].state === 'ready' && !slots[i].planned) return slots[i];
+      } catch (e) {}
+      /* 현재 층 청사진 슬롯에 없으면 그 층 청사진의 같은 종류 → 미사용이면 사용? 아니면 bestAny 폴백 */
+      try {
+        var bp = M63_BLUEPRINTS[floorNow()] || [];
+        for (var b = 0; b < bp.length; b++) {
+          if (bp[b].kind !== kind || bp[b].planned) continue;
+          var q = m63QuoteKindAt(kind, bp[b].rect);
+          if (q && q.ok) return { id: bp[b].id, floor: floorNow(), kind: kind, label: bp[b].label, rect: bp[b].rect, quote: q };
+        }
+      } catch (e1) {}
+      try {
+        var ba = (window.__HA_M46__ && kind !== 'room' && kind !== 'corridor') ? __HA_M46__.bestAny(kind) : null;
+        if (ba && ba.rect) {
+          var q2 = m63QuoteKindAt(kind, ba.rect);
+          if (q2 && q2.ok) return { id: 'auto_' + kind, floor: floorNow(), kind: kind, label: (ZONE_TYPES[kind] ? ZONE_TYPES[kind].name : kind), rect: ba.rect, quote: q2 };
+        }
+      } catch (e2) {}
+      return null;
+    }
+    /* [시설] 카드 모달은 m62의 '새 시설 — 단계별 해금' (data-m40zone 버튼) 유지. 여기서는 확정 모달을 연다. */
+    function m63OpenFacilityConfirm(type) {
+      try {
+        stat.facOpens++;
+        if (!ZONE_TYPES[type]) return false;
+        var stage = stageNow();
+        var zt = ZONE_TYPES[type];
+        if (zt.unlockStage > stage) { toast63('🔒 ' + zt.name + '은 ' + zt.unlockStage + '단계에 해금돼요'); return false; }
+        var slot = m63FindBestSlotFor(type);
+        var rect = slot ? slot.rect : null;
+        if (!rect) { toast63('🏗️ ' + zt.name + '을 지을 자리가 없어요 — 복도·빈 자리를 먼저 만들어 주세요'); return false; }
+        var q = m63QuoteKindAt(type, rect);
+        if (!q || !q.ok) { toast63('❌ ' + ((q && q.reason) || '이 자리에는 지을 수 없어요')); return false; }
+        var after = Math.round((G.cash - q.grand) * 100) / 100;
+        var f = floorNow() + 1;
+        var staffLine = '';
+        if (q.staff && q.staff.length) {
+          var sp = []; for (var i = 0; i < q.staff.length; i++) sp.push(q.staff[i].name + ' ' + num63(q.staff[i].cost) + '원');
+          staffLine = sp.join(' + ') + ' = ' + num63(q.staffTotal) + '원';
+        }
+        var shortage = Math.max(0, q.grand - G.cash);
+        var html = '<div class="m63-fc">' +
+          '<p class="m63-fc-lead">추천 빈 자리에 자동으로 짓고, 필요한 인력까지 함께 확인해요.</p>' +
+          '<div class="m63-row"><span>대상</span><b>' + esc63(zt.emoji + ' ' + zt.name) + ' · ' + f + 'F (' + rect.x1 + ',' + rect.y1 + ') 추천 자리</b></div>' +
+          '<div class="m63-row"><span>설치비</span><b>' + num63(q.total) + '원</b></div>' +
+          '<div class="m63-row"><span>인력</span><b>' + (staffLine || '추가 인력 없음') + '</b></div>' +
+          '<div class="m63-row"><span>총액</span><b>' + esc63(q.grandTxt) + '</b></div>' +
+          '<div class="m63-row"><span>보유 → 후 잔액</span><b class="' + (shortage > 0 ? 'm63-short' : '') + '">' + num63(G.cash) + '원 → ' + num63(after) + '원' + (shortage > 0 ? (' · 부족 ' + num63(shortage) + '원') : '') + '</b></div>' +
+          (type === 'restaurant' ? '<p class="m63-fc-lead" style="margin-top:6px">🍽️ 레스토랑: <b>설치 4,500원 + 인력 360원(요리사 190 + 콩이 170) = 최소 4,860원</b> 기준이에요.</p>' : '') +
+          '<div class="m63-acts"><button type="button" class="m63-ok" data-m63facok="1"' + (shortage > 0 ? ' disabled' : '') + '>' + zt.emoji + ' 짓기 (' + num63(q.grand) + '원)</button>' +
+          '<button type="button" class="m63-no" data-m63faccancel="1">취소</button></div></div>';
+        openModal(zt.emoji + ' ' + zt.name + ' — 설치 확인', html, function (body) {
+          try {
+            var ok = body.querySelector('[data-m63facok]');
+            if (ok) ok.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              try { closeModal(); } catch (e1) {}
+              var r = m63BuildKindAt(type, rect);
+              if (r && r.zone) { toast63('✅ ' + zt.name + ' 완성!'); m63AfterSuccess(type, r.zone); }
+            });
+            var no = body.querySelector('[data-m63faccancel]');
+            if (no) no.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {} try { closeModal(); } catch (e1) {} });
+          } catch (eB) {}
+        });
+        stat.facOpens++;
+        return true;
+      } catch (e) { return false; }
+    }
+    /* 하단 3버튼 [시설] → m62 '새 시설' 모달 (data-m63facold) → 여기서 확정 모달 */
+    function m63OpenFacilityChooser() {
+      try {
+        if (typeof m40OpenFacilities === 'function') { m40OpenFacilities(); return true; }
+      } catch (e) {}
+      return false;
+    }
+
+    /* ---------------- 6) GPT #515 P1 — 고장 알림 → 수리 단일 모달 + 철거 숨김 ---------------- */
+    function m63BrokenList(zoneId) {
+      var out = [];
+      try {
+        for (var i = 0; i < G.instances.length; i++) {
+          var it = G.instances[i]; if (!it || it.state !== 'broken') continue;
+          if (zoneId) { var z = zoneById(zoneId); if (z && (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2)) continue; }
+          out.push(it);
+        }
+      } catch (e) {}
+      return out;
+    }
+    function m63RepairInfo(zoneId) {
+      var broken = m63BrokenList(zoneId);
+      var repairN = staffN('repair');
+      var cost = hireC('repair') || 180;
+      var pay = repairN < 1 ? cost : 0;
+      var first = broken[0] || null;
+      var zid = zoneId || (first ? ((zoneAt(first.x, first.y) || {}).id || null) : null);
+      return { broken: broken.length, zoneId: zid, repairN: repairN, hireCost: cost, pay: pay, canAfford: G.cash >= pay, instUid: first ? first.uid : null };
+    }
+    function m63OpenRepairModal(zoneId) {
+      try {
+        var inf = m63RepairInfo(zoneId);
+        if (!inf.broken) { toast63('🔧 고장 난 가구가 없어요'); return false; }
+        stat.repairModals++;
+        var z = inf.zoneId ? zoneById(inf.zoneId) : null;
+        var after = Math.round((G.cash - inf.pay) * 100) / 100;
+        var html = '<div class="m63-rep">' +
+          '<p class="m63-fc-lead">🔧 고장 난 가구 <b>' + inf.broken + '개</b>' + (z ? (' · ' + esc63(z.name)) : '') + ' — 수리 방법을 골라 주세요.</p>' +
+          '<div class="m63-row"><span>대상</span><b>' + (z ? ('🛏️ ' + esc63(z.name)) : '🔧 고장 가구 ' + inf.broken + '개') + '</b></div>' +
+          '<div class="m63-row"><span>수리공 고용</span><b>' + (inf.repairN < 1 ? (num63(inf.hireCost) + '원 · 보유 ' + num63(G.cash) + '원 → ' + num63(after) + '원' + (inf.canAfford ? '' : ' · 부족 ' + num63(-after) + '원')) : '이미 근무 중 (' + inf.repairN + '명)') + '</b></div>' +
+          '<div class="m63-row"><span>원터치 수리</span><b class="m63-ok-txt">' + (inf.repairN < 1 ? ('수리공 고용 시 ' + num63(inf.hireCost) + '원') : '무료 — 바로 고쳐요') + '</b></div>' +
+          '<div class="m63-acts">' +
+          (inf.repairN < 1 ? ('<button type="button" class="m63-ok" data-m63rep="hire"' + (inf.canAfford ? '' : ' disabled') + '>🔧 수리공 고용 (' + num63(inf.hireCost) + '원)</button>') : '') +
+          '<button type="button" class="m63-ok" data-m63rep="instant"' + (inf.canAfford ? '' : ' disabled') + '>⚡ 원터치 수리' + (inf.pay ? (' (' + num63(inf.pay) + '원)') : ' (무료)') + '</button>' +
+          '<button type="button" class="m63-no" data-m63repcancel="1">취소</button></div></div>';
+        openModal('🔧 고장 수리 — 방법을 골라 주세요', html, function (body) {
+          try {
+            var hb = body.querySelector('[data-m63rep="hire"]');
+            if (hb) hb.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              var r = null; try { r = (window.__HA_M601__ && __HA_M601__.callRepair) ? __HA_M601__.callRepair(inf.zoneId || '') : null; } catch (e1) { r = null; }
+              if (!r || r.ok === false) { if (r && r.reason === 'cash') { /* toast shown */ } }
+              stat.repairDone++;
+              try { closeModal(); } catch (e2) {}
+              m63AfterSuccess('repair', null);
+            });
+            var ib = body.querySelector('[data-m63rep="instant"]');
+            if (ib) ib.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              var r = m63InstantRepair(inf.zoneId);
+              if (r && r.ok) { try { closeModal(); } catch (e1) {} m63AfterSuccess('repair', null); }
+            });
+            var cb = body.querySelector('[data-m63repcancel]');
+            if (cb) cb.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {} try { closeModal(); } catch (e1) {} });
+          } catch (eB) {}
+        });
+        return true;
+      } catch (e) { return false; }
+    }
+    function m63InstantRepair(zoneId) {
+      try {
+        var inf = m63RepairInfo(zoneId);
+        if (!inf.broken) return { ok: false, reason: 'none' };
+        if (inf.repairN < 1 && G.cash < inf.hireCost) { toast63('💰 코인이 부족해요 — 수리공 고용 ' + num63(inf.hireCost) + '원'); return { ok: false, reason: 'cash' }; }
+        if (inf.repairN < 1) { var hired = hireStaff('repair'); if (!hired) return { ok: false, reason: 'hire' }; }
+        var list = m63BrokenList(zoneId);
+        for (var i = 0; i < list.length; i++) { list[i].state = 'ready'; list[i].broken = false; }
+        try { refreshZones(); } catch (eR) {}
+        try { updateInspector(); } catch (eI) {}
+        try { updateHud(); } catch (eH) {}
+        save63();
+        stat.repairDone++;
+        toast63('⚡ 원터치 수리 완료 — ' + list.length + '개 고장 가구를 바로 고쳤어요');
+        return { ok: true, repaired: list.length, hired: inf.repairN < 1, cost: inf.pay };
+      } catch (e) { return { ok: false }; }
+    }
+
+    /* ---------------- 7) 점검 패널 정확 진단 + 원클릭 복구 (뮤즈 #512) ---------------- */
+    function m63ZoneReachable(z, reach) {
+      try {
+        if (!z) return false;
+        for (var y = z.y1; y <= z.y2; y++) for (var x = z.x1; x <= z.x2; x++) {
+          if (!inBounds(x, y)) continue;
+          if (canWalk(x, y, null) && reach && reach[y * G.cols + x]) return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+    function m63Diagnose() {
+      var out = [];
+      try {
+        if (!G) return out;
+        var reach = null; try { reach = computeReach(null); } catch (e0) { reach = null; }
+        var zs = G.zones || [];
+        /* 1) 미완성 구역 */
+        var inv = [];
+        for (var i = 0; i < zs.length; i++) if (zs[i].status !== 'valid') inv.push(zs[i]);
+        for (var ii = 0; ii < Math.min(3, inv.length); ii++) {
+          var z = inv[ii];
+          var why = (z.reasonCodes || []).map(function (r) { return (typeof REASON_LABEL !== 'undefined' && REASON_LABEL[r]) || r; }).join(' · ');
+          var act = 'focus', btn = '보러 가기';
+          if ((z.reasonCodes || []).indexOf('missing_furniture') !== -1) { var st0 = null; try { st0 = window.__HA_M602__ && __HA_M602__.roomStatus ? __HA_M602__.roomStatus(z) : null; } catch (eS) {} if (st0 && st0.brokenBed) { act = 'repair'; btn = '🔧 수리'; } }
+          else if ((z.reasonCodes || []).indexOf('no_door') !== -1 || (z.reasonCodes || []).indexOf('blocked_door') !== -1 || (z.reasonCodes || []).indexOf('disconnected') !== -1) { act = 'autodoor'; btn = '🚪 문 자동'; }
+          out.push({ code: 'zone', text: '⚠ 「' + z.name + '」 미완성' + (why ? (' — ' + why) : ''), btn: btn, act: act, zoneId: z.id });
+        }
+        if (inv.length > 3) out.push({ code: 'zone_more', text: '⚠ 미완성 구역 외 ' + (inv.length - 3) + '개', btn: '', act: '' });
+        /* 2) 고장 */
+        var broken = 0;
+        for (var b = 0; b < G.instances.length; b++) if (G.instances[b] && G.instances[b].state === 'broken') broken++;
+        if (broken > 0) {
+          var repN = staffN('repair');
+          out.push({ code: 'broken', text: '🔧 고장 ' + broken + '개' + (repN < 1 ? (' · 수리공 없음 (' + num63(hireC('repair') || 180) + '원)') : ' · 수리공 ' + repN + '명'), btn: repN < 1 ? '🔧 수리공 고용' : '🔧 수리', act: 'repair' });
+        }
+        /* 3) 청소 대기 */
+        var dirty = 0, dirtyUid = null;
+        for (var d = 0; d < G.instances.length; d++) if (G.instances[d] && G.instances[d].state === 'dirty') { dirty++; if (!dirtyUid) dirtyUid = G.instances[d].uid; }
+        if (dirty > 0) out.push({ code: 'dirty', text: '🧹 청소 대기 ' + dirty + '개' + (staffN('cleaner') < 1 ? ' · 청소 직원 없음' : ''), btn: staffN('cleaner') < 1 ? '🧹 청소 직원 고용' : '🧹 청소 부르기', act: staffN('cleaner') < 1 ? 'hire:cleaner' : 'clean', instUid: dirtyUid });
+        /* 4) 막힌 작업 */
+        var blocked = 0;
+        for (var j = 0; j < G.jobs.length; j++) if (G.jobs[j] && G.jobs[j].state === 'blocked') blocked++;
+        if (blocked > 0) out.push({ code: 'blocked', text: '🚫 막힌 작업 ' + blocked + '개 — 길·문 막힘', btn: '🚪 길 점검', act: 'autodoor' });
+        /* 5) 직원 부재 */
+        var rooms = 0, rest = 0, bar = 0, buildPending = 0;
+        for (var z2 = 0; z2 < zs.length; z2++) { if (zs[z2].type === 'room') rooms++; if (zs[z2].type === 'restaurant' && zs[z2].status === 'valid') rest++; if (zs[z2].type === 'bar' && zs[z2].status === 'valid') bar++; }
+        for (var j2 = 0; j2 < G.jobs.length; j2++) if (G.jobs[j2] && G.jobs[j2].kind === 'build') buildPending++;
+        if (rooms > 0 && staffN('reception') < 1) out.push({ code: 'staff', text: '🛎️ 프런트 직원 없음 — 체크인 정지', btn: '🛎️ 고용 (' + num63(hireC('reception')) + '원)', act: 'hire:reception' });
+        if (rooms > 0 && staffN('cleaner') < 1 && (dirty > 0 || true)) out.push({ code: 'staff', text: '🧹 청소 직원 없음 — 객실 청결 저하', btn: '🧹 고용 (' + num63(hireC('cleaner')) + '원)', act: 'hire:cleaner' });
+        if (buildPending > 0 && staffN('builder') < 1) out.push({ code: 'staff', text: '👷 건설 인부 없음 — 공사 대기 ' + buildPending + '개', btn: '👷 고용 (' + num63(hireC('builder')) + '원)', act: 'hire:builder' });
+        if (rest > 0 && staffN('chef') < 1) out.push({ code: 'staff', text: '🧑‍🍳 요리사 없음 — 식당 조리 정지', btn: '🧑‍🍳 고용 (' + num63(hireC('chef')) + '원)', act: 'hire:chef' });
+        if ((rest > 0 || bar > 0) && staffN('server') < 1) out.push({ code: 'staff', text: '🐰 콩이(서빙) 없음 — 주문 서빙 정지', btn: '🐰 고용 (' + num63(hireC('server')) + '원)', act: 'hire:server' });
+        /* 6) 동선 단절 */
+        if (reach) {
+          for (var z3 = 0; z3 < zs.length; z3++) {
+            var zz = zs[z3]; if (!zz || zz.status !== 'valid') continue;
+            if (zz.type === 'room' && !m63ZoneReachable(zz, reach)) out.push({ code: 'path', text: '🚧 「' + zz.name + '」 길이 끊겼어요', btn: '🚪 문 자동', act: 'autodoor', zoneId: zz.id });
+          }
+        }
+        /* 6-b) 유효 객실인데 침대 앞(접근칸)이 막혀 체크인 불가 — 정확한 원인 + 원클릭 */
+        var noAcc = [];
+        for (var z5 = 0; z5 < zs.length; z5++) {
+          var zr = zs[z5]; if (!zr || zr.type !== 'room' || zr.status !== 'valid') continue;
+          var anyBedAcc = false, anyBed2 = false;
+          for (var bi2 = 0; bi2 < G.instances.length; bi2++) {
+            var bed = G.instances[bi2]; if (!bed) continue;
+            if (bed.x < zr.x1 || bed.x > zr.x2 || bed.y < zr.y1 || bed.y > zr.y2) continue;
+            var bd = ITEM_BY_ID[bed.itemId]; if (!bd || bd.zoneTags.indexOf('bed') === -1) continue;
+            anyBed2 = true;
+            var accL = []; try { accL = instAccess(bed) || []; } catch (eA2) {}
+            for (var ai2 = 0; ai2 < accL.length; ai2++) {
+              var ac = accL[ai2];
+              if (canWalk(ac[0], ac[1], { isGuest: true, zoneId: zr.id }) && (!reach || reach[ac[1] * G.cols + ac[0]])) { anyBedAcc = true; break; }
+            }
+            if (anyBedAcc) break;
+          }
+          if (anyBed2 && !anyBedAcc) noAcc.push(zr);
+        }
+        for (var na = 0; na < Math.min(2, noAcc.length); na++) {
+          out.push({ code: 'room_access', text: '🚧 「' + noAcc[na].name + '」 침대 앞이 막혀 체크인 불가', btn: '🔧 점검', act: 'focus', zoneId: noAcc[na].id });
+        }
+        /* 6-c) 방금 손님이 문 막힘으로 체크인 실패 — 최근(90게임초)만 표시 */
+        if (M63.lastBlock && (G.gameTime || 0) - M63.lastBlock.at < 90) {
+          out.push({ code: 'block_event', text: '🚧 손님이 「문이 막혔어요」로 체크인 실패 (' + M63.lastBlock.floor + 'F ' + M63.lastBlock.x + ',' + M63.lastBlock.y + ' 부근)', btn: '🚪 문 자동', act: 'autodoor' });
+        }
+        /* 7) 체크인 정지 — 유효 객실은 있는데 지금 들어갈 수 있는 침대 0 */
+        if (rooms > 0) {
+          var freeN = 0; try { freeN = (typeof freeRooms === 'function') ? freeRooms().length : 0; } catch (eF2) {}
+          var brokenRoom = false;
+          if (freeN === 0 && broken === 0 && dirty === 0) {
+            for (var z4 = 0; z4 < zs.length; z4++) if (zs[z4].type === 'room' && zs[z4].status === 'valid' && zs[z4].clean < 70) { brokenRoom = true; }
+            out.push({ code: 'checkin_stall', text: '⛔ 체크인 정지 — 들어갈 수 있는 객실 0' + (brokenRoom ? ' (청결 70 미만)' : ' (모든 침대 사용 중)'), btn: brokenRoom ? '🧹 청소 부르기' : '🔧 점검', act: brokenRoom ? 'clean' : 'autodoor' });
+          }
+        }
+        /* 8) 바 영업 0/1 — 전 층 바 기준(위층 바 포함) */
+        var baAll = m63BarAudit();
+        if (baAll.validBar > 0 && baAll.served === 0 && staffN('server') < baAll.restaurants + baAll.validBar) {
+          out.push({ code: 'bar', text: '🍸 바 매출 0 — 서버 ' + staffN('server') + '명' + (baAll.restaurants > 0 ? ' (식당·바 겸용 부족)' : ''), btn: '🐰 콩이 추가 고용 (' + num63(hireC('server')) + '원)', act: 'hire:server' });
+        } else if (baAll.validBar > 0 && baAll.served === 0 && staffN('server') >= baAll.restaurants + baAll.validBar) {
+          out.push({ code: 'bar', text: '🍸 바 매출 0 — 빈 좌석 ' + baAll.seatFree + '/' + baAll.seats + ' · 손님 이용 대기', btn: '🔧 점검', act: 'focus' });
+        }
+        /* 9) 마이너스 잔액 */
+        if (G.cash < 0) out.push({ code: 'cash', text: '💸 잔액 ' + num63(G.cash) + '원 — 운영비 과다', btn: '🆘 긴급 구제', act: 'rescue' });
+      } catch (e) {}
+      return out;
+    }
+    function m63Recover(act, data) {
+      try {
+        data = data || {};
+        stat.recoveries++;
+        if (act === 'repair') { m63OpenRepairModal(data.zoneId || null); return true; }
+        if (act === 'clean') {
+          var n = 0;
+          for (var i = 0; i < G.instances.length; i++) {
+            var it = G.instances[i]; if (!it || it.state !== 'dirty') continue;
+            try { enqueueJob('clean', it.uid, (zoneAt(it.x, it.y) || {}).id || null); n++; } catch (eC) {}
+            if (n >= 6) break;
+          }
+          toast63('🧹 청소 작업 ' + n + '개를 불렀어요');
+          save63(); try { updateHud(); } catch (eH) {}
+          return true;
+        }
+        if (act === 'autodoor') {
+          var fixed = 0;
+          /* 복도가 있으면 문 자동 연결 */
+          for (var c = 0; c < G.zones.length; c++) {
+            if (G.zones[c].type !== 'corridor') continue;
+            try {
+              var dq = (window.__HA_M39__ && __HA_M39__.doorQuote) ? __HA_M39__.doorQuote(G.zones[c].id) : null;
+              if (dq && dq.spots && dq.spots.length && G.cash >= dq.cost) { var r = __HA_M39__.autoDoors(G.zones[c].id); if (r && r.ok) fixed += r.added; }
+            } catch (eD) {}
+          }
+          try { bumpTopology(); } catch (eB) {}
+          try { retryBlockedJobs(); } catch (eRB) {}
+          try { refreshZones(); } catch (eR) {}
+          save63(); try { updateHud(); } catch (eH2) {}
+          toast63(fixed ? ('🚪 자동 문 ' + fixed + '개 연결 — 막힌 길을 열었어요') : '🚪 문·길을 다시 점검했어요');
+          return true;
+        }
+        if (act === 'focus') {
+          var z = data.zoneId ? zoneById(data.zoneId) : null;
+          if (z) { try { selected = { kind: 'zone', id: z.id }; inspectorOpen = true; inspectPanel.classList.add('show'); updateInspector(); } catch (eF) {} try { if (view3d && view3d.focusTile) view3d.focusTile((z.x1 + z.x2 + 1) / 2, (z.y1 + z.y2 + 1) / 2, Math.max(z.x2 - z.x1 + 1, z.y2 - z.y1 + 1) / 2 + 1); } catch (eF2) {} }
+          return true;
+        }
+        if (act === 'rescue') { m63ApplyRescue(); return true; }
+        if (act && act.indexOf('hire:') === 0) {
+          var role = act.slice(5);
+          var hc = hireC(role);
+          if (G.cash < hc) { toast63('💰 코인이 부족해요 — ' + role + ' ' + num63(hc) + '원'); return false; }
+          var s = null; try { s = hireStaff(role); } catch (eH3) { s = null; }
+          if (s) { toast63('👷 ' + (s.name || role) + ' 고용 완료! (' + num63(hc) + '원)'); try { bumpTopology(); } catch (eB2) {} try { retryBlockedJobs(); } catch (eRB2) {} save63(); try { updateHud(); } catch (eH4) {} }
+          return !!s;
+        }
+      } catch (e) {}
+      return false;
+    }
+    function m63EnhanceInspector() {
+      try {
+        var body = document.getElementById('inspectBody'); if (!body) return;
+        var diag = m63Diagnose();
+        var oldDiag = body.querySelector('#m63Diag'); if (oldDiag && oldDiag.parentNode) oldDiag.parentNode.removeChild(oldDiag);
+        var okEl = body.querySelector('.ip-ok');
+        if (diag.length) {
+          if (okEl) okEl.parentNode.removeChild(okEl);
+          var html = '<div id="m63Diag"><h4>🔍 정확 진단 · 원클릭 복구</h4>';
+          for (var i = 0; i < diag.length; i++) {
+            var d = diag[i];
+            html += '<div class="m63-drow"><span>' + esc63(d.text) + '</span>' + (d.btn ? ('<button type="button" class="m63-dbtn" data-m63fix="' + esc63((d.act || '') + '|' + (d.zoneId || '') + '|' + (d.instUid || '')) + '">' + esc63(d.btn) + '</button>') : '') + '</div>';
+          }
+          html += '</div>';
+          try { body.insertAdjacentHTML('afterbegin', html); } catch (eI) { body.innerHTML = html + body.innerHTML; }
+          /* 원클릭 복구 버튼 바인딩 (이벤트 위임: document) */
+        } else {
+          if (!okEl) {
+            try { body.insertAdjacentHTML('afterbegin', '<div class="ip-sec"><div class="ip-ok">✅ 구역·작업·가구 모두 정상</div></div>'); } catch (eI2) {}
+          }
+        }
+      } catch (e) {}
+    }
+
+    /* ---------------- 8) 뮤즈 #512 — 마이너스 잔액 긴급 구제 · 바 점검 · 평점 가이드 ---------------- */
+    var M63_RESCUE_NEG_SEC = 12;        /* 게임시간 12초 이상 연속 마이너스 */
+    var M63_RESCUE_AMOUNT = 500;
+    function m63RescueState() {
+      return { cash: G ? (G.cash || 0) : 0, negSince: stat.negSince, negFor: stat.negSince ? Math.max(0, (G.gameTime || 0) - stat.negSince) : 0, rescueCount: (G.m63 && G.m63.rescueCount) || 0, amount: M63_RESCUE_AMOUNT };
+    }
+    function m63MaybeRescue() {
+      try {
+        if (!G || !G.gameTime) return;
+        var now = G.gameTime || 0;
+        if (G.cash < 0) { if (!stat.negSince) stat.negSince = now; }
+        else { stat.negSince = 0; return; }
+        if (M63.rescueModalOpen) return;
+        if (now - stat.negSince < M63_RESCUE_NEG_SEC) return;
+        if (M63.lastRescueAt && now - M63.lastRescueAt < 40) return;
+        if (modalOpen()) return;
+        /* 모달이 이미 열려 있으면 다음 틱 */
+        m63OpenRescueModal();
+      } catch (e) {}
+    }
+    function m63OpenRescueModal() {
+      try {
+        M63.rescueModalOpen = true; stat.rescueShown++;
+        var last = G.lastReport || null;
+        var rep = repStars();
+        var html = '<div class="m63-rescue">' +
+          '<p class="m63-fc-lead">💸 잔액이 <b>' + num63(G.cash) + '원</b>이에요. 인건비·유지비가 수입보다 커서 이대로 두면 운영이 멈출 수 있어요.</p>' +
+          '<div class="m63-row"><span>지금 잔액</span><b class="m63-short">' + num63(G.cash) + '원</b></div>' +
+          (last ? ('<div class="m63-row"><span>어제 정산</span><b>수입 ' + num63(last.revTotal) + '원 · 지출 ' + num63(last.expTotal) + '원 · 순 ' + num63(last.net) + '원</b></div>') : '') +
+          '<div class="m63-row"><span>해결 방법</span><b>① 긴급 지원금 +' + num63(M63_RESCUE_AMOUNT) + '원 ② 잠시 멈추기 ③ 운영 조정</b></div>' +
+          '<div class="m63-acts">' +
+          '<button type="button" class="m63-ok" data-m63rescue="grant">🆘 긴급 지원금 +' + num63(M63_RESCUE_AMOUNT) + '원 받기</button>' +
+          '<button type="button" class="m63-ok" data-m63rescue="pause" style="background:#7a8aa0">⏸ 운영 잠시 멈추기</button>' +
+          '<button type="button" class="m63-no" data-m63rescue="adjust">📊 운영 조정</button>' +
+          '<button type="button" class="m63-no" data-m63rescue="later">닫기</button></div></div>';
+        openModal('💸 잔액 마이너스 — 호텔을 지킬 방법', html, function (body) {
+          try {
+            var g = body.querySelector('[data-m63rescue="grant"]');
+            if (g) g.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {} m63ApplyRescue(); try { closeModal(); } catch (e1) {} });
+            var p = body.querySelector('[data-m63rescue="pause"]');
+            if (p) p.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              try { var b0 = document.querySelector('.spd-btn[data-spd="0"]'); if (b0) b0.click(); } catch (e1) {}
+              toast63('⏸ 운영을 잠시 멈췄어요 — 준비되면 1x를 누르세요'); try { closeModal(); } catch (e2) {}
+            });
+            var ad = body.querySelector('[data-m63rescue="adjust"]');
+            if (ad) ad.addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              try { closeModal(); } catch (e1) {}
+              try { inspectorOpen = true; inspectPanel.classList.add('show'); updateInspector(); } catch (e2) {}
+              toast63('📊 점검 패널에서 직원·시설·수리 상태를 확인하세요');
+            });
+            var la = body.querySelector('[data-m63rescue="later"]');
+            if (la) la.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {} try { closeModal(); } catch (e1) {} });
+          } catch (eB) {}
+        });
+        M63.lastRescueAt = G.gameTime || 0;
+        return true;
+      } catch (e) { return false; }
+    }
+    function m63ApplyRescue() {
+      try {
+        if (!G || G.cash >= 0) { return { ok: false, reason: 'positive' }; }
+        if (!G.m63) G.m63 = {};
+        G.m63.rescueCount = (G.m63.rescueCount || 0) + 1;
+        G.cash = Math.round((G.cash + M63_RESCUE_AMOUNT) * 100) / 100;
+        try { if (G.daily && G.daily.rev) G.daily.rev.other = (G.daily.rev.other || 0) + M63_RESCUE_AMOUNT; } catch (e0) {}
+        stat.rescues++;
+        stat.negSince = 0;
+        try { save63(); } catch (e1) {}
+        try { updateHud(); } catch (e2) {}
+        toast63('🆘 긴급 지원금 +' + num63(M63_RESCUE_AMOUNT) + '원 — 잔액 ' + num63(G.cash) + '원');
+        return { ok: true, cash: G.cash, count: G.m63.rescueCount };
+      } catch (e) { return { ok: false }; }
+    }
+    function m63BarAudit() {
+      var out = { barZones: 0, validBar: 0, served: (G && G.stats && G.stats.barServed) || 0, servers: staffN('server'), chefs: staffN('chef'), restaurants: 0, seats: 0, seatFree: 0, needServer: false, status: 'none' };
+      try {
+        /* M6.3 — 전 층 합산(바가 3F 등 위층에 있어도 정확히 진단) */
+        var flsB = (window.__HA_M61__ && __HA_M61__.__M && __HA_M61__.__M.floors) || null;
+        if (flsB && flsB.length) {
+          for (var fi = 0; fi < flsB.length; fi++) {
+            var flz = flsB[fi]; if (!flz) continue;
+            var barsOfFloor = [];
+            for (var zi = 0; zi < flz.zones.length; zi++) { var z = flz.zones[zi]; if (z.type === 'bar') { out.barZones++; barsOfFloor.push(z); if (z.status === 'valid') out.validBar++; } if (z.type === 'restaurant' && z.status === 'valid') out.restaurants++; }
+            for (var k = 0; k < flz.instances.length; k++) {
+              var it = flz.instances[k]; var d = ITEM_BY_ID[it.itemId]; if (!d || d.zoneTags.indexOf('seat') === -1) continue;
+              var inBar = false; for (var b2 = 0; b2 < barsOfFloor.length; b2++) { var bz = barsOfFloor[b2]; if (it.x >= bz.x1 && it.x <= bz.x2 && it.y >= bz.y1 && it.y <= bz.y2) { inBar = true; break; } }
+              if (!inBar) continue;
+              out.seats++;
+              if ((it.state === 'ready' || it.state === 'in_use') && (it.reserved || []).length < Math.max(1, d.capacity)) out.seatFree++;
+            }
+          }
+        } else {
+          for (var i = 0; i < G.zones.length; i++) { var z0 = G.zones[i]; if (z0.type === 'bar') { out.barZones++; if (z0.status === 'valid') out.validBar++; } if (z0.type === 'restaurant' && z0.status === 'valid') out.restaurants++; }
+          for (var k0 = 0; k0 < G.instances.length; k0++) {
+            var it0 = G.instances[k0]; var d0 = ITEM_BY_ID[it0.itemId]; if (!d0 || d0.zoneTags.indexOf('seat') === -1) continue;
+            var z20 = zoneAt(it0.x, it0.y); if (!z20 || z20.type !== 'bar') continue;
+            out.seats++;
+            if ((it0.state === 'ready' || it0.state === 'in_use') && (it0.reserved || []).length < Math.max(1, d0.capacity)) out.seatFree++;
+          }
+        }
+        if (out.validBar < 1) out.status = 'none';
+        else if (out.served > 0) out.status = 'ok';
+        else if (out.seatFree < 1) out.status = 'no_seat';
+        else if (out.servers < (out.restaurants > 0 ? 2 : 1)) { out.status = 'need_server'; out.needServer = true; }
+        else out.status = 'waiting';
+      } catch (e) {}
+      return out;
+    }
+    function m63RatingInfo() {
+      var info = { stars: 0, target: 4.5, gap: 0, factors: [], weakest: '', tips: [] };
+      try {
+        info.stars = Math.round(repStars() * 100) / 100;
+        var r = G.rep || {};
+        var defs = [
+          { k: 'clean', name: '청결', w: 25, v: Math.round(r.clean || 0), tip: '객실 청결 70 이상 유지 — 청소 직원 고용·침대 청소 대기 줄이기', act: 'clean' },
+          { k: 'wait', name: '대기시간', w: 15, v: Math.round(r.wait || 0), tip: '프런트 직원 고용으로 체크인 대기↓ · 빠른 체크아웃', act: 'hire:reception' },
+          { k: 'grade', name: '시설등급', w: 25, v: Math.round(r.grade || 0), tip: '객실 등급 ↑ — 침대 업그레이드(★) · 넓은 객실(4×4) · 편의 가구', act: 'upgrade' },
+          { k: 'kind', name: '직원친절', w: 15, v: Math.round(r.kind || 0), tip: '직원 숙련도↑ + 식당·바 서비스 이용(조리사·콩이)으로 친절 점수↑', act: 'staff' },
+          { k: 'price', name: '가격만족', w: 20, v: Math.round(r.price || 0), tip: '손님 예산보다 결제가 낮을수록↑ — 등급에 맞게 적정 가격 유지', act: '' }
+        ];
+        info.factors = defs;
+        var v0 = 0, weakest = null;
+        for (var i = 0; i < defs.length; i++) { v0 += defs[i].v * defs[i].w / 100; if (!weakest || defs[i].v < weakest.v) weakest = defs[i]; }
+        info.weakest = weakest ? weakest.name : '';
+        info.gap = Math.max(0, Math.round((87.5 - v0) * 10) / 10);   /* repStars 4.5 = 가중평균 87.5 */
+        info.weighted = Math.round(v0 * 10) / 10;
+      } catch (e) {}
+      return info;
+    }
+    function m63OpenRatingGuide() {
+      try {
+        stat.ratingOpens++;
+        var inf = m63RatingInfo();
+        var html = '<div class="m63-rate"><p class="m63-fc-lead">⭐ 지금 평점 <b>' + inf.stars.toFixed(2) + '★</b> · 목표 4.5★까지 가중점수 <b>' + num63(inf.gap) + '점</b> 부족해요 (4.5★ = 5요소 가중평균 87.5).<br>체크아웃 리뷰 1개마다 15%씩 반영돼요 — 가장 약한 곳: <b>' + esc63(inf.weakest) + '</b></p>';
+        for (var i = 0; i < inf.factors.length; i++) {
+          var f = inf.factors[i];
+          html += '<div class="m63-row"><span>' + f.name + ' (' + f.w + '%)</span><b>' + f.v + '점' + (f.k === inf.weakestKey ? ' ⚠' : '') + '</b></div>' +
+            '<p class="m63-fc-lead" style="margin:0 0 6px;font-size:10.5px">↳ ' + esc63(f.tip) + (f.act ? (' <button type="button" class="m63-dbtn" data-m63rateact="' + esc63(f.act) + '">바로 하기</button>') : '') + '</p>';
+        }
+        html += '<div class="m63-acts"><button type="button" class="m63-no" data-m63rateclose="1">닫기</button></div></div>';
+        openModal('⭐ 평점 올리기 — 4.5★ 경로', html, function (body) {
+          try {
+            var bs = body.querySelectorAll('[data-m63rateact]');
+            for (var bi = 0; bi < bs.length; bi++) bs[bi].addEventListener('click', function (ev) {
+              try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+              var act = this.getAttribute('data-m63rateact');
+              try { closeModal(); } catch (e1) {}
+              if (act === 'upgrade') { try { if (window.__HA_M62__ && __HA_M62__.upgradeConfirm) __HA_M62__.upgradeConfirm(); } catch (e2) {} }
+              else if (act === 'staff') { try { if (window.__HA_M40__ && __HA_M40__.openStaff) __HA_M40__.openStaff(); } catch (e3) {} }
+              else m63Recover(act, {});
+            });
+            var cl = body.querySelector('[data-m63rateclose]');
+            if (cl) cl.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {} try { closeModal(); } catch (e1) {} });
+          } catch (eB) {}
+        });
+        return true;
+      } catch (e) { return false; }
+    }
+    function m63OpenInspectPanel() {
+      try { inspectorOpen = true; inspectPanel.classList.add('show'); updateInspector(); return true; } catch (e) { return false; }
+    }
+
+    /* ---------------- 9) 이벤트 위임 (클릭) ---------------- */
+    document.addEventListener('click', function (ev) {
+      try {
+        var t = ev && ev.target; if (!t || !t.closest) return;
+        /* ⋯ 메뉴 */
+        if (t.closest('#m601MoreBtn')) { setTimeout(function () { try { m63ToggleMore(); } catch (e) {} }, 0); return; }
+        var mmItem = t.closest('#m63MoreMenu [data-m63]');
+        if (mmItem) {
+          ev.preventDefault(); ev.stopPropagation();
+          var act = mmItem.getAttribute('data-m63');
+          m63CloseMore();
+          if (act === 'uxmode') { m63SetUxMode(isSimple() ? 'advanced' : 'simple'); return; }
+          if (act === 'upgrade') { try { if (window.__HA_M62__ && __HA_M62__.upgradeConfirm) __HA_M62__.upgradeConfirm(); } catch (eU) {} return; }
+          if (act === 'rating') { m63OpenRatingGuide(); return; }
+          if (act === 'inspect') { m63OpenInspectPanel(); return; }
+        }
+        if (t.closest('#m63MoreMenu [data-m40]')) { m63CloseMore(); return; }
+        if (M63.moreOpen && !t.closest('#m63MoreMenu') && !t.closest('#m601MoreBtn')) m63CloseMore();
+        /* 슬롯 바 */
+        var cf = t.closest('#m63SlotBar [data-m63confirm]');
+        if (cf) { ev.preventDefault(); ev.stopPropagation(); m63ConfirmPreview(); return; }
+        var cn = t.closest('#m63SlotBar [data-m63cancel]');
+        if (cn) { ev.preventDefault(); ev.stopPropagation(); m63CancelPreview(); return; }
+        /* [시설] → m62 새 시설 모달의 '짓기'(data-m40zone) → 확정 모달 (간단 모드) */
+        var zb = t.closest('[data-m40zone]');
+        if (zb && isSimple()) {
+          ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+          try { closeModal(); } catch (e0) {}
+          m63OpenFacilityConfirm(zb.getAttribute('data-m40zone'));
+          return;
+        }
+        /* 식당 바로 짓기 안내의 '세트 놓기'(data-m62fgset) → 확정 모달 (간단 모드) */
+        var fg = t.closest('[data-m62fgset]');
+        if (fg && isSimple()) {
+          ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+          try { closeModal(); } catch (e0) {}
+          m63OpenFacilityConfirm('restaurant');
+          return;
+        }
+        /* 점검 패널 원클릭 복구 */
+        var fx = t.closest('[data-m63fix]');
+        if (fx) {
+          ev.preventDefault(); ev.stopPropagation();
+          var parts = String(fx.getAttribute('data-m63fix') || '').split('|');
+          m63Recover(parts[0], { zoneId: parts[1] || null, instUid: parts[2] || null });
+          setTimeout(function () { try { if (inspectorOpen) updateInspector(); } catch (e) {} }, 60);
+          return;
+        }
+        /* 고장 알림 배지 → 수리 단일 모달 */
+        var ab = t.closest('.alert-badge');
+        if (ab && /고장/.test(ab.textContent || '')) {
+          ev.preventDefault(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); ev.stopPropagation();
+          var inf = m63RepairInfo(null);
+          m63OpenRepairModal(inf.zoneId);
+          return;
+        }
+        /* m50 압축 알림 팝업의 고장 행 */
+        var ar = t.closest('#m50AlertPop [data-ax]');
+        if (ar && /고장/.test(ar.textContent || '')) {
+          ev.preventDefault(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); ev.stopPropagation();
+          var inf2 = m63RepairInfo(null);
+          m63OpenRepairModal(inf2.zoneId);
+          return;
+        }
+        /* 별점 알약 탭 → 평점 가이드 */
+        if (t.closest('#starPill')) { m63OpenRatingGuide(); return; }
+        /* [Muse #518 P2] 직원 고용 행 전체(설명 영역) 탭 가능 — 고용 버튼으로 위임 */
+        var sqrow = t.closest('.m40-sq-row');
+        if (sqrow && !t.closest('[data-m40hire]')) {
+          var hbtn = sqrow.querySelector('[data-m40hire]');
+          if (hbtn) { ev.preventDefault(); ev.stopPropagation(); hbtn.click(); return; }
+        }
+      } catch (e) {}
+    }, true);
+    /* m50 알림 팝업 클릭은 자체 리스너(포커스)가 먼저 돈다 — 캡처에서 막지 않도록 위 캡처는 #m50AlertPop 고장 행을 최우선 처리 */
+
+    /* ---------------- 10) 훅 연결 ---------------- */
+    /* 10-1) m40SetEasy ↔ ha_ux_mode 동기화 */
+    try {
+      var __m63PrevSetEasy = m40SetEasy;
+      m40SetEasy = function (on, silent) {
+        var r = __m63PrevSetEasy.apply(this, arguments);
+        try {
+          M63.uxMode = on ? 'simple' : 'advanced';
+          M63.ready = true;
+          m63SaveMode(); m63ApplyBodyClass(); m63SyncDock(true);
+        } catch (e) {}
+        return r;
+      };
+    } catch (eSE) {}
+    /* 10-2) m40SyncEasyBar → 간단 모드에서는 3버튼 도크 */
+    try {
+      var __m63PrevSyncEasyBar = m40SyncEasyBar;
+      m40SyncEasyBar = function () {
+        if (!isSimple()) { try { __m63PrevSyncEasyBar(); } catch (e1) {} return; }
+        try { m63SyncDock(); } catch (e2) {}
+      };
+    } catch (eSEB) {}
+    /* 10-3) updateInspector — 정확 진단 + 원클릭 복구 */
+    try {
+      var __m63PrevUpdateInspector = updateInspector;
+      updateInspector = function () {
+        __m63PrevUpdateInspector.apply(this, arguments);
+        try { m63EnhanceInspector(); } catch (e1) {}
+      };
+    } catch (eUI) {}
+    /* 10-4) updateHud — 도크 갱신 */
+    try {
+      var __m63PrevUpdateHud = updateHud;
+      updateHud = function () {
+        var r = __m63PrevUpdateHud.apply(this, arguments);
+        try { if (isSimple()) m63SyncDock(); } catch (e1) {}
+        return r;
+      };
+    } catch (eUH) {}
+    /* 10-5) zone inspector — 바 영업/객실 상태 한 줄 추가 */
+    try {
+      var H63 = window.__HA_M34_H__;
+      if (H63 && typeof H63.zoneInspectorHtml === 'function') {
+        var __m63PrevZoneHtml = H63.zoneInspectorHtml;
+        H63.zoneInspectorHtml = function (z) {
+          var h = ''; try { h = __m63PrevZoneHtml.apply(this, arguments) || ''; } catch (e1) {}
+          try {
+            if (z && z.type === 'bar') {
+              var ba = m63BarAudit();
+              var add = '<div class="m63-row"><span>🍸 바 영업</span><b>' + (ba.served > 0 ? ('운영 중 · ' + ba.served + '건') : ('매출 0 · 서버 ' + ba.servers + '명 · 빈 좌석 ' + ba.seatFree + '/' + ba.seats)) + '</b></div>';
+              if (ba.served === 0 && ba.needServer) add += '<button type="button" class="m63-dbtn" data-m63fix="hire:server||">🐰 콩이(서버) 추가 고용 (' + num63(hireC('server')) + '원)</button>';
+              h += add;
+            }
+            if (z && z.type === 'room') {
+              var st = null; try { st = window.__HA_M602__ && __HA_M602__.roomStatus ? __HA_M602__.roomStatus(z) : null; } catch (e2) {}
+              if (st) h += '<div class="m63-row"><span>🛏️ 객실 상태</span><b>' + esc63(st.statusLabel || st.label || '') + ' · 청결 ' + Math.round(z.clean || 0) + '</b></div>';
+            }
+          } catch (e3) {}
+          return h;
+        };
+      }
+    } catch (eZH) {}
+    /* 10-5b) waitForCleaning — 고장(REPAIRING)뿐이고 수리공도 없고 코인도 없으면 무한 waitClean 대신 정직하게 '빈 방 없음' 처리 */
+    try {
+      var H63w = window.__HA_M34_H__;
+      if (H63w && typeof H63w.waitForCleaning === 'function') {
+        var __m63PrevWFC = H63w.waitForCleaning;
+        H63w.waitForCleaning = function (g) {
+          var r = false; try { r = __m63PrevWFC.apply(this, arguments); } catch (e0) {}
+          if (!r) return r;
+          try {
+            var hasRepairStaff = staffN('repair') >= 1;
+            var canHire = G.cash >= (hireC('repair') || 180);
+            if (hasRepairStaff || canHire) return r;
+            /* 객실 상태 재계산 후 CLEANING 이 하나라도 있으면 정상 대기, 전부 REPAIRING 이면 대기 무의미 */
+            var anyCleaning = false, anyRepairing = false;
+            for (var i = 0; i < G.zones.length; i++) {
+              var z = G.zones[i]; if (z.type !== 'room' || z.status !== 'valid') continue;
+              if (z.m34Status === 'CLEANING') anyCleaning = true;
+              if (z.m34Status === 'REPAIRING') anyRepairing = true;
+            }
+            if (!anyCleaning && anyRepairing) return false;
+          } catch (e1) {}
+          return r;
+        };
+      }
+    } catch (eWFC) {}
+    /* 10-5c) guestCheckin — '문이 막혔어요' 실패를 정확히 기록(점검 패널 원인 표시용) */
+    try {
+      var __m63PrevGuestCheckin = guestCheckin;
+      guestCheckin = function (g) {
+        var r = __m63PrevGuestCheckin.apply(this, arguments);
+        try {
+          if (g && g.bubble && /문이 막혔어요|길 막힘/.test(String(g.bubble))) {
+            var zz = null; try { zz = zoneAt(Math.round(g.x), Math.round(g.y)); } catch (eZ) {}
+            M63.lastBlock = { at: G.gameTime || 0, day: G.day || 1, gid: g.id, x: Math.round(g.x), y: Math.round(g.y), floor: g.floor | 0, zoneId: zz ? zz.id : null, msg: String(g.bubble) };
+            stat.checkinBlocked = (stat.checkinBlocked || 0) + 1;
+          }
+        } catch (e0) {}
+        return r;
+      };
+    } catch (eGC) {}
+    /* 10-6) 시뮬레이션 틱 — 마이너스 잔액 감시 */
+    try {
+      var __m63PrevSimulate = simulate;
+      simulate = function (dt) {
+        __m63PrevSimulate.apply(this, arguments);
+        try { if (!HEADLESS) m63Tick(); } catch (e1) {}
+      };
+    } catch (eSIM) {}
+    function m63Tick() {
+      try {
+        if (!G) return;
+        if (G.cash < 0) { stat.negTicks++; m63MaybeRescue(); }
+        else { stat.negSince = 0; }
+        m63BrokenGuard();
+      } catch (e) {}
+    }
+    /* M6.3 [Muse #518 P1] 고장 가구 방치 → 체크인 영구 정지(소프트락) 방지 안전망.
+       · 수리공이 없으면 8초 후 1회 안내 토스트, 25초 이상 방치 & 코인 충분하면 수리공을 자동 긴급 고용한다. */
+    function m63BrokenGuard() {
+      try {
+        var brokenN = 0, first = null;
+        for (var i = 0; i < G.instances.length; i++) { var it = G.instances[i]; if (it && it.state === 'broken') { brokenN++; if (!first) first = it; } }
+        if (!brokenN) { M63.brokenSince = 0; M63._brokenToast = false; return; }
+        var now = G.gameTime || 0;
+        if (staffN('repair') >= 1) { M63.brokenSince = now; return; }
+        if (!M63.brokenSince) M63.brokenSince = now;
+        var forT = now - M63.brokenSince;
+        if (!M63._brokenToast && forT >= 8) {
+          M63._brokenToast = true;
+          toast63('🔧 고장 가구 ' + brokenN + '개 — ⚠ 고장 알림을 눌러 수리해 주세요 (수리공 없음)');
+        }
+        if (forT >= 25) {
+          var cost = hireC('repair') || 180;
+          if (G.cash >= cost) {
+            var hs = null; try { hs = hireStaff('repair'); } catch (eH) { hs = null; }
+            if (hs) {
+              stat.autoRepairHires = (stat.autoRepairHires || 0) + 1;
+              toast63('🔧 고장 방치 방지 — 수리공 긴급 고용 (' + num63(cost) + '원)');
+              try { bumpTopology(); } catch (eB) {}
+              try { retryBlockedJobs(); } catch (eRB) {}
+              try { save63(); } catch (eS) {}
+            }
+          }
+          M63.brokenSince = now;
+        }
+      } catch (e) {}
+    }
+
+    /* [P0] 벽 교차 검사·이동 안전 가드 ---------------------------------- */
+    function m63TileIsWall(tx, ty) {
+      try { var t = G.tiles[ty] && G.tiles[ty][tx]; return !!(t && t.wall && !t.door); } catch (e) { return false; }
+    }
+    function m63SegWallCross(ax, ay, bx, by) {
+      try {
+        var dx = bx - ax, dy = by - ay; var d = Math.hypot(dx, dy);
+        if (d < 1e-6) return false;
+        var n = Math.max(2, Math.ceil(d / 0.08));
+        for (var i = 1; i <= n; i++) {
+          var t = i / n; var px = ax + dx * t + 1e-6, py = ay + dy * t + 1e-6;
+          var tx = Math.floor(px), ty = Math.floor(py);
+          if (m63TileIsWall(tx, ty)) return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+    window.__HA_M63_VIS_BLOCK__ = function (ax, ay, bx, by) {
+      try { return m63SegWallCross(ax, ay, bx, by); } catch (e) { return false; }
+    };
+    /* pathToEntry: 퇴실 시 g.zoneId=null 이어도 '지금 있는 방' 안에서는 걸어 나올 수 있게(벽 순간이동 방지) */
+    try {
+      var __m63PrevPathToEntry = pathToEntry;
+      pathToEntry = function (g) {
+        try {
+          if (!g || !G) return __m63PrevPathToEntry.apply(this, arguments);
+          var gf = (typeof g.floor === 'number') ? g.floor | 0 : 0;
+          var actor = g;
+          if (g.isGuest && !g.zoneId) {
+            var zz = (typeof zoneAt === 'function') ? zoneAt(Math.round(g.x), Math.round(g.y)) : null;
+            if (zz && zz.type === 'room') actor = { isGuest: true, zoneId: zz.id, floor: gf };
+          }
+          if (window.__HA_M61__ && __HA_M61__.ready && __HA_M61__.ready()) {
+            var st = __HA_M61__.walkableNearAt(gf, Math.round(g.x), Math.round(g.y), actor);
+            if (!st) return [];
+            var p = __HA_M61__.path(gf, st.x, st.y, 0, G.entry.x, G.entry.y, actor);
+            return p || [];
+          }
+          var st0 = walkableNear(Math.round(g.x), Math.round(g.y), actor);
+          if (!st0) return [];
+          return bfsPath(st0.x, st0.y, G.entry.x, G.entry.y, actor) || [];
+        } catch (e) { try { return __m63PrevPathToEntry.apply(this, arguments); } catch (e2) { return []; } }
+      };
+    } catch (ePE) {}
+    /* moveEntity: 다음 칸이 벽/막힘이거나 이동 선분이 벽을 가로지르면 진행하지 않고 경로 재계산 */
+    try {
+      var __m63PrevMoveEntity = moveEntity;
+      moveEntity = function (e, dt, spd) {
+        stat.moveWrapCalls = (stat.moveWrapCalls || 0) + 1;
+        try {
+          if (e && e.path && e.path.length) {
+            var f = (typeof e.floor === 'number') ? e.floor | 0 : 0;
+            var nxt = e.path[0];
+            var nf = (nxt && typeof nxt.f === 'number') ? nxt.f | 0 : f;
+            if (nf === f) {
+              var ctxF = 0; try { ctxF = (window.__HA_M61__ && __HA_M61__.ctx) ? (__HA_M61__.ctx() | 0) : 0; } catch (eC) {}
+              if (ctxF !== f && window.__HA_M61__ && __HA_M61__.useFloor) { try { __HA_M61__.useFloor(f); } catch (eU) {} }
+              stat.guardChecks = (stat.guardChecks || 0) + 1;
+              var wallNext = false;
+              try { wallNext = m63TileIsWall(nxt.x, nxt.y); } catch (eW) { stat._meErrW = String(eW && eW.message || eW); }
+              if (wallNext || m63SegWallCross(e.x, e.y, nxt.x, nxt.y)) {
+                stat.wallBlocks++; stat.segCrossHits = (stat.segCrossHits || 0) + 1;
+                /* 현재 자리에서 같은 목적지(마지막 경로 노드)로 경로 재계산 — 벽을 뚫지 않는다 */
+                var dest = e.path[e.path.length - 1];
+                var actor2 = (e.isGuest && e.zoneId) ? e : null;
+                var st2 = walkableNear(Math.round(e.x), Math.round(e.y), actor2);
+                var np = (st2 && dest) ? bfsPath(st2.x, st2.y, dest.x, dest.y, actor2) : null;
+                if (np && np.length) { e.path = np; return false; }
+                e._m63stuck = (e._m63stuck || 0) + 1;
+                if (e._m63stuck > 30) {
+                  e._m63stuck = 0;
+                  if (e.isGuest) { try { e.path = []; if (typeof startExit === 'function') startExit(e); } catch (eG) {} return false; }
+                  try { e.jobId = null; e.state = 'idle'; e.path = []; } catch (eJ) {}
+                  return false;
+                }
+                return false;
+              }
+              e._m63stuck = 0;
+            }
+          }
+        } catch (e0) { stat._meErr = String(e0 && e0.message || e0); }
+        return __m63PrevMoveEntity.apply(this, arguments);
+      };
+    } catch (eME) { stat._meInstallErr = String(eME && eME.message || eME); }
+
+    /* 10-7) ⋯ 메뉴 열기 훅 (테스트·외부) */
+    window.__HA_M63_MORE_OPEN__ = function () {};
+
+    /* ---------------- 11) 초기화 · 주기 동기화 ---------------- */
+    /* [Muse #518 P2] 상단 토스트가 다음 목표 칩(#m62GoalChip)을 덮으면 토스트를 칩 아래로 내림(겹침 0).
+       목표 칩 자체는 절대 움직이지 않음(HUD 흔들림 0px 유지). 하단 스택 토스트·칩이 숨은 상태는 건드리지 않음. */
+    function m63FixChipForToast() {
+      try {
+        var t = document.getElementById('toast');
+        if (!t) return;
+        var applied = parseFloat(t.getAttribute('data-m63mt')) || 0;
+        var shown = !t.hidden && t.classList.contains('show') && getComputedStyle(t).display !== 'none';
+        var c = document.getElementById('m62GoalChip');
+        var chipShown = c && getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().height > 1;
+        if (shown && isSimple() && chipShown) {
+          var tr = t.getBoundingClientRect();
+          var cr = c.getBoundingClientRect();
+          var natTop = tr.top - applied;
+          var ovW = Math.min(tr.right, cr.right) - Math.max(tr.left, cr.left);
+          var ovH = Math.min(natTop + tr.height, cr.bottom) - Math.max(natTop, cr.top);
+          if (tr.height > 1 && ovW > 0.5 && ovH > 0.5) {
+            var shift = Math.max(0, Math.ceil(cr.bottom + 6 - natTop));
+            if (shift > 0 && Math.abs(shift - applied) > 0.5) { t.style.marginTop = shift + 'px'; t.setAttribute('data-m63mt', String(shift)); }
+            return;
+          }
+        }
+        if (applied) { t.style.marginTop = ''; t.removeAttribute('data-m63mt'); }
+      } catch (e) {}
+    }
+    function m63WatchToast() {
+      try {
+        if (M63._toastObs || M63._toastObsT) return;
+        var t = document.getElementById('toast');
+        if (!t) { if (!M63._toastObsT) M63._toastObsT = setInterval(function () { if (document.getElementById('toast')) { clearInterval(M63._toastObsT); M63._toastObsT = null; m63WatchToast(); } }, 300); return; }
+        var cb = function () { try { setTimeout(m63FixChipForToast, 0); } catch (e) {} };
+        var mo = new MutationObserver(cb);
+        mo.observe(t, { attributes: true, attributeFilter: ['class', 'style', 'hidden'], childList: true, subtree: true, characterData: true });
+        M63._toastObs = mo;
+        try { window.addEventListener('resize', cb); } catch (e2) {}
+        cb();
+      } catch (e) {}
+    }
+    function m63Init() {
+      try {
+        m63InjectCss();
+        m63LoadMode();
+        M63.ready = true;
+        m63ApplyBodyClass();
+        /* 부트 시 간단 모드면 m40 easy 상태도 맞춘다 (저장된 ha_m40_mode='free' 무시 — 기본 OFF 원칙) */
+        if (isSimple()) { try { m40SetEasy(true, true); } catch (e1) {} }
+        else { try { m40SetEasy(false, true); } catch (e2) {} }
+        /* ha_ux_mode 키는 'simple'/'advanced' 로 저장 */
+        m63SyncDock(true);
+        var mm0 = m63EnsureMoreMenu();
+        if (mm0) { mm0.innerHTML = m63MoreMenuHtml(); mm0.hidden = true; }
+        m63WatchToast();
+      } catch (e) {}
+    }
+    try {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', m63Init); else m63Init();
+      setTimeout(function () { try { m63Init(); } catch (e) {} }, 160);
+      setInterval(function () {
+        try {
+          if (!isSimple()) return;
+          m63SyncDock();
+          /* 간단 모드: 철거 버튼만 있는 컨텍스트 바는 숨김 */
+          var cb = document.getElementById('m34CtxBar');
+          if (cb && !cb.hidden) {
+            var anyVis = false;
+            var kids = cb.querySelectorAll('button');
+            for (var i = 0; i < kids.length; i++) { if (!kids[i].classList.contains('m44-del-btn')) { anyVis = true; break; } }
+            if (!anyVis) cb.hidden = true;
+          }
+        } catch (e) {}
+      }, 140);
+    } catch (eInit) {}
+
+    /* ---------------- 12) 공개 API __HA_M63__ ---------------- */
+    window.__HA_M63__ = {
+      build: M63_BUILD,
+      uxMode: function () { return M63.uxMode; },
+      setUxMode: m63SetUxMode,
+      isSimple: isSimple,
+      dockInfo: function () {
+        var bar = document.getElementById('m40Easy');
+        if (!bar) return { exists: false };
+        var btns = bar.querySelectorAll('.m63-btn');
+        var out = [];
+        for (var i = 0; i < btns.length; i++) out.push({ label: btns[i].querySelector('b') ? btns[i].querySelector('b').textContent : '', act: btns[i].getAttribute('data-m40'), visible: !!(bar.offsetWidth && bar.offsetHeight) && !bar.hidden, rect: (function () { var r = btns[i].getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; })() });
+        var tabs = document.querySelectorAll('.mode-tabs .mode-btn');
+        var tabsVis = 0; for (var t = 0; t < tabs.length; t++) { var cs = getComputedStyle(tabs[t]); if (cs.display !== 'none' && cs.visibility !== 'hidden' && tabs[t].getBoundingClientRect().width > 1) tabsVis++; }
+        var strip = document.getElementById('toolStrip'); var stripVis = !!(strip && getComputedStyle(strip).display !== 'none' && strip.getBoundingClientRect().height > 1);
+        return { exists: true, hidden: !!bar.hidden, buttons: out, count: btns.length, modeTabsVisible: tabsVis, toolStripVisible: stripVis, text: (bar.innerText || '').replace(/\s+/g, ' ').trim() };
+      },
+      moreMenu: function () {
+        var mm = document.getElementById('m63MoreMenu');
+        if (!mm) return { exists: false };
+        var items = []; var its = mm.querySelectorAll('.m63-mm-item');
+        for (var i = 0; i < its.length; i++) items.push({ text: (its[i].textContent || '').replace(/\s+/g, ' ').trim(), act: its[i].getAttribute('data-m63') || ('m40:' + (its[i].getAttribute('data-m40') || '')) });
+        return { exists: true, open: !mm.hidden, items: items, rect: (function () { var r = mm.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; })() };
+      },
+      openMore: m63OpenMore, closeMore: m63CloseMore,
+      blueprint: function (f) { return JSON.parse(JSON.stringify(M63_BLUEPRINTS[f === undefined ? floorNow() : f] || [])); },
+      blueprints: function () { return JSON.parse(JSON.stringify(M63_BLUEPRINTS)); },
+      slots: function (force) { return m63ActiveSlots(!!force).map(function (s) { return JSON.parse(JSON.stringify(s)); }); },
+      slotCount: function () { return m63ActiveSlots().length; },
+      slotAt: function (tx, ty) { var s = m63SlotByTile(tx, ty); return s ? JSON.parse(JSON.stringify(s)) : null; },
+      openSlotCard: m63OpenSlotCard,
+      previewSlot: m63PreviewSlot,
+      confirmPreview: m63ConfirmPreview,
+      cancelPreview: m63CancelPreview,
+      previewState: function () { return M63.preview ? JSON.parse(JSON.stringify(M63.preview)) : null; },
+      quoteKindAt: function (kind, rect) { return JSON.parse(JSON.stringify(m63QuoteKindAt(kind, rect) || { ok: false })); },
+      buildKindAt: m63BuildKindAt,
+      buildCorridorAt: m63BuildCorridorAt,
+      openFacilityChooser: m63OpenFacilityChooser,
+      openFacilityConfirm: m63OpenFacilityConfirm,
+      openRepairModal: m63OpenRepairModal,
+      repairInfo: m63RepairInfo,
+      instantRepair: m63InstantRepair,
+      diagnose: m63Diagnose,
+      recover: m63Recover,
+      rescueState: m63RescueState,
+      checkRescue: m63MaybeRescue,
+      openRescue: m63OpenRescueModal,
+      applyRescue: m63ApplyRescue,
+      barAudit: m63BarAudit,
+      ratingInfo: m63RatingInfo,
+      openRatingGuide: m63OpenRatingGuide,
+      openInspect: m63OpenInspectPanel,
+      tidyBars: m63TidyBars,
+      visualBlock: window.__HA_M63_VIS_BLOCK__,
+      toast: toast63,
+      lastBlock: function () { return M63.lastBlock ? JSON.parse(JSON.stringify(M63.lastBlock)) : null; },
+      brokenGuardState: function () { return { brokenSince: M63.brokenSince || 0, autoRepairHires: stat.autoRepairHires || 0 }; },
+      segWallCross: m63SegWallCross,
+      stats: function () { return JSON.parse(JSON.stringify(stat)); },
+      _setStat: function (k, v) { stat[k] = v; }
+    };
+    try { window.__HA_M63_DRAW__ = { overlay: m63DrawOverlay }; } catch (eD) {}
+    try { window.__HA_M63_TAP__ = m63OnCanvasTap; } catch (eT) {}
+    /* m62 패키지 카드 클릭(신규 모드) → 청사진 방 슬롯에 짓기 */
+    window.__HA_M63_CHOOSE_PKG__ = function (key) {
+      try {
+        if (!isSimple()) return false;
+        var slots = m63ActiveSlots();
+        for (var i = 0; i < slots.length; i++) {
+          var s = slots[i];
+          if (s.kind === 'room' && s.state === 'ready' && !s.planned) {
+            var q = (window.__HA_M62__ && __HA_M62__.quotePackageAt) ? __HA_M62__.quotePackageAt(key, s.rect) : null;
+            if (!q || !q.ok) continue;
+            var res = __HA_M62__.buildPackageAt(key, s.rect);
+            if (res && res.zone) { toast63('✅ ' + s.label + ' 완성!'); m63AfterSuccess('room', res.zone); return true; }
+            return false;
+          }
+        }
+      } catch (e) {}
+      return false;
+    };
+    /* m62 시설 안내 '세트 놓기' 외에 m46 startPreset 으로 바로 짓는 경로도 우리 확정 모달로 통일 */
+    try { if (window.__HA_M62__ && __HA_M62__.openSlotCard) { /* noop */ } } catch (eX) {}
+  })();

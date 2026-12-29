@@ -121,6 +121,27 @@
     }
     if (sx < 0) return reach;
     var q = [sy * W + sx]; reach[q[0]] = 1;
+    /* M6.3 [P0/P1] 상층(2F+)에서는 1F 입구 좌표(같은 좌표의 상층 잔디)만으로 BFS 하면 계단·엘리베이터로 들어온
+       복도·방쪽 도달 영역이 빠져 '복도에 붙은 정상 방'까지 '🚫 문 앞 막힘'으로 막혔다.
+       → 현재 층의 사용 가능한 수직 이동(계단·엘리베이터) 접근칸을 시드로 추가해 다층 도달성을 반영한다. */
+    try {
+      var _M = (typeof window !== 'undefined' && window.__HA_M61__) ? (window.__HA_M61__.__M || null) : null;
+      if (_M && _M.ready && (_M.ctx | 0) !== 0) {
+        var _trs = _M.transits[_M.ctx | 0] || [];
+        for (var _ti = 0; _ti < _trs.length; _ti++) {
+          var _tr = _trs[_ti];
+          if (!_tr || _tr.ok === false) continue;
+          var _acc = _tr.access || [];
+          for (var _ai = 0; _ai < _acc.length; _ai++) {
+            var _ax = _acc[_ai][0], _ay = _acc[_ai][1];
+            if (!m53WalkOf(ctx, _ax, _ay)) continue;
+            var _ai2 = _ay * W + _ax;
+            if (reach[_ai2]) continue;
+            reach[_ai2] = 1; q.push(_ai2);
+          }
+        }
+      }
+    } catch (eM53s) {}
     for (var qi = 0; qi < q.length; qi++) {
       var cur = q[qi], cx = cur % W, cy = (cur - cx) / W;
       for (var d = 0; d < 4; d++) {
@@ -1449,7 +1470,7 @@
    * 7) 공개 API (테스트 · 진단)
    * ================================================================ */
   window.__HA_M53__ = {
-    build: 'M6.2.3',
+    build: 'M6.3.0',
     coreTags: M53_CORE_TAGS.slice(),
     labels: JSON.parse(JSON.stringify(M53_LABEL)),
     toasts: JSON.parse(JSON.stringify(M53_TOAST)),

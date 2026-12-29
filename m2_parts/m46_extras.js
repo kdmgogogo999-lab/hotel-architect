@@ -1380,7 +1380,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M6.2.3',
+      build: 'M6.3.0',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1486,6 +1486,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M6.2.3';
+      window.__HA_M46__.copyVersion = 'M6.3.0';
     }
   } catch (eEx47) {}

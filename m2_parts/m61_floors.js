@@ -147,20 +147,51 @@
       var zid = M61.zMap[f].get(key2(x, y));
       if (zid) {
         var z = M61.zoneAll.get(zid);
-        if (z && z.type === 'room' && z.id !== actor.zoneId) return false;
+        if (z && z.type === 'room' && z.id !== actor.zoneId) {
+          /* M6.3 [P0] 체크아웃 직후 g.zoneId=null 이지만 아직 자기 방 안에 서 있는 손님은
+             그 방 안에서만 걸어 나올 수 있게 허용한다 (다른 방은 계속 차단 · 벽 교차 0). */
+          if (!actor.zoneId && typeof actor.x === 'number' && typeof actor.y === 'number') {
+            var oz = M61.zMap[f].get(key2(Math.round(actor.x), Math.round(actor.y)));
+            if (oz && oz === zid) return true;
+          }
+          return false;
+        }
       }
     }
     return true;
   }
+  /* M6.3 [P0] 벽 뚫기 방지 — 반경 링 탐색은 벽 건너편 칸을 집어 '벽을 통과해 순간이동'할 수 있었다.
+     이제 걸어갈 수 있는 칸(canWalk)만 통과하는 BFS로 가장 가까운 도달 가능 칸을 찾는다(벽 교차 0). */
   function m61WalkableNearF(f, x, y, actor) {
     if (m61CanWalk(f, x, y, actor)) return { x: x, y: y };
-    for (var r = 1; r <= 4; r++) {
-      for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) {
-        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
-        if (m61CanWalk(f, x + dx, y + dy, actor)) return { x: x + dx, y: y + dy };
+    if (!M61.floors[f]) return null;
+    if (x < 0 || y < 0 || x >= G.cols || y >= G.rows) return null;
+    var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    var seen = {}; var q = [];
+    for (var d0 = 0; d0 < 4; d0++) {
+      var nx0 = x + dirs[d0][0], ny0 = y + dirs[d0][1];
+      if (nx0 < 0 || ny0 < 0 || nx0 >= G.cols || ny0 >= G.rows) continue;
+      if (!m61CanWalk(f, nx0, ny0, actor)) continue;
+      var k0 = nx0 + ',' + ny0; if (seen[k0]) continue;
+      seen[k0] = 1; q.push({ x: nx0, y: ny0, dist: 1 });
+    }
+    if (!q.length) return null;
+    var best = null, bestD = 1e9, qi = 0;
+    while (qi < q.length) {
+      var c = q[qi++];
+      var dd = Math.abs(c.x - x) + Math.abs(c.y - y);
+      if (dd < bestD) { bestD = dd; best = c; }
+      if (bestD <= 1) break;
+      if (c.dist >= 6) continue;
+      for (var d2 = 0; d2 < 4; d2++) {
+        var ax = c.x + dirs[d2][0], ay = c.y + dirs[d2][1];
+        if (ax < 0 || ay < 0 || ax >= G.cols || ay >= G.rows) continue;
+        var kk = ax + ',' + ay; if (seen[kk]) continue;
+        if (!m61CanWalk(f, ax, ay, actor)) continue;
+        seen[kk] = 1; q.push({ x: ax, y: ay, dist: c.dist + 1 });
       }
     }
-    return null;
+    return best ? { x: best.x, y: best.y } : null;
   }
   function m61TileCost(f, x, y) {
     var zid = M61.zMap[f].get(key2(x, y));
@@ -169,6 +200,14 @@
   }
 
   /* 같은 층 Dijkstra (복도 우선 · 방 관통 회피) — ctx/대상 층 지정 */
+  /* M6.3 [P0] 목표 타일 예외는 '벽 타일'만 금지 — 가구·존 규칙으로 canWalk 가 막힌 목표는 기존처럼 허용 */
+  function m61GoalOk(f, x, y) {
+    if (x < 0 || y < 0 || x >= G.cols || y >= G.rows) return false;
+    var fl = M61.floors[f]; if (!fl) return false;
+    var t = fl.tiles[y] && fl.tiles[y][x]; if (!t) return false;
+    if (t.wall && !t.door) return false;
+    return true;
+  }
   function m61DijkstraFloor(f, sx, sy, tx, ty, actor) {
     if (sx === tx && sy === ty) return [];
     var W = G.cols, H = G.rows, N = W * H;
@@ -185,7 +224,7 @@
       for (var di = 0; di < 4; di++) {
         var nx = cx + DIRS[di][0], ny = cy + DIRS[di][1];
         if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
-        var nk = ny * W + nx; if (nk !== goal && !m61CanWalk(f, nx, ny, actor)) continue;
+        var nk = ny * W + nx; if (!m61CanWalk(f, nx, ny, actor) && !(nk === goal && m61GoalOk(f, nx, ny))) continue;
         var nd = dist[cur] + m61TileCost(f, nx, ny);
         if (nd < dist[nk]) { dist[nk] = nd; prev[nk] = cur; hpush(nd, nk); }
       }
@@ -215,7 +254,7 @@
       for (var di = 0; di < 4; di++) {
         var nx = cx + DIRS[di][0], ny = cy + DIRS[di][1];
         if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
-        var nk = f * N + ny * W + nx; if (nk !== goal && !m61CanWalk(f, nx, ny, actor)) continue;
+        var nk = f * N + ny * W + nx; if (!m61CanWalk(f, nx, ny, actor) && !(nk === goal && m61GoalOk(f, nx, ny))) continue;
         var nd = dist[cur] + m61TileCost(f, nx, ny);
         if (nd < dist[nk]) { dist[nk] = nd; prev[nk] = cur; pKind[nk] = null; hpush(nd, nk); }
       }
@@ -235,7 +274,7 @@
             var tr2 = trs2[tj]; if (!m61CanUseTransit(tr2, actor)) continue;
             for (var aj = 0; aj < tr2.access.length; aj++) {
               var ax = tr2.access[aj][0], ay = tr2.access[aj][1];
-              if (!m61CanWalk(f2, ax, ay, actor) && !(f2 === toF && ax === tx && ay === ty)) continue;
+              if (!m61CanWalk(f2, ax, ay, actor) && !(f2 === toF && ax === tx && ay === ty && m61GoalOk(f2, ax, ay))) continue;
               var nk2 = f2 * N + ay * W + ax;
               var nd2 = dist[cur] + vcost;
               if (nd2 < dist[nk2]) { dist[nk2] = nd2; prev[nk2] = cur; pKind[nk2] = tr.kind; hpush(nd2, nk2); }
@@ -606,7 +645,12 @@
       if (g.servicesCount >= 2) { dbg.reason = 'svcMax'; M61.lastChoose = dbg; return null; }
       var gf = (g && typeof g.floor === 'number') ? g.floor | 0 : 0;
       if (M61.ctx !== gf) m61UseFloor(gf);
-      var st = m61WalkableNearF(gf, Math.round(g.x), Math.round(g.y), g);
+      /* M6.3 [P0] 체크아웃 직후 g.zoneId=null 이지만 아직 방 안에 서 있다 — 자기 방 안에서는 걸어 나올 수 있어야 한다(안전 BFS 대비) */
+      var _m63gz = g.zoneId || null, _m63stActor = g;
+      if (!_m63gz) {
+        try { var _m63zz = zoneAt(Math.round(g.x), Math.round(g.y)); if (_m63zz && _m63zz.type === 'room') { _m63gz = _m63zz.id; _m63stActor = { isGuest: true, zoneId: _m63gz, floor: gf }; } } catch (eGZ) {}
+      }
+      var st = m61WalkableNearF(gf, Math.round(g.x), Math.round(g.y), _m63stActor);
       dbg.st = st; dbg.gx = Math.round(g.x); dbg.gy = Math.round(g.y); dbg.zoneId = g.zoneId || null;
       if (!st) { dbg.reason = 'noSt'; M61.lastChoose = dbg; return null; }
       var zones = [];
@@ -628,7 +672,7 @@
         if (af !== bf) return af - bf;
         return serviceChance(g, b) - serviceChance(g, a);
       });
-      var actor = { isGuest: true, zoneId: g.zoneId || null, floor: gf };
+      var actor = { isGuest: true, zoneId: _m63gz, floor: gf };
       dbg.zones = zones.map(function (z) { return z.id + ':' + z.type + ':f' + (z.floorId | 0); });
       for (var zj = 0; zj < zones.length; zj++) {
         var zc = zones[zj];
@@ -1112,7 +1156,7 @@
   function m61UnlockCost(f) { return M61.unlockCost[f | 0] || 0; }
   /* M6.2.3 — 상층 해금 사전 가드(소프트락 차단): 1F 객실 ≥1 · 해금 후 잔고 ≥ 400원(최소 방 개설비) */
   var M61_UNLOCK_RESERVE = 400;
-  var M61_UNLOCK_GUARD_MSG = '1층에 객실 1개를 먼저 만들거나 방 만들 돈 400원이 남아야 해요';
+  var M61_UNLOCK_GUARD_MSG = '1층 객실 1개 이상이고 해금 후 400원 이상 필요';
   function m61FloorRoomCount(f) {
     try { var fl = M61.floors[f | 0]; if (!fl) return 0; var n = 0; for (var i = 0; i < fl.zones.length; i++) if (fl.zones[i] && fl.zones[i].type === 'room') n++; return n; } catch (e) { return 0; }
   }
@@ -1501,7 +1545,7 @@
       M61.modalMode = 'deny';
       var msg = !prevOk ? ('먼저 ' + f + '층을 열어야 해요!') : (!transitOk ? '⚠ 계단·엘리베이터가 없으면 이 층의 객실·시설을 열 수 없어요!' : (!guard.ok ? M61_UNLOCK_GUARD_MSG : '조금만 더 모으면 열려요. 손님 몇 분만 더 모셔볼까요?'));
       var guardLine = (!guard.ok && prevOk && afford && transitOk)
-        ? '<div class="m61-fm-need">🔒 1층 객실 ' + guard.room1 + '개 · 해금 후 잔고 ' + m61Num(guard.after) + '원 → 1층 객실 1개 이상 + 해금 후 400원 이상 필요</div>'
+        ? '<div class="m61-fm-need">🔒 1층 객실 ' + guard.room1 + '개 · 해금 후 잔고 ' + m61Num(guard.after) + '원 → 1층 객실 1개 이상이고 해금 후 400원 이상 필요</div>'
         : '';
       html = '<div class="m61-fm-card">' +
         '<div class="m61-fm-ribbon">🏢 ' + (f + 1) + '층 공사 현장</div>' +
@@ -1931,7 +1975,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.2.3',
+        build: 'M6.3.0',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },

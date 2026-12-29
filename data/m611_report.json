@@ -22,25 +22,25 @@
  "S2_dining": {
   "run": {
    "served": 12,
-   "steps": 3032,
+   "steps": 2484,
    "ghostN": 0,
    "eyeServes": 0,
    "bubbleBad": 0,
-   "elevArrivals": 117,
-   "stairs": 115,
-   "elevRides": 62,
-   "elevTrips": 119,
+   "elevArrivals": 92,
+   "stairs": 96,
+   "elevRides": 48,
+   "elevTrips": 94,
    "upDiners": 12,
    "upFloorSet": [
     1,
     3
    ],
    "upServeSet": {
-    "1": 7,
-    "3": 5
+    "1": 6,
+    "3": 6
    },
    "m611": {
-    "seatPaths": 10,
+    "seatPaths": 8,
     "reroutes": 0,
     "ghostBlocked": 0,
     "ghostLoadClean": 0,
@@ -50,12 +50,12 @@
     "pathReused": 0,
     "pathRecomputed": 0
    },
-   "back1F": 1
+   "back1F": 2
   },
   "eventsSample": [
    {
     "t": "phase",
-    "gid": "g_106",
+    "gid": "g_103",
     "phase": "walk",
     "floor": 3,
     "tf": 0,
@@ -66,7 +66,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_106",
+    "gid": "g_103",
     "phase": "order",
     "floor": 0,
     "tf": 0,
@@ -77,7 +77,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_111",
+    "gid": "g_110",
     "phase": "walk",
     "floor": 1,
     "tf": 0,
@@ -88,7 +88,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_111",
+    "gid": "g_110",
     "phase": "order",
     "floor": 0,
     "tf": 0,
@@ -99,7 +99,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_106",
+    "gid": "g_103",
     "phase": "eat",
     "floor": 0,
     "tf": 0,
@@ -110,7 +110,7 @@
    },
    {
     "t": "phase",
-    "gid": "g_111",
+    "gid": "g_110",
     "phase": "eat",
     "floor": 0,
     "tf": 0,
@@ -125,7 +125,7 @@
  "S3_elevator": {
   "tripCounting": {
    "arrivals": 8,
-   "rides": 6,
+   "rides": 8,
    "on2F": 1,
    "maxRiders": 1,
    "trips": 9,
@@ -142,6 +142,7 @@
      "t_fifo_4"
     ],
     "wait": [
+     "s_4",
      "t_fifo_5"
     ],
     "floor": 0
@@ -190,7 +191,7 @@
    ],
    "staircase": {
     "floor": 1,
-    "stairDelta": 1,
+    "stairDelta": 2,
     "elevDelta": 0,
     "w": null
    },
@@ -264,12 +265,12 @@
    "2F": {
     "floor": 1,
     "text": "🛏️ 2층 객실/복도를 지어 보세요",
-    "at": 1798508926967
+    "at": 1798516522330
    },
    "3F": {
     "floor": 2,
     "text": "🛏️ 3층 객실/복도를 지어 보세요",
-    "at": 1798508927821
+    "at": 1798516523129
    }
   },
   "costCopy": {
@@ -294,7 +295,7 @@
      "x": 94,
      "y": 89,
      "w": 236,
-     "h": 478
+     "h": 514
     },
     "overlap": 0,
     "corner": true,
@@ -355,11 +356,11 @@
    "alert": null,
    "toast": {
     "x": 8,
-    "y": 87,
+    "y": 144,
     "w": 80,
     "h": 53,
     "right": 88,
-    "bottom": 140
+    "bottom": 197
    },
    "overlaps": []
   },

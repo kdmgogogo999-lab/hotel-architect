@@ -602,13 +602,13 @@
       m62Stat.panelCloses = (m62Stat.panelCloses || 0) + 1;
     }
 
-    function m62BuildPackage(key) {
+    function m62BuildPackage(key, forcedRect) {
       var P = M62_PACKAGES[key]; if (!P) return null;
       var s = m62Ensure(); if (!s || !G) return null;
       var p = m62PkgPreset(key); if (!p) return null;
       try { m62EnsureLandingHere(); } catch (eLandB) {}
       var best = null;
-      try { best = m43PresetBestSpot(p); } catch (e) { best = null; }
+      try { best = forcedRect ? { rect: forcedRect } : m43PresetBestSpot(p); } catch (e) { best = null; }
       if (!best || !best.rect) { m62Toast('🛏️ 방을 지을 자리가 없어요 — 🛠️ 직접 꾸미기로 자리를 비워 주세요'); return null; }
       var rect = best.rect;
       var q = null;
@@ -1009,6 +1009,11 @@
             '<span class="m62-pm-name">' + esc(P.name) + ' <span class="m62-pm-badge">' + esc(P.badge) + '</span></span>' +
             '<span class="m62-pm-tag">' + esc(P.tag) + '</span>' +
             '<span class="m62-pm-line">' + lineHtml + '</span>' +
+            '<span class="m62-pm-bal" data-m62bal="' + k + '">' + (function () {
+              if (cur) return '보유 ' + m62Num(G.cash) + '원';
+              var after = Math.round((G.cash - (isSwap ? diff : P.price)) * 100) / 100;
+              return '보유 ' + m62Num(G.cash) + '원 → 완성 후 ' + m62Num(after) + '원' + (after < 0 ? ' · 부족 ' + m62Num(-after) + '원' : '');
+            })() + '</span>' +
             '<span class="m62-pm-comp">구성: ' + esc(P.comp) + '</span>' +
             '<span class="m62-pm-inc">예상 1박 수익: <b>' + esc(P.incomeTxt) + '</b></span>' +
           '</span>' +
@@ -1035,6 +1040,8 @@
               var ctx = m62PkgModalCtx || { mode: 'new' };
               var ok = false;
               if (ctx.mode === 'swap' && ctx.zoneId) ok = !!m62SwapPackage(ctx.zoneId, key);
+              else if (m62PkgModalCtx && m62PkgModalCtx._m63Handled) ok = true;
+              else if (window.__HA_M63_CHOOSE_PKG__ && window.__HA_M63_CHOOSE_PKG__(key)) { ok = true; try { closeModal(); } catch (e63) {} }
               else ok = !!m62BuildPackage(key);
               if (ok && !(ok && ok.needConfirm)) { try { closeModal(); } catch (e1) {} }
             });
@@ -1779,6 +1786,10 @@
         if (((G.stats && G.stats.checkins) || 0) < 3) return '🧳 손님 3명 맞이하기 (' + ((G.stats && G.stats.checkins) || 0) + '/3)';
         var rest = 0; for (var j = 0; j < zAll.length; j++) if (zAll[j].type === 'restaurant' && zAll[j].status === 'valid') rest++;
         if (rest < 1) return '🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용';
+        /* M6.3 [GPT #515 P2] — 식당을 지었어도 조리사·콩이(서빙)가 0명이면 2F 목표로 넘어가지 않는다 */
+        var chefN = 0, srvN = 0;
+        for (var sj = 0; sj < (G.staff || []).length; sj++) { var stf = G.staff[sj]; if (!stf) continue; if (stf.role === 'chef') chefN++; else if (stf.role === 'server') srvN++; }
+        if (chefN < 1 || srvN < 1) return '👨‍🍳 레스토랑 인력 고용 — 요리사 190원 · 콩이 170원';
         if (!m62Floor2Unlocked()) return '🏢 2층 열기';
         return '⭐ 손님 만족 리뷰 모으기';
       } catch (e) { return '🛏️ 방 만들기'; }
@@ -1830,6 +1841,7 @@
 .m62-pm-line { font-size:11px; font-weight:800; color:#2f7d4f; }
 .m62-pm-comp { font-size:10px; font-weight:700; color:#6b5540; line-height:1.3; }
 .m62-pm-inc { font-size:10.5px; font-weight:800; color:#a05a10; }
+.m62-pm-bal { font-size:10px; font-weight:800; color:#5b6b7a; }
 .m62-pm-policy { margin:7px 0 0; font-size:9.5px; font-weight:700; color:#7a6048; line-height:1.35; }
 .m62-pm-go { flex-shrink:0; font-size:11px; font-weight:900; color:#a6761f; }
 .m62-pm-foot { margin-top:9px; display:flex; justify-content:center; }
@@ -2124,6 +2136,8 @@
     var m62LastGuideStepKey = '';
     function m62EnsureFirstRoomEasy() {
       try {
+        /* M6.3 — 사용자가 ⋯ → 고급 꾸미기(advanced)를 고른 상태면 간단 모드로 강제 롤백하지 않는다 */
+        try { if (window.__HA_M63__ && window.__HA_M63__.uxMode && window.__HA_M63__.uxMode() === 'advanced') return false; } catch (eM63a) {}
         var s = m62Ensure(); if (!s || !s.counterStart || s.firstRoomDone) return false;
         if (typeof m40EasyOn !== 'undefined' && m40EasyOn) return false;
         if (typeof m40SetEasy === 'function') { m40SetEasy(true, true); m62Stat.easyForced = (m62Stat.easyForced || 0) + 1; return true; }
@@ -2199,7 +2213,10 @@
         }
       } catch (e0) {}
       for (var i = 0; i < out.staff.length; i++) out.staffTotal += out.staff[i].cost || 0;
-      out.canAfford = out.cash >= out.total;
+      out.grandTotal = out.total + out.staffTotal;
+      out.short = Math.max(0, out.grandTotal - out.cash);
+      out.canAfford = out.cash >= out.grandTotal;
+      out.grandTxt = (out.staff.length ? ('설치 ' + m62Num(out.total) + '원 + 인력 ' + m62Num(out.staffTotal) + '원 = 최소 ' + m62Num(out.grandTotal) + '원') : ('총 설치비 ' + m62Num(out.total) + '원'));
       out.installTxt = '총 설치비 ' + m62Num(out.total) + '원'; 
       if (out.staff.length) {
         var parts = []; for (var j = 0; j < out.staff.length; j++) parts.push(out.staff[j].name + (out.staff[j].have ? ' (이미 있음)' : ' ' + m62Num(out.staff[j].cost) + '원'));
@@ -2222,7 +2239,8 @@
           '<div class="m62-fg-row"><span>시설</span><b>' + m62Esc(inf.title) + ' · ' + m62Esc(inf.presetName) + '</b></div>' +
           '<div class="m62-fg-row"><span>설치비</span><b>' + m62Esc(inf.installTxt) + '</b></div>' +
           '<div class="m62-fg-row"><span>인력</span><b>' + m62Esc(inf.staffTxt || '추가 인력 없음') + '</b></div>' +
-          '<div class="m62-fg-row"><span>보유</span><b>' + m62Num(inf.cash) + '원' + (inf.canAfford ? '' : (' · 부족 ' + m62Num(inf.total - inf.cash) + '원')) + '</b></div>' +
+          '<div class="m62-fg-row"><span>총액</span><b>' + m62Esc(inf.grandTxt || inf.installTxt) + '</b></div>' +
+          '<div class="m62-fg-row"><span>보유</span><b>' + m62Num(inf.cash) + '원' + (inf.short > 0 ? (' · 부족 ' + m62Num(inf.short) + '원') : '') + '</b></div>' +
           (inf.best ? '' : '<p class="m62-fg-warn">지금은 자동 설치 자리가 부족해요 — 빈 칸을 비우거나 🛠️ 직접 꾸미기로 공간을 먼저 만들어요.</p>') +
           '<div class="m62-fg-acts">' +
           (inf.best ? '<button type="button" class="m62-fg-ok" data-m62fgset="1">🍽️ 세트 놓기</button>' : '') +
@@ -2343,6 +2361,15 @@
         state: function () { return m62Json(m62Ensure()) || {}; },
         openPackages: function (mode, zoneId) { return m62OpenPackageModal(mode || 'new', zoneId || null); },
         choosePackage: function (key) { return m62BuildPackage(key); },
+        buildPackageAt: function (key, rect) { return m62BuildPackage(key, rect); },
+        quotePackageAt: function (key, rect) {
+          try {
+            var P = M62_PACKAGES[key]; if (!P) return { ok: false, reason: 'bad' };
+            var p = m62PkgPreset(key); var q = m43PresetQuote(p, rect);
+            return q && q.ok ? { ok: true, total: q.total, door: q.door || null } : { ok: false, reason: (q && q.reason) || '자리 없음' };
+          } catch (e) { return { ok: false, reason: 'err' }; }
+        },
+        packagesUsed: function () { return M62_PKG_ORDER.slice(); },
         swapPackage: function (zoneId, key, opts) { return m62SwapPackage(zoneId, key, opts); },
         precheckSwap: function (zoneId, key) {
           try {

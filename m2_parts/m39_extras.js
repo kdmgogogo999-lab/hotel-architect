@@ -117,8 +117,7 @@
         const nx = cx + DIRS[di][0], ny = cy + DIRS[di][1];
         if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
         const nk = ny * W + nx;
-        const isGoal = nk === goal;
-        if (!isGoal && !canWalk(nx, ny, actor)) continue;
+        if (!canWalk(nx, ny, actor)) continue;
         const nd = dist[cur] + m39TileCost(nx, ny);
         if (nd < dist[nk]) {
           dist[nk] = nd; prev[nk] = cur;

@@ -326,7 +326,7 @@
     "elevTrips": 13,
     "swapsUndone": 0,
     "autoCleanAll": 0,
-    "openingFrozen": 19,
+    "openingFrozen": 24,
     "undoCalls": 0,
     "crossPaths": 41,
     "premiumCharged": 0,
@@ -337,14 +337,14 @@
      "rate": 168,
      "bonus": 0.12,
      "extra": 18,
-     "at": 68.54999999999825
+     "at": 69.74999999999818
     },
-    "lastNewAt": 1798508950504,
+    "lastNewAt": 1798516543931,
     "railClicks": 5,
     "lastElevTrip": {
      "from": 3,
      "to": 4,
-     "at": 115.1499999999956
+     "at": 116.24999999999554
     }
    }
   },
@@ -410,7 +410,7 @@
      "inRoom@4",
      "toRoom@1"
     ],
-    "cash": 168340.42,
+    "cash": 168340.47,
     "rev": 336
    }
   },
@@ -554,7 +554,7 @@
    "sideBottom": 398,
    "vpRight": 384,
    "vpTop": 81,
-   "vpBottom": 702,
+   "vpBottom": 742,
    "guideTop": null,
    "guideRight": null
   },
@@ -635,7 +635,7 @@
   ],
   "after": {
    "vis": false,
-   "gt": 0.3,
+   "gt": 0.39999999999999997,
    "meta": {
     "opening3Done": true,
     "firstGuest": "하늘"

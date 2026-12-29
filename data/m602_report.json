@@ -241,7 +241,7 @@
           "text": "🧹 청소 중",
           "icon": false,
           "x": 204,
-          "y": 243
+          "y": 263
         }
       ],
       "labels": []
@@ -253,7 +253,7 @@
     },
     "stress100": {
       "stalls": 0,
-      "maxWait": 22.3,
+      "maxWait": 22,
       "minClean": 45,
       "final": {
         "clean": 75,
@@ -273,8 +273,8 @@
         "lastInsp": {
           "pst": 0,
           "after": 0,
-          "sh": 491,
-          "ch": 491
+          "sh": 528,
+          "ch": 528
         }
       }
     }
@@ -346,7 +346,7 @@
         },
         "guestId": "g_9",
         "day": 22,
-        "at": 1798509016233
+        "at": 1798516601817
       },
       "lastFee": {
         "base": 150,
@@ -404,7 +404,7 @@
     "bar": {
       "rect": {
         "x": 6,
-        "y": 543,
+        "y": 583,
         "w": 372,
         "h": 153
       },
@@ -412,7 +412,7 @@
         {
           "kind": "single",
           "x": 72,
-          "y": 624,
+          "y": 664,
           "w": 115,
           "h": 68,
           "text": "싱글 1×2사용 중"
@@ -420,7 +420,7 @@
         {
           "kind": "queen",
           "x": 192,
-          "y": 624,
+          "y": 664,
           "w": 115,
           "h": 68,
           "text": "퀸 2×2차액 -899원899원 환급 = 기존 환급 1,280원 − 새 퀸 381원"
@@ -428,7 +428,7 @@
         {
           "kind": "twin",
           "x": 312,
-          "y": 624,
+          "y": 664,
           "w": 115,
           "h": 68,
           "text": "트윈 2×2차액 -899원899원 환급 = 기존 환급 1,280원 − 새 트윈 381원"
@@ -441,17 +441,17 @@
         "x": 94,
         "y": 89,
         "w": 236,
-        "h": 517,
-        "bottom": 606
+        "h": 556,
+        "bottom": 645
       },
       "scrollTop": 0,
-      "scrollHeight": 620,
-      "clientHeight": 515,
-      "bodyH": 569
+      "scrollHeight": 643,
+      "clientHeight": 554,
+      "bodyH": 592
     },
     "scroll": [
-      105,
-      105
+      89,
+      89
     ],
     "result": {
       "clicks": [
@@ -503,12 +503,12 @@
         "bedSwaps": 1,
         "openingCuts": 3,
         "barShows": 1,
-        "inspCalls": 12,
+        "inspCalls": 11,
         "lastInsp": {
-          "pst": 105,
-          "after": 105,
-          "sh": 646,
-          "ch": 515
+          "pst": 89,
+          "after": 89,
+          "sh": 681,
+          "ch": 554
         }
       },
       "bar": {
@@ -694,7 +694,7 @@
       },
       "m49": {
         "opened": true,
-        "openedAt": 1798509041085,
+        "openedAt": 1798516623717,
         "openedCount": 1,
         "lastResult": "skip",
         "skippedOpen": true

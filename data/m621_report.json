@@ -37,7 +37,7 @@
    "honeyMult": 1,
    "feverMult": 1,
    "day": 1,
-   "at": 0.2
+   "at": 0.39999999999999997
   },
   "regHon": {
    "guestId": "g_reg_hon",
@@ -49,7 +49,7 @@
    "honeyMult": 1.15,
    "feverMult": 1,
    "day": 1,
-   "at": 0.2
+   "at": 0.39999999999999997
   },
   "regNatFever": {
    "guestId": "g_reg_nat2",
@@ -61,7 +61,7 @@
    "honeyMult": 1,
    "feverMult": 2,
    "day": 1,
-   "at": 0.2
+   "at": 0.39999999999999997
   },
   "regHonFever": {
    "guestId": "g_reg_hon2",
@@ -73,7 +73,7 @@
    "honeyMult": 1.15,
    "feverMult": 2,
    "day": 1,
-   "at": 0.2
+   "at": 0.39999999999999997
   },
   "regNatDelta": 1.25,
   "regHonDelta": 1.44,
@@ -93,12 +93,12 @@
  "S3_legacy_reset": {
   "ok": true,
   "before": {
-   "feverUntil": 20.2,
+   "feverUntil": 20.4,
    "streak": 0,
    "feverCount": 1,
    "regulars": 1,
    "polaroids": 4,
-   "restUntil": 90.2,
+   "restUntil": 90.4,
    "missionShown": false,
    "pkgKeys": 1
   },
@@ -194,7 +194,7 @@
   "modalCur": {
    "disabled": true,
    "curAttr": true,
-   "text": "🍯허니 우드 아늑아늑함 · 팁 소폭 ↑현재 적용 중구성: 바닥 원목 마루 + 벽·문 + 원목 옷장·무드등 포함 6종예상 1박 수익: 약 150원/박 · 팁 +15%✓ 적용 중",
+   "text": "🍯허니 우드 아늑아늑함 · 팁 소폭 ↑현재 적용 중보유 2,200원구성: 바닥 원목 마루 + 벽·문 + 원목 옷장·무드등 포함 6종예상 1박 수익: 약 150원/박 · 팁 +15%✓ 적용 중",
    "otherDisabled": false
   },
   "placed": {
@@ -259,7 +259,7 @@
   "preFever": 4,
   "fever": {
    "active": true,
-   "until": 320.3,
+   "until": 320.4,
    "remain": 20,
    "count": 1,
    "streak": 0,
@@ -296,7 +296,7 @@
   "polaroid": {
    "got": {
     "day": 1,
-    "at": 0.3
+    "at": 0.39999999999999997
    },
    "text": " 📸 몽글 폴라로이드 앨범 1/6 — 특별한 순간을 한 장씩 모아요! 🏨 첫 손님 체크인 📅 1일차 획득 ❔ ??? 퀸·트윈 침대에 커플이 묵으면 ❔ ??? 바에서 첫 한 잔을 대접하면 ❔ ??? 만족 5연속으로 몽글타임이 터지면 ❔ ??? 2층을 열면 ❔ ??? 단골 손님이 다시 오면 모은 사진은 저장·재로드해도 그대로 남아 있어요 ✨ ",
    "has1": true,
@@ -314,7 +314,7 @@
  },
  "S8_gpt_round8": {
   "rest0": 90000,
-  "restAfterGameTime": 89517,
+  "restAfterGameTime": 89677,
   "missionAt300game": false,
   "quest": {
    "hidden": true,
@@ -322,7 +322,7 @@
    "tick": null
   },
   "at59": {
-   "remain": 30517,
+   "remain": 30677,
    "shown": false,
    "visible": false,
    "pending": true
@@ -352,7 +352,7 @@
     "honeyMult": 1,
     "feverMult": 1,
     "day": 3,
-    "at": 300.300000000034
+    "at": 300.400000000034
    },
    "totalDelta": 1.25,
    "paid": true

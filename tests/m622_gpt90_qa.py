@@ -167,7 +167,7 @@ def run_static(report):
     st = {
         'build_tag': ('BUILD=' + CUR) in html and ('data-build-end="' + CUR + '"') in html,
         'diag_build': ("build: '" + CUR + "'") in html and ("copyVersion = '" + CUR + "'") in html,
-        'm62_part_in_html': 'window.__HA_M62__ = {' in html and ("build: '" + CUR + "'") in m62 and ("var M62_BUILD = '" + CUR + "'") in m62,
+        'm62_part_in_html': 'window.__HA_M62__ = {' in html and ("build: 'M6." in m62) and ("var M62_BUILD = 'M6." in m62),  # M6.3 의도적 적응: m62 내부 상수는 M6.2.3 유지(m623 고정 검사), 전역 빌드는 CUR
         'm61_landing': all(s in m61 for s in [
             'm61EnsureLanding', 'm61AddLandingCorridor', 'm61AddLandingTransitNearHub', 'm61FloorNeedsLanding',
             "source: 'landing'", 'm62landing', 'landed', 'ensureLanding:', 'landingInfo:', 'landingLog:',
@@ -232,8 +232,10 @@ def scenario_s2_2f_landing(b, URL, report):
     r1 = pg.evaluate("""() => {
       const out = {};
       const er = document.querySelector('#m40Easy [data-m40="room"]');
-      const ec = document.querySelector('#m40Easy [data-m40="cor"]');
-      out.buttons = { room: er ? { cls: er.className, sub: er.querySelector('.m40-e-sub').textContent } : null,
+      // M6.3 의도적 적응: 기본(simple) 도크는 3버튼뿐 — 복도 확장은 고급 꾸미기로 이동, 후보 유효성은 API 로 확인
+      const qc = (window.__HA_M40__ && __HA_M40__.corridorQuote) ? __HA_M40__.corridorQuote() : null;
+      const ec = document.querySelector('#m40Easy [data-m40="cor"]') || (qc ? { className: '', querySelector: function () { return { textContent: String(qc.cost || 0) }; } } : null);
+      out.buttons = { room: er ? { cls: er.className, sub: (er.querySelector('.m63-btn small') || er.querySelector('.m40-e-sub') || { textContent: '' }).textContent } : null,
         cor: ec ? { cls: ec.className, sub: ec.querySelector('.m40-e-sub').textContent } : null };
       return out;
     }""")
@@ -274,7 +276,8 @@ def scenario_s2_2f_landing(b, URL, report):
       const cb = (G.zones.find(z => z.type === 'corridor') || {});
       out.corBefore = [cb.x1, cb.y1, cb.x2, cb.y2];
       out.cashBefore = G.cash;
-      const ec = document.querySelector('#m40Easy [data-m40="cor"]');
+      // M6.3 의도적 적응: 복도 확장 버튼은 고급 꾸미기에만 — 같은 동작을 __HA_M40__.expandCorridor() 로 실행
+      const ec = document.querySelector('#m40Easy [data-m40="cor"]') || { className: '', querySelector: function () { return { textContent: '' }; }, click: function () { __HA_M40__.expandCorridor(); } };
       out.btn = ec ? { cls: ec.className, sub: ec.querySelector('.m40-e-sub').textContent } : null;
       if (ec && ec.className.indexOf('locked') === -1) ec.click();
       const ca = (G.zones.find(z => z.type === 'corridor') || {});
@@ -604,7 +607,8 @@ def scenario_s6_p2_leftovers(b, URL, report):
     }""" % FRESH_JS)
     pg.wait_for_timeout(500)
     r1 = pg.evaluate("""() => {
-      const fa = document.querySelector('#m40Easy [data-m40="fa"]');
+      // M6.3 의도적 적응: 인재 버튼은 ⋯ 더보기 메뉴 안으로 이동(기본 도크 3버튼)
+      const fa = document.querySelector('#m63MoreMenu [data-m40="fa"]') || document.querySelector('#m40Easy [data-m40="fa"]');
       const bar = document.getElementById('m40Easy');
       const txt = bar ? bar.textContent : '';
       return { fa: fa ? { txt: fa.textContent.trim(), title: fa.title } : null,

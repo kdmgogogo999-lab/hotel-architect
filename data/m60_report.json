@@ -33,7 +33,7 @@
       "carrying": true,
       "domeOpen": 0,
       "x": 162,
-      "y": 319,
+      "y": 318,
       "ppu": 140,
       "bodyV": 0.93,
       "earsV": 1.022,
@@ -153,7 +153,7 @@
         "spawnedParty": 2,
         "spawnedCouple": 2,
         "spawnedFriend": 0,
-        "noRoomDrops": 9,
+        "noRoomDrops": 10,
         "bookings": 1,
         "bookingFails": 0,
         "rollbacks": 0,
@@ -367,7 +367,7 @@
           "spawnedParty": 205,
           "spawnedCouple": 203,
           "spawnedFriend": 2,
-          "noRoomDrops": 9,
+          "noRoomDrops": 10,
           "bookings": 104,
           "bookingFails": 0,
           "rollbacks": 0,
@@ -419,7 +419,7 @@
       "total": 240,
       "partyGuests": 0,
       "spawned": 60,
-      "noRoomDrops": 20
+      "noRoomDrops": 21
     }
   },
   "A3_visuals": {
@@ -455,11 +455,11 @@
     },
     "overlay": {
       "o1": {
-        "frames": 276,
-        "heartsDrawn": 78,
-        "zzDrawn": 414,
+        "frames": 296,
+        "heartsDrawn": 86,
+        "zzDrawn": 444,
         "waveDrawn": 0,
-        "lastHeartAt": 18.850000000000133,
+        "lastHeartAt": 19.000000000000135,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -470,11 +470,11 @@
         }
       },
       "o2": {
-        "frames": 400,
-        "heartsDrawn": 78,
-        "zzDrawn": 600,
+        "frames": 416,
+        "heartsDrawn": 86,
+        "zzDrawn": 624,
         "waveDrawn": 0,
-        "lastHeartAt": 18.850000000000133,
+        "lastHeartAt": 19.000000000000135,
         "last": {
           "bookingId": "bk_3",
           "family": "twinBed",
@@ -485,7 +485,7 @@
         }
       },
       "lb1": {
-        "t": 9.298400000000372,
+        "t": 8.109600000000558,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -495,7 +495,7 @@
         "shared": false
       },
       "lb2": {
-        "t": 9.815299999999814,
+        "t": 8.609700000000187,
         "bookingId": "bk_3",
         "family": "twinBed",
         "pose": 0,
@@ -573,7 +573,7 @@
         "powerBase": 2,
         "powerTarget": 2.7,
         "mult": 1,
-        "tick": 437,
+        "tick": 438,
         "day": 10,
         "season": "summer"
       },
@@ -581,7 +581,7 @@
         "powerBase": 2.5,
         "powerTarget": 3.4,
         "mult": 1.25,
-        "tick": 526,
+        "tick": 527,
         "day": 10,
         "season": "summer"
       }

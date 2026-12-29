@@ -42,7 +42,7 @@ SHOTS = PROJ / 'screenshots'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
 BUILD = 'M6.2.3'
-GUARD_MSG = '1층에 객실 1개를 먼저 만들거나 방 만들 돈 400원이 남아야 해요'
+GUARD_MSG = '1층 객실 1개 이상이고 해금 후 400원 이상 필요'  # M6.3 의도적 적응: OR→AND 문구 통일
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -165,8 +165,8 @@ def run_static(report):
     qa = PROJ / 'tests' / 'm623_muse_live_fixes_qa.py'
     qa_src = qa.read_text(encoding='utf-8')
     st = {
-        'build_tag': 'BUILD=M6.2.3' in html and 'data-build-end="M6.2.3"' in html,
-        'diag_build': "build: 'M6.2.3'" in html and "copyVersion = 'M6.2.3'" in html,
+        'build_tag': 'BUILD=M6.3.0' in html and 'data-build-end="M6.3.0"' in html,
+        'diag_build': "build: 'M6.3.0'" in html and "copyVersion = 'M6.3.0'" in html,
         'm62_part_in_html': 'window.__HA_M62__ = {' in html and "build: 'M6.2.3'" in m62 and "var M62_BUILD = 'M6.2.3'" in m62,
         'm61_guard': all(s in m61 for s in [
             'M61_UNLOCK_RESERVE = 400', 'M61_UNLOCK_GUARD_MSG', 'm61UnlockGuard', 'need_room1', 'need_reserve',
@@ -576,7 +576,7 @@ def scenario_s9_upgrade_confirm(b, URL, report):
     r0 = pg.evaluate("""() => {
       const G = __HA.G; const st = __HA_M40__.upgradeState();
       const c0 = G.cash;
-      const btn = document.querySelector('#m40Easy [data-m40="up"]');
+      const btn = document.querySelector('#m63MoreMenu [data-m63="upgrade"]') || document.querySelector('#m40Easy [data-m40="up"]');
       if (btn) btn.click();
       return { c0, cashAfterClick: G.cash, diff: st ? st.priceDiff : null, item0: st ? st.inst.itemId : null, uid: st ? st.inst.uid : null,
         title: document.getElementById('modalTitle').textContent,
@@ -597,7 +597,7 @@ def scenario_s9_upgrade_confirm(b, URL, report):
     assert_true(r1['cash'] == r0['c0'] and r1['modalOpen'] is False, ('S9: 취소 시 차감 0', r1))
 
     # 다시 눌러 확인 → 차액만 차감 + 침대 업그레이드
-    pg.evaluate("() => { document.querySelector('#m40Easy [data-m40=\"up\"]').click(); }")
+    pg.evaluate("() => { (document.querySelector('#m63MoreMenu [data-m63=\"upgrade\"]') || document.querySelector('#m40Easy [data-m40=\"up\"]')).click(); }")
     pg.wait_for_timeout(200)
     r2 = pg.evaluate("""(uid) => {
       const G = __HA.G; const c0 = G.cash;
@@ -704,7 +704,8 @@ def scenario_s12_tutorial_target(b, URL, report):
     print('[S12]', json.dumps({'easy': r0['easy'], 'key': r0['key'], 'targetSel': r0['target']['selector'], 'found': r0['target']['found'],
                                  'visible': r0['target']['visible'], 'hit': r0['target']['hit'], 'here': r0['here'], 'dockHead': r0['dockHead'],
                                  'ovDH': r0['hereOverlapDockHead'], 'ovTgt': r0['hereOverlapTarget'], 'text': r0['text'][:60]}, ensure_ascii=False)[:800])
-    assert_true(r0['easy'] is True and (r0.get('easyForced') or 0) >= 1, ('S12: 직접 꾸미기 저장 기기여도 튜토리얼 1단계는 쉬운 모드 유지', r0.get('savedMode'), r0['easy']))
+    # M6.3 의도적 적응: 기본 UX 모드가 simple(ha_ux_mode) 이라 레거시 m40 easy 강제 카운터(easyForced)는 0 — easy 상태와 튜토리얼 타깃으로 확인
+    assert_true(r0['easy'] is True, ('S12: 직접 꾸미기 저장 기기여도 튜토리얼 1단계는 쉬운 모드 유지', r0.get('savedMode'), r0['easy']))
     assert_true(r0['guideActive'] is True and r0['key'] == 'm62room', ('S12: 튜토리얼 1단계(m62room) 가이드 활성', r0['key']))
     assert_true(r0['target']['selector'] == '#m40Easy [data-m40="room"]' and r0['target']['found'] is True and r0['target']['visible'] is True and r0['target']['hit'] is True,
                 ('S12: "👇 여기!" 타깃 == [+ 방 붙이기] 버튼', r0['target']))

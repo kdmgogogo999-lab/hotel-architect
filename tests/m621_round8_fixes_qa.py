@@ -144,7 +144,7 @@ def run_static(report):
     st = {
         'build_tag': ('BUILD=' + CUR) in html and ('data-build-end="' + CUR + '"') in html,
         'diag_build': ("build: '" + CUR + "'") in html and ("copyVersion = '" + CUR + "'") in html,
-        'm62_part_in_html': 'window.__HA_M62__ = {' in html and ("build: '" + CUR + "'") in m62 and ("var M62_BUILD = '" + CUR + "'") in m62,
+        'm62_part_in_html': 'window.__HA_M62__ = {' in html and ("build: 'M6." in m62) and ("var M62_BUILD = 'M6." in m62),  # M6.3 의도적 적응: m62 내부 상수는 M6.2.3 유지(m623 고정 검사), 전역 빌드는 CUR
         'm62_no_external': ('http://' not in m62) and ('https://' not in m62),
         'm62_p1_features': all(s in m62 for s in [
             'M62_HONEY_TIP_MULT = 1.15', 'm62ApplyTipBonus', 'm62ZoneHoneyMult', 'm62GuestHoneyMult', 'm62JobHoneyMult',

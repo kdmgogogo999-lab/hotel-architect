@@ -134,7 +134,7 @@ def run_static(report):
     st = {
         'build_tag': ('BUILD=' + CUR) in html and ('data-build-end="' + CUR + '"') in html,
         'diag_build': ("build: '" + CUR + "'") in html and ("copyVersion = '" + CUR + "'") in html,
-        'm62_part_in_html': 'window.__HA_M62__ = {' in html and ("build: '" + CUR + "'") in m62,
+        'm62_part_in_html': 'window.__HA_M62__ = {' in html and ("build: 'M6." in m62),  # M6.3 의도적 적응: m62 내부 상수 M6.2.3 유지
         'm62_no_external': ('http://' not in m62) and ('https://' not in m62),
         'm613_part_bumped': 'window.__HA_M613__ = {' in html and ("build: '" + CUR + "'") in m613,
         'm62_features': all(s in m62 for s in ['M62_VERIFIED_FACILITIES', 'M62_HIDDEN_FACILITIES', "['pool', 'dance']", 'M62_PACKAGES', 'M62_FEVER_STREAK = 5', 'M62_FEVER_SEC = 20', 'M62_FEVER_MULT = 2.0', 'M62_REG_BONUS_PCT = 0.25', 'M62_POLAROIDS', 'm62BuildCounterStart', 'M62_REST_MIN = 60', 'M62_REST_MAX = 120', 'm62MissionTick', 'compatSeedRoom', 'm62SwapPackage']),

@@ -40,7 +40,7 @@
             "key": "staff:s_10",
             "text": "조리 완료!",
             "merged": 2,
-            "at": 7109
+            "at": 5561
           }
         },
         "isActiveChef": true,
@@ -150,8 +150,8 @@
           "state": {
             "visible": true,
             "big": true,
-            "shownAt": 8623.799999999814,
-            "until": 11123.799999999814,
+            "shownAt": 6560.9000000003725,
+            "until": 9060.900000000373,
             "season": 1,
             "seasonKey": "summer",
             "day": 8,
@@ -163,7 +163,7 @@
             "idx": 1,
             "day": 8,
             "big": true,
-            "at": 1798509055301,
+            "at": 1798516633208,
             "text": "☀️ 여름 — 햇살이 쨍쨍해요! 시원한 방으로 모실게요!"
           },
           "rect": {
@@ -193,8 +193,8 @@
           "state": {
             "visible": true,
             "big": false,
-            "shownAt": 8625.799999999814,
-            "until": 11125.799999999814,
+            "shownAt": 6562.4000000003725,
+            "until": 9062.400000000373,
             "season": 2,
             "seasonKey": "autumn",
             "day": 16,
@@ -206,7 +206,7 @@
             "idx": 2,
             "day": 16,
             "big": false,
-            "at": 1798509055303,
+            "at": 1798516633210,
             "text": "🍁 가을 — 낙엽이 바스락바스락, 포근한 가을이 왔어요."
           },
           "rect": {
@@ -226,12 +226,12 @@
       "dock": {
         "openS": {
           "collapsed": false,
-          "dockH": 122,
+          "dockH": 82,
           "vpY": 81,
-          "vpH": 621,
+          "vpH": 661,
           "vh": 824,
-          "vpRatio": 0.754,
-          "freeRatio": 0.754,
+          "vpRatio": 0.802,
+          "freeRatio": 0.802,
           "toggleText": "▼ 접기",
           "headVisible": true
         },
@@ -354,8 +354,8 @@
       "cashAfter": 2345.54,
       "dayAfter": 2,
       "repCash": 2345.54,
-      "repTxn": "8a87a403-8851-df6d:1:DAY_CLOSE",
-      "txn": "8a87a403-8851-df6d:1:DAY_CLOSE",
+      "repTxn": "ba8e4bfa-77d4-57ce:1:DAY_CLOSE",
+      "txn": "ba8e4bfa-77d4-57ce:1:DAY_CLOSE",
       "revBefore": 9,
       "revAfter": 10,
       "snapDay": 2,
@@ -365,17 +365,17 @@
         "day": 1,
         "cash": 2345.54,
         "reportCash": 2345.54,
-        "txn": "8a87a403-8851-df6d:1:DAY_CLOSE"
+        "txn": "ba8e4bfa-77d4-57ce:1:DAY_CLOSE"
       },
       "legacyKey": null,
       "lastClose": {
-        "txn": "8a87a403-8851-df6d:1:DAY_CLOSE",
+        "txn": "ba8e4bfa-77d4-57ce:1:DAY_CLOSE",
         "day": 1,
         "ok": true,
         "cash": 2345.54,
         "saveRev": 6,
         "journal": true,
-        "at": 1798509063006
+        "at": 1798516639767
       },
       "cashCent": true,
       "repCashCent": true
@@ -385,7 +385,7 @@
         "day": 2,
         "cash": 2345.54,
         "journalKeys": [
-          "8a87a403-8851-df6d:1:DAY_CLOSE"
+          "ba8e4bfa-77d4-57ce:1:DAY_CLOSE"
         ],
         "hasTxn": true,
         "repCash": 2345.54
@@ -415,7 +415,7 @@
         "day": 2,
         "cash": 5000,
         "journalKeys": [
-          "8a87a403-8851-df6d:1:DAY_CLOSE"
+          "ba8e4bfa-77d4-57ce:1:DAY_CLOSE"
         ],
         "lastReportCash": 2345.54
       }
@@ -461,7 +461,7 @@
       },
       "hasRepairBtn": true,
       "hasStatus": true,
-      "htmlSnip": "a-zone=\"z_5\" title=\"교체 · 차액 +314원 · 314원 지불 = 새 싱글 314원 − 기존 환급 0원\"><b>싱글</b> <small>1×2</small><em>차액 +314원</em></button><button type=\"button\" class=\"m601-bs-btn on blocked\" data-m601bed=\"queen\" data-zone=\"z_5\" title=\"현재 침대예요\"><b>퀸</b> <small>2×2</small><em>사용 중</em></button><button type=\"button\" class=\"m601-bs-btn\" data-m601bed=\"twin\" data-zone=\"z_5\" title=\"교체 · 차액 +381원 · 381원 지불 = 새 트윈 381원 − 기존 환급 0원\"><b>트윈</b> <small>2×2</small><em>차액 +381원</em></button></div><div class=\"m601-bs-note\">현재: 퀸 · 빈 객실·접근 경로 사전 검증 후 교체</div><div class=\"m602-bs-basis\">환급 근거: 기존 침대는 스타터/선물 지급이라 환급 0원 · 새 침대는 카탈로그 가격 기준</div></div>"
+      "htmlSnip": "l>1×2</small><em>차액 +314원</em></button><button type=\"button\" class=\"m601-bs-btn on blocked\" data-m601bed=\"queen\" data-zone=\"z_5\" title=\"현재 침대예요\"><b>퀸</b> <small>2×2</small><em>사용 중</em></button><button type=\"button\" class=\"m601-bs-btn\" data-m601bed=\"twin\" data-zone=\"z_5\" title=\"교체 · 차액 +381원 · 381원 지불 = 새 트윈 381원 − 기존 환급 0원\"><b>트윈</b> <small>2×2</small><em>차액 +381원</em></button></div><div class=\"m601-bs-note\">현재: 퀸 · 빈 객실·접근 경로 사전 검증 후 교체</div><div class=\"m602-bs-basis\">환급 근거: 기존 침대는 스타터/선물 지급이라 환급 0원 · 새 침대는 카탈로그 가격 기준</div></div><div class=\"m63-row\"><span>🛏️ 객실 상태</span><b>🔴 영업중지 · 🔧 침대 고장 · 청결 100</b></div>"
     },
     "repair_flow": {
       "zid": "z_5",
@@ -977,7 +977,7 @@
               "res": []
             }
           ],
-          "steps": 11,
+          "steps": 12,
           "bedErr": null
         }
       }

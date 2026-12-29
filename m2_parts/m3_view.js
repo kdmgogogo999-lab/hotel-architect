@@ -800,6 +800,12 @@
       const step = Math.min(0.06, Math.max(0.001, dt || 0.016));
       // 순간이동(새 게임·슬롯 전환·리로드)은 보간하지 않고 바로 붙인다
       if (Math.hypot(x - st.vx, y - st.vz) > 1.8) { st.vx = x; st.vz = y; st.pvx = x; st.pvz = y; st.speed = 0; st.amp = 0; }
+      // M6.3 [P0] 보간(코너 둥글게)이 벽 모서리를 시각적으로 뚫지 않도록 — 벽 타일을 가로지르면 즉시 스냅
+      try {
+        if (typeof window !== 'undefined' && window.__HA_M63_VIS_BLOCK__ && (Math.abs(x - st.vx) + Math.abs(y - st.vz)) > 0.02) {
+          if (window.__HA_M63_VIS_BLOCK__(st.vx, st.vz, x, y)) { st.vx = x; st.vz = y; }
+        }
+      } catch (eVG) {}
       // 부드러운 추적(코너를 둥글게 돈다) — 13/s 시정수 ≈ 0.08초
       const kk = 1 - Math.exp(-step * 13);
       st.vx += (x - st.vx) * kk;
@@ -1660,6 +1666,8 @@
       }
       // M5.1 — 레스토랑 접시/대기 타이머/명대사 말풍선/설치 임팩트 (Canvas 2D 오버레이)
       if (typeof window !== 'undefined' && window.__HA_M51_DRAW__) { try { window.__HA_M51_DRAW__.overlay({ ctx: ctx, project: project, cam: cam, t: t, dt: dt, sc: sc, W: W, H: H }); } catch (eM51o) {} }
+      // M6.3 — 반짝이는 빈 슬롯(층별 청사진) · 1탭 미리보기 강조 (Canvas 2D 오버레이)
+      if (typeof window !== 'undefined' && window.__HA_M63_DRAW__) { try { window.__HA_M63_DRAW__.overlay({ ctx: ctx, project: project, cam: cam, t: t, dt: dt, sc: sc, W: W, H: H, pill: pill, diamond: diamond }); } catch (eM63d) {} }
     }
 
     // ---- tint & night glows ----
@@ -1851,6 +1859,9 @@
           }
         }
       }
+      if (typeof window !== 'undefined' && window.__HA_M63_TAP__) {
+        try { const tt0 = screenToTile(sx, sy); if (window.__HA_M63_TAP__(sx, sy, tt0)) return; } catch (eM63t) {}
+      }
       let hit = null, best = 30;
       for (let i = 0; i < G.guests.length; i++) {
         const g = G.guests[i];
@@ -2021,7 +2032,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.2.3', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.3.0', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,
