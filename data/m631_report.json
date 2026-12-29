@@ -1,6 +1,6 @@
 {
- "build": "M6.5.0",
- "ts": "2026-12-29 23:26:54",
+ "build": "M6.5.1",
+ "ts": "2026-12-30 04:57:20",
  "S1_static": {
   "build_tag": true,
   "diag_build": true,
@@ -24,7 +24,7 @@
  },
  "S2_corridor_first": {
   "fresh": {
-   "build": "M6.5.0",
+   "build": "M6.5.1",
    "cols": 36,
    "rows": 22,
    "entry": {
@@ -167,7 +167,7 @@
    "wallBlocks": 0,
    "minCash": 186,
    "cash": 23184,
-   "rep": 2.75,
+   "rep": 2.74,
    "goal": "🎯 🍽️ 레스토랑 짓기 — 완공 보상 요리사 1명 무료!",
    "zones": [
     "lobby:valid",
@@ -360,7 +360,7 @@
    "ovHud": 0,
    "ovChip": 0,
    "mt": "55px",
-   "hudText": "✨ 0/5 📸 0/6 👑 0 🎯 🍽️ 레스토랑 짓기 — 완공 보상 요리사 1명 무료!"
+   "hudText": "✨ 몽글 0/5 📸 앨범 0/6 👑 단골 0 명 🎯 🍽️ 레스토랑 짓기 — 완공 보상 요리사 1명 무료!"
   },
   "review": {
    "normal": {
@@ -410,8 +410,8 @@
    "spent": 180,
    "brokenLeft": 0,
    "rep": 1,
-   "modal": false,
-   "modalTitle": "🔧 고장 수리 — 방법을 골라 주세요"
+   "modal": true,
+   "modalTitle": "🎯 시설 퀘스트 — 레스토랑"
   },
   "goalTap": {
    "attr": "1",

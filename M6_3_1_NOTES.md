@@ -81,3 +81,5 @@
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` update 완료 · pull md5 `0138ee75e8de21916a99b39638d42a7a` == 로컬 md5 · 저장값 147키 보존 (내용 비교 106키 바이트 동일 · 대용량 41키 문자수 동일)
 - Release **v6.3.1** (Latest): `hotel-architect-m631-runnable.zip` — 3,657,807 bytes · sha256 `88acc03d3d1b7f07c2e96cc5075c0ac94452eb76da36c2c534580388edcaaff1` (64자) · 다운로드 HTTP 200 · 자산 digest 일치
 - URL: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.3.1
+
+> M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m631_corridor_first_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).

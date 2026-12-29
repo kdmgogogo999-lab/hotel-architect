@@ -60,3 +60,5 @@
   - 구성 10파일: `index.html` · `hotel_lobby_bgm_loop.mp3` · `m3_atlas_0..5.webp` · `m3_atlas_shadow.webp` · `m60_kong_atlas.webp` (개인정보·백업 파일 0)
 - 증빙: `backup/m632_update_result.txt`, `backup/m632_pull_result.txt`, `backup/m632_release_final.json`, `backup/m632_release_notes.md`, `data/m632_report.json`.
 
+
+> M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m632_inactive_floor_save_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).

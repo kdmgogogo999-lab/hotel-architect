@@ -105,3 +105,5 @@
 - 참고: `tests/m58_qa.py` B 시나리오(타이틀 중 손님 0 · 재개 후 4.2초 내 첫 손님)는 M6.3 "카운터만 시작"(첫 방 전 spawnT=60 · 손님 0)과 헤드리스 프레임률 조건으로 M6.4 이전부터 미충족 — M6.4 변경과 무관(테스트 파일의 build 토큰·프레임 임계만 정합).
 
 > M6.5.0 회귀 유지: BUILD=M6.5.0 에서도 `tests/m64_topfloors_and_quests_qa.py` S0~S6 ALL PASS (결론형 설치 확인 모달·퀘스트 팝업 문구 변경 반영, 퀘스트·무료 합류·4F/5F 이용 로직 불변).
+
+> M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m64_topfloors_and_quests_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).

@@ -1,0 +1,144 @@
+{
+ "build": "M6.5.1",
+ "S0": {
+  "build_tag": true,
+  "diag_build": true,
+  "m651_part_in_html": true,
+  "m651_tokens": true,
+  "p0_tokens": true,
+  "p2_tokens": true,
+  "docs_readme": true,
+  "docs_roadmap": true,
+  "docs_notes": true,
+  "readme_clean": true
+ },
+ "S1": {
+  "counts": [
+   26,
+   1,
+   1,
+   1,
+   7
+  ],
+  "dup": 0,
+  "floorBad": 0,
+  "crossRemoved": 33,
+  "ambiguous": 0,
+  "backupRemoved": 33,
+  "notice": "🛠️ 저장된 가구를 정리했어요 — 원본은 자동 백업했어요",
+  "shot": "m651_floor_migration_ok.png"
+ },
+ "S2": {
+  "counts": [
+   26,
+   7,
+   7,
+   7,
+   7
+  ],
+  "dup": 0,
+  "floorBad": 0,
+  "crossRemoved": 47,
+  "ambiguous": 6,
+  "notice": "🛠️ 저장된 가구를 정리했어요 — 애매한 6개는 원본을 백업해 두었어요"
+ },
+ "S3": {
+  "ambiguousCount": 1,
+  "ambiguousUids": [
+   "amb651_z1"
+  ],
+  "backupKey": "ha_m651_corrupt_backup",
+  "backupDup": 1,
+  "notice": "🛠️ 저장된 가구를 정리했어요 — 애매한 1개는 원본을 백업해 두었어요"
+ },
+ "S4": {
+  "ops": {
+   "checkinsDelta": 5,
+   "reviews": 1,
+   "totalRevenue": 750,
+   "sawDirty": true,
+   "sawClean": true,
+   "gameTimeAdv": 41.9
+  },
+  "midnight": {
+   "day": 4,
+   "counts": [
+    26,
+    1,
+    1,
+    1,
+    7
+   ],
+   "snapCounts": [
+    26,
+    1,
+    1,
+    1,
+    7
+   ],
+   "dup": 0
+  },
+  "after": {
+   "counts": [
+    26,
+    1,
+    1,
+    1,
+    7
+   ],
+   "dup": 0,
+   "floorBad": 0,
+   "migr": 0,
+   "lastMig": null,
+   "active": 0
+  }
+ },
+ "S5": {
+  "rating": {
+   "start": 3.08,
+   "end": 4.55,
+   "longEnd": 4.58,
+   "drift": 163,
+   "lift": 16
+  },
+  "toastAllBuilt": "📊 1일차 정산: 순이익 -315.9원",
+  "toastUnfinished": "📊 3일차 정산: 순이익 -427.3원⭐ 2.1★ — 새 시설을 열면 별점이 쑥 올라가요!",
+  "tipFloats": [
+   "🥬 식자재 -40원 (+12)",
+   "팁 +5원"
+  ],
+  "hud": {
+   "fever": "✨몽글0/5",
+   "album": "📸앨범1/6",
+   "reg": "👑단골0명",
+   "feverLbl": true,
+   "albumLbl": true,
+   "regLbl": true,
+   "regUnit": true
+  },
+  "patrol": {
+   "moves": 56,
+   "stops": 6,
+   "moved": [
+    {
+     "role": "bartender",
+     "dist": 2.52,
+     "state": "idle"
+    },
+    {
+     "role": "dj",
+     "dist": 2.29,
+     "state": "idle"
+    },
+    {
+     "role": "loungemgr",
+     "dist": 3.2,
+     "state": "idle"
+    }
+   ]
+  },
+  "shots": [
+   "m651_rating_and_staff_motion.png"
+  ]
+ }
+}

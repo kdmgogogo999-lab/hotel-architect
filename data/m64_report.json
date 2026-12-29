@@ -1,6 +1,6 @@
 {
- "build": "M6.5.0",
- "ts": "2026-12-29 23:23:30",
+ "build": "M6.5.1",
+ "ts": "2026-12-30 05:09:48",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -85,7 +85,7 @@
   "restaurant": {
    "cashDelta": 4500,
    "ledger": {
-    "at": 3.149999999999997,
+    "at": 3.649999999999995,
     "day": 1,
     "roles": [
      "chef",
@@ -109,8 +109,8 @@
     {
      "id": "s_69",
      "m64": "q_bar",
-     "x": 15,
-     "y": 11
+     "x": 15.192935908285323,
+     "y": 11.115761544971193
     }
    ]
   },
@@ -119,21 +119,21 @@
     "state": "done",
     "openedAt": 0.1,
     "prompted": true,
-    "builtAt": 3.149999999999997,
+    "builtAt": 3.649999999999995,
     "used0": 0,
-    "doneAt": 14.250000000000068
+    "doneAt": 14.650000000000073
    },
    "q_bar": {
     "state": "done",
-    "openedAt": 14.250000000000068,
+    "openedAt": 14.650000000000073,
     "prompted": true,
-    "builtAt": 15.350000000000083,
+    "builtAt": 15.700000000000088,
     "used0": 0,
-    "doneAt": 17.700000000000117
+    "doneAt": 18.150000000000123
    },
    "q_gym": {
     "state": "open",
-    "openedAt": 17.800000000000118,
+    "openedAt": 18.250000000000124,
     "prompted": true
    }
   },
@@ -155,7 +155,7 @@
   "build": {
    "cashDelta": 6000,
    "staff": [
-    "dj@7,10:f3:q_dancehall"
+    "dj@7.222738636073762,10.031819805153395:f3:q_dancehall"
    ],
    "doors": [
     [
@@ -175,18 +175,18 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798554248200,
+    "at": 1798575032189,
     "type": "dancehall",
     "role": "dj",
     "fee": 64,
     "bonus": 16,
     "sat": 8,
-    "gid": "g_m64_dancehall_7215"
+    "gid": "g_m64_dancehall_9867"
    },
    "reviews": [
     {
      "stars": 5,
-     "text": "미러볼 아래에서 한 곡, 최고의 밤이었어요!",
+     "text": "DJ 음악에 맞춰 다 같이 춤추니 여행이 꿈같아요!",
      "facility": "dancehall"
     }
    ],
@@ -213,7 +213,7 @@
   "build": {
    "cashDelta": 8700,
    "staff": [
-    "loungemgr@7,11:f4:q_skylounge"
+    "loungemgr@7.213453742061366,11.07115124735379:f4:q_skylounge"
    ],
    "doors": [
     [
@@ -233,15 +233,21 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798554261841,
+    "at": 1798575049553,
     "type": "skylounge",
     "role": "loungemgr",
     "fee": 72,
     "bonus": 14,
     "sat": 8,
-    "gid": "g_m64_skylounge_6324"
+    "gid": "g_m64_skylounge_9582"
    },
-   "reviews": [],
+   "reviews": [
+    {
+     "stars": 5,
+     "text": "스카이라운지 한 잔, 별을 보며 마신 여행 최고의 밤!",
+     "facility": "skylounge"
+    }
+   ],
    "after": {
     "state": "using",
     "svcOk": [
@@ -261,7 +267,7 @@
    ],
    "mgr": 1,
    "ledger": {
-    "at": 1.2000000000000004,
+    "at": 1.1000000000000003,
     "day": 1,
     "roles": [
      "loungemgr"
@@ -317,7 +323,7 @@
    "modal": {
     "shown": true,
     "title": "✨ 방 2 자리 — 무엇을 지을까요?",
-    "body": "📅 1일차 08:38\n💰 80,485\n⭐ 3.0\n(0)\n🏨0/0\n🗺️\n🔊\n⏸\n1x\n2x\n3x\n🌸 봄\n5단계 「도시의 랜드마크」\n＋\n－\n⌖\n🎬\n🗺️\n📋\n🏷️\n⋯\n🚪 문이 알맞은 자리에 자동으로 달렸어요!\n5F\n🔒12천\n4F\n🔒8천\n3F\n보는 중\n2F\n1F\n✨\n0/5\n📸\n1/6\n👑\n0\n🎯 🛏️ 첫 방 만들기 — [+ 방] 400원~\n⭐3.0→4.5 · 🏨 1F→5F 예정\n▼ 접기\n🛏️\n＋ 방\n400원~ · 2탭\n🍽️\n시설\n식당·바·스파·헬스\n👷\n직원\n2명 근무 중\n✨ 방 2 자리 — 무엇을 지을까요"
+    "body": "📅 1일차 08:38\n💰 80,485\n⭐ 3.0\n(0)\n🏨0/0\n🗺️\n🔊\n⏸\n1x\n2x\n3x\n🌸 봄\n5단계 「도시의 랜드마크」\n＋\n－\n⌖\n🎬\n🗺️\n📋\n🏷️\n⋯\n🚪 문이 알맞은 자리에 자동으로 달렸어요!\n5F\n🔒12천\n4F\n🔒8천\n3F\n보는 중\n2F\n1F\n✨\n몽글\n0/5\n📸\n앨범\n1/6\n👑\n단골\n0\n명\n🎯 🛏️ 첫 방 만들기 — [+ 방] 400원~\n⭐3.0→4.5 · 🏨 1F→5F 예정\n▼ 접기\n🛏️\n＋ 방\n400원~ · 2탭\n🍽️\n시설\n식당·바·스파·헬스\n👷\n직원\n2명 근무 중\n✨ 방 2 자리"
    }
   },
   "toExit": {
@@ -448,14 +454,14 @@
     "id": "g_m64_icon0",
     "icon": "💖",
     "x": 137,
-    "y": 226
+    "y": 225
    },
    {
     "kind": "guest",
     "id": "g_m64_icon1",
     "icon": "💢",
     "x": 192,
-    "y": 260
+    "y": 264
    },
    {
     "kind": "guest",
@@ -469,7 +475,7 @@
     "id": "g_m64_icon3",
     "icon": "😄",
     "x": 302,
-    "y": 337
+    "y": 334
    }
   ],
   "bubbles": [],

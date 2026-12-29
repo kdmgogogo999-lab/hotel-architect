@@ -76,3 +76,5 @@
 - 저장값: 배포 전 162키 → 후 162키 · 누락 0 · 삭제 0 · 신규 0 · 크기 변화 0 → **162/162 보존** (backup/m65_state_before.json · m65_state_after.json · m65_state_compare.json).
 - GitHub `kdmgogogo999-lab/hotel-architect` main push `cdfef98..e0fefe7` · Release **v6.5.0** (`hotel-architect-m650-runnable.zip`, 3,773,113 bytes, HTTP 200, sha256 `95b8fc4259db480e60543d266b405a16edf77cbdf5ec1829f4259e6691992620` 64자) · 구성: index.html + hotel_lobby_bgm_loop.mp3 + 아틀라스 8장 + OpenAssets SFX 10종(개인정보 0건·백업 제외).
 - 태그 대상: `e0fefe7` (feat M6.5.0), 릴리스 노트에 sha256 기재.
+
+> M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m65_integrity_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).

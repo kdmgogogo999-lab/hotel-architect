@@ -30,79 +30,278 @@
     lastSwapUndo: null, lastUnlock: null, lastUnlockBlock: null, modalFloor: null, modalMode: null,
     railBuilt: false, lastToastAt: 0, toastTimer: null, swapUndoBar: null,
     restoring: false, combined: false,
-    integrity: { repairs: 0, lastRepair: null, lastCheck: null, deduped: 0 },
+    integrity: { repairs: 0, lastRepair: null, lastCheck: null, deduped: 0, migrations: 0, lastMigration: null, backupKey: 'ha_m651_corrupt_backup' },
     test: {}
   };
 
-  /* ---------------- 1-b) M6.5 [P0] 층별 가구 무결성 — UID 중복 0 · floorId 불변식 ---------------- */
-  function m61InstInZone(fl, it) {
+  /* ---------------- 1-b) M6.51 [P0] 층별 가구 무결성 — UID 중복 0 · floorId 불변식 · 소속 보존 복구 ---------------- */
+  var M651_BACKUP_KEY = 'ha_m651_corrupt_backup';
+  var M651_BACKUP_META_KEY = 'ha_m651_corrupt_backup_meta';
+  function m61ItemDef(it) { try { return (typeof ITEM_BY_ID !== 'undefined' && it) ? ITEM_BY_ID[it.itemId] : null; } catch (e) { return null; } }
+  function m61HintFloorFromRaw(raw, f) {
     try {
-      if (!fl || !fl.zones || !it) return false;
-      var d = ITEM_BY_ID[it.itemId];
-      var tags = (d && d.zoneTags) || [];
-      var inCor = false;
+      if (!raw) return null;
+      var ks = ['ownedFloor', 'ownerFloor', 'homeFloor', 'origFloor', 'srcFloor', 'floorIdx', 'floorIndex', 'floorId', 'floor', 'f'];
+      for (var i = 0; i < ks.length; i++) {
+        var v = raw[ks[i]];
+        if (typeof v === 'number' && isFinite(v) && v >= 0 && v <= 4 && Math.floor(v) === v) return v | 0;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function m61ZoneAtFor(fl, it) {
+    try {
+      if (!fl || !fl.zones || !it) return null;
+      var def = m61ItemDef(it);
+      var allowed = (def && def.allowedZones && def.allowedZones.length) ? def.allowedZones : ['*'];
+      var any = (allowed.indexOf('*') !== -1);
       for (var i = 0; i < fl.zones.length; i++) {
         var z = fl.zones[i]; if (!z) continue;
         if (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2) continue;
-        if (z.type === 'corridor') { inCor = true; continue; }
-        if (tags.indexOf('bed') !== -1 && z.type !== 'room') continue;
-        return true;
+        if (z.type === 'corridor') { if (any || allowed.indexOf('corridor') !== -1) return z; continue; }
+        if (any || allowed.indexOf(z.type) !== -1) return z;
       }
-      return inCor && tags.indexOf('bed') === -1 && tags.indexOf('table') === -1;
-    } catch (e) { return false; }
+      return null;
+    } catch (e) { return null; }
   }
-  function m61DedupeFloors(floors) {
-    var log = { removed: 0, dedupedSame: 0, floorFix: 0, details: [], counts: [] };
+  function m61InstInZone(fl, it) { return !!m61ZoneAtFor(fl, it); }
+  function m61ZoneTagCount(fl, z, skipUid, tag) {
+    var n = 0;
     try {
-      if (!floors || !floors.length) return log;
-      var size = floors.map(function (fl) { return (fl && fl.instances) ? fl.instances.length : 0; });
+      for (var i = 0; i < fl.instances.length; i++) {
+        var it = fl.instances[i]; if (!it || it.uid === skipUid) continue;
+        if (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2) continue;
+        var d = m61ItemDef(it); if (d && d.zoneTags && d.zoneTags.indexOf(tag) !== -1) n++;
+      }
+    } catch (e) {}
+    return n;
+  }
+  function m61ZoneItemCount(fl, z, skipUid, itemId) {
+    var n = 0;
+    try {
+      for (var i = 0; i < fl.instances.length; i++) {
+        var it = fl.instances[i]; if (!it || it.uid === skipUid) continue;
+        if (it.itemId !== itemId) continue;
+        if (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2) continue;
+        n++;
+      }
+    } catch (e) {}
+    return n;
+  }
+  function m61ZoneSharedTagCount(fl, z, skipUid, tags) {
+    var n = 0;
+    try {
+      for (var i = 0; i < fl.instances.length; i++) {
+        var it = fl.instances[i]; if (!it || it.uid === skipUid) continue;
+        if (it.x < z.x1 || it.x > z.x2 || it.y < z.y1 || it.y > z.y2) continue;
+        var d = m61ItemDef(it); if (!d || !d.zoneTags) continue;
+        for (var k = 0; k < tags.length; k++) if (d.zoneTags.indexOf(tags[k]) !== -1) { n++; break; }
+      }
+    } catch (e) {}
+    return n;
+  }
+  /* 후보 (층, 사본) 별 소속 점수 — 신뢰 소속 정보(힌트) · 구역/시설 유효성 · 필수 가구 결손/중복 · 층 비대화 */
+  function m61ScoreOwner(uid, fIdx, it, floors, totals) {
+    var fl = floors[fIdx], def = m61ItemDef(it);
+    var s = 0, flags = [];
+    if (!fl) return { score: -9999, flags: ['no-floor'], zoneValid: false, hint: null };
+    var z = m61ZoneAtFor(fl, it);
+    var zoneValid = !!z;
+    /* 1) 신뢰 소속 힌트: 원본 저장본의 floorId/floor/f/floorIdx · 사본이 지닌 원래 층 속성 */
+    var hint = null;
+    if (typeof it.hintFloor === 'number' && isFinite(it.hintFloor)) hint = it.hintFloor | 0;
+    else if (typeof it.floorId === 'number' && (it.floorId | 0) !== fIdx && (it.floorId | 0) >= 0 && (it.floorId | 0) <= 4) hint = it.floorId | 0;
+    if (hint !== null && hint >= 0 && hint < floors.length) {
+      if (hint === fIdx) { if (zoneValid) { s += 16; flags.push('hint-match'); } else { s += 8; flags.push('hint-match-invalid'); } }
+      else { if (zoneValid) { s -= 14; flags.push('hint-away'); } else { s -= 6; flags.push('hint-away-invalid'); } }
+    }
+    if (it.hintZoneId) {
+      var hz = null;
+      try { for (var zi = 0; zi < fl.zones.length; zi++) if (fl.zones[zi] && fl.zones[zi].id === it.hintZoneId) { hz = fl.zones[zi]; break; } } catch (eZ) {}
+      if (hz) { if (hz === z) { s += 18; flags.push('hint-zone'); } else { s -= 8; flags.push('hint-zone-away'); } }
+    }
+    /* 2) 구역 유효성 — 허용 구역(allowedZones)과 일치하는 층인가 */
+    if (zoneValid) s += 30; else { s -= 22; flags.push('zone-invalid'); }
+    /* 3) 필수 가구 결손/중복 — 객실 침대·프런트·테이블+조리 등 requiredTags 를 이 층이 필요로 하는가 */
+    if (zoneValid && def) {
+      var zt = null; try { zt = (typeof ZONE_TYPES !== 'undefined' && ZONE_TYPES[z.type]) ? ZONE_TYPES[z.type] : null; } catch (eZT) {}
+      var req = (zt && zt.requiredTags) || [];
+      var tags = def.zoneTags || [];
+      var providedCore = 0;
+      for (var ti = 0; ti < req.length; ti++) {
+        var tag = req[ti];
+        if (tags.indexOf(tag) === -1) continue;
+        providedCore++;
+        var prov = m61ZoneTagCount(fl, z, uid, tag);
+        if (prov === 0) { s += 50; flags.push('core-need:' + tag); }
+        else { s -= 42; flags.push('core-dup:' + tag); }
+      }
+      if (!providedCore) {
+        var same = m61ZoneItemCount(fl, z, uid, it.itemId);
+        if (same > 0) { s -= 34; flags.push('zone-dup-item'); }
+        else {
+          var shared = m61ZoneSharedTagCount(fl, z, uid, tags);
+          if (shared > 0) { s -= 10; flags.push('zone-tag-shared'); }
+          else { s += 8; flags.push('zone-unique-item'); }
+        }
+      }
+    }
+    /* 4) 층 전체 크기 이상(오염으로 불어난 층 가중 감점) */
+    var tot = 0; try { tot = totals ? totals[fIdx] : (fl.instances ? fl.instances.length : 0); } catch (e4) {}
+    s -= Math.min(18, tot * 0.12);
+    return { score: Math.round(s * 10) / 10, flags: flags, zoneValid: zoneValid, hint: hint };
+  }
+  function m61StrongSignal(flags) {
+    if (!flags) return false;
+    for (var i = 0; i < flags.length; i++) {
+      var f = flags[i];
+      if (f === 'hint-match' || f === 'hint-match-invalid' || f === 'hint-zone' || f === 'zone-invalid' || f === 'zone-dup-item' || f === 'zone-unique-item') return true;
+      if (f.indexOf('core-need') === 0 || f.indexOf('core-dup') === 0) return true;
+    }
+    return false;
+  }
+  function m61CopyFullness(it) {
+    var n = 0;
+    try {
+      if (it.state && it.state !== 'free') n += 2;
+      if (it.paidPrice) n += 1;
+      if (it.paidCost !== undefined) n += 1;
+      if (it.reserved && it.reserved.length) n += 2;
+      if (it.progress) n += 1;
+      if (it.broken) n += 1;
+      if (typeof it.floorId === 'number') n += 1;
+      if (typeof it.hintFloor === 'number') n += 1;
+    } catch (e) {}
+    return n;
+  }
+  function m61CountCrossDup(floors) {
+    var seen = {}, dup = 0;
+    try {
       for (var f = 0; f < floors.length; f++) {
         var fl = floors[f]; if (!fl || !fl.instances) continue;
-        var seen = {};
+        for (var i = 0; i < fl.instances.length; i++) {
+          var it = fl.instances[i]; if (!it || !it.uid) continue;
+          if (seen[it.uid] !== undefined && seen[it.uid] !== f) dup++;
+          else seen[it.uid] = f;
+        }
+      }
+    } catch (e) {}
+    return dup;
+  }
+  function m61CloneFloorsForBackup(floors) {
+    try {
+      return (floors || []).map(function (fl) {
+        if (!fl) return null;
+        return { floorId: fl.floorId, level: fl.level, unlocked: !!fl.unlocked,
+          zones: (fl.zones || []).slice(), instances: (fl.instances || []).slice() };
+      });
+    } catch (e) { return null; }
+  }
+  function m61DedupeFloors(floors, opts) {
+    var log = { removed: 0, dedupedSame: 0, floorFix: 0, details: [], counts: [], dupUids: 0, crossRemoved: 0, ambiguous: [], resolved: [], backupNeeded: false, signature: null };
+    try {
+      if (!floors || !floors.length) return log;
+      /* 1) 같은 층 내부 UID 중복 정리 — 정보가 더 온전한 사본 하나만 유지 */
+      for (var f = 0; f < floors.length; f++) {
+        var fl = floors[f]; if (!fl || !fl.instances) continue;
+        var bestIdx = {};
         for (var i = fl.instances.length - 1; i >= 0; i--) {
           var it = fl.instances[i];
           if (!it || !it.uid) { fl.instances.splice(i, 1); log.removed++; continue; }
-          if (seen[it.uid]) { fl.instances.splice(i, 1); log.dedupedSame++; continue; }
-          seen[it.uid] = 1;
+          var sc = m61CopyFullness(it);
+          if (bestIdx[it.uid] === undefined || sc >= bestIdx[it.uid].sc) bestIdx[it.uid] = { sc: sc, idx: i };
+        }
+        for (var j = fl.instances.length - 1; j >= 0; j--) {
+          var itj = fl.instances[j]; if (!itj || !itj.uid) continue;
+          if (bestIdx[itj.uid].idx !== j) { fl.instances.splice(j, 1); log.dedupedSame++; }
         }
       }
+      /* where[uid] = [{f, it}] */
       var where = {};
       for (var f1 = 0; f1 < floors.length; f1++) {
         var fl1 = floors[f1]; if (!fl1 || !fl1.instances) continue;
-        for (var j = 0; j < fl1.instances.length; j++) { var u = fl1.instances[j].uid; (where[u] = where[u] || []).push(f1); }
+        for (var j1 = 0; j1 < fl1.instances.length; j1++) { var u = fl1.instances[j1].uid; (where[u] = where[u] || []).push({ f: f1, it: fl1.instances[j1] }); }
       }
+      var totals = floors.map(function (x) { return x && x.instances ? x.instances.length : 0; });
       var owner = {};
       for (var uid in where) {
         if (!Object.prototype.hasOwnProperty.call(where, uid)) continue;
-        var fs = where[uid];
-        if (fs.length < 2) { owner[uid] = fs[0]; continue; }
-        var pick = -1;
-        for (var k = 0; k < fs.length; k++) {
-          var flk = floors[fs[k]]; var itk = null;
-          for (var m = 0; m < flk.instances.length; m++) if (flk.instances[m].uid === uid) { itk = flk.instances[m]; break; }
-          if (itk && m61InstInZone(flk, itk)) { pick = fs[k]; break; }
+        var cands = where[uid];
+        if (cands.length < 2) { owner[uid] = cands[0].f; continue; }
+        log.dupUids++;
+        var scored = [];
+        for (var k = 0; k < cands.length; k++) {
+          var c = cands[k];
+          var r = m61ScoreOwner(uid, c.f, c.it, floors, totals);
+          scored.push({ f: c.f, score: r.score, flags: r.flags, zoneValid: r.zoneValid, hint: r.hint });
         }
-        if (pick === -1) { pick = fs[0]; for (var k2 = 1; k2 < fs.length; k2++) if (size[fs[k2]] < size[pick]) pick = fs[k2]; }
-        owner[uid] = pick;
+        scored.sort(function (a, b) { if (b.score !== a.score) return b.score - a.score; if (totals[a.f] !== totals[b.f]) return totals[a.f] - totals[b.f]; return a.f - b.f; });
+        var best = scored[0], second = scored[1] || { score: -9999, flags: [], zoneValid: false };
+        var margin = Math.round((best.score - second.score) * 10) / 10;
+        var strong = m61StrongSignal(best.flags) || (best.zoneValid && !second.zoneValid);
+        var ambiguous = !(margin >= 8 && strong);
+        owner[uid] = best.f;
+        var rec = { uid: uid, itemId: cands[0].it.itemId, floor: best.f, score: best.score, second: second.score, margin: margin, flags: best.flags, ambiguous: ambiguous, candidates: scored.map(function (x2) { return { f: x2.f, score: x2.score }; }) };
+        if (ambiguous) { log.ambiguous.push(rec); log.backupNeeded = true; }
+        if (log.resolved.length < 200) log.resolved.push(rec);
       }
+      /* 2) 중복 사본 제거 — 판정된 소속 층의 원본만 유지, 다른 층 사본만 제거 */
       for (var f2 = floors.length - 1; f2 >= 0; f2--) {
         var fl2 = floors[f2]; if (!fl2 || !fl2.instances) continue;
         for (var i2 = fl2.instances.length - 1; i2 >= 0; i2--) {
-          var it2 = fl2.instances[i2];
+          var it2 = fl2.instances[i2]; if (!it2) continue;
           if (owner[it2.uid] !== f2) {
-            fl2.instances.splice(i2, 1); log.removed++;
+            fl2.instances.splice(i2, 1); log.removed++; log.crossRemoved++;
             if (log.details.length < 12) log.details.push({ uid: it2.uid, itemId: it2.itemId, from: f2, to: owner[it2.uid] });
           }
         }
       }
+      /* 3) floorId 불변식 강제 + 임시 소속 힌트 정리 */
       for (var f3 = 0; f3 < floors.length; f3++) {
         var fl3 = floors[f3]; if (!fl3 || !fl3.instances) continue;
-        for (var i3 = 0; i3 < fl3.instances.length; i3++) { var it3 = fl3.instances[i3]; if (it3.floorId !== f3) { it3.floorId = f3; log.floorFix++; } }
+        for (var i3 = 0; i3 < fl3.instances.length; i3++) {
+          var it3 = fl3.instances[i3];
+          if (it3.floorId !== f3) { it3.floorId = f3; log.floorFix++; }
+          try { if (it3.hintFloor !== undefined) delete it3.hintFloor; if (it3.hintZoneId !== undefined) delete it3.hintZoneId; } catch (eD) {}
+        }
         log.counts.push(fl3.instances.length);
       }
+      log.signature = log.dupUids + ':' + log.crossRemoved + ':' + log.ambiguous.length + ':' + log.dedupedSame + ':' + log.floorFix;
+      if (log.ambiguous.length) log.backupNeeded = true;
     } catch (e) {}
     return log;
   }
+  function m61MigrationRecord(rep, from) {
+    return { at: Date.now(), build: 'M6.5.1', from: from || 'unknown', dupUids: rep.dupUids || 0, removed: rep.removed || 0,
+      crossRemoved: rep.crossRemoved || 0, dedupedSame: rep.dedupedSame || 0, floorFix: rep.floorFix || 0,
+      ambiguous: (rep.ambiguous || []).slice(0, 50).map(function (a) { return { uid: a.uid, itemId: a.itemId, picked: a.floor, candidates: a.candidates, margin: a.margin }; }),
+      ambiguousCount: (rep.ambiguous || []).length,
+      resolved: (rep.resolved || []).map(function (a) { return { uid: a.uid, itemId: a.itemId, floor: a.floor, score: a.score, second: a.second, ambiguous: a.ambiguous, flags: a.flags }; }),
+      details: (rep.details || []).slice(), counts: (rep.counts || []).slice(), backupKey: null };
+  }
+  function m61WriteCorruptBackup(snap, mig, extra) {
+    try {
+      if (typeof localStorage === 'undefined') return false;
+      var summary = { at: mig.at, from: mig.from, dupUids: mig.dupUids, removed: mig.removed, crossRemoved: mig.crossRemoved,
+        dedupedSame: mig.dedupedSame, floorFix: mig.floorFix, ambiguousCount: mig.ambiguousCount, ambiguous: mig.ambiguous, counts: mig.counts };
+      var rec = { version: 1, key: M651_BACKUP_KEY, build: 'M6.5.1', at: mig.at, source: mig.from, summary: summary };
+      if (snap) rec.snapshot = snap;
+      else if (extra && extra.floors) rec.floors = extra.floors;
+      var body = null;
+      try { body = JSON.stringify(rec); } catch (eS) { body = null; }
+      if (body === null || body.length > 900 * 1024) {
+        /* 용량 한도 대비 — 원본 전체 대신 m61 층 데이터(원본 가구·구역)만 보존 */
+        rec.snapshot = null;
+        if (snap && snap.m61) rec.m61Snapshot = snap.m61;
+        if (extra && extra.floors) rec.floors = extra.floors;
+        body = JSON.stringify(rec);
+      }
+      localStorage.setItem(M651_BACKUP_KEY, body);
+      localStorage.setItem(M651_BACKUP_META_KEY, JSON.stringify({ version: 1, at: mig.at, source: mig.from, summary: summary }));
+      return true;
+    } catch (e) { return false; }
+  }
+  function m61ReadBackupMeta() { try { return JSON.parse(localStorage.getItem(M651_BACKUP_META_KEY) || 'null'); } catch (e) { return null; } }
 
   function m61Num(n) { try { return Math.round(Number(n) || 0).toLocaleString(); } catch (e) { return String(Math.round(Number(n) || 0)); } }
   function m61Esc(v) { try { return (typeof esc === 'function') ? esc(v) : String(v == null ? '' : v); } catch (e) { return String(v == null ? '' : v); } }
@@ -1119,7 +1318,17 @@
     return (list || []).map(function (i) {
       var tx = String(i.paidTxId || '');
       var starter = tx.indexOf('tx_starter_') === 0 || tx.indexOf('tx_gift_') === 0;
-      return { uid: i.uid, itemId: i.itemId, x: i.x, y: i.y, rot: i.rot || 0, state: i.state, paidPrice: i.paidPrice, paidTxId: i.paidTxId, reserved: i.reserved || [], progress: i.progress || 0, broken: !!i.broken, paidCost: (i.paidCost !== undefined ? i.paidCost : (starter ? 0 : (i.paidPrice || 0))), source: i.source || (starter ? 'starter' : 'paid'), floorId: f };
+      var o = { uid: i.uid, itemId: i.itemId, x: i.x, y: i.y, rot: i.rot || 0, state: i.state, paidPrice: i.paidPrice, paidTxId: i.paidTxId, reserved: i.reserved || [], progress: i.progress || 0, broken: !!i.broken, paidCost: (i.paidCost !== undefined ? i.paidCost : (starter ? 0 : (i.paidPrice || 0))), source: i.source || (starter ? 'starter' : 'paid'), floorId: f };
+      /* M6.51 [P0] 원본 저장본의 신뢰 소속 정보(floorId/floor/f/floorIdx · zoneId/roomId)를 힌트로 보존 —
+         배열 인덱스 f 로 덮어쓰기 전에 캡처해 중복 UID 소속 판정에 사용한다 */
+      try {
+        var hf = m61HintFloorFromRaw(i, f);
+        if (hf !== null) o.hintFloor = hf;
+        var hz = (typeof i.zoneId === 'string' && i.zoneId) || (typeof i.roomId === 'string' && i.roomId) || null;
+        if (hz) o.hintZoneId = hz;
+        if (typeof i.floorIdx === 'number') o.hintFloorIdx = i.floorIdx | 0;
+      } catch (eH) {}
+      return o;
     }).filter(function (i) { return !!ITEM_BY_ID[i.itemId]; });
   }
   function m61DecodeFloors(sm, cols, rows) {
@@ -1145,7 +1354,7 @@
         return { floorId: f.floorId, level: f.level, unlocked: !!f.unlocked, landed: !!f.landed,
           tiles: m61EncodeTiles(f.tiles, G2.cols, G2.rows),
           zones: f.zones.map(function (z) { return { id: z.id, type: z.type, name: z.name, x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2, clean: z.clean }; }),
-          instances: f.instances.map(function (i) { return { uid: i.uid, itemId: i.itemId, x: i.x, y: i.y, rot: i.rot, state: i.state, paidPrice: i.paidPrice, paidTxId: i.paidTxId, paidCost: (i.paidCost !== undefined ? i.paidCost : i.paidPrice), source: i.source || 'paid', reserved: (i.reserved || []).slice(), progress: i.progress || 0, broken: i.broken ? 1 : 0 }; }),
+          instances: f.instances.map(function (i) { return { uid: i.uid, itemId: i.itemId, x: i.x, y: i.y, rot: i.rot, state: i.state, paidPrice: i.paidPrice, paidTxId: i.paidTxId, paidCost: (i.paidCost !== undefined ? i.paidCost : i.paidPrice), source: i.source || 'paid', reserved: (i.reserved || []).slice(), progress: i.progress || 0, broken: i.broken ? 1 : 0, floorId: (typeof i.floorId === 'number' ? i.floorId : (f.floorId | 0)) }; }),
           camera: f.camera || null };
       }),
       guestFloors: {}, staffFloors: {}, jobFloors: {},
@@ -1162,11 +1371,18 @@
     /* M6.5 [P0] 저장 전 층별 가구 무결성(UID 중복 제거·floorId) 보정 + 최상위 instances 는 활성 층만 */
     var rep0 = null;
     try {
+      var preBackup0 = null;
+      try { if (m61CountCrossDup(M61.floors) > 0) preBackup0 = m61CloneFloorsForBackup(M61.floors); } catch (ePB0) {}
       rep0 = m61DedupeFloors(M61.floors);
-      if (rep0.removed || rep0.dedupedSame || rep0.floorFix) {
+      if (rep0.removed || rep0.dedupedSame || rep0.floorFix || rep0.dupUids) {
         M61.integrity.repairs += rep0.removed;
         M61.integrity.deduped += rep0.dedupedSame;
-        M61.integrity.lastRepair = { at: Date.now(), from: 'snapshot', removed: rep0.removed, dedupedSame: rep0.dedupedSame, floorFix: rep0.floorFix, details: rep0.details, counts: rep0.counts };
+        var mig0 = m61MigrationRecord(rep0, 'snapshot');
+        if (rep0.crossRemoved || rep0.ambiguous.length || rep0.dedupedSame) {
+          if (m61WriteCorruptBackup(null, mig0, { floors: preBackup0 })) mig0.backupKey = M651_BACKUP_KEY;
+          try { M61.integrity.migrations++; M61.integrity.lastMigration = mig0; } catch (eM0) {}
+        }
+        M61.integrity.lastRepair = { at: Date.now(), from: 'snapshot', removed: rep0.removed, dedupedSame: rep0.dedupedSame, floorFix: rep0.floorFix, details: rep0.details, counts: rep0.counts, dupUids: rep0.dupUids, ambiguous: rep0.ambiguous.length, backupKey: mig0.backupKey };
       }
     } catch (eR0) {}
     var prevInst = G.instances, prevTiles = G.tiles, prevZones = G.zones;
@@ -1202,10 +1418,16 @@
         /* M6.5 [P0] 이미 오염된 저장본(다른 층 가구가 섞여 중복) 자동 복구 — 원래 소속 층 기준 중복 제거 */
         try {
           var repR = m61DedupeFloors(pre.floors);
-          if (repR.removed || repR.dedupedSame || repR.floorFix) {
+          if (repR.removed || repR.dedupedSame || repR.floorFix || repR.dupUids) {
             M61.integrity.repairs += repR.removed;
             M61.integrity.deduped += repR.dedupedSame;
-            M61.integrity.lastRepair = { at: Date.now(), from: 'restore', removed: repR.removed, dedupedSame: repR.dedupedSame, floorFix: repR.floorFix, details: repR.details, counts: repR.counts };
+            var migR = m61MigrationRecord(repR, 'restore');
+            /* M6.51 [P0] 기존 오염 저장 마이그레이션 원본 스냅샷을 별도 백업 키에 안전 보존 */
+            if (repR.crossRemoved || repR.ambiguous.length || repR.dedupedSame) {
+              try { if (m61WriteCorruptBackup(snap, migR, null)) migR.backupKey = M651_BACKUP_KEY; } catch (eBK) {}
+              try { M61.integrity.migrations++; M61.integrity.lastMigration = migR; } catch (eM1) {}
+            }
+            M61.integrity.lastRepair = { at: Date.now(), from: 'restore', removed: repR.removed, dedupedSame: repR.dedupedSame, floorFix: repR.floorFix, details: repR.details, counts: repR.counts, dupUids: repR.dupUids, addedBackup: migR.backupKey, ambiguous: repR.ambiguous.length, backupKey: migR.backupKey };
           }
         } catch (eRepR) {}
         M61.floors = pre.floors;
@@ -2092,7 +2314,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.5.0',
+        build: 'M6.5.1',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },
@@ -2159,11 +2381,27 @@
           try {
             for (var f = 0; f < 5; f++) { var fl = M61.floors[f]; if (!fl) continue; for (var i = 0; i < fl.instances.length; i++) { var u = fl.instances[i].uid; if (where[u] !== undefined) dup++; else where[u] = f; } }
           } catch (e) {}
-          return JSON.parse(JSON.stringify({ repairs: M61.integrity.repairs, deduped: M61.integrity.deduped, lastRepair: M61.integrity.lastRepair, lastCheck: M61.integrity.lastCheck, dupAcrossFloors: dup, counts: M61.floors.map(function (fl) { return fl ? fl.instances.length : 0; }) }));
+          return JSON.parse(JSON.stringify({ repairs: M61.integrity.repairs, deduped: M61.integrity.deduped, migrations: M61.integrity.migrations || 0, lastRepair: M61.integrity.lastRepair, lastMigration: M61.integrity.lastMigration, lastCheck: M61.integrity.lastCheck, backupKey: M651_BACKUP_KEY, dupAcrossFloors: dup, counts: M61.floors.map(function (fl) { return fl ? fl.instances.length : 0; }) }));
         },
+        migrationInfo: function () {
+          var mig = M61.integrity.lastMigration ? JSON.parse(JSON.stringify(M61.integrity.lastMigration)) : null;
+          return { migrations: M61.integrity.migrations || 0, lastMigration: mig, backupKey: M651_BACKUP_KEY, backupMeta: m61ReadBackupMeta() };
+        },
+        backupMeta: function () { return m61ReadBackupMeta(); },
+        readBackup: function () { try { return JSON.parse(localStorage.getItem(M651_BACKUP_KEY) || 'null'); } catch (e) { return null; } },
+        clearBackup: function () { try { localStorage.removeItem(M651_BACKUP_KEY); localStorage.removeItem(M651_BACKUP_META_KEY); return true; } catch (e) { return false; } },
         dedupeNow: function () {
+          var preB = null; try { if (m61CountCrossDup(M61.floors) > 0) preB = m61CloneFloorsForBackup(M61.floors); } catch (ePB) {}
           var rep = m61DedupeFloors(M61.floors);
-          if (rep.removed || rep.dedupedSame || rep.floorFix) { M61.integrity.repairs += rep.removed; M61.integrity.deduped += rep.dedupedSame; M61.integrity.lastRepair = { at: Date.now(), from: 'manual', removed: rep.removed, dedupedSame: rep.dedupedSame, floorFix: rep.floorFix, details: rep.details, counts: rep.counts }; }
+          if (rep.removed || rep.dedupedSame || rep.floorFix || rep.dupUids) {
+            M61.integrity.repairs += rep.removed; M61.integrity.deduped += rep.dedupedSame;
+            var mig = m61MigrationRecord(rep, 'manual');
+            if (rep.crossRemoved || rep.ambiguous.length || rep.dedupedSame) {
+              try { if (m61WriteCorruptBackup(null, mig, { floors: preB })) mig.backupKey = M651_BACKUP_KEY; } catch (eB) {}
+              try { M61.integrity.migrations++; M61.integrity.lastMigration = mig; } catch (eM2) {}
+            }
+            M61.integrity.lastRepair = { at: Date.now(), from: 'manual', removed: rep.removed, dedupedSame: rep.dedupedSame, floorFix: rep.floorFix, details: rep.details, counts: rep.counts, dupUids: rep.dupUids, ambiguous: rep.ambiguous.length, backupKey: mig.backupKey };
+          }
           m61RebuildMaps(); return rep;
         },
         zoneById: function (id) { var z = M61.zoneAll.get(id); return z ? { id: z.id, type: z.type, name: z.name, floorId: z.floorId | 0, status: z.status, clean: z.clean } : null; },

@@ -83,3 +83,5 @@
 - GitHub: main 커밋 `c4020df` push · Release **v6.3.0** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.3.0
   - 자산 `hotel-architect-m63-runnable.zip` (3,648,964 bytes) · sha256 `9bb2f99410c62b330371e284b5dc6ab275b37bf8ec2d28c03f91eec2c308a68f` · 다운로드 HTTP 200·sha256 일치 확인
   - 개인정보·백업·저장값 파일은 커밋/자산에 포함하지 않음(noreply 이메일 사용)
+
+> M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m63_simple_ux_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).

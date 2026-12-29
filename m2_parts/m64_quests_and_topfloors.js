@@ -3,13 +3,13 @@
  *        4F 몽글 댄스홀 · 5F 구름 위 스카이라운지 · 2~5F 기본 중앙 복도 ·
  *        일상 대사 숨김 + 머리 위 감정 아이콘 배지
  *   [동명님 #13679·#13720·#13737·#13824·#13856·#13870 · GPT #517 · 뮤즈 #519 · GPT #534/뮤즈 #535]
- *   · BUILD=M6.5.0
+ *   · BUILD=M6.5.1
  * ========================================================================= */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.5.0';
+  var B = 'M6.5.1';
   var M64 = {
     build: B,
     stats: { questOpens: 0, questDones: 0, rewards: 0, skippedRoles: 0, popups: 0, legacySkip: 0,
@@ -427,19 +427,24 @@
           break;
         }
       }
-      /* 대기 중인 팝업을 띄운다 — M6.5 [뮤즈 #542] 방4 완공 직후 m63AfterSuccess 의 closeModal 이 새 팝업을 바로 닫아버리지 않게 120ms 뒤에 연다 */
+      /* 대기 중인 팝업을 띄운다 — M6.5.1: 모달이 닫혀 있으면 즉시, 다른 모달이 떠 있으면 짧게 재시도 후 표시 */
       if (S.pendingPopup) {
         var Dp = questById(S.pendingPopup);
         var stp = Dp ? S.quests[Dp.id] : null;
         if (Dp && stp && stp.state === 'open' && !stp.prompted) {
-          if (!m64ModalBusy() && !M64._popupTimer) {
-            M64._popupTimer = setTimeout(function () {
-              M64._popupTimer = null;
+          if (!m64ModalBusy()) { m64OpenQuestPopup(Dp); }
+          else if (!M64._popupTimer) {
+            var _m64Ptries = 0;
+            var _m64Pfire = function () {
               try {
                 var S2 = ensure64(); var Dp2 = questById(S2 && S2.pendingPopup); var stp2 = Dp2 ? S2.quests[Dp2.id] : null;
-                if (Dp2 && stp2 && stp2.state === 'open' && !stp2.prompted && !m64ModalBusy()) m64OpenQuestPopup(Dp2);
-              } catch (ePt) {}
-            }, 120);
+                if (!(Dp2 && stp2 && stp2.state === 'open' && !stp2.prompted)) { M64._popupTimer = null; return; }
+                if (m64ModalBusy() && _m64Ptries < 25) { _m64Ptries++; M64._popupTimer = setTimeout(_m64Pfire, 40); return; }
+                M64._popupTimer = null;
+                if (!m64ModalBusy()) m64OpenQuestPopup(Dp2);
+              } catch (ePt) { M64._popupTimer = null; }
+            };
+            M64._popupTimer = setTimeout(_m64Pfire, 40);
           }
         } else S.pendingPopup = null;
       }
@@ -496,12 +501,13 @@
       var cash = Math.floor(g.cash || 0);
       var pct = tgt > 0 ? Math.max(0, Math.min(100, Math.round(cash / tgt * 100))) : 100;
       var canGo = (cash >= tgt);
-      var frag = D.reward.map(function (r) { return '· ' + r.label; }).join('<br>');
+      /* M6.5.1 [뮤즈 #547 P2] 방4(레스토랑) 팝업 보상 중복 표기 제거 — rewardTxt 에 이미 있는 항목은 반복하지 않음 */
+      var frag = D.reward.filter(function (r) { return String(D.rewardTxt || '').indexOf(r.label) === -1; }).map(function (r) { return '· ' + r.label; }).join('<br>');
       var html = '<div class="m64q">' +
         '<span class="m64q-badge">✨ 새 시설 퀘스트</span>' +
         '<div class="m64q-title">' + D.emoji + ' ' + esc64(D.title) + '</div>' +
         '<p class="m64q-sub">' + esc64(D.sub) + '</p>' +
-        '<div class="m64q-reward">🎁 완공 보상: <b>' + esc64(D.rewardTxt) + '</b><br>' + frag + '</div>' +
+        '<div class="m64q-reward">🎁 완공 보상: <b>' + esc64(D.rewardTxt) + '</b>' + (frag ? '<br>' + frag : '') + '</div>' +
         '<p class="m64q-note">계약비는 호텔이 낼게요 · 일당은 내일부터 나가요</p>' +
         '<div class="m64q-prog-txt">보유 <b>' + num64(cash) + '원</b> · 짓기 <b>' + num64(tgt) + '원</b></div>' +
         '<div class="m64q-bar"><i style="width:' + pct + '%"></i></div>' +
@@ -602,6 +608,9 @@
   /* m63 시설 설치 확정/실패 후 훅 */
   function onAfterSuccess64(kind, zone) {
     try { m64QuestTick(true); syncChipAttr64(); } catch (e) { M64.stats.errors++; }
+    /* M6.5.1 — 완공 직후 퀘스트 판정이 한 박자 늦게 갱신되더라도 팝업이 250ms 안에 뜨도록 짧은 재판정 */
+    try { setTimeout(function () { try { m64QuestTick(true); syncChipAttr64(); } catch (e1) {} }, 30); } catch (e0) {}
+    try { setTimeout(function () { try { m64QuestTick(true); syncChipAttr64(); } catch (e2) {} }, 90); } catch (e3) {}
   }
   /* m63 견적 훅 — 퀘스트 보상 대기 중이면 인력 계약비 0원(무료 합류) 표기 */
   function adjustQuote64(kind, outQ, rect) {
