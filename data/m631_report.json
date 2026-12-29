@@ -1,6 +1,6 @@
 {
- "build": "M6.3.2",
- "ts": "2026-12-29 17:17:49",
+ "build": "M6.3.3",
+ "ts": "2026-12-29 18:19:56",
  "S1_static": {
   "build_tag": true,
   "diag_build": true,
@@ -24,7 +24,7 @@
  },
  "S2_corridor_first": {
   "fresh": {
-   "build": "M6.3.2",
+   "build": "M6.3.3",
    "cols": 36,
    "rows": 22,
    "entry": {
@@ -160,14 +160,14 @@
  "S5_longrun": {
   "run": {
    "daysRun": 12,
-   "checkins": 159,
+   "checkins": 157,
    "stallDays": 0,
    "blocked": 0,
    "lastBlock": null,
    "wallBlocks": 0,
    "minCash": 186,
-   "cash": 23184,
-   "rep": 2.75,
+   "cash": 22729,
+   "rep": 2.91,
    "goal": "🎯 🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용",
    "zones": [
     "lobby:valid",
@@ -178,18 +178,18 @@
     "room:valid"
    ],
    "diag": [
-    "🧹 청소 대기 1개"
+    "🧹 청소 대기 2개"
    ]
   },
   "trace": {
-   "segments": 3879,
+   "segments": 4029,
    "segCross": 0,
    "pathNodesWall": 0,
-   "samples": 3879,
+   "samples": 4029,
    "curCross": 0,
    "guestCross": 0,
    "staffCross": 0,
-   "checkins0": 160,
+   "checkins0": 158,
    "samplesBad": [],
    "checkins": 5
   }
@@ -337,11 +337,11 @@
  "S8_p2": {
   "toast": {
    "toast": {
-    "l": 19.3125,
-    "t": 142,
-    "r": 316.6875,
-    "b": 166.375,
-    "h": 24.375
+    "l": 8,
+    "t": 648.1875,
+    "r": 328,
+    "b": 731.6875,
+    "h": 83.5
    },
    "hud": {
     "l": 6,
@@ -359,7 +359,7 @@
    },
    "ovHud": 0,
    "ovChip": 0,
-   "mt": "55px",
+   "mt": "",
    "hudText": "✨ 0/5 📸 0/6 👑 0 🎯 🧳 손님 3명 맞이하기 (0/3)"
   },
   "review": {

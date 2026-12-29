@@ -1,6 +1,6 @@
 {
- "build": "M6.3.2",
- "ts": "2026-12-29 17:20:17",
+ "build": "M6.3.3",
+ "ts": "2026-12-29 19:13:49",
  "S1_static": {
   "build_tag": true,
   "diag_build": true,
@@ -34,7 +34,7 @@
      "state": "checkin",
      "frontUid": "i_2",
      "floor": 0,
-     "timer": 0.38
+     "timer": 0.43
     },
     "resume": {
      "id": "g_51",
@@ -57,34 +57,27 @@
     }
    },
    "2F": {
-    "gid": "g_57",
+    "gid": "g_58",
     "frontUid": "i_2",
     "after": {
-     "id": "g_57",
-     "state": "waitClean",
+     "id": "g_58",
+     "state": "toExit",
      "frontUid": "i_2",
      "floor": 0,
-     "timer": 0.65
+     "timer": -0.02
     },
-    "resume": {
-     "id": "g_57",
-     "state": "toRoom",
-     "frontUid": "i_2",
-     "roomUid": "i_31"
-    },
+    "resume": null,
     "lastLoad": {
      "salvage": {
       "assigned": 0,
       "adopted": 0
      },
-     "removed": 2,
+     "removed": 0,
      "front": 0,
-     "bed": 2,
+     "bed": 0,
      "service": 0,
-     "fixedStates": 2,
-     "floors": [
-      "1F"
-     ],
+     "fixedStates": 0,
+     "floors": [],
      "at": 16.3
     }
    },
@@ -96,33 +89,31 @@
      "state": "checkin",
      "frontUid": "i_2",
      "floor": 0,
-     "timer": 0.23
+     "timer": 0.43
     },
     "resume": {
      "id": "g_65",
-     "state": "waitClean",
+     "state": "inRoom",
      "frontUid": "i_2",
-     "roomUid": null
+     "roomUid": "i_7"
     },
     "lastLoad": {
      "salvage": {
       "assigned": 0,
       "adopted": 0
      },
-     "removed": 2,
+     "removed": 0,
      "front": 0,
-     "bed": 2,
+     "bed": 0,
      "service": 0,
-     "fixedStates": 2,
-     "floors": [
-      "1F"
-     ],
-     "at": 31.1
+     "fixedStates": 0,
+     "floors": [],
+     "at": 45.15
     }
    }
   },
   "cycles": {
-   "paid": 100,
+   "paid": 103,
    "out": 100,
    "revNo": 0,
    "revMis": 0,
@@ -130,14 +121,14 @@
    "feeMis": 0,
    "daySkip": 8,
    "ghostSeen": 0,
-   "ticks": 18754,
-   "t": 984.9999999996517,
+   "ticks": 19663,
+   "t": 1041.7999999996007,
    "day": 9,
-   "checkins": 108,
-   "checkinsDelta": 100,
+   "checkins": 111,
+   "checkinsDelta": 103,
    "checkinBlockedDelta": 0,
    "ghosts": 0,
-   "cash": 183136
+   "cash": 183597
   }
  },
  "S3_dock_price": {
@@ -199,10 +190,10 @@
    "clamped": true
   },
   "pillStats": {
-   "total": 32,
+   "total": 20,
    "clipped": 0,
    "minX": 3,
-   "maxX": 381
+   "maxX": 333
   },
   "facility": {
    "lead": "단계가 오르면 새 시설이 열려요 · 지금 2단계 · ⛳ 3F 헬스장 열림 · 보는 중 3F",

@@ -17,7 +17,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M63_BUILD = 'M6.3.2';
+    var M63_BUILD = 'M6.3.3';
     var UX_KEY = 'ha_ux_mode';
     var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
     var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
@@ -1544,7 +1544,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         var defs = [
           { k: 'clean', name: '청결', w: 25, v: Math.round(r.clean || 0), tip: '객실 청결 70 이상 유지 — 청소 직원 고용·침대 청소 대기 줄이기', act: 'clean' },
           { k: 'wait', name: '대기시간', w: 15, v: Math.round(r.wait || 0), tip: '프런트 직원 고용으로 체크인 대기↓ · 빠른 체크아웃', act: 'hire:reception' },
-          { k: 'grade', name: '시설등급', w: 25, v: Math.round(r.grade || 0), tip: '객실 등급 ↑ — 침대 업그레이드(★) · 넓은 객실(4×4) · 편의 가구', act: 'upgrade' },
+          { k: 'grade', name: '시설등급', w: 25, v: Math.round(r.grade || 0), tip: '청결·가구·시설 추가 — 침대 업그레이드(★) · 넓은 객실(4×4) · 편의 가구', act: 'upgrade' },
           { k: 'kind', name: '직원친절', w: 15, v: Math.round(r.kind || 0), tip: '직원 숙련도↑ + 식당·바 서비스 이용(조리사·콩이)으로 친절 점수↑', act: 'staff' },
           { k: 'price', name: '가격만족', w: 20, v: Math.round(r.price || 0), tip: '손님 예산보다 결제가 낮을수록↑ — 등급에 맞게 적정 가격 유지', act: '' }
         ];

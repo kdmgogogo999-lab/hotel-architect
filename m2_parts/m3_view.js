@@ -1045,12 +1045,17 @@
       ctx.font = 'bold ' + size + 'px Pretendard, sans-serif';
       const tw = ctx.measureText(text).width + (opts.pad === undefined ? 12 : opts.pad);
       const hh = size + 7;
-      /* M6.3.2 [P2] — 화면 가장자리(좌·우)에서 라벨이 잘리지 않도록 안전 여백(3px) 안으로 클램프 */
+      /* M6.3.2 [P2] — 화면 가장자리(좌·우)에서 라벨이 잘리지 않도록 안전 여백(3px) 안으로 클램프
+       * M6.3.3 [뮤즈 #527 P2] — 세로 구간이 겹치면 우측 툴바(.side-tools)·층 레일(#m61FloorRail) 왼쪽
+       *   안전 여백까지 우측 한계를 당겨 라벨이 버튼 뒤에 가려지지 않게 한다 (pillRightLimit) */
       const m632Mg = 3;
       let px = x - tw / 2;
-      const maxPx = (typeof W === 'number' && W > tw + m632Mg * 2) ? (W - m632Mg - tw) : px;
+      let m633SafeR = (typeof W === 'number') ? (W - m632Mg) : 0;
+      try { if (typeof window !== 'undefined' && window.__HA_M633__ && typeof window.__HA_M633__.pillRightLimit === 'function') { var _m633lim = window.__HA_M633__.pillRightLimit(y, hh, W); if (typeof _m633lim === 'number' && _m633lim < m633SafeR) m633SafeR = _m633lim; } } catch (eP633) {}
+      const maxPx = (typeof W === 'number' && m633SafeR > tw + m632Mg) ? (m633SafeR - tw) : px;
       if (px < m632Mg) px = m632Mg;
       if (px > maxPx) px = maxPx;
+      if (px < m632Mg) px = m632Mg;
       const pcx = px + tw / 2;
       const py = y - hh / 2;
       ctx.fillStyle = opts.bg || 'rgba(255,253,247,0.94)';
@@ -2050,7 +2055,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.3.2', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.3.3', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

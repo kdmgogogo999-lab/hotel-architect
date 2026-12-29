@@ -22,8 +22,8 @@
  },
  "S2_paid_reload": {
   "base": {
-   "gid": "g_83",
-   "orderId": "g_83#1",
+   "gid": "g_84",
+   "orderId": "g_84#1",
    "eatT": 2.95,
    "orders": 1,
    "paid": 191,
@@ -37,8 +37,8 @@
    "payments": 1,
    "stockDeducts": 1,
    "log": {
-    "orderId": "g_83#1",
-    "gid": "g_83",
+    "orderId": "g_84#1",
+    "gid": "g_84",
     "dishId": "d14",
     "state": "PAID",
     "states": [
@@ -54,13 +54,13 @@
     "stockDeduct": 1,
     "createdAt": 171.95000000000485
    },
-   "reviewsTotal": 10
+   "reviewsTotal": 14
   },
   "reloads": {
    "count": 10,
    "all_eat_paid": true,
    "reload1_eatT": 58.9,
-   "reload10_eatT": 49.85,
+   "reload10_eatT": 49.55,
    "resume1": {
     "ok": true,
     "resumed": 1,
@@ -73,7 +73,7 @@
   },
   "exit": {
    "left": true,
-   "steps": 248,
+   "steps": 247,
    "maxJobs": 0,
    "dbg": {
     "serves": 0,
@@ -89,7 +89,7 @@
    "revRest": 41,
    "served": 1,
    "stock": 23,
-   "reviewsTotal": 13
+   "reviewsTotal": 15
   },
   "legacy": {
    "after": {
@@ -101,7 +101,7 @@
     "revRest": 41,
     "served": 1,
     "stock": 23,
-    "reviewsTotal": 12
+    "reviewsTotal": 14
    },
    "left": true,
    "maxJobs": 0,
@@ -460,7 +460,7 @@
      "total": 12,
      "count": 4,
      "merged": true,
-     "at": 4249
+     "at": 4477
     }
    },
    "cap": {
@@ -482,7 +482,7 @@
     },
     {
      "text": "🥉 세 번째 토스트",
-     "ageMs": 0
+     "ageMs": 1
     }
    ],
    "domLines": 2,

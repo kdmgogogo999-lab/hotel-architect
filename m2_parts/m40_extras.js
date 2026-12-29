@@ -69,6 +69,8 @@
     }
     m40EasySig = ''; m40QuoteKey = '';
     try { updateHud(); } catch (e4) {}
+    /* M6.3.3 — 쉬운/자유 모드 전환 즉시 관리인 안내 말풍선 재배치(110ms 스로틀 대기로 화면 밖 배치되는 것 방지) */
+    try { if (window.__HA_M46__ && typeof window.__HA_M46__.refresh === 'function') window.__HA_M46__.refresh(); } catch (e46r) {}
     if (!silent) {
       try { AudioFX.play('tap'); } catch (e5) {}
       showToast(m40EasyOn ? '🪄 쉬운 모드 ON — 큰 버튼 하나로 뚝딱!' : '🛠️ 직접 꾸미기 — 5탭으로 자유롭게 건축해요!');
@@ -507,6 +509,25 @@
   function m40OfflineRooms() {
     let n = 0, sum = 0;
     try {
+      /* M6.3.3 [GPT #528 P2] — 다층 호텔 방치수익은 지금 보는 층이 아니라 해금된 전 층(1F~5F)의
+       * 정상(valid) 객실을 합산한다 (1F/5F 어느 화면에서 봐도 동일 값) */
+      let floors = null;
+      try {
+        if (window.__HA_M61__ && typeof window.__HA_M61__.ready === 'function' && window.__HA_M61__.ready() && window.__HA_M61__.__M) floors = window.__HA_M61__.__M.floors;
+      } catch (eF) { floors = null; }
+      if (floors && floors.length) {
+        for (let f = 0; f < floors.length; f++) {
+          const fl = floors[f]; if (!fl) continue;
+          if (f > 0 && !fl.unlocked) continue;
+          const zs = fl.zones || [];
+          for (let i = 0; i < zs.length; i++) {
+            const z = zs[i];
+            if (!z || z.type !== 'room' || z.status !== 'valid') continue;
+            n++; sum += roomRate(z);
+          }
+        }
+        return { n: n, sum: sum };
+      }
       for (let i = 0; i < G.zones.length; i++) {
         const z = G.zones[i];
         if (z.type !== 'room' || z.status !== 'valid') continue;

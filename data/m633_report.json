@@ -1,0 +1,1390 @@
+{
+ "build": "M6.3.3",
+ "ts": "2026-12-29 19:09:09",
+ "S0_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "m633_part_in_html": true,
+  "m633_injected_in_build": true,
+  "m633_no_external": true,
+  "m633_tokens": true,
+  "m633_snapshot_fields": true,
+  "m633_guard_thresholds": true,
+  "m633_no_idle_forever": true,
+  "m632_keep_resume": true,
+  "m40_offline_all_floors": true,
+  "m3v_pill_right_limit": true,
+  "m63_grade_next_action": true,
+  "notes_exists": true,
+  "roadmap_m633": true,
+  "readme_m633": true,
+  "readme_clean": true,
+  "qa_exists": true,
+  "qa_build_const": true
+ },
+ "S1_resume_cycle": {
+  "views": {
+   "1F": {
+    "save": {
+     "found": true,
+     "n": 112,
+     "id": "g_51",
+     "paid": 150,
+     "roomUid": "i_7",
+     "stayZoneId": "z_13",
+     "floor": 0,
+     "pathLen": 14,
+     "snapG": {
+      "state": "toRoom",
+      "floor": 0,
+      "roomUid": "i_7",
+      "stayZoneId": "z_13",
+      "zoneId": "z_13",
+      "paid": 150,
+      "hadRoom": true,
+      "timer": 20,
+      "timerMax": 20,
+      "dest": {
+       "x": 5,
+       "y": 3,
+       "f": 0,
+       "link": null
+      }
+     },
+     "active": 0,
+     "checkins": 1,
+     "revRoom": 150,
+     "bed": {
+      "state": "in_use",
+      "reserved": [
+       "g_51"
+      ]
+     },
+     "guestCap": null
+    },
+    "after": {
+     "active": 0,
+     "g": {
+      "id": "g_51",
+      "state": "toRoom",
+      "floor": 0,
+      "pathLen": 14,
+      "paid": 150,
+      "roomUid": "i_7",
+      "serviceUid": null,
+      "zoneId": "z_13",
+      "stayZoneId": "z_13",
+      "timer": 20,
+      "timerMax": 20,
+      "kind": "서연 (토끼)",
+      "kindId": 2,
+      "isGuest": true
+     },
+     "lastLoad633": {
+      "at": 6.3,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 0,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     }
+    },
+    "watch": {
+     "seen": [
+      "toRoom",
+      "inRoom",
+      "toExit",
+      "gone"
+     ],
+     "inRoom": true,
+     "using": false,
+     "gone": true,
+     "bad": [],
+     "maxStale": 0.05,
+     "paidDelta": 0,
+     "paidChanges": 0,
+     "checkinsDelta": 0,
+     "revRoomDelta": 0,
+     "gymDelta": 0,
+     "spaDelta": 0,
+     "barDelta": 0,
+     "restDelta": 0,
+     "final": null,
+     "ghosts": 0,
+     "nGuests": 0,
+     "reserved": [],
+     "lastLoad633": {
+      "at": 6.3,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 0,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "m633stats": {
+      "snapshots": 1,
+      "restores": 1,
+      "restoredToRoom": 1,
+      "restoredToService": 0,
+      "restoredToFront": 0,
+      "legacyRecovered": 0,
+      "kindRestored": 0,
+      "safeExits": 0,
+      "timerFixes": 0,
+      "guardTicks": 63,
+      "recoveries": 0,
+      "maxStaleSeen": 0,
+      "toastCount": 0,
+      "errors": 0,
+      "lastLoad": {
+       "at": 6.3,
+       "day": 1,
+       "rooms": 1,
+       "service": 0,
+       "front": 0,
+       "exits": 0,
+       "legacy": 0,
+       "inRoom": 0,
+       "resumeLeft": 0,
+       "guests": 1
+      },
+      "lastRecovery": null
+     },
+     "t": 41.3,
+     "day": 1,
+     "diagErrs": []
+    }
+   },
+   "2F": {
+    "save": {
+     "found": true,
+     "n": 128,
+     "id": "g_63",
+     "paid": 150,
+     "roomUid": "i_7",
+     "stayZoneId": "z_13",
+     "floor": 0,
+     "pathLen": 14,
+     "snapG": {
+      "state": "toRoom",
+      "floor": 0,
+      "roomUid": "i_7",
+      "stayZoneId": "z_13",
+      "zoneId": "z_13",
+      "paid": 150,
+      "hadRoom": true,
+      "timer": 20,
+      "timerMax": 20,
+      "dest": {
+       "x": 5,
+       "y": 3,
+       "f": 0,
+       "link": null
+      }
+     },
+     "active": 1,
+     "checkins": 2,
+     "revRoom": 300,
+     "bed": {
+      "state": "in_use",
+      "reserved": [
+       "g_63"
+      ]
+     },
+     "guestCap": null
+    },
+    "after": {
+     "active": 1,
+     "g": {
+      "id": "g_63",
+      "state": "toRoom",
+      "floor": 0,
+      "pathLen": 14,
+      "paid": 150,
+      "roomUid": "i_7",
+      "serviceUid": null,
+      "zoneId": "z_13",
+      "stayZoneId": "z_13",
+      "timer": 20,
+      "timerMax": 20,
+      "kind": "하늘 (다람쥐)",
+      "kindId": 110,
+      "isGuest": true
+     },
+     "lastLoad633": {
+      "at": 47.8,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 0,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     }
+    },
+    "watch": {
+     "seen": [
+      "toRoom",
+      "inRoom",
+      "toExit",
+      "gone"
+     ],
+     "inRoom": true,
+     "using": false,
+     "gone": true,
+     "bad": [],
+     "maxStale": 0.05,
+     "paidDelta": 0,
+     "paidChanges": 0,
+     "checkinsDelta": 0,
+     "revRoomDelta": 0,
+     "gymDelta": 0,
+     "spaDelta": 0,
+     "barDelta": 0,
+     "restDelta": 0,
+     "final": null,
+     "ghosts": 0,
+     "nGuests": 0,
+     "reserved": [],
+     "lastLoad633": {
+      "at": 47.8,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 0,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "m633stats": {
+      "snapshots": 1,
+      "restores": 1,
+      "restoredToRoom": 1,
+      "restoredToService": 0,
+      "restoredToFront": 0,
+      "legacyRecovered": 0,
+      "kindRestored": 0,
+      "safeExits": 0,
+      "timerFixes": 0,
+      "guardTicks": 64,
+      "recoveries": 0,
+      "maxStaleSeen": 0,
+      "toastCount": 0,
+      "errors": 0,
+      "lastLoad": {
+       "at": 47.8,
+       "day": 1,
+       "rooms": 1,
+       "service": 0,
+       "front": 0,
+       "exits": 0,
+       "legacy": 0,
+       "inRoom": 0,
+       "resumeLeft": 0,
+       "guests": 1
+      },
+      "lastRecovery": null
+     },
+     "t": 83.15,
+     "day": 1,
+     "diagErrs": []
+    }
+   },
+   "5F": {
+    "save": {
+     "found": true,
+     "n": 128,
+     "id": "g_75",
+     "paid": 150,
+     "roomUid": "i_7",
+     "stayZoneId": "z_13",
+     "floor": 0,
+     "pathLen": 14,
+     "snapG": {
+      "state": "toRoom",
+      "floor": 0,
+      "roomUid": "i_7",
+      "stayZoneId": "z_13",
+      "zoneId": "z_13",
+      "paid": 150,
+      "hadRoom": true,
+      "timer": 20,
+      "timerMax": 20,
+      "dest": {
+       "x": 5,
+       "y": 3,
+       "f": 0,
+       "link": null
+      }
+     },
+     "active": 4,
+     "checkins": 3,
+     "revRoom": 450,
+     "bed": {
+      "state": "in_use",
+      "reserved": [
+       "g_75"
+      ]
+     },
+     "guestCap": null
+    },
+    "after": {
+     "active": 4,
+     "g": {
+      "id": "g_75",
+      "state": "toRoom",
+      "floor": 0,
+      "pathLen": 14,
+      "paid": 150,
+      "roomUid": "i_7",
+      "serviceUid": null,
+      "zoneId": "z_13",
+      "stayZoneId": "z_13",
+      "timer": 20,
+      "timerMax": 20,
+      "kind": "유진 (부엉이)",
+      "kindId": 79,
+      "isGuest": true
+     },
+     "lastLoad633": {
+      "at": 89.75,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 0,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     }
+    },
+    "watch": {
+     "seen": [
+      "toRoom",
+      "inRoom",
+      "toExit",
+      "gone"
+     ],
+     "inRoom": true,
+     "using": false,
+     "gone": true,
+     "bad": [],
+     "maxStale": 0.05,
+     "paidDelta": 0,
+     "paidChanges": 0,
+     "checkinsDelta": 0,
+     "revRoomDelta": 0,
+     "gymDelta": 0,
+     "spaDelta": 0,
+     "barDelta": 0,
+     "restDelta": 0,
+     "final": null,
+     "ghosts": 0,
+     "nGuests": 0,
+     "reserved": [],
+     "lastLoad633": {
+      "at": 89.75,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 0,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "m633stats": {
+      "snapshots": 2,
+      "restores": 1,
+      "restoredToRoom": 1,
+      "restoredToService": 0,
+      "restoredToFront": 0,
+      "legacyRecovered": 0,
+      "kindRestored": 0,
+      "safeExits": 0,
+      "timerFixes": 0,
+      "guardTicks": 64,
+      "recoveries": 0,
+      "maxStaleSeen": 0,
+      "toastCount": 0,
+      "errors": 0,
+      "lastLoad": {
+       "at": 89.75,
+       "day": 1,
+       "rooms": 1,
+       "service": 0,
+       "front": 0,
+       "exits": 0,
+       "legacy": 0,
+       "inRoom": 0,
+       "resumeLeft": 0,
+       "guests": 1
+      },
+      "lastRecovery": null
+     },
+     "t": 125.1,
+     "day": 2,
+     "diagErrs": []
+    }
+   }
+  },
+  "toService": {
+   "save": {
+    "found": true,
+    "n": 656,
+    "id": "g_96",
+    "paid": 150,
+    "serviceUid": "i_89",
+    "serviceType": "gym",
+    "serviceZoneId": "z_93",
+    "floor": 0,
+    "snapG": {
+     "state": "toService",
+     "serviceUid": "i_89",
+     "serviceZoneId": "z_93",
+     "serviceType": "gym",
+     "paid": 150,
+     "floor": 0
+    },
+    "active": 1,
+    "gymUsed": 0
+   },
+   "after": {
+    "active": 1,
+    "g": {
+     "id": "g_96",
+     "state": "toService",
+     "floor": 0,
+     "pathLen": 27,
+     "paid": 150,
+     "roomUid": "i_7",
+     "serviceUid": "i_89",
+     "zoneId": null,
+     "stayZoneId": "z_13",
+     "timer": 0,
+     "timerMax": 20,
+     "kind": "지호 (토끼)",
+     "kindId": 9,
+     "isGuest": true
+    },
+    "lastLoad633": {
+     "at": 158.5,
+     "day": 2,
+     "rooms": 0,
+     "service": 1,
+     "front": 0,
+     "exits": 0,
+     "legacy": 0,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    }
+   },
+   "watch": {
+    "seen": [
+     "toService",
+     "using",
+     "toExit",
+     "gone"
+    ],
+    "inRoom": false,
+    "using": true,
+    "gone": true,
+    "bad": [],
+    "maxStale": 0.1,
+    "paidDelta": 17,
+    "paidChanges": 1,
+    "checkinsDelta": 0,
+    "revRoomDelta": 0,
+    "gymDelta": 1,
+    "spaDelta": 0,
+    "barDelta": 0,
+    "restDelta": 0,
+    "final": null,
+    "ghosts": 0,
+    "nGuests": 0,
+    "reserved": [],
+    "lastLoad633": {
+     "at": 158.5,
+     "day": 2,
+     "rooms": 0,
+     "service": 1,
+     "front": 0,
+     "exits": 0,
+     "legacy": 0,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "m633stats": {
+     "snapshots": 1,
+     "restores": 1,
+     "restoredToRoom": 0,
+     "restoredToService": 1,
+     "restoredToFront": 0,
+     "legacyRecovered": 0,
+     "kindRestored": 0,
+     "safeExits": 0,
+     "timerFixes": 0,
+     "guardTicks": 91,
+     "recoveries": 0,
+     "maxStaleSeen": 0,
+     "toastCount": 0,
+     "errors": 0,
+     "lastLoad": {
+      "at": 158.5,
+      "day": 2,
+      "rooms": 0,
+      "service": 1,
+      "front": 0,
+      "exits": 0,
+      "legacy": 0,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "lastRecovery": null
+    },
+    "t": 208.8,
+    "day": 2,
+    "diagErrs": []
+   }
+  }
+ },
+ "S2_legacy_idle": {
+  "legacy_idle": {
+   "mutate": {
+    "ok": true,
+    "mode": "legacy_idle",
+    "gid": "g_51",
+    "roomUid": "i_7",
+    "state": "idle",
+    "paid": 150
+   },
+   "after": {
+    "active": 2,
+    "g": {
+     "id": "g_51",
+     "state": "toRoom",
+     "floor": 0,
+     "pathLen": 14,
+     "paid": 150,
+     "roomUid": "i_7",
+     "serviceUid": null,
+     "zoneId": "z_13",
+     "stayZoneId": "z_13",
+     "timer": 20,
+     "timerMax": 20,
+     "kind": "서연 (토끼)",
+     "kindId": 2,
+     "isGuest": true
+    },
+    "lastLoad633": {
+     "at": 6.6,
+     "day": 1,
+     "rooms": 1,
+     "service": 0,
+     "front": 0,
+     "exits": 0,
+     "legacy": 1,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "toast": "",
+    "m633stats": {
+     "snapshots": 0,
+     "restores": 1,
+     "restoredToRoom": 1,
+     "restoredToService": 0,
+     "restoredToFront": 0,
+     "legacyRecovered": 0,
+     "kindRestored": 0,
+     "safeExits": 0,
+     "timerFixes": 0,
+     "guardTicks": 0,
+     "recoveries": 0,
+     "maxStaleSeen": 0,
+     "toastCount": 0,
+     "errors": 0,
+     "lastLoad": {
+      "at": 6.6,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 1,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "lastRecovery": null
+    }
+   },
+   "watch": {
+    "seen": [
+     "toRoom",
+     "inRoom",
+     "toExit",
+     "gone"
+    ],
+    "inRoom": true,
+    "using": false,
+    "gone": true,
+    "bad": [],
+    "maxStale": 0.05,
+    "paidDelta": 0,
+    "paidChanges": 0,
+    "checkinsDelta": 0,
+    "revRoomDelta": 0,
+    "gymDelta": 0,
+    "spaDelta": 0,
+    "barDelta": 0,
+    "restDelta": 0,
+    "final": null,
+    "ghosts": 0,
+    "nGuests": 0,
+    "reserved": [],
+    "lastLoad633": {
+     "at": 6.6,
+     "day": 1,
+     "rooms": 1,
+     "service": 0,
+     "front": 0,
+     "exits": 0,
+     "legacy": 1,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "m633stats": {
+     "snapshots": 1,
+     "restores": 1,
+     "restoredToRoom": 1,
+     "restoredToService": 0,
+     "restoredToFront": 0,
+     "legacyRecovered": 0,
+     "kindRestored": 0,
+     "safeExits": 0,
+     "timerFixes": 0,
+     "guardTicks": 63,
+     "recoveries": 0,
+     "maxStaleSeen": 0,
+     "toastCount": 0,
+     "errors": 0,
+     "lastLoad": {
+      "at": 6.6,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 1,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "lastRecovery": null
+    },
+    "t": 41.6,
+    "day": 1,
+    "diagErrs": []
+   }
+  },
+  "legacy_idle_nokind": {
+   "mutate": {
+    "ok": true,
+    "mode": "legacy_idle_nokind",
+    "gid": "g_51",
+    "roomUid": "i_7",
+    "state": "idle",
+    "paid": 150
+   },
+   "after": {
+    "active": 2,
+    "g": {
+     "id": "g_51",
+     "state": "toRoom",
+     "floor": 0,
+     "pathLen": 14,
+     "paid": 150,
+     "roomUid": "i_7",
+     "serviceUid": null,
+     "zoneId": "z_13",
+     "stayZoneId": "z_13",
+     "timer": 20,
+     "timerMax": 20,
+     "kind": "서연 (토끼)",
+     "kindId": 2,
+     "isGuest": true
+    },
+    "lastLoad633": {
+     "at": 6.6,
+     "day": 1,
+     "rooms": 1,
+     "service": 0,
+     "front": 0,
+     "exits": 0,
+     "legacy": 1,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "toast": "",
+    "m633stats": {
+     "snapshots": 0,
+     "restores": 1,
+     "restoredToRoom": 1,
+     "restoredToService": 0,
+     "restoredToFront": 0,
+     "legacyRecovered": 0,
+     "kindRestored": 0,
+     "safeExits": 0,
+     "timerFixes": 0,
+     "guardTicks": 0,
+     "recoveries": 0,
+     "maxStaleSeen": 0,
+     "toastCount": 0,
+     "errors": 0,
+     "lastLoad": {
+      "at": 6.6,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 1,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "lastRecovery": null
+    }
+   },
+   "watch": {
+    "seen": [
+     "toRoom",
+     "inRoom",
+     "toExit",
+     "gone"
+    ],
+    "inRoom": true,
+    "using": false,
+    "gone": true,
+    "bad": [],
+    "maxStale": 0.05,
+    "paidDelta": 0,
+    "paidChanges": 0,
+    "checkinsDelta": 0,
+    "revRoomDelta": 0,
+    "gymDelta": 0,
+    "spaDelta": 0,
+    "barDelta": 0,
+    "restDelta": 0,
+    "final": null,
+    "ghosts": 0,
+    "nGuests": 0,
+    "reserved": [],
+    "lastLoad633": {
+     "at": 6.6,
+     "day": 1,
+     "rooms": 1,
+     "service": 0,
+     "front": 0,
+     "exits": 0,
+     "legacy": 1,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "m633stats": {
+     "snapshots": 1,
+     "restores": 1,
+     "restoredToRoom": 1,
+     "restoredToService": 0,
+     "restoredToFront": 0,
+     "legacyRecovered": 0,
+     "kindRestored": 0,
+     "safeExits": 0,
+     "timerFixes": 0,
+     "guardTicks": 63,
+     "recoveries": 0,
+     "maxStaleSeen": 0,
+     "toastCount": 0,
+     "errors": 0,
+     "lastLoad": {
+      "at": 6.6,
+      "day": 1,
+      "rooms": 1,
+      "service": 0,
+      "front": 0,
+      "exits": 0,
+      "legacy": 1,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "lastRecovery": null
+    },
+    "t": 41.6,
+    "day": 1,
+    "diagErrs": []
+   }
+  },
+  "legacy_idle_room_deleted": {
+   "mutate": {
+    "ok": true,
+    "mode": "legacy_idle_room_deleted",
+    "gid": "g_51",
+    "roomUid": "i_7",
+    "state": "idle",
+    "paid": 150
+   },
+   "after": {
+    "active": 2,
+    "g": {
+     "id": "g_51",
+     "state": "toExit",
+     "floor": 0,
+     "pathLen": 10,
+     "paid": 150,
+     "roomUid": "i_7",
+     "serviceUid": null,
+     "zoneId": null,
+     "stayZoneId": "z_13",
+     "timer": 20,
+     "timerMax": 20,
+     "kind": "서연 (토끼)",
+     "kindId": 2,
+     "isGuest": true
+    },
+    "lastLoad633": {
+     "at": 6.6,
+     "day": 1,
+     "rooms": 0,
+     "service": 0,
+     "front": 0,
+     "exits": 1,
+     "legacy": 1,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "toast": "⚠️ 이어갈 수 없던 손님 1명을 안전하게 정산하고 내보냈어요 (중복 결제 0)",
+    "m633stats": {
+     "snapshots": 0,
+     "restores": 1,
+     "restoredToRoom": 0,
+     "restoredToService": 0,
+     "restoredToFront": 0,
+     "legacyRecovered": 0,
+     "kindRestored": 0,
+     "safeExits": 1,
+     "timerFixes": 0,
+     "guardTicks": 0,
+     "recoveries": 0,
+     "maxStaleSeen": 0,
+     "toastCount": 1,
+     "errors": 0,
+     "lastLoad": {
+      "at": 6.6,
+      "day": 1,
+      "rooms": 0,
+      "service": 0,
+      "front": 0,
+      "exits": 1,
+      "legacy": 1,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "lastRecovery": {
+      "at": 6.6,
+      "gid": "g_51",
+      "why": "load-legacy-idle",
+      "state": "toExit",
+      "day": 1
+     }
+    }
+   },
+   "watch": {
+    "seen": [
+     "toExit",
+     "gone"
+    ],
+    "inRoom": false,
+    "using": false,
+    "gone": true,
+    "bad": [],
+    "maxStale": 0,
+    "paidDelta": 0,
+    "paidChanges": 0,
+    "checkinsDelta": 0,
+    "revRoomDelta": 0,
+    "gymDelta": 0,
+    "spaDelta": 0,
+    "barDelta": 0,
+    "restDelta": 0,
+    "final": null,
+    "ghosts": 0,
+    "nGuests": 0,
+    "reserved": [],
+    "lastLoad633": {
+     "at": 6.6,
+     "day": 1,
+     "rooms": 0,
+     "service": 0,
+     "front": 0,
+     "exits": 1,
+     "legacy": 1,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "m633stats": {
+     "snapshots": 1,
+     "restores": 1,
+     "restoredToRoom": 0,
+     "restoredToService": 0,
+     "restoredToFront": 0,
+     "legacyRecovered": 0,
+     "kindRestored": 0,
+     "safeExits": 1,
+     "timerFixes": 0,
+     "guardTicks": 7,
+     "recoveries": 0,
+     "maxStaleSeen": 0,
+     "toastCount": 1,
+     "errors": 0,
+     "lastLoad": {
+      "at": 6.6,
+      "day": 1,
+      "rooms": 0,
+      "service": 0,
+      "front": 0,
+      "exits": 1,
+      "legacy": 1,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "lastRecovery": {
+      "at": 6.6,
+      "gid": "g_51",
+      "why": "load-legacy-idle",
+      "state": "toExit",
+      "day": 1
+     }
+    },
+    "t": 10.7,
+    "day": 1,
+    "diagErrs": []
+   }
+  }
+ },
+ "S3_failure_defense": {
+  "target_deleted": {
+   "mutate": {
+    "ok": true,
+    "mode": "target_deleted",
+    "gid": "g_51",
+    "roomUid": "i_7",
+    "state": "idle",
+    "paid": 150
+   },
+   "after": {
+    "g": {
+     "id": "g_51",
+     "state": "toExit",
+     "floor": 0,
+     "pathLen": 10,
+     "paid": 150,
+     "roomUid": "i_7",
+     "serviceUid": null,
+     "zoneId": null,
+     "stayZoneId": "z_13",
+     "timer": 20,
+     "timerMax": 20,
+     "kind": "서연 (토끼)",
+     "kindId": 2,
+     "isGuest": true
+    },
+    "lastLoad633": {
+     "at": 6.5,
+     "day": 1,
+     "rooms": 0,
+     "service": 0,
+     "front": 0,
+     "exits": 1,
+     "legacy": 1,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "toast": "⚠️ 이어갈 수 없던 손님 1명을 안전하게 정산하고 내보냈어요 (중복 결제 0)"
+   },
+   "watch": {
+    "seen": [
+     "toExit",
+     "gone"
+    ],
+    "inRoom": false,
+    "using": false,
+    "gone": true,
+    "bad": [],
+    "maxStale": 0,
+    "paidDelta": 0,
+    "paidChanges": 0,
+    "checkinsDelta": 0,
+    "revRoomDelta": 0,
+    "gymDelta": 0,
+    "spaDelta": 0,
+    "barDelta": 0,
+    "restDelta": 0,
+    "final": null,
+    "ghosts": 0,
+    "nGuests": 0,
+    "reserved": [],
+    "lastLoad633": {
+     "at": 6.5,
+     "day": 1,
+     "rooms": 0,
+     "service": 0,
+     "front": 0,
+     "exits": 1,
+     "legacy": 1,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "m633stats": {
+     "snapshots": 1,
+     "restores": 1,
+     "restoredToRoom": 0,
+     "restoredToService": 0,
+     "restoredToFront": 0,
+     "legacyRecovered": 0,
+     "kindRestored": 0,
+     "safeExits": 1,
+     "timerFixes": 0,
+     "guardTicks": 7,
+     "recoveries": 0,
+     "maxStaleSeen": 0,
+     "toastCount": 1,
+     "errors": 0,
+     "lastLoad": {
+      "at": 6.5,
+      "day": 1,
+      "rooms": 0,
+      "service": 0,
+      "front": 0,
+      "exits": 1,
+      "legacy": 1,
+      "inRoom": 0,
+      "resumeLeft": 0,
+      "guests": 1
+     },
+     "lastRecovery": {
+      "at": 6.5,
+      "gid": "g_51",
+      "why": "load-legacy-idle",
+      "state": "toExit",
+      "day": 1
+     }
+    },
+    "t": 10.6,
+    "day": 1,
+    "diagErrs": []
+   }
+  },
+  "path_blocked_live": {
+   "ok": true,
+   "blocked": [
+    [
+     9,
+     10
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "before": {
+    "state": "toRoom",
+    "x": 7.770000000000002,
+    "y": 10,
+    "pathLen": 13
+   },
+   "seen": [
+    "toRoom",
+    "toExit",
+    "gone"
+   ],
+   "ticks": 35,
+   "gone": true,
+   "final": null,
+   "bad": [],
+   "maxStale": 1.15,
+   "paidDelta": 0,
+   "paidChanges": 0,
+   "checkinsDelta": 0,
+   "revRoomDelta": 0,
+   "ghosts": 0,
+   "nGuests": 0,
+   "reserved": [],
+   "m633stats": {
+    "snapshots": 1,
+    "restores": 1,
+    "restoredToRoom": 1,
+    "restoredToService": 0,
+    "restoredToFront": 0,
+    "legacyRecovered": 0,
+    "kindRestored": 0,
+    "safeExits": 0,
+    "timerFixes": 0,
+    "guardTicks": 4,
+    "recoveries": 0,
+    "maxStaleSeen": 1.1,
+    "toastCount": 0,
+    "errors": 0,
+    "lastLoad": {
+     "at": 6.3,
+     "day": 1,
+     "rooms": 1,
+     "service": 0,
+     "front": 0,
+     "exits": 0,
+     "legacy": 0,
+     "inRoom": 0,
+     "resumeLeft": 0,
+     "guests": 1
+    },
+    "lastRecovery": null
+   },
+   "wallBlocks": 31,
+   "t": 8.85
+  }
+ },
+ "S4_offline_all_floors": {
+  "build": [
+   "valid",
+   "valid",
+   "valid"
+  ],
+  "base": {
+   "hourly": 3600,
+   "rooms": 4,
+   "amt": 7200
+  },
+  "f0": {
+   "active": 0,
+   "hourly": 6300,
+   "calc": {
+    "amt": 12600,
+    "elapsedMs": 7200000,
+    "cappedMs": 7200000,
+    "cappedOut": false,
+    "hourly": 6300,
+    "rooms": 7
+   },
+   "hourly8": {
+    "amt": 50400,
+    "elapsedMs": 28800000,
+    "cappedMs": 28800000,
+    "cappedOut": false,
+    "hourly": 6300,
+    "rooms": 7
+   }
+  },
+  "f1": {
+   "active": 1,
+   "hourly": 6300,
+   "calc": {
+    "amt": 12600,
+    "elapsedMs": 7200000,
+    "cappedMs": 7200000,
+    "cappedOut": false,
+    "hourly": 6300,
+    "rooms": 7
+   },
+   "hourly8": {
+    "amt": 50400,
+    "elapsedMs": 28800000,
+    "cappedMs": 28800000,
+    "cappedOut": false,
+    "hourly": 6300,
+    "rooms": 7
+   }
+  },
+  "f4": {
+   "active": 4,
+   "hourly": 6300,
+   "calc": {
+    "amt": 12600,
+    "elapsedMs": 7200000,
+    "cappedMs": 7200000,
+    "cappedOut": false,
+    "hourly": 6300,
+    "rooms": 7
+   },
+   "hourly8": {
+    "amt": 50400,
+    "elapsedMs": 28800000,
+    "cappedMs": 28800000,
+    "cappedOut": false,
+    "hourly": 6300,
+    "rooms": 7
+   }
+  },
+  "expected": {
+   "rooms": 7,
+   "rateSum": 1050,
+   "hourly": 6300,
+   "perFloor": [
+    4,
+    2,
+    0,
+    0,
+    1
+   ],
+   "rep": 3
+  }
+ },
+ "S5_label_tip_screenshot": {
+  "obs": [
+   {
+    "name": ".side-tools",
+    "l": 336,
+    "t": 8,
+    "r": 370,
+    "b": 317
+   },
+   {
+    "name": "#m61FloorRail",
+    "l": 332,
+    "t": 323,
+    "r": 378,
+    "b": 559
+   }
+  ],
+  "overlaps": [],
+  "roomPills": [
+   {
+    "text": "✨ 방 1 · 400원",
+    "x0": 194.6,
+    "x1": 265.4,
+    "raw0": 194.6,
+    "y": 75,
+    "clamped": false,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 2 · 400원",
+    "x0": 262.3,
+    "x1": 333,
+    "raw0": 345.6,
+    "y": 176,
+    "clamped": true,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 1 · 400원",
+    "x0": 194.6,
+    "x1": 265.4,
+    "raw0": 194.6,
+    "y": 75,
+    "clamped": false,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 2 · 400원",
+    "x0": 262.3,
+    "x1": 333,
+    "raw0": 345.6,
+    "y": 176,
+    "clamped": true,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 1 · 400원",
+    "x0": 194.6,
+    "x1": 265.4,
+    "raw0": 194.6,
+    "y": 75,
+    "clamped": false,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 2 · 400원",
+    "x0": 262.3,
+    "x1": 333,
+    "raw0": 345.6,
+    "y": 176,
+    "clamped": true,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 1 · 400원",
+    "x0": 194.6,
+    "x1": 265.4,
+    "raw0": 194.6,
+    "y": 75,
+    "clamped": false,
+    "hit": false
+   },
+   {
+    "text": "✨ 방 2 · 400원",
+    "x0": 262.3,
+    "x1": 333,
+    "raw0": 345.6,
+    "y": 176,
+    "clamped": true,
+    "hit": false
+   }
+  ],
+  "pillStats": {
+   "total": 16,
+   "clipped": 0,
+   "minX": 3,
+   "maxX": 333
+  },
+  "ratingTip": {
+   "tip": "청결·가구·시설 추가 — 침대 업그레이드(★) · 넓은 객실(4×4) · 편의 가구",
+   "weakest": "청결",
+   "stars": 3
+  },
+  "ratingToast": {
+   "text": "🏨 몽글몽글 호텔에 오신 걸 환영해요!⭐ 3.0★ 정체 — 약점 시설등급 20점 · 청결·가구·시설 추가",
+   "stars": 3
+  },
+  "offlineModal": {
+   "shown": true,
+   "title": "🌙 오프라인 방치 수익",
+   "body": "🌙 쉬는 동안 호텔이 12,600원 벌었어요! 2시간 동안 쉬었어요 · 객실 7실 · 시간당 6,300원 🛏️ 객실을 더 붙이거나 업그레이드하면 쉬는 동안 버는 돈도 커져요! 💰 수익 받기 나중에 받기"
+  },
+  "screenshot": "screenshots/m633_idle_recovery_and_offline.png"
+ }
+}

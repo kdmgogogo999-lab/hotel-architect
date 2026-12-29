@@ -540,6 +540,7 @@
 
   /* ---------------- 10) 하이라이트/말풍선 배치 ---------------- */
   var m46LastModel = null, m46LastTarget = null, m46LastCalc = 0, m46LastPlace = 0, m46LastBubbleSig = '';
+  var m46PlaceArgs = null;
   function m46RectOverlapArea(a, b) {
     var w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
     var h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
@@ -564,6 +565,7 @@
   }
   function m46PlaceBubble(tgtEl, overlayEl) {
     try {
+      m46PlaceArgs = { t: tgtEl || null, o: overlayEl || null };
       var bubble = m46el('m46Bubble'); var vpEl = m46el('viewport');
       if (!bubble || !vpEl) return;
       var vp = vpEl.getBoundingClientRect();
@@ -639,6 +641,19 @@
         bubble.style.top = Math.round(best.y) + 'px';
       }
       try { if (window.__HA_M49__ && window.__HA_M49__.placeBubble) window.__HA_M49__.placeBubble(bubble); } catch (eM49p) {}
+      /* M6.3.3 — 내용 높이가 반영되기 전에 배치돼 화면 밖으로 나간 말풍선은 다음 틱에 한 번 더 맞춘다 */
+      try {
+        var rChk = bubble.getBoundingClientRect();
+        if (rChk && (rChk.bottom > vh + 0.5 || rChk.right > vw + 0.5 || rChk.top < -0.5 || rChk.left < -0.5)) {
+          if (!bubble.__m46Replacing) {
+            bubble.__m46Replacing = true;
+            setTimeout(function () {
+              bubble.__m46Replacing = false;
+              try { m46PlaceBubble(tgtEl, overlayEl); } catch (eRp) {}
+            }, 0);
+          }
+        }
+      } catch (eRb) {}
     } catch (e) {}
   }
   function m46PlaceRing(ring, r) {
@@ -771,6 +786,12 @@
     bubble.hidden = false; g.hidden = false;
     try { if (window.__HA_M49__ && window.__HA_M49__.applyBubble) window.__HA_M49__.applyBubble(model, bubble); } catch (eM49a) {}
     m46PlaceBubble(tgtEl, overlay);
+    /* M6.3.3 — 내용 높이가 반영된 다음 프레임에 한 번 더 맞춰 화면 밖 배치 0 */
+    try {
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () { try { var bb2 = m46el('m46Bubble'); if (bb2 && !bb2.hidden) m46PlaceBubble(tgtEl, overlay); } catch (eRf) {} });
+      }
+    } catch (eRf0) {}
     if (isSelf) {
       var selfEl = m46el('m46ActBtn');
       if (selfEl && m46VisibleEl(selfEl)) {
@@ -1313,6 +1334,18 @@
   (function m46BootInit() {
     try { m46BuildGuideDom(); } catch (e0) {}
     try { m46AddIntroHint(); } catch (e1) {}
+    try {
+      /* M6.3.3 — 말풍선 내용 높이가 바뀐 순간(레이아웃 직후) 다시 배치해 화면 밖 배치 0 */
+      if (typeof ResizeObserver === 'function') {
+        var bEl = m46el('m46Bubble');
+        if (bEl && !bEl.__m46RO) {
+          bEl.__m46RO = new ResizeObserver(function () {
+            try { if (m46PlaceArgs && m46PlaceArgs.t) m46PlaceBubble(m46PlaceArgs.t, m46PlaceArgs.o); } catch (eRO) {}
+          });
+          try { bEl.__m46RO.observe(bEl); } catch (eRO2) {}
+        }
+      }
+    } catch (eRO3) {}
     try { m46Refresh(true); } catch (e2) {}
   })();
   try {
@@ -1391,7 +1424,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M6.3.2',
+      build: 'M6.3.3',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1497,6 +1530,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M6.3.2';
+      window.__HA_M46__.copyVersion = 'M6.3.3';
     }
   } catch (eEx47) {}

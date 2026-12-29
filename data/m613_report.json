@@ -338,7 +338,7 @@
     "normalized": 0,
     "markPrunes": 0,
     "lastReset": {
-     "at": 1798531811356,
+     "at": 1798536643729,
      "day": 1,
      "cleared": {
       "paid": 2,
@@ -440,7 +440,7 @@
    "t": 40.8
   },
   "barSameFloor1F": {
-   "gid": "g_40",
+   "gid": "g_39",
    "paidAt": {
     "barServed": 1,
     "floor": 0,
@@ -462,16 +462,16 @@
   },
   "cookReload": {
    "before": {
-    "gid": "g_83",
-    "oid": "g_83#1",
+    "gid": "g_80",
+    "oid": "g_80#1",
     "phase": "cook",
     "dishId": "d28",
     "stock": 23,
-    "cookJobId": "j_92",
+    "cookJobId": "j_90",
     "inventoryDeducted": true,
     "log": {
-     "orderId": "g_83#1",
-     "gid": "g_83",
+     "orderId": "g_80#1",
+     "gid": "g_80",
      "dishId": "d28",
      "state": "COOKING",
      "states": [
@@ -487,18 +487,18 @@
    "snap": {
     "hasM51": true,
     "guestPhase": "cook",
-    "guestOrderId": "g_83#1",
+    "guestOrderId": "g_80#1",
     "jobM51": "cook",
     "ded": [
-     "g_83#1"
+     "g_80#1"
     ]
    },
    "afterReload": {
     "found": true,
     "phase": "cook",
-    "orderId": "g_83#1",
+    "orderId": "g_80#1",
     "dishId": "d28",
-    "cookJobId": "j_92",
+    "cookJobId": "j_90",
     "inventoryDeducted": true,
     "paid": false,
     "jobFound": true,
@@ -507,8 +507,8 @@
     "store": {
      "paidOrderIds": {},
      "deductedOrderIds": {
-      "g_83#1": {
-       "gid": "g_83",
+      "g_80#1": {
+       "gid": "g_80",
        "dishId": "d28",
        "day": 2,
        "at": 178.75
@@ -518,7 +518,7 @@
       "fac:restaurant": {
        "key": "restaurant",
        "zoneId": "z_9",
-       "baseline": true,
+       "baseline": false,
        "day": 2,
        "at": 178.85
       }
@@ -564,8 +564,8 @@
     "served": 1,
     "stock": 23,
     "log": {
-     "orderId": "g_83#1",
-     "gid": "g_83",
+     "orderId": "g_80#1",
+     "gid": "g_80",
      "dishId": "d28",
      "state": "PAID",
      "states": [
@@ -586,8 +586,8 @@
      "extras": 0,
      "lastServe": {
       "at": 187.10000000000187,
-      "gid": "g_83",
-      "orderId": "g_83#1",
+      "gid": "g_80",
+      "orderId": "g_80#1",
       "dishId": "d28",
       "dishName": "그릴소시지",
       "star": 1,
@@ -604,7 +604,7 @@
      "payments": 1
     },
     "paidOrderIds": [
-     "g_83#1"
+     "g_80#1"
     ],
     "ordersOfGuest": 0
    }

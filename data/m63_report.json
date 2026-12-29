@@ -1,5 +1,5 @@
 {
- "build": "M6.3.2",
+ "build": "M6.3.3",
  "title": "M6.3 합친 C안(3버튼 도크+청사진 슬롯) · GPT #515 P1/P2 · 300일 안전망 · P0 벽 뚫기 수정",
  "S1_static": {
   "build_tag": true,
@@ -394,7 +394,7 @@
    "checkins": 3803,
    "servedR": 1230,
    "rev": 647198,
-   "rep": 2.81,
+   "rep": 2.84,
    "autoRepair": 0,
    "zonesAll": [
     "lobby:valid",
@@ -413,7 +413,7 @@
    ]
   },
   "wb": 0,
-  "elapsed_s": 31.0
+  "elapsed_s": 46.2
  },
  "S10_wall": {
   "trace": {
@@ -573,5 +573,5 @@
   "repair_facility": "/workspace/hotel-architect-project/screenshots/m63_repair_modal_and_facility.png",
   "advanced_longrun": "/workspace/hotel-architect-project/screenshots/m63_advanced_menu_and_longrun.png"
  },
- "elapsed_s": 122.4
+ "elapsed_s": 156.9
 }

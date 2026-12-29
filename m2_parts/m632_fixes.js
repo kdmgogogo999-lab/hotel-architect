@@ -16,7 +16,7 @@
   'use strict';
 
   var M632 = {
-    build: 'M6.3.2',
+    build: 'M6.3.3',
     stats: { restores: 0, snapshots: 0, savesWithFrontUid: 0, janitorTicks: 0, janitorRuns: 0, ghostsRemoved: 0, statesFixed: 0, salvaged: 0, lastReconcile: null, lastSalvage: null, errors: 0, manualFixes: 0 },
     lastLoad: null, acc: 0, lastTickAt: 0, paused: false
   };
@@ -74,7 +74,9 @@
     if (!guest) return false;
     if (kind === 'front') return (guest.state === 'checkin' && guest.frontUid === inst.uid);
     if (kind === 'bed') {
-      if (guest.roomUid === inst.uid && (guest.state === 'toRoom' || guest.state === 'inRoom')) return true;
+      /* M6.3.3 — 재접속 직후 이동 중이던 유료 손님(state 'resume', roomUid 유지)의 침대 예약은
+       * 최외곽 m633 복구가 정상 재개(toRoom)하거나 안전 퇴장하기 전까지 유효한 예약으로 본다 */
+      if (guest.roomUid === inst.uid && (guest.state === 'toRoom' || guest.state === 'inRoom' || guest.state === 'resume')) return true;
       /* 체크인 진행 중의 한 틱: guestCheckin 이 침대 예약(reserved.push)을 먼저 적고 roomUid·state(toRoom) 를 뒤에 쓰는데,
        * 그 사이에 addRevenue 훅(첫 매출 m46Save)이 saveState 를 불러 재진입할 수 있다 — 이 순간의 방금 잡은 예약은 살아 있다 */
       if (guest.state === 'checkin') return true;
@@ -95,7 +97,7 @@
       } catch (e60) {}
       return false;
     }
-    return (guest.serviceUid === inst.uid && (guest.state === 'toService' || guest.state === 'waitServe' || guest.state === 'using' || guest.state === 'm51'));
+    return (guest.serviceUid === inst.uid && (guest.state === 'toService' || guest.state === 'waitServe' || guest.state === 'using' || guest.state === 'm51' || guest.state === 'resume'));
   }
   function m632HasHolder(kind, inst, gm) {
     try {

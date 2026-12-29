@@ -50,7 +50,8 @@
       "overCap": 0,
       "sawWaitWithIn": true,
       "texts": [
-        "🏨0/1·⏳1팀"
+        "🏨0/1",
+        "🏨0/1·⏳4팀"
       ]
     },
     "eatcheck": {
@@ -95,13 +96,13 @@
       "state": "watch",
       "stepKey": "corridor",
       "n": 3,
-      "guestId": "c53_9073b75c07edb4f6_m53_3",
+      "guestId": "c53_0072feb774553566_m53_3",
       "guestFound": true,
       "guestConverted": false,
       "guestState": "enter",
       "guestBubble": "",
       "elapsed": 0,
-      "totalElapsed": 0,
+      "totalElapsed": 1,
       "taps": 0,
       "skipped": 0,
       "useKind": null,
@@ -120,7 +121,7 @@
     },
     "cash": 5000,
     "lastCancel": {
-      "at": 1798531429889,
+      "at": 1798536971065,
       "reason": "undo",
       "stepKey": "corridor",
       "n": 3
@@ -172,21 +173,21 @@
         "text": "지글지글, 오늘도 맛있게!",
         "staffId": "s_9",
         "role": "chef",
-        "pushedUp": 2,
+        "pushedUp": 0,
         "anchor": {
           "x": 316,
           "y": 289
         },
         "rect": {
           "x0": 183,
-          "y0": 201,
+          "y0": 253,
           "x1": 328,
-          "y1": 223
+          "y1": 275
         },
         "tail": {
           "x": 316,
           "tipX": 316,
-          "tipY": 235
+          "tipY": 287
         },
         "clampedRight": true,
         "clampedBottom": true
@@ -198,21 +199,21 @@
         "text": "주문 접수 완료! 금방 가져올게요!",
         "staffId": "s_10",
         "role": "server",
-        "pushedUp": 2,
+        "pushedUp": 0,
         "anchor": {
           "x": 298,
           "y": 313
         },
         "rect": {
           "x0": 147,
-          "y0": 175,
+          "y0": 277,
           "x1": 328,
-          "y1": 197
+          "y1": 299
         },
         "tail": {
           "x": 298,
           "tipX": 298,
-          "tipY": 209
+          "tipY": 311
         },
         "clampedRight": true,
         "clampedBottom": true
@@ -348,7 +349,7 @@
       "c1": 4936.95,
       "c2": 4936.95,
       "dupCloses": 9,
-      "txn": "4c20d0b3-b2b1-ec7c:8:DAY_CLOSE"
+      "txn": "c302c852-e8be-6350:8:DAY_CLOSE"
     },
     "winter": {
       "season": "winter",
@@ -423,7 +424,7 @@
         "after": 800,
         "need": 100,
         "day": 8,
-        "at": 1798531463951
+        "at": 1798537009075
       }
     },
     "opsCard": {
@@ -442,7 +443,7 @@
     },
     "grid": "/workspace/hotel-architect-project/screenshots/m59_four_seasons_grid.png",
     "pair": "/workspace/hotel-architect-project/screenshots/m59_seasons_spring_winter.png",
-    "mean_abs_diff_spring_winter": 35.67,
+    "mean_abs_diff_spring_winter": 34.43,
     "renderDebug": {
       "poolSize": 48,
       "cap": 48,
