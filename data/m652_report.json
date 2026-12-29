@@ -1,0 +1,193 @@
+{
+ "build": "M6.5.2",
+ "S0": {
+  "build_tag": true,
+  "diag_build": true,
+  "m651_part_in_html": true,
+  "p0_audit_tokens": true,
+  "p0_ui_tokens": true,
+  "p2_rating_tokens": true,
+  "p2_patrol_tokens": true,
+  "html_tokens": true,
+  "docs_readme": true,
+  "docs_roadmap": true,
+  "docs_notes": true,
+  "readme_clean": true
+ },
+ "S1": {
+  "counts": [
+   27,
+   1,
+   1,
+   1,
+   6
+  ],
+  "dup": 0,
+  "audit": {
+   "corrupt": true,
+   "summary": {
+    "floorMismatch": 0,
+    "missingRequired": 1,
+    "ghostZone": 1,
+    "zoneViolation": 0,
+    "orphanNoHint": 0,
+    "dupUid": 0,
+    "misplacedRequired": 0,
+    "surplusRequired": 1
+   },
+   "signature": "0:1:1:0:0:0"
+  },
+  "moved": 0,
+  "backupReason": "unique_uid_corruption",
+  "backupHasSnapshot": true,
+  "priorGood": null,
+  "notice": "⚠️ 저장된 가구 점검이 필요해요 — 필수 가구가 빈 구역 1곳 · 영업 불가 구역 1개 · 원본은 자동 백업했어요",
+  "chip": "⚠️ 가구 점검 필요 · 필수 가구가 빈 구역 1곳 · 원본 백업됨",
+  "shot": "m652_unique_uid_warning_and_backup.png"
+ },
+ "S2": {
+  "counts": [
+   26,
+   1,
+   1,
+   1,
+   7
+  ],
+  "uidFloor": 0,
+  "moved": 0,
+  "summary": {
+   "floorMismatch": 1,
+   "missingRequired": 0,
+   "ghostZone": 0,
+   "zoneViolation": 0,
+   "orphanNoHint": 0,
+   "dupUid": 0,
+   "misplacedRequired": 0,
+   "surplusRequired": 0
+  },
+  "notice": "⚠️ 저장된 가구 점검이 필요해요 — 소속이 어긋난 가구 1개 · 원본은 자동 백업했어요",
+  "backupReason": "unique_uid_corruption"
+ },
+ "S3a": {
+  "counts": [
+   26,
+   1,
+   1,
+   1,
+   7
+  ],
+  "notice": "🛠️ 저장된 가구를 정리했어요 — 원본은 자동 백업했어요",
+  "toast": "🛠️ 저장된 가구를 정리했어요 — 원본은 자동 백업했어요",
+  "backupHasSnapshot": true,
+  "backupReason": null
+ },
+ "S3b": {
+  "auditSummary": {
+   "floorMismatch": 0,
+   "missingRequired": 0,
+   "ghostZone": 0,
+   "zoneViolation": 1,
+   "orphanNoHint": 1,
+   "dupUid": 0,
+   "misplacedRequired": 0,
+   "surplusRequired": 0
+  },
+  "backupReason": "unique_uid_corruption",
+  "notice": "⚠️ 저장된 가구 점검이 필요해요 — 허용 구역 밖 가구 1개 · 원본은 자동 백업했어요",
+  "priorGood": {
+   "source": "v4",
+   "slotId": "6f5689ea-135a-5d47",
+   "buf": "A",
+   "revision": 41,
+   "savedAt": 1798578997147,
+   "counts": [
+    26,
+    1,
+    1,
+    1,
+    7
+   ],
+   "zones": 11
+  },
+  "restoreApplied": {
+   "ok": true,
+   "audit": false,
+   "counts": [
+    26,
+    1,
+    1,
+    1,
+    7
+   ],
+   "chip": false
+  }
+ },
+ "S4": {
+  "newSave": {
+   "corrupt": false,
+   "issues": 0,
+   "backup": false,
+   "chip": null,
+   "counts": [
+    26,
+    9,
+    11,
+    4,
+    6
+   ]
+  },
+  "oldSave": {
+   "corrupt": false,
+   "issues": 0,
+   "backup": false,
+   "chip": null,
+   "counts": [
+    26,
+    9,
+    11,
+    4,
+    6
+   ]
+  }
+ },
+ "S5": {
+  "days": 160,
+  "minStars": 4.21,
+  "maxStars": 4.71,
+  "last": {
+   "day": 161,
+   "stars": 4.46,
+   "rep": {
+    "clean": 84,
+    "wait": 82,
+    "grade": 88,
+    "kind": 100,
+    "price": 81
+   },
+   "guests": 4,
+   "reviews": 1483
+  },
+  "patrol": {
+   "samples": 1500,
+   "bad": 0,
+   "stats": {
+    "moves": 820,
+    "stops": 54,
+    "emotes": 54,
+    "roles": [
+     "gymkeeper",
+     "dj",
+     "loungemgr",
+     "bartender"
+    ]
+   },
+   "bubbles": {
+    "gymkeeper": "🤸 스트레칭",
+    "loungemgr": "🥂 서빙",
+    "dj": "💿 선곡",
+    "bartender": "🍸 칵테일"
+   }
+  },
+  "shot": "m652_longterm_rating_and_patrol.png"
+ }
+}

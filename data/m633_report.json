@@ -1,6 +1,6 @@
 {
- "build": "M6.5.1",
- "ts": "2026-12-30 04:42:03",
+ "build": "M6.5.2",
+ "ts": "2026-12-30 06:31:13",
  "S0_static": {
   "build_tag": true,
   "diag_build": true,
@@ -27,7 +27,7 @@
    "1F": {
     "save": {
      "found": true,
-     "n": 112,
+     "n": 106,
      "id": "g_51",
      "paid": 150,
      "roomUid": "i_7",
@@ -170,7 +170,7 @@
     "save": {
      "found": true,
      "n": 128,
-     "id": "g_63",
+     "id": "g_64",
      "paid": 150,
      "roomUid": "i_7",
      "stayZoneId": "z_13",
@@ -199,7 +199,7 @@
      "bed": {
       "state": "in_use",
       "reserved": [
-       "g_63"
+       "g_64"
       ]
      },
      "guestCap": null
@@ -207,7 +207,7 @@
     "after": {
      "active": 1,
      "g": {
-      "id": "g_63",
+      "id": "g_64",
       "state": "toRoom",
       "floor": 0,
       "pathLen": 14,
@@ -303,7 +303,7 @@
       },
       "lastRecovery": null
      },
-     "t": 83.2,
+     "t": 83.15,
      "day": 1,
      "diagErrs": []
     }
@@ -312,7 +312,7 @@
     "save": {
      "found": true,
      "n": 128,
-     "id": "g_75",
+     "id": "g_76",
      "paid": 150,
      "roomUid": "i_7",
      "stayZoneId": "z_13",
@@ -341,7 +341,7 @@
      "bed": {
       "state": "in_use",
       "reserved": [
-       "g_75"
+       "g_76"
       ]
      },
      "guestCap": null
@@ -349,7 +349,7 @@
     "after": {
      "active": 4,
      "g": {
-      "id": "g_75",
+      "id": "g_76",
       "state": "toRoom",
       "floor": 0,
       "pathLen": 14,
@@ -445,7 +445,7 @@
       },
       "lastRecovery": null
      },
-     "t": 125.05,
+     "t": 125,
      "day": 2,
      "diagErrs": []
     }
@@ -491,7 +491,7 @@
      "isGuest": true
     },
     "lastLoad633": {
-     "at": 158.3,
+     "at": 158.25,
      "day": 2,
      "rooms": 0,
      "service": 1,
@@ -528,7 +528,7 @@
     "nGuests": 0,
     "reserved": [],
     "lastLoad633": {
-     "at": 158.3,
+     "at": 158.25,
      "day": 2,
      "rooms": 0,
      "service": 1,
@@ -558,7 +558,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 158.3,
+      "at": 158.25,
       "day": 2,
       "rooms": 0,
       "service": 1,
@@ -571,7 +571,7 @@
      },
      "lastRecovery": null
     },
-    "t": 208.65,
+    "t": 208.6,
     "day": 2,
     "diagErrs": []
    }
@@ -1465,7 +1465,7 @@
    }
   ],
   "pillStats": {
-   "total": 96,
+   "total": 100,
    "clipped": 0,
    "minX": 7,
    "maxX": 333

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.5.1 QA — 「나홀로 호텔 키우기」 P0 오염 저장 층별 소속 보존 마이그레이션 + P2 마감
-  S0  정적 검사 (BUILD=M6.5.1 · m651/m61 토큰 · 문서/노트)
+"""M6.5.2 QA — 「나홀로 호텔 키우기」 P0 오염 저장 층별 소속 보존 마이그레이션 + P2 마감
+  S0  정적 검사 (BUILD=M6.5.2 · m651/m61 토큰 · 문서/노트)
   S1  [P0] 좌표 겹침 1F↔5F 오염(소속 힌트 floorId 포함): 0 이관 · 0 유령/결손 객실 · dup 0 · 원본 백업 · 안내 토스트/진단
   S2  [P0] 1F~5F 다층 오염(소속 필드 누락 · 힌트 제거): 층별 소속 정확 복구 · 객실 유효성(침대 1개·valid) · dup 0
   S3  [P0] 애매 항목(소속 필드 누락): 원본 스냅샷 백업 키(ha_m651_corrupt_backup) + 안내 메시지('애매한 N개 … 백업')
@@ -26,7 +26,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.1'
+BUILD = 'M6.5.2'
 COLORS = (72, 48, 30)
 
 
@@ -293,7 +293,7 @@ def scenario_s0_static(report):
         'p2_tokens': ('rewardTxt || \'\').indexOf(r.label) === -1' in m64) and ('allFacBuilt' in m63) and ('단골 손님! 또 찾아와' in m62) and ('[No literal marker]' not in m651),
         'docs_readme': f'BUILD={BUILD}' in readme and 'tests/m651_floor_migration_qa.py' in readme and '나홀로 호텔 키우기' in readme,
         'docs_roadmap': f'BUILD={BUILD}' in roadmap and 'tests/m651_floor_migration_qa.py' in roadmap,
-        'docs_notes': len(notes) > 500 and 'M6.5.1' in notes and 'tests/m651_floor_migration_qa.py' in notes,
+        'docs_notes': len(notes) > 500 and 'M6.5.2' in notes and 'tests/m651_floor_migration_qa.py' in notes,
         'readme_clean': ('@gmail' not in readme) and ('user_saved_values' not in readme),
     }
     bad = [k for k, v in chk.items() if not v]
@@ -340,7 +340,7 @@ def scenario_s1_overlap_hints(b, URL, report):
     assert_true(lm and lm['from'] == 'restore' and lm['crossRemoved'] > 0 and lm['ambiguousCount'] == 0, ('S1: 소속 힌트 복구 — 애매 0', lm and {k: lm[k] for k in ('from', 'crossRemoved', 'ambiguousCount', 'removed')}))
     assert_true(rep['backup'] and rep['backup']['hasSnapshot'] and rep['backup']['summary']['removed'] > 0, ('S1: 원본 스냅샷 백업 키 보존', rep['backup']))
     assert_true(rep['notice'] and ('가구' in rep['notice']['msg'] and ('백업' in rep['notice']['msg'] or '정리' in rep['notice']['msg'])), ('S1: 복구/보존 안내 메시지', rep['notice']))
-    assert_true('M6.5.1 가구 소속 마이그레이션' in (rep['diag'] or ''), ('S1: 진단 텍스트에 마이그레이션 기록', (rep['diag'] or '')[-200:]))
+    assert_true('M6.5.2 가구 소속 마이그레이션' in (rep['diag'] or ''), ('S1: 진단 텍스트에 마이그레이션 기록', (rep['diag'] or '')[-200:]))
     skip_opening(pg)
     pg.wait_for_timeout(200)
     assert_true(len(errs) == 0, ('S1 errs', errs[:4]))
@@ -358,7 +358,7 @@ def scenario_s1_overlap_hints(b, URL, report):
     pg.evaluate("() => { try { __HA_VIEW3D__.centerOnTile(6, 4); } catch(e){} }")
     pg.wait_for_timeout(250)
     pg.screenshot(path=str(p2))
-    compose([str(p1), str(p2)], 'M6.5.1 P0 오염 저장 층별 소속 보존 복구', '1F↔5F 좌표 겹침 오염 → 1F 가구는 1F · 5F 가구는 5F · 이관 0 · 객실 valid · 원본 백업',
+    compose([str(p1), str(p2)], 'M6.5.2 P0 오염 저장 층별 소속 보존 복구', '1F↔5F 좌표 겹침 오염 → 1F 가구는 1F · 5F 가구는 5F · 이관 0 · 객실 valid · 원본 백업',
             ['1F 복구 후', '5F 복구 후'], 'tests/m651_floor_migration_qa.py S1 · m651_floor_migration_ok.png', str(SHOTS / 'm651_floor_migration_ok.png'))
     report['S1'] = {'counts': rep['counts'], 'dup': rep['dup'], 'floorBad': rep['floorBad'], 'crossRemoved': lm['crossRemoved'], 'ambiguous': lm['ambiguousCount'],
                     'backupRemoved': rep['backup']['summary']['removed'], 'notice': rep['notice']['msg'], 'shot': 'm651_floor_migration_ok.png'}
@@ -760,7 +760,7 @@ def scenario_s5_rating_p2_motion(b, URL, report, mig_shot=None):
     pg.evaluate("() => { try { __HA_VIEW3D__.centerOnTile(10, 8); __HA_VIEW3D__.setCam({ ppuT: 78, snap: true }); } catch(e){} }")
     pg.wait_for_timeout(250)
     s_lg = SHOTS / '_m651_s5_lounge.png'; pg.screenshot(path=str(s_lg)); shots.append(str(s_lg))
-    compose(shots, 'M6.5.1 평점 우상향 · HUD 라벨 · 직원 순찰 모션', 'HUD ✨몽글 · 📸앨범 · 👑단골 N명 · 평점 완만한 우상향 · DJ·라운지 직원 시설 내 순찰/작업',
+    compose(shots, 'M6.5.2 평점 우상향 · HUD 라벨 · 직원 순찰 모션', 'HUD ✨몽글 · 📸앨범 · 👑단골 N명 · 평점 완만한 우상향 · DJ·라운지 직원 시설 내 순찰/작업',
             ['1F HUD·평점', '4F 댄스홀 DJ', '5F 스카이라운지'], 'tests/m651_floor_migration_qa.py S5 · m651_rating_and_staff_motion.png', str(SHOTS / 'm651_rating_and_staff_motion.png'))
     assert_true(len(errs) == 0, ('S5 errs', errs[:4]))
     report['S5'] = {'rating': {'start': seq[0], 'end': seq[-1], 'longEnd': rating['end'], 'drift': rating['stats']['ratingDrift'], 'lift': rating['stats']['ratingLift']},

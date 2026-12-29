@@ -4,11 +4,13 @@
 
 ---
 
-## 0. 현재 상태 (2026-12-30 · `BUILD=M6.5.1`)
+## 0. 현재 상태 (2026-12-30 · `BUILD=M6.5.2`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.5.1 「나홀로 호텔 키우기」 (P0 오염 저장 층별 소속 보존 마이그레이션 · 평점 완만한 우상향 · 전시설 완공 토스트 게이트 · 방4 팝업 중복 정리 · 미세 팁 5원 합산 · HUD 라벨/단위 · 시설 직원 idle 순찰/작업 모션)** — `m61_floors.js` `m61ScoreOwner`(소속 힌트·구역 유효성·필수 가구 결손/중복·층 비대화 점수) · `m61MigrationRecord`·`m61WriteCorruptBackup`(`ha_m651_corrupt_backup`) · `m651_fixes.js` 평점 lift+drift·팁 합산·HUD 라벨·직원 순찰·마이그레이션 안내 토스트/진단.
+- 현재 빌드: **M6.5.2 「나홀로 호텔 키우기」 (P0 유일 UID 오염 검출·원본 보존·복구 안내 · 장기 평점 4.0+ 유지 · 순찰 통과 셀·서비스 아이콘)** — `m61_floors.js` `m61AuditFloorHealth`(층 소속·필수 구성·유령 구역·allowedZones 감사, 억지 이동 0) · `m61AuditRecord`·`m61WriteCorruptBackup`(reason=`unique_uid_corruption`) · `m61ScanPriorGoodSnapshots`(검증된 이전 정상 저장본만 복원 제안) · `m651_fixes.js` 감사 안내(토스트/점검 카드/칩/모달)·장기 평점 하한·직원 순찰 BFS+서비스 아이콘.
+  - [M6.5.2 · GPT #551 P0 + 뮤즈 #550 P2] 검증 `tests/m652_unique_uid_audit_qa.py` (S0~S5) · 회귀 `tests/m651_floor_migration_qa.py`·`tests/m65_integrity_qa.py`·`tests/m64_topfloors_and_quests_qa.py`·`tests/m633_idle_guest_qa.py`·`tests/m632_inactive_floor_save_qa.py`·`tests/m631_corridor_first_qa.py`·`tests/m63_simple_ux_qa.py`·`tests/m62_simplify_dopamine_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py` PASS · 산출물 `M6_5_2_NOTES.md` · 스크린샷 `m652_unique_uid_warning_and_backup.png`·`m652_longterm_rating_and_patrol.png`.
+- 이전 빌드: **M6.5.1 「나홀로 호텔 키우기」 (P0 오염 저장 층별 소속 보존 마이그레이션 · 평점 완만한 우상향 · 전시설 완공 토스트 게이트 · 방4 팝업 중복 정리 · 미세 팁 5원 합산 · HUD 라벨/단위 · 시설 직원 idle 순찰/작업 모션)**
   - [M6.5.1 · GPT #548 P0 + 뮤즈 #547 P2] 검증 `tests/m651_floor_migration_qa.py` (S0~S6) · 회귀 `tests/m65_integrity_qa.py`·`tests/m64_topfloors_and_quests_qa.py`·`tests/m633_idle_guest_qa.py`·`tests/m632_inactive_floor_save_qa.py`·`tests/m631_corridor_first_qa.py`·`tests/m63_simple_ux_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py` PASS · 산출물 `M6_5_1_NOTES.md` · 스크린샷 `m651_floor_migration_ok.png`·`m651_rating_and_staff_motion.png`.
 - 이전 빌드: **M6.5.0 「나홀로 호텔 키우기」 (P0 자정 가구중복 · P1 식당이동 정지 · OpenAssets SFX 10종 · 결론형 8곳 · 전체손님 집계 · 걷기프레임 + 직원 작업모션 · 평점 성장)**
   - [M6.5.0 계열] 검증 `tests/m65_integrity_qa.py` (S0~S7) · 회귀 `tests/m64_topfloors_and_quests_qa.py`·`tests/m633_idle_guest_qa.py`·`tests/m632_inactive_floor_save_qa.py`·`tests/m631_corridor_first_qa.py`·`tests/m63_simple_ux_qa.py`·`tests/m62_simplify_dopamine_qa.py`·`tests/m623_muse_live_fixes_qa.py`·`tests/m61_multifloor_qa.py`·`tests/verify_m1.py` 18/18·`tests/m42_overlap_audit.py` 173상태 0건·`tests/ui_smoke.py` 전부 PASS · 산출물 `M6_5_NOTES.md` · 스크린샷 `m65_title_and_simple_modal.png`·`m65_total_guests_and_rating_up.png`·`m65_walk_frames_and_staff_motion.png`·`m65_midnight_save_integrity.png`.

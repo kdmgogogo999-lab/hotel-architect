@@ -185,7 +185,7 @@
     "kindId": 0,
     "name": "#001 민지 (토끼)",
     "day": 1,
-    "at": 0.3
+    "at": 0.2
    }
   ],
   "tip": {
@@ -198,7 +198,7 @@
    "honeyMult": 1,
    "feverMult": 1,
    "day": 1,
-   "at": 7.149999999999983
+   "at": 7.049999999999983
   },
   "polaroids": [
    "firstRegular",
@@ -221,7 +221,7 @@
      "kindId": 0,
      "name": "#001 민지 (토끼)",
      "day": 1,
-     "at": 0.3
+     "at": 0.2
     }
    ],
    "badge": "2/6",
@@ -336,7 +336,7 @@
     "firstRoomDone": true,
     "firstRoomDoneAt": 180.60000000000682,
     "restUntil": 270.60000000000684,
-    "restRemainingMs": 30651.3,
+    "restRemainingMs": 30657.8,
     "restMin": 60,
     "restMax": 120,
     "restDefault": 90,

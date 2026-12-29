@@ -61,3 +61,5 @@
 > M6.5.0 회귀 유지: BUILD=M6.5.0 에서도 `tests/m633_idle_guest_qa.py` S0~S5 ALL PASS (m51 walk stall guard 추가, 재로드 정지 0·결제 중복 0).
 
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m633_idle_guest_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
+
+> M6.5.2 회귀 유지: BUILD=M6.5.2 에서도 `tests/m633_idle_guest_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).

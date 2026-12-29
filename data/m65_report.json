@@ -1,5 +1,5 @@
 {
- "build": "M6.5.1",
+ "build": "M6.5.2",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -92,8 +92,8 @@
    "tries": 3,
    "cancels": 1,
    "last": {
-    "at": 187.55,
-    "gid": "g_133",
+    "at": 187.6,
+    "gid": "g_132",
     "why": "m51-walk-stall",
     "phase": "walk",
     "floor": 0
@@ -102,7 +102,7 @@
    "m51": false,
    "paidDelta": 0,
    "reservedBefore": [
-    "g_133"
+    "g_132"
    ],
    "reservedAfter": [],
    "jobsAfter": 0
@@ -134,7 +134,7 @@
  },
  "S6": {
   "earlyStars": 3.53,
-  "lateStars": 4.73,
+  "lateStars": 4.75,
   "gradeTargetAvg": 87,
   "bar": {
    "cashDelta": 46,
@@ -152,14 +152,14 @@
    "elTag": "B."
   },
   "focus": {
-   "at": 7.05,
+   "at": 7,
    "floor": 4,
    "zoneId": "z_95",
    "type": "skylounge",
    "cx": 8,
    "cz": 11.5
   },
-  "rateModal": "⭐ 지금 평점 4.73★ · 목표 4.5★까지 가중점수 0점 부족해요 (4.5★ = 5요소 가중평균 87.5"
+  "rateModal": "⭐ 지금 평점 4.76★ · 목표 4.5★까지 가중점수 0점 부족해요 (4.5★ = 5요소 가중평균 87.5"
  },
  "S7": {
   "shot": "m65_walk_frames_and_staff_motion.png"

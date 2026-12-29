@@ -1,5 +1,5 @@
 {
- "build": "M6.5.1",
+ "build": "M6.5.2",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -95,10 +95,10 @@
  },
  "S5": {
   "rating": {
-   "start": 3.08,
-   "end": 4.55,
-   "longEnd": 4.58,
-   "drift": 163,
+   "start": 3.09,
+   "end": 4.59,
+   "longEnd": 4.75,
+   "drift": 228,
    "lift": 16
   },
   "toastAllBuilt": "📊 1일차 정산: 순이익 -315.9원",
@@ -117,22 +117,22 @@
    "regUnit": true
   },
   "patrol": {
-   "moves": 56,
+   "moves": 68,
    "stops": 6,
    "moved": [
     {
      "role": "bartender",
-     "dist": 2.52,
+     "dist": 1.73,
+     "state": "idle"
+    },
+    {
+     "role": "gymkeeper",
+     "dist": 0.45,
      "state": "idle"
     },
     {
      "role": "dj",
-     "dist": 2.29,
-     "state": "idle"
-    },
-    {
-     "role": "loungemgr",
-     "dist": 3.2,
+     "dist": 0.57,
      "state": "idle"
     }
    ]

@@ -107,3 +107,5 @@
 > M6.5.0 회귀 유지: BUILD=M6.5.0 에서도 `tests/m64_topfloors_and_quests_qa.py` S0~S6 ALL PASS (결론형 설치 확인 모달·퀘스트 팝업 문구 변경 반영, 퀘스트·무료 합류·4F/5F 이용 로직 불변).
 
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m64_topfloors_and_quests_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
+
+> M6.5.2 회귀 유지: BUILD=M6.5.2 에서도 `tests/m64_topfloors_and_quests_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).

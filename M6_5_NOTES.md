@@ -78,3 +78,5 @@
 - 태그 대상: `e0fefe7` (feat M6.5.0), 릴리스 노트에 sha256 기재.
 
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m65_integrity_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
+
+> M6.5.2 회귀 유지: BUILD=M6.5.2 에서도 `tests/m65_integrity_qa.py` ALL PASS (유일 UID 감사·장기 평점 보강 후 기능·표기·저장 호환 유지 확인).

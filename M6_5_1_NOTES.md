@@ -60,3 +60,5 @@
 - feat 커밋: `8d72387095ba497f4c301b7281bb72a868d50ffa` (`main` push `08cd1cd..8d72387`).
 - GitHub Release **v6.5.1**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.5.1 (release id `502968626` · target `8d72387095ba497f4c301b7281bb72a868d50ffa`).
 - 에셋 `hotel-architect-m651-runnable.zip` (asset id `967253077`, state `uploaded`): 재다운로드 **HTTP 200** · **3,782,104 bytes** · sha256 `58cca9a762c31f4405a5387e4c9d32d37b58bbd04938f761e19c9487f0222e75` (64자 · 로컬 ZIP과 일치).
+
+> M6.5.2 회귀 유지: BUILD=M6.5.2 에서도 `tests/m651_floor_migration_qa.py` ALL PASS (유일 UID 독립 감사·장기 평점 보강 후 기존 마이그레이션·백업·안내 유지 확인).

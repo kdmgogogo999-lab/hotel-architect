@@ -122,8 +122,8 @@ def run_static(report):
     readme = (PROJ / 'README.md').read_text(encoding='utf-8')
     roadmap = (PROJ / 'ROADMAP.md').read_text(encoding='utf-8')
     st = {
-        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.2.3' in html or 'BUILD=M6.5.1' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.2.3"' in html or 'data-build-end="M6.5.1"' in html),
-        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.3'" in html or "build: 'M6.5.1'" in html),
+        'build_tag': ('BUILD=M5.9' in html or 'BUILD=M6.0' in html or 'BUILD=M6.0.1' in html or 'BUILD=M6.1.1' in html or 'BUILD=M6.1.2' in html or 'BUILD=M6.2.3' in html or 'BUILD=M6.5.2' in html) and ('data-build-end="M5.9"' in html or 'data-build-end="M6.0"' in html or 'data-build-end="M6.0.1"' in html or 'data-build-end="M6.1.1"' in html or 'data-build-end="M6.1.2"' in html or 'data-build-end="M6.2.3"' in html or 'data-build-end="M6.5.2"' in html),
+        'diag_build': ("build: 'M5.9'" in html or "build: 'M6.0'" in html or "build: 'M6.0.1'" in html or "build: 'M6.1.1'" in html or "build: 'M6.1.2'" in html or "build: 'M6.2.3'" in html or "build: 'M6.5.2'" in html),
         'has_m59_api': '__HA_M59__' in html and '__HA_M59_DRAW__' in html and 'DAY_CLOSE' in html and 'M5.9 — 호텔 4계절' in html,
         'has_m59_part': 'M5.9 — 호텔 4계절 시스템' in m59 and 'm59DrawLeaf' in m59 and 'm59CloseDay' in m59 and 'm59Transition' in m59,
         'has_4seasons_hex': all(h in m59 for h in ['#8FD07A', '#4FAE5C', '#C2A15C', '#EEF4F8', '#FFB7C9', '#3E6B5E', '#FFB85C', '#DCEEFF']),
@@ -135,8 +135,8 @@ def run_static(report):
         'has_kongi_34': ("view: '3d-atlas'" in html or "view: '3/4'" in html) and ('0.93' in html and '1.022' in html),   # M6.0: 3D 아틀라스 콩이(bodyV 0.93·earsV 1.022)
         'has_p2_label': "'여기에 객실 3×3 세트를 지어요'" not in m46 and '_m59rw' in m46,
         'has_dayclose_atomic': 'txn = m59TxnOf(day)' in m59 and 'store[txn]' in m59,
-        'roadmap_m59': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.1' in roadmap or 'BUILD=M6.1.2' in roadmap or ('BUILD=M6.5.1' in roadmap or 'BUILD=M6.2.3' in roadmap)) and 'M5.9' in roadmap,
-        'readme_m59': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme or 'BUILD=M6.1.2' in readme or ('BUILD=M6.5.1' in readme or 'BUILD=M6.2.3' in readme)) and 'tests/m59_seasons_qa.py' in readme and 'tests/m571_qa.py' in readme,
+        'roadmap_m59': ('BUILD=M5.9' in roadmap or 'BUILD=M6.0' in roadmap or 'BUILD=M6.0.1' in roadmap or 'BUILD=M6.1.1' in roadmap or 'BUILD=M6.1.2' in roadmap or ('BUILD=M6.5.2' in roadmap or 'BUILD=M6.2.3' in roadmap)) and 'M5.9' in roadmap,
+        'readme_m59': ('BUILD=M5.9' in readme or 'BUILD=M6.0' in readme or 'BUILD=M6.0.1' in readme or 'BUILD=M6.1.1' in readme or 'BUILD=M6.1.2' in readme or ('BUILD=M6.5.2' in readme or 'BUILD=M6.2.3' in readme)) and 'tests/m59_seasons_qa.py' in readme and 'tests/m571_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'm59_no_external': ('http://' not in m59) and ('https://' not in m59),
     }
