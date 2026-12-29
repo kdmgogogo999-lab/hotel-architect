@@ -1,6 +1,6 @@
 {
- "build": "M6.3.1",
- "ts": "2026-12-29 15:04:36",
+ "build": "M6.3.2",
+ "ts": "2026-12-29 17:17:49",
  "S1_static": {
   "build_tag": true,
   "diag_build": true,
@@ -24,7 +24,7 @@
  },
  "S2_corridor_first": {
   "fresh": {
-   "build": "M6.3.1",
+   "build": "M6.3.2",
    "cols": 36,
    "rows": 22,
    "entry": {
@@ -41,7 +41,7 @@
    "corridorFirst": true,
    "goal": "🎯 🚪 중앙 복도 먼저 놓기 — [+ 방] 1,515원",
    "dock": 3,
-   "dockText": "🛏️ ＋ 방 400원~ · 2탭 🍽️ 시설 2단계 해금 👷 직원 2명 근무 중"
+   "dockText": "🛏️ ＋ 방 복도 먼저 · 1,515원 🍽️ 시설 2단계 해금 👷 직원 2명 근무 중"
   },
   "card": {
    "title": "🚪 중앙 복도 — 복도 설치",
@@ -160,14 +160,14 @@
  "S5_longrun": {
   "run": {
    "daysRun": 12,
-   "checkins": 157,
+   "checkins": 159,
    "stallDays": 0,
    "blocked": 0,
    "lastBlock": null,
    "wallBlocks": 0,
    "minCash": 186,
-   "cash": 22729,
-   "rep": 2.91,
+   "cash": 23184,
+   "rep": 2.75,
    "goal": "🎯 🍽️ 레스토랑 — ✨ 새 시설 · 3객실·인력 비용",
    "zones": [
     "lobby:valid",
@@ -178,18 +178,18 @@
     "room:valid"
    ],
    "diag": [
-    "🧹 청소 대기 2개"
+    "🧹 청소 대기 1개"
    ]
   },
   "trace": {
-   "segments": 4029,
+   "segments": 3879,
    "segCross": 0,
    "pathNodesWall": 0,
-   "samples": 4029,
+   "samples": 3879,
    "curCross": 0,
    "guestCross": 0,
    "staffCross": 0,
-   "checkins0": 158,
+   "checkins0": 160,
    "samplesBad": [],
    "checkins": 5
   }
@@ -216,7 +216,7 @@
    "dockBtns": 3,
    "modal": false,
    "visibleTexts": [
-    "🍽️ 레스토랑 세트 완성! · 4,500원 ↩ 되돌리기"
+    "🍽️ 레스토랑 세트 완성! · 4,860원 (설치 4,500 + 인력 360) ↩ 되돌리기"
    ],
    "roles": [
     "reception",
@@ -373,7 +373,9 @@
    "blocked": true
   },
   "occupancy": {
-   "full": [],
+   "full": [
+    "🚪 프런트 예약 고착 — 유령 예약 4개 (1F)"
+   ],
    "dirty": [
     "⛔ 체크인 정지 — 들어갈 수 있는 객실 0 (청결 70 미만)"
    ]
@@ -419,7 +421,7 @@
   "rating": {
    "rep": 3.8,
    "toast": "🎯 다음 목표: 손님이 쉴 객실을 하나 만들어요⭐ 평점 3.5★ 돌파! 4.5★까지 가중 18점",
-   "shown": true
+   "shown": false
   }
  }
 }

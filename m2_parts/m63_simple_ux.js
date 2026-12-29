@@ -17,7 +17,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M63_BUILD = 'M6.3.1';
+    var M63_BUILD = 'M6.3.2';
     var UX_KEY = 'ha_ux_mode';
     var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
     var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
@@ -241,8 +241,16 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         m63SyncDock._sig = sig;
         var stagesUnlocked = stageNow();
         var facSub = stagesUnlocked >= 4 ? '식당·바·스파·헬스' : (stagesUnlocked >= 3 ? '식당·바' : (stagesUnlocked >= 2 ? '식당' : '2단계 해금'));
+        /* M6.3.2 [P2] — 첫 [+ 방] 표기 통일: 중앙 복도 미설치면 '복도 먼저 · 1,515원', 복도 설치 후 '400원~ · 2탭' */
+        var roomSub = '400원~ · 2탭';
+        try {
+          if (typeof m63NeedsCorridorFirst === 'function' && m63NeedsCorridorFirst()) {
+            var cfq32 = m63CorridorFirstQuote();
+            roomSub = '복도 먼저 · ' + num63(cfq32 && cfq32.q ? cfq32.q.total : 1515) + '원';
+          }
+        } catch (eRs32) {}
         bar.innerHTML = '<div class="m63-dock" id="m63Dock" data-ux="simple">' +
-          '<button type="button" class="m63-btn m63-b-room" data-m40="room" aria-label="＋ 방 — 테마를 골라 2탭 만에 방 완성"><span class="m63-ico">🛏️</span><b>＋ 방</b><small>400원~ · 2탭</small></button>' +
+          '<button type="button" class="m63-btn m63-b-room" data-m40="room" aria-label="＋ 방 — 테마를 골라 2탭 만에 방 완성"><span class="m63-ico">🛏️</span><b>＋ 방</b><small>' + roomSub + '</small></button>' +
           '<button type="button" class="m63-btn m63-b-fac" data-m40="fac" aria-label="시설 — 식당·바·스파·헬스장"><span class="m63-ico">🍽️</span><b>시설</b><small>' + facSub + '</small></button>' +
           '<button type="button" class="m63-btn m63-b-staff" data-m40="staff" aria-label="직원 — 고용·인재"><span class="m63-ico">👷</span><b>직원</b><small>' + staffN0 + '명 근무 중</small></button>' +
           '</div>';
@@ -995,7 +1003,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
               try { closeModal(); } catch (e1) {}
               try { if (typeof m43CancelPreset === 'function') m43CancelPreset(true); } catch (eP1) {}
               var r = m63BuildKindAt(type, rect);
-              if (r && r.zone) { toast63('✅ ' + zt.name + ' 완성!'); m63AfterSuccess(type, r.zone); }
+              if (r && r.zone) { toast63('✅ ' + zt.name + ' 완성!' + (q && q.grand ? (' ' + num63(q.grand) + '원' + (q.staffTotal ? (' (설치 ' + num63(q.total) + ' + 인력 ' + num63(q.staffTotal) + ')') : '')) : '')); m63AfterSuccess(type, r.zone); }
               else { try { m63AfterSuccess(type, null); } catch (eF) {} }
             });
             var no = body.querySelector('[data-m63faccancel]');
@@ -1320,6 +1328,16 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         } else if (baAll.validBar > 0 && baAll.served === 0 && staffN('server') >= baAll.restaurants + baAll.validBar) {
           out.push({ code: 'bar', text: '🍸 바 매출 0 — 빈 좌석 ' + baAll.seatFree + '/' + baAll.seats + ' · 손님 이용 대기', btn: '🔧 점검', act: 'focus' });
         }
+        /* 8-b) M6.3.2 [P1] — 프런트 예약 고착: 전 층 카운터·침대·시설 reserved 에 실제 이용 손님과 안 맞는 예약이 남아 체크인을 막는 상태 */
+        try {
+          var gr32 = (window.__HA_M632__ && __HA_M632__.ghostReport) ? __HA_M632__.ghostReport() : null;
+          if (gr32 && gr32.total > 0) {
+            var g32txt = '🚪 프런트 예약 고착 — ';
+            if (gr32.front > 0) g32txt += '카운터 예약 ' + gr32.front + '개가 체크인을 막고 있어요';
+            else g32txt += '유령 예약 ' + gr32.total + '개' + (gr32.floors && gr32.floors.length ? (' (' + gr32.floors.join('·') + ')') : '');
+            out.push({ code: 'front_stall', text: g32txt, btn: '🧹 예약 정리', act: 'reservefix' });
+          }
+        } catch (eG32) {}
         /* 9) 마이너스 잔액 */
         if (G.cash < 0) out.push({ code: 'cash', text: '💸 잔액 ' + num63(G.cash) + '원 — 운영비 과다', btn: '🆘 긴급 구제', act: 'rescue' });
       } catch (e) {}
@@ -1361,6 +1379,15 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         if (act === 'focus') {
           var z = data.zoneId ? zoneById(data.zoneId) : null;
           if (z) { try { selected = { kind: 'zone', id: z.id }; inspectorOpen = true; inspectPanel.classList.add('show'); updateInspector(); } catch (eF) {} try { if (view3d && view3d.focusTile) view3d.focusTile((z.x1 + z.x2 + 1) / 2, (z.y1 + z.y2 + 1) / 2, Math.max(z.x2 - z.x1 + 1, z.y2 - z.y1 + 1) / 2 + 1); } catch (eF2) {} }
+          return true;
+        }
+        if (act === 'reservefix') {
+          var sv32 = null, rr32 = null;
+          try { if (window.__HA_M632__ && __HA_M632__.salvage) sv32 = __HA_M632__.salvage(); } catch (eS32) {}
+          try { if (window.__HA_M632__ && __HA_M632__.reconcile) rr32 = __HA_M632__.reconcile({ reason: 'manual' }); } catch (eR32) { rr32 = null; }
+          var n32 = ((rr32 && rr32.total) || 0) + ((sv32 && ((sv32.assigned || 0) + (sv32.adopted || 0))) || 0);
+          toast63(n32 > 0 ? ('🧹 고착된 예약 ' + n32 + '개를 정리했어요 — 체크인 재개') : '🧹 고착된 예약이 없어요');
+          save63(); try { updateHud(); } catch (eH32) {}
           return true;
         }
         if (act === 'rescue') { m63ApplyRescue(); return true; }

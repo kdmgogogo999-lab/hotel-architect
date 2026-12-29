@@ -169,7 +169,7 @@ def scenario_s2_package(b, URL, report):
       const b = document.querySelector('#m40Easy [data-m40="room"]');
       if (!b) return { err: 'no room btn' };
       b.click();
-      /* M6.3.1 복도우선 루트 적응: 신규 1F 첫 [+ 방] 은 중앙 복도(1,515원) 설치 모달 → 확정 후 다시 [+ 방] → 테마 모달 */
+      /* M6.3.2 복도우선 루트 적응: 신규 1F 첫 [+ 방] 은 중앙 복도(1,515원) 설치 모달 → 확정 후 다시 [+ 방] → 테마 모달 */
       const cf = document.querySelector('[data-m63corfirstok]');
       const cfTitle = document.getElementById('modalTitle').textContent;
       if (cf) { cf.click(); document.querySelector('#m40Easy [data-m40="room"]').click(); }
@@ -626,7 +626,7 @@ def scenario_s6_counter_start(b, URL, report):
     r2 = pg.evaluate("""() => {
       const G = __HA.G, t0 = G.gameTime, cash0 = G.cash;
       const b = document.querySelector('#m40Easy [data-m40="room"]'); b && b.click();
-      /* M6.3.1 복도우선 루트 적응: 첫 [+ 방] → 중앙 복도(1,515원) 확정 → 다시 [+ 방] → 테마 카드 */
+      /* M6.3.2 복도우선 루트 적응: 첫 [+ 방] → 중앙 복도(1,515원) 확정 → 다시 [+ 방] → 테마 카드 */
       const cf = document.querySelector('[data-m63corfirstok]'); if (cf) { cf.click(); document.querySelector('#m40Easy [data-m40="room"]').click(); }
       const cards = document.querySelectorAll('[data-m62pkg]').length;
       document.querySelector('[data-m62pkg="natural"]').click();

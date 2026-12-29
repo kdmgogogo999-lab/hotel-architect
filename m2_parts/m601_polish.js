@@ -425,7 +425,7 @@
               var pR = M60.parties[rg.m60.partyId];
               var rbk = (pR.bookingId && M60.bookings[pR.bookingId]) ? M60.bookings[pR.bookingId] : null;
               if (rbk && rbk.state !== 'CANCELLED' && rbk.bedUids && rbk.bedUids.indexOf(it.uid) !== -1 && rg.roomUid) keep = true;
-            } else if (!rg.m60 && (rg.roomUid === it.uid || rg.state === 'toRoom' || rg.state === 'inRoom')) keep = true;
+            } else if (!rg.m60 && (rg.roomUid === it.uid || rg.state === 'toRoom' || rg.state === 'inRoom' || (rg.state === 'checkin' && rg.frontUid === it.uid))) keep = true;
           }
           if (!keep) { it.reserved.splice(ri, 1); fixed++; }
         }
@@ -1606,7 +1606,7 @@
   try {
     if (m601Win) {
       window.__HA_M601__ = {
-        build: 'M6.3.1',
+        build: 'M6.3.2',
         cent: m601Cent,
         stats: function () { return JSON.parse(JSON.stringify(M601.stats)); },
         ui: function () { return JSON.parse(JSON.stringify(M601.ui)); },

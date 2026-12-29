@@ -1,0 +1,303 @@
+{
+ "build": "M6.3.2",
+ "ts": "2026-12-29 17:20:17",
+ "S1_static": {
+  "build_tag": true,
+  "diag_build": true,
+  "m632_part_in_html": true,
+  "m632_injected_in_build": true,
+  "m632_no_external": true,
+  "m632_tokens": true,
+  "m632_snapshot_frontuid": true,
+  "m632_periodic_hook": true,
+  "m632_save_hook": true,
+  "m63_build": true,
+  "m63_diagnose_front_stall": true,
+  "m63_dock_corridor_first_label": true,
+  "m62_floor_quest_branch": true,
+  "m43_toast_total": true,
+  "m3v_pill_clamp": true,
+  "notes_exists": true,
+  "roadmap_m632": true,
+  "readme_m632": true,
+  "readme_clean": true,
+  "qa_exists": true,
+  "qa_build_const": true
+ },
+ "S2_inactive_save_cycles": {
+  "views": {
+   "1F": {
+    "gid": "g_51",
+    "frontUid": "i_2",
+    "after": {
+     "id": "g_51",
+     "state": "checkin",
+     "frontUid": "i_2",
+     "floor": 0,
+     "timer": 0.38
+    },
+    "resume": {
+     "id": "g_51",
+     "state": "inRoom",
+     "frontUid": "i_2",
+     "roomUid": "i_7"
+    },
+    "lastLoad": {
+     "salvage": {
+      "assigned": 0,
+      "adopted": 0
+     },
+     "removed": 0,
+     "front": 0,
+     "bed": 0,
+     "service": 0,
+     "fixedStates": 0,
+     "floors": [],
+     "at": 4.9
+    }
+   },
+   "2F": {
+    "gid": "g_57",
+    "frontUid": "i_2",
+    "after": {
+     "id": "g_57",
+     "state": "waitClean",
+     "frontUid": "i_2",
+     "floor": 0,
+     "timer": 0.65
+    },
+    "resume": {
+     "id": "g_57",
+     "state": "toRoom",
+     "frontUid": "i_2",
+     "roomUid": "i_31"
+    },
+    "lastLoad": {
+     "salvage": {
+      "assigned": 0,
+      "adopted": 0
+     },
+     "removed": 2,
+     "front": 0,
+     "bed": 2,
+     "service": 0,
+     "fixedStates": 2,
+     "floors": [
+      "1F"
+     ],
+     "at": 16.3
+    }
+   },
+   "5F": {
+    "gid": "g_65",
+    "frontUid": "i_2",
+    "after": {
+     "id": "g_65",
+     "state": "checkin",
+     "frontUid": "i_2",
+     "floor": 0,
+     "timer": 0.23
+    },
+    "resume": {
+     "id": "g_65",
+     "state": "waitClean",
+     "frontUid": "i_2",
+     "roomUid": null
+    },
+    "lastLoad": {
+     "salvage": {
+      "assigned": 0,
+      "adopted": 0
+     },
+     "removed": 2,
+     "front": 0,
+     "bed": 2,
+     "service": 0,
+     "fixedStates": 2,
+     "floors": [
+      "1F"
+     ],
+     "at": 31.1
+    }
+   }
+  },
+  "cycles": {
+   "paid": 100,
+   "out": 100,
+   "revNo": 0,
+   "revMis": 0,
+   "revMiss": 0,
+   "feeMis": 0,
+   "daySkip": 8,
+   "ghostSeen": 0,
+   "ticks": 18754,
+   "t": 984.9999999996517,
+   "day": 9,
+   "checkins": 108,
+   "checkinsDelta": 100,
+   "checkinBlockedDelta": 0,
+   "ghosts": 0,
+   "cash": 183136
+  }
+ },
+ "S3_dock_price": {
+  "fresh": {
+   "roomSub": "복도 먼저 · 1,515원",
+   "dock": "🛏️ ＋ 방 복도 먼저 · 1,515원 🍽️ 시설 2단계 해금 👷 직원 2명 근무 중",
+   "goal": "🎯 🚪 중앙 복도 먼저 놓기 — [+ 방] 1,515원",
+   "cf": true,
+   "cash": 3000
+  },
+  "modal": {
+   "ok": true,
+   "body": "🛏️ 방은 복도에 문으로 자동 연결돼요. 먼저 중앙 복도를 깔면 방 1~4가 막힘 없이 붙어요! 1단계 🚪 중앙 복도 · 1F (4,7) 추천 자리 (16×2) 복도 비용 800원 (바닥) + 680원 (벽) + 35원 (자동 문) = 1,515원 보유 → 후 잔액 3,000원 → 1,485원 💡 복도 다음에는 [+ 방] → 테마 선택으로 방 1~4를 이어서 지어요. 시작 자금 3,000원이면 복도 + 방 3실까지 바로 가능해요. 🚪 중앙 복도 짓기 (1,515원) 취소"
+  },
+  "corridor": {
+   "roomSub": "400원~ · 2탭",
+   "dock": "🛏️ ＋ 방 400원~ · 2탭 🍽️ 시설 2단계 해금 👷 직원 2명 근무 중",
+   "goal": "🎯 🛏️ 첫 방 만들기 — [+ 방] 400원~",
+   "cf": false,
+   "cash": 1485,
+   "cor": [
+    "valid"
+   ]
+  },
+  "room1": {
+   "roomSub": "400원~ · 2탭",
+   "rooms": [
+    "valid"
+   ],
+   "cash": 1085
+  }
+ },
+ "S4_toast_total": {
+  "toasts": [
+   "🐰 콩이(서빙) 태오 고용 완료!✅ 레스토랑 완성! 4,860원 (설치 4,500 + 인력 360)",
+   "🍽️ 레스토랑 세트 완성! · 4,860원 (설치 4,500 + 인력 360)↩ 되돌리기",
+   "🎯 다음 목표: 손님이 쉴 객실을 하나 만들어요",
+   "📸 폴라로이드 2/6 — 첫 손님 체크인 저장!🌸 벚꽃 축제 손님 환대 완료! +150원 · ⭐+0.1"
+  ],
+  "zone": "valid",
+  "roles": [
+   "reception",
+   "cleaner",
+   "chef",
+   "server"
+  ],
+  "cash": 22592,
+  "ghost": false
+ },
+ "S5_label_header_quest": {
+  "pill": {
+   "text": "✨ 헬스장 · 15,000원",
+   "x0": 3,
+   "x1": 96.7,
+   "raw0": -43.9,
+   "y": 237,
+   "w": 94,
+   "W": 384,
+   "clamped": true
+  },
+  "pillStats": {
+   "total": 32,
+   "clipped": 0,
+   "minX": 3,
+   "maxX": 381
+  },
+  "facility": {
+   "lead": "단계가 오르면 새 시설이 열려요 · 지금 2단계 · ⛳ 3F 헬스장 열림 · 보는 중 3F",
+   "rows": [
+    "🍽️레스토랑테이블+조리 설비 필수🛠️ 짓기",
+    "🍸바 🔒 3단계바카운터 필수3단계",
+    "♨️스파 🔒 4단계마사지베드·족욕탕·사우나 필수 (셀프서비스)4단계",
+    "🏋️헬스장운동 기구 필수 (셀프서비스)🛠️ 짓기"
+   ],
+   "zones": [
+    "restaurant",
+    "gym"
+   ],
+   "title": "✨ 새 시설 — 단계별 해금"
+  },
+  "quests": {
+   "rooms1f": 3,
+   "g1": "🛏️ 방 4 만들기 — [+ 방] 400원",
+   "g2": "🏢 2F 방 2 — [+ 방]",
+   "g3": "🏢 3F 헬스장·방 2 — [+ 방]·[시설]",
+   "slots3": [
+    "f2_room1:room",
+    "f2_room2:room",
+    "f2_gym:gym"
+   ],
+   "floor": 2
+  },
+  "chip": {
+   "chip": "🎯 🏢 3F 헬스장·방 2 — [+ 방]·[시설]",
+   "floor": 2
+  },
+  "back1F": {
+   "g": "🛏️ 방 4 만들기 — [+ 방] 400원",
+   "floor": 0
+  }
+ },
+ "S6_inspect_recover": {
+  "counter": "i_2",
+  "ghostsBefore": {
+   "total": 1,
+   "front": 1,
+   "bed": 0,
+   "service": 0,
+   "floors": [
+    "1F"
+   ],
+   "detail": [
+    {
+     "floor": 0,
+     "uid": "i_2",
+     "itemId": "LOB01",
+     "gid": "g_999999",
+     "kind": "front",
+     "guestState": null
+    }
+   ]
+  },
+  "diag": [
+   {
+    "code": "front_stall",
+    "text": "🚪 프런트 예약 고착 — 카운터 예약 1개가 체크인을 막고 있어요",
+    "btn": "🧹 예약 정리",
+    "act": "reservefix"
+   }
+  ],
+  "rows": [
+   "🚪 프런트 예약 고착 — 카운터 예약 1개가 체크인을 막고 있어요🧹 예약 정리"
+  ],
+  "hasBtn": true,
+  "btnText": "🧹 예약 정리",
+  "fixAttr": "reservefix||",
+  "panelShown": true,
+  "after": {
+   "ghosts": {
+    "total": 0,
+    "front": 0,
+    "bed": 0,
+    "service": 0,
+    "floors": [],
+    "detail": []
+   },
+   "reserved": [],
+   "state": "ready",
+   "toast": "🧹 고착된 예약 1개를 정리했어요 — 체크인 재개",
+   "rec": 1
+  },
+  "direct": {
+   "ok": true,
+   "ghosts": 0,
+   "reserved": [],
+   "state": "ready"
+  }
+ },
+ "S7_screenshots": [
+  "screenshots/m632_inactive_save_ok.png",
+  "screenshots/m632_labels_and_toast_fixed.png"
+ ]
+}

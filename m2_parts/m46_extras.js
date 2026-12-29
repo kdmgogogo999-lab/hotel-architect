@@ -1123,6 +1123,17 @@
               var rec = m44DiffUndo(pre, post, { kind: 'preset', key: p.key, emoji: p.emoji || '✨', name: p.name || '세트' });
               if (rec) {
                 var msg = (p.emoji || '✨') + ' ' + (p.name || '세트') + ' 완성! · ' + Math.abs(rec.dCash).toLocaleString() + '원';
+                /* M6.3.2 [P2] — 완성 토스트 총액 통일: 식당은 설치비 + 합류 인력비(요리사 190 + 콩이 170) 합산 총액(4,860원) */
+                try {
+                  if (p.zone === 'restaurant') {
+                    var addS32 = 0;
+                    if (typeof staffCount === 'function' && typeof hireCost === 'function') {
+                      if (staffCount('chef') < 1) addS32 += hireCost('chef');
+                      if (staffCount('server') < 1) addS32 += hireCost('server');
+                    }
+                    if (addS32 > 0) msg = (p.emoji || '✨') + ' ' + (p.name || '세트') + ' 완성! · ' + (Math.abs(rec.dCash) + addS32).toLocaleString() + '원 (설치 ' + Math.abs(rec.dCash).toLocaleString() + ' + 인력 ' + addS32.toLocaleString() + ')';
+                  }
+                } catch (eT32) {}
                 try { if (res && res.quote && res.quote.m55Connected) msg += ' · ✨ 복도 이어짐'; } catch (eM55m) {}
                 setTimeout(function () {
                   try {
@@ -1380,7 +1391,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M6.3.1',
+      build: 'M6.3.2',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1486,6 +1497,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M6.3.1';
+      window.__HA_M46__.copyVersion = 'M6.3.2';
     }
   } catch (eEx47) {}

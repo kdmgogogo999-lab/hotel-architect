@@ -310,7 +310,10 @@
       m40OpenFacilities = function () {
         var stage = cityStage();
         var types = ['restaurant', 'bar', 'spa', 'gym'];
-        var html = '<p class="m40-fac-lead">단계가 오르면 새 시설이 열려요 · 지금 <b>' + stage + '단계</b></p><div class="m40-fac-list">';
+        /* M6.3.2 [P2] — 헤더 단계 표기 ↔ 3F 헬스장 조기 해금·보는 층 정합 안내 */
+        var m632note = '';
+        try { if (window.__HA_M632__ && __HA_M632__.facilityStageNote) m632note = __HA_M632__.facilityStageNote(); } catch (eSn32) { m632note = ''; }
+        var html = '<p class="m40-fac-lead">단계가 오르면 새 시설이 열려요 · 지금 <b>' + stage + '단계</b>' + (m632note ? (' <span class="m632-fac-note" style="font-weight:800;color:#6b4a20">' + esc(m632note) + '</span>') : '') + '</p><div class="m40-fac-list">';
         for (var i = 0; i < types.length; i++) {
           var t = types[i]; var zt = ZONE_TYPES[t];
           if (!zt || !m62FacilityVerified(t)) continue;
@@ -1820,6 +1823,13 @@
               if (zr2.type === 'corridor') hasCor = true;
             }
             if (hasCor && r1f === 3) {
+              /* M6.3.2 [P2] — 1F 전용 '방 4 만들기' 목표는 1F 를 볼 때만. 상층(2F·3F…)을 보고 있으면 그 층의 다음 할 일을 안내(층 정합) */
+              try {
+                if (window.__HA_M632__ && __HA_M632__.floorQuest) {
+                  var fq32 = __HA_M632__.floorQuest();
+                  if (fq32) return fq32;
+                }
+              } catch (eFq32) {}
               if (G.cash < 400) return '🛏️ 방 4 만들기 — 영업 수익으로 400원 모으기 (보유 ' + Math.floor(G.cash).toLocaleString() + '원)';
               return '🛏️ 방 4 만들기 — [+ 방] 400원';
             }

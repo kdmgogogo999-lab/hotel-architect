@@ -93,12 +93,12 @@
  "S3_legacy_reset": {
   "ok": true,
   "before": {
-   "feverUntil": 20.4,
+   "feverUntil": 20.5,
    "streak": 0,
    "feverCount": 1,
    "regulars": 1,
    "polaroids": 4,
-   "restUntil": 90.4,
+   "restUntil": 90.5,
    "missionShown": false,
    "pkgKeys": 1
   },
@@ -314,7 +314,7 @@
  },
  "S8_gpt_round8": {
   "rest0": 90000,
-  "restAfterGameTime": 89632.1,
+  "restAfterGameTime": 89640.9,
   "missionAt300game": false,
   "quest": {
    "hidden": true,
@@ -322,7 +322,7 @@
    "tick": null
   },
   "at59": {
-   "remain": 30632.1,
+   "remain": 30640.9,
    "shown": false,
    "visible": false,
    "pending": true

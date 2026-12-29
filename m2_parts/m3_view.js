@@ -1045,7 +1045,14 @@
       ctx.font = 'bold ' + size + 'px Pretendard, sans-serif';
       const tw = ctx.measureText(text).width + (opts.pad === undefined ? 12 : opts.pad);
       const hh = size + 7;
-      const px = x - tw / 2, py = y - hh / 2;
+      /* M6.3.2 [P2] — 화면 가장자리(좌·우)에서 라벨이 잘리지 않도록 안전 여백(3px) 안으로 클램프 */
+      const m632Mg = 3;
+      let px = x - tw / 2;
+      const maxPx = (typeof W === 'number' && W > tw + m632Mg * 2) ? (W - m632Mg - tw) : px;
+      if (px < m632Mg) px = m632Mg;
+      if (px > maxPx) px = maxPx;
+      const pcx = px + tw / 2;
+      const py = y - hh / 2;
       ctx.fillStyle = opts.bg || 'rgba(255,253,247,0.94)';
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(px, py, tw, hh, hh / 2); else ctx.rect(px, py, tw, hh);
@@ -1053,7 +1060,18 @@
       if (opts.border) { ctx.strokeStyle = opts.border; ctx.lineWidth = 1.2; ctx.stroke(); }
       ctx.fillStyle = opts.fg || '#3a2a20';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(text, x, y + 0.5);
+      ctx.fillText(text, pcx, y + 0.5);
+      try {
+        if (typeof window !== 'undefined' && window.__HA_PILL_LOG_ON__) {
+          var lgP = window.__HA_PILL_LOG__ = window.__HA_PILL_LOG__ || [];
+          lgP.push({ text: String(text).slice(0, 48), x0: Math.round(px * 10) / 10, x1: Math.round((px + tw) * 10) / 10, raw0: Math.round((x - tw / 2) * 10) / 10, y: Math.round(y), w: Math.round(tw), W: (typeof W === 'number') ? W : 0, clamped: Math.abs(pcx - x) > 0.01 });
+          if (lgP.length > 80) lgP.shift();
+          var stP = window.__HA_PILL_STATS__ = window.__HA_PILL_STATS__ || { total: 0, clipped: 0, minX: 9999, maxX: -1 };
+          stP.total++; if (px < 0 || (px + tw) > (typeof W === 'number' ? W : 9999)) stP.clipped++;
+          if (px < stP.minX) stP.minX = Math.round(px * 10) / 10;
+          if (px + tw > stP.maxX) stP.maxX = Math.round((px + tw) * 10) / 10;
+        }
+      } catch (ePL) {}
       return tw;
     }
     function measureW(text, size, pad) { ctx.font = 'bold ' + (size || 10.5) + 'px Pretendard, sans-serif'; return ctx.measureText(text).width + (pad === undefined ? 12 : pad); }
@@ -2032,7 +2050,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.3.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.3.2', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

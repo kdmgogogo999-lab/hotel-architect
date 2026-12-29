@@ -840,7 +840,17 @@
     try { saveState(true); } catch (eS) {}
     try { selected = { kind: 'zone', id: z.id }; updateInspector(); } catch (eI) {}
     try { updateHud(); } catch (eH) {}
-    try { setTimeout(function () { try { showToast('✅ ' + p.name + ' 완성! ' + q.total.toLocaleString() + '원'); } catch (e) {} }, 120); } catch (eST) {}
+    /* M6.3.2 [P2] — 완성 토스트 총액 통일: 식당은 설치비 + 합류 인력비(요리사 190 + 콩이 170) = 4,860원 기준 */
+    let m632StaffAdd = 0;
+    try {
+      if (p.zone === 'restaurant' && typeof staffCount === 'function' && typeof hireCost === 'function') {
+        if (staffCount('chef') < 1) m632StaffAdd += hireCost('chef');
+        if (staffCount('server') < 1) m632StaffAdd += hireCost('server');
+      }
+    } catch (eSA32) {}
+    const m632Total = q.total + m632StaffAdd;
+    const m632TotTxt = m632Total.toLocaleString() + '원' + (m632StaffAdd > 0 ? (' (설치 ' + q.total.toLocaleString() + ' + 인력 ' + m632StaffAdd.toLocaleString() + ')') : '');
+    try { setTimeout(function () { try { showToast('✅ ' + p.name + ' 완성! ' + m632TotTxt); } catch (e) {} }, 120); } catch (eST) {}
     return { zone: z, quote: q, cashDelta: cashDelta };
   }
 

@@ -1,5 +1,5 @@
 {
- "build": "M6.3.1",
+ "build": "M6.3.2",
  "title": "M6.3 합친 C안(3버튼 도크+청사진 슬롯) · GPT #515 P1/P2 · 300일 안전망 · P0 벽 뚫기 수정",
  "S1_static": {
   "build_tag": true,
@@ -63,7 +63,7 @@
     "count": 3,
     "modeTabsVisible": 0,
     "toolStripVisible": false,
-    "text": "🛏️ ＋ 방 400원~ · 2탭 🍽️ 시설 2단계 해금 👷 직원 2명 근무 중"
+    "text": "🛏️ ＋ 방 복도 먼저 · 1,515원 🍽️ 시설 2단계 해금 👷 직원 2명 근무 중"
    },
    "mmOpen": false,
    "mmItems": [
@@ -121,7 +121,7 @@
    "count": 3,
    "modeTabsVisible": 5,
    "toolStripVisible": true,
-   "text": "🛏️＋ 방400원~ · 2탭🍽️시설2단계 해금👷직원2명 근무 중"
+   "text": "🛏️＋ 방복도 먼저 · 1,515원🍽️시설2단계 해금👷직원2명 근무 중"
   },
   "rollback": {
    "exists": true,
@@ -164,7 +164,7 @@
    "count": 3,
    "modeTabsVisible": 0,
    "toolStripVisible": false,
-   "text": "🛏️ ＋ 방 400원~ · 2탭 🍽️ 시설 2단계 해금 👷 직원 2명 근무 중"
+   "text": "🛏️ ＋ 방 복도 먼저 · 1,515원 🍽️ 시설 2단계 해금 👷 직원 2명 근무 중"
   }
  },
  "S3_first_room_slots": {
@@ -394,7 +394,7 @@
    "checkins": 3803,
    "servedR": 1230,
    "rev": 647198,
-   "rep": 2.85,
+   "rep": 2.81,
    "autoRepair": 0,
    "zonesAll": [
     "lobby:valid",
@@ -413,7 +413,7 @@
    ]
   },
   "wb": 0,
-  "elapsed_s": 30.4
+  "elapsed_s": 31.0
  },
  "S10_wall": {
   "trace": {
@@ -573,5 +573,5 @@
   "repair_facility": "/workspace/hotel-architect-project/screenshots/m63_repair_modal_and_facility.png",
   "advanced_longrun": "/workspace/hotel-architect-project/screenshots/m63_advanced_menu_and_longrun.png"
  },
- "elapsed_s": 120.5
+ "elapsed_s": 122.4
 }
