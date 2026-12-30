@@ -107,3 +107,13 @@
 - S4: 6역할 스프라이트 프레임/드로우/미스 검증 + 미존재 staff 키 폴백 검증.
 - **S4b 신규**: 2F 청사진 방 2개 후 ① 복도 위쪽(y2=5) 추천 방 슬롯 + ② 복도 연장 슬롯 → 2탭 건설 → 공유 벽 1장(dy=2, 벽 3+문 1) · 문 복도 연결 · 문 앞 막힘 0 · 내부 연결 100% · 복도→문→침대 BFS 동선 · **실제 자연 입실 체크인 → 새 2F 방(roomUid) 배정 → 2F에서 inRoom 도착** · 2F 복도 연장 2탭(+5칸) · 4F 힌트 미표시 · 평점 모달(제목·문구 0·5카드·버튼·최약 하이라이트·[직원]→직원 창) · 2줄 토스트 클램프(겹침 0px).
 - S5 문구 토큰 갱신(통합 지갑 푸터). S0~S6 + S4b 전부 ALL PASS.
+
+---
+
+## 배포·릴리스 기록 (2026-12-30)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` 업데이트: 페이지 + 19파일 · 상태값 166키 그대로(누락 0 · 삭제 0 · added 0 · 내용 동일(omit 마커 경로만 상이))
+- `mini-app pull` md5 `58b9ad99087d2ed1f8ee2b110cf9e8a3` = 로컬 index.html md5 일치
+- GitHub main `1cbbd7a24938c0537f7de9d936a6d79c8bf27634` 푸시 완료
+- GitHub Release `v6.6.0` (id 503555283): `hotel-architect-m660-runnable.zip` 3,833,979 bytes · 20파일 · sha256 `90a6dd612ef7bb31a2fc143d6e0c0d5b04a5e246b06cd0733a01e3bee544e9bc` · 재다운로드 HTTP 200 일치
+- 검증: m66 (S0~S6+S4b) ALL PASS · m656 ALL PASS · m655 ALL PASS · m64 ALL PASS · verify_m1 18/18 · m42 173상태 0건 · ui_smoke PASS
+- 스크린샷: `screenshots/m66_coaching_and_staff_tabs.png` · `screenshots/m66_facilities_layout.png` · `screenshots/m66_missions_and_roadmap_teaser.png`
