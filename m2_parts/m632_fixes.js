@@ -16,7 +16,7 @@
   'use strict';
 
   var M632 = {
-    build: 'M6.6.3',
+    build: 'M6.6.4',
     stats: { restores: 0, snapshots: 0, savesWithFrontUid: 0, janitorTicks: 0, janitorRuns: 0, ghostsRemoved: 0, statesFixed: 0, salvaged: 0, lastReconcile: null, lastSalvage: null, errors: 0, manualFixes: 0 },
     lastLoad: null, acc: 0, lastTickAt: 0, paused: false
   };

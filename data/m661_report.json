@@ -1,6 +1,6 @@
 {
- "build": "M6.6.3",
- "ts": "2026-12-30 21:15:32",
+ "build": "M6.6.4",
+ "ts": "2026-12-31 05:53:18",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -24,12 +24,12 @@
    "title": "✨ 방 1 자리 — 무엇을 지을까요?",
    "preview": null,
    "guard": {
-    "openedAt": 4926,
-    "downAt": 4924.9000000003725,
+    "openedAt": 5438,
+    "downAt": 5436.799999999814,
     "downN": 3,
     "seenN": 3,
     "blocked": 1,
-    "lastBlockAt": 1798632938740
+    "lastBlockAt": 1798664005962
    },
    "cash": 198485
   },
@@ -138,9 +138,9 @@
     156
    ],
    "toast": [
-    16,
+    68,
     160,
-    320,
+    316,
     203
    ],
    "m66MissionChip": [
@@ -393,13 +393,13 @@
    ]
   },
   "attend": {
-   "dateKey": "2026-12-30",
-   "prevKey": "2026-12-29",
+   "dateKey": "2026-12-31",
+   "prevKey": "2026-12-30",
    "claim1": {
     "ok": true,
     "streak": 1,
     "bonus": 10,
-    "dateKey": "2026-12-30",
+    "dateKey": "2026-12-31",
     "cash": 168895
    },
    "d1": 10,
@@ -413,7 +413,7 @@
     "ok": true,
     "streak": 2,
     "bonus": 20,
-    "dateKey": "2026-12-30",
+    "dateKey": "2026-12-31",
     "cash": 168915
    },
    "d3": 20,
@@ -421,15 +421,15 @@
     "ok": true,
     "streak": 1,
     "bonus": 10,
-    "dateKey": "2026-12-30",
+    "dateKey": "2026-12-31",
     "cash": 168925
    },
    "d4": 10,
    "mi": {
     "lastDay": 2,
-    "lastDate": "2026-12-30",
-    "dateKey": "2026-12-30",
-    "prevDateKey": "2026-12-29",
+    "lastDate": "2026-12-31",
+    "dateKey": "2026-12-31",
+    "prevDateKey": "2026-12-30",
     "streak": 1,
     "best": 2,
     "total": 3,
@@ -444,24 +444,52 @@
  "S4": {
   "cards": [
    {
-    "cand": "fa_1_0_ad20",
-    "portrait": "build",
-    "job": "벨보이",
-    "role": "builder",
-    "expected": "build",
-    "name": "전설 미소",
-    "stars": "★★★★★",
-    "tag": "🧳 벨보이 출신",
+    "cand": "fa_1_0_ad08",
+    "portrait": "clean",
+    "job": "청소부",
+    "role": "cleaner",
+    "expected": "clean",
+    "name": "경력자 찬우",
+    "stars": "★★★☆☆",
+    "tag": "🧹 청소부 출신",
     "statsCount": 2,
     "stats": [
-     "🔧 수리 80",
-     "🧹 청소 39"
+     "🧹 청소 72",
+     "😊 친절 28"
     ],
-    "wage": "일당 26원",
-    "btn": "스카우트 1,100원",
-    "price": 1100,
+    "wage": "일당 21원",
+    "btn": "스카우트 580원",
+    "price": 580,
     "hasImg": true,
-    "src": "data:image/webp;base64,UklGRro",
+    "src": "data:image/webp;base64,UklGRvA",
+    "loaded": true,
+    "nat": 112,
+    "oldSvg": false,
+    "hasQuote": false,
+    "hasLine": false,
+    "textLen": 57,
+    "h": 109,
+    "w": 284
+   },
+   {
+    "cand": "fa_1_1_ad14",
+    "portrait": "front",
+    "job": "프론트",
+    "role": "reception",
+    "expected": "front",
+    "name": "베테랑 도담",
+    "stars": "★★★★☆",
+    "tag": "🛎️ 프론트 출신",
+    "statsCount": 2,
+    "stats": [
+     "😊 친절 78",
+     "📊 경영 45"
+    ],
+    "wage": "일당 28원",
+    "btn": "스카우트 900원",
+    "price": 900,
+    "hasImg": true,
+    "src": "data:image/webp;base64,UklGRj4",
     "loaded": true,
     "nat": 112,
     "oldSvg": false,
@@ -472,58 +500,30 @@
     "w": 284
    },
    {
-    "cand": "fa_1_1_ad15",
-    "portrait": "front",
-    "job": "프론트",
-    "role": "reception",
-    "expected": "front",
-    "name": "전설 소민",
+    "cand": "fa_1_2_ad05",
+    "portrait": "chef",
+    "job": "요리사",
+    "role": "server",
+    "expected": "chef",
+    "name": "전설 현수",
     "stars": "★★★★★",
-    "tag": "🛎️ 프론트 출신",
+    "tag": "🍳 요리사 출신",
     "statsCount": 2,
     "stats": [
-     "😊 친절 90",
-     "📊 경영 49"
+     "😊 친절 86",
+     "🍳 요리 54"
     ],
-    "wage": "일당 30원",
-    "btn": "스카우트 1,180원",
-    "price": 1180,
+    "wage": "일당 26원",
+    "btn": "스카우트 1,140원",
+    "price": 1140,
     "hasImg": true,
-    "src": "data:image/webp;base64,UklGRj4",
+    "src": "data:image/webp;base64,UklGRqA",
     "loaded": true,
     "nat": 112,
     "oldSvg": false,
     "hasQuote": false,
     "hasLine": false,
-    "textLen": 59,
-    "h": 109,
-    "w": 284
-   },
-   {
-    "cand": "fa_1_2_ad09",
-    "portrait": "clean",
-    "job": "청소부",
-    "role": "cleaner",
-    "expected": "clean",
-    "name": "베테랑 하늘",
-    "stars": "★★★★☆",
-    "tag": "🧹 청소부 출신",
-    "statsCount": 2,
-    "stats": [
-     "🧹 청소 84",
-     "😊 친절 35"
-    ],
-    "wage": "일당 22원",
-    "btn": "스카우트 800원",
-    "price": 800,
-    "hasImg": true,
-    "src": "data:image/webp;base64,UklGRvA",
-    "loaded": true,
-    "nat": 112,
-    "oldSvg": false,
-    "hasQuote": false,
-    "hasLine": false,
-    "textLen": 57,
+    "textLen": 58,
     "h": 109,
     "w": 284
    }
@@ -568,23 +568,23 @@
  "S5": {
   "stats": {
    "skyFrames": 0,
-   "backdropFrames": 8,
-   "groundFrames": 8,
-   "weatherFrames": 8,
-   "grassSkipped": 716,
-   "decorSkipped": 1408,
-   "loungeZones": 8,
-   "glassWalls": 88,
-   "railWalls": 146,
-   "wallFrames": 234,
-   "floorFrames": 8,
+   "backdropFrames": 6,
+   "groundFrames": 6,
+   "weatherFrames": 6,
+   "grassSkipped": 532,
+   "decorSkipped": 1056,
+   "loungeZones": 6,
+   "glassWalls": 66,
+   "railWalls": 108,
+   "wallFrames": 174,
+   "floorFrames": 6,
    "faCards": 0,
    "faFaces": 0,
    "errors": 0,
-   "nightWarmFrames": 4,
-   "nightWarmHalos": 8,
-   "nightWarmZones": 4,
-   "nightWarmFurn": 24,
+   "nightWarmFrames": 3,
+   "nightWarmHalos": 6,
+   "nightWarmZones": 3,
+   "nightWarmFurn": 18,
    "nightWarmLast": {
     "halos": 2,
     "zones": 1,
@@ -603,11 +603,11 @@
     81
    ],
    "left": [
-    149,
+    148,
     115,
-    91
+    90
    ],
-   "brightPx": 7092
+   "brightPx": 8768
   },
   "sunset": {
    "cw": 384,
@@ -623,7 +623,7 @@
     136,
     77
    ],
-   "brightPx": 57605
+   "brightPx": 60584
   },
   "day": {
    "cw": 384,
@@ -639,7 +639,7 @@
     124,
     68
    ],
-   "brightPx": 58782
+   "brightPx": 57050
   },
   "shots": [
    "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s5_sunset.png",

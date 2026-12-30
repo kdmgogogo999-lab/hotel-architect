@@ -1,5 +1,5 @@
 {
- "build": "M6.6.3",
+ "build": "M6.6.4",
  "target_dir": "/workspace/mini-apps/hotel-tycoon",
  "generated_at": "2026-12-30",
  "patterns_checked": [
@@ -9,7 +9,7 @@
   "핸들(@kangdongmyeong9)",
   "주민번호 형태(생년월일6+성별1~8+6자리)"
  ],
- "file_count": 21,
+ "file_count": 23,
  "files": [
   {
    "file": "h7-caf-counter-bell-tap.mp3",
@@ -25,8 +25,8 @@
   },
   {
    "file": "index.html",
-   "size": 3062703,
-   "sha256": "3b0cf0ac6bb79c16",
+   "size": 3077157,
+   "sha256": "85354d7c3500d46c",
    "kind": "text"
   },
   {
@@ -81,6 +81,18 @@
    "file": "m662_anthro_atlas.webp",
    "size": 85192,
    "sha256": "f392b68d7ac875da",
+   "kind": "binary"
+  },
+  {
+   "file": "preview/p1_play.jpg",
+   "size": 79900,
+   "sha256": "d14d808b25451c75",
+   "kind": "binary"
+  },
+  {
+   "file": "preview/p2_sky.jpg",
+   "size": 77074,
+   "sha256": "2d38f414dc362feb",
    "kind": "binary"
   },
   {

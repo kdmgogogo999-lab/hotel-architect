@@ -1,3 +1,31 @@
+# M6.6.4 — 「나홀로 호텔 키우기」 타이틀 [👀 게임 미리보기] 풀스크린 갤러리 + 스토어 캡처 대응
+
+- 빌드: `BUILD=M6.6.4` · `data-build-end="M6.6.4"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.4`
+- 소스: `m2_parts/m664_preview_gallery.js`(신규) · `build_m664_preview.py`(신규 — QA 시트에서 폰 화면 1장씩 크롭) · `build_m3.py`(m664 주입 · `assets/preview/*.jpg` → `mini-apps/hotel-tycoon/preview/` 복사 · BUILD=M6.6.4) · `m2_parts/m663_store_rc.js`(`bannerBlockedByOverlay` 에 `#m664PreviewModal:not([hidden])` 추가)
+- 검증: `tests/m664_preview_gallery_qa.py` S0~S4 ALL PASS (`data/m664_report.json`) · 클린 스캔 `data/m664_store_clean_scan.json`·`data/m663_store_clean_scan.json` (hits 0) · 회귀 `tests/m663_store_rc_qa.py`·`tests/m662_anthro_and_p2_qa.py`·`tests/m661_p1_and_visuals_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`
+- 스크린샷: `screenshots/m664_preview_gallery.png`
+
+## 1) 스토어용 실제 폰 화면 2장 크롭·경량화 (`build_m664_preview.py`)
+- 원본(사용자가 직접 고른 실제 스크린샷): `screenshots/m663_1x_and_afford_banner.png` → **`preview/p1_play.jpg`** (오른쪽 폰 화면 = 296×639 · 79,900B · JPEG q90 4:4:4 · `"🎉 방 5 지을 수 있어요! [바로 가기]"` 배너 · 1x) · `screenshots/m661_5f_skylounge_night.png` → **`preview/p2_sky.jpg`** (오른쪽 폰 화면 = 326×634 · 77,074B · JPEG q90 4:4:4 · 5F 별밤 스카이라운지).
+- 두 시트의 제목/하단 캡션/외곽 테두리(202,164,120 · 2px)를 모두 잘라내고 **실제 게임 폰 화면 내부 픽셀만** 크롭: p1 박스 `(332,80,628,719)` · p2 박스 `(362,80,688,714)`(하단 캡션 밴드 y≥716 제외). 크롭 가장자리에 테두리/시트 배경 잔존 0 확인.
+- 출력: `hotel-architect-project/assets/preview/p1_play.jpg`·`p2_sky.jpg`(+ `preview_manifest.json`) → `build_m3.py` 가 `mini-apps/hotel-tycoon/preview/` 로 복사. 스토어 2번째 홍보 화면("1배속 힐링 · 실시간 알림 — 돈 모이면 띵동! 바로 확장") = `p1_play.jpg`, 3번째("최종 목표 · 5F 루프탑 — 구름 위 스카이라운지 야경!") = `p2_sky.jpg`.
+
+## 2) 타이틀 [👀 게임 미리보기] 버튼 · 풀스크린 갤러리 모달 (`m2_parts/m664_preview_gallery.js`)
+- 타이틀 `#m34Intro` 하단 보조 버튼 영역 `.m34-sub-actions` 마지막(`#m34IdeaBtn` 아래)에 **`#m664PreviewBtn`** (`👀 게임 미리보기` · 클래스 `m34-pill-btn m34-pill-wide m664-preview-btn` — 기존 pill 버튼과 동일 규격, 384×824 에서 전체 폭 326×42 · 스크롤 없이 첫 화면 안 · 다른 버튼과 겹침 0px).
+- 클릭(순수 `click` 리스너 · 즉시 열림 · 트랜지션/애니메이션 0ms) → **`#m664PreviewModal`** (`position:fixed; inset:0; z-index:10000` — 앱 내 최상단, `#haDiagBadge` 9998 / `#haDiagModal` 9999 보다 위).
+  - 헤더(슬림 56px · 384×369 에서 ≤48px): 탭 **`#m664TabPlay`**("1x & 확장 알림") · **`#m664TabSky`**("5F 스카이라운지") + 닫기 **`#m664CloseBtn`** (✕ · 40×40).
+  - 스테이지: `#m664PreviewImg` (`object-fit:contain` · `pointer-events:none`) + 같은 이미지의 블러 배경 `#m664Bg`(cover·blur 18px) → 384×824 세로 화면에 꽉 차게.
+  - 기본 열림 = Play 탭 활성 → `preview/p1_play.jpg` 즉시 표시. `#m664TabSky` 클릭(순수 click 즉시) → `preview/p2_sky.jpg` 즉시 전환(블러 배경·aria-selected·active 동기화).
+  - 닫기: `#m664CloseBtn` · 배경(`#m664Stage`/`#m664Bg`) 클릭 · `Escape`. 타이틀이 닫히면(게임 진입 등) 300ms 틱이 자동으로 닫음(격리).
+- 격리: 닫힘 상태는 `hidden` + `display:none!important` → 게임 본 화면·터치·레이아웃·`m42` 겹침 0px. 모듈 안에 `localStorage`/`saveState`/`snapshot`/`newGame` 접근 0 (저장값 무변화). `m663` 달성 배너는 모달이 열려 있으면 자동 일시숨김.
+
+## 공개 API `window.__HA_M664__`
+`build` · `open(key)` · `close(by)` · `show(key)` · `isOpen()` · `currentTab()` · `imgSrc()` · `imgState()` · `tabs()` · `stats()` · `resetStats()` · `lastOpenAt()` · `lastCloseAt()` · `lastCloseBy()` · `lastError()`
+
+## 테스트 하네스 메모
+- `tests/m663_store_rc_qa.py` BUILD 상수 `M6.6.3` → `M6.6.4` 동기화(클린 스캔 재실행 → `data/m663_store_clean_scan.json`, 파일 수 21→23: `preview/p1_play.jpg`·`preview/p2_sky.jpg` — 단 clean_scan 은 대상 폴더 최상위 파일만 나열하므로 `preview/` 하위 2장은 별도 검사).
+- 새 테스트 `tests/m664_preview_gallery_qa.py`: S0 정적+클린 스캔+이미지 치수/용량 · S1 타이틀 버튼(위치·겹침 0·첫 화면 안·모달 숨김) · S2 순수 click 즉시 열기/탭 전환/닫기 3경로/저장값 무변화 · S3 384×369 · S4 게임 화면 격리+자동 닫힘.
+
 # M6.6.3 — 「나홀로 호텔 키우기」 피클 스토어 출시 RC (1x 고정 · 달성 배너 · 클린 스캔)
 
 - 빌드: `BUILD=M6.6.3` · `data-build-end="M6.6.3"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.3`

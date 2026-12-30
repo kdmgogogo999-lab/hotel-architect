@@ -1,0 +1,297 @@
+{
+ "build": "M6.6.4",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m664_part": true,
+   "m664_ids": true,
+   "m664_srcs": true,
+   "m664_no_state": true,
+   "m664_no_transition": true,
+   "preview_copy_build": true,
+   "p1_jpeg": true,
+   "p2_jpeg": true,
+   "p1_size": true,
+   "p2_size": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "m663_modal_guard": true,
+   "clean_scan_pass": true
+  },
+  "imgs": {
+   "p1_play.jpg": {
+    "format": "JPEG",
+    "w": 296,
+    "h": 639,
+    "bytes": 79900,
+    "sha256": "d14d808b25451c75"
+   },
+   "p2_sky.jpg": {
+    "format": "JPEG",
+    "w": 326,
+    "h": 634,
+    "bytes": 77074,
+    "sha256": "2d38f414dc362feb"
+   }
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "info": {
+   "exists": true,
+   "parentCls": "m34-sub-actions",
+   "inSub": true,
+   "cls": "m34-pill-btn m34-pill-wide m664-preview-btn",
+   "text": "👀 게임 미리보기",
+   "rect": [
+    29,
+    625.1,
+    355,
+    667.1
+   ],
+   "idea": [
+    29,
+    577.1,
+    355,
+    619.1
+   ],
+   "gift": [
+    29,
+    529.1,
+    189,
+    571.1
+   ],
+   "branch": [
+    195,
+    529.1,
+    355,
+    571.1
+   ],
+   "start": [
+    29,
+    440.1,
+    355,
+    490.1
+   ],
+   "cr": [
+    29,
+    675.1,
+    355,
+    690.1
+   ],
+   "card": [
+    14,
+    122.9,
+    370,
+    701.1
+   ],
+   "vw": 384,
+   "vh": 824,
+   "scrollW": 324,
+   "clientW": 324,
+   "scrollH": 40,
+   "clientH": 40,
+   "fs": "12px",
+   "fw": "800",
+   "bg": "linear-gradient(rgb(255, 250, 240), rgb(253, 238, 212))",
+   "radius": "13px",
+   "cardScrollH": 576,
+   "cardClientH": 576,
+   "modalExists": true,
+   "modalHidden": true,
+   "modalDisplay": "none",
+   "introOpen": true,
+   "btnCount": 1,
+   "subCount": 2
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/_m664_tmp/m664_title_btn.png"
+ },
+ "S2": {
+  "open": {
+   "rect": [
+    0,
+    0,
+    384,
+    824
+   ],
+   "imgRect": [
+    0,
+    56,
+    384,
+    768
+   ],
+   "tab": "play",
+   "src": "preview/p1_play.jpg",
+   "z": "10000",
+   "objFit": "contain",
+   "stats": {
+    "opens": 1,
+    "closes": 0,
+    "tabSwitches": 0,
+    "clicks": 1,
+    "backdropCloses": 0,
+    "escCloses": 0,
+    "imgLoads": 1,
+    "imgErrors": 0,
+    "autoCloses": 0,
+    "errors": 0
+   }
+  },
+  "sky": {
+   "tab": "sky",
+   "src": "preview/p2_sky.jpg",
+   "stats": {
+    "opens": 1,
+    "closes": 0,
+    "tabSwitches": 1,
+    "clicks": 1,
+    "backdropCloses": 0,
+    "escCloses": 0,
+    "imgLoads": 2,
+    "imgErrors": 0,
+    "autoCloses": 0,
+    "errors": 0
+   }
+  },
+  "close": {
+   "open": false,
+   "hidden": true,
+   "display": "none",
+   "by": "button",
+   "stats": {
+    "opens": 1,
+    "closes": 1,
+    "tabSwitches": 2,
+    "clicks": 1,
+    "backdropCloses": 0,
+    "escCloses": 0,
+    "imgLoads": 3,
+    "imgErrors": 0,
+    "autoCloses": 0,
+    "errors": 0
+   }
+  },
+  "backdrop": {
+   "open": false,
+   "by": "backdrop",
+   "stats": {
+    "opens": 2,
+    "closes": 2,
+    "tabSwitches": 2,
+    "clicks": 2,
+    "backdropCloses": 1,
+    "escCloses": 0,
+    "imgLoads": 3,
+    "imgErrors": 0,
+    "autoCloses": 0,
+    "errors": 0
+   }
+  },
+  "escape": {
+   "open": false,
+   "by": "escape",
+   "stats": {
+    "opens": 3,
+    "closes": 3,
+    "tabSwitches": 2,
+    "clicks": 3,
+    "backdropCloses": 1,
+    "escCloses": 1,
+    "imgLoads": 3,
+    "imgErrors": 0,
+    "autoCloses": 0,
+    "errors": 0
+   }
+  },
+  "ls_same": true,
+  "shot_play": "/workspace/hotel-architect-project/screenshots/_m664_tmp/m664_modal_play_raw.png",
+  "shot_sky": "/workspace/hotel-architect-project/screenshots/_m664_tmp/m664_modal_sky_raw.png"
+ },
+ "S3": {
+  "title": {
+   "btn": [
+    23,
+    437.5,
+    361,
+    473.5
+   ],
+   "card": [
+    12,
+    11.1,
+    372,
+    357.9
+   ],
+   "cardScrollH": 489,
+   "cardClientH": 345,
+   "vh": 369,
+   "textCut": false,
+   "text": "👀 게임 미리보기"
+  },
+  "modal": {
+   "open": true,
+   "hidden": false,
+   "rect": [
+    0,
+    0,
+    384,
+    369
+   ],
+   "headH": 44,
+   "stageH": 325,
+   "tabs": [
+    {
+     "id": "m664TabPlay",
+     "sw": 160,
+     "cw": 160,
+     "w": 162,
+     "h": 34,
+     "txt": "1x & 확장 알림"
+    },
+    {
+     "id": "m664TabSky",
+     "sw": 160,
+     "cw": 160,
+     "w": 162,
+     "h": 34,
+     "txt": "5F 스카이라운지"
+    }
+   ],
+   "close": [
+    34,
+    34
+   ],
+   "stageBottom": 369,
+   "vh": 369
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/_m664_tmp/m664_modal_short_raw.png"
+ },
+ "S4": {
+  "auto": {
+   "open": false,
+   "hidden": true,
+   "display": "none",
+   "introHidden": true,
+   "by": "introHidden",
+   "auto": 1
+  },
+  "ingame": {
+   "modalDisplay": "none",
+   "modalHidden": true,
+   "btnVisible": false,
+   "btnRect": [
+    0,
+    0
+   ],
+   "centerEl": "m49OpenCard",
+   "hud": true,
+   "vpH": 660.6875
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/_m664_tmp/m664_ingame_isolated_raw.png"
+ }
+}

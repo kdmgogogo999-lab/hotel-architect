@@ -27,7 +27,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = PROJ / 'screenshots' / '_m661_tmp'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.6.3'
+BUILD = 'M6.6.4'
 COLORS = (72, 48, 30)
 
 

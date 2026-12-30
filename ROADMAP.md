@@ -6,11 +6,13 @@
 
 ---
 
-## 0. 현재 상태 (2026-12-30 · `BUILD=M6.6.3`)
+## 0. 현재 상태 (2026-12-31 · `BUILD=M6.6.4`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.6.3 「나홀로 호텔 키우기」 피클 스토어 출시 RC (1배속 고정 · 돈 모이면 즉시 뜨는 달성 배너 · 스카우트 출신↔초상화 1:1 · 스토어 클린 스캔 0건)**
+- 현재 빌드: **M6.6.4 「나홀로 호텔 키우기」 스토어 캡처 대응 — 타이틀 `👀 게임 미리보기` 풀스크린 갤러리 모달 + `preview/p1_play.jpg`·`p2_sky.jpg`**
+  - [M6.6.4] `m2_parts/m664_preview_gallery.js`(신규) · `build_m664_preview.py`(신규 — QA 시트 `m663_1x_and_afford_banner.png`·`m661_5f_skylounge_night.png`에서 실제 폰 화면 1장씩 테두리/캡션 0px 크롭 · JPEG q90) · `build_m3.py`(m664 주입 · `preview/` 복사 · BUILD=M6.6.4) · `#m664PreviewBtn` → `#m664PreviewModal` · `#m664TabPlay`/`#m664TabSky`/`#m664CloseBtn` · 검증 `tests/m664_preview_gallery_qa.py` (S0~S4) · 회귀 `tests/m663_store_rc_qa.py`·`tests/m662_anthro_and_p2_qa.py`·`tests/m661_p1_and_visuals_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`
+- 이전 빌드: **M6.6.3 「나홀로 호텔 키우기」 피클 스토어 출시 RC (1배속 고정 · 돈 모이면 즉시 뜨는 달성 배너 · 스카우트 출신↔초상화 1:1 · 스토어 클린 스캔 0건)**
   - [M6.6.3 · 동명님 #15452·#15444 · 뮤즈 #578 P2] 2x/3x 버튼 제거 + `speed>1→1` 클램프(`__HA_QA_SPEED__` QA 전용) · `🎉 OO 지을 수 있어요!` 실시간 배너 + `[바로 가기]` + 띵동 · `G.m663.notified` 1회 · `m661OriginKey` 출신→동물 매핑 1:1 · 매각 카드 가치=매각가 · `+원` 상한 초과분 합산 · 검증 `tests/m663_store_rc_qa.py` (S0~S4) · 회귀 `tests/m662_anthro_and_p2_qa.py`·`tests/m661_p1_and_visuals_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`
 - 이전 빌드: **M6.6.2 「나홀로 호텔 키우기」 (수인 3D 직원 9종+콩이 통일 · 인재 시장 수인 초상화 100% 일치 · Round 24 P2 마감 · P0 대왕 토스트 박스 #15387 수정)**
   - [M6.6.2 · 동명님 #15339/#15357/#15387 + 뮤즈 #575 · GPT #576 Round 24 P2] 검증 `tests/m662_anthro_and_p2_qa.py` (S0~S5) · 회귀 `tests/m661_p1_and_visuals_qa.py`·`tests/m66_dopamine_ux_qa.py`·`tests/m656_title_ux_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`

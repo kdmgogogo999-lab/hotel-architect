@@ -25,7 +25,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = PROJ / 'screenshots' / '_m663_tmp'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.6.3'
+BUILD = 'M6.6.4'
 COLORS = (72, 48, 30)
 
 
@@ -200,31 +200,33 @@ def clean_scan():
         ('phone_generic', re.compile(r'(?<!\d)01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}(?!\d)')),
         ('rrn', re.compile(r'(?<!\d)\d{6}[- ]?[1-8]\d{6}(?!\d)')),
     ]
-    files = sorted([p for p in ROOT.iterdir() if p.is_file()], key=lambda p: p.name)
+    # M6.6.4 — 하위 폴더(preview/*.jpg)까지 전수 스캔
+    files = sorted([p for p in ROOT.rglob('*') if p.is_file()], key=lambda p: p.relative_to(ROOT).as_posix())
     scanned = []
     hits = []
     for p in files:
         b = p.read_bytes()
         ext = p.suffix.lower()
-        scanned.append({'file': p.name, 'size': len(b), 'sha256': hashlib.sha256(b).hexdigest()[:16], 'kind': 'text' if ext in TEXT_EXT else 'binary'})
+        rel = p.relative_to(ROOT).as_posix()
+        scanned.append({'file': rel, 'size': len(b), 'sha256': hashlib.sha256(b).hexdigest()[:16], 'kind': 'text' if ext in TEXT_EXT else 'binary'})
         if ext in TEXT_EXT:
             t = b.decode('utf-8', 'ignore')
             for name, rx in pats_text:
                 for m in rx.finditer(t):
-                    hits.append({'file': p.name, 'pattern': name, 'offset': m.start(), 'context': t[max(0, m.start() - 30):m.end() + 30]})
+                    hits.append({'file': p.relative_to(ROOT).as_posix(), 'pattern': name, 'offset': m.start(), 'context': t[max(0, m.start() - 30):m.end() + 30]})
         else:
             # 바이너리: 한글 실명 토큰은 UTF-8 바이트 직접 검사, 나머지는 출력 가능한 ASCII 문자열만 검사(난수 바이트 오탐 0)
             t = b.decode('utf-8', 'ignore')
             for name, rx in pats_bin[:4]:
                 if name in ('name_full', 'name_given', 'email_known', 'handle'):
                     for m in rx.finditer(t):
-                        hits.append({'file': p.name, 'pattern': name, 'offset': m.start(), 'context': 'binary-token'})
+                        hits.append({'file': p.relative_to(ROOT).as_posix(), 'pattern': name, 'offset': m.start(), 'context': 'binary-token'})
             asc = b.decode('latin-1', 'ignore')
             strings = re.findall(r'[\x20-\x7e]{4,}', asc)
             for si, s in enumerate(strings):
                 for name, rx in pats_bin[2:]:
                     for m in rx.finditer(s):
-                        hits.append({'file': p.name, 'pattern': name, 'offset': si, 'context': s[max(0, m.start() - 20):m.end() + 20]})
+                        hits.append({'file': p.relative_to(ROOT).as_posix(), 'pattern': name, 'offset': si, 'context': s[max(0, m.start() - 20):m.end() + 20]})
     # 개인 식별 토큰(이름·전화·이메일·핸들·주민번호 형태) 검사 목록
     report = {
         'build': BUILD,

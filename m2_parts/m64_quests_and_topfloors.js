@@ -9,7 +9,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.3';
+  var B = 'M6.6.4';
   var M64 = {
     build: B,
     stats: { questOpens: 0, questDones: 0, rewards: 0, skippedRoles: 0, popups: 0, legacySkip: 0,

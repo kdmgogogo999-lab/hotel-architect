@@ -119,7 +119,7 @@
         var prevBoot = H.bootAfter;
         H.bootAfter = function () {
           var r = prevBoot.apply(null, arguments);
-          try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.6.3'; } catch (e2) {}
+          try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.6.4'; } catch (e2) {}
           return r;
         };
       }
@@ -128,7 +128,7 @@
 
   try {
     window.__HA_M48__ = {
-      build: 'M6.6.3',
+      build: 'M6.6.4',
       greetings: M48_GREETINGS.slice(),
       visKey: function (slotId) { return M48_VIS_PREFIX + (slotId || m48SlotId()); },
       slotId: m48SlotId,
@@ -151,4 +151,4 @@
       maxLen: function () { var m = 0; for (var i = 0; i < M48_GREETINGS.length; i++) if (M48_GREETINGS[i].length > m) m = M48_GREETINGS[i].length; return m; }
     };
   } catch (eAPI48) {}
-  try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.6.3'; } catch (eV48) {}
+  try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.6.4'; } catch (eV48) {}

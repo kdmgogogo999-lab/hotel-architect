@@ -11,7 +11,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.3';
+  var B = 'M6.6.4';
   var M66 = {
     build: B,
     stats: { coachShows: 0, coachActs: 0, hires: 0, repairs: 0, praise: 0, midPraise: 0, missionOpens: 0, missionClaims: 0, attendClaims: 0, roadmapOpens: 0, talentToasts: 0, sparkles: 0, errors: 0 },

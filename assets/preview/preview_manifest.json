@@ -1,0 +1,71 @@
+{
+ "build": "M6.6.4",
+ "images": [
+  {
+   "file": "p1_play.jpg",
+   "source": "m663_1x_and_afford_banner.png",
+   "crop_box": [
+    332,
+    80,
+    628,
+    719
+   ],
+   "w": 296,
+   "h": 639,
+   "bytes": 79900,
+   "sha256": "d14d808b25451c7562309ae019ade3be9ba4c5fd97e820f7840dcf2d6caa9c52",
+   "quality": 90,
+   "edges": {
+    "top": {
+     "border_like": 0,
+     "bg_like": 296
+    },
+    "bottom": {
+     "border_like": 0,
+     "bg_like": 0
+    },
+    "left": {
+     "border_like": 0,
+     "bg_like": 28
+    },
+    "right": {
+     "border_like": 1,
+     "bg_like": 12
+    }
+   }
+  },
+  {
+   "file": "p2_sky.jpg",
+   "source": "m661_5f_skylounge_night.png",
+   "crop_box": [
+    362,
+    80,
+    688,
+    714
+   ],
+   "w": 326,
+   "h": 634,
+   "bytes": 77074,
+   "sha256": "2d38f414dc362febbea3d5dc68748f8637b8b02a6e01cfcab35fab24defcd85a",
+   "quality": 90,
+   "edges": {
+    "top": {
+     "border_like": 0,
+     "bg_like": 207
+    },
+    "bottom": {
+     "border_like": 0,
+     "bg_like": 0
+    },
+    "left": {
+     "border_like": 0,
+     "bg_like": 31
+    },
+    "right": {
+     "border_like": 0,
+     "bg_like": 12
+    }
+   }
+  }
+ ]
+}

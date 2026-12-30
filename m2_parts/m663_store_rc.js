@@ -14,7 +14,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.3';
+  var B = 'M6.6.4';
   var M663 = {
     build: B,
     stats: { bannerShows: 0, bannerHides: 0, goClicks: 0, soundPlays: 0, blockedByOverlay: 0, conflictPauses: 0,
@@ -328,7 +328,8 @@
   function bannerBlockedByOverlay() {
     try {
       var sels = ['#modalBg.show', '#m34Intro:not([hidden])', '#itemSheetBg:not([hidden])', '#m34Monthly:not([hidden])', '#m34Idea:not([hidden])',
-        '#haDiagModal:not([hidden])', '#m49Opening:not([hidden])', '.sheet-bg:not([hidden])', '#m61FloorModal:not([hidden])'];
+        '#haDiagModal:not([hidden])', '#m49Opening:not([hidden])', '.sheet-bg:not([hidden])', '#m61FloorModal:not([hidden])',
+        '#m664PreviewModal:not([hidden])'];
       for (var i = 0; i < sels.length; i++) { if (document.querySelector(sels[i])) return true; }
       if (window.__HA_M34__ && typeof __HA_M34__.isIntroOpen === 'function' && __HA_M34__.isIntroOpen()) return true;
     } catch (e) {}

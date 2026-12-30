@@ -1,5 +1,5 @@
 {
- "build": "M6.6.3",
+ "build": "M6.6.4",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -16,123 +16,12 @@
    "clean_scan_pass": true
   },
   "scan": {
-   "file_count": 21,
+   "file_count": 23,
    "hit_count": 0,
    "pass": true
   }
  },
- "S1": {
-  "ui": {
-   "count": 2,
-   "texts": [
-    "⏸",
-    "1x"
-   ],
-   "spds": [
-    "0",
-    "1"
-   ],
-   "active": "1",
-   "bodyCls": true,
-   "speed": 1,
-   "eff": 1,
-   "paused": false
-  },
-  "clamp": {
-   "r": {
-    "set3": 1,
-    "s1": 1,
-    "eff1": 1,
-    "ha": "function"
-   },
-   "r2": {
-    "set2": 1,
-    "s2": 1,
-    "active": "1"
-   },
-   "r3": {
-    "set0": 0,
-    "s0": 0,
-    "active0": "0"
-   },
-   "afterFake": {
-    "speed": 1,
-    "eff": 1,
-    "clicks": 1,
-    "clamps": 3
-   },
-   "paused": {
-    "speed": 0,
-    "active": "0"
-   },
-   "resumed": {
-    "speed": 1,
-    "active": "1"
-   }
-  },
-  "time": {
-   "m1": {
-    "dg": 0.9499999999999986,
-    "dw": 1.1820999999996276,
-    "paused": false,
-    "speed": 1,
-    "eff": 1
-   },
-   "m2": {
-    "dg": 0.9999999999999964,
-    "dw": 1.1666999999992549,
-    "paused": false,
-    "speed": 1,
-    "eff": 1
-   },
-   "m3": {
-    "dg": 2.9999999999999893,
-    "dw": 1.13410000000149,
-    "paused": false,
-    "speed": 1,
-    "eff": 3
-   },
-   "m4": {
-    "dg": 1.0000000000000036,
-    "dw": 1.175300000000745,
-    "paused": false,
-    "speed": 1,
-    "eff": 1
-   },
-   "qa": {
-    "qa": 3,
-    "eff": 3,
-    "speed": 1,
-    "userSpeed": 1
-   },
-   "ratios": [
-    0.8,
-    0.86,
-    2.65,
-    0.85
-   ]
-  },
-  "crafted": {
-   "key": "ha_v4_slot_1fc3dd5f-983f-a373_B",
-   "speed": 3,
-   "m663speed": 3
-  },
-  "afterReload": {
-   "speed": 1,
-   "eff": 1,
-   "active": "1",
-   "clampStat": 0,
-   "snapM663": {
-    "v": 1,
-    "notified": {},
-    "speed": 1
-   },
-   "spdBtns": [
-    "0",
-    "1"
-   ]
-  }
- },
+ "S1_ERROR": "[[\"S1: 실제 게임 시간 1x\", {\"dg\": 0.8, \"dw\": 1.219, \"paused\": false, \"speed\": 1, \"eff\": 1}, 0.6562756357670222], null]",
  "S2": {
   "targets": [
    {
@@ -168,7 +57,7 @@
     "title": "중앙 복도 연장할 수 있어요!",
     "cost": 390,
     "floor": 0,
-    "at": 1798632886126
+    "at": 1798664096783
    },
    "text": "🎉 중앙 복도 연장할 수 있어요! 바로 가기",
    "stats": {
@@ -188,7 +77,7 @@
   },
   "go2": {
    "id": "room5",
-   "at": 1798632889224,
+   "at": 1798664103092,
    "ok": true,
    "action": "roomSlot",
    "slot": "derived_next_11_10"
@@ -201,13 +90,13 @@
     "title": "2F 해금할 수 있어요!",
     "cost": 3000,
     "floor": 1,
-    "at": 1798632889875
+    "at": 1798664103801
    },
    "text": "🎉 2F 해금할 수 있어요! 바로 가기"
   },
   "go3": {
    "id": "floor2",
-   "at": 1798632891360,
+   "at": 1798664106251,
    "ok": true,
    "action": "floorCard",
    "slot": null
@@ -260,21 +149,7 @@
   "day": 5,
   "cards": [
    {
-    "cand": "fa_5_0_ad10",
-    "job": "청소부",
-    "role": "cleaner",
-    "portrait": "clean",
-    "expected": "clean",
-    "roleKey": "clean",
-    "tag": "🧹 청소부 출신",
-    "src": "data:image/webp;base64,UklGRvA",
-    "loaded": true,
-    "nat": 112,
-    "loadedOk": true,
-    "h": 109
-   },
-   {
-    "cand": "fa_5_1_ad23",
+    "cand": "fa_5_0_ad24",
     "job": "바리스타",
     "role": "server",
     "portrait": "bartender",
@@ -288,7 +163,21 @@
     "h": 109
    },
    {
-    "cand": "fa_5_2_ad05",
+    "cand": "fa_5_1_ad20",
+    "job": "벨보이",
+    "role": "builder",
+    "portrait": "build",
+    "expected": "build",
+    "roleKey": "build",
+    "tag": "🧳 벨보이 출신",
+    "src": "data:image/webp;base64,UklGRro",
+    "loaded": true,
+    "nat": 112,
+    "loadedOk": true,
+    "h": 109
+   },
+   {
+    "cand": "fa_5_2_ad03",
     "job": "요리사",
     "role": "server",
     "portrait": "chef",
@@ -371,9 +260,9 @@
   "stack": {
    "banner": [
     94,
-    232,
+    228,
     290,
-    270
+    266
    ],
    "hud": [
     6,
@@ -390,9 +279,9 @@
    "mission": null,
    "toast": [
     8,
-    144,
+    140,
     328,
-    228
+    224
    ],
    "toastH": 84,
    "review": [
@@ -415,7 +304,7 @@
     559
    ],
    "placed": {
-    "top": 232,
+    "top": 228,
     "vpTop": 81
    }
   },
@@ -439,9 +328,9 @@
    ],
    "banner": [
     94,
-    96,
+    59,
     290,
-    134
+    97
    ],
    "hud": [
     6,
@@ -451,9 +340,9 @@
    ],
    "toast": [
     70,
-    59,
+    3,
     314,
-    92
+    35
    ],
    "sideTools": [
     346,
