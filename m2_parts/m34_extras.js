@@ -203,6 +203,11 @@
   }
 
   let m34SaveWarnAt = 0;
+  /* M6.5.5 [P0 · GPT #560] 저장 단계 진단 — restorePriorGood() 커밋 판정(commit_save_failed / commit_index_failed)에 사용 */
+  let m34SaveDiag = { at: 0, ok: null, stage: null, slotId: null, forced: false, detail: null };
+  function m34SaveMarkDiag(stage, slotId, forced, detail) {
+    try { m34SaveDiag = { at: Date.now(), ok: stage === 'ok', stage: stage || null, slotId: slotId || null, forced: !!forced, detail: detail ? String(detail) : null }; } catch (e) {}
+  }
   function m34SaveFailWarn() {
     try {
       const now = Date.now();
@@ -215,8 +220,9 @@
     const now = Date.now();
     if (!force && now - m34LastSaveAt < 2500) { saveDirty = true; return false; }
     m34LastSaveAt = now; saveDirty = false;
+    let slotIdDiag = null;
     try {
-      /* M6.5.4 [P0 · 뮤즈 #556 · GPT #557] 오염 상태 + 복원 후보 존재 중에는 자동저장(강제 저장·m34EnterGame 포함)을
+      /* M6.5.5 [P0 · 뮤즈 #556 · GPT #557] 오염 상태 + 복원 후보 존재 중에는 자동저장(강제 저장·m34EnterGame 포함)을
          일시정지 — 검증된 정상 버퍼·핀 고정 후보를 덮어쓰지 않는다(진단 키 갱신은 오염 로드 시 별도 유지) */
       if (typeof m654AutosaveGuard === 'function') {
         var g654 = m654AutosaveGuard();
@@ -228,12 +234,14 @@
               if (M61.m654) M61.m654.blockedSaves = (M61.m654.blockedSaves || 0) + 1;
             }
           } catch (e654) {}
+          m34SaveMarkDiag('guard_blocked', null, force, g654.reason);
           return false;
         }
       }
       if (!m34V4) m34V4 = m34V4Load();
       const slot = m34ActiveSlot();
-      if (!slot) { m34SaveFailWarn(); return false; }
+      if (!slot) { m34SaveMarkDiag('no_slot', null, force); m34SaveFailWarn(); return false; }
+      slotIdDiag = slot.id;
       const snap = snapshot();
       snap.saveRev = (snap.saveRev || 0) + 1;
       G.saveRev = snap.saveRev;
@@ -242,17 +250,40 @@
       const cur = slot.buf === 'A' ? 'A' : (slot.buf === 'B' ? 'B' : null);
       const next = cur === 'A' ? 'B' : 'A';
       const rec = JSON.stringify({ schema: 4, slotId: slot.id, revision: (slot.revision || 0) + 1, savedAt: now, state: body, checksum: sum });
-      if (!storageSet(m34SlotKey(slot.id, next), rec)) { m34SaveFailWarn(); return false; }
-      const back = storageGet(m34SlotKey(slot.id, next));
-      if (!back) { m34SaveFailWarn(); return false; }
-      const bj = JSON.parse(back);
-      if (hashStr(bj.state) !== sum) { m34SaveFailWarn(); return false; }
+      /* M6.5.5 [P0 · GPT #560] 슬롯 버퍼 + 인덱스 쓰기를 한 커밋으로 처리 — 인덱스 실패 시 버퍼를 되돌려
+         버퍼 revision 이 인덱스보다 앞서 revision_future 로 탈락하는 일을 막는다 */
+      const nextKey = m34SlotKey(slot.id, next);
+      let prevRaw = null; try { prevRaw = storageGet(nextKey); } catch (ePR) { prevRaw = null; }
+      const oldBuf = slot.buf, oldRev = slot.revision, oldUpd = slot.updatedAt, oldSummary = slot.summary, oldActive = m34V4.activeId;
+      const rollbackM34Save = function (stage, detail) {
+        try { slot.buf = oldBuf; slot.revision = oldRev; slot.updatedAt = oldUpd; slot.summary = oldSummary; m34V4.activeId = oldActive; } catch (eRB0) {}
+        try {
+          if (prevRaw === null || prevRaw === undefined) { if (typeof localStorage !== 'undefined' && typeof localStorage.removeItem === 'function') localStorage.removeItem(nextKey); }
+          else if (typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') localStorage.setItem(nextKey, prevRaw);
+        } catch (eRB1) {}
+        m34SaveMarkDiag(stage, slot.id, force, detail);
+        m34SaveFailWarn();
+        return false;
+      };
+      if (!storageSet(nextKey, rec)) { m34SaveMarkDiag('slot_write', slot.id, force); m34SaveFailWarn(); return false; }
+      const back = storageGet(nextKey);
+      if (!back) { m34SaveMarkDiag('slot_readback', slot.id, force); m34SaveFailWarn(); return false; }
+      let bj = null; try { bj = JSON.parse(back); } catch (eBJ) { bj = null; }
+      if (!bj || typeof bj.state !== 'string' || hashStr(bj.state) !== sum) { m34SaveMarkDiag('slot_readback', slot.id, force); m34SaveFailWarn(); return false; }
       slot.buf = next; slot.revision = (slot.revision || 0) + 1; slot.updatedAt = now;
       slot.summary = { day: G.day, cash: Math.round(G.cash) };
       m34V4.activeId = slot.id;
-      if (!storageSet(V4_INDEX_KEY, JSON.stringify(m34V4))) { m34SaveFailWarn(); return false; }
+      let idxOk = false;
+      try { idxOk = storageSet(V4_INDEX_KEY, JSON.stringify(m34V4)); } catch (eIW) { idxOk = false; }
+      if (!idxOk) return rollbackM34Save('index_write', 'setItem_failed');
+      /* 인덱스 재읽기 확인 — 슬롯 revision·buf 가 실제로 반영됐는지 */
+      let idxBack = null; try { idxBack = JSON.parse(storageGet(V4_INDEX_KEY) || 'null'); } catch (eIR) { idxBack = null; }
+      let idxSlot = null;
+      if (idxBack && Array.isArray(idxBack.slots)) { for (let ii = 0; ii < idxBack.slots.length; ii++) if (idxBack.slots[ii] && idxBack.slots[ii].id === slot.id) { idxSlot = idxBack.slots[ii]; break; } }
+      if (!idxSlot || idxSlot.revision !== slot.revision || idxSlot.buf !== next || idxSlot.updatedAt !== now) return rollbackM34Save('index_readback', 'mismatch');
+      m34SaveMarkDiag('ok', slot.id, force);
       return true;
-    } catch (e) { m34SaveFailWarn(); return false; }
+    } catch (e) { m34SaveMarkDiag('exception', slotIdDiag, force, (e && e.message) || e); m34SaveFailWarn(); return false; }
   }
   function m34Load() {
     try {
@@ -1461,6 +1492,7 @@
       changeRole: m34ChangeRole,
       refreshRoomStatus: m34RefreshRoomStatus,
       save: function () { return saveState(true); },
+      lastSaveFail: function () { try { return JSON.parse(JSON.stringify(m34SaveDiag)); } catch (e) { return null; } },
       index: function () { return m34V4; }
     };
   } catch (e34) {}

@@ -66,3 +66,5 @@
 - 에셋 `hotel-architect-m653-runnable.zip` (asset id `968199783`, state `uploaded`): 재다운로드 **HTTP 200** · **3,797,046 bytes** · sha256 **`b68494eabcc404ebd70629ce5496e06dd4e042de36f37a367591fae313c3d78f`** (64자 · 로컬 ZIP과 일치) · 개인정보 0건(`@gmail`·전화번호·`user_saved_values`·이름 미포함).
 
 > M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m653_slot_isolation_qa.py` ALL PASS (표시명·복원 후보 핀 고정으로 후보 사본 소멸 문제 해소 후에도 활성 슬롯 한정·checksum 검증·immutable 최초 백업 유지 확인).
+
+> M6.5.5 회귀 유지: BUILD=M6.5.5 에서도 `tests/m653_slot_isolation_qa.py` ALL PASS (복원 커밋 read-back 보강 후에도 활성 슬롯 한정·checksum 검증·immutable 최초 백업 유지 확인).

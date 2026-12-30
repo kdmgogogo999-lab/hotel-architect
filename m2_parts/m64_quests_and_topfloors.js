@@ -3,13 +3,13 @@
  *        4F 몽글 댄스홀 · 5F 구름 위 스카이라운지 · 2~5F 기본 중앙 복도 ·
  *        일상 대사 숨김 + 머리 위 감정 아이콘 배지
  *   [동명님 #13679·#13720·#13737·#13824·#13856·#13870 · GPT #517 · 뮤즈 #519 · GPT #534/뮤즈 #535]
- *   · BUILD=M6.5.4
+ *   · BUILD=M6.5.5
  * ========================================================================= */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.5.4';
+  var B = 'M6.5.5';
   var M64 = {
     build: B,
     stats: { questOpens: 0, questDones: 0, rewards: 0, skippedRoles: 0, popups: 0, legacySkip: 0,
@@ -190,10 +190,10 @@
    * ====================================================================== */
   try {
     if (typeof ROLE_INFO !== 'undefined' && ROLE_INFO) {
-      if (!ROLE_INFO.bartender) ROLE_INFO.bartender = { name: '바텐더', emoji: '🍸', hire: 0, wage: 24, desc: '바에서 음료를 만들고 서빙해요 (바 전담 서빙 · 팁 보너스)' };
-      if (!ROLE_INFO.gymkeeper) ROLE_INFO.gymkeeper = { name: '헬스장 관리 직원', emoji: '🧹', hire: 0, wage: 20, desc: '헬스장을 상주하며 기구 정리·청결 유지 · 이용 손님 만족도/팁 보너스' };
-      if (!ROLE_INFO.dj) ROLE_INFO.dj = { name: 'DJ 호스트', emoji: '🎧', hire: 0, wage: 24, desc: '몽글 댄스홀 무대를 이끌며 분위기·만족도/결제 보너스' };
-      if (!ROLE_INFO.loungemgr) ROLE_INFO.loungemgr = { name: '라운지 매니저', emoji: '🥂', hire: 0, wage: 26, desc: '구름 위 스카이라운지 응대 · 만족도/결제 보너스' };
+      if (!ROLE_INFO.bartender) ROLE_INFO.bartender = { name: '바텐더', emoji: '🍸', hire: 120, wage: 24, desc: '바에서 음료를 만들고 서빙해요 (바 전담 서빙 · 팁 보너스)' };
+      if (!ROLE_INFO.gymkeeper) ROLE_INFO.gymkeeper = { name: '헬스장 관리 직원', emoji: '🧹', hire: 100, wage: 20, desc: '헬스장을 상주하며 기구 정리·청결 유지 · 이용 손님 만족도/팁 보너스' };
+      if (!ROLE_INFO.dj) ROLE_INFO.dj = { name: 'DJ 호스트', emoji: '🎧', hire: 150, wage: 24, desc: '몽글 댄스홀 무대를 이끌며 분위기·만족도/결제 보너스' };
+      if (!ROLE_INFO.loungemgr) ROLE_INFO.loungemgr = { name: '라운지 매니저', emoji: '🥂', hire: 180, wage: 26, desc: '구름 위 스카이라운지 응대 · 만족도/결제 보너스' };
     }
     if (typeof STAFF_TRAITS !== 'undefined' && STAFF_TRAITS) {
       if (!STAFF_TRAITS.bartender) STAFF_TRAITS.bartender = ['유쾌함', '손놀림', '기억력'];
@@ -202,6 +202,101 @@
       if (!STAFF_TRAITS.loungemgr) STAFF_TRAITS.loungemgr = ['우아함', '배려심', '눈썰미'];
     }
   } catch (eRI) { M64.stats.errors++; }
+
+  /* ======================================================================
+   * 2-b) M6.5.5 [동명님 #14492 · #14512 · #14523] 전담 직원 4종 일반 고용
+   *   바텐더 · 헬스장 관리 · DJ 호스트 · 라운지 매니저 — 해당 시설이 지어져 있으면
+   *   [직원] 탭 · 직원 빠른 고용 모달에 고용 카드 노출(없는 시설은 숨김).
+   *   계약비: 바텐더 120 · 헬스장 관리 100 · DJ 호스트 150 · 라운지 매니저 180원 (일당 기존 유지)
+   *   시설 퀘스트 첫 1명 무료 합류는 createStaff 직접 지급이라 계약비 0원 그대로.
+   * ====================================================================== */
+  var M655_FAC_ROLE_ZONE = { bartender: 'bar', gymkeeper: 'gym', dj: 'dancehall', loungemgr: 'skylounge' };
+  var M655_FAC_ROLE_ORDER = ['bartender', 'gymkeeper', 'dj', 'loungemgr'];
+  function m655FacilityRoleVisible(role) {
+    try {
+      var zone = M655_FAC_ROLE_ZONE[role];
+      if (!zone) return false;
+      return !!validZoneOfKind(zone);
+    } catch (e) { return false; }
+  }
+  function m655HireRoles() {
+    var out = [];
+    try {
+      if (typeof STAFF_ROLES !== 'undefined' && STAFF_ROLES) for (var i = 0; i < STAFF_ROLES.length; i++) out.push(STAFF_ROLES[i]);
+      for (var k = 0; k < M655_FAC_ROLE_ORDER.length; k++) {
+        var r = M655_FAC_ROLE_ORDER[k];
+        if (m655FacilityRoleVisible(r) && out.indexOf(r) === -1) out.push(r);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function m655FacilityStandCell(z) {
+    try {
+      var M = m61(); var f = (z.floorId | 0);
+      var cells = [];
+      for (var y = z.y1; y <= z.y2; y++) for (var x = z.x1; x <= z.x2; x++) {
+        var ok = false;
+        if (M && M.canWalkAt) { try { ok = !!M.canWalkAt(f, x, y, null); } catch (eW) { ok = false; } }
+        else if (typeof canWalk === 'function' && f === 0) { try { ok = !!canWalk(x, y, null); } catch (eC) { ok = false; } }
+        if (ok) cells.push([x, y]);
+      }
+      if (!cells.length) return null;
+      var cx = (z.x1 + z.x2 + 1) / 2, cy = (z.y1 + z.y2 + 1) / 2, best = null, bd = 1e9;
+      for (var i = 0; i < cells.length; i++) {
+        var d = Math.abs(cells[i][0] + 0.5 - cx) + Math.abs(cells[i][1] + 0.5 - cy);
+        if (d < bd) { bd = d; best = cells[i]; }
+      }
+      return best;
+    } catch (e) { return null; }
+  }
+  /* 직접 고용한 전담 직원은 해당 시설 층·구역 안에 배치 → 순찰·상주 효과가 바로 작동 */
+  try {
+    var __m655PrevHireStaff = hireStaff;
+    hireStaff = function (role) {
+      var s = __m655PrevHireStaff.apply(this, arguments);
+      try {
+        if (s && M655_FAC_ROLE_ZONE[role]) {
+          var z = validZoneOfKind(M655_FAC_ROLE_ZONE[role]);
+          if (z) {
+            var sc = m655FacilityStandCell(z);
+            if (sc) { s.x = sc[0] + 0.5; s.y = sc[1] + 0.5; s.path = []; s.state = 'idle'; }
+            if (typeof z.floorId === 'number') s.floor = z.floorId | 0;
+          }
+        }
+      } catch (eHP) { M64.stats.errors++; }
+      return s;
+    };
+  } catch (eHS655) { M64.stats.errors++; }
+  /* [직원] 탭(strip mode='staff') — 시설이 있는 전담 직원 카드를 끝에 추가(없는 시설은 숨김) */
+  try {
+    if (typeof renderStrip === 'function') {
+      var __m655PrevRenderStrip = renderStrip;
+      renderStrip = function () {
+        var r = __m655PrevRenderStrip.apply(this, arguments);
+        try {
+          if (mode === 'staff') {
+            var strip = document.getElementById('toolStrip');
+            if (strip) {
+              var add = '';
+              for (var i = 0; i < M655_FAC_ROLE_ORDER.length; i++) {
+                var role = M655_FAC_ROLE_ORDER[i];
+                if (!m655FacilityRoleVisible(role)) continue;
+                if (strip.querySelector('[data-tool="hire:' + role + '"]')) continue;
+                var info = ROLE_INFO[role]; if (!info) continue;
+                add += '<button class="tool-card" data-tool="hire:' + role + '">' +
+                  '<span class="tool-emoji">' + info.emoji + '</span>' +
+                  '<span class="tool-name">' + esc64(info.name) + ' (' + staffCount(role) + '명)</span>' +
+                  '<span class="tool-cost">' + hireCost(role).toLocaleString() + '원</span>' +
+                  '<span class="tool-meta">일당 ' + info.wage + '원~</span></button>';
+              }
+              if (add && typeof strip.insertAdjacentHTML === 'function') strip.insertAdjacentHTML('beforeend', add);
+            }
+          }
+        } catch (eRS0) { M64.stats.errors++; }
+        return r;
+      };
+    }
+  } catch (eRS655) { M64.stats.errors++; }
 
   /* ======================================================================
    * 3) 퀘스트 정의 · 상태 · 원자적 보상 원장 (G.m64)
@@ -427,7 +522,7 @@
           break;
         }
       }
-      /* 대기 중인 팝업을 띄운다 — M6.5.4: 모달이 닫혀 있으면 즉시, 다른 모달이 떠 있으면 짧게 재시도 후 표시 */
+      /* 대기 중인 팝업을 띄운다 — M6.5.5: 모달이 닫혀 있으면 즉시, 다른 모달이 떠 있으면 짧게 재시도 후 표시 */
       if (S.pendingPopup) {
         var Dp = questById(S.pendingPopup);
         var stp = Dp ? S.quests[Dp.id] : null;
@@ -501,7 +596,7 @@
       var cash = Math.floor(g.cash || 0);
       var pct = tgt > 0 ? Math.max(0, Math.min(100, Math.round(cash / tgt * 100))) : 100;
       var canGo = (cash >= tgt);
-      /* M6.5.4 [뮤즈 #547 P2] 방4(레스토랑) 팝업 보상 중복 표기 제거 — rewardTxt 에 이미 있는 항목은 반복하지 않음 */
+      /* M6.5.5 [뮤즈 #547 P2] 방4(레스토랑) 팝업 보상 중복 표기 제거 — rewardTxt 에 이미 있는 항목은 반복하지 않음 */
       var frag = D.reward.filter(function (r) { return String(D.rewardTxt || '').indexOf(r.label) === -1; }).map(function (r) { return '· ' + r.label; }).join('<br>');
       var html = '<div class="m64q">' +
         '<span class="m64q-badge">✨ 새 시설 퀘스트</span>' +
@@ -608,7 +703,7 @@
   /* m63 시설 설치 확정/실패 후 훅 */
   function onAfterSuccess64(kind, zone) {
     try { m64QuestTick(true); syncChipAttr64(); } catch (e) { M64.stats.errors++; }
-    /* M6.5.4 — 완공 직후 퀘스트 판정이 한 박자 늦게 갱신되더라도 팝업이 250ms 안에 뜨도록 짧은 재판정 */
+    /* M6.5.5 — 완공 직후 퀘스트 판정이 한 박자 늦게 갱신되더라도 팝업이 250ms 안에 뜨도록 짧은 재판정 */
     try { setTimeout(function () { try { m64QuestTick(true); syncChipAttr64(); } catch (e1) {} }, 30); } catch (e0) {}
     try { setTimeout(function () { try { m64QuestTick(true); syncChipAttr64(); } catch (e2) {} }, 90); } catch (e3) {}
   }
@@ -1010,6 +1105,9 @@
     openQuestPopup: function (id) { var D = questById(id); return D ? m64OpenQuestPopup(D) : false; },
     startBuild: function (id) { var D = questById(id); return D ? m64StartBuild(D) : false; },
     facilityUnlocked: facilityUnlocked64,
+    facilityRoleVisible: m655FacilityRoleVisible,
+    hireRoles: m655HireRoles,
+    facilityStandCell: m655FacilityStandCell,
     ensureTopCorridors: m64EnsureAllCorridors,
     ensureTopCorridor: ensureTopCorridor64,
     lastBonus: function () { return M64._lastBonus ? JSON.parse(JSON.stringify(M64._lastBonus)) : null; },

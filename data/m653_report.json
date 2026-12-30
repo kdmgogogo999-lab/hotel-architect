@@ -1,5 +1,5 @@
 {
- "build": "M6.5.4",
+ "build": "M6.5.5",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -14,8 +14,8 @@
   "readme_clean": true
  },
  "S1": {
-  "slotA": "b65b6393-bdb2-2fa9",
-  "slotB": "3d61d41b-e301-1d12",
+  "slotA": "e30715f8-db32-5dc9",
+  "slotB": "e2adb50d-5beb-2264",
   "audit": {
    "corrupt": true,
    "summary": {
@@ -31,7 +31,7 @@
   },
   "priorGood": null,
   "scan": {
-   "slotId": "b65b6393-bdb2-2fa9",
+   "slotId": "e30715f8-db32-5dc9",
    "checked": 0,
    "rejected": [
     {
@@ -53,10 +53,10 @@
   },
   "slotBUntouched": true,
   "keys": [
-   "ha_m653_first_backup_b65b6393-bdb2-2fa9",
+   "ha_m653_first_backup_e30715f8-db32-5dc9",
    "ha_m651_corrupt_backup_meta",
    "ha_m651_corrupt_backup",
-   "ha_m653_latest_diag_b65b6393-bdb2-2fa9"
+   "ha_m653_latest_diag_e30715f8-db32-5dc9"
   ]
  },
  "S2": {
@@ -77,13 +77,13 @@
   "diagCount": 2
  },
  "S3": {
-  "slotId": "3500c647-89c0-0aaa",
+  "slotId": "2150893f-5d50-840f",
   "priorGood": {
    "source": "v4",
-   "slotId": "3500c647-89c0-0aaa",
+   "slotId": "2150893f-5d50-840f",
    "buf": "B",
    "revision": 42,
-   "savedAt": 1798592969616,
+   "savedAt": 1798598037917,
    "day": 1,
    "cash": 299600,
    "rooms": 5,
@@ -97,22 +97,22 @@
    ]
   },
   "modal": {
-   "title": "↩ 이전 정상 저장본으로 복원 · 확인",
+   "title": "↩ 이전 정상 저장본으로 복원",
    "cancel": "취소",
    "confirm": "복원 실행",
-   "body": "① 대상 호텔 새벽 호텔 A ② 슬롯 ID 3500c647-89c0-0aaa ③ 백업 시각 2026-12-30 10:09 · 1게임일차 · B버퍼 r42 · 후보 고정됨 ④ 되돌아갈 진행 잔액 299,600원 · 객실 5칸 · 해금 층 1F·2F·3F·4F·5F · 가구 26/1/1/1/7 현재 상태는 별도 백업 후 복원됩니다. (복원 전 스냅샷은 ha_m653_pre_restore_3500c647-89c0-0aaa 에 보관 · 실패 시 복원 중단) 취소 복원 실행"
+   "body": "① 대상 호텔 새벽 호텔 A ② 슬롯 ID 2150893f-5d50-840f ③ 백업 시각 2026-12-30 11:33 · 1게임일차 B버퍼 r42 · 후보 고정됨 ④ 되돌아갈 진행 잔액 299,600원 · 객실 5칸 · 해금 층 1F·2F·3F·4F·5F · 가구 26/1/1/1/7 현재 상태는 별도 백업 후 복원됩니다 · 실패 시 복원 중단 자세히 취소 복원 실행"
   },
   "cancelLeavesState": {
    "show": false,
    "corrupt": true,
    "pg": {
     "source": "v4",
-    "slotId": "3500c647-89c0-0aaa",
+    "slotId": "2150893f-5d50-840f",
     "slotName": "새벽 호텔 A",
     "buf": "B",
     "revision": 42,
-    "savedAt": 1798592969616,
-    "checksum": "1b6904a7",
+    "savedAt": 1798598037917,
+    "checksum": "3a96e880",
     "counts": [
      26,
      1,
@@ -133,7 +133,7 @@
      "5F"
     ],
     "pinned": true,
-    "pinKey": "ha_m654_restore_candidate_3500c647-89c0-0aaa"
+    "pinKey": "ha_m654_restore_candidate_2150893f-5d50-840f"
    }
   },
   "restored": {
@@ -146,10 +146,10 @@
    ],
    "corrupt": false,
    "preRestore": {
-    "at": 1798592975233,
-    "slotId": "3500c647-89c0-0aaa",
+    "at": 1798598043469,
+    "slotId": "2150893f-5d50-840f",
     "hasState": true,
-    "checksum": "c649ad47"
+    "checksum": "2726bda6"
    }
   },
   "checkin": {
@@ -165,15 +165,15 @@
   "shot": "m653_restore_confirm_and_ui.png"
  },
  "S4": {
-  "slotA": "4a43242d-7e49-2c4b",
+  "slotA": "c825eb48-56f8-6b62",
   "slotB": {
-   "firstBackupAt": 1798592988085,
+   "firstBackupAt": 1798598055797,
    "diagCount": 1,
    "independent": true
   },
   "firstA": {
-   "firstBackupAt": 1798592983358,
-   "len": 42562
+   "firstBackupAt": 1798598051163,
+   "len": 42564
   },
   "afterSecondLoad": {
    "sameFirst": true,
@@ -181,13 +181,13 @@
   },
   "legacyIsolation": {
    "readSlotId": null,
-   "readAfter": "00c27939-0cc4-0d58",
+   "readAfter": "59f1f02e-9e9e-665c",
    "restored": true
   },
   "export": {
-   "len": 28356,
-   "slotId": "00c27939-0cc4-0d58",
-   "firstBackupAt": 1798592988085,
+   "len": 28359,
+   "slotId": "59f1f02e-9e9e-665c",
+   "firstBackupAt": 1798598055797,
    "hasFirst": true,
    "diagCount": 1,
    "legacy": "ha_m651_corrupt_backup"
@@ -266,7 +266,7 @@
     "grade": 50
    },
    "lastBlocked": {
-    "at": 10.55,
+    "at": 10.6,
     "reason": "audit_corrupt",
     "summary": {
      "floorMismatch": 2,
@@ -278,7 +278,7 @@
      "misplacedRequired": 0,
      "surplusRequired": 0
     },
-    "atMs": 1798593014338
+    "atMs": 1798598081301
    }
   },
   "driftClean": {

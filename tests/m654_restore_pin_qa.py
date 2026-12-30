@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.5.4 QA — 「나홀로 호텔 키우기」 P0 복원 후보 핀 고정(ha_m654_restore_candidate_<slotId>) · 자동저장 보호 · pre_restore fail-closed · P2 export 클립보드 Promise
-  S0  정적 검사 (BUILD=M6.5.4 · 핀/가드/fail-closed/export 토큰 · 문서·노트)
+"""M6.5.5 QA — 「나홀로 호텔 키우기」 P0 복원 후보 핀 고정(ha_m654_restore_candidate_<slotId>) · 자동저장 보호 · pre_restore fail-closed · P2 export 클립보드 Promise
+  S0  정적 검사 (BUILD=M6.5.5 · 핀/가드/fail-closed/export 토큰 · 문서·노트)
   S1  [P0 · 뮤즈 #556 · GPT #557] 핵심 재현: 오염 최신 버퍼 + 정상 이전 버퍼 → 30초 대기(자동저장 반복 트리거) → 실제 reload
       → UI 점검 패널·확인 모달 → [복원 실행] → 복원 성공(에러 토스트 0) · pre_restore 실생성 · counts 정확 복원 · 칩 제거 · 체크인 재개
       → 양쪽(A/B) 버퍼 재저장·재로드 후 정상 영업 유지 · 스크린샷 m654_restore_pin_success.png
@@ -28,7 +28,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.4'
+BUILD = 'M6.5.5'
 COLORS = (72, 48, 30)
 PIN_PREFIX = 'ha_m654_restore_candidate_'
 
@@ -313,7 +313,7 @@ def scenario_s0_static(report):
         'html_tokens': all(s in html for s in ['ha_m654_restore_candidate_', 'm654AutosaveGuard', 'pre_restore_failed', 'clipboardState']),
         'docs_readme': f'BUILD={BUILD}' in readme and 'tests/m654_restore_pin_qa.py' in readme and '나홀로 호텔 키우기' in readme,
         'docs_roadmap': f'BUILD={BUILD}' in roadmap and 'tests/m654_restore_pin_qa.py' in roadmap,
-        'docs_notes': len(notes) > 500 and 'M6.5.4' in notes and 'tests/m654_restore_pin_qa.py' in notes,
+        'docs_notes': len(notes) > 500 and 'M6.5.5' in notes and 'tests/m654_restore_pin_qa.py' in notes,
         'readme_clean': ('@gmail' not in readme) and ('user_saved_values' not in readme),
     }
     bad = [k for k, v in chk.items() if not v]
@@ -489,7 +489,7 @@ def scenario_s1_core_repro(b, URL, report):
     assert_true(len(errs) == 0, ('S1 errs', errs[:4]))
 
     compose([str(p_modal), str(p_panel), str(p_after)],
-            'M6.5.4 복원 후보 핀 고정 + 자동저장 보호 — 30초 대기·reload 후 복원 성공',
+            'M6.5.5 복원 후보 핀 고정 + 자동저장 보호 — 30초 대기·reload 후 복원 성공',
             '오염 최신 버퍼 + 정상 이전본(%s r%d) → 핀 고정 · 30초 자동저장 %d회 차단 · reload 후 [복원 실행] → 가구 %s 복원 · 체크인 %d→%d'
             % (pgd0.get('buf', 'B'), pgd0.get('revision', 0), blocked_after - blocked_before, '/'.join(str(c) for c in res['counts']), cin['before'], cin['after']),
             ['확인 모달 (핀 후보·슬롯ID·진행·[복원 실행])',

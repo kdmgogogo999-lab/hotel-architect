@@ -113,3 +113,5 @@
 > M6.5.3 회귀 유지: BUILD=M6.5.3 에서도 `tests/m64_topfloors_and_quests_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
 
 > M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m64_topfloors_and_quests_qa.py` ALL PASS (점검 패널 높이 클램프 이후에도 1~5F·시설 유도 퀘스트 유지 확인).
+
+> M6.5.5 회귀 유지: BUILD=M6.5.5 에서도 `tests/m64_topfloors_and_quests_qa.py` ALL PASS (복원 커밋 read-back 보강 후에도 4F·5F·시설 퀘스트 보상 유지 확인).

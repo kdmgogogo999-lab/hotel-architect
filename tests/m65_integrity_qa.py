@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.5.4 QA — 「나홀로 호텔 키우기」
-  S0  정적 검사 (BUILD=M6.5.4 · m65 토큰 · 이름 변경 · SFX 10종 · 걷기/모션 토큰 · 문서)
+"""M6.5.5 QA — 「나홀로 호텔 키우기」
+  S0  정적 검사 (BUILD=M6.5.5 · m65 토큰 · 이름 변경 · SFX 10종 · 걷기/모션 토큰 · 문서)
   S1  [P0] 자정 경계 저장→재로드 30회(1F·2F·5F ×10): UID 중복 0 · 층별 가구 수 불변 · 합산 중 스냅샷 활성층 전용
           + 오염 세이브(5F 에 전 층 가구 주입) 자동 복구 · floorId 불변식 · 스크린샷 m65_midnight_save_integrity.png
   S2  [P1] m51 식당 walk/dine reload 전수(1F·2F) 정지 0 · 강제 stall → 재탐색 상한 후 안전 정리(결제 중복 0)
@@ -29,7 +29,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.4'
+BUILD = 'M6.5.5'
 COLORS = (72, 48, 30)
 
 
@@ -248,9 +248,9 @@ def scenario_s0_static(report):
         'walk_tokens': all(s in view for s in ['_wAmp', '_swayPx', '_walkSq', 'M65_MOTION_ROLES', "acc === 'dj'", "acc === 'gym'", "acc === 'lounge'", "acc === 'bartender'"]),
         'ui_simplify_tokens': ('m65-concl-main' in html) and ('레스토랑 짓기 · ' not in html) and ('단골 팁 +' in html) and ('청소가 빨라졌어요!' in html) and ('새 시설을 열면 별점이 쑥 올라가요!' in html) and ('보유 <b>' in html) and ('m62-pm-det' in html),
         'rating_tokens': ('facState65' in m65) and ('gradeTarget65' in m65) and ('G.cash = Math.round((G.cash + bonus)' in html),
-        'docs_readme': 'BUILD=M6.5.4' in readme and 'tests/m65_integrity_qa.py' in readme and '나홀로 호텔 키우기' in readme,
-        'docs_roadmap': 'BUILD=M6.5.4' in roadmap and 'tests/m65_integrity_qa.py' in roadmap,
-        'docs_notes': len(notes) > 500 and 'M6.5.4' in notes,
+        'docs_readme': 'BUILD=M6.5.5' in readme and 'tests/m65_integrity_qa.py' in readme and '나홀로 호텔 키우기' in readme,
+        'docs_roadmap': 'BUILD=M6.5.5' in roadmap and 'tests/m65_integrity_qa.py' in roadmap,
+        'docs_notes': len(notes) > 500 and 'M6.5.5' in notes,
         'readme_clean': ('@gmail' not in readme) and ('user_saved_values' not in readme),
     }
     bad = [k for k, v in chk.items() if not v]

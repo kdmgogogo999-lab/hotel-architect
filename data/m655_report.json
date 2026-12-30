@@ -1,0 +1,327 @@
+{
+ "build": "M6.5.5",
+ "S0": {
+  "build_tag": true,
+  "diag_build": true,
+  "m61_commit_tokens": true,
+  "m34_commit_tokens": true,
+  "ui_tokens": true,
+  "html_tokens": true,
+  "m64_hire_tokens": true,
+  "m40_hire_tokens": true,
+  "docs_readme": true,
+  "docs_roadmap": true,
+  "docs_notes": true,
+  "readme_clean": true
+ },
+ "S1": {
+  "slotId": "933f3ef3-1144-9b2e",
+  "baseCounts": [
+   26,
+   1,
+   1,
+   1,
+   7
+  ],
+  "corruptCounts": [
+   26,
+   1,
+   1,
+   2,
+   7
+  ],
+  "apiFail": {
+   "ok": false,
+   "reason": "commit_save_failed",
+   "detail": "not_saved",
+   "saveStage": "slot_write",
+   "slotId": "933f3ef3-1144-9b2e",
+   "pinPreserved": true,
+   "pinKey": "ha_m654_restore_candidate_933f3ef3-1144-9b2e",
+   "preRestoreKey": "ha_m653_pre_restore_933f3ef3-1144-9b2e"
+  },
+  "modal": {
+   "title": "↩ 이전 정상 저장본으로 복원",
+   "tagText": "B버퍼 r42 · 후보 고정됨",
+   "body": "① 대상 호텔 커밋 실패 호텔 ② 슬롯 ID 933f3ef3-1144-9b2e ③ 백업 시각 2026-12-30 11:52 · 1게임일차 B버퍼 r42 · 후보 고정됨 ④ 되돌아갈 진행 잔액 299,600원 · 객실 5칸 · 해금 층 1F·2F·3F·4F·5F · 가구 26/1/1/1/7 현재 상태는 별도 백업 후 복원됩니다 · 실패 시 복원 중단 자세히 취소 복원 실행"
+  },
+  "toastsFail": [
+   "⚠️ 복원 저장이 완료되지 않았어요 — 후보와 백업은 안전해요. 다시 시도해 주세요",
+   "⚠️ 저장된 가구 점검이 필요해요 — 허용 구역 밖 가구 1개 · 원본은 자동 백업했어요"
+  ],
+  "pinPreserved": true,
+  "buffersUnchanged": true,
+  "retry": {
+   "toasts": [
+    "↩ 이전 정상 저장본으로 복원했어요",
+    "📸 폴라로이드 1/6 — 2층 해금 저장!"
+   ],
+   "counts": [
+    26,
+    1,
+    1,
+    1,
+    7
+   ],
+   "corrupt": false,
+   "pinCleared": true
+  },
+  "resave": {
+   "a": true,
+   "b": true
+  },
+  "checkin": {
+   "before": 0,
+   "after": 32,
+   "guests": 6,
+   "day": 3,
+   "cash": 304135,
+   "reviews": 32,
+   "errs": []
+  },
+  "shot": "m655_commit_failclosed_and_modal.png"
+ },
+ "S2": {
+  "a_m34Save_rollback": {
+   "okSave": false,
+   "stage": "index_write",
+   "buffersRolledBack": true,
+   "verifyBothOk": true,
+   "retrySave": true
+  },
+  "b_index_commit_fail": {
+   "api": {
+    "ok": false,
+    "reason": "commit_index_failed",
+    "detail": "not_saved",
+    "saveStage": "index_write",
+    "slotId": "87ad0c34-0c0e-51d5",
+    "pinPreserved": true,
+    "pinKey": "ha_m654_restore_candidate_87ad0c34-0c0e-51d5",
+    "preRestoreKey": "ha_m653_pre_restore_87ad0c34-0c0e-51d5"
+   },
+   "pinPreserved": true,
+   "buffersRolledBack": true,
+   "noRevisionFuture": true,
+   "retryOk": true,
+   "counts": [
+    26,
+    1,
+    1,
+    1,
+    7
+   ]
+  }
+ },
+ "S3": {
+  "slotId": "b0aeb441-e7a3-782e",
+  "counts": [
+   26,
+   1,
+   1,
+   1,
+   7
+  ],
+  "blocked": [
+   1,
+   17
+  ],
+  "pinCleared": true,
+  "resaveBothOk": true,
+  "checkin": {
+   "before": 0,
+   "after": 32,
+   "day": 3,
+   "cash": 304135,
+   "errs": []
+  }
+ },
+ "S4": {
+  "title": "↩ 이전 정상 저장본으로 복원",
+  "titleRect": {
+   "w": 219,
+   "h": 23
+  },
+  "titleFont": 18,
+  "titleWB": "keep-all",
+  "rowWordBreak": "keep-all",
+  "tagText": "B버퍼 r42 · 후보 고정됨",
+  "tagRect": {
+   "x": 203,
+   "y": 362,
+   "w": 110,
+   "h": 18,
+   "right": 313
+  },
+  "bodyNoInternalKeys": true,
+  "detailsCollapsed": true,
+  "cardInner": "⚠️ 저장된 가구 점검이 필요해요 · 4F의 🛏️ 간이 매트이 구역 밖에 있어요 최초 원본은 안전한 백업에 보관해 두었어요 — 자동으로 가구를 옮기거나 지우지 않았어요. 최초 원본 백업 시각: 2026-12-30 11:53 · 진단 1건 기록 · 슬롯 672501fe… 자세히 복구 안내: 필수 가구가 빈 구역에는 해당 가구를 직접 다시 놓거나 구역을 철거 후 다시 지어 주세요. 소속이 어긋난 가구는 원래 층으로 옮겨 주세요. "
+ },
+ "S5": {
+  "a_hidden_without_facility": {
+   "roles": [
+    "reception",
+    "cleaner",
+    "builder",
+    "repair",
+    "server",
+    "chef"
+   ]
+  },
+  "b_direct_hire": {
+   "facilities": {
+    "bar": {
+     "status": "valid",
+     "floor": 0,
+     "r": [
+      14,
+      10,
+      17,
+      12
+     ]
+    },
+    "gym": {
+     "status": "valid",
+     "floor": 2,
+     "r": [
+      7,
+      10,
+      10,
+      12
+     ]
+    },
+    "dancehall": {
+     "status": "valid",
+     "floor": 3,
+     "r": [
+      5,
+      10,
+      10,
+      12
+     ]
+    },
+    "skylounge": {
+     "status": "valid",
+     "floor": 4,
+     "r": [
+      5,
+      10,
+      10,
+      12
+     ]
+    }
+   },
+   "rolesInfo": [
+    {
+     "r": "bartender",
+     "hire": 120,
+     "wage": 24
+    },
+    {
+     "r": "gymkeeper",
+     "hire": 100,
+     "wage": 20
+    },
+    {
+     "r": "dj",
+     "hire": 150,
+     "wage": 24
+    },
+    {
+     "r": "loungemgr",
+     "hire": 180,
+     "wage": 26
+    }
+   ],
+   "modalRows": {
+    "reception": "461원",
+    "cleaner": "614원",
+    "builder": "160원",
+    "repair": "288원",
+    "server": "170원",
+    "chef": "190원",
+    "bartender": "120원",
+    "gymkeeper": "100원",
+    "dj": "150원",
+    "loungemgr": "180원"
+   },
+   "hireDj": {
+    "before": {
+     "cash": 100151,
+     "recruit": 1092,
+     "dj": 0,
+     "total": 6,
+     "hireCounts": 0
+    },
+    "after": {
+     "cash": 100001,
+     "recruit": 1242,
+     "dj": 1,
+     "total": 7,
+     "hireCounts": 1,
+     "staff": {
+      "id": "s_95",
+      "role": "dj",
+      "floor": 3,
+      "x": 6.8,
+      "y": 10.5,
+      "wage": 27,
+      "skill": 4
+     },
+     "inZone": true,
+     "zone": {
+      "floor": 3,
+      "r": [
+       5,
+       10,
+       10,
+       12
+      ]
+     },
+     "modalScore": "240원"
+    }
+   },
+   "patrol": {
+    "p0": {
+     "moves": 1
+    },
+    "p1": {
+     "moves": 6,
+     "snaps": 0
+    },
+    "moved": true,
+    "floor": 3,
+    "inZone": true,
+    "x": 5.575000000000005,
+    "y": 10.5
+   },
+   "bonus": {
+    "used": 1,
+    "bonusDelta": 1,
+    "lastBonus": {
+     "at": 1798599241032,
+     "type": "dancehall",
+     "role": "dj",
+     "fee": 64,
+     "bonus": 16,
+     "sat": 8,
+     "gid": "g_m655_dj_2045"
+    }
+   },
+   "reload": {
+    "dj": 1,
+    "roles": [
+     "reception",
+     "cleaner",
+     "reception",
+     "cleaner",
+     "cleaner",
+     "repair",
+     "dj"
+    ],
+    "corrupt": false,
+    "errors": []
+   }
+  }
+ }
+}

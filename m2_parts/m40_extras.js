@@ -443,9 +443,11 @@
     m40Stat.staffOpens++;
     const stage = cityStage();
     let html = '<p class="m40-sq-lead">누르면 바로 출근해요 · 지금 <b>' + G.staff.length + '명</b> 근무 중</p><div class="m40-sq-list">';
-    for (let i = 0; i < STAFF_ROLES.length; i++) {
-      const r = STAFF_ROLES[i];
-      const info = ROLE_INFO[r];
+    /* M6.5.5 [동명님 #14492] 전담 직원 4종(바텐더·헬스장 관리·DJ·라운지 매니저)도 시설이 있으면 고용 목록에 노출 */
+    const hireRoles = (window.__HA_M64__ && typeof window.__HA_M64__.hireRoles === 'function') ? window.__HA_M64__.hireRoles() : STAFF_ROLES;
+    for (let i = 0; i < hireRoles.length; i++) {
+      const r = hireRoles[i];
+      const info = ROLE_INFO[r]; if (!info) continue;
       const cnt = staffCount(r);
       const cost = hireCost(r);
       const short = (typeof M33_STAFF_SHORT !== 'undefined' && M33_STAFF_SHORT[r]) || info.name;

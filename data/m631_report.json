@@ -1,6 +1,6 @@
 {
- "build": "M6.5.4",
- "ts": "2026-12-30 10:19:00",
+ "build": "M6.5.5",
+ "ts": "2026-12-30 11:43:12",
  "S1_static": {
   "build_tag": true,
   "diag_build": true,
@@ -24,7 +24,7 @@
  },
  "S2_corridor_first": {
   "fresh": {
-   "build": "M6.5.4",
+   "build": "M6.5.5",
    "cols": 36,
    "rows": 22,
    "entry": {

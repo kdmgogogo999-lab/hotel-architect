@@ -1,6 +1,6 @@
 {
- "build": "M6.5.4",
- "ts": "2026-12-30 10:15:51",
+ "build": "M6.5.5",
+ "ts": "2026-12-30 11:40:01",
  "S0_static": {
   "build_tag": true,
   "diag_build": true,
@@ -445,7 +445,7 @@
       },
       "lastRecovery": null
      },
-     "t": 125.1,
+     "t": 125.05,
      "day": 2,
      "diagErrs": []
     }
@@ -455,16 +455,16 @@
    "save": {
     "found": true,
     "n": 656,
-    "id": "g_98",
+    "id": "g_97",
     "paid": 150,
-    "serviceUid": "i_91",
+    "serviceUid": "i_90",
     "serviceType": "gym",
-    "serviceZoneId": "z_95",
+    "serviceZoneId": "z_94",
     "floor": 0,
     "snapG": {
      "state": "toService",
-     "serviceUid": "i_91",
-     "serviceZoneId": "z_95",
+     "serviceUid": "i_90",
+     "serviceZoneId": "z_94",
      "serviceType": "gym",
      "paid": 150,
      "floor": 0
@@ -475,13 +475,13 @@
    "after": {
     "active": 1,
     "g": {
-     "id": "g_98",
+     "id": "g_97",
      "state": "toService",
      "floor": 0,
      "pathLen": 27,
      "paid": 150,
      "roomUid": "i_7",
-     "serviceUid": "i_91",
+     "serviceUid": "i_90",
      "zoneId": null,
      "stayZoneId": "z_13",
      "timer": 0,
@@ -491,7 +491,7 @@
      "isGuest": true
     },
     "lastLoad633": {
-     "at": 158.25,
+     "at": 158.2,
      "day": 2,
      "rooms": 0,
      "service": 1,
@@ -528,7 +528,7 @@
     "nGuests": 0,
     "reserved": [],
     "lastLoad633": {
-     "at": 158.25,
+     "at": 158.2,
      "day": 2,
      "rooms": 0,
      "service": 1,
@@ -558,7 +558,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 158.25,
+      "at": 158.2,
       "day": 2,
       "rooms": 0,
       "service": 1,
@@ -571,7 +571,7 @@
      },
      "lastRecovery": null
     },
-    "t": 208.6,
+    "t": 208.55,
     "day": 2,
     "diagErrs": []
    }
@@ -752,7 +752,7 @@
      "isGuest": true
     },
     "lastLoad633": {
-     "at": 6.6,
+     "at": 6.5,
      "day": 1,
      "rooms": 1,
      "service": 0,
@@ -783,7 +783,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.6,
+      "at": 6.5,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -822,7 +822,7 @@
     "nGuests": 0,
     "reserved": [],
     "lastLoad633": {
-     "at": 6.6,
+     "at": 6.5,
      "day": 1,
      "rooms": 1,
      "service": 0,
@@ -852,7 +852,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.6,
+      "at": 6.5,
       "day": 1,
       "rooms": 1,
       "service": 0,
@@ -865,7 +865,7 @@
      },
      "lastRecovery": null
     },
-    "t": 41.6,
+    "t": 41.5,
     "day": 1,
     "diagErrs": []
    }
@@ -898,7 +898,7 @@
      "isGuest": true
     },
     "lastLoad633": {
-     "at": 6.5,
+     "at": 6.6,
      "day": 1,
      "rooms": 0,
      "service": 0,
@@ -929,7 +929,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.5,
+      "at": 6.6,
       "day": 1,
       "rooms": 0,
       "service": 0,
@@ -941,7 +941,7 @@
       "guests": 1
      },
      "lastRecovery": {
-      "at": 6.5,
+      "at": 6.6,
       "gid": "g_51",
       "why": "load-legacy-idle",
       "state": "toExit",
@@ -972,7 +972,7 @@
     "nGuests": 0,
     "reserved": [],
     "lastLoad633": {
-     "at": 6.5,
+     "at": 6.6,
      "day": 1,
      "rooms": 0,
      "service": 0,
@@ -1002,7 +1002,7 @@
      "exitRecoveries": 0,
      "forceRemovedIds": [],
      "lastLoad": {
-      "at": 6.5,
+      "at": 6.6,
       "day": 1,
       "rooms": 0,
       "service": 0,
@@ -1014,14 +1014,14 @@
       "guests": 1
      },
      "lastRecovery": {
-      "at": 6.5,
+      "at": 6.6,
       "gid": "g_51",
       "why": "load-legacy-idle",
       "state": "toExit",
       "day": 1
      }
     },
-    "t": 10.6,
+    "t": 10.7,
     "day": 1,
     "diagErrs": []
    }

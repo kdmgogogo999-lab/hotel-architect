@@ -1,6 +1,6 @@
 {
- "build": "M6.5.4",
- "ts": "2026-12-30 10:14:31",
+ "build": "M6.5.5",
+ "ts": "2026-12-30 11:38:38",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -85,7 +85,7 @@
   "restaurant": {
    "cashDelta": 4500,
    "ledger": {
-    "at": 3.2999999999999963,
+    "at": 3.1999999999999966,
     "day": 1,
     "roles": [
      "chef",
@@ -109,8 +109,8 @@
     {
      "id": "s_69",
      "m64": "q_bar",
-     "x": 15.213453742061366,
-     "y": 11.07115124735379
+     "x": 15,
+     "y": 11
     }
    ]
   },
@@ -119,15 +119,15 @@
     "state": "done",
     "openedAt": 0.1,
     "prompted": true,
-    "builtAt": 3.2999999999999963,
+    "builtAt": 3.1999999999999966,
     "used0": 0,
-    "doneAt": 14.40000000000007
+    "doneAt": 14.45000000000007
    },
    "q_bar": {
     "state": "done",
-    "openedAt": 14.40000000000007,
+    "openedAt": 14.45000000000007,
     "prompted": true,
-    "builtAt": 15.500000000000085,
+    "builtAt": 15.550000000000086,
     "used0": 0,
     "doneAt": 17.90000000000012
    },
@@ -155,7 +155,7 @@
   "build": {
    "cashDelta": 6000,
    "staff": [
-    "dj@6.840900974233027,10.159099025766974:f3:q_dancehall"
+    "dj@7.213453742061366,10.07115124735379:f3:q_dancehall"
    ],
    "doors": [
     [
@@ -175,21 +175,15 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798593309336,
+    "at": 1798598357130,
     "type": "dancehall",
     "role": "dj",
     "fee": 64,
     "bonus": 16,
     "sat": 8,
-    "gid": "g_m64_dancehall_2538"
+    "gid": "g_m64_dancehall_2821"
    },
-   "reviews": [
-    {
-     "stars": 5,
-     "text": "미러볼 아래에서 한 곡, 최고의 밤이었어요!",
-     "facility": "dancehall"
-    }
-   ],
+   "reviews": [],
    "after": {
     "state": "using",
     "svcOk": [
@@ -233,21 +227,15 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798593323203,
+    "at": 1798598371046,
     "type": "skylounge",
     "role": "loungemgr",
     "fee": 72,
     "bonus": 14,
     "sat": 8,
-    "gid": "g_m64_skylounge_3917"
+    "gid": "g_m64_skylounge_3095"
    },
-   "reviews": [
-    {
-     "stars": 5,
-     "text": "구름 위에서 본 노을과 야경이 정말 최고였어요!",
-     "facility": "skylounge"
-    }
-   ],
+   "reviews": [],
    "after": {
     "state": "using",
     "svcOk": [
@@ -454,7 +442,7 @@
     "id": "g_m64_icon0",
     "icon": "💖",
     "x": 137,
-    "y": 225
+    "y": 224
    },
    {
     "kind": "guest",
@@ -468,7 +456,7 @@
     "id": "g_m64_icon2",
     "icon": "🌧️",
     "x": 247,
-    "y": 299
+    "y": 300
    },
    {
     "kind": "guest",

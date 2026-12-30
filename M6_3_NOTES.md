@@ -87,3 +87,5 @@
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m63_simple_ux_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
 
 > M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m63_simple_ux_qa.py` ALL PASS (하단 3버튼·청사진 슬롯 UX 유지 확인).
+
+> M6.5.5 회귀 유지: BUILD=M6.5.5 에서도 `tests/m63_simple_ux_qa.py` ALL PASS (복원 커밋 read-back 보강 후에도 하단 3버튼·반짝이는 슬롯·고급 꾸미기 유지 확인).

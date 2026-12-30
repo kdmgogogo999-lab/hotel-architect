@@ -85,3 +85,5 @@
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m631_corridor_first_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
 
 > M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m631_corridor_first_qa.py` ALL PASS (점검 패널 클램프·가드 추가 후에도 복도우선 루트·시설 단일 트랜잭션 유지 확인).
+
+> M6.5.5 회귀 유지: BUILD=M6.5.5 에서도 `tests/m631_corridor_first_qa.py` ALL PASS (복원 커밋 read-back 보강 후에도 복도 먼저·1F 카운터 시작 유지 확인).

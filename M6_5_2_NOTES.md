@@ -66,3 +66,5 @@
 > M6.5.3 회귀 유지: BUILD=M6.5.3 에서도 `tests/m652_unique_uid_audit_qa.py` ALL PASS (슬롯별 immutable 최초 백업·최신 진단 분리·한글 가구명·겹침 0px 이후에도 유일 UID 감사·장기 평점·순찰 유지 확인).
 
 > M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m652_unique_uid_audit_qa.py` ALL PASS (자동저장 보호·핀 고정 이후에도 유일 UID 감사·원본 보존·복구 안내·장기 평점·순찰 유지 확인).
+
+> M6.5.5 회귀 유지: BUILD=M6.5.5 에서도 `tests/m652_unique_uid_audit_qa.py` ALL PASS (복원 커밋 read-back 보강 후에도 유일 UID 감사·원본 보존·복구 안내 유지 확인).

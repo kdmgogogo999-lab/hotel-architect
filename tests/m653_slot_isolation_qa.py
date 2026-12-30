@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.5.4 QA — 「나홀로 호텔 키우기」 P0 복원 후보 출처·무결성 검증 · P1 슬롯별 immutable 최초 백업 · P2 UI 마감
-  S0  정적 검사 (BUILD=M6.5.4 · P0/P1/P2 토큰 · 문서·노트)
+"""M6.5.5 QA — 「나홀로 호텔 키우기」 P0 복원 후보 출처·무결성 검증 · P1 슬롯별 immutable 최초 백업 · P2 UI 마감
+  S0  정적 검사 (BUILD=M6.5.5 · P0/P1/P2 토큰 · 문서·노트)
   S1  [P0] 타 슬롯 차단 — 슬롯 A(활성, 오염) + 슬롯 B(정상 · 다른 호텔명) → 후보 0건(priorGood null) · 타 슬롯 B 덮어쓰기 불가
   S2  [P0] checksum 실패/변조 차단 + record.slotId 불일치 차단 → 후보 즉시 탈락(priorGood null)
   S3  [P0] 동일 슬롯 정상 이전본 복원 — 명시 확인 모달(호텔명·슬롯ID·백업 시각/일차·잔액·객실·해금 층·취소/복원 실행)
@@ -28,7 +28,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.4'
+BUILD = 'M6.5.5'
 COLORS = (72, 48, 30)
 
 
@@ -285,7 +285,7 @@ def scenario_s0_static(report):
         'html_tokens': all(s in html for s in ['ha_m653_first_backup_', 'm653Confirm', 'm653RestoreConfirmBtn', 'm652SyncGeometry', 'm651DriftGuard', 'm653Humanize']),
         'docs_readme': f'BUILD={BUILD}' in readme and 'tests/m653_slot_isolation_qa.py' in readme and '나홀로 호텔 키우기' in readme,
         'docs_roadmap': f'BUILD={BUILD}' in roadmap and 'tests/m653_slot_isolation_qa.py' in roadmap,
-        'docs_notes': len(notes) > 500 and 'M6.5.4' in notes and 'tests/m653_slot_isolation_qa.py' in notes,
+        'docs_notes': len(notes) > 500 and 'M6.5.5' in notes and 'tests/m653_slot_isolation_qa.py' in notes,
         'readme_clean': ('@gmail' not in readme) and ('user_saved_values' not in readme),
     }
     bad = [k for k, v in chk.items() if not v]
@@ -552,6 +552,8 @@ def scenario_s3_restore_confirm(b, URL, report):
     pg.click('#m652RestoreBtn')
     pg.wait_for_timeout(250)
     assert_true(pg.evaluate("() => !!document.getElementById('m653RestoreConfirmBtn')"), ('S3: 재확인 모달',))
+    # M6.5.5 — 복원 커밋(slot+index read-back 검증)이 실제 저장을 필요로 하므로 쓰기 잠금 해제 후 실행
+    pg.evaluate("() => {" + HELP653_JS + " unlockV4Writes653(); }")
     pg.click('#m653RestoreConfirmBtn')
     pg.wait_for_timeout(700)
     res = pg.evaluate(READ_STATE_JS)
@@ -591,7 +593,7 @@ def scenario_s3_restore_confirm(b, URL, report):
     assert_true(cin['after'] > cin['before'], ('S3: 복원 후 체크인 정상 진행', cin))
     assert_true(len(errs) == 0, ('S3 errs', errs[:4]))
 
-    compose([str(p_modal), str(p_panel)], 'M6.5.4 복원 전 명시 확인 모달 · 출처·무결성 검증 후 복원',
+    compose([str(p_modal), str(p_panel)], 'M6.5.5 복원 전 명시 확인 모달 · 출처·무결성 검증 후 복원',
             '활성 slotId A 이전 정상본만 후보 · checksum·slotId·스키마·감사 전수 검증 · 취소/복원 실행 · 복원 전 상태 별도 백업 · 복원 후 체크인 증가 %d→%d' % (cin['before'], cin['after']),
             ['복원 확인 모달 (대상 호텔·슬롯ID·시각/일차·잔액·객실·해금 층·별도 백업 안내)', '점검 패널 — 최초 백업 시각·진단 건수·복원 버튼(안정 컨테이너)'],
             'tests/m653_slot_isolation_qa.py S3 · m653_restore_confirm_and_ui.png',
@@ -744,7 +746,7 @@ def scenario_s4_immutable_backup(b, URL, report):
     pg.wait_for_timeout(350)
     p2 = SHOTS / '_m653_s4_modal.png'
     pg.screenshot(path=str(p2))
-    compose([str(p1), str(p2)], 'M6.5.4 슬롯별 immutable 최초 백업 · 최신 진단 분리 · 한글 가구명',
+    compose([str(p1), str(p2)], 'M6.5.5 슬롯별 immutable 최초 백업 · 최신 진단 분리 · 한글 가구명',
             'A 오염 2회 → 최초 백업 A 불변 · 진단 A 2회 · B 오염 1회 → 최초 백업 B 독립 · 한글 가구명',
             ['점검 패널 카드 (최초 백업 시각·진단 1건·가구 한글명·JSON 내보내기)', '복구 안내 모달 (같은 카드 + 복원 버튼)'],
             'tests/m653_slot_isolation_qa.py S4 · m653_immutable_backup_and_names.png',
@@ -1033,7 +1035,7 @@ def scenario_s5_p2(b, URL, report):
     print('[S5 shot geo]', cw2, ch2, gw2, gh2, 'gcVis', geom2['gcVis'])
     assert_true(ch2 <= 0.01 and (cw2 * ch2) <= 0.01 and (gw2 * gh2) <= 0.01 and (gw2 <= 0.01 or gh2 <= 0.01), ('S5: 스크린샷 시점에도 겹침 0px', cw2, ch2, gw2, gh2, geom2['gcVis']))
     assert_true(geom2['card'] and nm['sk']['name'] in geom2['card'], ('S5: 스크린샷 카드에 한글 가구명', (geom2['card'] or '')[:200]))
-    compose([str(p_shot)], 'M6.5.4 P2 마감 — 한글 가구명 · 칩↔도크 0px · 패널 제목↔퀘스트 알약 0px · 복원 버튼 안정',
+    compose([str(p_shot)], 'M6.5.5 P2 마감 — 한글 가구명 · 칩↔도크 0px · 패널 제목↔퀘스트 알약 0px · 복원 버튼 안정',
             '점검 카드 SK/bed 코드 → 한글 가구명 · 감사 경고 중 평점 자동 상향 0 · 재렌더에도 복원 버튼 유지(이벤트 위임)',
             ['점검 패널 카드 + 상시 칩(하단 도크 위) — 퀘스트 알약은 패널 열림 중 숨김'],
             'tests/m653_slot_isolation_qa.py S5', str(SHOTS / '_m653_s5_card_composed.png'))

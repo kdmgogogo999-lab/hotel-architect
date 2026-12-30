@@ -61,3 +61,5 @@
 - Release **v6.5.4**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.5.4 (release id `503275531` · target `5fed960af19ac5d843b33cf8797705395acb6cad`).
 - 에셋 `hotel-architect-m654-runnable.zip` (asset id `968650418`, state `uploaded`): 재다운로드 **HTTP 200** · **3,808,187 bytes** · sha256 **`b922d639c157d739bd83c52093f291768a0ddf9dd316891ddf212ebb67f6751d`** (64자 · 로컬 ZIP과 일치 · `backup/m654_asset.txt`).
 - 셋톡 방 직접 발송은 하지 않았다(메인인 내가 검수 요청 발송).
+
+> M6.5.5 회귀 유지: BUILD=M6.5.5 에서도 `tests/m654_restore_pin_qa.py` ALL PASS (복원 커밋 read-back·롤백·모달 문구 정리 후에도 핀 고정·30초 자동저장 보호·복원 성공·체크인 재개 유지 확인).
