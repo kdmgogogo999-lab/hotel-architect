@@ -35,6 +35,11 @@
 - `tests/m661_p1_and_visuals_qa.py` S4 는 새 초상화 설계(카드 초상화 = 합류 직종 roleKey 일치)에 맞춰 카드별 `data-portrait == roleKey(candidate.role)` 및 직종-초상화 1:1 검증으로 갱신.
 - `tests/m66_dopamine_ux_qa.py` S0 토큰은 `M6.6.2` 로 유지(레거시 staff 스프라이트·매핑은 호환 보존).
 
+## 배포 기록 (2026-12-30)
+- `mini-app state get` 전: 166키(2,383KB) → `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html` → 페이지 + 20파일(`m662_anthro_atlas.webp` 포함) 업로드 · `mini-app pull` md5 `1fbea364526540f3902c463bb67eb2c9` = 로컬 `index.html`(3,028,412B) 일치 · `mini-app state get` 후: **166/166키 보존(누락 0 · 추가 0 · 크기 동일)**
+- GitHub `kdmgogogo999-lab/hotel-architect` main `f0e4527` 푸시 · tag `v6.6.2` · Release `v6.6.2` id 503814482 · asset `hotel-architect-m662-runnable.zip`(3,972,883B · 21파일 · sha256 `07ae8d26bc577a6c6f36c2081be88af8dd7156eb3e7dc86361cc50f48bf8f099`) · 재다운로드 HTTP 200 · sha256 일치
+- QA 결과: `tests/m662_anthro_and_p2_qa.py` ALL PASS (`data/m662_report.json`) · `tests/m661_p1_and_visuals_qa.py` ALL PASS (`data/m661_report.json`) · `tests/m66_dopamine_ux_qa.py` ALL PASS (`data/m66_report.json`) · `tests/m656_title_ux_qa.py` ALL PASS (`data/m656_report.json`) · `tests/verify_m1.py` 18/18 · `tests/m42_overlap_audit.py` 173상태 issues 0
+
 ---
 
 # M6.6.1 — 「나홀로 호텔 키우기」 P1 터치·층전환 수정 + 인재 시장 초상화 + 5F 스카이라운지 (GPT #573 · 뮤즈 #572 · 동명님 #15147/#15197)
