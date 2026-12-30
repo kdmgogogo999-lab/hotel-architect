@@ -160,3 +160,14 @@
 - GitHub Release `v6.6.0` (id 503555283): `hotel-architect-m660-runnable.zip` 3,833,979 bytes · 20파일 · sha256 `90a6dd612ef7bb31a2fc143d6e0c0d5b04a5e246b06cd0733a01e3bee544e9bc` · 재다운로드 HTTP 200 일치
 - 검증: m66 (S0~S6+S4b) ALL PASS · m656 ALL PASS · m655 ALL PASS · m64 ALL PASS · verify_m1 18/18 · m42 173상태 0건 · ui_smoke PASS
 - 스크린샷: `screenshots/m66_coaching_and_staff_tabs.png` · `screenshots/m66_facilities_layout.png` · `screenshots/m66_missions_and_roadmap_teaser.png`
+
+---
+
+## 배포·릴리스 기록 — M6.6.1 (2026-12-30)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` 업데이트: 페이지 + 19파일(20파일) · 저장값 166키 그대로(누락 0 · 삭제 0 · 키 집합 동일)
+- `mini-app pull` md5 `c2acbd5eaf70042755b2f5892e8b7407` = 로컬 `mini-apps/hotel-tycoon/index.html` md5 일치
+- GitHub main `9d0c73c9f6bd3bd009a4ad8adb2e3aec8beca194` 푸시 완료 · tag `v6.6.1`
+- GitHub Release `v6.6.1` (id 503656095): `hotel-architect-m661-runnable.zip` 3,886,175 bytes · 20파일 · sha256 `1fe4972b6f224ab12cd2949f85150c10a99fe90efc39f67f48d0a0303ac1f2f3` · 재다운로드 HTTP 200 일치
+- 검증: `tests/m661_p1_and_visuals_qa.py` S0~S5 ALL PASS · m66 (S0~S6+S4b) ALL PASS · m656 ALL PASS · m655 ALL PASS · verify_m1 18/18 · m42 173상태 0건
+- 참고: m655 S5b 계약비 차감 검증이 영업 수입에 흔들리지 않게 입실 정지·손님 0 가드 추가(테스트만 수정) · m42 mini(384×369) 대응 — `m66PlaceCoach` 는 뷰포트 높이 <520 에서 기존 고정 위치 유지, `m66ToastClamp` 에 하단 바 상한 추가
+- 스크린샷: `screenshots/m661_talent_market_portraits.png` · `screenshots/m661_5f_skylounge_night.png` · `screenshots/m661_ui_overlap_free.png`
