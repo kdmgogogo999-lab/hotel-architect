@@ -64,3 +64,5 @@
 - Release **v6.5.5**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.5.5 (release id `503348409` · target `9658d2826dca0f8e0b4e45919e6811ce61000b3a`).
 - 에셋 `hotel-architect-m655-runnable.zip` (asset id `969015685`, state `uploaded`): 재다운로드 **HTTP 200** · **3,812,675 bytes** · sha256 **`4991d86fa7803451b4fa15fd41be73326350ddcf6ade88f13e16201e6e673899`** (64자 · 로컬 ZIP과 일치 · `backup/m655_asset.txt`).
 - 셋톡 방 직접 발송은 하지 않았다(메인인 내가 검수 요청 발송).
+
+> M6.5.6 회귀 유지: BUILD=M6.5.6 에서도 `tests/m655_commit_failclosed_qa.py` S0~S5 ALL PASS (타이틀 슬롯 버튼·새 호텔 시작 버튼 변경 후에도 복원 커밋 read-back·롤백·모달 P2·전담 직원 4종 고용 유지 확인).

@@ -627,7 +627,7 @@
 
     try {
       window.__HA_M49__ = {
-        build: 'M6.5.5',
+        build: 'M6.5.6',
         lines: function () { return M49_LINES.slice(); },
         moods: function () { return M49_LINE_MOODS.slice(); },
         story: function () { return JSON.parse(JSON.stringify(M49_STORY)); },
@@ -661,6 +661,6 @@
         resetGuideObserver: function () { m49LastObsKey = null; return true; },
         pending: function () { return !!m49PendingNew; }
       };
-      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.5.5'; } catch (eV) {}
+      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.5.6'; } catch (eV) {}
     } catch (eAPI) {}
   })();

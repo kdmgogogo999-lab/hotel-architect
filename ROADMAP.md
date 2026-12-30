@@ -4,11 +4,13 @@
 
 ---
 
-## 0. 현재 상태 (2026-12-30 · `BUILD=M6.5.5`)
+## 0. 현재 상태 (2026-12-30 · `BUILD=M6.5.6`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.5.5 「나홀로 호텔 키우기」 (P0 복원 커밋 read-back·핀 유지 + P2 모달 마감)** — `m61_floors.js` `m655VerifyCommittedSlot`(슬롯 버퍼·`ha_v4_index` 쌍 전수 read-back 검증) · `restorePriorGood`(2단계 커밋: `saveState(true)===true` + read-back 통과 시에만 핀 해제·성공 반환, 실패 시 `commit_save_failed`/`commit_index_failed`/`commit_readback_failed` 반환·롤백·핀/pre_restore 보존·복원 대기 상태 유지) · `m34_extras.js` `m34Save`(슬롯+인덱스 커밋, 인덱스 실패 시 버퍼 롤백으로 `revision_future` 차단) · `m651_fixes.js` 저장 미완료 안내·재시도 모달 유지·P2 제목/태그 정렬·`자세히` 내부 키 숨김 · `m64_quests_and_topfloors.js`/`m40_extras.js` 전담 직원 4종(바텐더·헬스장 관리·DJ 호스트·라운지 매니저) 일반 고용(시설 존재 시 고용 목록 노출, 계약비 120/100/150/180원, 퀘스트 무료 합류 0원 유지).
+- 현재 빌드: **M6.5.6 「나홀로 호텔 키우기」 (타이틀 슬롯 시작/이어하기 직접 버튼 + `+ 새 호텔 시작하기` + 경미 UI P2)** — `m34_extras.js` `m34SlotIsFresh`/`m34LiveProgressed`/`m34SnapshotProgressed`(초기 = 1일차·3,000원·카운터 1개·직원 2명·기록 0·상층 없음, `summary.played` 없는 구 세이브는 스냅샷 검사) · `m34RenderIntro`(슬롯 카드 우측 `data-go` 시작하기/이어하기 버튼·`사용 중` 라벨 유지) · `m34QuickEnterSlot`(즉시 선택+진입) · `m34StartNewFromTitle`(하단 `+ 새 호텔 시작하기` — 이름칸이 현재 호텔명이면 기본 이름으로 생성·진입) · `m40_extras.js`(슬롯 버튼 클릭 시 오프라인 원장 확인·팝업 즉시 표시) · `m64_quests_and_topfloors.js` `m64ModalBusy`(인트로 열림 중 퀘스트 팝업 대기 → 타이틀/오프라인 모달 겹침 0) · `build_m3.py`(점선 `+ 새 호텔 만들기` 제거, 부제 `나홀로 호텔에 오신 걸 환영해요`, `m34-pill-wide`) · `m3_style_extra.css`(`.m34-slot-go`/`.fresh`·`.m34-pill-wide`·`.m40-sq-main` keep-all·간격).
+  - [M6.5.6 · 동명님 #14584 + 뮤즈 #562 · GPT #563 P2] 검증 `tests/m656_title_ux_qa.py` (S0~S6) · 회귀 `tests/m655_commit_failclosed_qa.py`·`tests/m654_restore_pin_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`·`tests/ui_smoke.py` PASS · 산출물 `M6_5_6_NOTES.md` · 스크린샷 `m656_title_screen.png`.
+- 이전 빌드: **M6.5.5 「나홀로 호텔 키우기」 (P0 복원 커밋 read-back·핀 유지 + P2 모달 마감)**
   - [M6.5.5 · GPT #560 P0 + 뮤즈 #559 P2 + 동명님 #14492] 검증 `tests/m655_commit_failclosed_qa.py` (S0~S5) · 회귀 `tests/m654_restore_pin_qa.py`·`tests/m653_slot_isolation_qa.py`·`tests/m652_unique_uid_audit_qa.py`·`tests/m651_floor_migration_qa.py`·`tests/m65_integrity_qa.py`·`tests/m64_topfloors_and_quests_qa.py`·`tests/m633_idle_guest_qa.py`·`tests/m632_inactive_floor_save_qa.py`·`tests/m631_corridor_first_qa.py`·`tests/m63_simple_ux_qa.py`·`tests/m62_simplify_dopamine_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py` PASS · 산출물 `M6_5_5_NOTES.md` · 스크린샷 `m655_commit_failclosed_and_modal.png`.
 - 이전 빌드: **M6.5.4 「나홀로 호텔 키우기」 (P0 복원 후보 핀 고정 + 자동저장 보호 + pre_restore fail-closed · P2 export Promise)** — `m61_floors.js` `m654PinCandidate`(`ha_m654_restore_candidate_<slotId>` 전체 레코드 핀 + 재읽기 검증, 기존 유효 핀 보존) · `m61ScanPriorGoodSnapshots`(핀→버퍼 순 검증) · `m654AutosaveGuard`(오염+후보 중 정상 버퍼 덮어쓰기 차단) · `restorePriorGood`(핀 전수 재검증 · `ha_m653_pre_restore_<slotId>` 쓰기·재읽기 실패 시 복원 중단) · `rescanPriorGood`(모달 직전 재스캔) · `m34_extras.js` `m34Save` 가드 · `m651_fixes.js` 실패 사유별 안내·export 클립보드 Promise 처리.
   - [M6.5.4 · 뮤즈 #556 · GPT #557 P0] 검증 `tests/m654_restore_pin_qa.py` (S0~S5) · 회귀 `tests/m653_slot_isolation_qa.py`·`tests/m652_unique_uid_audit_qa.py`·`tests/m651_floor_migration_qa.py`·`tests/m65_integrity_qa.py`·`tests/m64_topfloors_and_quests_qa.py`·`tests/m633_idle_guest_qa.py`·`tests/m632_inactive_floor_save_qa.py`·`tests/m631_corridor_first_qa.py`·`tests/m63_simple_ux_qa.py`·`tests/m62_simplify_dopamine_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py` PASS · 산출물 `M6_5_4_NOTES.md` · 스크린샷 `m654_restore_pin_success.png`.
@@ -159,3 +161,39 @@
 - [도파민/완성도] 사운드·타격감 손맛 강화 + 평점 성장 체감 개선.
 
 - [#14033] 게임 이름 변경: `귀여운 호텔 키우기` → **`나홀로 호텔 키우기`** (`<title>`, 타이틀 h1, README, ROADMAP, NOTES, GitHub Release 설명 전부 반영 · 저장 키 `ha_*` 불변).
+
+## M6.6 예정 — 평판 원인 코칭 & 도파민 칭찬 루프 (동명님 #14642 확정)
+- **원인 진단 + 원터치 해결 유도**: 평판이 하락할 때 원인별로 안내하고 바로 해결 액션으로 연결
+  - 청소 지연 → `"청소가 늦어 평판이 내려가고 있어요"` + `[청소 직원 고용]`
+  - 서빙/요리 지연 → `"서빙이 밀려 평판이 내려가고 있어요"` + `[서빙 직원 고용]`
+  - 프런트 대기 → `"프런트가 밀리고 있어요"` + `[리셉션 고용]`
+  - 가구/시설 고장 → `"고장난 가구 때문에 손님이 아쉬워해요"` + `[수리 / 수리공 고용]`
+- **개선 즉시 칭찬 피드백(도파민!)**: 고용·수리 후 병목이 해소되고 평판이 회복되면 즉각 칭찬 토스트 + SFX + 반짝 연출 (예: `"👍 좋아요! 청소 직원이 합류해서 평판이 올라갔어요 (+0.2★)"`).
+- **중간 성취 칭찬**: 연속 고평점 리뷰·무사고 하루 운영 등 짧은 칭찬 배지(과도한 알림 방지 쿨다운 포함).
+- **스토어 베타 대비 경미 P2 정리**: 오프라인 모달 겹침 · 작은 화면 직원 모달 문구 잘림 · 후보 없는 오염 자동저장 정책.
+- **[#14663] 인재 시장(구인시장) 접근성 개선**: `[직원]` 창 상단 탭(`[빠른 고용] | [🤝 인재 시장]`)으로 승격(3단계 전에도 🔒 위치 미리 표시) + 3단계 달성 토스트에 `[바로 가기]` 버튼 추가.
+- **[#14678] 전담 직원 4종 잠김 미리보기 카드**: 시설이 없어도 숨기지 말고 `🔒` 카드로 `"바 완공 시 열림"` · `"헬스장 완공 시 열림"` · `"댄스홀 완공 시 열림"` · `"스카이라운지 완공 시 열림"` 표시.
+- **[#14695] 전 시설 인테리어 방향·동선 재배치 (벽향 일렬 배치 제거)**: 식당(중앙 통로+마주 보는 테이블+오픈 카운터), 헬스장(창가/중앙 시선 기구+가운데 매트), 바/댄스홀/스카이라운지(중심 카운터/DJ 부스/전망 시선). 5개 시설 스크린샷 전수 검수 필수.
+
+## M6.7 확정 — 2호점 오픈(프레스티지) & 장기 도시 확장 비전 (동명님 #14712·#14722 확정)
+- **목적**: 5층 완공 후 돈만 쌓이고 할 게 사라지는 현상 방지 + D1·D7 리텐션 확보.
+- **출시 플랫폼 확정 (`#14778`)**: Google Play / App Store가 아닌 **피클 미니앱 스토어 전용 출시!**
+  - 외부 스토어 패키징(Capacitor)·iOS 심사 4.2·외부 광고 SDK는 범위에서 제외.
+  - **최우선 과제**: **"계속 켜서 해야 되는 이유(리텐션)"** 집중 강화!
+    1. **오늘의 출석 & 일일 미니 퀘스트 3종** (짧게 켜서 깨는 성취감 + 연속 출석 보너스)
+    2. **희귀 VIP 단골 & 사진첩 도감 수집** (채우는 재미 + 계절/층별 특별 방문)
+    3. **평판 원인 코칭 → 칭찬 → `★ 4.0` 해금 사다리** (`M6.6` 직결)
+    4. **방치 수익 복귀 리포트** (오랜만에 켜면 콩이가 벌어둔 수익 + 특별 리뷰 한눈에!)
+- **스토어 출시 스코프 원칙 (`#14762`)**:
+  - 첫 스토어 출시에서는 **1단계(`나홀로 호텔 키우기`)만 플레이 가능**하게 공개.
+  - **2단계(2호점) · 3단계(게임회사) · 4단계(관광지) · 최종(도시)**는 **`🔒 추후 업데이트 예정`** 티저 카드로만 표시(미구현 기능 진입 차단 + 기대감 형성 + 스토어 심사 리스크 제거).
+- **확정 방향**: **1번 — 2호점 오픈(프레스티지)** 채택 — **단순 생성이 아니라 조건 달성 시 '해금' 구조!**
+  - **2단계(2호점) 해금 조건**: 1단계(`나홀로 호텔 키우기`) **평판 `★ 4.0` 이상** (필수) + 자금 조건 달성 시 해금!
+  - **3단계(`나홀로 귀여운 게임회사 키우기`) 해금 조건**: 2단계 **평판 `★ 4.0` 이상** 달성 시 해금!
+  - **4단계(`나홀로 귀여운 관광지 키우기`) 해금 조건**: 3단계 **평판 `★ 4.0` 이상** 달성 시 해금!
+  - 해금 전에는 잠김(🔒) 상태로 조건 진행도를 미리 표시해 `M6.6` 평판 코칭·개선 루프와 목표를 직결.
+  - **통합 지갑(공유 자금) 원칙**: 모든 단계/지점(`1단계 호텔 ~ 4단계 관광지 ~ 최종 도시`)이 **하나의 통합 자금**을 함께 사용! (호텔 수익으로 게임회사·관광지 투자 가능, 이중 차감·유실 방지용 원자적 원장 설계 필수)
+  - 해금 시 새 테마 지점/신규 사업 오픈 + 영구 수익 배율 보너스 + 기존 지점과 이적/자산 연동.
+- **장기 확장 비전 (`DM소프트` 유니버스)**:
+  `1단계: 나홀로 호텔 키우기` → `2단계: 2호점(리조트·료칸 등)` → `3단계: 나홀로 귀여운 게임회사 키우기` → `4단계: 나홀로 귀여운 관광지 키우기` → 최종 **`나홀로 귀여운 도시 키우기`**로 스케일 확장!
+- *(보조 아이디어: VIP 럭셔리 업그레이드 & 직원 특훈, 특별 행사 페스티벌 개최는 추후 추가 검토)*

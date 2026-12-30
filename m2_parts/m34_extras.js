@@ -202,8 +202,94 @@
     return t;
   }
 
+  /* M6.5.6 — 타이틀 슬롯 '시작하기 / 이어하기' 판정 (기존 세이브 호환)
+   *  초기(카운터만 시작) 상태: 1일차 · 3,000원 · 카운터 1개 · 직원 2명 · 기록 0 · 상층 없음
+   *  진행 흔적이 있으면 '이어하기'. summary.played 플래그가 없는 구 세이브는 슬롯 버퍼를 직접 검사한다. */
+  const m34FreshCache = {};
+  function m34LiveProgressed() {
+    try {
+      if (typeof G === 'undefined' || !G) return false;
+      if ((G.day || 1) > 1) return true;
+      const startCash = (typeof START_CASH === 'number' && START_CASH > 0) ? START_CASH : 3000;
+      if (Math.round(G.cash || 0) !== startCash) return true;
+      const st = G.stats || {};
+      const keys = ['checkins', 'totalRevenue', 'returnGuests', 'restaurantServed', 'barServed', 'spaUsed', 'gymUsed', 'reviewsTotal'];
+      for (let i = 0; i < keys.length; i++) if ((st[keys[i]] || 0) > 0) return true;
+      if (st.uniqueKinds && Object.keys(st.uniqueKinds).length) return true;
+      if ((G.history && G.history.length) || G.lastReport) return true;
+      if (G.tutDone) return true;
+      if ((G.staff || []).length > 2) return true;
+      const inst = G.instances || [];
+      if (inst.length > 1) return true;
+      for (let i = 0; i < inst.length; i++) {
+        const it = inst[i] || {}; const tx = String(it.paidTxId || '');
+        if ((it.source && it.source !== 'starter') || (tx && tx.indexOf('tx_starter_') !== 0 && tx.indexOf('tx_gift_') !== 0)) return true;
+      }
+      if ((G.zones || []).length > 1) return true;
+      try { if (G.m62 && (G.m62.firstRoomDone || (G.m62.firstRoomZoneId && !G.m62.counterStart))) return true; } catch (e62) {}
+      try {
+        if (window.__HA_M61__ && typeof window.__HA_M61__.ready === 'function' && window.__HA_M61__.ready() && window.__HA_M61__.__M && window.__HA_M61__.__M.floors) {
+          const fl = window.__HA_M61__.__M.floors;
+          for (let f = 1; f < fl.length; f++) { if (fl[f] && (fl[f].unlocked || (fl[f].instances && fl[f].instances.length))) return true; }
+        }
+      } catch (e61) {}
+      return false;
+    } catch (e) { return false; }
+  }
+  function m34SnapshotProgressed(snap) {
+    try {
+      if (!snap) return false;
+      if ((snap.day || 1) > 1) return true;
+      if (Math.round(snap.cash || 0) !== 3000) return true;
+      const st = snap.stats || {};
+      const keys = ['checkins', 'totalRevenue', 'returnGuests', 'restaurantServed', 'barServed', 'spaUsed', 'gymUsed', 'reviewsTotal'];
+      for (let i = 0; i < keys.length; i++) if ((st[keys[i]] || 0) > 0) return true;
+      if (st.uniqueKinds && Object.keys(st.uniqueKinds).length) return true;
+      if ((snap.history && snap.history.length) || snap.lastReport) return true;
+      if (snap.tutDone) return true;
+      if ((snap.staff || []).length > 2) return true;
+      const inst = snap.instances || [];
+      if (inst.length > 1) return true;
+      for (let i = 0; i < inst.length; i++) {
+        const it = inst[i] || {}; const tx = String(it.paidTxId || '');
+        if ((it.source && it.source !== 'starter') || (tx && tx.indexOf('tx_starter_') !== 0 && tx.indexOf('tx_gift_') !== 0)) return true;
+      }
+      if ((snap.zones || []).length > 1) return true;
+      if (snap.m62 && (snap.m62.firstRoomDone || (snap.m62.firstRoomZoneId && !snap.m62.counterStart))) return true;
+      const m61 = snap.m61;
+      if (m61 && m61.floors) {
+        for (let f = 1; f < m61.floors.length; f++) {
+          const fl = m61.floors[f]; if (!fl) continue;
+          if (fl.unlocked || (fl.instances && fl.instances.length) || (fl.zones && fl.zones.length)) return true;
+        }
+      }
+      return false;
+    } catch (e) { return false; }
+  }
+  function m34SlotIsFresh(slot) {
+    try {
+      if (!slot || !slot.buf) return true;
+      const sm = slot.summary || null;
+      if (sm && typeof sm.played === 'boolean') return !sm.played;
+      const ck = slot.id + ':' + (slot.revision || 0) + ':' + (slot.buf || '');
+      if (m34FreshCache[ck] !== undefined) return m34FreshCache[ck];
+      let fresh = true;
+      if (sm) {
+        if ((sm.day || 1) > 1) fresh = false;
+        else if (typeof sm.cash === 'number' && Math.round(sm.cash) !== 3000) fresh = false;
+      }
+      if (fresh) {
+        let r = m34ReadSlotBuf(slot.id, slot.buf);
+        if (!r) r = m34ReadSlotBuf(slot.id, slot.buf === 'A' ? 'B' : 'A');
+        if (r && r.snap) fresh = !m34SnapshotProgressed(r.snap);
+      }
+      m34FreshCache[ck] = fresh;
+      return fresh;
+    } catch (e) { return true; }
+  }
+
   let m34SaveWarnAt = 0;
-  /* M6.5.5 [P0 · GPT #560] 저장 단계 진단 — restorePriorGood() 커밋 판정(commit_save_failed / commit_index_failed)에 사용 */
+  /* M6.5.6 [P0 · GPT #560] 저장 단계 진단 — restorePriorGood() 커밋 판정(commit_save_failed / commit_index_failed)에 사용 */
   let m34SaveDiag = { at: 0, ok: null, stage: null, slotId: null, forced: false, detail: null };
   function m34SaveMarkDiag(stage, slotId, forced, detail) {
     try { m34SaveDiag = { at: Date.now(), ok: stage === 'ok', stage: stage || null, slotId: slotId || null, forced: !!forced, detail: detail ? String(detail) : null }; } catch (e) {}
@@ -222,7 +308,7 @@
     m34LastSaveAt = now; saveDirty = false;
     let slotIdDiag = null;
     try {
-      /* M6.5.5 [P0 · 뮤즈 #556 · GPT #557] 오염 상태 + 복원 후보 존재 중에는 자동저장(강제 저장·m34EnterGame 포함)을
+      /* M6.5.6 [P0 · 뮤즈 #556 · GPT #557] 오염 상태 + 복원 후보 존재 중에는 자동저장(강제 저장·m34EnterGame 포함)을
          일시정지 — 검증된 정상 버퍼·핀 고정 후보를 덮어쓰지 않는다(진단 키 갱신은 오염 로드 시 별도 유지) */
       if (typeof m654AutosaveGuard === 'function') {
         var g654 = m654AutosaveGuard();
@@ -250,7 +336,7 @@
       const cur = slot.buf === 'A' ? 'A' : (slot.buf === 'B' ? 'B' : null);
       const next = cur === 'A' ? 'B' : 'A';
       const rec = JSON.stringify({ schema: 4, slotId: slot.id, revision: (slot.revision || 0) + 1, savedAt: now, state: body, checksum: sum });
-      /* M6.5.5 [P0 · GPT #560] 슬롯 버퍼 + 인덱스 쓰기를 한 커밋으로 처리 — 인덱스 실패 시 버퍼를 되돌려
+      /* M6.5.6 [P0 · GPT #560] 슬롯 버퍼 + 인덱스 쓰기를 한 커밋으로 처리 — 인덱스 실패 시 버퍼를 되돌려
          버퍼 revision 이 인덱스보다 앞서 revision_future 로 탈락하는 일을 막는다 */
       const nextKey = m34SlotKey(slot.id, next);
       let prevRaw = null; try { prevRaw = storageGet(nextKey); } catch (ePR) { prevRaw = null; }
@@ -271,7 +357,7 @@
       let bj = null; try { bj = JSON.parse(back); } catch (eBJ) { bj = null; }
       if (!bj || typeof bj.state !== 'string' || hashStr(bj.state) !== sum) { m34SaveMarkDiag('slot_readback', slot.id, force); m34SaveFailWarn(); return false; }
       slot.buf = next; slot.revision = (slot.revision || 0) + 1; slot.updatedAt = now;
-      slot.summary = { day: G.day, cash: Math.round(G.cash) };
+      slot.summary = { day: G.day, cash: Math.round(G.cash), played: m34LiveProgressed() };
       m34V4.activeId = slot.id;
       let idxOk = false;
       try { idxOk = storageSet(V4_INDEX_KEY, JSON.stringify(m34V4)); } catch (eIW) { idxOk = false; }
@@ -404,10 +490,13 @@
         const s = alive[i];
         const isA = active && s.id === active.id;
         const meta = s.summary ? (s.summary.day + '일차 · ' + (s.summary.cash || 0).toLocaleString() + '원') : '새 호텔';
+        const fresh = m34SlotIsFresh(s);
+        const goLabel = fresh ? '시작하기' : '이어하기';
         html += '<div class="m34-slot' + (isA ? ' active' : '') + '" data-slot="' + esc(s.id) + '">' +
           '<span class="m34-slot-ico">' + (isA ? '🏨' : '🏩') + '</span>' +
           '<span class="m34-slot-main"><b>' + esc(s.name) + '</b><small>' + esc(meta) + '</small></span>' +
           (isA ? '<span class="m34-slot-now">사용 중</span>' : '') +
+          '<button class="m34-slot-go' + (fresh ? ' fresh' : '') + '" type="button" data-go="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' ' + goLabel + '">' + goLabel + '</button>' +
           '<button class="m34-slot-del" type="button" data-del="' + esc(s.id) + '" aria-label="호텔 삭제">🗑</button></div>';
       }
       list.innerHTML = html;
@@ -415,7 +504,7 @@
     const input = document.getElementById('m34HotelName');
     if (input && active) input.value = active.name;
     const startBtn = document.getElementById('m34StartBtn');
-    if (startBtn) startBtn.textContent = (active && active.buf) ? '이어하기' : '시작하기';
+    if (startBtn) startBtn.textContent = '+ 새 호텔 시작하기';
     try { if (typeof m35RenderTrash === 'function') m35RenderTrash(); } catch (eTr) {}
   }
   function m34ResetViewAfterSlotChange() {
@@ -448,7 +537,44 @@
     try { AudioFX.play('ding'); } catch (e2) {}
     try { if (view3d && view3d.centerCamera) view3d.centerCamera(); else centerCamera(); } catch (e3) {}
     try { renderStrip(); updateHud(); } catch (e4) {}
-    showToast('🏨 몽글몽글 호텔에 오신 걸 환영해요!');
+    showToast('🏨 나홀로 호텔에 오신 걸 환영해요!');
+  }
+  /* M6.5.6 — 저장된 호텔 카드 우측 버튼(시작하기/이어하기): 그 슬롯을 즉시 선택+진입 */
+  function m34QuickEnterSlot(id) {
+    try {
+      if (!id) return false;
+      if (!m34V4) m34V4 = m34V4Load();
+      const target = m34SlotById(id);
+      if (!target) return false;
+      if (m34SlotIsFresh(target)) {
+        try { g32GuideOff = false; } catch (eG0) {}
+        try { localStorage.removeItem(G32_GUIDE_KEY); } catch (eG1) {}
+      }
+      if (m34V4.activeId !== id) m34SwitchSlot(id);
+      m34EnterGame();
+      return true;
+    } catch (e) { return false; }
+  }
+  /* M6.5.6 — 하단 '+ 새 호텔 시작하기': 이름칸이 지금 호텔 이름 그대로면 기본 이름으로 새 슬롯을 만들고 바로 시작 */
+  function m34StartNewFromTitle() {
+    try {
+      if (!m34V4) m34V4 = m34V4Load();
+      const active = m34ActiveSlot();
+      const inp = document.getElementById('m34HotelName');
+      let typed = inp ? String(inp.value || '').trim().slice(0, 24) : '';
+      if (active && typed && m34NameKey(typed) === m34NameKey(active.name)) typed = '';
+      if (typed) {
+        const nk = m34NameKey(typed);
+        const alive = m34SlotsAlive();
+        for (let i = 0; i < alive.length; i++) if (m34NameKey(alive[i].name) === nk) { typed = ''; break; }
+      }
+      try { g32GuideOff = false; } catch (eG0) {}
+      try { localStorage.removeItem(G32_GUIDE_KEY); } catch (eG1) {}
+      const slot = m34CreateSlot(typed);
+      if (!slot) return null;
+      m34EnterGame();
+      return slot;
+    } catch (e) { return null; }
   }
   function m34ShowIntro() {
     m34V4 = m34V4Load();
@@ -464,7 +590,16 @@
     const alive = m34SlotsAlive();
     if (alive.length >= 10) { showToast('호텔은 최대 10개까지 만들 수 있어요'); return null; }
     let nm = m34ValidName(name);
-    if (!nm) nm = '새 호텔 ' + (alive.length + 1);
+    if (!nm) {
+      let n = alive.length + 1;
+      nm = '새 호텔 ' + n;
+      for (let guard = 0; guard < 30; guard++) {
+        const ck = m34NameKey(nm); let dup = false;
+        for (let i = 0; i < alive.length; i++) if (m34NameKey(alive[i].name) === ck) { dup = true; break; }
+        if (!dup) break;
+        n++; nm = '새 호텔 ' + n;
+      }
+    }
     const nk = m34NameKey(nm);
     for (let i = 0; i < alive.length; i++) if (m34NameKey(alive[i].name) === nk) { showToast('같은 이름의 호텔이 이미 있어요'); return null; }
     saveState(true);
@@ -536,6 +671,8 @@
         }
         const tr = t.closest('[data-restore]');
         if (tr) { if (typeof m34RestoreSlot === 'function') m34RestoreSlot(tr.getAttribute('data-restore') || tr.dataset.restore); return; }
+        const go = t.closest('[data-go]');
+        if (go) { m34QuickEnterSlot(go.getAttribute('data-go') || go.dataset.go); return; }
         const del = t.closest('[data-del]');
         if (del) {
           const wrap = del.closest('.m34-slot');
@@ -547,8 +684,7 @@
         const slot = t.closest('[data-slot]');
         if (slot) { m34SwitchSlot(slot.dataset.slot); return; }
         if (t.closest('#m34SaveName')) { const inp = document.getElementById('m34HotelName'); m34RenameActiveSlot(inp ? inp.value : ''); return; }
-        if (t.closest('#m34NewSlot')) { const inp = document.getElementById('m34HotelName'); const v = inp ? inp.value : ''; m34CreateSlot(v); return; }
-        if (t.closest('#m34StartBtn')) { m34EnterGame(); return; }
+        if (t.closest('#m34StartBtn')) { m34StartNewFromTitle(); return; }
         if (t.closest('#m34GiftBtn')) { m34OpenMonthly(); return; }
         if (t.closest('#m34IdeaBtn')) { const el = document.getElementById('m34Idea'); if (el) el.hidden = false; return; }
       });
@@ -1466,7 +1602,10 @@
       getTool: function () { return tool; },
       enterGame: m34EnterGame,
       isIntroOpen: function () { return m34IntroOpen; },
-      slots: function () { return m34SlotsAlive().map(function (s) { return { id: s.id, name: s.name, buf: s.buf, summary: s.summary || null, active: m34V4 && m34V4.activeId === s.id }; }); },
+      slots: function () { return m34SlotsAlive().map(function (s) { return { id: s.id, name: s.name, buf: s.buf, summary: s.summary || null, active: m34V4 && m34V4.activeId === s.id, fresh: m34SlotIsFresh(s) }; }); },
+      slotFresh: m34SlotIsFresh,
+      quickEnter: m34QuickEnterSlot,
+      startNew: m34StartNewFromTitle,
       activeSlot: function () { return m34ActiveSlot(); },
       switchSlot: m34SwitchSlot,
       createSlot: m34CreateSlot,

@@ -86,3 +86,5 @@
 > M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m65_integrity_qa.py` ALL PASS (핀 고정·pre_restore fail-closed 이후에도 가구 중복 오염 자동복구·SFX·집계 유지 확인).
 
 > M6.5.5 회귀 유지: BUILD=M6.5.5 에서도 `tests/m65_integrity_qa.py` ALL PASS (복원 커밋 read-back·m34Save 롤백 이후에도 가구 중복 오염 자동복구·SFX·집계 유지 확인).
+
+> M6.5.6 회귀 유지: BUILD=M6.5.6 에서도 `tests/m65_integrity_qa.py` ALL PASS (타이틀 UX 변경 후에도 가구 중복 오염 자동복구·SFX·집계·걷기 모션 유지 확인).

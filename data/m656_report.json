@@ -1,0 +1,1080 @@
+{
+ "build": "M6.5.6",
+ "S1": {
+  "copy": "나홀로 호텔에 오신 걸 환영해요 / 작은 호텔이 반짝이는 이야기로 자라나요",
+  "start": "+ 새 호텔 시작하기",
+  "row": {
+   "slot": "6d0e053d-5c1c-f781",
+   "active": true,
+   "x": 39,
+   "y": 359,
+   "w": 306,
+   "h": 46,
+   "kids": [
+    {
+     "cls": "m34-slot-ico",
+     "tag": "SPAN",
+     "text": "🏨",
+     "x": 48,
+     "y": 372,
+     "w": 21,
+     "h": 21,
+     "right": 69,
+     "bottom": 393,
+     "sw": 21,
+     "cw": 21,
+     "sh": 21,
+     "ch": 21,
+     "ws": "normal"
+    },
+    {
+     "cls": "m34-slot-main",
+     "tag": "SPAN",
+     "text": "나의 첫 호텔새 호텔",
+     "x": 74,
+     "y": 368,
+     "w": 118,
+     "h": 29,
+     "right": 192,
+     "bottom": 396,
+     "sw": 118,
+     "cw": 118,
+     "sh": 29,
+     "ch": 29,
+     "ws": "normal"
+    },
+    {
+     "cls": "m34-slot-now",
+     "tag": "SPAN",
+     "text": "사용 중",
+     "x": 197,
+     "y": 375,
+     "w": 38,
+     "h": 15,
+     "right": 235,
+     "bottom": 390,
+     "sw": 36,
+     "cw": 36,
+     "sh": 13,
+     "ch": 13,
+     "ws": "nowrap"
+    },
+    {
+     "cls": "m34-slot-go fresh",
+     "tag": "BUTTON",
+     "text": "시작하기",
+     "x": 240,
+     "y": 365,
+     "w": 61,
+     "h": 34,
+     "right": 301,
+     "bottom": 399,
+     "sw": 61,
+     "cw": 61,
+     "sh": 34,
+     "ch": 34,
+     "ws": "nowrap"
+    },
+    {
+     "cls": "m34-slot-del",
+     "tag": "BUTTON",
+     "text": "🗑",
+     "x": 308,
+     "y": 365,
+     "w": 32,
+     "h": 34,
+     "right": 340,
+     "bottom": 399,
+     "sw": 32,
+     "cw": 32,
+     "sh": 34,
+     "ch": 34,
+     "ws": "normal"
+    }
+   ]
+  },
+  "idea": {
+   "x": 29,
+   "y": 601,
+   "w": 326,
+   "h": 42,
+   "right": 355,
+   "bottom": 643
+  },
+  "gift": {
+   "x": 29,
+   "y": 553,
+   "w": 160,
+   "h": 42,
+   "right": 189,
+   "bottom": 595
+  },
+  "branch": {
+   "x": 195,
+   "y": 553,
+   "w": 160,
+   "h": 42,
+   "right": 355,
+   "bottom": 595
+  },
+  "sub": {
+   "x": 29,
+   "y": 553,
+   "w": 326,
+   "h": 90,
+   "right": 355,
+   "bottom": 643
+  },
+  "hint": "👆 화면 빈 곳을 더블탭(더블클릭)하면 바로 시작!"
+ },
+ "S2_layout": {
+  "rows": [
+   {
+    "slot": "6d0e053d-5c1c-f781",
+    "active": false,
+    "x": 39,
+    "y": 334,
+    "w": 306,
+    "h": 46,
+    "kids": [
+     {
+      "cls": "m34-slot-ico",
+      "tag": "SPAN",
+      "text": "🏩",
+      "x": 48,
+      "y": 347,
+      "w": 21,
+      "h": 21,
+      "right": 69,
+      "bottom": 368,
+      "sw": 21,
+      "cw": 21,
+      "sh": 21,
+      "ch": 21,
+      "ws": "normal"
+     },
+     {
+      "cls": "m34-slot-main",
+      "tag": "SPAN",
+      "text": "전주 호텔1일차 · 299,600원",
+      "x": 74,
+      "y": 343,
+      "w": 161,
+      "h": 29,
+      "right": 235,
+      "bottom": 371,
+      "sw": 161,
+      "cw": 161,
+      "sh": 29,
+      "ch": 29,
+      "ws": "normal"
+     },
+     {
+      "cls": "m34-slot-go",
+      "tag": "BUTTON",
+      "text": "이어하기",
+      "x": 240,
+      "y": 340,
+      "w": 61,
+      "h": 34,
+      "right": 301,
+      "bottom": 374,
+      "sw": 61,
+      "cw": 61,
+      "sh": 34,
+      "ch": 34,
+      "ws": "nowrap"
+     },
+     {
+      "cls": "m34-slot-del",
+      "tag": "BUTTON",
+      "text": "🗑",
+      "x": 308,
+      "y": 340,
+      "w": 32,
+      "h": 34,
+      "right": 340,
+      "bottom": 374,
+      "sw": 32,
+      "cw": 32,
+      "sh": 34,
+      "ch": 34,
+      "ws": "normal"
+     }
+    ]
+   },
+   {
+    "slot": "5f5e8859-d9d8-e6da",
+    "active": true,
+    "x": 39,
+    "y": 384,
+    "w": 306,
+    "h": 46,
+    "kids": [
+     {
+      "cls": "m34-slot-ico",
+      "tag": "SPAN",
+      "text": "🏨",
+      "x": 48,
+      "y": 397,
+      "w": 21,
+      "h": 21,
+      "right": 69,
+      "bottom": 418,
+      "sw": 21,
+      "cw": 21,
+      "sh": 21,
+      "ch": 21,
+      "ws": "normal"
+     },
+     {
+      "cls": "m34-slot-main",
+      "tag": "SPAN",
+      "text": "새 호텔 테스트1일차 · 3,000원",
+      "x": 74,
+      "y": 393,
+      "w": 118,
+      "h": 29,
+      "right": 192,
+      "bottom": 421,
+      "sw": 118,
+      "cw": 118,
+      "sh": 29,
+      "ch": 29,
+      "ws": "normal"
+     },
+     {
+      "cls": "m34-slot-now",
+      "tag": "SPAN",
+      "text": "사용 중",
+      "x": 197,
+      "y": 400,
+      "w": 38,
+      "h": 15,
+      "right": 235,
+      "bottom": 415,
+      "sw": 36,
+      "cw": 36,
+      "sh": 13,
+      "ch": 13,
+      "ws": "nowrap"
+     },
+     {
+      "cls": "m34-slot-go fresh",
+      "tag": "BUTTON",
+      "text": "시작하기",
+      "x": 240,
+      "y": 390,
+      "w": 61,
+      "h": 34,
+      "right": 301,
+      "bottom": 424,
+      "sw": 61,
+      "cw": 61,
+      "sh": 34,
+      "ch": 34,
+      "ws": "nowrap"
+     },
+     {
+      "cls": "m34-slot-del",
+      "tag": "BUTTON",
+      "text": "🗑",
+      "x": 308,
+      "y": 390,
+      "w": 32,
+      "h": 34,
+      "right": 340,
+      "bottom": 424,
+      "sw": 32,
+      "cw": 32,
+      "sh": 34,
+      "ch": 34,
+      "ws": "normal"
+     }
+    ]
+   }
+  ],
+  "card": {
+   "w": 356,
+   "sw": 354,
+   "cw": 354
+  },
+  "start": "+ 새 호텔 시작하기"
+ },
+ "screenshot": "/workspace/hotel-architect-project/screenshots/m656_title_screen.png",
+ "S3": {
+  "default_name": "새 호텔 3",
+  "rename": {
+   "active": "이름 저장 호텔",
+   "slots": [
+    "전주 호텔",
+    "새 호텔 테스트",
+    "이름 저장 호텔"
+   ]
+  },
+  "trash_after_delete": {
+   "n": 2,
+   "count": "(1)",
+   "names": [
+    "새 호텔 테스트",
+    "이름 저장 호텔"
+   ]
+  }
+ },
+ "S2_taps": {
+  "start_new": {
+   "intro": false,
+   "active": "새 호텔 테스트",
+   "day": 1,
+   "cash": 3000,
+   "zones": 1,
+   "inst": 1,
+   "slots": [
+    {
+     "name": "전주 호텔",
+     "fresh": false,
+     "active": false,
+     "played": true,
+     "buf": "A"
+    },
+    {
+     "name": "새 호텔 테스트",
+     "fresh": true,
+     "active": true,
+     "played": false,
+     "buf": "B"
+    }
+   ]
+  },
+  "continue_slot": {
+   "intro": false,
+   "active": "전주 호텔",
+   "cash": 299600,
+   "counts": [
+    26,
+    1,
+    1,
+    1,
+    7
+   ]
+  },
+  "fresh_slot": {
+   "intro": false,
+   "active": "새 호텔 테스트",
+   "day": 1,
+   "cash": 3000,
+   "zones": 1,
+   "inst": 1
+  }
+ },
+ "errors_tail": [],
+ "ok": true,
+ "S4": {
+  "legacy_prog": "이어하기",
+  "legacy_fresh": "시작하기",
+  "slots": [
+   {
+    "name": "진행 호텔",
+    "fresh": false,
+    "summary": {
+     "day": 1,
+     "cash": 3000,
+     "played": true
+    }
+   },
+   {
+    "name": "새 슬롯",
+    "fresh": true,
+    "summary": {
+     "day": 1,
+     "cash": 3000,
+     "played": false
+    }
+   }
+  ]
+ },
+ "S5": {
+  "intro_no_popup": {
+   "intro": true,
+   "show": false,
+   "title": "안내"
+  },
+  "offline_first": {
+   "intro": false,
+   "show": true,
+   "title": "🌙 오프라인 방치 수익",
+   "hasClaim": true,
+   "hasLater": true
+  },
+  "quest_after": {
+   "got": true,
+   "waitedMs": 250,
+   "title": "🎯 시설 퀘스트 — 레스토랑"
+  }
+ },
+ "errors_s45": [],
+ "S6_369": {
+  "row": {
+   "slot": "509d8926-e26e-fe74",
+   "active": true,
+   "x": 33,
+   "y": 194,
+   "w": 318,
+   "h": 38,
+   "kids": [
+    {
+     "cls": "m34-slot-ico",
+     "tag": "SPAN",
+     "text": "🏨",
+     "x": 41,
+     "y": 203,
+     "w": 21,
+     "h": 21,
+     "right": 62,
+     "bottom": 224,
+     "sw": 21,
+     "cw": 21,
+     "sh": 21,
+     "ch": 21,
+     "ws": "normal"
+    },
+    {
+     "cls": "m34-slot-main",
+     "tag": "SPAN",
+     "text": "나의 첫 호텔새 호텔",
+     "x": 66,
+     "y": 199,
+     "w": 157,
+     "h": 29,
+     "right": 223,
+     "bottom": 228,
+     "sw": 157,
+     "cw": 157,
+     "sh": 29,
+     "ch": 29,
+     "ws": "normal"
+    },
+    {
+     "cls": "m34-slot-now",
+     "tag": "SPAN",
+     "text": "사용 중",
+     "x": 227,
+     "y": 206,
+     "w": 33,
+     "h": 14,
+     "right": 260,
+     "bottom": 221,
+     "sw": 31,
+     "cw": 31,
+     "sh": 12,
+     "ch": 12,
+     "ws": "nowrap"
+    },
+    {
+     "cls": "m34-slot-go fresh",
+     "tag": "BUTTON",
+     "text": "시작하기",
+     "x": 264,
+     "y": 199,
+     "w": 49,
+     "h": 28,
+     "right": 313,
+     "bottom": 227,
+     "sw": 49,
+     "cw": 49,
+     "sh": 28,
+     "ch": 28,
+     "ws": "nowrap"
+    },
+    {
+     "cls": "m34-slot-del",
+     "tag": "BUTTON",
+     "text": "🗑",
+     "x": 319,
+     "y": 199,
+     "w": 28,
+     "h": 28,
+     "right": 347,
+     "bottom": 227,
+     "sw": 28,
+     "cw": 28,
+     "sh": 28,
+     "ch": 28,
+     "ws": "normal"
+    }
+   ]
+  },
+  "hit": {
+   "hit": true,
+   "x": 289,
+   "y": 213,
+   "tag": "BUTTON.m34-slot-go fresh"
+  },
+  "staffMidSplits": [],
+  "staffScroll": {
+   "sh": 315,
+   "ch": 244,
+   "sw": 284,
+   "cw": 284
+  },
+  "staffItems": [
+   {
+    "tag": "P",
+    "cls": "m40-sq-lead",
+    "txt": "누르면 바로 출근해요 · 지금 2명 근무 중",
+    "w": 284,
+    "h": 17,
+    "sw": 284,
+    "cw": 284,
+    "sh": 17,
+    "ch": 17,
+    "wb": "normal",
+    "lines": 1
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "프런트",
+    "w": 174,
+    "h": 15,
+    "sw": 174,
+    "cw": 174,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "1명 · 체크인 처리 · 체크인 대기 시간 ↓",
+    "w": 174,
+    "h": 12,
+    "sw": 174,
+    "cw": 174,
+    "sh": 12,
+    "ch": 12,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "288원",
+    "w": 60,
+    "h": 28,
+    "sw": 60,
+    "cw": 60,
+    "sh": 28,
+    "ch": 28,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "청소",
+    "w": 174,
+    "h": 15,
+    "sw": 174,
+    "cw": 174,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "1명 · 더러워진 침대·가구를 청소",
+    "w": 174,
+    "h": 12,
+    "sw": 174,
+    "cw": 174,
+    "sh": 12,
+    "ch": 12,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "240원",
+    "w": 60,
+    "h": 28,
+    "sw": 60,
+    "cw": 60,
+    "sh": 28,
+    "ch": 28,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "인부",
+    "w": 174,
+    "h": 15,
+    "sw": 174,
+    "cw": 174,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "0명 · 설계도(고스트)를 실제로 시공",
+    "w": 174,
+    "h": 12,
+    "sw": 174,
+    "cw": 174,
+    "sh": 12,
+    "ch": 12,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "160원",
+    "w": 60,
+    "h": 28,
+    "sw": 60,
+    "cw": 60,
+    "sh": 28,
+    "ch": 28,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "수리공",
+    "w": 174,
+    "h": 15,
+    "sw": 174,
+    "cw": 174,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "0명 · 고장 난 가구를 수리",
+    "w": 174,
+    "h": 12,
+    "sw": 174,
+    "cw": 174,
+    "sh": 12,
+    "ch": 12,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "180원",
+    "w": 60,
+    "h": 28,
+    "sw": 60,
+    "cw": 60,
+    "sh": 28,
+    "ch": 28,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "콩이",
+    "w": 174,
+    "h": 15,
+    "sw": 174,
+    "cw": 174,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "0명 · 콩이가 주문 접수 · 픽업 · 서빙을 전담해요",
+    "w": 174,
+    "h": 24,
+    "sw": 174,
+    "cw": 174,
+    "sh": 24,
+    "ch": 24,
+    "wb": "keep-all",
+    "lines": 2
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "170원",
+    "w": 60,
+    "h": 28,
+    "sw": 60,
+    "cw": 60,
+    "sh": 28,
+    "ch": 28,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "요리사",
+    "w": 174,
+    "h": 15,
+    "sw": 174,
+    "cw": 174,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "0명 · 조리대 안쪽에서 조리·플레이팅 전담 (서빙은 콩이가 해요)",
+    "w": 174,
+    "h": 24,
+    "sw": 174,
+    "cw": 174,
+    "sh": 24,
+    "ch": 24,
+    "wb": "keep-all",
+    "lines": 2
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "190원",
+    "w": 60,
+    "h": 28,
+    "sw": 60,
+    "cw": 60,
+    "sh": 28,
+    "ch": 28,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "P",
+    "cls": "m40-sq-note",
+    "txt": "3단계가 되면 🤝 인재 시장이 열려요. 📣 구인광고는 매일 새 후보 3명이 ",
+    "w": 284,
+    "h": 13,
+    "sw": 284,
+    "cw": 284,
+    "sh": 13,
+    "ch": 13,
+    "wb": "normal",
+    "lines": 1
+   }
+  ]
+ },
+ "S6_824": {
+  "staffMidSplits": [],
+  "staffScroll": {
+   "sh": 381,
+   "ch": 381,
+   "sw": 284,
+   "cw": 284
+  },
+  "staffItems": [
+   {
+    "tag": "P",
+    "cls": "m40-sq-lead",
+    "txt": "누르면 바로 출근해요 · 지금 2명 근무 중",
+    "w": 284,
+    "h": 17,
+    "sw": 284,
+    "cw": 284,
+    "sh": 17,
+    "ch": 17,
+    "wb": "normal",
+    "lines": 1
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "프런트",
+    "w": 170,
+    "h": 15,
+    "sw": 170,
+    "cw": 170,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "1명 · 체크인 처리 · 체크인 대기 시간 ↓",
+    "w": 170,
+    "h": 12,
+    "sw": 170,
+    "cw": 170,
+    "sh": 12,
+    "ch": 12,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "288원",
+    "w": 60,
+    "h": 34,
+    "sw": 60,
+    "cw": 60,
+    "sh": 34,
+    "ch": 34,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "청소",
+    "w": 170,
+    "h": 15,
+    "sw": 170,
+    "cw": 170,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "1명 · 더러워진 침대·가구를 청소",
+    "w": 170,
+    "h": 12,
+    "sw": 170,
+    "cw": 170,
+    "sh": 12,
+    "ch": 12,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "240원",
+    "w": 60,
+    "h": 34,
+    "sw": 60,
+    "cw": 60,
+    "sh": 34,
+    "ch": 34,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "인부",
+    "w": 170,
+    "h": 15,
+    "sw": 170,
+    "cw": 170,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "0명 · 설계도(고스트)를 실제로 시공",
+    "w": 170,
+    "h": 12,
+    "sw": 170,
+    "cw": 170,
+    "sh": 12,
+    "ch": 12,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "160원",
+    "w": 60,
+    "h": 34,
+    "sw": 60,
+    "cw": 60,
+    "sh": 34,
+    "ch": 34,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "수리공",
+    "w": 170,
+    "h": 15,
+    "sw": 170,
+    "cw": 170,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "0명 · 고장 난 가구를 수리",
+    "w": 170,
+    "h": 12,
+    "sw": 170,
+    "cw": 170,
+    "sh": 12,
+    "ch": 12,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "180원",
+    "w": 60,
+    "h": 34,
+    "sw": 60,
+    "cw": 60,
+    "sh": 34,
+    "ch": 34,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "콩이",
+    "w": 170,
+    "h": 15,
+    "sw": 170,
+    "cw": 170,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "0명 · 콩이가 주문 접수 · 픽업 · 서빙을 전담해요",
+    "w": 170,
+    "h": 24,
+    "sw": 170,
+    "cw": 170,
+    "sh": 24,
+    "ch": 24,
+    "wb": "keep-all",
+    "lines": 2
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "170원",
+    "w": 60,
+    "h": 34,
+    "sw": 60,
+    "cw": 60,
+    "sh": 34,
+    "ch": 34,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "B",
+    "cls": "",
+    "txt": "요리사",
+    "w": 170,
+    "h": 15,
+    "sw": 170,
+    "cw": 170,
+    "sh": 15,
+    "ch": 15,
+    "wb": "keep-all",
+    "lines": 1
+   },
+   {
+    "tag": "SMALL",
+    "cls": "",
+    "txt": "0명 · 조리대 안쪽에서 조리·플레이팅 전담 (서빙은 콩이가 해요)",
+    "w": 170,
+    "h": 24,
+    "sw": 170,
+    "cw": 170,
+    "sh": 24,
+    "ch": 24,
+    "wb": "keep-all",
+    "lines": 2
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "m40-sq-hire",
+    "txt": "190원",
+    "w": 60,
+    "h": 34,
+    "sw": 60,
+    "cw": 60,
+    "sh": 34,
+    "ch": 34,
+    "wb": "normal",
+    "lines": 2
+   },
+   {
+    "tag": "P",
+    "cls": "m40-sq-note",
+    "txt": "3단계가 되면 🤝 인재 시장이 열려요. 📣 구인광고는 매일 새 후보 3명이 ",
+    "w": 284,
+    "h": 28,
+    "sw": 284,
+    "cw": 284,
+    "sh": 28,
+    "ch": 28,
+    "wb": "normal",
+    "lines": 2
+   }
+  ]
+ },
+ "S0": {
+  "build": true,
+  "end": true,
+  "diag": true,
+  "startBtnText": true,
+  "subtitle": true,
+  "noOldSubtitle": true,
+  "noNewSlotBtn": true,
+  "noNewSlotCss": true,
+  "goBtnCss": true,
+  "goBtnData": true,
+  "freshFn": true,
+  "playedFlag": true,
+  "startNewFn": true,
+  "enterApi": true,
+  "pillWide": true,
+  "keepAllStaff": true,
+  "offlineGo": true,
+  "introBusy64": true,
+  "goLabel": true,
+  "toastBrand": true,
+  "notes": true,
+  "readme": true,
+  "roadmap": true,
+  "qaFile": true
+ }
+}

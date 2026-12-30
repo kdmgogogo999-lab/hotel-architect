@@ -165,8 +165,8 @@ def run_static(report):
     qa = PROJ / 'tests' / 'm623_muse_live_fixes_qa.py'
     qa_src = qa.read_text(encoding='utf-8')
     st = {
-        'build_tag': 'BUILD=M6.5.5' in html and 'data-build-end="M6.5.5"' in html,
-        'diag_build': "build: 'M6.5.5'" in html and "copyVersion = 'M6.5.5'" in html,
+        'build_tag': 'BUILD=M6.5.6' in html and 'data-build-end="M6.5.6"' in html,
+        'diag_build': "build: 'M6.5.6'" in html and "copyVersion = 'M6.5.6'" in html,
         'm62_part_in_html': 'window.__HA_M62__ = {' in html and "build: 'M6.2.3'" in m62 and "var M62_BUILD = 'M6.2.3'" in m62,
         'm61_guard': all(s in m61 for s in [
             'M61_UNLOCK_RESERVE = 400', 'M61_UNLOCK_GUARD_MSG', 'm61UnlockGuard', 'need_room1', 'need_reserve',
@@ -710,7 +710,7 @@ def scenario_s12_tutorial_target(b, URL, report):
     assert_true(r0['guideActive'] is True and r0['key'] == 'm62room', ('S12: 튜토리얼 1단계(m62room) 가이드 활성', r0['key']))
     assert_true(r0['target']['selector'] == '#m40Easy [data-m40="room"]' and r0['target']['found'] is True and r0['target']['visible'] is True and r0['target']['hit'] is True,
                 ('S12: "👇 여기!" 타깃 == [+ 방 붙이기] 버튼', r0['target']))
-    # M6.5.5 의도적 적응: 문구 통일 [＋ 방 붙이기] → [+ 방] (복도 우선 루트)
+    # M6.5.6 의도적 적응: 문구 통일 [＋ 방 붙이기] → [+ 방] (복도 우선 루트)
     assert_true('[+ 방]' in r0['text'] and '중앙 복도' in r0['text'], ('S12: 안내 문구와 타깃 1:1 일치 ([+ 방])', r0['text'][:120]))
     assert_true(r0['here'] is not None and r0['hereOverlapDockHead'] == 0 and r0['bubbleOverlapDockHead'] == 0, ('S12: 로드맵 알약("★3.0→4.5 · 1F→5F 예정") 무겹침', r0['hereOverlapDockHead'], r0['bubbleOverlapDockHead']))
     assert_true(r0['hereOverlapTarget'] == 0 and r0['hereInViewport'] is True, ('S12: "👇 여기!"가 대상 버튼을 가리지 않고 화면 안', r0['hereOverlapTarget']))

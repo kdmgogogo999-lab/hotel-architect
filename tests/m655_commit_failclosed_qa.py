@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.5.5 QA — 「나홀로 호텔 키우기」 복원 커밋 read-back·핀 유지 P0(fail-closed) + 모달 P2
-  S0  정적 검사 (BUILD=M6.5.5 · 커밋/롤백/진단/UI 토큰 · 문서·노트)
+"""M6.5.6 QA — 「나홀로 호텔 키우기」 복원 커밋 read-back·핀 유지 P0(fail-closed) + 모달 P2
+  S0  정적 검사 (BUILD=M6.5.6 · 커밋/롤백/진단/UI 토큰 · 문서·노트)
   S1  [P0 · GPT #560] 슬롯 버퍼 저장 실패 주입: A/B 두 버퍼 모두 오염 + 정상 후보가 핀에만 남은 상태
       → ha_v4_slot_<slotId>_* setItem 실패 → [복원 실행] → {ok:false, reason:'commit_save_failed'} · 거짓 성공 0
       · 저장 미완료 안내 토스트 · 핀/pre_restore/A/B/인덱스 보존 · 모달 유지 → 모킹 해제 후 재시도 성공
@@ -31,7 +31,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.5'
+BUILD = 'M6.5.6'
 COLORS = (72, 48, 30)
 PIN_PREFIX = 'ha_m654_restore_candidate_'
 
@@ -392,7 +392,7 @@ def scenario_s0_static(report):
         'm40_hire_tokens': 'hireRoles' in m40,
         'docs_readme': f'BUILD={BUILD}' in readme and 'tests/m655_commit_failclosed_qa.py' in readme and '나홀로 호텔 키우기' in readme,
         'docs_roadmap': f'BUILD={BUILD}' in roadmap and 'tests/m655_commit_failclosed_qa.py' in roadmap,
-        'docs_notes': len(notes) > 500 and 'M6.5.5' in notes and 'tests/m655_commit_failclosed_qa.py' in notes,
+        'docs_notes': len(notes) > 500 and 'M6.5.6' in notes and 'tests/m655_commit_failclosed_qa.py' in notes,
         'readme_clean': ('@gmail' not in readme) and ('user_saved_values' not in readme),
     }
     bad = [k for k, v in chk.items() if not v]
@@ -512,7 +512,7 @@ def scenario_s1_slot_save_fail(b, URL, report):
     assert_true(len(errs) == 0, ('S1 errs', errs[:4]))
 
     compose([str(p_modal), str(p_fail), str(p_after)],
-            'M6.5.5 복원 커밋 read-back·핀 유지 — 저장 실패 주입에도 후보 보존·재시도 성공',
+            'M6.5.6 복원 커밋 read-back·핀 유지 — 저장 실패 주입에도 후보 보존·재시도 성공',
             '두 버퍼 오염 + 핀 후보만 남음 → 슬롯 저장 실패 주입 → commit_save_failed · 핀/pre_restore 보존 · 재시도 → 정상 복원(체크인 %d→%d)'
             % (cin['before'], cin['after']),
             ['확인 모달 (제목 한 줄·B버퍼 r42 후보 고정됨 태그)',

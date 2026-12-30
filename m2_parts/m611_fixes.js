@@ -383,7 +383,7 @@
     if (m611Win) {
       try { if (window.__HA_M61__) { window.__HA_M61__.seatPath = m611SeatPath; window.__HA_M61__.reachAt = m611ReachAt; } } catch (eA0) {}
       window.__HA_M611__ = {
-        build: 'M6.5.5',
+        build: 'M6.5.6',
         stats: function () { return JSON.parse(JSON.stringify(M611.stats)); },
         lastSeatPath: function () { return M611.lastSeatPath ? JSON.parse(JSON.stringify(M611.lastSeatPath)) : null; },
         lastGhost: function () { return M611.lastGhost ? JSON.parse(JSON.stringify(M611.lastGhost)) : null; },

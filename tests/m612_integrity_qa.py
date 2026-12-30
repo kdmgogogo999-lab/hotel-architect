@@ -114,9 +114,9 @@ def run_static(report):
     notes = PROJ / 'M6_1_2_NOTES.md'
     qa = PROJ / 'tests' / 'm612_integrity_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.5.5' in html and 'data-build-end="M6.5.5"' in html,
-        'diag_build': "build: 'M6.5.5'" in html and 'copyVersion = \'M6.5.5\'' in html,
-        'm612_part_in_html': 'window.__HA_M612__ = {' in html and "build: 'M6.5.5'" in m612,
+        'build_tag': 'BUILD=M6.5.6' in html and 'data-build-end="M6.5.6"' in html,
+        'diag_build': "build: 'M6.5.6'" in html and 'copyVersion = \'M6.5.6\'' in html,
+        'm612_part_in_html': 'window.__HA_M612__ = {' in html and "build: 'M6.5.6'" in m612,
         'm612_no_external': ('http://' not in m612) and ('https://' not in m612),
         'm612_persist': all(s in m612 for s in ['m612CloneOrder', 'paidOrderIds', 'deductedOrderIds', 'resumeAfterLoad', 'G.m51', 'snap.m51']),
         'm51_idempotent': all(s in m511 for s in ['m51PaidMarked', 'm51DeductMarked', 'm51MarkPaid', 'm51MarkDeducted', 'm51ResumeAfterLoad', 'inventoryDeducted', 'paid: false']),
@@ -127,8 +127,8 @@ def run_static(report):
         'm612_toast': all(s in m612 for s in ['M612_TOAST_MAX = 2', 'm612-toast-line', 'toastDroppedOldest', 'm612ToastRender']),
         'm612_css': '.toast.m612-stack' in css and '.m612-toast-line' in css and '.m612-toast-old' in css,
         'notes_exists': notes.exists() and 'M6.1.2' in notes.read_text(encoding='utf-8'),
-        'roadmap_m612': ('BUILD=M6.5.5' in roadmap or 'BUILD=M6.2.3' in roadmap) and 'M6.2.3' in roadmap,
-        'readme_m612': ('BUILD=M6.5.5' in readme or 'BUILD=M6.2.3' in readme) and 'M6.2.3' in readme and 'tests/m612_integrity_qa.py' in readme,
+        'roadmap_m612': ('BUILD=M6.5.6' in roadmap or 'BUILD=M6.2.3' in roadmap) and 'M6.2.3' in roadmap,
+        'readme_m612': ('BUILD=M6.5.6' in readme or 'BUILD=M6.2.3' in readme) and 'M6.2.3' in readme and 'tests/m612_integrity_qa.py' in readme,
         'readme_clean': ('backup/' not in readme and 'user_saved_values' not in readme and '@gmail' not in readme),
         'qa_exists': qa.exists(),
     }

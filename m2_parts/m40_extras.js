@@ -443,7 +443,7 @@
     m40Stat.staffOpens++;
     const stage = cityStage();
     let html = '<p class="m40-sq-lead">누르면 바로 출근해요 · 지금 <b>' + G.staff.length + '명</b> 근무 중</p><div class="m40-sq-list">';
-    /* M6.5.5 [동명님 #14492] 전담 직원 4종(바텐더·헬스장 관리·DJ·라운지 매니저)도 시설이 있으면 고용 목록에 노출 */
+    /* M6.5.6 [동명님 #14492] 전담 직원 4종(바텐더·헬스장 관리·DJ·라운지 매니저)도 시설이 있으면 고용 목록에 노출 */
     const hireRoles = (window.__HA_M64__ && typeof window.__HA_M64__.hireRoles === 'function') ? window.__HA_M64__.hireRoles() : STAFF_ROLES;
     for (let i = 0; i < hireRoles.length; i++) {
       const r = hireRoles[i];
@@ -811,14 +811,22 @@
     }
   } catch (eB40) {}
 
-  /* 5-5) 인트로 '이어하기' · 슬롯 전환 감지 (문서 클릭 위임) */
+  /* 5-5) 인트로 '슬롯 시작/이어하기 · 새 호텔' · 슬롯 전환 감지 (문서 클릭 위임) */
   document.addEventListener('click', function (e) {
     const tg = e && e.target;
     if (!tg || !tg.closest) return;
-    /* 인트로: 이어하기 → 오프라인 수익 팝업 */
-    if (tg.closest('#m34StartBtn')) { setTimeout(function () { try { m40OfflineAfterEnter(); } catch (e0) {} }, 80); return; }
+    /* M6.5.6 — 카드 우측 직접 버튼(시작하기/이어하기): 즉시 열어 오프라인 수익 팝업을 퀘스트 팝업보다 먼저 표시 */
+    if (tg.closest('[data-go]')) {
+      try { m40OfflineBootCheck(); m40EasySig = ''; m40QuoteKey = ''; m40OfflineAfterEnter(); } catch (eGo) {}
+      return;
+    }
+    /* 인트로: 새 호텔 시작하기 → 새 슬롯은 오프라인 원장만 초기화(팝업 없음) */
+    if (tg.closest('#m34StartBtn')) {
+      try { m40OfflineBootCheck(); m40EasySig = ''; m40QuoteKey = ''; m40OfflineAfterEnter(); } catch (eSt) {}
+      return;
+    }
     /* 인트로: 슬롯 전환/새 호텔 → 그 슬롯의 오프라인 원장 확인 */
-    if (tg.closest('[data-slot], #m34NewSlot')) { setTimeout(function () { try { m40OfflineBootCheck(); m40EasySig = ''; m40QuoteKey = ''; } catch (e1) {} }, 60); }
+    if (tg.closest('[data-slot]')) { setTimeout(function () { try { m40OfflineBootCheck(); m40EasySig = ''; m40QuoteKey = ''; } catch (e1) {} }, 60); }
 
     /* 쉬운 모드 버튼 */
     const btn = tg.closest('[data-m40]');

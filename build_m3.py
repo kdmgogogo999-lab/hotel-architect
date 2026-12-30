@@ -22,10 +22,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M6.5.5', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M6.5.6', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M6.5.5 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M6.5.6 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -56,7 +56,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M6.5.5 · 3D ISO';
+      if (line) line.textContent = 'M6.5.6 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -357,7 +357,7 @@ M34_DIALOGS_HTML = '''
   <div class="m34-intro-card">
     <div class="m34-studio">DM소프트</div>
     <h1 class="m34-title">나홀로 호텔 키우기</h1>
-    <p class="m34-copy">몽글몽글 호텔에 오신 걸 환영해요<br>작은 호텔이 반짝이는 이야기로 자라나요</p>
+    <p class="m34-copy">나홀로 호텔에 오신 걸 환영해요<br>작은 호텔이 반짝이는 이야기로 자라나요</p>
     <div class="m34-slotbox">
       <div class="m34-slotbox-title">🏨 내 호텔</div>
       <div class="m34-name-row">
@@ -365,15 +365,14 @@ M34_DIALOGS_HTML = '''
         <button class="m34-mini-btn" id="m34SaveName" type="button">이름 저장</button>
       </div>
       <div class="m34-slot-list" id="m34SlotList"></div>
-      <button class="m34-new-btn" id="m34NewSlot" type="button">＋ 새 호텔 만들기</button>
       <button class="m35-trash-toggle" id="m35TrashToggle" type="button" data-open="0">🗑️ 삭제된 호텔 <span id="m35TrashCount"></span></button>
       <div class="m35-trash-list" id="m35TrashList" hidden></div>
     </div>
-    <button class="m34-start-btn" id="m34StartBtn" type="button">이어하기</button>
+    <button class="m34-start-btn" id="m34StartBtn" type="button">+ 새 호텔 시작하기</button>
     <div class="m34-sub-actions">
       <button class="m34-pill-btn" id="m34GiftBtn" type="button">🎁 이달의 선물</button>
       <button class="m34-pill-btn" id="m38IntroBranchBtn" type="button">✈️ 지점 이적</button>
-      <button class="m34-pill-btn" id="m34IdeaBtn" type="button">💌 아이디어 보내기</button>
+      <button class="m34-pill-btn m34-pill-wide" id="m34IdeaBtn" type="button">💌 아이디어 보내기</button>
     </div>
     <div class="m34-copyright">© 2026 DM소프트 · K.D.M</div>
   </div>
@@ -474,9 +473,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M6.5.5 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M6.5.6 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.5.5 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.5.6 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -489,7 +488,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M6.5.5" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M6.5.6" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------

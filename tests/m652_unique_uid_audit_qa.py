@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.5.5 QA — 「나홀로 호텔 키우기」 P0 유일 UID 오염 상태 검출·원본 보존·복구 안내 + P2 장기 평점·순찰
-  S0  정적 검사 (BUILD=M6.5.5 · 감사/안내/장기평점/순찰 토큰 · 문서·노트)
+"""M6.5.6 QA — 「나홀로 호텔 키우기」 P0 유일 UID 오염 상태 검출·원본 보존·복구 안내 + P2 장기 평점·순찰
+  S0  정적 검사 (BUILD=M6.5.6 · 감사/안내/장기평점/순찰 토큰 · 문서·노트)
   S1  [P0] 유일 UID 기-오염(스냅샷 없음): v6.5.0 잘못 중복제거 픽스처(5F 침대→1F, 5F 객실 결손, UID 중복 0)
            → 중복 0건임에도 검출 · 억지 추정 이동 0건(층별 수 불변) · 원본 백업(ha_m651_corrupt_backup, reason=unique_uid_corruption)
            · 토스트 + 점검 패널 카드 + 칩 + 진단 노출 · 스크린샷 m652_unique_uid_warning_and_backup.png
@@ -9,7 +9,7 @@
   S3  [P0 · 뮤즈 #550 재현] floorId 없는 애매 항목 주입 → ha_m651_corrupt_backup 보존 + 안내 토스트 실제 노출
            (a) 중복 UID(floorId 없는 사본) 4F 주입 → 정리 마이그레이션 백업·토스트
            (b) 유일 UID(floorId 없는 떠돌이) 4F 주입 → 감사 검출·백업·토스트 + 검증된 이전 정상 저장본 복원 제안/적용
-  S4  [오탐 0] 정상 신/구 세이브(1~5F 전 시설 완공 · M6.5.5/M6.5.0 형식) → corrupt 경고 0 · 불필요 백업 0 · 칩 0
+  S4  [오탐 0] 정상 신/구 세이브(1~5F 전 시설 완공 · M6.5.6/M6.5.0 형식) → corrupt 경고 0 · 불필요 백업 0 · 칩 0
   S5  [뮤즈 #550 · GPT #551 P2] 전 시설 완공 후 160게임일 장기 운영 평점 4.0+ 유지
            · 바텐더·헬스·DJ·라운지 순찰 벽/가구 충돌 0 + 서비스 아이콘 · 스크린샷 m652_longterm_rating_and_patrol.png
 """
@@ -30,7 +30,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.5'
+BUILD = 'M6.5.6'
 COLORS = (72, 48, 30)
 
 
@@ -289,7 +289,7 @@ def scenario_s0_static(report):
         'html_tokens': all(s in html for s in ['m652AuditChip', 'm652AuditCard', 'ha_m651_corrupt_backup', 'm61AuditFloorHealth']),
         'docs_readme': f'BUILD={BUILD}' in readme and 'tests/m652_unique_uid_audit_qa.py' in readme and '나홀로 호텔 키우기' in readme,
         'docs_roadmap': f'BUILD={BUILD}' in roadmap and 'tests/m652_unique_uid_audit_qa.py' in roadmap,
-        'docs_notes': len(notes) > 500 and 'M6.5.5' in notes and 'tests/m652_unique_uid_audit_qa.py' in notes,
+        'docs_notes': len(notes) > 500 and 'M6.5.6' in notes and 'tests/m652_unique_uid_audit_qa.py' in notes,
         'readme_clean': ('@gmail' not in readme) and ('user_saved_values' not in readme),
     }
     bad = [k for k, v in chk.items() if not v]
@@ -358,7 +358,7 @@ def scenario_s1_unique_uid(b, URL, report):
     assert_true(nt.get('kind') == 'audit' and '점검' in (nt.get('msg') or '') and '백업' in (nt.get('msg') or ''), ('S1: 감사 안내 메시지', nt))
     assert_true('점검' in (rep['toast'] or '') and '백업' in (rep['toast'] or ''), ('S1: 안내 토스트 실제 노출', rep['toast']))
     assert_true(rep['chip'] and '가구 점검 필요' in rep['chip'] and '백업' in rep['chip'], ('S1: 상시 점검 칩 노출', rep['chip']))
-    assert_true('M6.5.5 유일 UID 무결성 감사' in (rep['diag'] or '') and 'unique_uid_corruption' in (rep['diag'] or ''), ('S1: __HA_DIAG_TEXT__ 감사 기록', (rep['diag'] or '')[-260:]))
+    assert_true('M6.5.6 유일 UID 무결성 감사' in (rep['diag'] or '') and 'unique_uid_corruption' in (rep['diag'] or ''), ('S1: __HA_DIAG_TEXT__ 감사 기록', (rep['diag'] or '')[-260:]))
 
     # 타이틀/오프닝 건너뛰고 인게임 화면으로
     skip_opening(pg)
@@ -394,7 +394,7 @@ def scenario_s1_unique_uid(b, URL, report):
     pg.wait_for_timeout(250)
     p2 = SHOTS / '_m652_s1_card.png'
     pg.screenshot(path=str(p2))
-    compose([str(p1), str(p2)], 'M6.5.5 유일 UID 오염 검출 · 원본 보존 · 복구 안내',
+    compose([str(p1), str(p2)], 'M6.5.6 유일 UID 오염 검출 · 원본 보존 · 복구 안내',
             'UID 중복 0건 · 5F 침대 부재·1F 여분 검출 · 자동 이동 0 · ha_m651_corrupt_backup 보존 · 점검 패널 카드/모달',
             ['복구 안내 모달 (토스트·칩)', '5F 객실 점검 패널 카드'], 'tests/m652_unique_uid_audit_qa.py S1 · m652_unique_uid_warning_and_backup.png',
             str(SHOTS / 'm652_unique_uid_warning_and_backup.png'))
@@ -587,7 +587,7 @@ def scenario_s4_no_false_positive(b, URL, report):
     fs = pg.evaluate("() => { const fs = __HA_M65__.facilityState(); return { facCount: fs.facCount, unlocked: fs.unlocked, counts: __HA_M61__.integrity().counts, zones: __HA_M61__.__M.floors.map(f => f.zones.filter(z => z.status === 'valid').map(z => z.type)) }; }")
     print('[S4 facilities]', json.dumps(fs, ensure_ascii=False)[:500])
     assert_true(fs['facCount'] >= 5 and fs['unlocked'] == 5, ('S4: 전 시설 5종 + 5층 완공', fs))
-    # 정상 저장 → 실제 재로드 (M6.5.5 형식)
+    # 정상 저장 → 실제 재로드 (M6.5.6 형식)
     pg.evaluate("() => { try { __HA.saveState(true); } catch(e){} }")
     pg.wait_for_timeout(300)
     pg.reload(wait_until='load')
@@ -776,7 +776,7 @@ def scenario_s5_longterm_rating_patrol(b, URL, report):
         sp = SHOTS / fname
         pg.screenshot(path=str(sp))
         shots.append(str(sp))
-    compose(shots, 'M6.5.5 장기 평점 4.0+ 유지 · 직원 순찰(통과 셀·서비스 아이콘)',
+    compose(shots, 'M6.5.6 장기 평점 4.0+ 유지 · 직원 순찰(통과 셀·서비스 아이콘)',
             '전 시설 완공 후 160게임일 평점 최저 %.2f★ · 바텐더/헬스/DJ/라운지 충돌 0 · 도착 서비스 아이콘' % min_stars,
             ['4F 몽글 댄스홀 DJ 줌인', '5F 스카이라운지 매니저 줌인'], 'tests/m652_unique_uid_audit_qa.py S5 · m652_longterm_rating_and_patrol.png',
             str(SHOTS / 'm652_longterm_rating_and_patrol.png'))

@@ -68,3 +68,5 @@
 > M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m632_inactive_floor_save_qa.py` ALL PASS (감사 결과 슬롯 종속 처리 후에도 상층 재접속 프런트 예약 정합 유지 확인).
 
 > M6.5.5 회귀 유지: BUILD=M6.5.5 에서도 `tests/m632_inactive_floor_save_qa.py` ALL PASS (복원 커밋 read-back 보강 후에도 상층 재접속 예약 정리·저장 유지 확인).
+
+> M6.5.6 기록: BUILD=M6.5.6 — 타이틀 UX 변경 라운드에서는 이 QA를 재실행하지 않았고, 이전 QA 스크립트의 빌드 토큰만 M6.5.6으로 동기화했다 (M6.5.6에서 재실행한 회귀: `tests/m654_restore_pin_qa.py`·`tests/m655_commit_failclosed_qa.py`·`tests/ui_smoke.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`).
