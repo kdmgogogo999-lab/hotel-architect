@@ -5,6 +5,14 @@
 - 검증: `tests/m664_preview_gallery_qa.py` S0~S4 ALL PASS (`data/m664_report.json`) · 클린 스캔 `data/m664_store_clean_scan.json`·`data/m663_store_clean_scan.json` (hits 0) · 회귀 `tests/m663_store_rc_qa.py`·`tests/m662_anthro_and_p2_qa.py`·`tests/m661_p1_and_visuals_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`
 - 스크린샷: `screenshots/m664_preview_gallery.png`
 
+## 배포 · 릴리스 기록 (2026-12-31)
+- `mini-app state get` 전: **170키 (2,881KB)** → `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4Ierb…` → **페이지 + 22파일**(`preview/p1_play.jpg` · `preview/p2_sky.jpg` 포함) 업로드 · `mini-app pull` md5 **`f683e4278bd6e8868218c724a67427c5`** = 로컬 `index.html`(3,077,157B) 일치 · `mini-app state get` 후: **170/170키 보존(누락 0 · 추가 0 · 크기 동일)**
+- GitHub `kdmgogogo999-lab/hotel-architect` main **`65d29b8`** 푸시 · tag `v6.6.4` · Release `v6.6.4` — asset `hotel-architect-m664-runnable.zip`(4,139,542B · 23파일 · sha256 `c239ea3f9569828834ec433fa81b2fe26bb438a43a09744588a2f6515755a18b` · asset id 974065928) · 재다운로드 **HTTP 200** · sha256 일치
+- QA 결과: `tests/m664_preview_gallery_qa.py` **ALL PASS** (`data/m664_report.json`) · `tests/m662_anthro_and_p2_qa.py` ALL PASS · `tests/m661_p1_and_visuals_qa.py` ALL PASS · `tests/verify_m1.py` 18/18 · `tests/m42_overlap_audit.py` 173상태 **0건**(재실행 중 1회차 `ctxBar×inspectPanel` 변동성 1~3건 나왔다가 재실행 0건 — 알려진 실시간 상태 변동)
+- 클린 스캔: `mini-apps/hotel-tycoon/` 전체 **23파일**(하위 `preview/` 포함) hits **0** (`data/m664_store_clean_scan.json` · `data/m663_store_clean_scan.json`)
+- 참고(환경 한계): `tests/m663_store_rc_qa.py` 재실행 시 S0·S2·S3·S4 PASS, **S1 "실제 게임 시간 1x" 만 실패**(0.656 < 0.7). 현재 headless 셸의 rAF 가 약 6.7fps 로 떨어져(프레임 dt 상한 0.1s → 게임시간 0.66×) 생기는 환경 조건으로, **직전 M6.6.3 배포본(md5 `fc47e176…`)도 동일 조건에서 0.65~0.68 로 똑같이 실패**(양쪽 rAF 6.7fps) — 이번 변경의 회귀 아님. m3~m4 비율(2.4/0.8=3.0)과 m1=m2=m4 클램프는 정상.
+- 참고: 회귀 테스트 재실행이 덮어쓴 이전 마일스톤 스크린샷(`m42_*`·`m661_*`·`m662_*` QA 시트)은 preview 크롭 원본(`m663_1x_and_afford_banner.png`·`m661_5f_skylounge_night.png`)과의 일치·재현성을 지키려고 커밋에서 원복(제외)했다.
+
 ## 1) 스토어용 실제 폰 화면 2장 크롭·경량화 (`build_m664_preview.py`)
 - 원본(사용자가 직접 고른 실제 스크린샷): `screenshots/m663_1x_and_afford_banner.png` → **`preview/p1_play.jpg`** (오른쪽 폰 화면 = 296×639 · 79,900B · JPEG q90 4:4:4 · `"🎉 방 5 지을 수 있어요! [바로 가기]"` 배너 · 1x) · `screenshots/m661_5f_skylounge_night.png` → **`preview/p2_sky.jpg`** (오른쪽 폰 화면 = 326×634 · 77,074B · JPEG q90 4:4:4 · 5F 별밤 스카이라운지).
 - 두 시트의 제목/하단 캡션/외곽 테두리(202,164,120 · 2px)를 모두 잘라내고 **실제 게임 폰 화면 내부 픽셀만** 크롭: p1 박스 `(332,80,628,719)` · p2 박스 `(362,80,688,714)`(하단 캡션 밴드 y≥716 제외). 크롭 가장자리에 테두리/시트 배경 잔존 0 확인.
