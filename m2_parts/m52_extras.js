@@ -233,6 +233,8 @@
       for (var i = 0; i < G.guests.length; i++) {
         var g = G.guests[i];
         if (!g) continue;
+        /* M6.6 [동명님 #14925] — 다른 층 손님의 포즈·💤 오버레이가 현재 층에 둥둥 뜨지 않게(층 불일치 0) */
+        try { if (window.__HA_M61__ && typeof window.__HA_M61__.isOnActive === 'function' && !__HA_M61__.isOnActive(g)) continue; } catch (eFl52) {}
         var spec = m52PoseSpec(g);
         if (!spec && g.state === 'waitFront') {
           if (!sofas) {

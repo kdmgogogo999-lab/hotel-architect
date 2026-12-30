@@ -17,7 +17,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M63_BUILD = 'M6.5.6';
+    var M63_BUILD = 'M6.6.0';
     var UX_KEY = 'ha_ux_mode';
     var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
     var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
@@ -169,6 +169,25 @@ body.m63-simple .m63-dock { display: grid; grid-template-columns: repeat(3, minm
 .m63-row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dotted #e6d5b8; font-size: 11px; font-weight: 700; color: #6b5540; }
 .m63-row b { color: #4a2f14; font-weight: 900; text-align: right; }
 .m63-row b.m63-short { color: #a94438; }
+.m63-rg-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; font-size: 11.5px; font-weight: 800; color: #6b4a20; }
+.m63-rg-now b, .m63-rg-weak b { color: #3f2a12; font-weight: 900; }
+.m63-rg-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px; margin-bottom: 6px; border: 1.3px solid #ecd9b8; border-radius: 12px; background: #fffdf8; }
+.m63-rg-card.weak { border-color: #e8a23c; background: linear-gradient(180deg, #fff8e6, #ffefc8); }
+.m63-rg-l { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.m63-rg-ico { font-size: 17px; line-height: 1; flex-shrink: 0; }
+.m63-rg-mid { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.m63-rg-nm { font-size: 12.5px; font-weight: 900; color: #4a3218; white-space: nowrap; }
+.m63-rg-tag { font-style: normal; font-size: 9px; font-weight: 900; color: #a0520f; background: #ffe2a8; border-radius: 999px; padding: 1px 6px; margin-left: 3px; }
+.m63-rg-desc { font-size: 10px; font-weight: 700; color: #7d6a52; white-space: normal; word-break: keep-all; line-height: 1.25; }
+.m63-rg-r { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+.m63-rg-v { font-size: 12.5px; font-weight: 900; color: #4a2f14; white-space: nowrap; }
+.m63-rg-btn { flex-shrink: 0; border: 1.3px solid #e0a23c; background: #fff4d9; color: #6b4713; border-radius: 999px; padding: 5px 10px; font-size: 10.5px; font-weight: 900; cursor: pointer; min-height: 30px; white-space: nowrap; }
+@media (max-height: 520px) {
+  .m63-rg-card { padding: 4px 6px; margin-bottom: 4px; }
+  .m63-rg-desc { font-size: 9px; }
+  .m63-rg-btn { min-height: 26px; padding: 4px 8px; font-size: 9.5px; }
+  .m63-rg-ico { font-size: 14px; }
+}
 .m63-acts { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; flex-wrap: wrap; }
 .m63-ok { border: none; border-radius: 999px; padding: 9px 14px; background: #f0a53a; color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; min-height: 42px; }
 .m63-ok:disabled { opacity: .5; }
@@ -299,6 +318,9 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         '<button type="button" class="m63-mm-item m63-mm-main" role="menuitem" data-m63="uxmode">' + (adv ? '✨ 간단 모드로 돌아가기 <small>3버튼</small>' : '🛠️ 고급 꾸미기 <small>건설·구역·가구</small>') + '</button>' +
         '<button type="button" class="m63-mm-item" role="menuitem" data-m63="upgrade">⬆️ 방 업그레이드 <small>차액 확인</small></button>' +
         '<button type="button" class="m63-mm-item" role="menuitem" data-m63="rating">⭐ 평점 올리기 <small>4.5 경로</small></button>' +
+        /* M6.6 — 오늘의 미션 · DM소프트 다음 이야기(티저) */
+        '<button type="button" class="m63-mm-item" role="menuitem" data-m63="missions">🎁 오늘의 미션 <small>3개 + 출석</small></button>' +
+        '<button type="button" class="m63-mm-item" role="menuitem" data-m63="roadmap">🗺️ 다음 이야기 <small>DM소프트</small></button>' +
         '<button type="button" class="m63-mm-item" role="menuitem" data-m63="inspect">📋 점검 패널 <small>원클릭 복구</small></button>' +
         '<button type="button" class="m63-mm-item" role="menuitem" data-m40="rev">⭐ 리뷰</button>' +
         '<button type="button" class="m63-mm-item" role="menuitem" data-m40="fa" title="인재 시장 — 경력직 인재 영입">🤝 인재</button>' +
@@ -317,6 +339,13 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         mm.style.left = 'auto';
       }
       mm.hidden = false;
+      /* M6.6 — 짧은 화면(384×369)에서도 메뉴가 잘리지 않게: 넘치면 4px부터 스크롤 */
+      try {
+        mm.style.maxHeight = ''; mm.style.overflowY = '';
+        var vr2 = vp.getBoundingClientRect(), mr2 = mm.getBoundingClientRect();
+        if (mr2.height > vr2.height - 8) { mm.style.top = '4px'; mm.style.maxHeight = Math.max(60, Math.round(vr2.height - 8)) + 'px'; mm.style.overflowY = 'auto'; }
+        else if ((mr2.bottom - vr2.top) > vr2.height - 4) { mm.style.top = Math.max(4, Math.round(vr2.height - mr2.height - 4)) + 'px'; }
+      } catch (eFit) {}
       M63.moreOpen = true;
       stat.moreOpens++;
       try { if (window.__HA_M63_MORE_OPEN__) window.__HA_M63_MORE_OPEN__(); } catch (e) {}
@@ -498,6 +527,8 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       var out = [];
       try {
         var f = floorNow();
+        var _ck = [f, G.seq, G.zones.length, G.instances.length, stageNow(), (limit | 0), JSON.stringify(avoidRects || [])].join('|');
+        if (M63.ncCache && M63.ncCache.k === _ck) return JSON.parse(JSON.stringify(M63.ncCache.list));
         var cors = [];
         for (var i = 0; i < G.zones.length; i++) if (G.zones[i] && G.zones[i].type === 'corridor') cors.push(G.zones[i]);
         if (!cors.length) return out;
@@ -511,8 +542,10 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         var cands = [];
         for (var ci = 0; ci < cors.length; ci++) {
           var cz = cors[ci];
-          var minX = Math.max(0, cz.x1 - 4), maxX = Math.min(G.cols - 4, cz.x2 + 2);
-          var minY = Math.max(0, cz.y1 - 4), maxY = Math.min(G.rows - 4, cz.y2 + 2);
+          /* M6.6 [동명님 #14875·#14913] — 4×4 방이 복도와 공유 벽 1장으로 딱 붙는 flush 조건(dx==2 || dy==2)이
+             복도 위쪽·왼쪽에서도 성립하도록 스캔 시작을 -5 로 (기존 -4 는 dx/dy==1 이 되어 후보 0개). 전 층 공통. */
+          var minX = Math.max(0, cz.x1 - 5), maxX = Math.min(G.cols - 4, cz.x2 + 2);
+          var minY = Math.max(0, cz.y1 - 5), maxY = Math.min(G.rows - 4, cz.y2 + 2);
           for (var y1 = minY; y1 <= maxY; y1++) for (var x1 = minX; x1 <= maxX; x1++) {
             var rect = { x1: x1, y1: y1, x2: x1 + 3, y2: y1 + 3 };
             if (!(rect.x2 < cz.x1 || rect.x1 > cz.x2 || rect.y2 < cz.y1 || rect.y1 > cz.y2)) continue;
@@ -539,17 +572,31 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
           }
         }
         cands.sort(function (a, b2) { return a.score - b2.score; });
-        for (var s = 0; s < cands.length && out.length < limit; s++) {
-          var r2 = cands[s].rect;
-          var clash = false;
+        /* M6.6 [동명님 #14875·#14913] — 복도 위/아래/좌/우 골고루: 최고점 1개 + 다른 방향 1개 + 나머지 점수순 */
+        var sideOf63 = function (r) { return r.y2 < cz.y1 ? 'up' : (r.y1 > cz.y2 ? 'down' : (r.x2 < cz.x1 ? 'left' : 'right')); };
+        var clashWith63 = function (r2) {
           for (var o = 0; o < out.length; o++) {
             var orr = out[o].rect;
             /* M6.4 — 추천 자리끼리 겹치지 않게. (rect 는 벽 링 제외 좌표라 가장자리 2칸 차이 = 벽 1장 공유 딱 붙음 · 잔디 틈 0) */
-            if (!(r2.x2 + 1 < orr.x1 || r2.x1 - 1 > orr.x2 || r2.y2 + 1 < orr.y1 || r2.y1 - 1 > orr.y2)) { clash = true; break; }
+            if (!(r2.x2 + 1 < orr.x1 || r2.x1 - 1 > orr.x2 || r2.y2 + 1 < orr.y1 || r2.y1 - 1 > orr.y2)) return true;
           }
-          if (clash) continue;
-          out.push({ rect: r2, score: cands[s].score });
+          return false;
+        };
+        var _has63 = function (r) { for (var h = 0; h < out.length; h++) if (out[h].rect.x1 === r.x1 && out[h].rect.y1 === r.y1) return true; return false; };
+        for (var s = 0; s < cands.length && out.length < limit; s++) { if (clashWith63(cands[s].rect)) continue; out.push({ rect: cands[s].rect, score: cands[s].score, side: sideOf63(cands[s].rect) }); break; }
+        if (out.length >= 1 && out.length < limit) {
+          var fs63 = out[0].side;
+          for (var s2 = 0; s2 < cands.length && out.length < limit; s2++) {
+            if (sideOf63(cands[s2].rect) === fs63) continue;
+            if (clashWith63(cands[s2].rect)) continue;
+            out.push({ rect: cands[s2].rect, score: cands[s2].score, side: sideOf63(cands[s2].rect) }); break;
+          }
         }
+        for (var s3 = 0; s3 < cands.length && out.length < limit; s3++) {
+          var r3 = cands[s3].rect; if (_has63(r3) || clashWith63(r3)) continue;
+          out.push({ rect: r3, score: cands[s3].score, side: sideOf63(r3) });
+        }
+        try { M63.ncCache = { k: _ck, list: JSON.parse(JSON.stringify(out)) }; } catch (eC) {}
       } catch (e) {}
       return out;
     }
@@ -612,8 +659,17 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
             if (!qn || !qn.ok) continue;
             slots.push({ id: 'derived_next_' + nc[ni].rect.x1 + '_' + nc[ni].rect.y1, floor: f, kind: 'room', label: '방 ' + (nRoom + ni + 1), canvasLabel: '✨ 방 ' + (nRoom + ni + 1), hint: '복도 옆 다음 방 자리', rect: nc[ni].rect, state: 'ready', quote: qn, derived: true });
           }
-        } else if (f >= 1 && hasCorridor && baseRoomLeft === 0 && slots.length === 0) {
-          var nc2 = m63NextRoomCandidates(1, []);
+        } else if (f >= 1 && hasCorridor && baseRoomLeft === 0) {
+          /* M6.6 [동명님 #14913] — 2F~5F 도 1F 처럼: 청사진 방을 다 지으면 복도 연장 + 복도 위/아래/좌/우 빈 잔디공간에
+             추천 방 슬롯을 계속 내준다(기존에는 1F 만 복도 연장 슬롯·후보 방이 나왔음). */
+          var extListF = m63CorridorExtList();
+          var extRectsF = [];
+          for (var efi = 0; efi < extListF.length; efi++) extRectsF.push({ x1: extListF[efi].x1, y1: extListF[efi].y1, x2: extListF[efi].x2, y2: extListF[efi].y2 });
+          if (extListF.length) {
+            var eqF = extListF[0];
+            slots.push({ id: 'derived_ext_' + eqF.x1 + '_' + eqF.y1, floor: f, kind: 'corridor_ext', label: '복도 연장', canvasLabel: '✨ 복도 연장', hint: '빈 잔디 공간을 넓혀 추천 방 자리를 열어요', rect: { x1: eqF.x1, y1: eqF.y1, x2: eqF.x2, y2: eqF.y2 }, state: 'ready', derived: true, quote: { ok: true, total: eqF.cost, grand: eqF.cost, grandTxt: '복도 +5칸 확장 ' + num63(eqF.cost) + '원' } });
+          }
+          var nc2 = m63NextRoomCandidates(2, extRectsF);
           for (var nj = 0; nj < nc2.length; nj++) {
             var qn2 = m63QuoteKindAt('room', nc2[nj].rect);
             if (!qn2 || !qn2.ok) continue;
@@ -1603,7 +1659,8 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         var v0 = 0, weakest = null;
         for (var i = 0; i < defs.length; i++) { v0 += defs[i].v * defs[i].w / 100; if (!weakest || defs[i].v < weakest.v) weakest = defs[i]; }
         info.weakest = weakest ? weakest.name : '';
-        info.gap = Math.max(0, Math.round((87.5 - v0) * 10) / 10);   /* repStars 4.5 = 가중평균 87.5 */
+        info.weakestKey = weakest ? weakest.k : '';
+        info.gap = Math.max(0, Math.round((87.5 - v0) * 10) / 10);   /* repStars 4.5 = 목표 평균 87.5 */
         info.weighted = Math.round(v0 * 10) / 10;
       } catch (e) {}
       return info;
@@ -1612,14 +1669,29 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       try {
         stat.ratingOpens++;
         var inf = m63RatingInfo();
-        var html = '<div class="m63-rate"><p class="m63-fc-lead">⭐ 지금 평점 <b>' + inf.stars.toFixed(2) + '★</b> · 목표 4.5★까지 가중점수 <b>' + num63(inf.gap) + '점</b> 부족해요 (4.5★ = 5요소 가중평균 87.5).<br>체크아웃 리뷰 1개마다 15%씩 반영돼요 — 가장 약한 곳: <b>' + esc63(inf.weakest) + '</b></p>';
+        /* M6.6 [동명님 #14960·#14972] — 수학·공식 설명 제거: 지금→목표 한 줄 + 아이콘/점수/한 줄 + 알약 버튼 */
+        var RG = {
+          clean: { ico: '🧹', nm: '청결', desc: '방이 깨끗하면 올라가요', btn: '직원', act: 'clean' },
+          wait: { ico: '🛎️', nm: '대기시간', desc: '체크인이 빠르면 올라가요', btn: '직원', act: 'hire:reception' },
+          grade: { ico: '🛏️', nm: '시설등급', desc: '가구·시설을 높이면 올라가요', btn: '업그레이드', act: 'upgrade' },
+          kind: { ico: '😊', nm: '직원친절', desc: '식당·바 직원이 도우면 올라가요', btn: '직원', act: 'staff' },
+          price: { ico: '💰', nm: '가격만족', desc: '적정 가격을 유지하면 올라가요', btn: '', act: '' }
+        };
+        var html = '<div class="m63-rg">' +
+          '<div class="m63-rg-top"><span class="m63-rg-now">지금 <b>' + inf.stars.toFixed(2) + '★</b> → 목표 <b>4.5★</b></span>' +
+          '<span class="m63-rg-weak">가장 급한 곳: <b>' + esc63(inf.weakest) + '</b></span></div>';
         for (var i = 0; i < inf.factors.length; i++) {
-          var f = inf.factors[i];
-          html += '<div class="m63-row"><span>' + f.name + ' (' + f.w + '%)</span><b>' + f.v + '점' + (f.k === inf.weakestKey ? ' ⚠' : '') + '</b></div>' +
-            '<p class="m63-fc-lead" style="margin:0 0 6px;font-size:10.5px">↳ ' + esc63(f.tip) + (f.act ? (' <button type="button" class="m63-dbtn" data-m63rateact="' + esc63(f.act) + '">바로 하기</button>') : '') + '</p>';
+          var f = inf.factors[i]; var d = RG[f.k] || { ico: '⭐', nm: f.name, desc: '', btn: '', act: f.act || '' };
+          var weak = (f.k === inf.weakestKey);
+          html += '<div class="m63-rg-card' + (weak ? ' weak' : '') + '" data-m63ratekey="' + esc63(f.k) + '">' +
+            '<div class="m63-rg-l"><span class="m63-rg-ico">' + d.ico + '</span>' +
+            '<span class="m63-rg-mid"><span class="m63-rg-nm">' + esc63(d.nm) + (weak ? ' <em class="m63-rg-tag">★급해요</em>' : '') + '</span>' +
+            '<span class="m63-rg-desc">' + esc63(d.desc) + '</span></span></div>' +
+            '<div class="m63-rg-r"><b class="m63-rg-v">' + f.v + '점</b>' +
+            (d.act && d.btn ? '<button type="button" class="m63-rg-btn" data-m63rateact="' + esc63(d.act) + '">' + esc63(d.btn) + '</button>' : '') + '</div></div>';
         }
         html += '<div class="m63-acts"><button type="button" class="m63-no" data-m63rateclose="1">닫기</button></div></div>';
-        openModal('⭐ 평점 올리기 — 4.5★ 경로', html, function (body) {
+        openModal('⭐ 평점 올리기', html, function (body) {
           try {
             var bs = body.querySelectorAll('[data-m63rateact]');
             for (var bi = 0; bi < bs.length; bi++) bs[bi].addEventListener('click', function (ev) {
@@ -1627,7 +1699,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
               var act = this.getAttribute('data-m63rateact');
               try { closeModal(); } catch (e1) {}
               if (act === 'upgrade') { try { if (window.__HA_M62__ && __HA_M62__.upgradeConfirm) __HA_M62__.upgradeConfirm(); } catch (e2) {} }
-              else if (act === 'staff') { try { if (window.__HA_M40__ && __HA_M40__.openStaff) __HA_M40__.openStaff(); } catch (e3) {} }
+              else if (act === 'staff' || act === 'clean') { try { if (window.__HA_M40__ && __HA_M40__.openStaff) __HA_M40__.openStaff(); } catch (e3) {} }
               else m63Recover(act, {});
             });
             var cl = body.querySelector('[data-m63rateclose]');
@@ -1897,7 +1969,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
               M63._repTipAt = now;
               var inf = m63RatingInfo();
               var wk = ''; for (var k = 0; k < inf.factors.length; k++) if (inf.factors[k].name === inf.weakest) wk = inf.factors[k];
-              /* M6.5.6 [뮤즈 #547 P2] 미완공 시설이 있을 때만 안내 — 전 시설 완공 후엔 토스트 숨김 */
+              /* M6.6.0 [뮤즈 #547 P2] 미완공 시설이 있을 때만 안내 — 전 시설 완공 후엔 토스트 숨김 */
               var fsNow = null; try { fsNow = (window.__HA_M65__ && __HA_M65__.facilityState) ? __HA_M65__.facilityState() : null; } catch (eFs) {}
               var allFacBuilt = !!(fsNow && (fsNow.facCount || 0) >= 5);
               if (wk && !allFacBuilt) toast63('⭐ ' + st.toFixed(1) + '★ — 새 시설을 열면 별점이 쑥 올라가요!');

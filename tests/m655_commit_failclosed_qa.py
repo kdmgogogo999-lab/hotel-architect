@@ -31,7 +31,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.6'
+BUILD = 'M6.6.0'
 COLORS = (72, 48, 30)
 PIN_PREFIX = 'ha_m654_restore_candidate_'
 
@@ -810,8 +810,12 @@ def _build_quest_facility(pg, upto, qid, floor_idx):
     pg.evaluate("(qid) => { try { closeModal(); } catch(e){} __HA.G.cash = 200000; __HA_M64__.openQuestPopup(qid); }", qid)
     pg.wait_for_timeout(200)
     r1 = pg.evaluate("() => { const b = document.querySelector('[data-m64qgo]'); return b ? (b.click(), true) : false; }")
-    pg.wait_for_timeout(350)
-    r2 = pg.evaluate("() => { const b = document.querySelector('[data-m63facok]'); return { has: !!b, txt: b ? (b.textContent || '').trim() : null }; }")
+    # M6.6 — 헤드리스 소프트웨어 렌더에서 층 전환+확정 모달이 ~850ms 까지 걸리는 경우가 있어 대기를 여유 있게(단언 동일)
+    r2 = {'has': False, 'txt': None}
+    for _w in range(18):
+        pg.wait_for_timeout(100)
+        r2 = pg.evaluate("() => { const b = document.querySelector('[data-m63facok]'); return { has: !!b, txt: b ? (b.textContent || '').trim() : null }; }")
+        if r2['has']: break
     assert_true(r1 and r2['has'], ('S5: 시설 퀘스트 확정 모달', qid, r1, r2))
     pg.evaluate("() => { const b = document.querySelector('[data-m63facok]'); if (b) b.click(); }")
     pg.wait_for_timeout(450)

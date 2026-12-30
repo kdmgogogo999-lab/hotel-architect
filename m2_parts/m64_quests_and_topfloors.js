@@ -3,13 +3,13 @@
  *        4F 몽글 댄스홀 · 5F 구름 위 스카이라운지 · 2~5F 기본 중앙 복도 ·
  *        일상 대사 숨김 + 머리 위 감정 아이콘 배지
  *   [동명님 #13679·#13720·#13737·#13824·#13856·#13870 · GPT #517 · 뮤즈 #519 · GPT #534/뮤즈 #535]
- *   · BUILD=M6.5.6
+ *   · BUILD=M6.6.0
  * ========================================================================= */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.5.6';
+  var B = 'M6.6.0';
   var M64 = {
     build: B,
     stats: { questOpens: 0, questDones: 0, rewards: 0, skippedRoles: 0, popups: 0, legacySkip: 0,
@@ -102,15 +102,22 @@
   reg64({ id: 'SK03', zone: 'skylounge', name: '별빛 티테이블', fp: '1x1', tier: 3, comfort: 14, cap: 2, zoneTags: ['skylounge_core'],
     base: 'RES01', emoji: '🫖', color: '#e6c27a', shape: 'block', power: 1,
     desc: '별빛이 은은하게 비치는 작은 티테이블.' });
+  /* M6.6 — 스카이라운지 전용 서비스 바 (오픈 라운지 카운터) */
+  reg64({ id: 'SK04', zone: 'skylounge', name: '구름 서비스 바', fp: '2x1', tier: 4, comfort: 18, cap: 1, zoneTags: ['skylounge_core'],
+    base: 'BAR01', emoji: '🍹', color: '#c58ad8', shape: 'counter', power: 2,
+    desc: '구름 위에서 한 잔 — 라운지 한가운데서 노을을 담아내는 오픈 서비스 바.' });
 
   /* 프리셋 등록 (m46 프리셋 목록에 합류) */
+  /* M6.6 [동명님 #14695·#14707] — 현실 인테리어 재배치
+     · 4F 몽글 댄스홀: 중앙 DJ 부스((2,1)~(3,1)) + 바로 앞 중앙 댄스 플로어((2,2)~(3,2)) + 가장자리 별빛 무대((0,1)~(1,2)) · 입구 통로는 정면 전체
+     · 5F 스카이라운지: 전망창(북쪽 벽 (0,0)~(1,0)) · 마주보는 구름 소파 2개((3,0),(5,0)) 사이 별빛 티테이블((4,0)) · 남쪽 구름 서비스 바((0,2)~(1,2)) */
   var M64_PRESETS = [
     { key: 'dancehall', zone: 'dancehall', name: '몽글 댄스홀', short: '댄스홀', emoji: '🪩', w: 6, h: 3, floor: 'carpet',
-      items: ['DH01', 'DH02', 'DH03'], sub: '무대+플로어+DJ',
-      layout: [['DH01', 1, 1, 0], ['DH02', 3, 1, 0], ['DH03', 4, 2, 0]] },
+      items: ['DH01', 'DH02', 'DH03'], sub: '중앙 DJ 부스 + 댄스 플로어',
+      layout: [['DH03', 2, 1, 2], ['DH02', 2, 2, 1], ['DH01', 0, 1, 0]] },
     { key: 'skylounge', zone: 'skylounge', name: '구름 위 스카이라운지', short: '스카이라운지', emoji: '🌇', w: 6, h: 3, floor: 'marble',
-      items: ['SK01', 'SK02', 'SK02', 'SK03', 'SK03'], sub: '전망창+소파+티테이블',
-      layout: [['SK01', 0, 0, 0], ['SK03', 0, 2, 0], ['SK02', 1, 2, 0], ['SK02', 3, 2, 0], ['SK03', 5, 2, 0]] }
+      items: ['SK01', 'SK02', 'SK02', 'SK03', 'SK04'], sub: '전망창+마주보는 소파+서비스 바',
+      layout: [['SK01', 0, 0, 0], ['SK03', 4, 0, 0], ['SK02', 3, 0, 1], ['SK02', 5, 0, 3], ['SK04', 0, 2, 0]] }
   ];
   /* 프리셋 등록도 해당 층 해금 후에만 (해금 전 구역 카드/세트 목록 노출 0) */
   function m64RegisterPreset64(key) {
@@ -204,7 +211,7 @@
   } catch (eRI) { M64.stats.errors++; }
 
   /* ======================================================================
-   * 2-b) M6.5.6 [동명님 #14492 · #14512 · #14523] 전담 직원 4종 일반 고용
+   * 2-b) M6.6.0 [동명님 #14492 · #14512 · #14523] 전담 직원 4종 일반 고용
    *   바텐더 · 헬스장 관리 · DJ 호스트 · 라운지 매니저 — 해당 시설이 지어져 있으면
    *   [직원] 탭 · 직원 빠른 고용 모달에 고용 카드 노출(없는 시설은 숨김).
    *   계약비: 바텐더 120 · 헬스장 관리 100 · DJ 호스트 150 · 라운지 매니저 180원 (일당 기존 유지)
@@ -212,6 +219,9 @@
    * ====================================================================== */
   var M655_FAC_ROLE_ZONE = { bartender: 'bar', gymkeeper: 'gym', dj: 'dancehall', loungemgr: 'skylounge' };
   var M655_FAC_ROLE_ORDER = ['bartender', 'gymkeeper', 'dj', 'loungemgr'];
+  /* M6.6 [동명님 #14678] — 시설 미보유 시 보여 줄 잠김 카드 문구 */
+  var M655_FAC_ROLE_LABEL = { bartender: '바텐더', gymkeeper: '헬스장 관리', dj: 'DJ 호스트', loungemgr: '라운지 매니저' };
+  var M655_FAC_ROLE_FACNAME = { bartender: '바', gymkeeper: '헬스장', dj: '댄스홀', loungemgr: '스카이라운지' };
   function m655FacilityRoleVisible(role) {
     try {
       var zone = M655_FAC_ROLE_ZONE[role];
@@ -288,6 +298,18 @@
                   '<span class="tool-name">' + esc64(info.name) + ' (' + staffCount(role) + '명)</span>' +
                   '<span class="tool-cost">' + hireCost(role).toLocaleString() + '원</span>' +
                   '<span class="tool-meta">일당 ' + info.wage + '원~</span></button>';
+              }
+              /* M6.6 [동명님 #14678] — 시설이 아직 없으면 숨기지 않고 🔒 잠김 카드로 미리 표시 */
+              for (var lk = 0; lk < M655_FAC_ROLE_ORDER.length; lk++) {
+                var lrole = M655_FAC_ROLE_ORDER[lk];
+                if (m655FacilityRoleVisible(lrole)) continue;
+                if (strip.querySelector('[data-m66lockrole="' + lrole + '"]')) continue;
+                var lfac = M655_FAC_ROLE_FACNAME[lrole] || '', llab = M655_FAC_ROLE_LABEL[lrole] || lrole;
+                add += '<button type="button" class="tool-card m66-strip-lock locked" data-m66lockrole="' + lrole + '">' +
+                  '<span class="tool-emoji">🔒</span>' +
+                  '<span class="tool-name">' + esc64(llab) + '</span>' +
+                  '<span class="tool-cost">🔒 ' + esc64(llab) + '</span>' +
+                  '<span class="tool-meta">' + esc64(lfac) + ' 완공 시 열림</span></button>';
               }
               if (add && typeof strip.insertAdjacentHTML === 'function') strip.insertAdjacentHTML('beforeend', add);
             }
@@ -522,7 +544,7 @@
           break;
         }
       }
-      /* 대기 중인 팝업을 띄운다 — M6.5.6: 모달이 닫혀 있으면 즉시, 다른 모달이 떠 있으면 짧게 재시도 후 표시 */
+      /* 대기 중인 팝업을 띄운다 — M6.6.0: 모달이 닫혀 있으면 즉시, 다른 모달이 떠 있으면 짧게 재시도 후 표시 */
       if (S.pendingPopup) {
         var Dp = questById(S.pendingPopup);
         var stp = Dp ? S.quests[Dp.id] : null;
@@ -583,7 +605,7 @@
     try {
       var mb = document.getElementById('modalBg');
       if (mb && (mb.classList.contains('show') || (mb.style && mb.style.display === 'flex' && !mb.classList.contains('hidden')))) return true;
-      /* M6.5.6 — 타이틀(인트로) 위로 퀘스트 팝업이 겹쳐 뜨지 않게: 인트로가 열려 있으면 대기 */
+      /* M6.6.0 — 타이틀(인트로) 위로 퀘스트 팝업이 겹쳐 뜨지 않게: 인트로가 열려 있으면 대기 */
       try { if (window.__HA_M34__ && typeof __HA_M34__.isIntroOpen === 'function' && __HA_M34__.isIntroOpen()) return true; } catch (eM34) {}
       var ip = document.getElementById('inspectPanel'); if (ip && ip.classList.contains('show')) return false;
       if (typeof modalOpen === 'function') { try { if (modalOpen()) return true; } catch (e0) {} }
@@ -598,7 +620,7 @@
       var cash = Math.floor(g.cash || 0);
       var pct = tgt > 0 ? Math.max(0, Math.min(100, Math.round(cash / tgt * 100))) : 100;
       var canGo = (cash >= tgt);
-      /* M6.5.6 [뮤즈 #547 P2] 방4(레스토랑) 팝업 보상 중복 표기 제거 — rewardTxt 에 이미 있는 항목은 반복하지 않음 */
+      /* M6.6.0 [뮤즈 #547 P2] 방4(레스토랑) 팝업 보상 중복 표기 제거 — rewardTxt 에 이미 있는 항목은 반복하지 않음 */
       var frag = D.reward.filter(function (r) { return String(D.rewardTxt || '').indexOf(r.label) === -1; }).map(function (r) { return '· ' + r.label; }).join('<br>');
       var html = '<div class="m64q">' +
         '<span class="m64q-badge">✨ 새 시설 퀘스트</span>' +
@@ -705,7 +727,7 @@
   /* m63 시설 설치 확정/실패 후 훅 */
   function onAfterSuccess64(kind, zone) {
     try { m64QuestTick(true); syncChipAttr64(); } catch (e) { M64.stats.errors++; }
-    /* M6.5.6 — 완공 직후 퀘스트 판정이 한 박자 늦게 갱신되더라도 팝업이 250ms 안에 뜨도록 짧은 재판정 */
+    /* M6.6.0 — 완공 직후 퀘스트 판정이 한 박자 늦게 갱신되더라도 팝업이 250ms 안에 뜨도록 짧은 재판정 */
     try { setTimeout(function () { try { m64QuestTick(true); syncChipAttr64(); } catch (e1) {} }, 30); } catch (e0) {}
     try { setTimeout(function () { try { m64QuestTick(true); syncChipAttr64(); } catch (e2) {} }, 90); } catch (e3) {}
   }

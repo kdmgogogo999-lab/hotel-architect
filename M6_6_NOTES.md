@@ -1,0 +1,109 @@
+# M6.6.0 — 「나홀로 호텔 키우기」 평판 코칭·칭찬·인재시장탭·시설재배치·리텐션 (동명님 #14642·#14663·#14678·#14695·#14707·#14762·#14778·#14722~#14754)
+
+- 빌드: `BUILD=M6.6.0` · `data-build-end="M6.6.0"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105`
+- 소스: `m2_parts/m66_retention_coaching.js` (신규) + `m40_extras.js` · `m46_extras.js` · `m64_quests_and_topfloors.js` · `m43_extras.js` · `m63_simple_ux.js` + `build_m3.py`
+- 검증: `tests/m66_dopamine_ux_qa.py` (S0~S6 ALL PASS, `data/m66_report.json`)
+- 회귀 PASS: `tests/m656_title_ux_qa.py` · `tests/m655_commit_failclosed_qa.py` · `tests/m64_topfloors_and_quests_qa.py` · `tests/verify_m1.py` · `tests/m42_overlap_audit.py` · `tests/ui_smoke.py`
+
+## 1) 평판 원인 코칭 & 도파민 칭찬 루프 (#14642) — `m66_retention_coaching.js`
+- `m66Diagnose()` — 전 층 인스턴스(`__HA_M61__.__M.floors[f].instances`)와 `G.guests` 상태로 병목 진단(우선순위 점수 정렬):
+  - `broken` — 고장난 가구 1개 이상 → `"고장난 가구 때문에 손님이 아쉬워해요"` + **`[수리하기]`**(즉시 수리) / **`[수리공 고용]`**(수리공 0명일 때)
+  - `clean` — 더러운 객실(인스턴스 `dirty`) 1개 이상 & (청소 직원 0명 또는 2개 이상) → `"청소가 늦어 평판이 내려가고 있어요"` + **`[청소 직원 고용]`**
+  - `serve` — `waitServe` 손님 1명 이상 & (서빙 0 또는 요리사 0 또는 2명 이상) → `"서빙이 밀려 평판이 내려가고 있어요"` + **`[서빙 직원 고용]`**
+  - `front` — `waitFront` 2명 이상 → `"프런트가 밀리고 있어요"` + **`[리셉션 고용]`**
+- 코칭 카드 `#m66Coach` (뷰포트 좌상단 고정, `top:62px` · `width:min(262px, 100%-122px)`) — 모달·인트로·점검 패널·메뉴·컨텍스트 바·리뷰 카드가 떠 있을 때 자동 숨김. 표시 쿨다운 14게임초 · ✕ 닫기 쿨다운 50게임초.
+- 원터치 해결 → `m66Hire(role,key)` (실제 `hireStaff`) / `m66RepairNow()` (고장 인스턴스 `ready` 복구 + repair 잡 정리). 해결 직후 `pending[key]` 등록 → `m66EvalPending()` 이 실제 병목 감소(`dirty`/`waitServe`/`waitFront`/`broken` 카운트 감소)를 확인하면 즉시:
+  - 칭찬 토스트 `showToast()` · SFX `AudioFX.play('fanfare')` (OpenAssets marimba 재사용) · 반짝 연출 `#m66SparkFx`(✨⭐ 7개, 0.95초)
+  - 평판 요인 상향: clean +20(청결) → `"👍 좋아요! 청소 직원이 합류해서 평판이 올라갔어요 (+0.2★)"` · serve `wait+30·kind+8` → `"✨ 서빙 속도가 빨라졌어요! 손님 만족도가 쑥 올랐어요"` · front `wait+20·kind+12` · broken `grade+12·clean+8` → `"✨ 고장난 가구를 고쳤더니 손님 만족도가 쑥 올랐어요!"`
+  - 실측 델타(★) 는 `repStars()` 변화량을 소수 1자리로 표시, `M66.praiseLog` 에 기록(`sfx`, `sparkle`, `audio` 포함).
+- 중간 성취 칭찬: ① 새 리뷰가 3개 연속 ★4.0 이상이면 `"🌟 연속 고평점 리뷰 3개! 손님들이 반해요 — 지금 이 흐름 최고예요!"` (25게임초 쿨다운) ② `rollDay` 래핑 — 병목 없는 날 + `report.net >= 0` + `report.day >= 2` → `"🎉 병목 없이 하루 운영 성공! 오늘 호텔이 참 매끄러웠어요"` (2게임일 쿨다운).
+
+## 2) 인재 시장(구인시장) 접근성 개선 (#14663) — `m40_extras.js` + `m66_retention_coaching.js`
+- `[직원]` 창(`👷 직원 빠른 고용`) 상단 탭 바 `[빠른 고용] | [🤝 인재 시장]` (`role=tab`, `data-m66stab="quick"|"talent"`).
+- 3단계 전: `🤝 인재 시장 🔒` 탭 유지 + 클릭 시 `showToast('3단계 달성 시 열려요!')`.
+- 3단계 이상: 탭 클릭 → `closeModal()` + `__HA_M38__.openFA()` (인재 시장 모달 `🤝 인재 시장 · 매각 & 스카우트`). 기존 `⋯ 더보기 → 🤝 인재`·직원 모달 하단 `🤝 인재 시장` 버튼 유지.
+- 3단계 달성 순간(`hookGoal(i===2)` 래핑): 목표 달성 모달 하단에 **`[🤝 인재 시장 바로 가기]`** (`#m66TalentGo`) 버튼 추가 + 모달을 닫으면 `#m66TalentToast` (`🎉 3단계 달성! 구인 시장이 열렸어요` + **`[🤝 인재 시장 바로 가기]`** `#m66TalentToastGo`) 9초 표시. 클릭 → 인재 시장 모달.
+
+## 3) 전담 직원 4종 잠김 미리보기 카드 (#14678) — `m40_extras.js` · `m64_quests_and_topfloors.js`
+- 시설 미보유 시 숨기지 않고 `🔒` 잠김 카드(`data-m66locked="<role>"` · `data-m40hire` 없음 → 고용 불가)로 미리 표시:
+  - `🔒 바텐더 — 바 완공 시 열림` · `🔒 헬스장 관리 — 헬스장 완공 시 열림` · `🔒 DJ 호스트 — 댄스홀 완공 시 열림` · `🔒 라운지 매니저 — 스카이라운지 완공 시 열림`
+- 시설 완공 시(**valid**) 기존처럼 즉시 고용 카드(바텐더 120 · 헬스장 관리 100 · DJ 호스트 150 · 라운지 매니저 180원, 퀘스트 무료 1명 0원 유지)로 전환. `[직원]` 도구 스트립(strip staff 모드)에도 `data-m66lockrole` 잠김 카드 추가(클릭 시 `🔒 OO 완공 시 열림` 토스트).
+- 잠김 카드에는 `.m40-sq-main`·`<b>`·`<small>` 클래스 미사용 → 기존 m656 S6 문구 잘림 검사·m655 S5a `[data-m40hire]` 검사와 충돌 0.
+
+## 4) 전 시설 현실 인테리어 방향·동선 재배치 (#14695·#14707) — `m46_extras.js` · `m64_quests_and_topfloors.js` · `m43_extras.js`
+- 신규 건설·자동 배치·청사진 견적에만 적용 — **기존 세이브의 가구/벽/문은 강제 이동·파괴 0**.
+- 고정 layout (연결성 `m43InteriorConnected`·문 앞 칸 reserve·벽 교차 0 보장):
+  1. **식당(6×3)** — 중앙 통로(y=1 전체) · 통로를 사이에 두고 마주보는 테이블 `(4,0)↔(4,2)` + 입구쪽 테이블 `(0,0),(1,0)` · 남쪽 오픈 주방 카운터 `RES03(0,2~1,2)` + `RES04`,`RES05`,`RES07`. 회전(3×6)은 `m46RotLayout` 이 layout 을 90° 시계회전(`(x,y)→(H-1-y,x)`, rot+1).
+  2. **바(5×3)** — 중앙 오픈 바 카운터 `BAR01(1,1~2,1)` · 카운터를 바라보는 스툴 `BAR02(1,2),(2,2)` · 동쪽 벽 술선반 `BAR03(4,0)`·네온 `BAR05(4,1)`.
+  3. **헬스장(4×3)** — 가운데 스트레칭 매트 `GYM04(1,1~1,2)` · 모서리 사이클 `GYM02(0,0)`·거울벽 `GYM05(3,0~3,1)` · 사물함 `GYM06(0,1)`·정수기 `GYM07(0,2)`.
+  4. **4F 몽글 댄스홀(6×3)** — 중앙 DJ 부스 `DH03(2,1~3,1)` · 바로 앞 중앙 댄스 플로어 `DH02(2,2~3,2)` · 가장자리 무대 `DH01(0,1~1,2)` · 정면 입구 통로 전체.
+  5. **5F 구름 위 스카이라운지(6×3)** — 전망창 `SK01(0,0~1,0)` · 마주보는 구름 소파 `SK02(3,0~3,1, E)` ↔ `SK02(5,0~5,1, W)` 사이 별빛 티테이블 `SK03(4,0)` · 남쪽 구름 서비스 바 **`SK04(0,2~1,2)`**(신규 아이템, `skylounge_core`, 2×1, cap 1, comfort 18).
+- `m43PresetLayout` 자동 배치 점수: 시설(식당·바·헬스장·댄스홀·스카이라운지·스파) 바닥 가구는 벽향 점수 대신 **중앙 거리 + 기존 가구 인접 밀집 패널티**로 통로·시선 확보(벽부착 아이템은 기존 벽 점수 유지).
+- 검증 S4: 5개 시설 신규 건설 → 벽 교차 0 · 문 막힘 0 · 내부 연결 100% · 문=복도 쪽(y9) · 5종 모두 손님 실제 이용 `used ≥ 1` · 스크린샷 `screenshots/m66_facilities_layout.png`.
+
+## 5) 리텐션 & 확장 티저 (#14762·#14778·#14722~#14754) — `m66_retention_coaching.js` · `m63_simple_ux.js`
+- **오늘의 미션 3개 + 연속 출석 보너스** (`G.m66` — `snapshot/restore` 에 `s.m66` 포함, 구 세이브는 없는 필드 기본값으로 자동 호환):
+  - HUD 칩 `#m66MissionChip` (`🎁 미션 0/3`, 우상단 `right:54px; top:6px`) + `⋯ 더보기 → 🎁 오늘의 미션` 진입.
+  - 미션(매일 자동 3개): `손님 3명 맞이하기`(`stats.checkins` +3) · `리뷰 2개 받기`(`stats.reviewsTotal` +2) · 시설 보유 시 `시설 이용 2번` (served 합산 +2), 미보유 시 `방·가구에 투자하기 1회`(`daily.capex` +1). 기준값은 그날 첫 생성 시점 스냅샷.
+  - 연속 출석: 오늘 첫 출석 체크 시 `보너스 = min(50, 10 × 연속일수)` 원 즉시 지급(전날 출석 시 연속 +1, 끊기면 1일차). 최고 연속·누적 일수 표시. 3개 모두 완료 시 `🎁 오늘의 미션 완성 보상 받기 (+30원)`.
+- **DM소프트 확장 유니버스 티저 카드** — `⋯ 더보기 → 🗺️ 다음 이야기` (`#m63MoreMenu [data-m63="roadmap"]` → `m66OpenRoadmap`):
+  - 1단계 `나홀로 호텔 키우기` *(플레이 중)* · 2단계 `2호점 (해변 리조트·료칸)` — `🔒 추후 업데이트 예정 · ★4.0 해금` · 3단계 `나홀로 귀여운 게임회사 키우기` — `🔒 추후 업데이트 예정 · 2단계 ★4.0 해금` · 4단계 `나홀로 귀여운 관광지 키우기` — `🔒 추후 업데이트 예정 · 3단계 ★4.0 해금`
+  - 하단: `모든 단계는 하나의 통합 지갑으로 연결돼 나중에 '나홀로 귀여운 도시 키우기'로 확장돼요!`
+  - 2~4단계는 버튼·링크 없는 잠김 행(클릭 무반응 = 미구현 진입 차단). 현재 평점(★x.x) 표시.
+- `⋯ 더보기` 메뉴 항목 2개 추가(`🎁 오늘의 미션`, `🗺️ 다음 이야기`) + 짧은 화면(384×369)에서 메뉴가 넘치면 4px부터 스크롤되도록 `m63OpenMore` 보정.
+
+## 공개 API `window.__HA_M66__`
+`stats() · resetStats() · counts() · diagnose() · coachState() · tick() · act(key) · hire(role,key) · repairNow() · praiseLog() · lastPraise() · lastMid() · pending() · resetRun() · busy() · openMissions() · missionsInfo() · claimAttend() · claimMissionAll() · openRoadmap() · showTalentToast() · gotoTalent() · quoteInfo(key,rect) · layoutDebug(key,rect,opts)`
+
+## 테스트 하네스 메모
+- 구 회귀 테스트 `BUILD` 상수를 `M6.6.0` 으로 동기화(`m656_title_ux_qa.py` 의 `introBusy64` 토큰은 `BUILD in m64` 로 일반화). `m655_commit_failclosed_qa.py` 의 시설 퀘스트 확정 모달 대기만 350ms 고정 → 최대 1.8s 폴링으로 바꿈(헤드리스에서 층 전환+모달이 855ms 까지 걸리는 경우 대비 · 단언 동일).
+- `m64_topfloors_and_quests_qa.py` S2 `use1.modal`·S3 확정 모달은 실시간 틱 경계에 따라 드물게 흔들리는 기존 레이스가 있어 재실행으로 PASS 확인.
+- `m42_overlap_audit.py` 의 `ctxBar x inspectPanel` 도 실시간 상태(고장·미완성 구역 수)에 따라 달라지는 기존 변동성(직전 빌드에서도 동일 재현) → 0건 PASS 확인.
+
+
+---
+
+## ★ 마무리 단계 긴급 추가 반영 (동명님 실기기 #14875 · #14913 · #14925 · #14960 · #14972 · #15081)
+
+### 1) [P1] 방 추천 슬롯 off-by-one — 복도 위·왼쪽 빈 땅 차단 (#14875 · #14913)
+- `m63_simple_ux.js` `m63NextRoomCandidates` 스캔 시작 `minX = cz.x1 - 5`, `minY = cz.y1 - 5` (기존 -4 는 4×4 방 flush 조건 dx==2/dy==2 와 맞지 않아 위·왼쪽 후보 0개). 전 층(1F~5F) 공통 적용.
+- 후보 선택에 방향 다양화 추가: 최고점 1개 + **다른 방향(위/아래/좌/우) 1개** + 나머지 점수순 → 복도 아래 자리만 몰리지 않고 위쪽(`y2 = cz.y1-2`) 자리도 추천 슬롯으로 표시.
+- `m63NextRoomCandidates` 결과를 상태(층·seq·zone/inst 수·stage·avoid) 키로 메모이즈(`M63.ncCache`) → 슬롯 재계산 52ms→6ms.
+
+### 2) 2F~5F 복도 연장 슬롯 (#14913)
+- `m63ActiveSlots` 상층(f>=1) 분기: 청사진 방을 다 지으면(`baseRoomLeft === 0`) 1F 처럼 `corridor_ext`(복도 연장) 슬롯 + 추천 방 후보 2개를 계속 내준다(기존엔 1F 만). 2F에서 2탭 건설 → 복도 4..19 → 4..24 (+5칸) 실제 확장 확인.
+
+### 3) [P1] 전담 직원 4종 투명인간 수정 (#14925)
+- 원인: 아틀라스에 `staff:reception|cleaner|builder|repair|server` 만 존재 → `bartender·gymkeeper·dj·loungemgr` 키 미존재 → 본체 미렌더 + `🍸` 등 작업 이모지만 표시.
+- `m3_view.js`: `STAFF_SPRITE_ROLE = { chef:'server', bartender:'reception', gymkeeper:'cleaner', dj:'builder', loungemgr:'reception' }` + `staffSpriteRole()` 적용.
+- 안전 폴백: `charFrameKey`·`blitKey` 모두 없는 `staff:*` 키 → `staff:reception:0:*` 로 폴백.
+- QA용 `M3_CHAR_DRAW/OK/MISS` 카운터 + `__HA_VIEW3D__.charDrawStats()` / `resetCharDraw()` / `staffSpriteRole()` 공개. S4에서 6역할(bartender/gymkeeper/dj/loungemgr/chef/server) 모두 `FR[key]` 존재 + draw>0 + miss 0 검증.
+- `m52_extras.js` `m52BuildFrame`: 다른 층 손님의 포즈·💤 오버레이가 현재 층에 둥둥 뜨지 않게 `__HA_M61__.isOnActive(g)` 로 스킵(층 불일치 0).
+
+### 4) 4F 구버전 노란 힌트 박스 제거 (#15081)
+- `m3_view.js`: `_m611ShowHint = (!G.zones.length && !G.instances.length)` — 상층에 복도·시설·방 구역이 하나라도 있으면 `🛏️ N층 객실/복도를 지어 보세요` 힌트 미표시(청사진 슬롯이 안내). S4b에서 4F(hint null) 검증.
+
+### 5) 2줄 토스트 y 클램프 (#14875 · #14913)
+- `m66ToastClamp`: 토스트 표시 시 HUD(#m62Hud)·경고띠(#alertStrip)·미션 칩(#m66MissionChip)·리뷰 카드(#m62ReviewCard)·코칭 카드(#m66Coach)와 가로로 겹치는 것들의 bottom+4px 아래로 top 클램프(최대 뷰포트 55%). MutationObserver + 330ms 틱 + 코칭 표시/숨김 시 호출. 2줄 스택(m612-stack) 포함 겹침 0px.
+
+### 6) ⭐ 평점 올리기 모달 결론형 단순화 (#14960 · #14972)
+- 제목 `⭐ 평점 올리기`. 수학/공식 문구(`가중평균 87.5` · `15%씩` · `(25%)` · `가장 약한 …`) 전부 제거.
+- 상단 한 줄 `지금 3.89★ → 목표 4.5★` + `가장 급한 곳: 시설등급`.
+- 5요소 카드(이모지·항목명·점수·한 줄 안내·우측 알약 버튼, 최약 항목 `★급해요` 하이라이트 · `data-m63ratekey`):
+  - 🧹 청결 / 방이 깨끗하면 올라가요 / [직원]
+  - 🛎️ 대기시간 / 체크인이 빠르면 올라가요 / [직원]
+  - 🛏️ 시설등급 / 가구·시설을 높이면 올라가요 / [업그레이드]
+  - 😊 직원친절 / 식당·바 직원이 도우면 올라가요 / [직원]
+  - 💰 가격만족 / 적정 가격을 유지하면 올라가요
+- 기존 동작 유지: [직원]→직원 빠른 고용 · [업그레이드]→업그레이드 확인 · 가장 약한 항목 하이라이트. `info.weakestKey` 추가.
+
+### 7) UI 톤 정리 (#14972)
+- 오늘의 미션: 출석 완료/힌트/노트 짧게(`3개 모두 완료 → +30원`, `🔄 매일 새로 · 🔥 연속 출석 최대 +50원`), 미션 행 중복 숫자 제거.
+- 다음 이야기: 리드 `DM소프트 유니버스 · 지금 ★3.0 → 다음 ★4.0`, 각 단계 한 줄 아이콘 요약, 푸터 `💳 하나의 통합 지갑으로 연결 — 나중에 '나홀로 귀여운 도시 키우기'로 확장!`, 안내 `🔒 2~4단계 추후 업데이트 예정 · 지금은 ★4.0 목표!`.
+- 직원 잠김 카드: `준비 중` 태그 제거(🔒 바텐더 · 바 완공 시 열림).
+
+### 8) 테스트 (tests/m66_dopamine_ux_qa.py)
+- S0 토큰 확장(p1_staff_sprite · rating_guide_simple · toast_clamp · room_scan_minus5 · upper_hint_hidden).
+- S4: 6역할 스프라이트 프레임/드로우/미스 검증 + 미존재 staff 키 폴백 검증.
+- **S4b 신규**: 2F 청사진 방 2개 후 ① 복도 위쪽(y2=5) 추천 방 슬롯 + ② 복도 연장 슬롯 → 2탭 건설 → 공유 벽 1장(dy=2, 벽 3+문 1) · 문 복도 연결 · 문 앞 막힘 0 · 내부 연결 100% · 복도→문→침대 BFS 동선 · **실제 자연 입실 체크인 → 새 2F 방(roomUid) 배정 → 2F에서 inRoom 도착** · 2F 복도 연장 2탭(+5칸) · 4F 힌트 미표시 · 평점 모달(제목·문구 0·5카드·버튼·최약 하이라이트·[직원]→직원 창) · 2줄 토스트 클램프(겹침 0px).
+- S5 문구 토큰 갱신(통합 지갑 푸터). S0~S6 + S4b 전부 ALL PASS.

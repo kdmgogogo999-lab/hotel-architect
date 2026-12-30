@@ -1,6 +1,6 @@
 {
- "build": "M6.5.5",
- "ts": "2026-12-30 11:38:38",
+ "build": "M6.6.0",
+ "ts": "2026-12-30 15:56:15",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -85,7 +85,7 @@
   "restaurant": {
    "cashDelta": 4500,
    "ledger": {
-    "at": 3.1999999999999966,
+    "at": 3.4999999999999956,
     "day": 1,
     "roles": [
      "chef",
@@ -109,8 +109,8 @@
     {
      "id": "s_69",
      "m64": "q_bar",
-     "x": 15,
-     "y": 11
+     "x": 16.213453742061365,
+     "y": 10.07115124735379
     }
    ]
   },
@@ -119,21 +119,21 @@
     "state": "done",
     "openedAt": 0.1,
     "prompted": true,
-    "builtAt": 3.1999999999999966,
+    "builtAt": 3.4999999999999956,
     "used0": 0,
-    "doneAt": 14.45000000000007
+    "doneAt": 14.600000000000072
    },
    "q_bar": {
     "state": "done",
-    "openedAt": 14.45000000000007,
+    "openedAt": 14.600000000000072,
     "prompted": true,
-    "builtAt": 15.550000000000086,
+    "builtAt": 15.600000000000087,
     "used0": 0,
-    "doneAt": 17.90000000000012
+    "doneAt": 18.900000000000134
    },
    "q_gym": {
     "state": "open",
-    "openedAt": 18.00000000000012,
+    "openedAt": 19.000000000000135,
     "prompted": true
    }
   },
@@ -170,22 +170,22 @@
   },
   "use": {
    "used": 1,
-   "rev": 80,
-   "paid": 80,
+   "rev": 76,
+   "paid": 76,
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798598357130,
+    "at": 1798613820018,
     "type": "dancehall",
     "role": "dj",
-    "fee": 64,
-    "bonus": 16,
+    "fee": 61,
+    "bonus": 15,
     "sat": 8,
-    "gid": "g_m64_dancehall_2821"
+    "gid": "g_m64_dancehall_5751"
    },
    "reviews": [],
    "after": {
-    "state": "using",
+    "state": "toService",
     "svcOk": [
      "dancehall"
     ]
@@ -195,9 +195,9 @@
    "active": 3,
    "z": "valid",
    "insts": [
-    "DH01:in_use",
-    "DH02:ready",
-    "DH03:ready"
+    "DH03:ready",
+    "DH02:in_use",
+    "DH01:ready"
    ],
    "dj": 1,
    "ghosts": 0
@@ -207,7 +207,7 @@
   "build": {
    "cashDelta": 8700,
    "staff": [
-    "loungemgr@7.426907484122731,11.142302494707577:f4:q_skylounge"
+    "loungemgr@7.0711512473537885,11.213453742061366:f4:q_skylounge"
    ],
    "doors": [
     [
@@ -227,13 +227,13 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798598371046,
+    "at": 1798613837099,
     "type": "skylounge",
     "role": "loungemgr",
     "fee": 72,
     "bonus": 14,
     "sat": 8,
-    "gid": "g_m64_skylounge_3095"
+    "gid": "g_m64_skylounge_8750"
    },
    "reviews": [],
    "after": {
@@ -251,11 +251,11 @@
     "SK03:ready",
     "SK02:ready",
     "SK02:ready",
-    "SK03:ready"
+    "SK04:ready"
    ],
    "mgr": 1,
    "ledger": {
-    "at": 1.2000000000000004,
+    "at": 1.1000000000000003,
     "day": 1,
     "roles": [
      "loungemgr"
@@ -311,7 +311,7 @@
    "modal": {
     "shown": true,
     "title": "✨ 방 2 자리 — 무엇을 지을까요?",
-    "body": "📅 1일차 08:38\n💰 80,485\n⭐ 3.0\n(0)\n🏨0/0\n🗺️\n🔊\n⏸\n1x\n2x\n3x\n🌸 봄\n5단계 「도시의 랜드마크」\n＋\n－\n⌖\n🎬\n🗺️\n📋\n🏷️\n⋯\n🚪 문이 알맞은 자리에 자동으로 달렸어요!\n5F\n🔒12천\n4F\n🔒8천\n3F\n보는 중\n2F\n1F\n✨\n몽글\n0/5\n📸\n앨범\n1/6\n👑\n단골\n0\n명\n🎯 🛏️ 첫 방 만들기 — [+ 방] 400원~\n⭐3.0→4.5 · 🏨 1F→5F 예정\n▼ 접기\n🛏️\n＋ 방\n400원~ · 2탭\n🍽️\n시설\n식당·바·스파·헬스\n👷\n직원\n2명 근무 중\n✨ 방 2 자리"
+    "body": "📅 1일차 08:39\n💰 80,485\n⭐ 3.0\n(0)\n🏨0/0\n🗺️\n🔊\n⏸\n1x\n2x\n3x\n🌸 봄\n5단계 「도시의 랜드마크」\n＋\n－\n⌖\n🎬\n🗺️\n📋\n🏷️\n⋯\n🚪 문이 알맞은 자리에 자동으로 달렸어요!\n5F\n🔒12천\n4F\n🔒8천\n3F\n보는 중\n2F\n1F\n✨\n몽글\n0/5\n📸\n앨범\n1/6\n👑\n단골\n0\n명\n🎯 🛏️ 첫 방 만들기 — [+ 방] 400원~\n⭐3.0→4.5 · 🏨 1F→5F 예정\n▼ 접기\n🛏️\n＋ 방\n400원~ · 2탭\n🍽️\n시설\n식당·바·스파·헬스\n👷\n직원\n2명 근무 중\n✨ 방 2 자리"
    }
   },
   "toExit": {
@@ -442,28 +442,28 @@
     "id": "g_m64_icon0",
     "icon": "💖",
     "x": 137,
-    "y": 224
+    "y": 225
    },
    {
     "kind": "guest",
     "id": "g_m64_icon1",
     "icon": "💢",
     "x": 192,
-    "y": 260
+    "y": 264
    },
    {
     "kind": "guest",
     "id": "g_m64_icon2",
     "icon": "🌧️",
     "x": 247,
-    "y": 300
+    "y": 298
    },
    {
     "kind": "guest",
     "id": "g_m64_icon3",
     "icon": "😄",
     "x": 302,
-    "y": 337
+    "y": 334
    }
   ],
   "bubbles": [],

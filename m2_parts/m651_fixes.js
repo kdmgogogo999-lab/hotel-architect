@@ -1,5 +1,5 @@
 /* =========================================================================
- * M6.5.6 — 「나홀로 호텔 키우기」 P0 소속 보존 마이그레이션 안내 · P2 마감
+ * M6.6.0 — 「나홀로 호텔 키우기」 P0 소속 보존 마이그레이션 안내 · P2 마감
  *   · [P0 · GPT #548] 오염 저장 층별 소속 보존 마이그레이션 — 원본 백업 안내/진단 노출
  *   · [뮤즈 #547 P2] 평점 완만한 우상향 — 시설 보너스 리뷰 지속 반영 + 상향 드리프트
  *   · [뮤즈 #547 P2] 미세 팁(+1원) 최소 표기 5원 단위 합산 · HUD ✨/📸/👑 라벨/단위 보완
@@ -9,7 +9,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.5.6';
+  var B = 'M6.6.0';
   var M651 = {
     build: B,
     stats: { ratingLift: 0, ratingDrift: 0, ratingDriftBlocked: 0, ratingLiftBlocked: 0, patrolMoves: 0, patrolStops: 0, patrolEmotes: 0, tipMerged: 0, hudLabels: 0, migrationNotices: 0, auditNotices: 0, errors: 0 },
@@ -53,14 +53,14 @@
           var mi = (M61() && M61().migrationInfo) ? M61().migrationInfo() : null;
           var mig = mi && mi.lastMigration;
           if (mig) {
-            t += '\n--- M6.5.6 가구 소속 마이그레이션 ---\n' + JSON.stringify({ from: mig.from, removed: mig.removed, crossRemoved: mig.crossRemoved, ambiguous: mig.ambiguousCount, hintMismatch: mig.hintMismatchCount || 0, backupKey: mig.backupKey, counts: mig.counts, resolved: (mig.resolved || []).slice(0, 12) });
+            t += '\n--- M6.6.0 가구 소속 마이그레이션 ---\n' + JSON.stringify({ from: mig.from, removed: mig.removed, crossRemoved: mig.crossRemoved, ambiguous: mig.ambiguousCount, hintMismatch: mig.hintMismatchCount || 0, backupKey: mig.backupKey, counts: mig.counts, resolved: (mig.resolved || []).slice(0, 12) });
           }
         } catch (e1) {}
         try {
           var m2 = M61();
           var aud = (m2 && m2.audit) ? m2.audit() : null;
           if (aud) {
-            t += '\n--- M6.5.6 유일 UID 무결성 감사 ---\n' + JSON.stringify({ ok: aud.ok, corrupt: aud.corrupt, summary: aud.summary, signature: aud.signature, counts: aud.counts, issues: (aud.issues || []).slice(0, 12).map(function (x) { return { type: x.type, floor: x.floor, zoneId: x.zoneId || null, uid: x.uid || null, itemId: x.itemId || null, tag: x.tag || null, hintFloor: x.hintFloor !== undefined ? x.hintFloor : null, text: x.text }; }) });
+            t += '\n--- M6.6.0 유일 UID 무결성 감사 ---\n' + JSON.stringify({ ok: aud.ok, corrupt: aud.corrupt, summary: aud.summary, signature: aud.signature, counts: aud.counts, issues: (aud.issues || []).slice(0, 12).map(function (x) { return { type: x.type, floor: x.floor, zoneId: x.zoneId || null, uid: x.uid || null, itemId: x.itemId || null, tag: x.tag || null, hintFloor: x.hintFloor !== undefined ? x.hintFloor : null, text: x.text }; }) });
             var ci = (m2.corruptionInfo) ? m2.corruptionInfo() : null;
             if (ci) {
               t += '\n[무결성 감사 요약] ' + JSON.stringify({ corrupt: ci.corrupt, audits: ci.audits, corruptions: ci.corruptions, slotId: ci.slotId || null, priorGood: ci.priorGood ? { source: ci.priorGood.source, slotId: ci.priorGood.slotId, buf: ci.priorGood.buf, revision: ci.priorGood.revision, savedAt: ci.priorGood.savedAt, day: ci.priorGood.day, cash: ci.priorGood.cash, rooms: ci.priorGood.rooms, unlocked: ci.priorGood.unlocked, counts: ci.priorGood.counts } : null, backupReason: ci.backupMeta ? ci.backupMeta.reason : null, firstBackupKey: ci.firstBackupKey || null, firstBackupAt: ci.firstBackupAt || null, diagKey: ci.diagKey || null, diagCount: ci.diagCount || 0, backupKey: 'ha_m651_corrupt_backup' });
@@ -91,7 +91,7 @@
       var m = M61(); if (!m || !m.integrity) return null;
       var inf = m.integrity();
       if (M651._noticeShown && !force) return M651.lastMigrationNotice;
-      /* M6.5.6 [P0] 유일 UID 무결성 감사 결과가 오염이면 이 안내를 최우선으로 */
+      /* M6.6.0 [P0] 유일 UID 무결성 감사 결과가 오염이면 이 안내를 최우선으로 */
       var aud = null; try { aud = (m.audit) ? m.audit() : null; } catch (eA0) {}
       if (aud && aud.corrupt) {
         var parts = m651AuditParts(aud);
@@ -123,7 +123,7 @@
   }
 
   /* ======================================================================
-   * 1-b) M6.5.6 [P0 · GPT #551] 유일 UID 오염 감사 — 경고 칩 · 점검 패널 카드 · 복구 안내 모달
+   * 1-b) M6.6.0 [P0 · GPT #551] 유일 UID 오염 감사 — 경고 칩 · 점검 패널 카드 · 복구 안내 모달
    * ====================================================================== */
   function m652Esc(s) { try { return (typeof esc === 'function') ? esc(s) : String(s == null ? '' : s); } catch (e) { return String(s == null ? '' : s); } }
   function m652InjectStyle() {
@@ -241,7 +241,7 @@
       var old = document.getElementById('m652AuditCard');
       if (!aud || !aud.corrupt) { if (old && old.parentNode) old.parentNode.removeChild(old); return false; }
       var html = m652AuditCardHtml(aud, true);
-      /* M6.5.6 [P2] 안정 컨테이너: #inspectBody 재렌더로 복원 버튼 DOM이 갈리지 않도록 #inspectPanel 직속(ip-head 바로 뒤)에 고정 */
+      /* M6.6.0 [P2] 안정 컨테이너: #inspectBody 재렌더로 복원 버튼 DOM이 갈리지 않도록 #inspectPanel 직속(ip-head 바로 뒤)에 고정 */
       var holder = document.getElementById('m653AuditCardHolder');
       if (!holder) {
         holder = document.createElement('div'); holder.id = 'm653AuditCardHolder';
@@ -251,7 +251,7 @@
       }
       if (old && old.parentNode && old.parentNode !== holder) old.parentNode.removeChild(old);
       var sig = (aud.signature || '') + '|' + ((aud.issues || []).length) + '|' + (m.corruptionInfo ? JSON.stringify((m.corruptionInfo() || {}).priorGood || null) : '') + '|' + html.length;
-      /* M6.5.6 — 카드가 실제로 없으면(정상 상태에서 제거된 뒤 재오염) data-sig 가 같아도 다시 그린다 */
+      /* M6.6.0 — 카드가 실제로 없으면(정상 상태에서 제거된 뒤 재오염) data-sig 가 같아도 다시 그린다 */
       if (holder.getAttribute('data-sig') !== sig || !holder.querySelector('#m652AuditCard')) { holder.innerHTML = html; holder.setAttribute('data-sig', sig); }
       return true;
     } catch (e) { return false; }
@@ -259,7 +259,7 @@
   function m652OpenAuditModal() {
     try {
       var m = M61();
-      /* M6.5.6 [P0] 모달을 열기 직전 재스캔/핀 확인 — 후보가 바뀌거나 사라졌으면 약속 문구·버튼도 갱신 */
+      /* M6.6.0 [P0] 모달을 열기 직전 재스캔/핀 확인 — 후보가 바뀌거나 사라졌으면 약속 문구·버튼도 갱신 */
       try { if (m && m.rescanPriorGood) m.rescanPriorGood(); } catch (eRS0) {}
       var aud = (m && m.audit) ? m.audit() : null;
       if (!aud || !aud.corrupt) return false;
@@ -278,7 +278,7 @@
       if (!aud || !aud.corrupt) {
         if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
         var card0 = document.getElementById('m652AuditCard'); if (card0 && card0.parentNode) card0.parentNode.removeChild(card0);
-        /* M6.5.6 — 제거 시 서명도 초기화해 이후 재오염 시 카드가 다시 그려지도록 한다 */
+        /* M6.6.0 — 제거 시 서명도 초기화해 이후 재오염 시 카드가 다시 그려지도록 한다 */
         var hd0 = document.getElementById('m653AuditCardHolder');
         if (hd0) { try { hd0.removeAttribute('data-sig'); } catch (eSig) {} }
         return false;
@@ -299,8 +299,8 @@
       return true;
     } catch (e) { M651.stats.errors++; return false; }
   }
-  /* M6.5.6 [P2 · GPT #554] UI 겹침 0px — 칩은 하단 도크 위로(도크 겹침 0) · 점검 패널은 HUD 아래로 내리고(공간이 없으면 퀘스트 알약 숨김) 제목 겹침 0 */
-  /* M6.5.6 [P0] 점검 패널 높이 클램프 — 복원 카드가 붙어 패널이 길어져도 아래(컨텍스트 바·하단 도크)와 겹치지 않게 한다(넘치면 패널 내부 스크롤) */
+  /* M6.6.0 [P2 · GPT #554] UI 겹침 0px — 칩은 하단 도크 위로(도크 겹침 0) · 점검 패널은 HUD 아래로 내리고(공간이 없으면 퀘스트 알약 숨김) 제목 겹침 0 */
+  /* M6.6.0 [P0] 점검 패널 높이 클램프 — 복원 카드가 붙어 패널이 길어져도 아래(컨텍스트 바·하단 도크)와 겹치지 않게 한다(넘치면 패널 내부 스크롤) */
   function m653ClampPanel() {
     try {
       var ip = document.getElementById('inspectPanel');
@@ -332,7 +332,7 @@
       }
     } catch (e) {}
   }
-  /* M6.5.6 — 컨텍스트 바/도크/알림이 늦게 나타나거나 사라져도 점검 패널이 겹치지 않도록 레이아웃 변화를 감시 */
+  /* M6.6.0 — 컨텍스트 바/도크/알림이 늦게 나타나거나 사라져도 점검 패널이 겹치지 않도록 레이아웃 변화를 감시 */
   var m653ClampWatching = false, m653ClampPending = false;
   function m653ScheduleClamp() {
     if (m653ClampPending) return;
@@ -412,7 +412,7 @@
       if (ovW > 0.5 && ovH > 0.5) document.body.classList.add('m653-ip-open');
     } catch (e) {}
   }
-  /* M6.5.6 — 어떤 조기 반환(이미 내림/겹침 없음/공간 없음)에서도 높이 클램프가 적용되도록 래퍼로 감싼다 */
+  /* M6.6.0 — 어떤 조기 반환(이미 내림/겹침 없음/공간 없음)에서도 높이 클램프가 적용되도록 래퍼로 감싼다 */
   function m652SyncGeometry() {
     try { m652SyncGeometryInner(); } catch (e0) {}
     try { m653ClampPanel(); } catch (e1) {}
@@ -420,7 +420,7 @@
   function m653OpenRestoreConfirm() {
     try {
       var m = M61();
-      /* M6.5.6 [P0] 모달을 열기 직전 재스캔/핀 확인 — 후보 상태가 바뀌었으면 약속 문구 갱신, 없으면 버튼 숨김 */
+      /* M6.6.0 [P0] 모달을 열기 직전 재스캔/핀 확인 — 후보 상태가 바뀌었으면 약속 문구 갱신, 없으면 버튼 숨김 */
       try { if (m && m.rescanPriorGood) m.rescanPriorGood(); } catch (eRS) {}
       try { m652RenderAuditUI(); } catch (eRU) {}
       var ci = (m && m.corruptionInfo) ? m.corruptionInfo() : null;
@@ -518,7 +518,7 @@
               else if (rsn === 'no_prior_good') showToast('⚠️ 복원할 수 있는 정상 저장본이 없어요');
               else showToast('⚠️ 복원할 수 없어요 — 후보 검증에 실패했어요');
             } catch (e3) {}
-            /* M6.5.6 [P0 · GPT #560] 커밋 실패는 재시도 가능 — 확인 모달과 복원 버튼을 유지하고 상태·후보만 다시 확인 */
+            /* M6.6.0 [P0 · GPT #560] 커밋 실패는 재시도 가능 — 확인 모달과 복원 버튼을 유지하고 상태·후보만 다시 확인 */
             if (commitFail) {
               try { if (m.rescanPriorGood) m.rescanPriorGood(); } catch (e5c) {}
               try { m652RenderAuditUI(); } catch (e6c) {}
@@ -579,7 +579,7 @@
               dClean = addLift('clean', lift);
               dKind = addLift('kind', lift);
               dWait = addLift('wait', lift * 0.6);
-              /* M6.5.6 [뮤즈 #550 P2] 장기 운영에도 4.0+ 유지 — 시설 수·해금 층에 연동한 청결·가격 만족도 하한 (방만 있을 때는 작동 안 함 → 시설 확장마다 우상향) */
+              /* M6.6.0 [뮤즈 #550 P2] 장기 운영에도 4.0+ 유지 — 시설 수·해금 층에 연동한 청결·가격 만족도 하한 (방만 있을 때는 작동 안 함 → 시설 확장마다 우상향) */
               var cleanFloor = clamp651(58 + fs.facCount * 5 + Math.max(0, (fs.unlocked || 1) - 1) * 1.6, 0, 94);
               var priceFloor = clamp651(52 + fs.facCount * 6 + Math.max(0, (fs.unlocked || 1) - 1) * 1.8, 0, 92);
               if (typeof rev.factors.clean === 'number' && rev.factors.clean < cleanFloor) { var bC = rev.factors.clean; rev.factors.clean = Math.round(cleanFloor * 10) / 10; dClean += rev.factors.clean - bC; }
@@ -604,7 +604,7 @@
       return r;
     };
   }
-  /* M6.5.6 [P2 · GPT #554] 영업 불능·감사 경고 중에는 자동 평점 상향 드리프트 즉시 정지 */
+  /* M6.6.0 [P2 · GPT #554] 영업 불능·감사 경고 중에는 자동 평점 상향 드리프트 즉시 정지 */
   function m651DriftGuard() {
     try {
       var m = M61();

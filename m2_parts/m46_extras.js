@@ -21,18 +21,23 @@
       items: ['bed_007', 'room_009', 'room_011', 'room_010', 'room_005'], sub: '원목침대+소품' },
     { key: 'room3', zone: 'room', name: '객실 3★ 세트', short: '객실 3★', emoji: '🛏️', w: 3, h: 3, floor: 'wood',
       items: ['bed_014', 'room_009', 'room_011', 'room_015', 'room_014'], sub: '헤드보드+냉장고' },
-    /* M6.4 [동명님 #13836] — 레스토랑 재배치: 윗줄 테이블 2+2 대칭(가운데 1칸 통로) · 가운데 줄 전체 통로 · 아랫줄 주방 라인 정렬
-       (주방카운터 2칸 + 화구 + 냉장고 … 식기선반, x4 는 주방 출입 통로). 문 앞 칸은 프리셋 견적이 자동으로 비워 둔다. */
+    /* M6.6 [동명님 #14695·#14707] — 현실 인테리어: 벽향 1자 배치 제거.
+       중앙 통로(y1 전체) · 통로를 사이에 두고 마주보는 테이블((4,0)↔(4,2)) · 남쪽 오픈 주방 카운터(RES03) + 화구·냉장고·식기선반.
+       문 앞 칸은 프리셋 견적이 자동으로 비워 둔다. */
     { key: 'restaurant', zone: 'restaurant', name: '레스토랑 세트', short: '레스토랑', emoji: '🍽️', w: 6, h: 3, floor: 'marble',
-      items: ['RES03', 'RES04', 'RES05', 'RES01', 'RES01', 'RES01', 'RES01', 'RES07'], sub: '주방 줄 + 테이블 4',
-      layout: [['RES03', 0, 2, 0], ['RES04', 2, 2, 0], ['RES05', 3, 2, 0], ['RES07', 5, 2, 0], ['RES01', 0, 0, 0], ['RES01', 1, 0, 0], ['RES01', 3, 0, 0], ['RES01', 4, 0, 0]],
+      items: ['RES03', 'RES04', 'RES05', 'RES01', 'RES01', 'RES01', 'RES01', 'RES07'], sub: '중앙 통로 + 마주보는 테이블 + 오픈 카운터',
+      layout: [['RES03', 0, 2, 0], ['RES04', 2, 2, 0], ['RES05', 3, 2, 0], ['RES07', 5, 2, 0], ['RES01', 0, 0, 0], ['RES01', 1, 0, 0], ['RES01', 4, 0, 0], ['RES01', 4, 2, 0]],
       m46Rotates: true },
-    { key: 'bar', zone: 'bar', name: '바 세트', short: '바', emoji: '🍸', w: 4, h: 3, floor: 'carpet',
-      items: ['BAR01', 'BAR02', 'BAR02', 'BAR03', 'BAR05'], sub: '카운터+스툴+네온' },
+    { key: 'bar', zone: 'bar', name: '바 세트', short: '바', emoji: '🍸', w: 5, h: 3, floor: 'carpet',
+      items: ['BAR01', 'BAR02', 'BAR02', 'BAR03', 'BAR05'], sub: '오픈 바 카운터 + 스툴',
+      /* M6.6 — 중앙 오픈 바 카운터((1,1)~(2,1)) + 카운터를 바라보는 스툴 2개((1,2),(2,2)) + 벽면 술선반·네온사인 */
+      layout: [['BAR01', 1, 1, 0], ['BAR02', 1, 2, 0], ['BAR02', 2, 2, 0], ['BAR03', 4, 0, 3], ['BAR05', 4, 1, 3]] },
     { key: 'spa', zone: 'spa', name: '스파 세트', short: '스파', emoji: '♨️', w: 4, h: 3, floor: 'spa',
       items: ['SPA02', 'SPA04', 'SPA05', 'SPA06', 'SPA07'], sub: '족욕탕+휴식' },
     { key: 'gym', zone: 'gym', name: '헬스장 세트', short: '헬스장', emoji: '🏋️', w: 4, h: 3, floor: 'wood',
-      items: ['GYM02', 'GYM04', 'GYM05', 'GYM06', 'GYM07'], sub: '사이클+요가+거울' },
+      items: ['GYM02', 'GYM04', 'GYM05', 'GYM06', 'GYM07'], sub: '중앙 스트레칭 매트 + 기구',
+      /* M6.6 — 벽 보고 운동 나열 금지: 가운데 스트레칭 매트((1,1)~(1,2)) · 사이클은 창가 모서리에서 중앙 응시 · 거울벽은 동쪽 벽 */
+      layout: [['GYM02', 0, 0, 1], ['GYM04', 1, 1, 0], ['GYM05', 3, 0, 1], ['GYM06', 0, 1, 0], ['GYM07', 0, 2, 0]] },
     { key: 'pool', zone: 'pool', name: '수영장 세트', short: '수영장', emoji: '🏊', w: 4, h: 4, floor: 'spa',
       items: ['POL01', 'POL03', 'SPA06', 'SPA07'], sub: '파도풀+휴게' },
     { key: 'dance', zone: 'dance', name: '댄스 스테이지 세트', short: '댄스', emoji: '🕺', w: 4, h: 4, floor: 'carpet',
@@ -75,9 +80,32 @@
       }
     } catch (e) {}
   })();
+  /* M6.6 — 회전(6×3 ↔ 3×6) 시 고정 layout 좌표도 90° 시계회전: (x,y)->(H-1-y, x), rot+1 */
+  function m46RotLayout(p) {
+    if (!p || !p.layout || !p.layout.length) return null;
+    var H = p.h, out = [];
+    try {
+      for (var i = 0; i < p.layout.length; i++) {
+        var L = p.layout[i];
+        var def = (typeof ITEM_BY_ID !== 'undefined' && ITEM_BY_ID) ? ITEM_BY_ID[L[0]] : null;
+        if (!def) return null;
+        var cs = footprintWorld(def, L[3] || 0, L[1], L[2]);
+        var minX = 1e9, maxY = -1e9;
+        for (var c = 0; c < cs.length; c++) {
+          if (cs[c][0] < minX) minX = cs[c][0];
+          if (cs[c][1] > maxY) maxY = cs[c][1];
+        }
+        out.push([L[0], (H - 1) - maxY, minX, ((L[3] || 0) + 1) % 4]);
+      }
+    } catch (eR) { return null; }
+    return out;
+  }
   function m46RotClone(p) {
-    return { key: p.key, zone: p.zone, name: p.name, short: p.short, emoji: p.emoji, w: p.h, h: p.w, floor: p.floor,
+    var lay = m46RotLayout(p);
+    var o = { key: p.key, zone: p.zone, name: p.name, short: p.short, emoji: p.emoji, w: p.h, h: p.w, floor: p.floor,
       items: p.items.slice(), sub: p.sub, m46Rotates: true, m46Rot: true, rotated: true, origW: p.w, origH: p.h };
+    if (lay && lay.length) o.layout = lay;
+    return o;
   }
   function m46Oriented(p, rotated) { return rotated ? m46RotClone(p) : p; }
   function m46RectOf(x1, y1, p) { return { x1: x1, y1: y1, x2: x1 + p.w - 1, y2: y1 + p.h - 1 }; }
@@ -1428,7 +1456,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M6.5.6',
+      build: 'M6.6.0',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1534,6 +1562,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M6.5.6';
+      window.__HA_M46__.copyVersion = 'M6.6.0';
     }
   } catch (eEx47) {}

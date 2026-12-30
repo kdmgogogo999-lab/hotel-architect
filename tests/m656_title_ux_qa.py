@@ -29,7 +29,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.6'
+BUILD = 'M6.6.0'
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -178,7 +178,7 @@ def run_s0(report):
         'pillWide': 'm34-pill-wide' in idx and '.m34-pill-wide { grid-column: 1 / -1; }' in css,
         'keepAllStaff': 'word-break: keep-all' in css and '.m40-sq-main small' in css,
         'offlineGo': "tg.closest('[data-go]')" in m40 and 'm40OfflineAfterEnter()' in m40,
-        'introBusy64': "isIntroOpen()) return true" in m64 and 'M6.5.6' in m64,
+        'introBusy64': "isIntroOpen()) return true" in m64 and BUILD in m64,
         'goLabel': 'const goLabel = fresh ? \'시작하기\' : \'이어하기\';' in m34,
         'toastBrand': '나홀로 호텔에 오신 걸 환영해요!' in m34,
         'notes': (PROJ / 'M6_5_6_NOTES.md').exists() and 'M6.5.6' in (PROJ / 'M6_5_6_NOTES.md').read_text(encoding='utf-8'),

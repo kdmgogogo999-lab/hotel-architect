@@ -573,7 +573,24 @@
           for (let k in occ) occ2[k] = 1;
           for (let j = 0; j < ev.cells.length; j++) occ2[key2(ev.cells[j][0], ev.cells[j][1])] = 1;
           if (!m43InteriorConnected(rect, occ2)) continue;
-          ev.score = ev.attach * 1000 + (ev.y - rect.y1) * 20 + (ev.x - rect.x1) * 2 + ev.rot;
+          /* M6.6 [동명님 #14695·#14707] — 시설(식당·바·헬스장·댄스홀·스카이라운지·스파)은 벽향 1자 배치를 피한다:
+             바닥 가구는 가운데로 모으고 이미 놓은 가구와의 밀집(인접)을 피해 통로·시선을 남긴다. */
+          var facZoneSoft = (p.zone === 'restaurant' || p.zone === 'bar' || p.zone === 'gym' || p.zone === 'dancehall' || p.zone === 'skylounge' || p.zone === 'spa');
+          if (facZoneSoft && def.placement !== 'wall' && def.placement !== 'ceiling') {
+            var nb = 0, ccx = 0, ccy = 0;
+            for (var ci3 = 0; ci3 < ev.cells.length; ci3++) {
+              var cc = ev.cells[ci3]; ccx += cc[0] + 0.5; ccy += cc[1] + 0.5;
+              for (var di3 = 0; di3 < DIRS.length; di3++) {
+                if (occ[key2(cc[0] + DIRS[di3][0], cc[1] + DIRS[di3][1])]) nb++;
+              }
+            }
+            ccx /= ev.cells.length; ccy /= ev.cells.length;
+            var mx3 = (rect.x1 + rect.x2 + 1) / 2, my3 = (rect.y1 + rect.y2 + 1) / 2;
+            var cdist3 = Math.abs(ccx - mx3) + Math.abs(ccy - my3);
+            ev.score = nb * 35 + cdist3 * 14 + ev.rot * 0.4;
+          } else {
+            ev.score = ev.attach * 1000 + (ev.y - rect.y1) * 20 + (ev.x - rect.x1) * 2 + ev.rot;
+          }
           if (!best || ev.score < best.score) best = ev;
         }
       }

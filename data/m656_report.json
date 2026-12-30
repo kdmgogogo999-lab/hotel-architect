@@ -1,10 +1,10 @@
 {
- "build": "M6.5.6",
+ "build": "M6.6.0",
  "S1": {
   "copy": "나홀로 호텔에 오신 걸 환영해요 / 작은 호텔이 반짝이는 이야기로 자라나요",
   "start": "+ 새 호텔 시작하기",
   "row": {
-   "slot": "6d0e053d-5c1c-f781",
+   "slot": "b17592d5-9046-37bf",
    "active": true,
    "x": 39,
    "y": 359,
@@ -130,7 +130,7 @@
  "S2_layout": {
   "rows": [
    {
-    "slot": "6d0e053d-5c1c-f781",
+    "slot": "b17592d5-9046-37bf",
     "active": false,
     "x": 39,
     "y": 334,
@@ -204,7 +204,7 @@
     ]
    },
    {
-    "slot": "5f5e8859-d9d8-e6da",
+    "slot": "60d14c78-4197-ed4d",
     "active": true,
     "x": 39,
     "y": 384,
@@ -415,7 +415,7 @@
  "errors_s45": [],
  "S6_369": {
   "row": {
-   "slot": "509d8926-e26e-fe74",
+   "slot": "a6592688-5ba2-6200",
    "active": true,
    "x": 33,
    "y": 194,
@@ -512,7 +512,7 @@
   },
   "staffMidSplits": [],
   "staffScroll": {
-   "sh": 315,
+   "sh": 530,
    "ch": 244,
    "sw": 284,
    "cw": 284
@@ -783,8 +783,8 @@
  "S6_824": {
   "staffMidSplits": [],
   "staffScroll": {
-   "sh": 381,
-   "ch": 381,
+   "sh": 625,
+   "ch": 625,
    "sw": 284,
    "cw": 284
   },

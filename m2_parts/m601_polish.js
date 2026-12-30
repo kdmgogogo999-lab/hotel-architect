@@ -1614,7 +1614,7 @@
   try {
     if (m601Win) {
       window.__HA_M601__ = {
-        build: 'M6.5.6',
+        build: 'M6.6.0',
         cent: m601Cent,
         stats: function () { return JSON.parse(JSON.stringify(M601.stats)); },
         ui: function () { return JSON.parse(JSON.stringify(M601.ui)); },

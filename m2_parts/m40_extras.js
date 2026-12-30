@@ -442,8 +442,14 @@
     if (!G) return;
     m40Stat.staffOpens++;
     const stage = cityStage();
-    let html = '<p class="m40-sq-lead">누르면 바로 출근해요 · 지금 <b>' + G.staff.length + '명</b> 근무 중</p><div class="m40-sq-list">';
-    /* M6.5.6 [동명님 #14492] 전담 직원 4종(바텐더·헬스장 관리·DJ·라운지 매니저)도 시설이 있으면 고용 목록에 노출 */
+    /* M6.6 [동명님 #14663] — 직원 창 상단 탭 바: [빠른 고용] | [🤝 인재 시장] (3단계 전에는 🔒 · 클릭 시 안내) */
+    const tabs = '<div class="m66-staff-tabs" role="tablist" aria-label="직원 창 탭">' +
+      '<button type="button" role="tab" aria-selected="true" class="m66-stab active" data-m66stab="quick">빠른 고용</button>' +
+      '<button type="button" role="tab" aria-selected="false" class="m66-stab' + (stage >= 3 ? '' : ' locked') + '" data-m66stab="talent">' +
+        (stage >= 3 ? '🤝 인재 시장' : '🤝 인재 시장 <span class="m66-stab-lock">🔒</span>') + '</button>' +
+      '</div>';
+    let html = tabs + '<p class="m40-sq-lead">누르면 바로 출근해요 · 지금 <b>' + G.staff.length + '명</b> 근무 중</p><div class="m40-sq-list">';
+    /* M6.6.0 [동명님 #14492] 전담 직원 4종(바텐더·헬스장 관리·DJ·라운지 매니저)도 시설이 있으면 고용 목록에 노출 */
     const hireRoles = (window.__HA_M64__ && typeof window.__HA_M64__.hireRoles === 'function') ? window.__HA_M64__.hireRoles() : STAFF_ROLES;
     for (let i = 0; i < hireRoles.length; i++) {
       const r = hireRoles[i];
@@ -455,6 +461,26 @@
         '<span class="m40-sq-main"><b>' + esc(short) + '</b> <small>' + cnt + '명 · ' + esc(info.desc || '') + '</small></span>' +
         '<button type="button" class="m40-sq-hire' + (G.cash < cost ? ' short' : '') + '" data-m40hire="' + r + '">' + cost.toLocaleString() + '원</button></div>';
     }
+    /* M6.6 [동명님 #14678] — 시설 미보유 전담 직원 4종은 숨기지 않고 🔒 잠김 미리보기 카드로 표시 (data-m40hire 없음 → 고용 불가) */
+    try {
+      const m64api = window.__HA_M64__;
+      if (m64api && typeof m64api.facilityRoleVisible === 'function') {
+        const lockDefs = [
+          { role: 'bartender', name: '바텐더', fac: '바' },
+          { role: 'gymkeeper', name: '헬스장 관리', fac: '헬스장' },
+          { role: 'dj', name: 'DJ 호스트', fac: '댄스홀' },
+          { role: 'loungemgr', name: '라운지 매니저', fac: '스카이라운지' }
+        ];
+        for (let li = 0; li < lockDefs.length; li++) {
+          const ld = lockDefs[li];
+          if (m64api.facilityRoleVisible(ld.role)) continue;
+          html += '<div class="m40-sq-row m66-lock-row locked" data-m66locked="' + ld.role + '">' +
+            '<span class="m40-sq-ico">🔒</span>' +
+            '<span class="m66-lock-main"><span class="m66-lock-name">' + ld.name + '</span>' +
+            '<span class="m66-lock-sub">' + ld.fac + ' 완공 시 열림</span></span></div>';
+        }
+      }
+    } catch (eLock) {}
     html += '</div><div class="m40-sq-extra">';
     html += '<button type="button" class="m40-sq-extra-btn" data-m40staff="recruit">📣 구인광고 <small>블라인드 3명 · 경력직</small></button>';
     if (stage >= 3) html += '<button type="button" class="m40-sq-extra-btn" data-m40staff="fa">🤝 인재 시장 <small>경력직 스카우트</small></button>';
@@ -815,7 +841,7 @@
   document.addEventListener('click', function (e) {
     const tg = e && e.target;
     if (!tg || !tg.closest) return;
-    /* M6.5.6 — 카드 우측 직접 버튼(시작하기/이어하기): 즉시 열어 오프라인 수익 팝업을 퀘스트 팝업보다 먼저 표시 */
+    /* M6.6.0 — 카드 우측 직접 버튼(시작하기/이어하기): 즉시 열어 오프라인 수익 팝업을 퀘스트 팝업보다 먼저 표시 */
     if (tg.closest('[data-go]')) {
       try { m40OfflineBootCheck(); m40EasySig = ''; m40QuoteKey = ''; m40OfflineAfterEnter(); } catch (eGo) {}
       return;

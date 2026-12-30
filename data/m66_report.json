@@ -1,0 +1,735 @@
+{
+ "build": "M6.6.0",
+ "ts": "2026-12-30 15:54:32",
+ "S0": {
+  "build_tag": true,
+  "diag_build": true,
+  "m66_part": true,
+  "m66_tokens": true,
+  "coach_texts": true,
+  "praise_texts": true,
+  "talent_tokens": true,
+  "lock_tokens": true,
+  "facility_layout_tokens": true,
+  "retention_tokens": true,
+  "docs_readme": true,
+  "docs_roadmap": true,
+  "docs_notes": true,
+  "readme_clean": true,
+  "p1_staff_sprite": true,
+  "rating_guide_simple": true,
+  "toast_clamp": true,
+  "room_scan_minus5": true,
+  "upper_hint_hidden": true
+ },
+ "S1": {
+  "coachShot": "/workspace/hotel-architect-project/screenshots/_m66_tmp/_s1_coach.png",
+  "cleanPraise": "👍 좋아요! 청소 직원이 합류해서 평판이 올라갔어요 (+0.2★)",
+  "cleanDelta": 0.2,
+  "cleanSfx": "fanfare",
+  "brokenPraise": "✨ 고장난 가구를 고쳤더니 손님 만족도가 쑥 올랐어요! (+0.2★)",
+  "reviewMid": "🌟 연속 고평점 리뷰 3개! 손님들이 반해요 — 지금 이 흐름 최고예요!",
+  "dayMid": "🎉 병목 없이 하루 운영 성공! 오늘 호텔이 참 매끄러웠어요",
+  "diagnoseKeys": [
+   "serve",
+   "front"
+  ]
+ },
+ "S2": {
+  "lockedTab": {
+   "k": "talent",
+   "txt": "🤝 인재 시장 🔒",
+   "cls": "m66-stab locked",
+   "role": "tab"
+  },
+  "lockedToast": "🚪 문이 알맞은 자리에 자동으로 달렸어요!3단계 달성 시 열려요!",
+  "stage3Title": "🎉 목표 달성!",
+  "talentToast": "🎉 3단계 달성! 구인 시장이 열렸어요🤝 인재 시장 바로 가기",
+  "faTitle": "🤝 인재 시장 · 매각 & 스카우트",
+  "moreMenu": [
+   "uxmode|🛠️ 고급 꾸미기 건설·구역·가구",
+   "upgrade|⬆️ 방 업그레이드 차액 확인",
+   "rating|⭐ 평점 올리기 4.5 경로",
+   "missions|🎁 오늘의 미션 3개 + 출석",
+   "roadmap|🗺️ 다음 이야기 DM소프트",
+   "inspect|📋 점검 패널 원클릭 복구",
+   "m40:rev|⭐ 리뷰",
+   "m40:fa|🤝 인재",
+   "m40:branch|✈️ 지점",
+   "m40:edit|🛠️ 직접 꾸미기"
+  ]
+ },
+ "S3": {
+  "lockedBefore": [
+   {
+    "role": "bartender",
+    "txt": "🔒 바텐더 바 완공 시 열림",
+    "hires": 0
+   },
+   {
+    "role": "gymkeeper",
+    "txt": "🔒 헬스장 관리 헬스장 완공 시 열림",
+    "hires": 0
+   },
+   {
+    "role": "dj",
+    "txt": "🔒 DJ 호스트 댄스홀 완공 시 열림",
+    "hires": 0
+   },
+   {
+    "role": "loungemgr",
+    "txt": "🔒 라운지 매니저 스카이라운지 완공 시 열림",
+    "hires": 0
+   }
+  ],
+  "afterBar": [
+   "gymkeeper",
+   "dj",
+   "loungemgr"
+  ],
+  "afterAll": [],
+  "hires": [
+   "reception:288원",
+   "cleaner:240원",
+   "builder:160원",
+   "repair:180원",
+   "server:272원",
+   "chef:190원",
+   "bartender:120원",
+   "gymkeeper:100원",
+   "dj:150원",
+   "loungemgr:180원"
+  ],
+  "shotLocked": "/workspace/hotel-architect-project/screenshots/_m66_tmp/_s3_staff_locked.png",
+  "shotUnlocked": "/workspace/hotel-architect-project/screenshots/_m66_tmp/_s3_staff_unlocked.png"
+ },
+ "S4": {
+  "built": {
+   "rest": "built",
+   "barRect": {
+    "x1": 14,
+    "y1": 10,
+    "x2": 18,
+    "y2": 12
+   },
+   "bar": "built",
+   "gym": "built",
+   "dh": "built",
+   "sky": "built",
+   "staff": {
+    "chef": true,
+    "server": true,
+    "bartender": true,
+    "gymkeeper": true,
+    "dj": true,
+    "loungemgr": true
+   }
+  },
+  "geo": {
+   "restaurant": {
+    "rect": [
+     5,
+     10,
+     10,
+     12
+    ],
+    "insts": [
+     "RES03@0,2",
+     "RES04@2,2",
+     "RES05@3,2",
+     "RES07@5,2",
+     "RES01@0,0",
+     "RES01@1,0",
+     "RES01@4,0",
+     "RES01@4,2"
+    ],
+    "doors": [
+     [
+      7,
+      9
+     ]
+    ],
+    "doorBlocked": 0,
+    "connected": true,
+    "noAccess": 0
+   },
+   "bar": {
+    "rect": [
+     14,
+     10,
+     18,
+     12
+    ],
+    "insts": [
+     "BAR01@1,1",
+     "BAR02@1,2",
+     "BAR02@2,2",
+     "BAR03@4,0",
+     "BAR05@4,1"
+    ],
+    "doors": [
+     [
+      16,
+      9
+     ]
+    ],
+    "doorBlocked": 0,
+    "connected": true,
+    "noAccess": 0
+   },
+   "gym": {
+    "rect": [
+     7,
+     10,
+     10,
+     12
+    ],
+    "insts": [
+     "GYM02@0,0",
+     "GYM04@1,1",
+     "GYM05@3,0",
+     "GYM06@0,1",
+     "GYM07@0,2"
+    ],
+    "doors": [
+     [
+      8,
+      9
+     ]
+    ],
+    "doorBlocked": 0,
+    "connected": true,
+    "noAccess": 0
+   },
+   "dancehall": {
+    "rect": [
+     5,
+     10,
+     10,
+     12
+    ],
+    "insts": [
+     "DH03@2,1",
+     "DH02@2,2",
+     "DH01@0,1"
+    ],
+    "doors": [
+     [
+      7,
+      9
+     ]
+    ],
+    "doorBlocked": 0,
+    "connected": true,
+    "noAccess": 0
+   },
+   "skylounge": {
+    "rect": [
+     5,
+     10,
+     10,
+     12
+    ],
+    "insts": [
+     "SK01@0,0",
+     "SK03@4,0",
+     "SK02@3,0",
+     "SK02@5,0",
+     "SK04@0,2"
+    ],
+    "doors": [
+     [
+      7,
+      9
+     ]
+    ],
+    "doorBlocked": 0,
+    "connected": true,
+    "noAccess": 0
+   }
+  },
+  "use": {
+   "restaurant": {
+    "used": 1,
+    "ok": true,
+    "seat": "RES01@5,10",
+    "key": "restaurantServed"
+   },
+   "bar": {
+    "used": 1,
+    "ok": true,
+    "seat": "BAR01@15,11",
+    "key": "barServed"
+   },
+   "gym": {
+    "used": 1,
+    "ok": true,
+    "seat": "GYM02@7,10",
+    "key": "gymUsed"
+   },
+   "dancehall": {
+    "used": 1,
+    "ok": true,
+    "seat": "DH02@7,12",
+    "key": "dancehallUsed"
+   },
+   "skylounge": {
+    "used": 1,
+    "ok": true,
+    "seat": "SK01@5,10",
+    "key": "skyloungeUsed"
+   }
+  },
+  "staffSprites": {
+   "bartender": {
+    "role": "bartender",
+    "alias": "reception",
+    "key": "staff:reception:0:0",
+    "hasFrame": true,
+    "mw": 64,
+    "mh": 91,
+    "draw": 2,
+    "ok": 2,
+    "miss": 0,
+    "metaKey": "staff:reception:0:0",
+    "metaFrame": true,
+    "staffId": "s_93",
+    "sf": [
+     1,
+     14.5,
+     12.5,
+     "idle"
+    ],
+    "active": 1,
+    "cut": false,
+    "dbgStaff": [
+     "staff:server:0:6@5.47,11",
+     "staff:server:0:1@5,11",
+     "staff:server:0:0@7.5,10.5",
+     "staff:server:0:1@7.5,10.5",
+     "staff:reception:0:0@14.49,12.18"
+    ]
+   },
+   "gymkeeper": {
+    "role": "gymkeeper",
+    "alias": "cleaner",
+    "key": "staff:cleaner:0:0",
+    "hasFrame": true,
+    "mw": 65,
+    "mh": 96,
+    "draw": 3,
+    "ok": 3,
+    "miss": 0,
+    "metaKey": "staff:cleaner:0:4",
+    "metaFrame": true,
+    "staffId": "s_94",
+    "sf": [
+     2,
+     9.5,
+     11.5,
+     "idle"
+    ],
+    "active": 2,
+    "cut": false,
+    "dbgStaff": [
+     "staff:cleaner:0:1@8,10",
+     "staff:cleaner:0:4@9.52,11.54"
+    ]
+   },
+   "dj": {
+    "role": "dj",
+    "alias": "builder",
+    "key": "staff:builder:0:0",
+    "hasFrame": true,
+    "mw": 65,
+    "mh": 94,
+    "draw": 2,
+    "ok": 2,
+    "miss": 0,
+    "metaKey": "staff:builder:0:6",
+    "metaFrame": true,
+    "staffId": "s_95",
+    "sf": [
+     3,
+     9.8,
+     12.5,
+     "idle"
+    ],
+    "active": 3,
+    "cut": false,
+    "dbgStaff": [
+     "staff:builder:0:6@9.93,12.5"
+    ]
+   },
+   "loungemgr": {
+    "role": "loungemgr",
+    "alias": "reception",
+    "key": "staff:reception:0:0",
+    "hasFrame": true,
+    "mw": 64,
+    "mh": 91,
+    "draw": 2,
+    "ok": 2,
+    "miss": 0,
+    "metaKey": "staff:reception:0:0",
+    "metaFrame": true,
+    "staffId": "s_96",
+    "sf": [
+     4,
+     7.5,
+     11.2,
+     "idle"
+    ],
+    "active": 4,
+    "cut": false,
+    "dbgStaff": [
+     "staff:reception:0:0@7.5,10.98"
+    ]
+   },
+   "chef": {
+    "role": "chef",
+    "alias": "server",
+    "key": "staff:server:0:0",
+    "hasFrame": true,
+    "mw": 65,
+    "mh": 104,
+    "draw": 8,
+    "ok": 8,
+    "miss": 0,
+    "metaKey": "staff:server:0:0",
+    "metaFrame": true,
+    "staffId": "s_59",
+    "sf": [
+     1,
+     5.5,
+     11,
+     "idle"
+    ],
+    "active": 1,
+    "cut": false,
+    "dbgStaff": [
+     "staff:server:0:0@5.46,11",
+     "staff:server:0:1@5,11",
+     "staff:server:0:0@7.5,10.5",
+     "staff:server:0:1@7.5,10.5",
+     "staff:reception:0:4@14.5,11.3"
+    ]
+   },
+   "server": {
+    "role": "server",
+    "alias": "server",
+    "key": "staff:server:0:0",
+    "hasFrame": true,
+    "mw": 65,
+    "mh": 104,
+    "draw": 8,
+    "ok": 8,
+    "miss": 0,
+    "metaKey": "staff:server:0:1",
+    "metaFrame": true,
+    "staffId": "s_60",
+    "sf": [
+     1,
+     5,
+     11,
+     "idle"
+    ],
+    "active": 1,
+    "cut": false,
+    "dbgStaff": [
+     "staff:server:0:0@5.46,11",
+     "staff:server:0:1@5,11",
+     "staff:server:0:0@7.5,10.5",
+     "staff:server:0:1@7.5,10.5",
+     "staff:reception:0:4@14.5,10.82"
+    ]
+   }
+  },
+  "shot": "screenshots/m66_facilities_layout.png"
+ },
+ "S4b": {
+  "aboveSlot": {
+   "id": "derived_next_17_2",
+   "kind": "room",
+   "label": "추천 방 자리",
+   "r": [
+    17,
+    2,
+    20,
+    5
+   ],
+   "derived": true
+  },
+  "geo": {
+   "rect": [
+    17,
+    2,
+    20,
+    5
+   ],
+   "sharedWall": 3,
+   "dyGap": 2,
+   "dxGapL": -16,
+   "dxGapR": -2,
+   "doors": [
+    [
+     18,
+     6
+    ]
+   ],
+   "doorToCor": 1,
+   "doorBlocked": 0,
+   "connected": true,
+   "freeN": 9,
+   "beds": [
+    "i_64"
+   ]
+  },
+  "checkin": {
+   "door": [
+    18,
+    6
+   ],
+   "inner": [
+    18,
+    5
+   ],
+   "zid": "z_70",
+   "bedUid": "i_64",
+   "bedReach": true,
+   "doorAdjCor": true,
+   "reachedCells": 9,
+   "state": "ready"
+  },
+  "corridorExt": {
+   "before": [
+    4,
+    7,
+    19,
+    8
+   ],
+   "after": [
+    4,
+    7,
+    24,
+    8
+   ],
+   "wid": 5,
+   "er": 21
+  },
+  "rating": {
+   "title": "⭐ 평점 올리기",
+   "cards": [
+    [
+     "clean",
+     "🧹 청결 방이 깨끗하면 올라가요 50점 직원"
+    ],
+    [
+     "wait",
+     "🛎️ 대기시간 체크인이 빠르면 올라가요 50점 직원"
+    ],
+    [
+     "grade",
+     "🛏️ 시설등급 ★급해요 가구·시설을 높이면 올라가요 48점 업그레이드"
+    ],
+    [
+     "kind",
+     "😊 직원친절 식당·바 직원이 도우면 올라가요 53점 직원"
+    ],
+    [
+     "price",
+     "💰 가격만족 적정 가격을 유지하면 올라가요 50점"
+    ]
+   ],
+   "weak": "grade"
+  },
+  "toastClamp": {
+   "toast": [
+    61,
+    166,
+    275,
+    210
+   ],
+   "hud": [
+    6,
+    111,
+    252,
+    160
+   ],
+   "goal": [
+    6,
+    141,
+    252,
+    160
+   ],
+   "chip": null,
+   "review": null,
+   "coach": null,
+   "vp": [
+    0,
+    81,
+    384,
+    742
+   ]
+  },
+  "shotRating": "/workspace/hotel-architect-project/screenshots/_m66_tmp/_s4b_rating.png"
+ },
+ "S5": {
+  "chip": "🎁 미션 0/3",
+  "missionRows": [
+   {
+    "id": "checkin",
+    "txt": "🧳 손님 3명 맞이하기 진행 중 0/3"
+   },
+   {
+    "id": "review",
+    "txt": "⭐ 리뷰 2개 받기 진행 중 0/2"
+   },
+   {
+    "id": "decor",
+    "txt": "🛠️ 방·가구에 투자하기 1회 진행 중 0/1"
+   }
+  ],
+  "attendD1": {
+   "lastDay": 1,
+   "streak": 1,
+   "best": 1,
+   "total": 1,
+   "claimedToday": true,
+   "nextStreak": 1,
+   "nextBonus": 10
+  },
+  "streak2": {
+   "r": {
+    "ok": true,
+    "streak": 2,
+    "bonus": 20,
+    "cash": 1915
+   },
+   "cashDelta": 20
+  },
+  "streakReset": {
+   "r": {
+    "ok": true,
+    "streak": 1,
+    "bonus": 10,
+    "cash": 1925
+   },
+   "cashDelta": 10
+  },
+  "allDone": true,
+  "allClaimed": true,
+  "roadmapRows": [
+   {
+    "n": "1",
+    "cls": "m66-rm-row now",
+    "txt": "1 나홀로 호텔 키우기 🏨 호텔 경영 플레이 중",
+    "btns": 0
+   },
+   {
+    "n": "2",
+    "cls": "m66-rm-row locked",
+    "txt": "2 2호점 (해변 리조트·료칸) 🏖️ 해변 · ♨️ 료칸 🔒 추후 업데이트 예정 · ★4.0 해금",
+    "btns": 0
+   },
+   {
+    "n": "3",
+    "cls": "m66-rm-row locked",
+    "txt": "3 나홀로 귀여운 게임회사 키우기 🎮 게임회사 🔒 추후 업데이트 예정 · 2단계 ★4.0 해금",
+    "btns": 0
+   },
+   {
+    "n": "4",
+    "cls": "m66-rm-row locked",
+    "txt": "4 나홀로 귀여운 관광지 키우기 🎡 관광지 🔒 추후 업데이트 예정 · 3단계 ★4.0 해금",
+    "btns": 0
+   }
+  ],
+  "shot": "screenshots/m66_missions_and_roadmap_teaser.png"
+ },
+ "S6": {
+  "coach824": {
+   "shown": true,
+   "r": [
+    11,
+    138,
+    263,
+    208
+   ],
+   "chip": [
+    260,
+    87,
+    330,
+    113
+   ],
+   "vp": [
+    0,
+    81,
+    384,
+    742
+   ],
+   "hitBlocked": 0,
+   "overflowX": 0,
+   "bodyOverflowX": 0,
+   "chipTxt": "🎁 미션 0/3"
+  },
+  "staff824": {
+   "title": "👷 직원 빠른 고용",
+   "tabs": [
+    "빠른 고용",
+    "🤝 인재 시장"
+   ],
+   "locks": 4,
+   "modalW": 384,
+   "bodyOverflowX": 0,
+   "bodyOverflowY": 0,
+   "docOverflowX": 0
+  },
+  "modals824": {
+   "missions": {
+    "title": "🎁 오늘의 미션",
+    "ox": 0,
+    "doc": 0
+   },
+   "roadmap": {
+    "title": "🗺️ 다음 이야기 — DM소프트 유니버스",
+    "ox": 0,
+    "doc": 0
+   }
+  },
+  "coach369": {
+   "shown": true,
+   "r": [
+    11,
+    120,
+    263,
+    190
+   ],
+   "chip": [
+    260,
+    69,
+    330,
+    95
+   ],
+   "vp": [
+    0,
+    63,
+    384,
+    295
+   ],
+   "rr": null,
+   "coachHitsRail": false,
+   "overflowX": 0
+  },
+  "staff369": {
+   "tabs": [
+    "빠른 고용",
+    "🤝 인재 시장"
+   ],
+   "ox": 0,
+   "doc": 0
+  },
+  "shot": "screenshots/m66_coaching_and_staff_tabs.png"
+ },
+ "ok": true
+}
