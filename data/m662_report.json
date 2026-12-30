@@ -1,6 +1,6 @@
 {
  "build": "M6.6.2",
- "ts": "2026-12-30 20:10:56",
+ "ts": "2026-12-30 20:15:37",
  "S0": {
   "build_tag": true,
   "no_old_build": true,
@@ -44,18 +44,18 @@
      "ok": 5,
      "miss": 0,
      "key": "anthro:front:0",
-     "pixelFrac": 0.686,
+     "pixelFrac": 0.595,
      "ref": [
-      197,
-      168,
-      151
+      205,
+      178,
+      160
      ],
      "box": [
-      70,
-      351
+      64,
+      354
      ],
      "x": 9,
-     "y": 9.405,
+     "y": 9.54,
      "floor": 0
     },
     "cleaner": {
@@ -63,11 +63,11 @@
      "ok": 5,
      "miss": 0,
      "key": "anthro:clean:1",
-     "pixelFrac": 0.626,
+     "pixelFrac": 0.527,
      "ref": [
       184,
       161,
-      136
+      135
      ],
      "box": [
       77,
@@ -82,7 +82,7 @@
      "ok": 5,
      "miss": 0,
      "key": "anthro:build:1",
-     "pixelFrac": 0.545,
+     "pixelFrac": 0.547,
      "ref": [
       206,
       182,
@@ -101,11 +101,11 @@
      "ok": 5,
      "miss": 0,
      "key": "anthro:repair:1",
-     "pixelFrac": 0.849,
+     "pixelFrac": 0.866,
      "ref": [
-      178,
-      147,
-      130
+      176,
+      142,
+      125
      ],
      "box": [
       172,
@@ -139,7 +139,7 @@
      "ok": 5,
      "miss": 0,
      "key": "anthro:chef:1",
-     "pixelFrac": 0.706,
+     "pixelFrac": 0.665,
      "ref": [
       183,
       161,
@@ -158,7 +158,7 @@
      "ok": 5,
      "miss": 0,
      "key": "anthro:bartender:1",
-     "pixelFrac": 0.577,
+     "pixelFrac": 0.587,
      "ref": [
       207,
       185,
@@ -177,7 +177,7 @@
      "ok": 5,
      "miss": 0,
      "key": "anthro:gymkeeper:1",
-     "pixelFrac": 0.562,
+     "pixelFrac": 0.569,
      "ref": [
       189,
       161,
@@ -196,7 +196,7 @@
      "ok": 5,
      "miss": 0,
      "key": "anthro:dj:1",
-     "pixelFrac": 0.853,
+     "pixelFrac": 0.851,
      "ref": [
       175,
       142,
@@ -215,7 +215,7 @@
      "ok": 5,
      "miss": 0,
      "key": "anthro:loungemgr:1",
-     "pixelFrac": 0.636,
+     "pixelFrac": 0.634,
      "ref": [
       207,
       185,
@@ -236,7 +236,7 @@
      "key": "anthro:front:0",
      "vis": [
       9,
-      9.28
+      9.42
      ]
     },
     {
@@ -318,23 +318,7 @@
  "S2": {
   "cards": [
    {
-    "cand": "fa_2_0_ad18",
-    "portrait": "build",
-    "role": "builder",
-    "candRole": "builder",
-    "job": "벨보이",
-    "expected": "build",
-    "img": true,
-    "src": "data:image/webp;base64,UklGRro",
-    "loaded": true,
-    "stats": 2,
-    "h": 109,
-    "w": 284,
-    "oldSvg": false,
-    "textLen": 57
-   },
-   {
-    "cand": "fa_2_1_ad24",
+    "cand": "fa_1_0_ad23",
     "portrait": "serve",
     "role": "server",
     "candRole": "server",
@@ -350,14 +334,30 @@
     "textLen": 57
    },
    {
-    "cand": "fa_2_2_ad08",
-    "portrait": "clean",
-    "role": "cleaner",
-    "candRole": "cleaner",
-    "job": "청소부",
-    "expected": "clean",
+    "cand": "fa_1_1_ad04",
+    "portrait": "serve",
+    "role": "server",
+    "candRole": "server",
+    "job": "요리사",
+    "expected": "serve",
     "img": true,
-    "src": "data:image/webp;base64,UklGRvA",
+    "src": "data:image/webp;base64,UklGRnQ",
+    "loaded": true,
+    "stats": 2,
+    "h": 109,
+    "w": 284,
+    "oldSvg": false,
+    "textLen": 57
+   },
+   {
+    "cand": "fa_1_2_ad18",
+    "portrait": "build",
+    "role": "builder",
+    "candRole": "builder",
+    "job": "벨보이",
+    "expected": "build",
+    "img": true,
+    "src": "data:image/webp;base64,UklGRro",
     "loaded": true,
     "stats": 2,
     "h": 109,
@@ -610,16 +610,16 @@
       314
      ],
      "halo": [
-      177,
+      176,
       146,
-      140
+      139
      ],
      "far": [
       128,
       104,
       100
      ],
-     "lumHalo": 155,
+     "lumHalo": 154,
      "lumFar": 111
     },
     {
@@ -631,7 +631,7 @@
      ],
      "halo": [
       195,
-      164,
+      165,
       151
      ],
      "far": [
@@ -676,7 +676,7 @@
      ],
      "far": [
       126,
-      96,
+      97,
       149
      ],
      "lumHalo": 166,
@@ -850,12 +850,12 @@
     150
    ],
    "toast": [
-    20,
-    3,
-    364,
-    28
+    8,
+    154,
+    328,
+    193
    ],
-   "toastTop": ""
+   "toastTop": "154px"
   },
   "debug": {
    "last": {
@@ -961,7 +961,7 @@
     "barHidden": true,
     "titleFlush": {
      "reason": "showIntro",
-     "at": 1798629099963
+     "at": 1798629380698
     },
     "stats": {
      "floatCalls": 0,
@@ -1012,7 +1012,7 @@
      "roomReady": 2,
      "lastExt": {
       "kind": "m63",
-      "at": 1798629100132,
+      "at": 1798629380847,
       "roomSlots": 2,
       "cost": 450,
       "msg": "room"
@@ -1027,7 +1027,7 @@
      "roomReady": 2,
      "lastExt": {
       "kind": "m63",
-      "at": 1798629100190,
+      "at": 1798629380890,
       "roomSlots": 2,
       "cost": 450,
       "msg": "room"
@@ -1050,7 +1050,7 @@
     "built": true,
     "lastExt": {
      "kind": "m63",
-     "at": 1798629100077,
+     "at": 1798629380798,
      "roomSlots": 0,
      "cost": 390,
      "msg": "plain"

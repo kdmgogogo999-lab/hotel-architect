@@ -410,13 +410,13 @@ def make_portrait_grid(out_path):
         f1 = f2 = ImageFont.load_default()
     cell_w = W // cols; cell_h = Hh // rows
     for i, r in enumerate(order):
-        im = Image.open(io.BytesIO(base64.b64decode(ps[r].split(',', 1)[1]))).convert('RGBA').resize((112, 112), Image.LANCZOS)
-        x = (i % cols) * cell_w + (cell_w - 112) // 2
-        y = (i // cols) * cell_h + 8
+        im = Image.open(io.BytesIO(base64.b64decode(ps[r].split(',', 1)[1]))).convert('RGBA').resize((104, 104), Image.LANCZOS)
+        x = (i % cols) * cell_w + (cell_w - 104) // 2
+        y = (i // cols) * cell_h + 5
         canvas.paste(im, (x, y), im)
         t1 = _plain(meta[r]['label']); t2 = f"{r} · {_plain(meta[r]['role'])}"
-        dr.text(((i % cols) * cell_w + cell_w // 2 - dr.textlength(t1, font=f1) / 2, y + 114), t1, fill=(60, 40, 20), font=f1)
-        dr.text(((i % cols) * cell_w + cell_w // 2 - dr.textlength(t2, font=f2) / 2, y + 133), t2, fill=(130, 100, 70), font=f2)
+        dr.text(((i % cols) * cell_w + cell_w // 2 - dr.textlength(t1, font=f1) / 2, y + 102), t1, fill=(60, 40, 20), font=f1)
+        dr.text(((i % cols) * cell_w + cell_w // 2 - dr.textlength(t2, font=f2) / 2, y + 122), t2, fill=(130, 100, 70), font=f2)
     canvas.save(out_path)
     return str(out_path)
 
