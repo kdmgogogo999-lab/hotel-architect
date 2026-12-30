@@ -1,6 +1,6 @@
 {
- "build": "M6.6.1",
- "ts": "2026-12-30 17:44:30",
+ "build": "M6.6.2",
+ "ts": "2026-12-30 20:03:19",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -24,12 +24,12 @@
    "title": "✨ 방 1 자리 — 무엇을 지을까요?",
    "preview": null,
    "guard": {
-    "openedAt": 4576,
-    "downAt": 4574.800000000279,
+    "openedAt": 4898.9000000003725,
+    "downAt": 4897.800000000745,
     "downN": 3,
     "seenN": 3,
     "blocked": 1,
-    "lastBlockAt": 1798620276853
+    "lastBlockAt": 1798628606513
    },
    "cash": 198485
   },
@@ -171,16 +171,16 @@
    ],
    "m62ReviewCard": [
     96,
-    60,
+    83,
     288,
-    117
+    140
    ],
    "m66Coach": null,
    "toast": [
     8,
-    121,
+    144,
     328,
-    160
+    183
    ],
    "m66MissionChip": null,
    "m61FloorRail": [
@@ -444,62 +444,12 @@
  "S4": {
   "cards": [
    {
-    "cand": "fa_2_0_ad13",
-    "portrait": "bunny",
-    "job": "프론트",
-    "name": "경력자 지훈",
-    "stars": "★★★☆☆",
-    "tag": "🛎️ 프론트 출신",
-    "statsCount": 2,
-    "stats": [
-     "😊 친절 65",
-     "📊 경영 35"
-    ],
-    "wage": "일당 26원",
-    "btn": "스카우트 660원",
-    "price": 660,
-    "hasImg": true,
-    "src": "data:image/webp;base64,UklGRsQ",
-    "loaded": true,
-    "nat": 112,
-    "oldSvg": false,
-    "hasQuote": false,
-    "hasLine": false,
-    "textLen": 58,
-    "h": 109,
-    "w": 284
-   },
-   {
-    "cand": "fa_2_1_ad09",
-    "portrait": "lamb",
-    "job": "청소부",
-    "name": "베테랑 지훈",
-    "stars": "★★★★☆",
-    "tag": "🧹 청소부 출신",
-    "statsCount": 2,
-    "stats": [
-     "🧹 청소 84",
-     "😊 친절 35"
-    ],
-    "wage": "일당 22원",
-    "btn": "스카우트 800원",
-    "price": 800,
-    "hasImg": true,
-    "src": "data:image/webp;base64,UklGRqg",
-    "loaded": true,
-    "nat": 112,
-    "oldSvg": false,
-    "hasQuote": false,
-    "hasLine": false,
-    "textLen": 57,
-    "h": 109,
-    "w": 284
-   },
-   {
-    "cand": "fa_2_2_ad04",
-    "portrait": "chef",
+    "cand": "fa_2_0_ad04",
+    "portrait": "serve",
     "job": "요리사",
-    "name": "베테랑 현수",
+    "role": "server",
+    "expected": "serve",
+    "name": "베테랑 유리",
     "stars": "★★★★☆",
     "tag": "🍳 요리사 출신",
     "statsCount": 2,
@@ -511,7 +461,63 @@
     "btn": "스카우트 860원",
     "price": 860,
     "hasImg": true,
-    "src": "data:image/webp;base64,UklGRho",
+    "src": "data:image/webp;base64,UklGRnQ",
+    "loaded": true,
+    "nat": 112,
+    "oldSvg": false,
+    "hasQuote": false,
+    "hasLine": false,
+    "textLen": 57,
+    "h": 109,
+    "w": 284
+   },
+   {
+    "cand": "fa_2_1_ad08",
+    "portrait": "clean",
+    "job": "청소부",
+    "role": "cleaner",
+    "expected": "clean",
+    "name": "경력자 지훈",
+    "stars": "★★★☆☆",
+    "tag": "🧹 청소부 출신",
+    "statsCount": 2,
+    "stats": [
+     "🧹 청소 72",
+     "😊 친절 28"
+    ],
+    "wage": "일당 21원",
+    "btn": "스카우트 580원",
+    "price": 580,
+    "hasImg": true,
+    "src": "data:image/webp;base64,UklGRvA",
+    "loaded": true,
+    "nat": 112,
+    "oldSvg": false,
+    "hasQuote": false,
+    "hasLine": false,
+    "textLen": 57,
+    "h": 109,
+    "w": 284
+   },
+   {
+    "cand": "fa_2_2_ad23",
+    "portrait": "serve",
+    "job": "바리스타",
+    "role": "server",
+    "expected": "serve",
+    "name": "경력자 나비",
+    "stars": "★★★☆☆",
+    "tag": "☕ 바리스타 출신",
+    "statsCount": 2,
+    "stats": [
+     "😊 친절 61",
+     "🍳 요리 41"
+    ],
+    "wage": "일당 23원",
+    "btn": "스카우트 630원",
+    "price": 630,
+    "hasImg": true,
+    "src": "data:image/webp;base64,UklGRnQ",
     "loaded": true,
     "nat": 112,
     "oldSvg": false,
@@ -525,36 +531,36 @@
   "map": {
    "keys": [
     "chef",
-    "lamb",
-    "bunny",
-    "redpanda",
-    "tavern",
-    "penguin"
+    "clean",
+    "front",
+    "build",
+    "bartender",
+    "gymkeeper"
    ],
    "distinct": 6,
    "roles": [
     "chef",
-    "chef",
-    "lamb",
-    "bunny",
-    "redpanda",
-    "penguin",
-    "tavern",
-    "fox",
-    "cat",
-    "polar"
+    "serve",
+    "clean",
+    "front",
+    "build",
+    "repair",
+    "bartender",
+    "gymkeeper",
+    "dj",
+    "loungemgr"
    ],
-   "roleDistinct": 9,
+   "roleDistinct": 10,
    "uris": true
   },
   "rows": [
    {
     "mini": true,
-    "src": "data:image/webp;base64,UklGRsQ"
+    "src": "data:image/webp;base64,UklGRj4"
    },
    {
     "mini": true,
-    "src": "data:image/webp;base64,UklGRqg"
+    "src": "data:image/webp;base64,UklGRvA"
    }
   ],
   "shot": "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s4_fa.png"
@@ -565,16 +571,27 @@
    "backdropFrames": 8,
    "groundFrames": 8,
    "weatherFrames": 8,
-   "grassSkipped": 716,
+   "grassSkipped": 714,
    "decorSkipped": 1408,
    "loungeZones": 8,
    "glassWalls": 88,
-   "railWalls": 146,
-   "wallFrames": 234,
+   "railWalls": 144,
+   "wallFrames": 232,
    "floorFrames": 8,
    "faCards": 0,
    "faFaces": 0,
-   "errors": 0
+   "errors": 0,
+   "nightWarmFrames": 4,
+   "nightWarmHalos": 8,
+   "nightWarmZones": 4,
+   "nightWarmFurn": 24,
+   "nightWarmLast": {
+    "halos": 2,
+    "zones": 1,
+    "furn": 6,
+    "tables": 2,
+    "deep": 1
+   }
   },
   "night": {
    "cw": 384,
@@ -586,11 +603,11 @@
     81
    ],
    "left": [
-    102,
-    79,
-    67
+    149,
+    115,
+    91
    ],
-   "brightPx": 6572
+   "brightPx": 6980
   },
   "sunset": {
    "cw": 384,
@@ -602,11 +619,11 @@
     69
    ],
    "left": [
-    172,
-    121,
-    68
+    190,
+    136,
+    77
    ],
-   "brightPx": 53497
+   "brightPx": 62347
   },
   "day": {
    "cw": 384,
@@ -622,7 +639,7 @@
     124,
     68
    ],
-   "brightPx": 58881
+   "brightPx": 59268
   },
   "shots": [
    "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s5_sunset.png",

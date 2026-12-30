@@ -765,7 +765,7 @@
     }
 
     // C) 내 직원 매각
-    html += '<div class="m38-sec-title">💼 내 직원 매각 <small>애칭·5대 스탯·레벨·수상 경력으로 가치 산정</small></div>';
+    html += '<div class="m38-sec-title">💼 내 직원 매각 <small>초상화·대표 스탯 2개로 간단히 · [자세히]에 전체 스탯</small></div>';
     if (G.staff.length <= 1) html += '<div class="m38-guard">🛡️ 직원이 마지막 1명 남으면 매각할 수 없어요.</div>';
     html += '<div class="m38-staff-list">';
     const listedIds = {};
@@ -778,6 +778,17 @@
       const offer = m38OfferFor(s);
       const buyer = m38OfferHotel(s);
       const isListed = !!listedIds[s.id];
+      /* M6.6.2 P2-2 [뮤즈 #575 · GPT #576] — 매각 카드 단순화: 초상화 + 직무/이름/별 + 대표 스탯 2개 + 가치 + [인재 등록/즉시 매각] + 접힘 [자세히](나머지 스탯·수상) */
+      let _row662 = '';
+      try {
+        if (window.__HA_M661__ && typeof __HA_M661__.staffRowHtml === 'function') {
+          _row662 = __HA_M661__.staffRowHtml(s, {
+            lv: lv, val: val, offer: offer, buyer: buyer, listed: isListed, canSell: G.staff.length > 1,
+            detailHtml: '<div class="m38-staff-stats m661-allstats">' + m38StatChipsHtml(s.stats) + '</div>' + '<div class="m38-staff-awards m661-awards">' + m38AwardsHtml(s) + '</div>'
+          });
+        }
+      } catch (eRow662) { _row662 = ''; }
+      if (_row662) { html += _row662; continue; }
       html += '<div class="m38-staff-row" data-staff="' + esc(s.id) + '">' +
         '<div class="m38-staff-main">' +
           '<div class="m38-staff-name">' + ((window.__HA_M661__ && __HA_M661__.staffFaceHtml) ? __HA_M661__.staffFaceHtml(s, 26) : '') + ROLE_INFO[s.role].emoji + ' ' + esc(m34StaffLabel(s)) + ' <span class="m38-lv">Lv.' + lv + '</span> <span class="m38-skill">숙련 ' + (s.skill || 2) + '</span>' + (isListed ? ' <span class="m38-listed-badge">📋 등록 중</span>' : '') + '</div>' +

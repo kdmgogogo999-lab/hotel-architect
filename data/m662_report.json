@@ -1,0 +1,1080 @@
+{
+ "build": "M6.6.2",
+ "ts": "2026-12-30 20:10:56",
+ "S0": {
+  "build_tag": true,
+  "no_old_build": true,
+  "m662_parts": true,
+  "m662_bake_files": true,
+  "anthro_meta_merged": true,
+  "anthro_frames_all": true,
+  "portrait_block_new": true,
+  "portrait_no_old": true,
+  "portrait_json_10_webp": true,
+  "role_map_100": true,
+  "scout_role_priority": true,
+  "sell_row_simplify": true,
+  "view_anthro": true,
+  "night_warm": true,
+  "float_cap": true,
+  "review_clamp": true,
+  "title_flush": true,
+  "ext_toast_cond": true,
+  "docs_readme": true,
+  "docs_roadmap": true,
+  "docs_notes": true,
+  "qa_exists": true
+ },
+ "S1": {
+  "frames": {
+   "front": 8,
+   "clean": 8,
+   "chef": 8,
+   "repair": 8,
+   "build": 8,
+   "bartender": 8,
+   "gymkeeper": 8,
+   "dj": 8,
+   "loungemgr": 8
+  },
+  "render": {
+   "roles": {
+    "reception": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "anthro:front:0",
+     "pixelFrac": 0.686,
+     "ref": [
+      197,
+      168,
+      151
+     ],
+     "box": [
+      70,
+      351
+     ],
+     "x": 9,
+     "y": 9.405,
+     "floor": 0
+    },
+    "cleaner": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "anthro:clean:1",
+     "pixelFrac": 0.626,
+     "ref": [
+      184,
+      161,
+      136
+     ],
+     "box": [
+      77,
+      261
+     ],
+     "x": 7.3999999999999995,
+     "y": 7.5,
+     "floor": 0
+    },
+    "builder": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "anthro:build:1",
+     "pixelFrac": 0.545,
+     "ref": [
+      206,
+      182,
+      162
+     ],
+     "box": [
+      204,
+      346
+     ],
+     "x": 10.6,
+     "y": 7.5,
+     "floor": 0
+    },
+    "repair": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "anthro:repair:1",
+     "pixelFrac": 0.849,
+     "ref": [
+      178,
+      147,
+      130
+     ],
+     "box": [
+      172,
+      325
+     ],
+     "x": 9.8,
+     "y": 7.5,
+     "floor": 0
+    },
+    "server": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "kong:1",
+     "pixelFrac": 0.987,
+     "ref": [
+      168,
+      134,
+      90
+     ],
+     "box": [
+      141,
+      303
+     ],
+     "x": 9,
+     "y": 7.5,
+     "floor": 0
+    },
+    "chef": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "anthro:chef:1",
+     "pixelFrac": 0.706,
+     "ref": [
+      183,
+      161,
+      127
+     ],
+     "box": [
+      109,
+      282
+     ],
+     "x": 8.2,
+     "y": 7.5,
+     "floor": 0
+    },
+    "bartender": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "anthro:bartender:1",
+     "pixelFrac": 0.577,
+     "ref": [
+      207,
+      185,
+      164
+     ],
+     "box": [
+      236,
+      367
+     ],
+     "x": 11.4,
+     "y": 7.5,
+     "floor": 0
+    },
+    "gymkeeper": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "anthro:gymkeeper:1",
+     "pixelFrac": 0.562,
+     "ref": [
+      189,
+      161,
+      141
+     ],
+     "box": [
+      267,
+      388
+     ],
+     "x": 12.2,
+     "y": 7.5,
+     "floor": 0
+    },
+    "dj": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "anthro:dj:1",
+     "pixelFrac": 0.853,
+     "ref": [
+      175,
+      142,
+      121
+     ],
+     "box": [
+      299,
+      409
+     ],
+     "x": 13,
+     "y": 7.5,
+     "floor": 0
+    },
+    "loungemgr": {
+     "draw": 5,
+     "ok": 5,
+     "miss": 0,
+     "key": "anthro:loungemgr:1",
+     "pixelFrac": 0.636,
+     "ref": [
+      207,
+      185,
+      164
+     ],
+     "box": [
+      331,
+      431
+     ],
+     "x": 13.8,
+     "y": 7.5,
+     "floor": 0
+    }
+   },
+   "dirs": [
+    {
+     "role": "reception",
+     "key": "anthro:front:0",
+     "vis": [
+      9,
+      9.28
+     ]
+    },
+    {
+     "role": "cleaner",
+     "key": "anthro:clean:1",
+     "vis": [
+      7.4,
+      7.5
+     ]
+    },
+    {
+     "role": "builder",
+     "key": "anthro:build:1",
+     "vis": [
+      10.6,
+      7.5
+     ]
+    },
+    {
+     "role": "repair",
+     "key": "anthro:repair:1",
+     "vis": [
+      9.8,
+      7.5
+     ]
+    },
+    {
+     "role": "server",
+     "key": "kong:1",
+     "vis": [
+      9,
+      7.5
+     ]
+    },
+    {
+     "role": "chef",
+     "key": "anthro:chef:1",
+     "vis": [
+      8.2,
+      7.5
+     ]
+    },
+    {
+     "role": "bartender",
+     "key": "anthro:bartender:1",
+     "vis": [
+      11.4,
+      7.5
+     ]
+    },
+    {
+     "role": "gymkeeper",
+     "key": "anthro:gymkeeper:1",
+     "vis": [
+      12.2,
+      7.5
+     ]
+    },
+    {
+     "role": "dj",
+     "key": "anthro:dj:1",
+     "vis": [
+      13,
+      7.5
+     ]
+    },
+    {
+     "role": "loungemgr",
+     "key": "anthro:loungemgr:1",
+     "vis": [
+      13.8,
+      7.5
+     ]
+    }
+   ]
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/_m662_tmp/_s1_ingame_row.png"
+ },
+ "S2": {
+  "cards": [
+   {
+    "cand": "fa_2_0_ad18",
+    "portrait": "build",
+    "role": "builder",
+    "candRole": "builder",
+    "job": "벨보이",
+    "expected": "build",
+    "img": true,
+    "src": "data:image/webp;base64,UklGRro",
+    "loaded": true,
+    "stats": 2,
+    "h": 109,
+    "w": 284,
+    "oldSvg": false,
+    "textLen": 57
+   },
+   {
+    "cand": "fa_2_1_ad24",
+    "portrait": "serve",
+    "role": "server",
+    "candRole": "server",
+    "job": "바리스타",
+    "expected": "serve",
+    "img": true,
+    "src": "data:image/webp;base64,UklGRnQ",
+    "loaded": true,
+    "stats": 2,
+    "h": 109,
+    "w": 284,
+    "oldSvg": false,
+    "textLen": 57
+   },
+   {
+    "cand": "fa_2_2_ad08",
+    "portrait": "clean",
+    "role": "cleaner",
+    "candRole": "cleaner",
+    "job": "청소부",
+    "expected": "clean",
+    "img": true,
+    "src": "data:image/webp;base64,UklGRvA",
+    "loaded": true,
+    "stats": 2,
+    "h": 109,
+    "w": 284,
+    "oldSvg": false,
+    "textLen": 57
+   }
+  ],
+  "rows": [
+   {
+    "staffId": "s_90",
+    "role": "reception",
+    "portrait": "front",
+    "expected": "front",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRj4",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 440원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 128,
+    "hasOldStatsRow": false
+   },
+   {
+    "staffId": "s_91",
+    "role": "cleaner",
+    "portrait": "clean",
+    "expected": "clean",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRvA",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 400원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 128,
+    "hasOldStatsRow": false
+   },
+   {
+    "staffId": "s_92",
+    "role": "builder",
+    "portrait": "build",
+    "expected": "build",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRro",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 340원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 128,
+    "hasOldStatsRow": false
+   },
+   {
+    "staffId": "s_93",
+    "role": "repair",
+    "portrait": "repair",
+    "expected": "repair",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRlA",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 310원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 128,
+    "hasOldStatsRow": false
+   },
+   {
+    "staffId": "s_94",
+    "role": "server",
+    "portrait": "serve",
+    "expected": "serve",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRnQ",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 370원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 128,
+    "hasOldStatsRow": false
+   },
+   {
+    "staffId": "s_95",
+    "role": "chef",
+    "portrait": "chef",
+    "expected": "chef",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRqA",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 340원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 128,
+    "hasOldStatsRow": false
+   },
+   {
+    "staffId": "s_96",
+    "role": "bartender",
+    "portrait": "bartender",
+    "expected": "bartender",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRo4",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 400원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 128,
+    "hasOldStatsRow": false
+   },
+   {
+    "staffId": "s_97",
+    "role": "gymkeeper",
+    "portrait": "gymkeeper",
+    "expected": "gymkeeper",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRuw",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 340원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 145,
+    "hasOldStatsRow": false
+   },
+   {
+    "staffId": "s_98",
+    "role": "dj",
+    "portrait": "dj",
+    "expected": "dj",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRtg",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 320원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 128,
+    "hasOldStatsRow": false
+   },
+   {
+    "staffId": "s_99",
+    "role": "loungemgr",
+    "portrait": "loungemgr",
+    "expected": "loungemgr",
+    "img": true,
+    "loaded": true,
+    "src": "data:image/webp;base64,UklGRng",
+    "topStats": 2,
+    "hasVal": true,
+    "valTxt": "💼 가치 440원",
+    "hasListBtn": true,
+    "hasSellBtn": true,
+    "detailBtn": "자세히 ▾",
+    "detailHidden": true,
+    "detailStats": 5,
+    "hasAwards": true,
+    "h": 145,
+    "hasOldStatsRow": false
+   }
+  ],
+  "detail": {
+   "btn": "접기 ▴",
+   "expanded": "true",
+   "hidden": false,
+   "h": 69,
+   "stats": 5,
+   "statTxt": "🍳요리 27 😊친절 67 🧹청소 29 🔧수리 19 📊경영 41 수상 없음"
+  },
+  "reveal": {
+   "ok": true,
+   "portrait": "bartender",
+   "expected": "bartender",
+   "loaded": true,
+   "src": "data:image/webp;base64,UklGRo4"
+  },
+  "shot1": "/workspace/hotel-architect-project/screenshots/_m662_tmp/_s2_market.png",
+  "shot2": "/workspace/hotel-architect-project/screenshots/_m662_tmp/_s2_detail.png"
+ },
+ "S3": {
+  "warm": {
+   "nightWarmFrames": 6,
+   "nightWarmHalos": 30,
+   "nightWarmZones": 6,
+   "nightWarmFurn": 36,
+   "nightWarmLast": {
+    "halos": 5,
+    "zones": 1,
+    "furn": 6,
+    "tables": 2,
+    "deep": 1
+   }
+  },
+  "night": {
+   "chars": [
+    {
+     "kind": "staff",
+     "role": "loungemgr",
+     "pt": [
+      161,
+      314
+     ],
+     "halo": [
+      177,
+      146,
+      140
+     ],
+     "far": [
+      128,
+      104,
+      100
+     ],
+     "lumHalo": 155,
+     "lumFar": 111
+    },
+    {
+     "kind": "staff",
+     "role": "bartender",
+     "pt": [
+      201,
+      333
+     ],
+     "halo": [
+      195,
+      164,
+      151
+     ],
+     "far": [
+      142,
+      128,
+      158
+     ],
+     "lumHalo": 172,
+     "lumFar": 136
+    },
+    {
+     "kind": "staff",
+     "role": "server",
+     "pt": [
+      278,
+      373
+     ],
+     "halo": [
+      196,
+      179,
+      205
+     ],
+     "far": [
+      133,
+      114,
+      157
+     ],
+     "lumHalo": 187,
+     "lumFar": 124
+    },
+    {
+     "kind": "staff",
+     "role": "dj",
+     "pt": [
+      215,
+      276
+     ],
+     "halo": [
+      177,
+      164,
+      151
+     ],
+     "far": [
+      126,
+      96,
+      149
+     ],
+     "lumHalo": 166,
+     "lumFar": 111
+    },
+    {
+     "kind": "staff",
+     "role": "chef",
+     "pt": [
+      278,
+      330
+     ],
+     "halo": [
+      239,
+      205,
+      185
+     ],
+     "far": [
+      180,
+      151,
+      167
+     ],
+     "lumHalo": 213,
+     "lumFar": 161
+    }
+   ],
+   "corner": [
+    27,
+    24,
+    81
+   ],
+   "sky": [
+    77,
+    71,
+    87
+   ]
+  },
+  "floats": {
+   "res1": {
+    "out": 1,
+    "texts": [
+     "+36원"
+    ],
+    "sumOut": 36,
+    "merged": 11,
+    "stats": {
+     "floatCalls": 1,
+     "floatIn": 12,
+     "floatOut": 1,
+     "floatMerged": 11,
+     "floatCapped": 0,
+     "floatDroppedAmt": 0,
+     "reviewClamps": 0,
+     "reviewMoved": 0,
+     "titleFlushes": 0,
+     "extToasts": 0,
+     "extRoomToast": 0,
+     "extNoRoomToast": 0,
+     "errors": 0
+    }
+   },
+   "res2": {
+    "out": 5,
+    "sumOut": 25,
+    "capped": 3,
+    "droppedAmt": 15
+   },
+   "res3": {
+    "a": [
+     "+15원"
+    ],
+    "b": [
+     "+15원"
+    ]
+   },
+   "res4": {
+    "texts": [
+     "🛏️ 새 방!",
+     "+9원"
+    ]
+   }
+  },
+  "ingameFloat": {
+   "revShown": 1,
+   "texts": [
+    "+32원"
+   ],
+   "lastFloat": {
+    "in": 8,
+    "out": 1,
+    "revIn": 8,
+    "revOut": 1,
+    "merged": 7,
+    "capped": 0,
+    "droppedAmt": 0,
+    "sumIn": 32,
+    "sumOut": 32,
+    "shown": [
+     {
+      "text": "+32원",
+      "x": 312,
+      "y": 526,
+      "merged": 7
+     }
+    ]
+   },
+   "stats": {
+    "floatCalls": 1,
+    "floatIn": 8,
+    "floatOut": 1,
+    "floatMerged": 7,
+    "floatCapped": 0,
+    "floatDroppedAmt": 0,
+    "reviewClamps": 0,
+    "reviewMoved": 0,
+    "titleFlushes": 0,
+    "extToasts": 0,
+    "extRoomToast": 0,
+    "extNoRoomToast": 0,
+    "errors": 0
+   }
+  },
+  "shot_night": "/workspace/hotel-architect-project/screenshots/_m662_tmp/_s3_night.png"
+ },
+ "S4": {
+  "measure": {
+   "m62Hud": [
+    6,
+    6,
+    252,
+    55
+   ],
+   "m62GoalChip": [
+    6,
+    36,
+    252,
+    55
+   ],
+   "m62ReviewCard": [
+    96,
+    60,
+    288,
+    117
+   ],
+   "m66MissionChip": null,
+   "toast": [
+    16,
+    121,
+    320,
+    164
+   ],
+   "toastTop": "121px"
+  },
+  "measureTall": {
+   "m62Hud": [
+    6,
+    6,
+    252,
+    89
+   ],
+   "m62GoalChip": [
+    6,
+    36,
+    252,
+    55
+   ],
+   "m62ReviewCard": [
+    96,
+    93,
+    288,
+    150
+   ],
+   "toast": [
+    20,
+    3,
+    364,
+    28
+   ],
+   "toastTop": ""
+  },
+  "debug": {
+   "last": {
+    "top": 60,
+    "prev": "60px",
+    "hits": [
+     "m62Hud",
+     "m62GoalChip",
+     "alertStrip"
+    ],
+    "vpTop": 81,
+    "rect": [
+     96,
+     141,
+     192,
+     57
+    ]
+   },
+   "top": "60px",
+   "rc": 60
+  },
+  "debugTall": {
+   "last": {
+    "top": 93,
+    "prev": "93px",
+    "hits": [
+     "m62Hud",
+     "m62GoalChip",
+     "alertStrip"
+    ],
+    "vpTop": 81,
+    "rect": [
+     96,
+     174,
+     192,
+     57
+    ]
+   },
+   "top": "93px"
+  },
+  "undoToastP0": {
+   "toast": [
+    8,
+    160,
+    328,
+    244
+   ],
+   "h": 84,
+   "w": 320,
+   "top": "160px",
+   "bottom": "auto",
+   "height": "auto",
+   "cssBottom": "417.188px",
+   "cssHeight": "83.5px",
+   "coachShown": true,
+   "coach": [
+    6,
+    83,
+    268,
+    156
+   ],
+   "hasUndo": true,
+   "text": "🧖 구름 위 스카이라운지 완성! · 9,000원 ↩ 되돌리기",
+   "vp": [
+    384,
+    661
+   ]
+  },
+  "goalTxt": "🎯 🍽️ 레스토랑 짓기 — 완공 보상 요리사 1명 무료!",
+  "shot": "/workspace/hotel-architect-project/screenshots/_m662_tmp/_s4_overlap.png",
+  "shotP0": "/workspace/hotel-architect-project/screenshots/_m662_tmp/_s4_undo_toast.png"
+ },
+ "S5": {
+  "title": {
+   "before": {
+    "slotId": "derived_next_11_10",
+    "preview": {
+     "slotId": "derived_next_11_10",
+     "kind": "room",
+     "floor": 0,
+     "rect": {
+      "x1": 11,
+      "y1": 10,
+      "x2": 14,
+      "y2": 13
+     },
+     "quote": {
+      "ok": true,
+      "total": 400,
+      "staff": [],
+      "staffTotal": 0,
+      "grand": 400,
+      "grandTxt": "🌿 포근 내추럴 400원 (바닥·벽·문·가구 포함)",
+      "reason": ""
+     },
+     "label": "🛏️ 방"
+    },
+    "barHidden": false
+   },
+   "afterTitle": {
+    "introShown": true,
+    "preview": null,
+    "barHidden": true,
+    "titleFlush": {
+     "reason": "showIntro",
+     "at": 1798629099963
+    },
+    "stats": {
+     "floatCalls": 0,
+     "floatIn": 0,
+     "floatOut": 0,
+     "floatMerged": 0,
+     "floatCapped": 0,
+     "floatDroppedAmt": 0,
+     "reviewClamps": 0,
+     "reviewMoved": 0,
+     "titleFlushes": 2,
+     "extToasts": 0,
+     "extRoomToast": 0,
+     "extNoRoomToast": 0,
+     "errors": 0
+    },
+    "flush": null
+   },
+   "afterEnter": {
+    "enterOk": true,
+    "introHidden": true,
+    "preview": null,
+    "barHidden": true,
+    "confirm": null,
+    "cashDelta": 0,
+    "stats": {
+     "floatCalls": 0,
+     "floatIn": 0,
+     "floatOut": 0,
+     "floatMerged": 0,
+     "floatCapped": 0,
+     "floatDroppedAmt": 0,
+     "reviewClamps": 0,
+     "reviewMoved": 0,
+     "titleFlushes": 2,
+     "extToasts": 0,
+     "extRoomToast": 0,
+     "extNoRoomToast": 0,
+     "errors": 0
+    }
+   }
+  },
+  "ext": {
+   "steps": [
+    {
+     "step": 0,
+     "built": true,
+     "roomReady": 2,
+     "lastExt": {
+      "kind": "m63",
+      "at": 1798629100132,
+      "roomSlots": 2,
+      "cost": 450,
+      "msg": "room"
+     },
+     "toast": "🚪 복도 +5칸 확장! 이제 이 옆에 방을 붙일 수 있어요 · 450원✅ 🚪 복도 연장 완성! 450원 · 새 방 자리 열림 🛏️",
+     "hasRoomWord": true,
+     "total": 3
+    },
+    {
+     "step": 1,
+     "built": true,
+     "roomReady": 2,
+     "lastExt": {
+      "kind": "m63",
+      "at": 1798629100190,
+      "roomSlots": 2,
+      "cost": 450,
+      "msg": "room"
+     },
+     "toast": "🚪 복도 +5칸 확장! 이제 이 옆에 방을 붙일 수 있어요 · 450원✅ 🚪 복도 연장 완성! 450원 · 새 방 자리 열림 🛏️",
+     "hasRoomWord": true,
+     "total": 2
+    },
+    {
+     "step": 2,
+     "end": "no_ext_slot",
+     "slots": [
+      "room:ready",
+      "room:ready"
+     ]
+    }
+   ],
+   "roomsBefore": 0,
+   "zero": {
+    "built": true,
+    "lastExt": {
+     "kind": "m63",
+     "at": 1798629100077,
+     "roomSlots": 0,
+     "cost": 390,
+     "msg": "plain"
+    },
+    "toast": "🚪 복도 +5칸 확장! · 390원✅ 🚪 복도 연장 완성! 390원",
+    "hasRoomWord": false
+   },
+   "stats": {
+    "floatCalls": 0,
+    "floatIn": 0,
+    "floatOut": 0,
+    "floatMerged": 0,
+    "floatCapped": 0,
+    "floatDroppedAmt": 0,
+    "reviewClamps": 0,
+    "reviewMoved": 0,
+    "titleFlushes": 0,
+    "extToasts": 6,
+    "extRoomToast": 4,
+    "extNoRoomToast": 2,
+    "errors": 0
+   },
+   "zones2": []
+  }
+ },
+ "ok": true
+}

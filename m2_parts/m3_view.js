@@ -702,12 +702,14 @@
         let si = 0;
         try { si = Math.max(0, (typeof HAIR_STYLES !== 'undefined' ? HAIR_STYLES : ['short', 'bun', 'bob', 'spiky']).indexOf(s.profile && s.profile.style)); } catch (e) {}
         /* M6.0 — 요리사는 기존 흰 조리복·조리모 스프라이트(staff:server) · 서빙(server) 「콩이」는 전용 3D 아틀라스(kong:<dir> / kongs:<dir> 서빙)
-           M6.6 [동명님 #14925] — bartender/gymkeeper/dj/loungemgr 도 역할별 기존 스프라이트로 매핑(투명인간 버그 수정) */
+           M6.6.2 [동명님 #15339] — 전 직종 수인(사람 모양 동물) 3D 아틀라스(anthro:<role>:<dir>)로 통일. 서빙(server)만 콩이 유지 */
         const roleKey = staffSpriteRole(s.role);
         const isKong = (s.role === 'server');
         let kongBase = 'kong';
         try { if (isKong && typeof window !== 'undefined' && window.__HA_M60__ && window.__HA_M60__.kongBase) kongBase = window.__HA_M60__.kongBase(s) || 'kong'; } catch (eKBase) {}
-        cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: (isKong ? charFrameKey(kongBase, st.dir) : charFrameKey('staff:' + roleKey + ':' + si, st.dir)), baseKey: (isKong ? kongBase : ('staff:' + roleKey + ':' + si)), dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, role: s.role, kong: isKong, m58chefSlot: m58chefSlot, m54inside: (dOver !== null && !m58chefSlot), yLift: (dOver !== null ? (m58chefSlot ? 0.58 : 0.26) : 0), phase: st.phase, amp: st.amp });
+        const anthroRole = staffAnthroRole(s.role);
+        const baseKey = isKong ? kongBase : ('anthro:' + anthroRole);
+        cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: charFrameKey(baseKey, st.dir), baseKey: baseKey, dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, role: s.role, kong: isKong, anthro: !isKong, m58chefSlot: m58chefSlot, m54inside: (dOver !== null && !m58chefSlot), yLift: (dOver !== null ? (m58chefSlot ? 0.58 : 0.26) : 0), phase: st.phase, amp: st.amp });
       }
       for (let i = 0; i < cdraw.length; i++) {
         const c = cdraw[i];
@@ -837,11 +839,21 @@
        기존 스프라이트를 역할별로 매핑한다(chef → server). 매핑이 없으면 reception 폴백. */
     const STAFF_SPRITE_ROLE = { chef: 'server', bartender: 'reception', gymkeeper: 'cleaner', dj: 'builder', loungemgr: 'reception' };
     function staffSpriteRole(role) { return STAFF_SPRITE_ROLE[role] || role; }
+    /* M6.6.2 [동명님 #15339] — 게임 직종(role) → 수인 3D 아틀라스 키. 10직종 매핑 누락 0(투명인간 0) */
+    const STAFF_ANTHRO_ROLE = { reception: 'front', cleaner: 'clean', chef: 'chef', repair: 'repair', builder: 'build', bartender: 'bartender', gymkeeper: 'gymkeeper', dj: 'dj', loungemgr: 'loungemgr', server: 'serve' };
+    function staffAnthroRole(role) { return STAFF_ANTHRO_ROLE[role] || 'front'; }
     function charFrameKey(baseKey, dir) {
       const k = baseKey + ':' + (dir | 0);
       if (FR[k]) return k;
       if (FR[baseKey + ':0']) return baseKey + ':0';
       if (FR[baseKey]) return baseKey;
+      /* M6.6.2 — 알 수 없는 anthro:* 키는 anthro:front(롭이어 토끼) 로 안전 폴백 */
+      if (typeof baseKey === 'string' && baseKey.indexOf('anthro:') === 0) {
+        const fb = 'anthro:front';
+        if (FR[fb + ':' + (dir | 0)]) return fb + ':' + (dir | 0);
+        if (FR[fb + ':0']) return fb + ':0';
+        if (FR[fb]) return fb;
+      }
       /* M6.6 [동명님 #14925] — 알 수 없는 staff:* 키는 staff:reception:0 으로 안전 폴백 */
       if (typeof baseKey === 'string' && baseKey.indexOf('staff:') === 0) {
         const fb = 'staff:reception:0';
@@ -1747,8 +1759,11 @@
         } catch (eFR) {}
         /* M5.4 — 라벨·게이지(placed)를 장애물로 시드: 플로팅 텍스트가 '프런트데스크' 같은 이름표와 겹치지 않고 위로 쌓인다 */
         for (let pj = 0; pj < placed.length; pj++) { const r0 = placed[pj]; placedF.push({ x0: r0.x0 - 2, x1: r0.x1 + 2, y0: r0.y0 - 2, y1: r0.y1 + 2, seed: true }); }
-        for (let i = 0; i < floats.length; i++) {
-          const f = floats[i];
+        /* M6.6.2 P2-3 — +원 플로팅 동시 상한/합산 (m662_fixes.js prepareFloats) */
+        let fview = floats;
+        try { if (typeof window !== 'undefined' && window.__HA_M662__ && typeof window.__HA_M662__.prepareFloats === 'function') fview = window.__HA_M662__.prepareFloats(floats); } catch (eFP66) {}
+        for (let i = 0; i < fview.length; i++) {
+          const f = fview[i];
           const p = project(f.x / TILE, 0.95, f.y / TILE);
           ctx.font = 'bold 13px Pretendard, sans-serif';
           const tw = ctx.measureText(f.text).width;
@@ -1766,7 +1781,7 @@
             if (!hit) break;
             py -= 20;
           }
-          placedF.push({ x0: fx - tw / 2 - 4, x1: fx + tw / 2 + 4, y0: py - 15, y1: py + 4, x: fx, y: py, text: f.text, clampedX: fx !== p.x });
+          placedF.push({ x0: fx - tw / 2 - 4, x1: fx + tw / 2 + 4, y0: py - 15, y1: py + 4, x: fx, y: py, text: f.text, clampedX: fx !== p.x, amt: f.amt || 0, merged: f.merged || 0 });
           ctx.globalAlpha = Math.max(0, Math.min(1, f.life));
           ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
           ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.94)';
@@ -1951,6 +1966,12 @@
           }
         }
       }
+      /* M6.6.2 P2-1 — 5F 밤 따뜻한 실내 조명 보강 (라운지 바닥·테이블·가구·캐릭터 웜 글로우) */
+      try {
+        if (deep > 0.05 && typeof window !== 'undefined' && window.__HA_M661__ && typeof window.__HA_M661__.nightWarm === 'function') {
+          window.__HA_M661__.nightWarm({ ctx: ctx, project: project, cam: cam, W: W, H: H, t: t, deep: deep, hour: hour });
+        }
+      } catch (eNW66) {}
     }
 
     // ---- main render ----
@@ -2187,6 +2208,7 @@
       charDrawStats: function () { return { draw: Object.assign({}, M3_CHAR_DRAW), ok: Object.assign({}, M3_CHAR_OK), miss: Object.assign({}, M3_CHAR_MISS) }; },
       resetCharDraw: function () { for (const k in M3_CHAR_DRAW) delete M3_CHAR_DRAW[k]; for (const k in M3_CHAR_OK) delete M3_CHAR_OK[k]; for (const k in M3_CHAR_MISS) delete M3_CHAR_MISS[k]; return true; },
       staffSpriteRole: staffSpriteRole,
+      staffAnthroRole: staffAnthroRole,
       charKey: function (base, dir) { return charFrameKey(base, dir); },
       /* M6.0 — 말풍선 앵커용: 캐릭터 현재 방향·프레임 메타 */
       charMeta: function (id, base) {
@@ -2222,7 +2244,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.6.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.6.2', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,
@@ -2236,7 +2258,7 @@
           charDirs: (function () {
             const out = [];
             for (let i = 0; i < G.guests.length; i++) { const g = G.guests[i]; const st = charStates[g.id]; if (st) out.push({ kind: 'guest', id: g.id, dir: st.dir, tile: [Math.round(g.x * 100) / 100, Math.round(g.y * 100) / 100], vis: [Math.round(st.vx * 100) / 100, Math.round(st.vz * 100) / 100], moving: st.moving, speed: Math.round(st.speed * 100) / 100, key: charFrameKey('guest:' + g.kindId, st.dir) }); }
-            for (let i = 0; i < G.staff.length; i++) { const s = G.staff[i]; const st = charStates[s.id]; if (st && m61ViewSameFloor(s)) out.push({ kind: 'staff', id: s.id, role: s.role, dir: st.dir, tile: [Math.round(s.x * 100) / 100, Math.round(s.y * 100) / 100], vis: [Math.round(st.vx * 100) / 100, Math.round(st.vz * 100) / 100], moving: st.moving, speed: Math.round(st.speed * 100) / 100, key: charFrameKey('staff:' + staffSpriteRole(s.role) + ':0', st.dir) }); }
+            for (let i = 0; i < G.staff.length; i++) { const s = G.staff[i]; const st = charStates[s.id]; if (st && m61ViewSameFloor(s)) out.push({ kind: 'staff', id: s.id, role: s.role, dir: st.dir, tile: [Math.round(s.x * 100) / 100, Math.round(s.y * 100) / 100], vis: [Math.round(st.vx * 100) / 100, Math.round(st.vz * 100) / 100], moving: st.moving, speed: Math.round(st.speed * 100) / 100, key: charFrameKey(s.role === 'server' ? 'kong' : ('anthro:' + staffAnthroRole(s.role)), st.dir) }); }
             return out;
           })(),
           charDirVec: CHAR_DIR_VEC.map(function (v) { return [Math.round(v.x * 1000) / 1000, Math.round(v.y * 1000) / 1000]; }),

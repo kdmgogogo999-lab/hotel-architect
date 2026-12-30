@@ -27,7 +27,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = PROJ / 'screenshots' / '_m661_tmp'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.6.1'
+BUILD = 'M6.6.2'
 COLORS = (72, 48, 30)
 
 
@@ -567,11 +567,14 @@ def scenario_s4_talent_market(b, URL, report):
     pg.evaluate("() => { try { __HA_M38__.openFA(); } catch(e){} }")
     pg.wait_for_timeout(500)
     fa = pg.evaluate("""() => {
+      const board = __HA_M38__.board();
       const cards = [...document.querySelectorAll('.m38-scout-card')].map(c => {
         const img = c.querySelector('img.m661-portrait');
         const r = c.getBoundingClientRect();
+        const cand = board.find(b => b.id === c.dataset.cand) || {};
         return {
           cand: c.dataset.cand, portrait: c.dataset.portrait || '', job: c.dataset.portraitJob || '',
+          role: cand.role || '', expected: window.__HA_M661__.roleKey(cand.role || ''),
           name: (c.querySelector('.m661-name') || {}).textContent || '',
           stars: (c.querySelector('.m38-star') || {}).textContent || '',
           tag: (c.querySelector('.m38-scout-tag') || {}).textContent || '',
@@ -597,9 +600,15 @@ def scenario_s4_talent_market(b, URL, report):
     print('[S4 fa]', json.dumps({k: fa[k] for k in ('title', 'portraits', 'modalX', 'docX')}, ensure_ascii=False), json.dumps(fa['cards'], ensure_ascii=False)[:600])
     assert_true('인재 시장' in fa['title'], ('S4: 인재 시장 모달', fa['title']))
     assert_true(2 <= len(fa['cards']) <= 3, ('S4: 스카우트 후보 2~3명', len(fa['cards'])))
-    assert_true(fa['portraits'] >= 6, ('S4: 초상화 6종 이상 임베드', fa['portraits']))
+    assert_true(fa['portraits'] >= 10, ('S4: 초상화 10종 임베드', fa['portraits']))
+    # M6.6.2 — 카드 초상화 = 합류 직종(role)의 3D 본체 초상화 (같은 직종 → 같은 초상화, 다른 직종 → 다른 초상화)
     keys = [c['portrait'] for c in fa['cards']]
-    assert_true(len(set(keys)) == len(keys), ('S4: 카드 초상화 모두 서로 다름(복붙 얼굴 0)', keys))
+    for c in fa['cards']:
+        assert_true(c['portrait'] == c['expected'], ('S4: 카드 초상화 = 합류 직종 3D 본체', c))
+    bykey = {}
+    for c in fa['cards']:
+        bykey.setdefault(c['portrait'], set()).add(c['role'])
+    assert_true(all(len(v) == 1 for v in bykey.values()) and len(bykey) == len(set(c['role'] for c in fa['cards'])), ('S4: 카드 초상화 ↔ 직종 1:1', keys, [c['role'] for c in fa['cards']]))
     for c in fa['cards']:
         assert_true(c['hasImg'] and c['src'].startswith('data:image/webp;base64,') and c['loaded'] and c['nat'] >= 96, ('S4: 고퀄 WebP 초상화 로드', c))
         assert_true(c['oldSvg'] is False, ('S4: 기존 동그라미 SVG 얼굴 폐기', c))

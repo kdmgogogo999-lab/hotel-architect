@@ -339,7 +339,11 @@
     m40Stat.corridorExt++;
     try { AudioFX.play('place'); } catch (e0) {}
     try { addFloat((q.x1 + 2.5) * TILE, q.y1 * TILE, '🚪 복도 확장!', '#9a8667'); } catch (eF) {}
-    showToast('🚪 복도 +5칸 확장! 이제 이 옆에 방을 붙일 수 있어요 · ' + q.cost.toLocaleString() + '원');
+    /* M6.6.2 P2-6 [GPT #576] — 실제 신규 방 pill 이 있을 때만 '방을 붙일 수 있어요' 안내 */
+    var __roomN662 = 0;
+    try { if (window.__HA_M662__ && typeof window.__HA_M662__.roomSlotsReady === 'function') __roomN662 = window.__HA_M662__.roomSlotsReady(); } catch (eR662) {}
+    try { if (window.__HA_M662__ && typeof window.__HA_M662__.noteExtToast === 'function') window.__HA_M662__.noteExtToast(__roomN662, q.cost, 'm40'); } catch (eN662) {}
+    showToast('🚪 복도 +5칸 확장!' + (__roomN662 > 0 ? ' 이제 이 옆에 방을 붙일 수 있어요' : '') + ' · ' + q.cost.toLocaleString() + '원');
     try { updateHud(); } catch (e2) {}
     return { zoneId: z.id, cost: q.cost, dir: q.dir, x1: q.x1, y1: q.y1, x2: q.x2, y2: q.y2, walls: q.wallCells.length };
   }

@@ -1,3 +1,42 @@
+# M6.6.2 — 「나홀로 호텔 키우기」 수인 3D 직원·초상화 통일 & Round 24 P2 마감 + P0 대왕 토스트 박스 수정
+
+- 빌드: `BUILD=M6.6.2` · `data-build-end="M6.6.2"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.2`
+- 소스: `m662_anthro_3d.js`(신규 — 수인 3D 직원 9종 빌더) · `m662_anthro_runner.js`(신규 — 8방향 아틀라스 + 112px 포트레이트 러너) · `bake_m662_anthro.py`(신규 — Three.js r160 오프라인 베이크) · `embed_m662_portraits.py`(신규) · `m2_parts/m661_visuals.js`(초상화 10종 교체·매각 카드 단순화·5F 밤 웜 조명) · `m2_parts/m662_fixes.js`(신규 — 플로팅 상한/합산·리뷰 카드 클램프) · `m63_simple_ux.js`·`m40_extras.js`(확장 토스트 조건) · `m34_extras.js`(타이틀 왕복 flush) · `m38_extras.js`(매각 카드) · `m3_view.js`(수인 아틀라스 렌더·밤 웜 훅·플로팅 훅) · `m66_retention_coaching.js`(P0 토스트 높이) + `build_m3.py`(m662 아틀라스 메타 병합·m662 주입)
+- 검증: `tests/m662_anthro_and_p2_qa.py` S0~S5 ALL PASS (`data/m662_report.json`) · 회귀 `tests/m661_p1_and_visuals_qa.py`·`tests/m66_dopamine_ux_qa.py`·`tests/m656_title_ux_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`
+- 스크린샷: `screenshots/m662_anthro_staff_lineup.png` · `screenshots/m662_talent_market_anthro.png` · `screenshots/m662_5f_night_and_ui_clean.png`
+
+## 1) 전 직종 수인(사람 모양 동물) 3D 직원 9종 + 기존 콩이 (동명님 #15339)
+- 직종 매칭표(고정): `front`(프런트)=롭이어 토끼(크림·처진 귀·리본 조끼) · `clean`(청소)=구름양(몽글 양털·말린 뿔·민트 앞치마) · `chef`(요리사)=레서판다(주황갈색·크림 볼·줄무늬 꼬리·흰 셰프모자/조리복) · `serve`(서빙)=기존 `m60_kong_atlas.webp` 콩이 유지 · `repair`(수리공)=비버(갈색·넓적 꼬리·앞니·데님 멜빵·렌치/공구벨트) · `build`(인부/벨보이)=북극곰(둥근 흰 곰·버건디 벨보이 캡·금단추 재킷) · `bartender`=아기 여우(코랄주황·풍성 꼬리·조끼+나비넥타이) · `gymkeeper`=펭귄(네이비/화이트·오렌지 부리·스포츠 타월+헤드밴드) · `dj`=치즈 고양이(노란 줄무늬·민트 헤드폰·스트릿 조끼) · `loungemgr`=시바(골드/크림·말린 꼬리·딥플럼 정장 조끼+금 브로치).
+- `bake_m662_anthro.py`: 기존 콩이 베이크 파이프라인(Three.js r160 · 직교 아이소 az45°/el42° · 8.5시 조명 · S=96px/tile · 6파츠 리그 H3CB) 재활용. 9종 × 8방향 = 72프레임을 `m662_anthro_atlas.webp`(1024×657 · 83KB)로 베이크, 몸통+머리+귀/모자(꼬리 제외) 투영 높이를 96px 로 정규화해 10직종 체급 통일. `m662_anthro_meta.json` → `build_m3.py` 가 `M3_META` 에 `anthro:<role>:<dir>` 로 병합.
+- `m3_view.js`: `STAFF_ANTHRO_ROLE`(10직종 → 수인 키, 누락 시 `front` 폴백) · 직원 본체는 `anthro:<role>:<dir>`, 서빙(server)만 `kong:<dir>`. 알 수 없는 `anthro:*` 키는 `anthro:front` 로 안전 폴백(투명인간 0). 기존 `staff:*` 레거시 아틀라스는 폴백/호환용으로 보존.
+
+## 2) 인재 시장 초상화 전면 교체 — 3D 본체 ↔ 카드 100% 일치 (동명님 #15357)
+- 구 OpenAssets 혼합 초상화(인간 치비 셰프·네 발 동물) 9종 폐기. `bake_m662_anthro.py` 가 10종 3D 모델(수인 9 + 콩이)을 정면 3/4 상반신 구도로 직접 렌더해 112×112 WebP data-URI(따뜻한 파스텔 배경 타일 + 원형 무대 + 반짝이)로 `m662_portraits.json` → `embed_m662_portraits.py` → `m661_visuals.js` 임베드(10종 · 약 5.4KB/장).
+- `M661_ROLE_KEY={reception:'front',cleaner:'clean',chef:'chef',server:'serve',repair:'repair',builder:'build',bartender:'bartender',gymkeeper:'gymkeeper',dj:'dj',loungemgr:'loungemgr'}`. 스카우트 카드(`m661ScoutCardHtml`)·매각 행(`m661StaffFaceHtml`)·블라인드 구인 공개 모달(`m661RoleFaceHtml`) 모두 **role 우선** → 합류 후 3D 본체와 같은 동물·유니폼. `m661JobKey` 는 role 없는 레거시 호출용(6직업 각각 다른 키).
+
+## 3) Round 24 P2 마감 (뮤즈 #575 93.1 · GPT #576 94.0)
+1. **5F 밤 따뜻한 실내 조명 대비** — `m661NightWarm`을 `applyTint` 밤 틴트 뒤 `lighter` 로 호출: 스카이라운지 구역 웜 워시 + 테이블(`SK03`/`SK04`/`BAR01`)·가구 웜 림 글로우 + 캐릭터(손님·직원) 허리/머리 웜 백라이트. QA S3: 밤 21.5시 `nightWarmFrames/Halos/Zones/Furn>0`, 캐릭터 주변 휘도 149~187 (하늘 80 대비 상승), 따뜻한 톤 우세.
+2. **내 직원 매각 카드 단순화** — `m661StaffRowHtml`: 초상화(50px)+직무/이름/별+대표 스탯 2개+💼 가치+[인재 등록][즉시 매각][자세히 ▾]. 나머지 5스탯·수상 경력은 접힌 `.m661-detail`(기본 hidden) → `[자세히]` 클릭 펼침/접기. QA S2: 10직종 카드 10장·상단 스탯 2·detail 에 5스탯+수상.
+3. **`+원` 플로팅 동시 상한/합산** — `m662_fixes.js` `prepareFloats`: 최신(life 큰) 순으로 1.35타일 이내·0.62초 이내 `+N원` 합산(금액 총합 보존), 동시 표시 최대 5개, 초과분은 2.3타일 내 합산 흡수 아니면 drop(기록). 매 프레임 멱등. 일반 텍스트는 그대로.
+4. **리뷰 카드 ↔ HUD/퀘스트 알약 겹침 0px** — `clampReviewCard`: HUD(`m62Hud`)·목표/퀘스트 알약(`m62GoalChip`)·미션 칩·코칭·알림 스트립과 가로로 겹치면 그 아래 +4px 로 `#m62ReviewCard.style.top` 클램프(MutationObserver + 330ms 틱). QA S4: 자연 HUD·높아진 HUD 모두 리뷰 카드·토스트·pill 겹침 0px.
+5. **같은 호텔 타이틀 왕복 시 미리보기 취소** — `m34ShowIntro`(홈 버튼 포함) · `m34EnterGame` 에서 `__HA_M63_FLUSH__('title')` 호출. QA S5: 미리보기 활성 → 홈(타이틀) → 미리보기 null·확정 바 숨김 → 같은 호텔 이어하기 → 잔존 0·차감 0.
+6. **2F 다회 확장 토스트 조건** — `m40ApplyCorridorExt`·`m63ConfirmPreview`(corridor_ext) 는 `__HA_M662__.roomSlotsReady()`(현재 층 active ready room pill 수) > 0 일 때만 `이제 이 옆에 방을 붙일 수 있어요`/`새 방 자리 열림 🛏️` 를 표시. QA S5: 2F 복도 다회 확장 단계별 방 pill 수 ↔ 토스트 문구 일치.
+
+## 4) [P0 · 동명님 #15387] 대왕 검은 토스트 박스 즉시 수정
+- 원인: m44 `[되돌리기]` 토스트(`.m44-has-undo`)에서 m42 layout 이 inline `bottom` 을 설정한 상태로 `m66ToastClamp` 가 inline `top` 을 덮어써 `top+bottom` 이 동시에 잡혀 height:auto 가 화면 절반까지 늘어남.
+- 수정(`m66_retention_coaching.js`): ① `m66ToastClamp` 가 top 적용 시 항상 `t.style.bottom='auto'; t.style.height='auto'` 를 함께 지정, 숨김 시 `top/bottom/height` 모두 초기화, 측정 전 기존 inline bottom/height 해제. ② m66 스타일 CSS 가드 `#toast{height:auto !important;max-height:110px}` · `#toast[style*="top"]{bottom:auto !important;height:auto !important}` · `.toast.m44-has-undo{max-height:110px}`. QA S4 P0: 코칭 카드 + `[되돌리기]` 2줄 토스트 동시 → 높이 84px(≤110), 겹침 0, 스크린샷 확인.
+
+## 공개 API 추가
+- `window.__HA_M661__`: `portraitOrder` · `roleMap` · `portraitKey` · `staffRowHtml` · `nightWarm`
+- `window.__HA_M662__`: `prepareFloats` · `clampReviewCard` · `roomSlotsReady` · `noteExtToast` · `noteTitleFlush` · `stats` · `resetStats` · `lastFloat` · `lastReviewCard` · `lastExtToast` · `lastTitleFlush`
+- `window.__HA_VIEW3D__`: `staffAnthroRole`
+
+## 테스트 하네스 메모
+- `tests/m661_p1_and_visuals_qa.py` S4 는 새 초상화 설계(카드 초상화 = 합류 직종 roleKey 일치)에 맞춰 카드별 `data-portrait == roleKey(candidate.role)` 및 직종-초상화 1:1 검증으로 갱신.
+- `tests/m66_dopamine_ux_qa.py` S0 토큰은 `M6.6.2` 로 유지(레거시 staff 스프라이트·매핑은 호환 보존).
+
+---
+
 # M6.6.1 — 「나홀로 호텔 키우기」 P1 터치·층전환 수정 + 인재 시장 초상화 + 5F 스카이라운지 (GPT #573 · 뮤즈 #572 · 동명님 #15147/#15197)
 
 - 빌드: `BUILD=M6.6.1` · `data-build-end="M6.6.1"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.1`

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """M6.6 QA — 「나홀로 호텔 키우기」 평판 코칭·칭찬 루프 · 인재 시장 탭 · 전담 직원 잠김 카드 · 시설 재배치 · 리텐션/티저
-  S0  정적 검사 (BUILD=M6.6.1 · data-build-end · m66 토큰 · 문서/노트)
+  S0  정적 검사 (BUILD=M6.6.2 · data-build-end · m66 토큰 · 문서/노트)
   S1  평판 하락 원인 진단(청소·서빙·프런트·고장) + 원터치 해결 버튼 → 고용 후 병목 해소 → 칭찬 토스트+SFX+반짝
       + 중간 성취 칭찬(연속 고평점 리뷰 3개 · 병목 없는 하루 운영) 쿨다운
   S2  [직원] 상단 탭 [빠른 고용 | 🤝 인재 시장] — 3단계 전 🔒 + '3단계 달성 시 열려요!' 안내, 3단계 달성 토스트 [인재 시장 바로 가기], 3단계 후 진입
@@ -31,7 +31,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = PROJ / 'screenshots' / '_m66_tmp'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.6.1'
+BUILD = 'M6.6.2'
 COLORS = (72, 48, 30)
 
 
@@ -188,7 +188,7 @@ def scenario_s0_static(report):
     chk = {
         'build_tag': f'BUILD={BUILD}' in html and f'data-build-end="{BUILD}"' in html,
         'diag_build': f"build: '{BUILD}'" in bld and f"build: '{BUILD}'" in html,
-        'm66_part': (PARTS / 'm66_retention_coaching.js').exists() and 'm66_retention_coaching' in bld and "window.__HA_M66__ = {" in html and "var B = 'M6.6.1'" in m66,
+        'm66_part': (PARTS / 'm66_retention_coaching.js').exists() and 'm66_retention_coaching' in bld and "window.__HA_M66__ = {" in html and "var B = 'M6.6.2'" in m66,
         'm66_tokens': all(s in m66 for s in ['m66Diagnose', 'm66Praise', 'm66MidPraise', 'm66CoachTick', 'm66OpenMissions', 'm66OpenRoadmap', 'm66OnStage3', 'm66ShowTalentToast', 'm66ClaimAttend', 'm66ClaimMissionAll', 'm66Sparkle', 'm66EvalPending']),
         'coach_texts': all(s in m66 for s in ['청소가 늦어 평판이 내려가고 있어요', '서빙이 밀려 평판이 내려가고 있어요', '프런트가 밀리고 있어요', '고장난 가구 때문에 손님이 아쉬워해요', '청소 직원 고용', '서빙 직원 고용', '리셉션 고용', '수리하기', '수리공 고용']),
         'praise_texts': all(s in m66 for s in ['좋아요! 청소 직원이 합류해서 평판이 올라갔어요', '서빙 속도가 빨라졌어요! 손님 만족도가 쑥 올랐어요', '연속 고평점 리뷰 3개', '병목 없이 하루 운영 성공', 'fanfare', 'm66SparkFx']),
@@ -198,7 +198,7 @@ def scenario_s0_static(report):
         'retention_tokens': all(s in m66 for s in ['오늘의 미션', '연속 출석', 'm66MissionChip', '다음 이야기', '추후 업데이트 예정', '★4.0 해금', '2호점 (해변 리조트·료칸)', '나홀로 귀여운 게임회사 키우기', '나홀로 귀여운 관광지 키우기', '하나의 통합 지갑', '나홀로 귀여운 도시 키우기']) and 'data-m63="missions"' in m63 and 'data-m63="roadmap"' in m63,
         'docs_readme': f'BUILD={BUILD}' in readme and 'tests/m66_dopamine_ux_qa.py' in readme and '나홀로 호텔 키우기' in readme,
         'docs_roadmap': f'BUILD={BUILD}' in roadmap and 'tests/m66_dopamine_ux_qa.py' in roadmap,
-        'docs_notes': len(notes) > 1200 and 'M6.6.1' in notes and 'tests/m66_dopamine_ux_qa.py' in notes,
+        'docs_notes': len(notes) > 1200 and 'M6.6.2' in notes and 'tests/m66_dopamine_ux_qa.py' in notes,
         'readme_clean': ('@gmail' not in readme) and ('user_saved_values' not in readme) and ('backup/' not in readme),
         'p1_staff_sprite': all(tok in view for tok in ['STAFF_SPRITE_ROLE', "bartender: 'reception'", "gymkeeper: 'cleaner'", "dj: 'builder'", "loungemgr: 'reception'", 'staffSpriteRole', "staff:reception:0:0", 'charDrawStats']) and ('isOnActive' in m52),
         'rating_guide_simple': all(tok in m63 for tok in ['⭐ 평점 올리기', '가장 급한 곳', '방이 깨끗하면 올라가요', '체크인이 빠르면 올라가요', '가구·시설을 높이면 올라가요', '식당·바 직원이 도우면 올라가요', '적정 가격을 유지하면 올라가요', 'm63-rg-card', 'data-m63ratekey']) and ('가중평균' not in m63) and ('15%씩' not in m63) and ('data-m63rateact' in m63),
@@ -845,7 +845,7 @@ def scenario_s4_layouts(b, URL, report):
         labels.append(cap)
     out_fac = str(SHOTS / 'm66_facilities_layout.png')
     compose(shots, 'M6.6 전 시설 현실 인테리어 배치 — 벽향 1자 배치 제거', '식당 · 바 · 헬스장 · 4F 댄스홀 · 5F 스카이라운지 (신규 건설·청사진·자동 배치 적용 · 기존 세이브 불변 · 벽 교차 0 · 문 막힘 0 · 연결 100%)',
-            labels, 'BUILD=M6.6.1 · tests/m66_dopamine_ux_qa.py S4 · 5종 모두 손님 실제 이용 OK', out_fac, panel_w=300)
+            labels, 'BUILD=M6.6.2 · tests/m66_dopamine_ux_qa.py S4 · 5종 모두 손님 실제 이용 OK', out_fac, panel_w=300)
     report['S4'] = {'built': built, 'geo': {k: {'rect': v['rect'], 'insts': [i['id'] + '@' + str(i['dx']) + ',' + str(i['dy']) for i in v['insts']], 'doors': v['myDoors'], 'doorBlocked': v['doorBlocked'], 'connected': v['connected'], 'noAccess': v['noAccess']} for k, v in geo.items()},
                     'use': use, 'staffSprites': SPR, 'shot': 'screenshots/m66_facilities_layout.png'}
     assert_true(len(errs) == 0, ('S4: 콘솔 오류 0', errs[:4]))
@@ -1242,7 +1242,7 @@ def scenario_s5_missions_roadmap(b, URL, report):
     compose([shot_ms1, shot_ms2, shot_rm], 'M6.6 리텐션 — 오늘의 미션 3개 + 연속 출석 보너스 · DM소프트 다음 이야기 티저',
             "왼쪽: 오늘의 미션 카드(출석 전) · 가운데: 3개 완료·3/3 칩 · 오른쪽: 🗺️ 다음 이야기(2~4단계 🔒 추후 업데이트 예정 · 통합 지갑 안내 · 미구현 진입 차단)",
             ['오늘의 미션 (출석 전)', '오늘의 미션 3/3 완료 · 보상 수령', '🗺️ 다음 이야기 — DM소프트 유니버스'],
-            'BUILD=M6.6.1 · tests/m66_dopamine_ux_qa.py S5 · G.m66 저장/복원 호환 · 구 세이브 기본값 호환', out2, panel_w=300)
+            'BUILD=M6.6.2 · tests/m66_dopamine_ux_qa.py S5 · G.m66 저장/복원 호환 · 구 세이브 기본값 호환', out2, panel_w=300)
 
     assert_true(len(errs) == 0, ('S5: 콘솔 오류 0', errs[:4]))
     report['S5'] = {'chip': m0['chipTxt'], 'missionRows': m0['rows'], 'attendD1': a1['att'], 'streak2': a2['d2'], 'streakReset': a2['d4'], 'allDone': m1['info']['allDone'],
@@ -1330,7 +1330,7 @@ def scenario_s6_mobile(b, URL, report):
     compose([shot_coach, shot_staff], 'M6.6 평판 코칭·칭찬 루프 & [직원] 상단 탭 · 전담 직원 잠김 미리보기 카드',
             '[청소 직원 고용] 원터치 코칭 카드(HUD 🎁 미션 칩) · [직원] 창 상단 [빠른 고용 | 🤝 인재 시장 🔒] + 🔒 바텐더·헬스장 관리·DJ 호스트·라운지 매니저(… 완공 시 열림)',
             ['평판 코칭 카드 — "청소가 늦어 평판이 내려가고 있어요" + [청소 직원 고용]', '[직원] 상단 탭 [빠른 고용 | 🤝 인재 시장 🔒] + 전담 직원 4종 🔒 잠김 카드'],
-            'BUILD=M6.6.1 · tests/m66_dopamine_ux_qa.py S6 · 384×824 콘솔 오류 0 · 가로 넘침 0', shot_coaching, panel_w=360)
+            'BUILD=M6.6.2 · tests/m66_dopamine_ux_qa.py S6 · 384×824 콘솔 오류 0 · 가로 넘침 0', shot_coaching, panel_w=360)
 
     # 384×369 인앱 미니 뷰포트에서 코칭 카드/미션 칩/직원 탭 핏 검사
     ctx2, pg2, errs2 = boot(b, URL, 384, 369)

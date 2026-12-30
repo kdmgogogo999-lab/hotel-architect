@@ -11,7 +11,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.1';
+  var B = 'M6.6.2';
   var M66 = {
     build: B,
     stats: { coachShows: 0, coachActs: 0, hires: 0, repairs: 0, praise: 0, midPraise: 0, missionOpens: 0, missionClaims: 0, attendClaims: 0, roadmapOpens: 0, talentToasts: 0, sparkles: 0, errors: 0 },
@@ -46,6 +46,10 @@
       if (document.getElementById('m66Style')) return;
       var st = document.createElement('style'); st.id = 'm66Style';
       st.textContent = '' +
+        /* --- M6.6.2 P0 [동명님 #15387] — #toast 는 절대 늘어나지 않는다: top 이 잡히면 bottom/height 자동 --- */
+        '#toast{height:auto !important;max-height:110px;}' +
+        '#toast[style*="top"]{bottom:auto !important;height:auto !important;}' +
+        '.toast.m44-has-undo{max-height:110px;}' +
         /* --- 평판 코칭 카드 --- */
         '.m66-coach{position:absolute;left:6px;top:62px;z-index:23;width:min(262px,calc(100% - 122px));box-sizing:border-box;' +
           'background:rgba(255,252,244,.98);border:1.6px solid #e8a23a;border-radius:14px;box-shadow:0 6px 16px rgba(70,45,15,.24);' +
@@ -907,7 +911,13 @@
       if (m66ToastClamp._busy) return;
       var t = document.getElementById('toast'); if (!t) return;
       var vp = document.getElementById('viewport'); if (!vp) return;
-      if (!t.classList.contains('show')) { if (m66ToastClamp._applied) { m66ToastClamp._busy = 1; try { t.style.top = ''; } catch (e0) {} m66ToastClamp._applied = ''; m66ToastClamp._busy = 0; } return; }
+      if (!t.classList.contains('show')) { if (m66ToastClamp._applied || t.style.top || t.style.bottom) { m66ToastClamp._busy = 1; try { t.style.top = ''; t.style.bottom = ''; t.style.height = ''; } catch (e0) {} m66ToastClamp._applied = ''; m66ToastClamp._busy = 0; } return; }
+      /* M6.6.2 [동명님 #15387 P0] — top 을 설정하기 전에 m42 가 남긴 inline bottom 을 반드시 해제한다.
+         (position:absolute 에 top+bottom 이 동시에 잡히면 height:auto 가 늘어나 토스트가 화면 절반을 덮는 대왕 박스가 된다) */
+      try {
+        if (t.style.bottom && t.style.bottom !== 'auto') { m66ToastClamp._busy = 1; t.style.bottom = 'auto'; m66ToastClamp._busy = 0; }
+        if (t.style.height && t.style.height !== 'auto') { m66ToastClamp._busy = 1; t.style.height = 'auto'; m66ToastClamp._busy = 0; }
+      } catch (eReset) {}
       var vpr = vp.getBoundingClientRect();
       var tr = t.getBoundingClientRect();
       var bandL = tr.left, bandR = tr.right;
@@ -945,8 +955,13 @@
       } catch (eBar66) {}
       if (topPx < 4) topPx = 4;
       var v = topPx + 'px';
-      /* M6.6.1 — m42 layout 이 top 을 지운 뒤에도 다시 적용되도록 실제 인라인 값과 비교한다 */
-      if (t.style.top !== v || m66ToastClamp._applied !== v) { m66ToastClamp._busy = 1; t.style.top = v; m66ToastClamp._applied = v; m66ToastClamp._busy = 0; }
+      /* M6.6.1 — m42 layout 이 top 을 지운 뒤에도 다시 적용되도록 실제 인라인 값과 비교한다
+         M6.6.2 — top 을 적용할 때 bottom/height 도 항상 auto 로 고정(대왕 토스트 박스 차단) */
+      if (t.style.top !== v || m66ToastClamp._applied !== v || t.style.bottom !== 'auto' || t.style.height !== 'auto') {
+        m66ToastClamp._busy = 1;
+        t.style.top = v; t.style.bottom = 'auto'; t.style.height = 'auto';
+        m66ToastClamp._applied = v; m66ToastClamp._busy = 0;
+      }
     } catch (e) {}
   }
   try {

@@ -17,7 +17,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M63_BUILD = 'M6.6.1';
+    var M63_BUILD = 'M6.6.2';
     var UX_KEY = 'ha_ux_mode';
     var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
     var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
@@ -1132,7 +1132,12 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         var kd = null; for (var i = 0; i < M63_SLOT_KINDS.length; i++) if (M63_SLOT_KINDS[i].kind === pv.kind) kd = M63_SLOT_KINDS[i];
         if (pv.kind === 'corridor_ext') kd = { emoji: '🚪', name: '복도 연장' };
         var nm = kd ? (kd.emoji + ' ' + kd.name) : pv.kind;
-        toast63('✅ ' + nm + ' 완성! ' + num63(q.grand) + '원' + (r.hired && r.hired.length ? ' · ' + r.hired.map(function (x) { return x === 'chef' ? '요리사' : '콩이'; }).join('·') + ' 합류' : ''));
+        var __extRoomN662 = 0;
+        if (pv.kind === 'corridor_ext') {
+          try { if (window.__HA_M662__ && typeof window.__HA_M662__.roomSlotsReady === 'function') __extRoomN662 = window.__HA_M662__.roomSlotsReady(); } catch (eRn662) {}
+          try { if (window.__HA_M662__ && typeof window.__HA_M662__.noteExtToast === 'function') window.__HA_M662__.noteExtToast(__extRoomN662, q.grand, 'm63'); } catch (eNt662) {}
+        }
+        toast63('✅ ' + nm + ' 완성! ' + num63(q.grand) + '원' + (pv.kind === 'corridor_ext' && __extRoomN662 > 0 ? ' · 새 방 자리 열림 🛏️' : '') + (r.hired && r.hired.length ? ' · ' + r.hired.map(function (x) { return x === 'chef' ? '요리사' : '콩이'; }).join('·') + ' 합류' : ''));
         m63AfterSuccess(pv.kind, r.zone);
         return r;
       } catch (e) { return null; }

@@ -1,6 +1,6 @@
 {
- "build": "M6.6.1",
- "ts": "2026-12-30 17:45:30",
+ "build": "M6.6.2",
+ "ts": "2026-12-30 20:05:38",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -291,23 +291,23 @@
     "draw": 2,
     "ok": 2,
     "miss": 0,
-    "metaKey": "staff:reception:0:2",
+    "metaKey": "staff:reception:0:7",
     "metaFrame": true,
     "staffId": "s_93",
     "sf": [
      1,
-     17.5,
-     11.9,
+     14.5,
+     10.7,
      "idle"
     ],
     "active": 1,
     "cut": false,
     "dbgStaff": [
-     "staff:server:0:6@5.47,11",
-     "staff:server:0:1@5,11",
-     "staff:server:0:0@7.5,10.5",
-     "staff:server:0:1@7.5,10.5",
-     "staff:reception:0:2@17.5,11.9"
+     "anthro:chef:6@5.47,11",
+     "kong:1@5,11",
+     "anthro:chef:0@7.5,10.5",
+     "kong:1@7.5,10.5",
+     "anthro:bartender:7@14.54,10.67"
     ]
    },
    "gymkeeper": {
@@ -320,20 +320,20 @@
     "draw": 5,
     "ok": 5,
     "miss": 0,
-    "metaKey": "staff:cleaner:0:0",
+    "metaKey": "staff:cleaner:0:2",
     "metaFrame": true,
     "staffId": "s_94",
     "sf": [
      2,
-     9.5,
-     11.1,
+     10.5,
+     12.5,
      "idle"
     ],
     "active": 2,
     "cut": false,
     "dbgStaff": [
-     "staff:cleaner:0:1@8,10",
-     "staff:cleaner:0:0@9.5,10.98"
+     "anthro:clean:1@8,10",
+     "anthro:gymkeeper:2@10.5,12.5"
     ]
    },
    "dj": {
@@ -346,19 +346,19 @@
     "draw": 2,
     "ok": 2,
     "miss": 0,
-    "metaKey": "staff:builder:0:6",
+    "metaKey": "staff:builder:0:3",
     "metaFrame": true,
     "staffId": "s_95",
     "sf": [
      3,
-     7.8,
+     9.2,
      10.5,
      "idle"
     ],
     "active": 3,
     "cut": false,
     "dbgStaff": [
-     "staff:builder:0:6@7.95,10.5"
+     "anthro:dj:3@9.16,10.61"
     ]
    },
    "loungemgr": {
@@ -368,22 +368,22 @@
     "hasFrame": true,
     "mw": 64,
     "mh": 91,
-    "draw": 2,
-    "ok": 2,
+    "draw": 3,
+    "ok": 3,
     "miss": 0,
-    "metaKey": "staff:reception:0:4",
+    "metaKey": "staff:reception:0:6",
     "metaFrame": true,
     "staffId": "s_96",
     "sf": [
      4,
-     9.5,
+     6.6,
      11.5,
      "idle"
     ],
     "active": 4,
     "cut": false,
     "dbgStaff": [
-     "staff:reception:0:4@9.5,11.68"
+     "anthro:loungemgr:6@6.67,11.52"
     ]
    },
    "chef": {
@@ -393,8 +393,8 @@
     "hasFrame": true,
     "mw": 65,
     "mh": 104,
-    "draw": 10,
-    "ok": 10,
+    "draw": 8,
+    "ok": 8,
     "miss": 0,
     "metaKey": "staff:server:0:0",
     "metaFrame": true,
@@ -408,11 +408,11 @@
     "active": 1,
     "cut": false,
     "dbgStaff": [
-     "staff:server:0:0@5.46,11",
-     "staff:server:0:1@5,11",
-     "staff:server:0:0@7.5,10.5",
-     "staff:server:0:1@7.5,10.5",
-     "staff:reception:0:0@17.5,12.49"
+     "anthro:chef:0@5.46,11",
+     "kong:1@5,11",
+     "anthro:chef:0@7.5,10.5",
+     "kong:1@7.5,10.5",
+     "anthro:bartender:2@15.78,10.51"
     ]
    },
    "server": {
@@ -422,8 +422,8 @@
     "hasFrame": true,
     "mw": 65,
     "mh": 104,
-    "draw": 8,
-    "ok": 8,
+    "draw": 10,
+    "ok": 10,
     "miss": 0,
     "metaKey": "staff:server:0:1",
     "metaFrame": true,
@@ -437,11 +437,11 @@
     "active": 1,
     "cut": false,
     "dbgStaff": [
-     "staff:server:0:0@5.46,11",
-     "staff:server:0:1@5,11",
-     "staff:server:0:0@7.5,10.5",
-     "staff:server:0:1@7.5,10.5",
-     "staff:reception:0:0@17.5,12.5"
+     "anthro:chef:0@5.46,11",
+     "kong:1@5,11",
+     "anthro:chef:0@7.5,10.5",
+     "kong:1@7.5,10.5",
+     "anthro:bartender:2@16.3,10.5"
     ]
    }
   },
@@ -546,9 +546,9 @@
   "toastClamp": {
    "toast": [
     61,
-    237,
+    235,
     275,
-    281
+    279
    ],
    "hud": [
     6,
@@ -570,10 +570,10 @@
    ],
    "review": null,
    "coach": [
-    8,
-    162,
-    266,
-    233
+    10,
+    161,
+    264,
+    231
    ],
    "vp": [
     0,

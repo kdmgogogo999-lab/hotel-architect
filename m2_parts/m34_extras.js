@@ -532,6 +532,8 @@
   }
   function m34EnterGame() {
     m34IntroOpen = false;
+    /* M6.6.2 P2-5 — 타이틀에서 같은 호텔로 돌아올 때도 이전 미리보기/확정 바가 남지 않게 */
+    try { if (typeof window !== 'undefined' && typeof window.__HA_M63_FLUSH__ === 'function') window.__HA_M63_FLUSH__('title'); } catch (eTf4) {}
     const el = document.getElementById('m34Intro');
     if (el) { el.hidden = true; if (el.classList) el.classList.remove('show'); }
     try { saveState(true); } catch (e1) {}
@@ -578,6 +580,9 @@
     } catch (e) { return null; }
   }
   function m34ShowIntro() {
+    /* M6.6.2 P2-5 [GPT #576] — 타이틀(홈) 진입 시에도 미리보기·확정 바를 취소해 같은 호텔 이어하기에 남지 않게 */
+    try { if (typeof window !== 'undefined' && typeof window.__HA_M63_FLUSH__ === 'function') window.__HA_M63_FLUSH__('title'); } catch (eTf0) {}
+    try { if (window.__HA_M662__ && typeof window.__HA_M662__.noteTitleFlush === 'function') window.__HA_M662__.noteTitleFlush('showIntro'); } catch (eTf1) {}
     m34V4 = m34V4Load();
     m34RenderIntro();
     m34IntroOpen = true;
@@ -712,7 +717,7 @@
       });
     }
     const home = document.getElementById('m34HomeBtn');
-    if (home && home.addEventListener) home.addEventListener('click', function () { try { saveState(true); } catch (e) {} m34ShowIntro(); });
+    if (home && home.addEventListener) home.addEventListener('click', function () { try { if (typeof window !== 'undefined' && typeof window.__HA_M63_FLUSH__ === 'function') window.__HA_M63_FLUSH__('title'); } catch (eTf2) {} try { if (window.__HA_M662__ && typeof window.__HA_M662__.noteTitleFlush === 'function') window.__HA_M662__.noteTitleFlush('home'); } catch (eTf3) {} try { saveState(true); } catch (e) {} m34ShowIntro(); });
     const tplBtn = document.getElementById('roomTplBtn');
     if (tplBtn && tplBtn.addEventListener) {
       tplBtn.addEventListener('click', function () {
