@@ -44,6 +44,13 @@
 - `tests/m662_anthro_and_p2_qa.py` S3: `+원` 상한 초과분 흡수 합산(drop 0 · capped 0 · 합계 40원 보존)으로 갱신.
 - `tests/m662_anthro_and_p2_qa.py` S0: `scout_origin_priority` 토큰으로 갱신.
 
+## 배포 기록 (2026-12-30)
+- `mini-app state get` 전: **170키**(2,881KB · 170/170 크기 집계) → `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html` → 페이지 + 20파일(`m662_anthro_atlas.webp` 포함) 업로드 · `mini-app pull` md5 `fc47e1761003bf06d1004229056bc657` = 로컬 `index.html`(3,062,703B) 일치 · `mini-app state get` 후: **170/170키 보존(누락 0 · 추가 0 · 크기 동일)**
+- GitHub `kdmgogogo999-lab/hotel-architect` main `27ed3d0` 푸시 · tag `v6.6.3` · Release `v6.6.3` id 503886051 · asset `hotel-architect-m663-runnable.zip`(3,981,678B · 21파일 · sha256 `ce8e7d25c27cd4c4d1a24ac1a2996d3b606b833e5ae2d2dc2f32977c96aea6d1`) · 재다운로드 HTTP 200 · sha256 일치
+- QA 결과: `tests/m663_store_rc_qa.py` ALL PASS (`data/m663_report.json` · `data/m663_store_clean_scan.json` hit 0) · `tests/m662_anthro_and_p2_qa.py` ALL PASS (`data/m662_report.json`) · `tests/m661_p1_and_visuals_qa.py` ALL PASS (`data/m661_report.json`) · `tests/verify_m1.py` 18/18 · `tests/m42_overlap_audit.py` 173상태 issues 0
+- 참고: `mini-app update` 경고 `clipboard_blocked` (진단 배지 복사 버튼의 `navigator.clipboard` — 이전 빌드부터 있던 기존 경고, 이번 범위 외)
+- 참고: 공개 GitHub 저장소의 소스(`m2_parts/*.js`, `README/ROADMAP/NOTES`)에는 이전 마일스톤 주석에 `동명님 #이슈번호` 표기가 남아 있음(이번 클린 스캔 범위는 피클 스토어 공개 폴더 `mini-apps/hotel-tycoon/` — 빌드 산출물에서는 전부 치환됨)
+
 ---
 
 # M6.6.2 — 「나홀로 호텔 키우기」 수인 3D 직원·초상화 통일 & Round 24 P2 마감 + P0 대왕 토스트 박스 수정
