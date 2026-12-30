@@ -56,3 +56,5 @@
 - **상태 보존**: 배포 직전 `mini-app state get` → `backup/m612_state_predeploy_fulldump.json`(+`m612_state_predeploy_values.json`, 131키) · 배포 후 `m612_state_after_fulldump.json`(+`_after_values.json`) → **131/131 키 내용 바이트 동일**(missing 0 · extra 0 · diff 0 · agg md5 `d03fc71a94a4d6cc4c8ff3b2dc380cea` 양쪽 동일 · `backup/m612_state_compare.json` identical true; 큰 값 13키는 tool-results 스필 파일 본문까지 비교).
 - **GitHub**: `kdmgogogo999-lab/hotel-architect` `main` — 커밋 `16e5849` (feat: M6.1.2 …) · `5fff41b..16e5849` 푸시 완료(작성자 `kdmgogogo999-lab <373689811+kdmgogogo999-lab@users.noreply.github.com>`).
 - **Release**: `v6.1.2` (https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.1.2, id 500790408) · asset `hotel-architect-m612-runnable.zip` 3,566,892 bytes = 3.40 MiB = 3.57 MB · sha256 `6524ee0270d2920ee6e3c6529293556ddb51ba60bf860e276c533e57abeaf6e2` · HTTP 200 · 다운로드 md5 `0392f4439b473294a4f65eaf0f20575b` = 로컬 zip 동일 · zip 안 `index.html` md5 `8b320b409c7aa09d4bdd4cf153ca54f8` = 배포 페이지 동일 · 10개 파일(HTML + 아틀라스 7 + BGM) testzip OK · 개인정보(이메일·전화번호) 0건.
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m612_integrity_qa.py` ALL PASS (감사 결과 슬롯 종속 이후에도 무결성 가드 유지 확인).

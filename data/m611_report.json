@@ -22,22 +22,22 @@
  "S2_dining": {
   "run": {
    "served": 12,
-   "steps": 2083,
+   "steps": 2329,
    "ghostN": 0,
    "eyeServes": 0,
    "bubbleBad": 0,
-   "elevArrivals": 68,
-   "stairs": 71,
-   "elevRides": 36,
-   "elevTrips": 70,
+   "elevArrivals": 80,
+   "stairs": 82,
+   "elevRides": 42,
+   "elevTrips": 82,
    "upDiners": 12,
    "upFloorSet": [
     1,
     3
    ],
    "upServeSet": {
-    "1": 6,
-    "3": 6
+    "1": 7,
+    "3": 5
    },
    "m611": {
     "seatPaths": 9,
@@ -50,7 +50,7 @@
     "pathReused": 0,
     "pathRecomputed": 0
    },
-   "back1F": 1
+   "back1F": 2
   },
   "eventsSample": [
    {
@@ -265,12 +265,12 @@
    "2F": {
     "floor": 1,
     "text": "🛏️ 2층 객실/복도를 지어 보세요",
-    "at": 1798545254027
+    "at": 1798594354441
    },
    "3F": {
     "floor": 2,
     "text": "🛏️ 3층 객실/복도를 지어 보세요",
-    "at": 1798545254710
+    "at": 1798594355108
    }
   },
   "costCopy": {
@@ -293,7 +293,7 @@
     },
     "inspect": {
      "x": 94,
-     "y": 89,
+     "y": 142,
      "w": 236,
      "h": 514
     },
@@ -301,7 +301,7 @@
     "corner": true,
     "inspectHead": {
      "x": 104,
-     "y": 98,
+     "y": 151,
      "w": 216,
      "h": 28,
      "text": ""
@@ -356,11 +356,11 @@
    "alert": null,
    "toast": {
     "x": 8,
-    "y": 143,
+    "y": 146,
     "w": 80,
     "h": 53,
     "right": 88,
-    "bottom": 196
+    "bottom": 199
    },
    "overlaps": []
   },

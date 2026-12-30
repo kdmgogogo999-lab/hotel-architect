@@ -75,3 +75,5 @@
 - **배포**: 미니앱 배포 전 134키 스냅샷 백업(`backup/m623_state_predeploy_fulldump.json`) → 배포 → pull md5 `4933139c5aef595d28de84ba19845f91` == 로컬 빌드 md5 → 저장값 **134/134 바이트 동일 보존**(574,635 bytes · agg md5 `f7c7fd55dd2564d81fa00abe8c66c2aa`, `backup/m623_state_compare.json` identical true). (M6.2.2 때 131키 → 사용자가 그 사이 플레이해 134키)
 - **GitHub**: `kdmgogogo999-lab/hotel-architect` main 커밋 `f039645` 푸시(noreply 이메일, 개인정보/저장값 JSON 제외) + Release [`v6.2.3`](https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.2.3) (`hotel-architect-m623-runnable.zip`, 3,614,698 bytes · sha256 `6f622f1eeb12be4b92cb8d47f762609e66045a48716f6a372140f131ec968974`, HTTP 200·sha256 일치 확인).
 - **구현 커밋**: `f039645` · **문서 커밋**: 이 노트 갱신 커밋.
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m623_muse_live_fixes_qa.py` ALL PASS.

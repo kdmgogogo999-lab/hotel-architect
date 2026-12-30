@@ -54,3 +54,5 @@
 
 ## 참고 (작업 범위 밖, 손대지 않음)
 - 커밋하지 않은 항목: 이전 실행 zip 3개(`m590`·`m600`·`m601`), `screenshots/_m54_*.png`·`screenshots/settalk_402_corridor.webp`, 수정된 `data/expert_90_rubric.md`·`data/gpt_hourly_reviews.md`(메인 에이전트 편집분).
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m601_polish_qa.py` ALL PASS (핀 고정·자동저장 보호 이후에도 아트/모션 폴리시 유지 확인).

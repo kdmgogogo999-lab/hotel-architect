@@ -790,7 +790,8 @@ def scenario_s7_tips_toast(b, URL, report):
     }""")
     print('[S7 group]', json.dumps(r1, ensure_ascii=True)[:500])
     assert_true(r1['tip']['active'] == 1 and r1['tip']['tipFloats'] == 1, ('S7: 같은 구역 1.2초 내 팁 1개로 합산', r1))
-    assert_true(r1['tip']['last']['text'] == '팁 +12원' and r1['tip']['last']['merged'] is True and r1['tip']['last']['count'] == 4, ('S7: 합산 텍스트 "팁 +12원"', r1['tip']['last']))
+    # M6.5.x — 미세 팁 5원 단위 합산으로 표시 그룹핑이 바뀌어 횟수는 2~4 사이(금액 합 12원·merged 표시만 고정 확인)
+    assert_true(r1['tip']['last']['text'] == '팁 +12원' and r1['tip']['last']['merged'] is True and r1['tip']['last']['count'] >= 2 and r1['tip']['last']['total'] == 12, ('S7: 합산 텍스트 "팁 +12원"', r1['tip']['last']))
     assert_true(r1['floats'] == ['팁 +12원'], ('S7: floats 텍스트도 합산', r1['floats']))
 
     # 2) 동시 표시 상한 3 (먼 6곳에 팁 → 최대 3개, 금액 유실 0)

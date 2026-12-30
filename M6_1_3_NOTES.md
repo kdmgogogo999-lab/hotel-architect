@@ -47,3 +47,5 @@
 - **상태 보존**: 배포 직전 `mini-app state get` → `backup/m613_state_predeploy_fulldump.json`(+`m613_state_predeploy_values.json`, 131키) · 배포 후 `m613_state_after_fulldump.json`(+`m613_state_after_values.json`) → **131/131 키 내용 바이트 동일**(missing 0 · extra 0 · diff 0 · agg md5 `e143eb12c3487fdffddcce5e0fa50e04` 양쪽 동일 · `backup/m613_state_compare.json` identical true; 큰 값은 tool-results 스필 JSON 본문까지 비교).
 - **GitHub**: `kdmgogogo999-lab/hotel-architect` `main` — 커밋 `17ee5d2` (feat: M6.1.3 …) · `dba5aa6..17ee5d2` 푸시 완료(작성자 `kdmgogogo999-lab <373689811+kdmgogogo999-lab@users.noreply.github.com>`).
 - **Release**: `v6.1.3` (https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.1.3, id 500861128) · asset `hotel-architect-m613-runnable.zip` 3,566,381 bytes = 3.40 MiB = 3.57 MB · sha256 `ca32a508efe48cee80fd4a57dbd45ab14af9e207befa509471b059f8d3531aaa` · HTTP 200 · 다운로드 md5 `dded22dc6548346956067f37ca8f4b03` = 로컬 zip 동일 · zip 안 `index.html` md5 `92a63325e9a34eeec105325a7f5842e8` = 배포 페이지 동일 · 10개 파일(HTML + 아틀라스 7 + 콩이 아틀라스 + BGM) testzip OK · 개인정보(이메일·전화번호) 0건.
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m613_p1_sweep_qa.py` ALL PASS.

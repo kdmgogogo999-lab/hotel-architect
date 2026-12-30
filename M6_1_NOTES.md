@@ -39,3 +39,5 @@
 - **Release**: `v6.1.0` (https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.1.0) · asset `hotel-architect-m610-runnable.zip` 3,548,244 bytes = 3.38 MiB = 3.55 MB · sha256 `c4c728907498be98551bddeed3bf912fe8f6611b2cf259cc5d16f515bec1c634` · HTTP 200 · 다운로드 md5 `51d5630611e25f282ab29aa523b61a6c` = 로컬 zip 동일 · 개인정보(이메일·전화번호) 0건.
 - **회귀 최종**: `m602_hotfix_qa` ALL PASS · `m601_polish_qa` ALL PASS · `m60_couples_qa` ALL PASS · `m59_seasons_qa` ALL PASS · `verify_m1` 18/18 · `m42_overlap_audit` 173상태 0건.
 - **테스트 수정 메모**: 회귀 테스트 빌드 허용 목록에 M6.1.0 추가 · `m602_hotfix_qa` 컷3 `건너뛰기` 제거 반영(컷1·2만 표시 검증) · `m42_overlap_audit` JSON 기록 시 이모지 서로게이트 안전 인코딩.
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m61_multifloor_qa.py` ALL PASS (다층 저장·해금 유지 확인).

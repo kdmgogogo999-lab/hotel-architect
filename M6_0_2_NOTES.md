@@ -45,3 +45,5 @@
 - **상태 보존**: 배포 직전 `mini-app state get` → `backup/m602_state_predeploy_fulldump.json`(126키), 배포 후 `backup/m602_state_after_fulldump.json`(126키). 큰 값은 `saved_to` tool-results 본문에서 해석해 비교 → **126/126 키 내용 동일**(agg md5 `27148a881388e7b93a8c24c374b0bba9`, `backup/m602_state_compare.json` identical true).
 - **GitHub `origin main`**: feat 커밋 `f59f512` (M6.0.2 소스+테스트+리포트+스크린샷+노트) + 본 docs 커밋. `backup/`·저장값·ZIP·개인정보 제외(staged grep 0건). `data/expert_90_rubric.md`·`data/gpt_hourly_reviews.md`(메인 에이전트 편집분)·이전 zip·`screenshots/_m54_*`·`screenshots/settalk_402_corridor.webp`는 커밋하지 않음.
 - **Release `v6.0.2`**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.0.2 — `hotel-architect-m602-runnable.zip` (release id 500474718, asset id 956808174, digest sha256 `f46be2a0…8ee2a42`), 다운로드 **HTTP 200**·sha256 일치·ZIP 10파일·개인정보/저장값 grep 0건.
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m602_hotfix_qa.py` ALL PASS (자동저장 가드 이후에도 재결제·리뷰 복사 핫픽스 유지 확인).

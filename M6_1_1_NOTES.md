@@ -51,3 +51,5 @@
 - **GitHub**: `kdmgogogo999-lab/hotel-architect` `main` — 커밋 `5003e4d` (feat: M6.1.1 …) · `a318524..5003e4d` 푸시 완료(작성자 `kdmgogogo999-lab <373689811+kdmgogogo999-lab@users.noreply.github.com>`).
 - **Release**: `v6.1.1` (https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.1.1) · asset `hotel-architect-m611-runnable.zip` 3,558,557 bytes = 3.39 MiB = 3.56 MB · sha256 `00e07091ab9028e0df870d87e4f7622d08028d1cd3011bd58b354ee2ae0f4ba8` · HTTP 200 · 다운로드 md5 `d5980b91b2c99c006cf17c6af907b5ca` = 로컬 zip 동일 · zip 안 `index.html` md5 `2dc310e3446e00fdef4ceaefc3f7e9b7` = 배포 페이지 동일 · 개인정보(이메일·전화번호) 0건 · 10개 파일(HTML+아틀라스 7+BGM) 무결성 OK.
   - 참고: `gh release create` 가 기존 릴리스 확인 단계에서 HTTP 403 을 내어, 같은 gh 인증으로 `gh api -X POST repos/…/releases` 로 릴리스 생성 후 `gh release upload` 로 asset 업로드함.
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m611_crossfloor_qa.py` ALL PASS (핀 고정 이후에도 층간 동선 유지 확인).
