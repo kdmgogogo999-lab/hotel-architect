@@ -202,7 +202,7 @@
     return t;
   }
 
-  /* M6.6.0 — 타이틀 슬롯 '시작하기 / 이어하기' 판정 (기존 세이브 호환)
+  /* M6.6.1 — 타이틀 슬롯 '시작하기 / 이어하기' 판정 (기존 세이브 호환)
    *  초기(카운터만 시작) 상태: 1일차 · 3,000원 · 카운터 1개 · 직원 2명 · 기록 0 · 상층 없음
    *  진행 흔적이 있으면 '이어하기'. summary.played 플래그가 없는 구 세이브는 슬롯 버퍼를 직접 검사한다. */
   const m34FreshCache = {};
@@ -289,7 +289,7 @@
   }
 
   let m34SaveWarnAt = 0;
-  /* M6.6.0 [P0 · GPT #560] 저장 단계 진단 — restorePriorGood() 커밋 판정(commit_save_failed / commit_index_failed)에 사용 */
+  /* M6.6.1 [P0 · GPT #560] 저장 단계 진단 — restorePriorGood() 커밋 판정(commit_save_failed / commit_index_failed)에 사용 */
   let m34SaveDiag = { at: 0, ok: null, stage: null, slotId: null, forced: false, detail: null };
   function m34SaveMarkDiag(stage, slotId, forced, detail) {
     try { m34SaveDiag = { at: Date.now(), ok: stage === 'ok', stage: stage || null, slotId: slotId || null, forced: !!forced, detail: detail ? String(detail) : null }; } catch (e) {}
@@ -308,7 +308,7 @@
     m34LastSaveAt = now; saveDirty = false;
     let slotIdDiag = null;
     try {
-      /* M6.6.0 [P0 · 뮤즈 #556 · GPT #557] 오염 상태 + 복원 후보 존재 중에는 자동저장(강제 저장·m34EnterGame 포함)을
+      /* M6.6.1 [P0 · 뮤즈 #556 · GPT #557] 오염 상태 + 복원 후보 존재 중에는 자동저장(강제 저장·m34EnterGame 포함)을
          일시정지 — 검증된 정상 버퍼·핀 고정 후보를 덮어쓰지 않는다(진단 키 갱신은 오염 로드 시 별도 유지) */
       if (typeof m654AutosaveGuard === 'function') {
         var g654 = m654AutosaveGuard();
@@ -336,7 +336,7 @@
       const cur = slot.buf === 'A' ? 'A' : (slot.buf === 'B' ? 'B' : null);
       const next = cur === 'A' ? 'B' : 'A';
       const rec = JSON.stringify({ schema: 4, slotId: slot.id, revision: (slot.revision || 0) + 1, savedAt: now, state: body, checksum: sum });
-      /* M6.6.0 [P0 · GPT #560] 슬롯 버퍼 + 인덱스 쓰기를 한 커밋으로 처리 — 인덱스 실패 시 버퍼를 되돌려
+      /* M6.6.1 [P0 · GPT #560] 슬롯 버퍼 + 인덱스 쓰기를 한 커밋으로 처리 — 인덱스 실패 시 버퍼를 되돌려
          버퍼 revision 이 인덱스보다 앞서 revision_future 로 탈락하는 일을 막는다 */
       const nextKey = m34SlotKey(slot.id, next);
       let prevRaw = null; try { prevRaw = storageGet(nextKey); } catch (ePR) { prevRaw = null; }
@@ -508,6 +508,7 @@
     try { if (typeof m35RenderTrash === 'function') m35RenderTrash(); } catch (eTr) {}
   }
   function m34ResetViewAfterSlotChange() {
+    try { if (typeof window !== 'undefined' && typeof window.__HA_M63_FLUSH__ === 'function') window.__HA_M63_FLUSH__('hotel'); } catch (e0) {}
     try { selected = null; } catch (e1) {}
     try { inspectorOpen = false; inspectPanel.classList.remove('show'); } catch (e2) {}
     try { dragStartTile = null; dragCurTile = null; } catch (e3) {}
@@ -539,7 +540,7 @@
     try { renderStrip(); updateHud(); } catch (e4) {}
     showToast('🏨 나홀로 호텔에 오신 걸 환영해요!');
   }
-  /* M6.6.0 — 저장된 호텔 카드 우측 버튼(시작하기/이어하기): 그 슬롯을 즉시 선택+진입 */
+  /* M6.6.1 — 저장된 호텔 카드 우측 버튼(시작하기/이어하기): 그 슬롯을 즉시 선택+진입 */
   function m34QuickEnterSlot(id) {
     try {
       if (!id) return false;
@@ -555,7 +556,7 @@
       return true;
     } catch (e) { return false; }
   }
-  /* M6.6.0 — 하단 '+ 새 호텔 시작하기': 이름칸이 지금 호텔 이름 그대로면 기본 이름으로 새 슬롯을 만들고 바로 시작 */
+  /* M6.6.1 — 하단 '+ 새 호텔 시작하기': 이름칸이 지금 호텔 이름 그대로면 기본 이름으로 새 슬롯을 만들고 바로 시작 */
   function m34StartNewFromTitle() {
     try {
       if (!m34V4) m34V4 = m34V4Load();
@@ -2144,7 +2145,7 @@
     const roleEmoji = ROLE_INFO[ad.role].emoji;
     const rl = M34_ROLE_LABEL[ad.role] || ROLE_INFO[ad.role].name;
     let html = '<div class="m37-reveal">';
-    html += '<div class="m37-reveal-face">' + m37FaceSvg(s.profile, 72) + '</div>';
+    html += '<div class="m37-reveal-face">' + ((window.__HA_M661__ && __HA_M661__.roleFaceHtml) ? __HA_M661__.roleFaceHtml(ad.role, 72, ad.job) : m37FaceSvg(s.profile, 72)) + '</div>';
     html += '<div class="m37-reveal-job">' + roleEmoji + ' ' + esc(rl) + ' · ' + '★'.repeat(ad.star) + ' · ' + esc(ad.job) + ' 출신</div>';
     html += '<div class="m37-reveal-name">' + esc(s.name) + ' <small>「' + esc(ad.head) + '」</small></div>';
     html += '<div class="m37-reveal-story">' + esc(ad.line) + '<br>' + esc(M37_STAR_STORY[ad.star] || '') + '</div>';

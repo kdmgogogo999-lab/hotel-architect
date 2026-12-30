@@ -17,7 +17,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M63_BUILD = 'M6.6.0';
+    var M63_BUILD = 'M6.6.1';
     var UX_KEY = 'ha_ux_mode';
     var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
     var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
@@ -34,6 +34,48 @@
     function hireC(role) { try { return (typeof hireCost === 'function') ? hireCost(role) : 0; } catch (e) { return 0; } }
     function toolNow() { try { return (window.__HA_M34__ && __HA_M34__.getTool) ? __HA_M34__.getTool() : 'pan'; } catch (e) { return 'pan'; } }
     function modalOpen() { try { var mb = document.getElementById('modalBg'); return !!(mb && mb.classList && mb.classList.contains('show')); } catch (e) { return false; } }
+
+    /* ---------------- 0-c) M6.6.1 [GPT #573 P1-1] — 캔버스 탭 → 모달 직후 같은 터치의 합성 mouse/click 차단 ----------------
+     *  pointerup → 모달 open → touchend → mousedown/up/click 이 그 좌표의 모달 카드(예: 바 8,000원)나 배경에
+     *  그대로 들어가던 문제. 모달을 연 직후 600ms 안에 새 pointerdown 없이 오는 click/mousedown/mouseup 은 삼킨다.
+     *  새 탭(독립 pointerdown)이 오면 즉시 해제 → 2탭=미리보기, 3탭=건설은 정상. */
+    var m661TapGuard = { openedAt: 0, downAt: 0, downN: 0, seenN: 0, blocked: 0, lastBlockAt: 0 };
+    function m661NowMs() { try { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); } catch (e) { return Date.now(); } }
+    function m661GuardArm() {
+      try { m661TapGuard.openedAt = m661NowMs(); m661TapGuard.seenN = m661TapGuard.downN; m661TapGuard.blocked = 0; } catch (e) {}
+    }
+    function m661GuardFresh() {
+      var tg = m661TapGuard;
+      if (!tg.openedAt) return false;
+      if (tg.downN > tg.seenN) { tg.openedAt = 0; return true; }
+      if (m661NowMs() - tg.openedAt > 600) { tg.openedAt = 0; return true; }
+      return false;
+    }
+    function m661GuardSynthetic() { return !!m661TapGuard.openedAt && !m661GuardFresh(); }
+    (function () {
+      var mark = function () { try { m661TapGuard.downN++; m661TapGuard.downAt = m661NowMs(); } catch (e) {} };
+      try { document.addEventListener('pointerdown', mark, true); } catch (e0) {}
+      /* PointerEvent 가 없는 구형 웹뷰만 mousedown 폴백(터치 합성 mousedown 을 새 입력으로 오인하지 않게) */
+      try { if (typeof window === 'undefined' || !window.PointerEvent) document.addEventListener('mousedown', mark, true); } catch (e1) {}
+      try {
+        document.addEventListener('click', function (ev) {
+          try {
+            if (m661GuardSynthetic()) {
+              m661TapGuard.blocked++; m661TapGuard.lastBlockAt = Date.now();
+              ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+              return;
+            }
+          } catch (e2) {}
+        }, true);
+      } catch (e3) {}
+      try {
+        var swallow = function (ev) {
+          try { if (m661GuardSynthetic()) { ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); } } catch (e4) {}
+        };
+        document.addEventListener('mousedown', swallow, true);
+        document.addEventListener('mouseup', swallow, true);
+      } catch (e5) {}
+    })();
 
     /* ---------------- 0-b) M6.3.1 도우미: 3F 헬스장 해금 정합 · 층 무관 고장 목록 · 확장 청사진 ---------------- */
     /* [P1-3] 3F(인덱스 2)가 열렸거나 4단계면 헬스장 해금 — ZONE_TYPES.gym.unlockStage 와 헬스장 아이템 unlockStage 를 동기화.
@@ -675,6 +717,15 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
             if (!qn2 || !qn2.ok) continue;
             slots.push({ id: 'derived_next_' + nc2[nj].rect.x1 + '_' + nc2[nj].rect.y1, floor: f, kind: 'room', label: '추천 방 자리', canvasLabel: '✨ 추천 방 자리', hint: '복도 옆 다음 방 자리', rect: nc2[nj].rect, state: 'ready', quote: qn2, derived: true });
           }
+        } else if (f >= 1 && hasCorridor && baseRoomLeft > 0) {
+          /* M6.6.1 [뮤즈 #572] — 3~5F 복도 연장 등장 조건 안내: 추천 방을 다 짓기 전에는 흐린 안내 pill 만 보여 준다 */
+          try {
+            var extHintL = m63CorridorExtList();
+            if (extHintL && extHintL.length) {
+              var eh0 = extHintL[0];
+              slots.push({ id: 'derived_ext_hint_' + f, floor: f, kind: 'corridor_ext_hint', label: '복도 연장', canvasLabel: '🚪 복도 연장 · 추천 방 다 지으면 열림', hint: '추천 방을 다 지으면 복도 연장이 열려요', rect: { x1: eh0.x1, y1: eh0.y1, x2: eh0.x2, y2: eh0.y2 }, state: 'planned', planned: true, derived: true, hintOnly: true, quote: null });
+            }
+          } catch (eHint) {}
         }
         M63.slotCache = { sig: sig, slots: slots };
         return slots;
@@ -693,6 +744,80 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
     }
 
     /* ---------------- 4) 슬롯 렌더 (Canvas 2D 오버레이 훅) ---------------- */
+    function m63RectHit63(a, b, pad) {
+      var p = (pad === undefined) ? 2 : pad;
+      return !(a.x1 <= b.x0 - p || a.x0 >= b.x1 + p || a.y1 <= b.y0 - p || a.y0 >= b.y1 + p);
+    }
+    function m63DomBlocks63() {
+      var out = [];
+      try {
+        var vp = document.getElementById('viewport'); if (!vp) return out;
+        var vr = vp.getBoundingClientRect();
+        var ids = ['m62Hud', 'm66Coach', 'm66MissionChip', 'm62ReviewCard', 'toast', 'm61FloorRail', 'alertStrip', 'm63SlotBar', 'm34CtxBar', 'm66TalentToast'];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]); if (!el) continue;
+          if (el.hidden) continue;
+          var cs = null; try { cs = getComputedStyle(el); } catch (eCs) {}
+          if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) continue;
+          var r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+          out.push({ x0: r.left - vr.left, y0: r.top - vr.top, x1: r.right - vr.left, y1: r.bottom - vr.top });
+        }
+        var st = document.querySelector('.side-tools');
+        if (st) { var sr = st.getBoundingClientRect(); if (sr.width > 2 && sr.height > 2) out.push({ x0: sr.left - vr.left, y0: sr.top - vr.top, x1: sr.right - vr.left, y1: sr.bottom - vr.top }); }
+      } catch (e) {}
+      return out;
+    }
+    /* M6.6.1 [뮤즈 #572 · GPT #573 P2] — 슬롯 라벨 알약을 서로·DOM 오버레이(HUD·목표·미션 칩·리뷰·코칭·토스트·층 레일·우측 버튼)와
+       겹치지 않게 위/아래로 밀어 배치하고, 탭 히트박스를 최소 40px 높이로 넓힌다. */
+    function m63PlacePills(a, q) {
+      try {
+        var ctx = a.ctx;
+        var W = a.W || 384, H = a.H || 0;
+        if (!(H > 0)) { try { H = document.getElementById('viewport').clientHeight || 660; } catch (eH) { H = 660; } }
+        var blocked = m63DomBlocks63();
+        var placed = [];
+        var size = 10, hh = size + 7, pad = 12;
+        ctx.save();
+        for (var i = 0; i < q.length; i++) {
+          var it = q[i];
+          ctx.font = 'bold ' + size + 'px Pretendard, sans-serif';
+          var tw = ctx.measureText(it.label).width + pad;
+          var offs = [0, -1, 1, -2, 2, -3, 3, -4, 4];
+          var bestX = it.cx, bestY = it.cy;
+          for (var oi = 0; oi < offs.length; oi++) {
+            var cy = it.cy + offs[oi] * (hh + 3);
+            if (cy - hh / 2 < 3) cy = 3 + hh / 2;
+            if (cy + hh / 2 > H - 3) continue;
+            var safeR = W - 3;
+            try { if (window.__HA_M633__ && typeof __HA_M633__.pillRightLimit === 'function') { var lim = __HA_M633__.pillRightLimit(cy, hh, W); if (typeof lim === 'number' && lim < safeR) safeR = lim; } } catch (eLim) {}
+            var px = it.cx - tw / 2;
+            var maxPx = (safeR > tw + 3) ? (safeR - tw) : 3;
+            if (px < 3) px = 3;
+            if (px > maxPx) px = maxPx;
+            var rc = { x0: px, y0: cy - hh / 2, x1: px + tw, y1: cy + hh / 2 };
+            var hit = false;
+            for (var b = 0; b < blocked.length && !hit; b++) if (m63RectHit63(rc, blocked[b], 2)) hit = true;
+            for (var p2 = 0; p2 < placed.length && !hit; p2++) if (m63RectHit63(rc, placed[p2], 3)) hit = true;
+            if (oi === 0) { bestX = px + tw / 2; bestY = cy; }
+            if (!hit) { bestX = px + tw / 2; bestY = cy; break; }
+          }
+          var opts = it.s.planned
+            ? { bg: 'rgba(255,247,232,0.92)', border: '#d9c39a', fg: '#7a6244', size: size }
+            : { bg: 'rgba(255,251,236,0.96)', border: '#efa43a', fg: '#6b4a20', size: size };
+          if (a.pill) a.pill(it.label, Math.round(bestX), Math.round(bestY), opts);
+          try {
+            var _lr = (typeof window !== 'undefined') ? window.__HA_LAST_PILL_RECT__ : null;
+            if (_lr && _lr.text === String(it.label)) {
+              var eh = Math.max(0, (40 - (_lr.y1 - _lr.y0)) / 2);
+              var ey = Math.max(0, eh * 0.6) + 2;
+              placed.push({ x0: _lr.x0, y0: _lr.y0, x1: _lr.x1, y1: _lr.y1 });
+              M63.pillRects.push({ slotId: it.s.id, kind: it.s.kind, planned: !!it.s.planned, x0: _lr.x0 - 6, y0: _lr.y0 - ey, x1: _lr.x1 + 6, y1: _lr.y1 + ey, tx0: _lr.x0, ty0: _lr.y0, tx1: _lr.x1, ty1: _lr.y1, text: String(it.label) });
+            }
+          } catch (eLR) {}
+        }
+        ctx.restore();
+      } catch (e) {}
+    }
     function m63DrawOverlay(a) {
       try {
         if (!a || !a.ctx || !a.project) return;
@@ -705,6 +830,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         var drawn = 0;
         /* M6.4 — 화면에 그린(클램프된) 슬롯 라벨의 최종 좌표를 탭 hit-test 용으로 기록 */
         M63.pillRects = [];
+        var labelQ = [];
         for (var i = 0; i < slots.length; i++) {
           var s = slots[i]; var r = s.rect;
           var pts = [project(r.x1, 0.07, r.y1), project(r.x2 + 1, 0.07, r.y1), project(r.x2 + 1, 0.07, r.y2 + 1), project(r.x1, 0.07, r.y2 + 1)];
@@ -714,7 +840,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
           ctx.moveTo(pts[0].x, pts[0].y); for (var k = 1; k < 4; k++) ctx.lineTo(pts[k].x, pts[k].y); ctx.closePath();
           ctx.fillStyle = 'rgba(255,214,102,' + (0.10 + 0.10 * pulse).toFixed(3) + ')';
           ctx.fill();
-          ctx.strokeStyle = 'rgba(232,150,40,' + (0.62 + 0.34 * pulse).toFixed(3) + ')';
+          ctx.strokeStyle = s.hintOnly ? 'rgba(190,170,130,' + (0.34 + 0.2 * pulse).toFixed(3) + ')' : 'rgba(232,150,40,' + (0.62 + 0.34 * pulse).toFixed(3) + ')';
           ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]); ctx.lineDashOffset = -t * 14;
           ctx.stroke(); ctx.setLineDash([]);
           /* 반짝이는 별 */
@@ -728,15 +854,11 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
           /* 라벨 */
           var label = s.canvasLabel || ('✨ ' + s.label);
           if (s.quote && s.quote.grand && !s.planned) label += ' · ' + num63(s.quote.grand || s.quote.total) + '원';
-          var lw = ctx.measureText ? 0 : 0;
-          if (a.pill) a.pill(label, Math.round(cx), Math.round(pts[0].y - 6), { bg: s.planned ? 'rgba(255,247,232,0.92)' : 'rgba(255,251,236,0.96)', border: s.planned ? '#d9c39a' : '#efa43a', fg: s.planned ? '#7a6244' : '#6b4a20', size: 10 });
-          try {
-            var _lr = (typeof window !== 'undefined') ? window.__HA_LAST_PILL_RECT__ : null;
-            if (_lr && _lr.text === String(label)) M63.pillRects.push({ slotId: s.id, kind: s.kind, planned: !!s.planned, x0: _lr.x0, y0: _lr.y0, x1: _lr.x1, y1: _lr.y1, text: String(label) });
-          } catch (eLR) {}
+          labelQ.push({ s: s, label: label, cx: Math.round(cx), cy: Math.round(pts[0].y - 6) });
           ctx.restore();
           drawn++;
         }
+        m63PlacePills(a, labelQ);
         /* 1탭 미리보기 강조 */
         if (M63.preview && M63.preview.rect) {
           var pr = M63.preview.rect;
@@ -768,14 +890,22 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         if (toolNow() !== 'pan') return false;
         /* M6.4 [GPT #534 P2] — 클램프돼 다시 그려진 라벨의 최종 렌더 좌표로 먼저 hit-test (방 2 라벨을 눌렀는데 방 1 이 열리던 문제) */
         var prs = M63.pillRects || [];
-        for (var pi = prs.length - 1; pi >= 0; pi--) {
+        var bestPr = null, bestD = 1e9;
+        for (var pi = 0; pi < prs.length; pi++) {
           var pr = prs[pi];
           if (typeof pr.x0 !== 'number') continue;
           if (sx >= pr.x0 - 2 && sx <= pr.x1 + 2 && sy >= pr.y0 - 2 && sy <= pr.y1 + 2) {
-            var sp = m63FindSlot(pr.slotId);
-            if (!sp) continue;
+            var pcx0 = (pr.x0 + pr.x1) / 2, pcy0 = (pr.y0 + pr.y1) / 2;
+            var dd0 = (sx - pcx0) * (sx - pcx0) + (sy - pcy0) * (sy - pcy0);
+            if (dd0 < bestD) { bestD = dd0; bestPr = pr; }
+          }
+        }
+        if (bestPr) {
+          var sp = m63FindSlot(bestPr.slotId);
+          if (sp) {
             stat.slotTaps++; stat.pillHits = (stat.pillHits || 0) + 1;
-            if (sp.planned) { toast63('🏗️ ' + (sp.label || '이 자리') + '는 다음 업데이트에 열려요'); return true; }
+            if (sp.planned) { toast63(sp.kind === 'corridor_ext_hint' ? '🚪 추천 방을 다 지으면 복도 연장이 열려요' : ('🏗️ ' + (sp.label || '이 자리') + '는 다음 업데이트에 열려요')); return true; }
+            m661GuardArm();
             m63OpenSlotCard(sp.id);
             return true;
           }
@@ -784,7 +914,8 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         var s = m63SlotByTile(tt.x, tt.y);
         if (!s) return false;
         stat.slotTaps++;
-        if (s.planned) { toast63('🏗️ ' + (s.label || '이 자리') + '는 다음 업데이트에 열려요 — 지금은 방을 지어 보세요'); return true; }
+        if (s.planned) { toast63(s.kind === 'corridor_ext_hint' ? '🚪 추천 방을 다 지으면 복도 연장이 열려요' : ('🏗️ ' + (s.label || '이 자리') + '는 다음 업데이트에 열려요 — 지금은 방을 지어 보세요')); return true; }
+        m661GuardArm();
         m63OpenSlotCard(s.id);
         return true;
       } catch (e) { return false; }
@@ -804,7 +935,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       try {
         var s = m63FindSlot(slotId);
         if (!s) { toast63('이 자리는 이미 채워졌어요'); return false; }
-        if (s.planned) { toast63('🏗️ ' + (s.label || '이 자리') + '는 다음 업데이트에 열려요'); return false; }
+        if (s.planned) { toast63(s.kind === 'corridor_ext_hint' ? '🚪 추천 방을 다 지으면 복도 연장이 열려요' : ('🏗️ ' + (s.label || '이 자리') + '는 다음 업데이트에 열려요')); return false; }
         /* M6.3.1 [P1-1] — 중앙 복도 슬롯은 복도 설치만 노출 (방·식당·바 옵션 숨김) */
         var kinds = M63_SLOT_KINDS;
         if (s.kind === 'corridor') {
@@ -887,7 +1018,8 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
         if (G.cash < q.grand) { toast63('💰 코인이 부족해요 — ' + (q.grandTxt || '') + ' (지금 ' + num63(G.cash) + '원)'); return null; }
         var kd = null; for (var i = 0; i < M63_SLOT_KINDS.length; i++) if (M63_SLOT_KINDS[i].kind === kind) kd = M63_SLOT_KINDS[i];
         if (kind === 'corridor_ext') kd = { kind: 'corridor_ext', emoji: '🚪', name: '복도 연장' };
-        M63.preview = { slotId: slotId, kind: kind, rect: s.rect, quote: q, label: (kd ? kd.emoji + ' ' + kd.name : kind) };
+        /* M6.6.1 [GPT #573 P1-2] — 미리보기 생성 시의 층·슬롯·rect 를 함께 박아 둔다 */
+        M63.preview = { slotId: slotId, kind: kind, floor: floorNow(), rect: { x1: s.rect.x1, y1: s.rect.y1, x2: s.rect.x2, y2: s.rect.y2 }, quote: q, label: (kd ? kd.emoji + ' ' + kd.name : kind) };
         stat.previews++;
         var bar = m63EnsureSlotBar();
         var after = Math.round((G.cash - q.grand) * 100) / 100;
@@ -908,6 +1040,20 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       var bar = document.getElementById('m63SlotBar'); if (bar) bar.hidden = true;
       if (!silent) toast63('↩ 취소했어요 — 아무것도 바뀌지 않았어요');
       return true;
+    }
+    function m63SameRect63(a, b) {
+      try { return !!(a && b && a.x1 === b.x1 && a.y1 === b.y1 && a.x2 === b.x2 && a.y2 === b.y2); } catch (e) { return false; }
+    }
+    /* M6.6.1 [GPT #573 P1-2] — 층 변경·호텔 전환 시 미리보기·고스트 즉시 취소 */
+    function m63FlushPreview(reason) {
+      var had = !!M63.preview;
+      try { M63.preview = null; } catch (e0) {}
+      try { var bar = document.getElementById('m63SlotBar'); if (bar) bar.hidden = true; } catch (e1) {}
+      try { if (typeof m43CancelPreset === 'function') m43CancelPreset(true); } catch (e2) {}
+      try { if (typeof m43SetGhost === 'function') m43SetGhost(null); } catch (e3) {}
+      try { if (window.__HA_M43__ && typeof window.__HA_M43__.cancelPreset === 'function') window.__HA_M43__.cancelPreset(true); } catch (e4) {}
+      try { M63.flushCount = (M63.flushCount || 0) + 1; M63.lastFlush = { reason: String(reason || ''), had: had, at: Date.now() }; } catch (e5) {}
+      return had;
     }
     function m63BuildKindAt(kind, rect, opts) {
       opts = opts || {};
@@ -961,8 +1107,21 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       try {
         var pv = M63.preview;
         if (!pv) return null;
+        /* M6.6.1 [GPT #573 P1-2] — 미리보기 생성 시 층·슬롯·rect 와 현재 활성 층/슬롯이 다르면 즉시 취소 + 유료 건설 차단.
+           이전 rect 로 확정하는 fallback 은 완전히 제거(현재 슬롯 rect 로만). */
+        var curF = floorNow();
+        if (typeof pv.floor !== 'number' || pv.floor !== curF) {
+          m63CancelPreview(true);
+          toast63('↩ 층이 바뀌어 미리보기를 취소했어요 — 이 층에서는 지을 수 없어요');
+          return null;
+        }
         var s = m63FindSlot(pv.slotId);
-        var rect = s ? s.rect : pv.rect;
+        if (!s || s.planned || s.floor !== curF || !s.rect || !m63SameRect63(pv.rect, s.rect)) {
+          m63CancelPreview(true);
+          toast63('↩ 자리가 바뀌어 미리보기를 취소했어요 — 아무것도 달라지지 않았어요');
+          return null;
+        }
+        var rect = { x1: s.rect.x1, y1: s.rect.y1, x2: s.rect.x2, y2: s.rect.y2 };
         var q = m63QuoteKindAt(pv.kind, rect);
         if (!q || !q.ok) { toast63('❌ ' + ((q && q.reason) || '이 자리에는 지을 수 없어요')); return null; }
         if (G.cash < q.grand) { toast63('💰 코인이 부족해요 — ' + (q.grandTxt || '') + ' (지금 ' + num63(G.cash) + '원)'); m63CancelPreview(true); return null; }
@@ -1969,7 +2128,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
               M63._repTipAt = now;
               var inf = m63RatingInfo();
               var wk = ''; for (var k = 0; k < inf.factors.length; k++) if (inf.factors[k].name === inf.weakest) wk = inf.factors[k];
-              /* M6.6.0 [뮤즈 #547 P2] 미완공 시설이 있을 때만 안내 — 전 시설 완공 후엔 토스트 숨김 */
+              /* M6.6.1 [뮤즈 #547 P2] 미완공 시설이 있을 때만 안내 — 전 시설 완공 후엔 토스트 숨김 */
               var fsNow = null; try { fsNow = (window.__HA_M65__ && __HA_M65__.facilityState) ? __HA_M65__.facilityState() : null; } catch (eFs) {}
               var allFacBuilt = !!(fsNow && (fsNow.facCount || 0) >= 5);
               if (wk && !allFacBuilt) toast63('⭐ ' + st.toFixed(1) + '★ — 새 시설을 열면 별점이 쑥 올라가요!');
@@ -2219,6 +2378,9 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       previewSlot: m63PreviewSlot,
       confirmPreview: m63ConfirmPreview,
       cancelPreview: m63CancelPreview,
+      flushPreview: m63FlushPreview,
+      tapGuard: function () { return JSON.parse(JSON.stringify(m661TapGuard)); },
+      tapGuardArm: m661GuardArm,
       previewState: function () { return M63.preview ? JSON.parse(JSON.stringify(M63.preview)) : null; },
       quoteKindAt: function (kind, rect) { return JSON.parse(JSON.stringify(m63QuoteKindAt(kind, rect) || { ok: false })); },
       buildKindAt: m63BuildKindAt,
@@ -2259,6 +2421,19 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       _setStat: function (k, v) { stat[k] = v; }
     };
     try { window.__HA_M63_DRAW__ = { overlay: m63DrawOverlay }; } catch (eD) {}
+    try { window.__HA_M63_FLUSH__ = m63FlushPreview; } catch (eFl) {}
+    /* M6.6.1 [GPT #573 P1-2] — 호텔 전환(불러오기·새 호텔) 시에도 미리보기·고스트 즉시 취소 */
+    (function () {
+      try {
+        if (typeof loadState === 'function') { var __m661LS = loadState; loadState = function () { try { m63FlushPreview('hotel'); } catch (e0) {} var r = __m661LS.apply(this, arguments); try { m63FlushPreview('hotel'); } catch (e1) {} return r; }; }
+      } catch (eLS) {}
+      try {
+        if (typeof newGoshiwonGame === 'function') { var __m661NG = newGoshiwonGame; newGoshiwonGame = function () { try { m63FlushPreview('hotel'); } catch (e0) {} var r = __m661NG.apply(this, arguments); try { m63FlushPreview('hotel'); } catch (e1) {} return r; }; }
+      } catch (eNG) {}
+      try {
+        if (typeof newEmptyGame === 'function') { var __m661NE = newEmptyGame; newEmptyGame = function () { try { m63FlushPreview('hotel'); } catch (e0) {} var r = __m661NE.apply(this, arguments); try { m63FlushPreview('hotel'); } catch (e1) {} return r; }; }
+      } catch (eNE) {}
+    })();
     try { window.__HA_M63_TAP__ = m63OnCanvasTap; } catch (eT) {}
     /* m62 패키지 카드 클릭(신규 모드) → 청사진 방 슬롯에 짓기 */
     window.__HA_M63_CHOOSE_PKG__ = function (key) {

@@ -1,0 +1,634 @@
+{
+ "build": "M6.6.1",
+ "ts": "2026-12-30 17:44:30",
+ "S0": {
+  "build_tag": true,
+  "diag_build": true,
+  "m661_part": true,
+  "p1_tap_guard_tokens": true,
+  "p1_floor_validation_tokens": true,
+  "p1_switch_hooks": true,
+  "p2_tokens": true,
+  "p2_toast_tokens": true,
+  "p2_price_tokens": true,
+  "p2_calendar_tokens": true,
+  "s4_portrait_tokens": true,
+  "s4_no_svg_face_in_new_card": true,
+  "s5_sky_tokens": true,
+  "docs_readme": true,
+  "docs_roadmap": true,
+  "docs_notes": true
+ },
+ "S1": {
+  "tap1": {
+   "title": "✨ 방 1 자리 — 무엇을 지을까요?",
+   "preview": null,
+   "guard": {
+    "openedAt": 4576,
+    "downAt": 4574.800000000279,
+    "downN": 3,
+    "seenN": 3,
+    "blocked": 1,
+    "lastBlockAt": 1798620276853
+   },
+   "cash": 198485
+  },
+  "tap2": {
+   "slotId": "f0_room1",
+   "kind": "room",
+   "floor": 0,
+   "rect": {
+    "x1": 4,
+    "y1": 2,
+    "x2": 7,
+    "y2": 5
+   },
+   "quote": {
+    "ok": true,
+    "total": 400,
+    "staff": [],
+    "staffTotal": 0,
+    "grand": 400,
+    "grandTxt": "🌿 포근 내추럴 400원 (바닥·벽·문·가구 포함)",
+    "reason": ""
+   },
+   "label": "🛏️ 방"
+  },
+  "tap3": {
+   "preview": null,
+   "cash": 198085,
+   "room": [
+    4,
+    2,
+    7,
+    5,
+    "valid"
+   ],
+   "zones": [
+    "lobby",
+    "corridor",
+    "room"
+   ]
+  },
+  "shot": null
+ },
+ "S2": {
+  "prevOk": true,
+  "pvBefore": {
+   "slotId": "f4_room1",
+   "kind": "room",
+   "floor": 4
+  },
+  "pvAfterSwitch": null,
+  "barAfterSwitch": true,
+  "conf": null,
+  "cashDelta": 0,
+  "floor": 2,
+  "zonesFloor3": 1,
+  "zonesBefore": 1,
+  "fake": {
+   "pvFake": {
+    "slotId": "f4_room1",
+    "floor": 4
+   },
+   "conf2": null,
+   "pvAfterFake": null,
+   "zonesAllBefore": 10,
+   "zonesAllAfter": 10,
+   "cashDelta": 0,
+   "floorNow": 2
+  }
+ },
+ "S3": {
+  "coach": {
+   "shown": true,
+   "cause": "clean",
+   "btns": [
+    {
+     "act": "clean",
+     "txt": "청소 직원 고용 · 240원",
+     "price": "240"
+    }
+   ],
+   "rect": [
+    6,
+    83,
+    268,
+    156
+   ]
+  },
+  "measureA": {
+   "m62Hud": [
+    6,
+    30,
+    252,
+    79
+   ],
+   "m62GoalChip": [
+    6,
+    60,
+    252,
+    79
+   ],
+   "m62ReviewCard": null,
+   "m66Coach": [
+    6,
+    83,
+    268,
+    156
+   ],
+   "toast": [
+    16,
+    160,
+    320,
+    203
+   ],
+   "m66MissionChip": [
+    260,
+    6,
+    330,
+    32
+   ],
+   "m61FloorRail": [
+    332,
+    323,
+    378,
+    559
+   ]
+  },
+  "measureB": {
+   "m62Hud": [
+    6,
+    30,
+    252,
+    79
+   ],
+   "m62GoalChip": [
+    6,
+    60,
+    252,
+    79
+   ],
+   "m62ReviewCard": [
+    96,
+    60,
+    288,
+    117
+   ],
+   "m66Coach": null,
+   "toast": [
+    8,
+    121,
+    328,
+    160
+   ],
+   "m66MissionChip": null,
+   "m61FloorRail": [
+    332,
+    323,
+    378,
+    559
+   ]
+  },
+  "pills1": [
+   {
+    "id": "derived_ext_20_7",
+    "kind": "corridor_ext",
+    "text": "✨ 복도 연장 · 390원",
+    "box": [
+     233.27000427246094,
+     369.5,
+     326,
+     386.5
+    ],
+    "hit": [
+     227.27000427246094,
+     360.6,
+     332,
+     395.4
+    ]
+   },
+   {
+    "id": "derived_next_11_10",
+    "kind": "room",
+    "text": "✨ 방 5 · 400원",
+    "box": [
+     90.63500213623047,
+     307.5,
+     161.36499786376953,
+     324.5
+    ],
+    "hit": [
+     84.63500213623047,
+     298.6,
+     167.36499786376953,
+     333.4
+    ]
+   },
+   {
+    "id": "derived_next_16_10",
+    "kind": "room",
+    "text": "✨ 방 6 · 400원",
+    "box": [
+     168.63500213623047,
+     339.5,
+     239.36499786376953,
+     356.5
+    ],
+    "hit": [
+     162.63500213623047,
+     330.6,
+     245.36499786376953,
+     365.4
+    ]
+   }
+  ],
+  "measure2": {
+   "vp": [
+    384,
+    661
+   ],
+   "m62Hud": [
+    6,
+    6,
+    252,
+    55
+   ],
+   "m62GoalChip": [
+    6,
+    36,
+    252,
+    55
+   ],
+   "m62ReviewCard": null,
+   "m66Coach": null,
+   "m66MissionChip": [
+    260,
+    6,
+    330,
+    32
+   ],
+   "toast": [
+    99,
+    59,
+    285,
+    102
+   ],
+   "m61FloorRail": [
+    332,
+    323,
+    378,
+    559
+   ],
+   "alertStrip": [
+    8,
+    4,
+    276,
+    6
+   ],
+   "sideTools": [
+    336,
+    8,
+    370,
+    317
+   ],
+   "pills": [
+    {
+     "id": "f1_room1",
+     "kind": "room",
+     "text": "✨ 방 1 · 400원",
+     "box": [
+      184.63500213623047,
+      189.5,
+      255.36499786376953,
+      206.5
+     ],
+     "hit": [
+      178.63500213623047,
+      180.6,
+      261.36499786376953,
+      215.4
+     ]
+    },
+    {
+     "id": "f1_room2",
+     "kind": "room",
+     "text": "✨ 방 2 · 400원",
+     "box": [
+      259.27000427246094,
+      242.5,
+      330,
+      259.5
+     ],
+     "hit": [
+      253.27000427246094,
+      233.6,
+      336,
+      268.4
+     ]
+    },
+    {
+     "id": "f1_rest",
+     "kind": "restaurant",
+     "text": "✨ 식당 · 4,500원",
+     "box": [
+      44.13500213623047,
+      253.5,
+      123.86499786376953,
+      270.5
+     ],
+     "hit": [
+      38.13500213623047,
+      244.6,
+      129.86499786376953,
+      279.4
+     ]
+    },
+    {
+     "id": "derived_ext_hint_1",
+     "kind": "corridor_ext_hint",
+     "text": "🚪 복도 연장 · 추천 방 다 지으면 열림",
+     "box": [
+      162.25,
+      381.5,
+      325.75,
+      398.5
+     ],
+     "hit": [
+      156.25,
+      372.6,
+      331.75,
+      407.4
+     ]
+    }
+   ],
+   "toastTop": "59px",
+   "toastShown": true,
+   "coachShown": false
+  },
+  "hint": [
+   {
+    "id": "derived_ext_hint_1",
+    "kind": "corridor_ext_hint",
+    "text": "🚪 복도 연장 · 추천 방 다 지으면 열림",
+    "box": [
+     162.25,
+     381.5,
+     325.75,
+     398.5
+    ],
+    "hit": [
+     156.25,
+     372.6,
+     331.75,
+     407.4
+    ]
+   }
+  ],
+  "ext": {
+   "modal": true,
+   "title": "🚪 복도 연장 — 다음 방 자리",
+   "cards": [
+    "corridor_ext"
+   ]
+  },
+  "attend": {
+   "dateKey": "2026-12-30",
+   "prevKey": "2026-12-29",
+   "claim1": {
+    "ok": true,
+    "streak": 1,
+    "bonus": 10,
+    "dateKey": "2026-12-30",
+    "cash": 168895
+   },
+   "d1": 10,
+   "claim2": {
+    "ok": false,
+    "reason": "already"
+   },
+   "d2": 0,
+   "claimedTodayAfterDayRoll": true,
+   "claim3": {
+    "ok": true,
+    "streak": 2,
+    "bonus": 20,
+    "dateKey": "2026-12-30",
+    "cash": 168915
+   },
+   "d3": 20,
+   "claim4": {
+    "ok": true,
+    "streak": 1,
+    "bonus": 10,
+    "dateKey": "2026-12-30",
+    "cash": 168925
+   },
+   "d4": 10,
+   "mi": {
+    "lastDay": 2,
+    "lastDate": "2026-12-30",
+    "dateKey": "2026-12-30",
+    "prevDateKey": "2026-12-29",
+    "streak": 1,
+    "best": 2,
+    "total": 3,
+    "claimedToday": true,
+    "nextStreak": 1,
+    "nextBonus": 10
+   }
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s3_overlap_free.png",
+  "shotA": "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s3_coach_toast.png"
+ },
+ "S4": {
+  "cards": [
+   {
+    "cand": "fa_2_0_ad13",
+    "portrait": "bunny",
+    "job": "프론트",
+    "name": "경력자 지훈",
+    "stars": "★★★☆☆",
+    "tag": "🛎️ 프론트 출신",
+    "statsCount": 2,
+    "stats": [
+     "😊 친절 65",
+     "📊 경영 35"
+    ],
+    "wage": "일당 26원",
+    "btn": "스카우트 660원",
+    "price": 660,
+    "hasImg": true,
+    "src": "data:image/webp;base64,UklGRsQ",
+    "loaded": true,
+    "nat": 112,
+    "oldSvg": false,
+    "hasQuote": false,
+    "hasLine": false,
+    "textLen": 58,
+    "h": 109,
+    "w": 284
+   },
+   {
+    "cand": "fa_2_1_ad09",
+    "portrait": "lamb",
+    "job": "청소부",
+    "name": "베테랑 지훈",
+    "stars": "★★★★☆",
+    "tag": "🧹 청소부 출신",
+    "statsCount": 2,
+    "stats": [
+     "🧹 청소 84",
+     "😊 친절 35"
+    ],
+    "wage": "일당 22원",
+    "btn": "스카우트 800원",
+    "price": 800,
+    "hasImg": true,
+    "src": "data:image/webp;base64,UklGRqg",
+    "loaded": true,
+    "nat": 112,
+    "oldSvg": false,
+    "hasQuote": false,
+    "hasLine": false,
+    "textLen": 57,
+    "h": 109,
+    "w": 284
+   },
+   {
+    "cand": "fa_2_2_ad04",
+    "portrait": "chef",
+    "job": "요리사",
+    "name": "베테랑 현수",
+    "stars": "★★★★☆",
+    "tag": "🍳 요리사 출신",
+    "statsCount": 2,
+    "stats": [
+     "😊 친절 75",
+     "🍳 요리 49"
+    ],
+    "wage": "일당 25원",
+    "btn": "스카우트 860원",
+    "price": 860,
+    "hasImg": true,
+    "src": "data:image/webp;base64,UklGRho",
+    "loaded": true,
+    "nat": 112,
+    "oldSvg": false,
+    "hasQuote": false,
+    "hasLine": false,
+    "textLen": 57,
+    "h": 109,
+    "w": 284
+   }
+  ],
+  "map": {
+   "keys": [
+    "chef",
+    "lamb",
+    "bunny",
+    "redpanda",
+    "tavern",
+    "penguin"
+   ],
+   "distinct": 6,
+   "roles": [
+    "chef",
+    "chef",
+    "lamb",
+    "bunny",
+    "redpanda",
+    "penguin",
+    "tavern",
+    "fox",
+    "cat",
+    "polar"
+   ],
+   "roleDistinct": 9,
+   "uris": true
+  },
+  "rows": [
+   {
+    "mini": true,
+    "src": "data:image/webp;base64,UklGRsQ"
+   },
+   {
+    "mini": true,
+    "src": "data:image/webp;base64,UklGRqg"
+   }
+  ],
+  "shot": "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s4_fa.png"
+ },
+ "S5": {
+  "stats": {
+   "skyFrames": 0,
+   "backdropFrames": 8,
+   "groundFrames": 8,
+   "weatherFrames": 8,
+   "grassSkipped": 716,
+   "decorSkipped": 1408,
+   "loungeZones": 8,
+   "glassWalls": 88,
+   "railWalls": 146,
+   "wallFrames": 234,
+   "floorFrames": 8,
+   "faCards": 0,
+   "faFaces": 0,
+   "errors": 0
+  },
+  "night": {
+   "cw": 384,
+   "ch": 661,
+   "dpr": 2,
+   "corner": [
+    27,
+    24,
+    81
+   ],
+   "left": [
+    102,
+    79,
+    67
+   ],
+   "brightPx": 6572
+  },
+  "sunset": {
+   "cw": 384,
+   "ch": 661,
+   "dpr": 2,
+   "corner": [
+    246,
+    139,
+    69
+   ],
+   "left": [
+    172,
+    121,
+    68
+   ],
+   "brightPx": 53497
+  },
+  "day": {
+   "cw": 384,
+   "ch": 661,
+   "dpr": 2,
+   "corner": [
+    224,
+    241,
+    251
+   ],
+   "left": [
+    153,
+    124,
+    68
+   ],
+   "brightPx": 58881
+  },
+  "shots": [
+   "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s5_sunset.png",
+   "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s5_night.png",
+   "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s5_day.png"
+  ]
+ },
+ "ok": true
+}

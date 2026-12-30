@@ -1,6 +1,6 @@
 {
- "build": "M6.6.0",
- "ts": "2026-12-30 15:54:32",
+ "build": "M6.6.1",
+ "ts": "2026-12-30 17:45:30",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -291,13 +291,13 @@
     "draw": 2,
     "ok": 2,
     "miss": 0,
-    "metaKey": "staff:reception:0:0",
+    "metaKey": "staff:reception:0:2",
     "metaFrame": true,
     "staffId": "s_93",
     "sf": [
      1,
-     14.5,
-     12.5,
+     17.5,
+     11.9,
      "idle"
     ],
     "active": 1,
@@ -307,7 +307,7 @@
      "staff:server:0:1@5,11",
      "staff:server:0:0@7.5,10.5",
      "staff:server:0:1@7.5,10.5",
-     "staff:reception:0:0@14.49,12.18"
+     "staff:reception:0:2@17.5,11.9"
     ]
    },
    "gymkeeper": {
@@ -317,23 +317,23 @@
     "hasFrame": true,
     "mw": 65,
     "mh": 96,
-    "draw": 3,
-    "ok": 3,
+    "draw": 5,
+    "ok": 5,
     "miss": 0,
-    "metaKey": "staff:cleaner:0:4",
+    "metaKey": "staff:cleaner:0:0",
     "metaFrame": true,
     "staffId": "s_94",
     "sf": [
      2,
      9.5,
-     11.5,
+     11.1,
      "idle"
     ],
     "active": 2,
     "cut": false,
     "dbgStaff": [
      "staff:cleaner:0:1@8,10",
-     "staff:cleaner:0:4@9.52,11.54"
+     "staff:cleaner:0:0@9.5,10.98"
     ]
    },
    "dj": {
@@ -351,14 +351,14 @@
     "staffId": "s_95",
     "sf": [
      3,
-     9.8,
-     12.5,
+     7.8,
+     10.5,
      "idle"
     ],
     "active": 3,
     "cut": false,
     "dbgStaff": [
-     "staff:builder:0:6@9.93,12.5"
+     "staff:builder:0:6@7.95,10.5"
     ]
    },
    "loungemgr": {
@@ -371,19 +371,19 @@
     "draw": 2,
     "ok": 2,
     "miss": 0,
-    "metaKey": "staff:reception:0:0",
+    "metaKey": "staff:reception:0:4",
     "metaFrame": true,
     "staffId": "s_96",
     "sf": [
      4,
-     7.5,
-     11.2,
+     9.5,
+     11.5,
      "idle"
     ],
     "active": 4,
     "cut": false,
     "dbgStaff": [
-     "staff:reception:0:0@7.5,10.98"
+     "staff:reception:0:4@9.5,11.68"
     ]
    },
    "chef": {
@@ -393,8 +393,8 @@
     "hasFrame": true,
     "mw": 65,
     "mh": 104,
-    "draw": 8,
-    "ok": 8,
+    "draw": 10,
+    "ok": 10,
     "miss": 0,
     "metaKey": "staff:server:0:0",
     "metaFrame": true,
@@ -412,7 +412,7 @@
      "staff:server:0:1@5,11",
      "staff:server:0:0@7.5,10.5",
      "staff:server:0:1@7.5,10.5",
-     "staff:reception:0:4@14.5,11.3"
+     "staff:reception:0:0@17.5,12.49"
     ]
    },
    "server": {
@@ -441,7 +441,7 @@
      "staff:server:0:1@5,11",
      "staff:server:0:0@7.5,10.5",
      "staff:server:0:1@7.5,10.5",
-     "staff:reception:0:4@14.5,10.82"
+     "staff:reception:0:0@17.5,12.5"
     ]
    }
   },
@@ -546,9 +546,9 @@
   "toastClamp": {
    "toast": [
     61,
-    166,
+    237,
     275,
-    210
+    281
    ],
    "hud": [
     6,
@@ -562,9 +562,19 @@
     252,
     160
    ],
-   "chip": null,
+   "chip": [
+    260,
+    87,
+    330,
+    113
+   ],
    "review": null,
-   "coach": null,
+   "coach": [
+    8,
+    162,
+    266,
+    233
+   ],
    "vp": [
     0,
     81,
@@ -592,6 +602,9 @@
   ],
   "attendD1": {
    "lastDay": 1,
+   "lastDate": "2026-12-30",
+   "dateKey": "2026-12-30",
+   "prevDateKey": "2026-12-29",
    "streak": 1,
    "best": 1,
    "total": 1,
@@ -604,6 +617,7 @@
     "ok": true,
     "streak": 2,
     "bonus": 20,
+    "dateKey": "2026-12-30",
     "cash": 1915
    },
    "cashDelta": 20
@@ -613,6 +627,7 @@
     "ok": true,
     "streak": 1,
     "bonus": 10,
+    "dateKey": "2026-12-30",
     "cash": 1925
    },
    "cashDelta": 10

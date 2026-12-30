@@ -729,6 +729,10 @@
     for (let i = 0; i < board.length; i++) {
       const c = board[i];
       const can = G.cash >= c.price;
+      /* M6.6.1 [동명님 #15197] — 인재 시장 카드 대수술: 고퀄 초상화 + 이름 ★등급 + 핵심 스탯 1~2개 · 일당 + [스카우트 가격] */
+      let _card661 = '';
+      try { if (window.__HA_M661__ && typeof window.__HA_M661__.scoutCardHtml === 'function') _card661 = window.__HA_M661__.scoutCardHtml(c, can); } catch (e661) { _card661 = ''; }
+      if (_card661) { html += _card661; continue; }
       html += '<div class="m38-scout-card" data-cand="' + esc(c.id) + '">' +
         '<div class="m38-scout-face">' + m37FaceSvg(c.profile, 42) + '</div>' +
         '<div class="m38-scout-main">' +
@@ -752,7 +756,7 @@
         if (!s) continue;
         const offer = m38OfferFor(s);
         html += '<div class="m38-listed-row" data-listed="' + esc(s.id) + '">' +
-          '<div class="m38-listed-main"><b>' + esc(m34StaffLabel(s)) + '</b> <span class="m38-lv">Lv.' + m34Level(s) + '</span><br>' +
+          '<div class="m38-listed-main">' + ((window.__HA_M661__ && __HA_M661__.staffFaceHtml) ? __HA_M661__.staffFaceHtml(s, 26) : '') + '<b>' + esc(m34StaffLabel(s)) + '</b> <span class="m38-lv">Lv.' + m34Level(s) + '</span><br>' +
           '<small>희망가 ' + L.price.toLocaleString() + '원 · 등록 ' + Math.max(0, G.day - L.day) + '일차</small></div>' +
           '<button class="m38-btn" type="button" data-unlist="' + esc(s.id) + '">등록 취소</button>' +
           '<button class="m38-btn go" type="button" data-accept="' + esc(s.id) + '" data-price="' + offer + '">💰 제안 수락 ' + offer.toLocaleString() + '원</button>' +
@@ -776,7 +780,7 @@
       const isListed = !!listedIds[s.id];
       html += '<div class="m38-staff-row" data-staff="' + esc(s.id) + '">' +
         '<div class="m38-staff-main">' +
-          '<div class="m38-staff-name">' + ROLE_INFO[s.role].emoji + ' ' + esc(m34StaffLabel(s)) + ' <span class="m38-lv">Lv.' + lv + '</span> <span class="m38-skill">숙련 ' + (s.skill || 2) + '</span>' + (isListed ? ' <span class="m38-listed-badge">📋 등록 중</span>' : '') + '</div>' +
+          '<div class="m38-staff-name">' + ((window.__HA_M661__ && __HA_M661__.staffFaceHtml) ? __HA_M661__.staffFaceHtml(s, 26) : '') + ROLE_INFO[s.role].emoji + ' ' + esc(m34StaffLabel(s)) + ' <span class="m38-lv">Lv.' + lv + '</span> <span class="m38-skill">숙련 ' + (s.skill || 2) + '</span>' + (isListed ? ' <span class="m38-listed-badge">📋 등록 중</span>' : '') + '</div>' +
           '<div class="m38-staff-stats">' + m38StatChipsHtml(s.stats) + '</div>' +
           '<div class="m38-staff-awards">' + m38AwardsHtml(s) + '</div>' +
         '</div>' +

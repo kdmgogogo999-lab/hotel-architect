@@ -717,7 +717,7 @@
   /* ---------------- 9) 테스트 · 진단 API ---------------- */
   try {
     window.__HA_M56__ = {
-      build: 'M6.6.0',
+      build: 'M6.6.1',
       hint: M56_HINT,
       touchLift: M56_TOUCH_LIFT,
       edgePx: M56_EDGE,

@@ -23,7 +23,7 @@
   'use strict';
 
   var M633 = {
-    build: 'M6.6.0',
+    build: 'M6.6.1',
     stats: {
       snapshots: 0, restores: 0, restoredToRoom: 0, restoredToService: 0, restoredToFront: 0,
       legacyRecovered: 0, kindRestored: 0, safeExits: 0, timerFixes: 0,
@@ -491,8 +491,8 @@
   /* ---------------- P2: 우측 툴바·층 레일 뒤로 라벨이 가려지지 않게 클램프 ---------------- */
   function m633PillRightLimit(y, hh, W) {
     try {
-      if (typeof document === 'undefined' || typeof W !== 'number') return (typeof W === 'number') ? (W - 3) : 9999;
-      var lim = W - 3;
+      if (typeof document === 'undefined' || typeof W !== 'number') return (typeof W === 'number') ? (W - 6) : 9999;
+      var lim = W - 6;
       var vrEl = document.getElementById('viewport'); if (!vrEl) return lim;
       var vr = vrEl.getBoundingClientRect();
       var top = (typeof y === 'number') ? (y - (hh || 17) / 2) : 0, bot = (typeof y === 'number') ? (y + (hh || 17) / 2) : 0;
@@ -504,10 +504,10 @@
         if (r.width < 2 || r.height < 2) continue;
         if (r.left - vr.left < W * 0.5 || r.left - vr.left >= W) continue;
         var t0 = r.top - vr.top, t1 = r.bottom - vr.top;
-        if (bot > t0 + 1 && top < t1 - 1) lim = Math.min(lim, (r.left - vr.left) - 3);
+        if (bot > t0 + 1 && top < t1 - 1) lim = Math.min(lim, (r.left - vr.left) - 6);
       }
       return Math.max(0, Math.round(lim * 10) / 10);
-    } catch (e) { return (typeof W === 'number') ? (W - 3) : 9999; }
+    } catch (e) { return (typeof W === 'number') ? (W - 6) : 9999; }
   }
 
   try {

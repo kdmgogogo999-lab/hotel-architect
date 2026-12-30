@@ -29,7 +29,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.6.0'
+BUILD = 'M6.6.1'
 
 
 class H(http.server.SimpleHTTPRequestHandler):

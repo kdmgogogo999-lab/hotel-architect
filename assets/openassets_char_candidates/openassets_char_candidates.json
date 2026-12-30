@@ -1,0 +1,1854 @@
+{
+ "generated": "2026-12-30 KST",
+ "source": "OpenAssets (Ant Games / OpenVFX Assets) — live catalog",
+ "liveIndex": "https://openvfx.ai/assets/index.json",
+ "liveIndexRevision": "aaf0bac02523",
+ "liveIndexCount": 188874,
+ "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/) — commercial use, modification, redistribution allowed, no attribution required",
+ "candidates3d": [
+  {
+   "key": "01",
+   "type": "3d",
+   "assetId": "casual-models/red-panda-explorer",
+   "pack": "casual-models",
+   "name": "Red panda explorer",
+   "description": "A chubby red panda explorer in goggles and a teal scarf, standing in a friendly pose for kids' and adventure games.",
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://openvfx.ai/assets/files/casual-models/red-panda-explorer.glb",
+   "previewUrl": "https://openvfx.ai/assets/previews/casual-models/red-panda-explorer.webp",
+   "manifestBytes": 1883416,
+   "manifestSha256": "363560e91b2f48eb0fea609d3d4096e16998cf81eb08e8bc2a6178d6aa695a88",
+   "downloadHttp": "200",
+   "downloadedBytes": 1883416,
+   "sha256Match": true,
+   "glb": {
+    "magic": "glTF",
+    "version": 2,
+    "bytes": 1883416,
+    "triangles": 40000,
+    "meshes": 1,
+    "skins": 1,
+    "joints": 6,
+    "nodeNames": [
+     "arm_L",
+     "arm_R",
+     "head",
+     "tail",
+     "spine",
+     "root",
+     "tibo_mesh",
+     "TiboRig"
+    ],
+    "animations": [
+     {
+      "name": "idle",
+      "duration": 2.42,
+      "channels": 18
+     },
+     {
+      "name": "talk",
+      "duration": 1.21,
+      "channels": 18
+     },
+     {
+      "name": "cheer",
+      "duration": 1.42,
+      "channels": 18
+     },
+     {
+      "name": "point",
+      "duration": 1.62,
+      "channels": 18
+     },
+     {
+      "name": "think",
+      "duration": 2.04,
+      "channels": 18
+     },
+     {
+      "name": "wave",
+      "duration": 1.62,
+      "channels": 18
+     },
+     {
+      "name": "fly",
+      "duration": 2.04,
+      "channels": 18
+     },
+     {
+      "name": "yawn",
+      "duration": 2.42,
+      "channels": 18
+     }
+    ],
+    "materials": 1,
+    "textures": 2,
+    "images": 2,
+    "extensionsUsed": [
+     "EXT_texture_webp"
+    ],
+    "extensionsRequired": [
+     "EXT_texture_webp"
+    ]
+   },
+   "previewHttp": "200",
+   "previewFile": "hotel-architect-project/assets/openassets_char_candidates/01_3d-rigged-animated_red-panda-explorer_preview.webp",
+   "previewBytes": 18486,
+   "previewSha256": "cd97b0b1fe5d227debd2b4083d4f42e6710a22af4532746dec1315001ecf552c",
+   "previewSize": [
+    640,
+    480
+   ],
+   "page": "https://openvfx.ai/assets/casual-3d-models/#red-panda-explorer"
+  },
+  {
+   "key": "02",
+   "type": "3d",
+   "assetId": "casual-models/cartoon-brown-rabbit",
+   "pack": "casual-models",
+   "name": "Cartoon brown rabbit",
+   "description": "A plump brown cartoon rabbit with pink ears and a white puff tail, for farm, pet and forest scenes.",
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://openvfx.ai/assets/files/casual-models/cartoon-brown-rabbit.glb",
+   "previewUrl": "https://openvfx.ai/assets/previews/casual-models/cartoon-brown-rabbit.webp",
+   "manifestBytes": 486840,
+   "manifestSha256": "3ffb31d3dc6c934efdba22587e8438eda0865023b9d378d6ce47fab127f1d90b",
+   "downloadHttp": "200",
+   "downloadedBytes": 486840,
+   "sha256Match": true,
+   "glb": {
+    "magic": "glTF",
+    "version": 2,
+    "bytes": 486840,
+    "triangles": 15000,
+    "meshes": 1,
+    "skins": 0,
+    "joints": 0,
+    "nodeNames": [
+     "animal_rabbit"
+    ],
+    "animations": [],
+    "materials": 1,
+    "textures": 2,
+    "images": 2,
+    "extensionsUsed": [
+     "EXT_texture_webp"
+    ],
+    "extensionsRequired": [
+     "EXT_texture_webp"
+    ]
+   },
+   "previewHttp": "200",
+   "previewFile": "hotel-architect-project/assets/openassets_char_candidates/02_3d-static_cartoon-brown-rabbit_preview.webp",
+   "previewBytes": 14262,
+   "previewSha256": "b1758166db8c508396d8e1b16e642622bf65ecb64e3573ae7d2175872c1ce30c",
+   "previewSize": [
+    640,
+    480
+   ],
+   "page": "https://openvfx.ai/assets/casual-3d-models/#cartoon-brown-rabbit"
+  },
+  {
+   "key": "03",
+   "type": "3d",
+   "assetId": "casual-models/cat",
+   "pack": "casual-models",
+   "name": "Cat",
+   "description": "A sitting ginger tabby kitten with a cream belly and tiny pink nose.",
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://openvfx.ai/assets/files/casual-models/cat.glb",
+   "previewUrl": "https://openvfx.ai/assets/previews/casual-models/cat.webp",
+   "manifestBytes": 526604,
+   "manifestSha256": "d0a6b23adcc6e4de7c8d4e178b6d34cce6524a59c48f6a87a0a3720c9a7ee6a9",
+   "downloadHttp": "200",
+   "downloadedBytes": 526604,
+   "sha256Match": true,
+   "glb": {
+    "magic": "glTF",
+    "version": 2,
+    "bytes": 526604,
+    "triangles": 15000,
+    "meshes": 1,
+    "skins": 0,
+    "joints": 0,
+    "nodeNames": [
+     "animal_cat"
+    ],
+    "animations": [],
+    "materials": 1,
+    "textures": 2,
+    "images": 2,
+    "extensionsUsed": [
+     "EXT_texture_webp"
+    ],
+    "extensionsRequired": [
+     "EXT_texture_webp"
+    ]
+   },
+   "previewHttp": "200",
+   "previewFile": "hotel-architect-project/assets/openassets_char_candidates/03_3d-static_cat_preview.webp",
+   "previewBytes": 12792,
+   "previewSha256": "3e8bc917c98319a363e4df33b32c84cae89735d1d48c1ac0c2a15af6aad20872",
+   "previewSize": [
+    480,
+    360
+   ],
+   "page": "https://openvfx.ai/assets/casual-3d-models/#cat"
+  },
+  {
+   "key": "04",
+   "type": "3d",
+   "assetId": "casual-models/fox",
+   "pack": "casual-models",
+   "name": "Fox",
+   "description": "A red fox with pointed ears, cream paws and a white-tipped tail.",
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://openvfx.ai/assets/files/casual-models/fox.glb",
+   "previewUrl": "https://openvfx.ai/assets/previews/casual-models/fox.webp",
+   "manifestBytes": 526020,
+   "manifestSha256": "c0c9afcb8cd6cee89acfcd53562472cea5851ace69f0553542cc7962de43174b",
+   "downloadHttp": "200",
+   "downloadedBytes": 526020,
+   "sha256Match": true,
+   "glb": {
+    "magic": "glTF",
+    "version": 2,
+    "bytes": 526020,
+    "triangles": 15000,
+    "meshes": 1,
+    "skins": 0,
+    "joints": 0,
+    "nodeNames": [
+     "animal_fox"
+    ],
+    "animations": [],
+    "materials": 1,
+    "textures": 2,
+    "images": 2,
+    "extensionsUsed": [
+     "EXT_texture_webp"
+    ],
+    "extensionsRequired": [
+     "EXT_texture_webp"
+    ]
+   },
+   "previewHttp": "200",
+   "previewFile": "hotel-architect-project/assets/openassets_char_candidates/04_3d-static_fox_preview.webp",
+   "previewBytes": 13784,
+   "previewSha256": "22de4e80bf9d3d14fb604d9e68eb6687ff8eef8da6845b940803521350d0dc8d",
+   "previewSize": [
+    480,
+    360
+   ],
+   "page": "https://openvfx.ai/assets/casual-3d-models/#fox"
+  },
+  {
+   "key": "05",
+   "type": "3d",
+   "assetId": "casual-models/penguin",
+   "pack": "casual-models",
+   "name": "Penguin",
+   "description": "Emperor penguin toy figure.",
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://openvfx.ai/assets/files/casual-models/penguin.glb",
+   "previewUrl": "https://openvfx.ai/assets/previews/casual-models/penguin.webp",
+   "manifestBytes": 538436,
+   "manifestSha256": "16d8067a0c27fbf1d6eff51b5400e105ed7f8f7e46f49af4cd1e6161971c80dc",
+   "downloadHttp": "200",
+   "downloadedBytes": 538436,
+   "sha256Match": true,
+   "glb": {
+    "magic": "glTF",
+    "version": 2,
+    "bytes": 538436,
+    "triangles": 15000,
+    "meshes": 1,
+    "skins": 0,
+    "joints": 0,
+    "nodeNames": [
+     "animal_penguin"
+    ],
+    "animations": [],
+    "materials": 1,
+    "textures": 2,
+    "images": 2,
+    "extensionsUsed": [
+     "EXT_texture_webp"
+    ],
+    "extensionsRequired": [
+     "EXT_texture_webp"
+    ]
+   },
+   "previewHttp": "200",
+   "previewFile": "hotel-architect-project/assets/openassets_char_candidates/05_3d-static_penguin_preview.webp",
+   "previewBytes": 9906,
+   "previewSha256": "0dc92147a434ae2b97e2a85d80b62f74894c413bee76b9cd2da5837c53790069",
+   "previewSize": [
+    480,
+    360
+   ],
+   "page": "https://openvfx.ai/assets/casual-3d-models/#penguin"
+  },
+  {
+   "key": "06",
+   "type": "3d",
+   "assetId": "casual-models/polarbear",
+   "pack": "casual-models",
+   "name": "Polar bear",
+   "description": "Polar bear toy figure.",
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://openvfx.ai/assets/files/casual-models/polarbear.glb",
+   "previewUrl": "https://openvfx.ai/assets/previews/casual-models/polarbear.webp",
+   "manifestBytes": 669980,
+   "manifestSha256": "bd18d266cf4dc87a59ae907eeb3af876b575f29c5f2f59cdb54de17b4e1bc57b",
+   "downloadHttp": "200",
+   "downloadedBytes": 669980,
+   "sha256Match": true,
+   "glb": {
+    "magic": "glTF",
+    "version": 2,
+    "bytes": 669980,
+    "triangles": 15000,
+    "meshes": 1,
+    "skins": 0,
+    "joints": 0,
+    "nodeNames": [
+     "animal_polarbear"
+    ],
+    "animations": [],
+    "materials": 1,
+    "textures": 2,
+    "images": 2,
+    "extensionsUsed": [
+     "EXT_texture_webp"
+    ],
+    "extensionsRequired": [
+     "EXT_texture_webp"
+    ]
+   },
+   "previewHttp": "200",
+   "previewFile": "hotel-architect-project/assets/openassets_char_candidates/06_3d-static_polarbear_preview.webp",
+   "previewBytes": 11654,
+   "previewSha256": "2e2bda284f689377eb22890931b1c974350f7aeaa8c375f3305ed9411c5df4a2",
+   "previewSize": [
+    480,
+    360
+   ],
+   "page": "https://openvfx.ai/assets/casual-3d-models/#polarbear"
+  }
+ ],
+ "candidates2d": [
+  {
+   "key": "07",
+   "type": "2d",
+   "pack": {
+    "pack": "wave32-2d-chibi-cozy-farmer-cycles",
+    "packTitle": "16-frame chibi gardener, angler, chef, potter & beekeeper cycles",
+    "licenseIds": [
+     "cc0-1.0"
+    ],
+    "page": "https://openvfx.ai/assets/16-frame-chibi-gardener-angler-chef-potter/#w32-ccf-s03-chibi-bakery-chef-f01-idle-1"
+   },
+   "group": "chibi-bakery-chef",
+   "assetIds": [
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f01-idle-1",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f02-idle-2",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f03-idle-3",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f04-idle-4",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f05-walk-1",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f06-walk-2",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f07-walk-3",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f08-walk-4",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f09-act-prep",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f10-act-use-1",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f11-act-use-2",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f12-act-done",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f13-hop-up",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f14-hop-land",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f15-surprised",
+    "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f16-celebrate"
+   ],
+   "frames": [
+    {
+     "order": 1,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f01-idle-1",
+     "part": "frame 1",
+     "name": "Chibi bakery chef, frame 1",
+     "http": "200",
+     "bytes": 45403,
+     "manifestBytes": 45403,
+     "sha256": "e43d23c14e27ae978eda79c2b47f021ee9cf8eb9a58439fc977009c9ad5fc5a2",
+     "sha256Match": true,
+     "size": [
+      263,
+      263
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f01-idle-1.png",
+     "desc": "Chibi bakery chef, frame 1: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 1 adorable bouncy chibi idle pose standing cheerful facing 3/4 right."
+    },
+    {
+     "order": 2,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f02-idle-2",
+     "part": "frame 2",
+     "name": "Chibi bakery chef, frame 2",
+     "http": "200",
+     "bytes": 47211,
+     "manifestBytes": 47211,
+     "sha256": "2ffe2ef50c26aa9c444ab45f5ddf973c8a9e0b598f6521ab98c2729841dedf28",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f02-idle-2.png",
+     "desc": "Chibi bakery chef, frame 2: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 2 subtle happy bounce squash-and-stretch idle."
+    },
+    {
+     "order": 3,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f03-idle-3",
+     "part": "frame 3",
+     "name": "Chibi bakery chef, frame 3",
+     "http": "200",
+     "bytes": 45768,
+     "manifestBytes": 45768,
+     "sha256": "a2306233724a0e75b71b199cf78be4331993c4d456d160fa91e513fcb1073100",
+     "sha256Match": true,
+     "size": [
+      258,
+      258
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f03-idle-3.png",
+     "desc": "Chibi bakery chef, frame 3: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 3 cheerful head-tilt idle holding signature tool or prop."
+    },
+    {
+     "order": 4,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f04-idle-4",
+     "part": "frame 4",
+     "name": "Chibi bakery chef, frame 4",
+     "http": "200",
+     "bytes": 45832,
+     "manifestBytes": 45832,
+     "sha256": "ed84eaa297656ee24e7d6d8746bba19eab74ecc9fdc49bc9909c70557afbb47d",
+     "sha256Match": true,
+     "size": [
+      263,
+      263
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f04-idle-4.png",
+     "desc": "Chibi bakery chef, frame 4: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 4 cozy settle back to upright chibi idle."
+    },
+    {
+     "order": 5,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f05-walk-1",
+     "part": "frame 5",
+     "name": "Chibi bakery chef, frame 5",
+     "http": "200",
+     "bytes": 50738,
+     "manifestBytes": 50738,
+     "sha256": "7d2c369611f68e418df8b7f4489075c248bd931b1959bc6beb8e2c16054b7818",
+     "sha256Match": true,
+     "size": [
+      261,
+      261
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f05-walk-1.png",
+     "desc": "Chibi bakery chef, frame 5: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 5 lively chibi walk step left foot forward arms swinging."
+    },
+    {
+     "order": 6,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f06-walk-2",
+     "part": "frame 6",
+     "name": "Chibi bakery chef, frame 6",
+     "http": "200",
+     "bytes": 45684,
+     "manifestBytes": 45684,
+     "sha256": "b8165d9a2734663578858dbdb79d567a9b3dd9dfefb9f47bb06a1e5843525786",
+     "sha256Match": true,
+     "size": [
+      265,
+      265
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f06-walk-2.png",
+     "desc": "Chibi bakery chef, frame 6: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 6 cute mid-step passing bounce."
+    },
+    {
+     "order": 7,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f07-walk-3",
+     "part": "frame 7",
+     "name": "Chibi bakery chef, frame 7",
+     "http": "200",
+     "bytes": 50251,
+     "manifestBytes": 50251,
+     "sha256": "eabf7f6a38e6804463029dbd7ca095621a03dfc6b70065ed4a2290792730ec0b",
+     "sha256Match": true,
+     "size": [
+      263,
+      263
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f07-walk-3.png",
+     "desc": "Chibi bakery chef, frame 7: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 7 lively chibi walk step right foot forward arms swinging."
+    },
+    {
+     "order": 8,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f08-walk-4",
+     "part": "frame 8",
+     "name": "Chibi bakery chef, frame 8",
+     "http": "200",
+     "bytes": 47491,
+     "manifestBytes": 47491,
+     "sha256": "d014c3645941e5a5ab0b68ced29cb18ee2d380997705ffb770c59bff99b9ba22",
+     "sha256Match": true,
+     "size": [
+      261,
+      261
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f08-walk-4.png",
+     "desc": "Chibi bakery chef, frame 8: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 8 cheerful walk recovery stride."
+    },
+    {
+     "order": 9,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f09-act-prep",
+     "part": "frame 9",
+     "name": "Chibi bakery chef, frame 9",
+     "http": "200",
+     "bytes": 53540,
+     "manifestBytes": 53540,
+     "sha256": "5b9d4569ca7956f8f88eb4896f9032ae03290a8a530e3839327902ea29800384",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f09-act-prep.png",
+     "desc": "Chibi bakery chef, frame 9: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 9 enthusiastic action wind-up lifting signature tool or gear."
+    },
+    {
+     "order": 10,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f10-act-use-1",
+     "part": "frame 10",
+     "name": "Chibi bakery chef, frame 10",
+     "http": "200",
+     "bytes": 49481,
+     "manifestBytes": 49481,
+     "sha256": "f611bc74acc09011bccb6c22681af738ac74d866bfe5003e419a4a4f069ffbb6",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f10-act-use-1.png",
+     "desc": "Chibi bakery chef, frame 10: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 10 energetic forward action motion using tool or skill."
+    },
+    {
+     "order": 11,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f11-act-use-2",
+     "part": "frame 11",
+     "name": "Chibi bakery chef, frame 11",
+     "http": "200",
+     "bytes": 49889,
+     "manifestBytes": 49889,
+     "sha256": "df2c1f99a167ca5e30e629a0a44754c469d846aa95991165624137c26be37d0b",
+     "sha256Match": true,
+     "size": [
+      257,
+      257
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f11-act-use-2.png",
+     "desc": "Chibi bakery chef, frame 11: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 11 joyful peak action follow-through with tiny sparkle."
+    },
+    {
+     "order": 12,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f12-act-done",
+     "part": "frame 12",
+     "name": "Chibi bakery chef, frame 12",
+     "http": "200",
+     "bytes": 46691,
+     "manifestBytes": 46691,
+     "sha256": "81468bf59e1ee235d2298d1b0878cce83f0445db81401fc6acd6932eab1c814f",
+     "sha256Match": true,
+     "size": [
+      260,
+      260
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f12-act-done.png",
+     "desc": "Chibi bakery chef, frame 12: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 12 satisfied completion flourish smiling brightly."
+    },
+    {
+     "order": 13,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f13-hop-up",
+     "part": "frame 13",
+     "name": "Chibi bakery chef, frame 13",
+     "http": "200",
+     "bytes": 51937,
+     "manifestBytes": 51937,
+     "sha256": "6ebddcbdc7d1cae9489dac02f2a67f901d470b61fe29f34bc58ea1851a80315d",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f13-hop-up.png",
+     "desc": "Chibi bakery chef, frame 13: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 13 joyful tiny upward hop arms raised happily."
+    },
+    {
+     "order": 14,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f14-hop-land",
+     "part": "frame 14",
+     "name": "Chibi bakery chef, frame 14",
+     "http": "200",
+     "bytes": 49548,
+     "manifestBytes": 49548,
+     "sha256": "3eaee3168d928a6f157d8e019bd69e90cdb92da7027598a0048d08bc58ba4081",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f14-hop-land.png",
+     "desc": "Chibi bakery chef, frame 14: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 14 soft cushioned chibi landing knees bent."
+    },
+    {
+     "order": 15,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f15-surprised",
+     "part": "frame 15",
+     "name": "Chibi bakery chef, frame 15",
+     "http": "200",
+     "bytes": 47447,
+     "manifestBytes": 47447,
+     "sha256": "b76a090ff8c9af7711abeb281380a18a24fc8d67ce9daeafda147f0af518abf9",
+     "sha256Match": true,
+     "size": [
+      257,
+      257
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f15-surprised.png",
+     "desc": "Chibi bakery chef, frame 15: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 15 cute startled reaction pose leaning slightly back."
+    },
+    {
+     "order": 16,
+     "id": "wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f16-celebrate",
+     "part": "frame 16",
+     "name": "Chibi bakery chef, frame 16",
+     "http": "200",
+     "bytes": 52365,
+     "manifestBytes": 52365,
+     "sha256": "3ca4b19ff618f080b52aa4a382c464e9c12179e1d1ae63932b5cd4ce1f2b03f5",
+     "sha256Match": true,
+     "size": [
+      260,
+      260
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave32-2d-chibi-cozy-farmer-cycles/w32-ccf-s03-chibi-bakery-chef-f16-celebrate.png",
+     "desc": "Chibi bakery chef, frame 16: plump smiling chibi patisserie baker in puffy toque and gingham apron holding wooden rolling pin, frame 16 triumphant cheerful victory pose with sparkling stars."
+    }
+   ],
+   "saved": [
+    "07_2d-animated_chibi-bakery-chef_f01-idle.png",
+    "07_2d-animated_chibi-bakery-chef_16frame-strip.png"
+   ]
+  },
+  {
+   "key": "08",
+   "type": "2d",
+   "pack": {
+    "pack": "wave20-2d-8dir-villager-guard-cycles",
+    "packTitle": "8-directional town guard, merchant, smith & bard 4×4 sheets",
+    "licenseIds": [
+     "cc0-1.0"
+    ],
+    "page": "https://openvfx.ai/assets/8-directional-town-guard-merchant-smith-and-bard/#w20-8vg-tavern-keeper-walk-e-step-a"
+   },
+   "group": "tavern-keeper",
+   "assetIds": [
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-e-step-a",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-e-step-b",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-n-step-a",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-n-step-b",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-ne-step-a",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-ne-step-b",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-nw-step-a",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-nw-step-b",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-s-step-a",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-s-step-b",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-se-step-a",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-se-step-b",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-sw-step-a",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-sw-step-b",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-w-step-a",
+    "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-w-step-b"
+   ],
+   "frames": [
+    {
+     "order": 1,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-e-step-a",
+     "part": "walk facing east step A",
+     "name": "Tavern keeper, walk facing east step A",
+     "http": "200",
+     "bytes": 37793,
+     "manifestBytes": 37793,
+     "sha256": "5ec8fdf91582709afebf65842e6b5f840feed6a1f19e50c2855545924c5156d0",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-e-step-a.png",
+     "desc": "Tavern keeper, walk facing east step A: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing East (right profile), left-foot forward walk stride."
+    },
+    {
+     "order": 2,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-e-step-b",
+     "part": "walk facing east step B",
+     "name": "Tavern keeper, walk facing east step B",
+     "http": "200",
+     "bytes": 37846,
+     "manifestBytes": 37846,
+     "sha256": "60bfcef743de6293940815c0b8c252d8094b9bd3f28b52b02581ffffa8f53436",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-e-step-b.png",
+     "desc": "Tavern keeper, walk facing east step B: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing East (right profile), right-foot forward walk stride."
+    },
+    {
+     "order": 3,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-n-step-a",
+     "part": "walk facing north step A",
+     "name": "Tavern keeper, walk facing north step A",
+     "http": "200",
+     "bytes": 31861,
+     "manifestBytes": 31861,
+     "sha256": "dde70383639e28f571fd2e2bce85cff9116d96d967064259e01abdd8964f32cb",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-n-step-a.png",
+     "desc": "Tavern keeper, walk facing north step A: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing North (back view), left-foot forward walk stride."
+    },
+    {
+     "order": 4,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-n-step-b",
+     "part": "walk facing north step B",
+     "name": "Tavern keeper, walk facing north step B",
+     "http": "200",
+     "bytes": 32193,
+     "manifestBytes": 32193,
+     "sha256": "21f5f65848329d048235bc90763dd91666d8c21961f76f22f8a69e199c6c2250",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-n-step-b.png",
+     "desc": "Tavern keeper, walk facing north step B: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing North (back view), right-foot forward walk stride."
+    },
+    {
+     "order": 5,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-ne-step-a",
+     "part": "walk facing north-east step A",
+     "name": "Tavern keeper, walk facing north-east step A",
+     "http": "200",
+     "bytes": 36698,
+     "manifestBytes": 36698,
+     "sha256": "e6a953795ded9e3b9891c1fa2964c36a7e3743997cbf2a65612c30d4e73cd22c",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-ne-step-a.png",
+     "desc": "Tavern keeper, walk facing north-east step A: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing North-East (back-right 3/4 view), left-foot walk stride."
+    },
+    {
+     "order": 6,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-ne-step-b",
+     "part": "walk facing north-east step B",
+     "name": "Tavern keeper, walk facing north-east step B",
+     "http": "200",
+     "bytes": 36777,
+     "manifestBytes": 36777,
+     "sha256": "99e925c3121602fb37a75af8330d6b250e5ebc9f01365877c10f37f7721ce367",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-ne-step-b.png",
+     "desc": "Tavern keeper, walk facing north-east step B: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing North-East (back-right 3/4 view), right-foot walk stride."
+    },
+    {
+     "order": 7,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-nw-step-a",
+     "part": "walk facing north-west step A",
+     "name": "Tavern keeper, walk facing north-west step A",
+     "http": "200",
+     "bytes": 36549,
+     "manifestBytes": 36549,
+     "sha256": "1f8a19195e690a6d5af69228027eed209ffaaca72c3af581e56645ef09ad6fda",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-nw-step-a.png",
+     "desc": "Tavern keeper, walk facing north-west step A: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing North-West (back-left 3/4 view), left-foot walk stride."
+    },
+    {
+     "order": 8,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-nw-step-b",
+     "part": "walk facing north-west step B",
+     "name": "Tavern keeper, walk facing north-west step B",
+     "http": "200",
+     "bytes": 36234,
+     "manifestBytes": 36234,
+     "sha256": "4407103b9f56672a608b653d615e5244b64ba330d0633213bec1558ca5e3135b",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-nw-step-b.png",
+     "desc": "Tavern keeper, walk facing north-west step B: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing North-West (back-left 3/4 view), right-foot walk stride."
+    },
+    {
+     "order": 9,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-s-step-a",
+     "part": "walk facing south step A",
+     "name": "Tavern keeper, walk facing south step A",
+     "http": "200",
+     "bytes": 36810,
+     "manifestBytes": 36810,
+     "sha256": "476fb868da99739db547149be21a2b725eedbe16f1fa0f35a60ac2530cb1126c",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-s-step-a.png",
+     "desc": "Tavern keeper, walk facing south step A: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing South (front view), left-foot forward walk stride."
+    },
+    {
+     "order": 10,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-s-step-b",
+     "part": "walk facing south step B",
+     "name": "Tavern keeper, walk facing south step B",
+     "http": "200",
+     "bytes": 36758,
+     "manifestBytes": 36758,
+     "sha256": "bc2d589a4ee2f72dcc41f30f15ed507b6ef762388973207b417a01ae85be5949",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-s-step-b.png",
+     "desc": "Tavern keeper, walk facing south step B: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing South (front view), right-foot forward walk stride."
+    },
+    {
+     "order": 11,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-se-step-a",
+     "part": "walk facing south-east step A",
+     "name": "Tavern keeper, walk facing south-east step A",
+     "http": "200",
+     "bytes": 40240,
+     "manifestBytes": 40240,
+     "sha256": "31b673a2c4c134fa01659ee11cf6e6cfc7588510fb340db48e1355f8ab70d648",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-se-step-a.png",
+     "desc": "Tavern keeper, walk facing south-east step A: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing South-East (front-right 3/4 view), left-foot walk stride."
+    },
+    {
+     "order": 12,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-se-step-b",
+     "part": "walk facing south-east step B",
+     "name": "Tavern keeper, walk facing south-east step B",
+     "http": "200",
+     "bytes": 40249,
+     "manifestBytes": 40249,
+     "sha256": "e021c72268d249acb8ced49a78f9556ffd3710818488929e12c1e630bc53c9ae",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-se-step-b.png",
+     "desc": "Tavern keeper, walk facing south-east step B: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing South-East (front-right 3/4 view), right-foot walk stride."
+    },
+    {
+     "order": 13,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-sw-step-a",
+     "part": "walk facing south-west step A",
+     "name": "Tavern keeper, walk facing south-west step A",
+     "http": "200",
+     "bytes": 40161,
+     "manifestBytes": 40161,
+     "sha256": "5fe79eba099bfb85f2b4bc5743042669eb8e1acd5bcb8d5da081dc4475685415",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-sw-step-a.png",
+     "desc": "Tavern keeper, walk facing south-west step A: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing South-West (front-left 3/4 view), left-foot walk stride."
+    },
+    {
+     "order": 14,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-sw-step-b",
+     "part": "walk facing south-west step B",
+     "name": "Tavern keeper, walk facing south-west step B",
+     "http": "200",
+     "bytes": 39870,
+     "manifestBytes": 39870,
+     "sha256": "08b1d16e38880202043ad3ca57a20f851400463d439e8ed16726107b1fb8663e",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-sw-step-b.png",
+     "desc": "Tavern keeper, walk facing south-west step B: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing South-West (front-left 3/4 view), right-foot walk stride."
+    },
+    {
+     "order": 15,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-w-step-a",
+     "part": "walk facing west step A",
+     "name": "Tavern keeper, walk facing west step A",
+     "http": "200",
+     "bytes": 37933,
+     "manifestBytes": 37933,
+     "sha256": "6138ff7bb98475a955bc2d6c62cd35d87fe98dc3691d6884874cb0aa0da9fbb0",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-w-step-a.png",
+     "desc": "Tavern keeper, walk facing west step A: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing West (left profile), left-foot forward walk stride."
+    },
+    {
+     "order": 16,
+     "id": "wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-w-step-b",
+     "part": "walk facing west step B",
+     "name": "Tavern keeper, walk facing west step B",
+     "http": "200",
+     "bytes": 37776,
+     "manifestBytes": 37776,
+     "sha256": "94a0d1f2f82eca745c19239fa6dfea2368ef2951601a9e4e0a2f5f64ea371863",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave20-2d-8dir-villager-guard-cycles/w20-8vg-tavern-keeper-walk-w-step-b.png",
+     "desc": "Tavern keeper, walk facing west step B: cheerful aproned medieval innkeeper carrying a wooden tray of foaming pewter mugs, facing West (left profile), right-foot forward walk stride."
+    }
+   ],
+   "saved": [
+    "08_2d-8dir-walk_tavern-keeper_east-step-a.png",
+    "08_2d-8dir-walk_tavern-keeper_8dir-x2step-grid.png"
+   ]
+  },
+  {
+   "key": "09",
+   "type": "2d",
+   "pack": {
+    "pack": "h5-2d-cozy-critters-16frame-cycles",
+    "packTitle": "Cozy Companion Pets & Woodland Critter Cycles",
+    "licenseIds": [
+     "cc0-1.0"
+    ],
+    "page": "https://openvfx.ai/assets/cozy-companion-pets-and-woodland-critter/#h5-ccy-s04-lop-eared-bunny-16frame-anim-c01"
+   },
+   "group": "lop-eared-bunny-hop-nibble-and-ear-twitch",
+   "assetIds": [
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c01",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c02",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c03",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c04",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c05",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c06",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c07",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c08",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c09",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c10",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c11",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c12",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c13",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c14",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c15",
+    "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c16"
+   ],
+   "frames": [
+    {
+     "order": 1,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c01",
+     "part": "frame 1",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 1",
+     "http": "200",
+     "bytes": 61388,
+     "manifestBytes": 61388,
+     "sha256": "314b5f7f0b7cddcb862658e49b08b4a108db9b35f2ddca692ea26d2d6ed65764",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c01.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 1: sitting roundly as cute puffball with velvety lop ears resting gently."
+    },
+    {
+     "order": 2,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c02",
+     "part": "frame 2",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 2",
+     "http": "200",
+     "bytes": 61738,
+     "manifestBytes": 61738,
+     "sha256": "756e7871f37e27e4604cce97d27188c1aec7f6509f74a899a0d2a4d7b5fdb3fb",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c02.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 2: twitching pink nose rapidly while raising one front paw slightly."
+    },
+    {
+     "order": 3,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c03",
+     "part": "frame 3",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 3",
+     "http": "200",
+     "bytes": 59082,
+     "manifestBytes": 59082,
+     "sha256": "ca62a9800957e50b69a747815521b5f1069b6207a2a0fe5c707bcfc6c6197c7c",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c03.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 3: squishing down low on hind feet ready to spring."
+    },
+    {
+     "order": 4,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c04",
+     "part": "frame 4",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 4",
+     "http": "200",
+     "bytes": 61225,
+     "manifestBytes": 61225,
+     "sha256": "92772d1a54dc5ded63d4643c8f4fd84ed0c1c6a1372f31c11a54028f6c69d393",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c04.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 4: launching joyfully upward in bouncy bunny hop, ears flapping up."
+    },
+    {
+     "order": 5,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c05",
+     "part": "frame 5",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 5",
+     "http": "200",
+     "bytes": 61698,
+     "manifestBytes": 61698,
+     "sha256": "6965969059e9377fe7f7010f5b1d8e437613d167ccd3c1720e9f47442e990e24",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c05.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 5: mid-air joyous stretch with cotton tail bobbing behind."
+    },
+    {
+     "order": 6,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c06",
+     "part": "frame 6",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 6",
+     "http": "200",
+     "bytes": 62956,
+     "manifestBytes": 62956,
+     "sha256": "882b0f668c9c47c84f704fab36016590543a796327cf60681a4d1f2ead2569d7",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c06.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 6: landing softly front-paws-first, ears flopping forward."
+    },
+    {
+     "order": 7,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c07",
+     "part": "frame 7",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 7",
+     "http": "200",
+     "bytes": 59510,
+     "manifestBytes": 59510,
+     "sha256": "078cd6bf221e01e76b66c962b3fbaebfd1b13f7200e1d0988e5db09c54470863",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c07.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 7: tucking hind paws smoothly underneath round belly."
+    },
+    {
+     "order": 8,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c08",
+     "part": "frame 8",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 8",
+     "http": "200",
+     "bytes": 62270,
+     "manifestBytes": 62270,
+     "sha256": "d3736dc2b4bd307b44eff2924c1ae6ce93cc9dbfa473113b0e88a851fdf7e5d5",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c08.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 8: standing upright tall on hind legs in curious meerkat-bunny pose."
+    },
+    {
+     "order": 9,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c09",
+     "part": "frame 9",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 9",
+     "http": "200",
+     "bytes": 63502,
+     "manifestBytes": 63502,
+     "sha256": "356ecfae450673783ef10dff9d52f5852b2b713434f4d46863ff6e952d0b1a97",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c09.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 9: wiggling front paws playfully while balancing on hind feet."
+    },
+    {
+     "order": 10,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c10",
+     "part": "frame 10",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 10",
+     "http": "200",
+     "bytes": 59768,
+     "manifestBytes": 59768,
+     "sha256": "4bd10ea8c3c6d4474bc29bebea1a57671fdb448ffd362c36ad742151fb4b7e51",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c10.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 10: dropping gently back down onto all four paws."
+    },
+    {
+     "order": 11,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c11",
+     "part": "frame 11",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 11",
+     "http": "200",
+     "bytes": 52106,
+     "manifestBytes": 52106,
+     "sha256": "179c47adce732f578ceec1e0e3c72269395e24e8ec9a800e6e54230a0ca6a7c9",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c11.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 11: bending head down to nibble an imaginary clover treat."
+    },
+    {
+     "order": 12,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c12",
+     "part": "frame 12",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 12",
+     "http": "200",
+     "bytes": 61282,
+     "manifestBytes": 61282,
+     "sha256": "e7406cc48cb7eea923e4124ac8307e1bebf22f8fa343c0961ed8665d7013f305",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c12.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 12: chewing happily with puffed rosy cheeks and twitching whiskers."
+    },
+    {
+     "order": 13,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c13",
+     "part": "frame 13",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 13",
+     "http": "200",
+     "bytes": 60069,
+     "manifestBytes": 60069,
+     "sha256": "fde6ff9b399796f895127df5f5c104a7409b5da23ae199d61558395104d585aa",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c13.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 13: lifting front paws to groom velvety cinnamon lop ear."
+    },
+    {
+     "order": 14,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c14",
+     "part": "frame 14",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 14",
+     "http": "200",
+     "bytes": 58155,
+     "manifestBytes": 58155,
+     "sha256": "d2b883c57d92e528de76386851a5020091f799ce95960baf08b8801ce291d083",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c14.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 14: sinking into cozy round bunny-loaf flop on belly."
+    },
+    {
+     "order": 15,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c15",
+     "part": "frame 15",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 15",
+     "http": "200",
+     "bytes": 61697,
+     "manifestBytes": 61697,
+     "sha256": "f9addb1b1fbc81730f0b45a2644a8242c5d5074aaa698633068b5daf5f5fb30e",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c15.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 15: perking ears slightly and lifting round head."
+    },
+    {
+     "order": 16,
+     "id": "h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c16",
+     "part": "frame 16",
+     "name": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 16",
+     "http": "200",
+     "bytes": 61277,
+     "manifestBytes": 61277,
+     "sha256": "d42d7a09ab100377c798de59b0aef2cad0abf6d8f20f3f34ceb0ec4ffe3f3f4f",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/h5-2d-cozy-critters-16frame-cycles/h5-ccy-s04-lop-eared-bunny-16frame-anim-c16.png",
+     "desc": "Lop-Eared Bunny Hop, Nibble & Ear-Twitch, frame 16: returning smoothly to starting sitting puffball pose."
+    }
+   ],
+   "saved": [
+    "09_2d-animated_lop-eared-bunny_f01.png",
+    "09_2d-animated_lop-eared-bunny_16frame-strip.png"
+   ]
+  },
+  {
+   "key": "10",
+   "type": "2d",
+   "pack": {
+    "pack": "wave28-2d-cute-spirit-familiars",
+    "packTitle": "16-frame cute hovering familiar & pet cycles",
+    "licenseIds": [
+     "cc0-1.0"
+    ],
+    "page": "https://openvfx.ai/assets/16-frame-cute-hovering-familiar-and-pet-cycles/#w28-csf-cloud-lamb-f01-float-1"
+   },
+   "group": "cloud-lamb",
+   "assetIds": [
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f01-float-1",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f02-float-2",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f03-flap-1",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f04-flap-2",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f05-spin-1",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f06-spin-2",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f07-nuzzle",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f08-alert",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f09-charge",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f10-zap",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f11-buff",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f12-fetch",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f13-celebrate",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f14-sleep-1",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f15-startle",
+    "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f16-wink"
+   ],
+   "frames": [
+    {
+     "order": 1,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f01-float-1",
+     "part": "frame 1 float 1",
+     "name": "Cloud lamb, frame 1 float 1",
+     "http": "200",
+     "bytes": 42319,
+     "manifestBytes": 42319,
+     "sha256": "1bb6e0e4c2b32f392461fbe73ec6e28e043e8681e713931f01fbc5605c3f8bdd",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f01-float-1.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 1 cute buoyant idle hover high gentle bob, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 2,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f02-float-2",
+     "part": "frame 2 float 2",
+     "name": "Cloud lamb, frame 2 float 2",
+     "http": "200",
+     "bytes": 38418,
+     "manifestBytes": 38418,
+     "sha256": "4942ee91b8c9f5004295f0ec02801a7d580a5f71fa32ec1914b889720c39728e",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f02-float-2.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 2 cute buoyant idle hover low tail or wings tucked, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 3,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f03-flap-1",
+     "part": "frame 3 flap 1",
+     "name": "Cloud lamb, frame 3 flap 1",
+     "http": "200",
+     "bytes": 44165,
+     "manifestBytes": 44165,
+     "sha256": "91620244442c37a7406020e4a7077e3385d570961b7f948198f7e4cf2596298c",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f03-flap-1.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 3 eager wing-flap or bounce upward cheerful gaze, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 4,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f04-flap-2",
+     "part": "frame 4 flap 2",
+     "name": "Cloud lamb, frame 4 flap 2",
+     "http": "200",
+     "bytes": 41317,
+     "manifestBytes": 41317,
+     "sha256": "1faf7a7edc00b1e7e0f020600c31433021d3a578c6b21001c31d39963e0e85a5",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f04-flap-2.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 4 swift forward dart following hero smoothly, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 5,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f05-spin-1",
+     "part": "frame 5 spin 1",
+     "name": "Cloud lamb, frame 5 spin 1",
+     "http": "200",
+     "bytes": 44953,
+     "manifestBytes": 44953,
+     "sha256": "fb28c6e23ca6c63799eabf602ba756399bdef519d875cc71b354821ae98b099b",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f05-spin-1.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 5 playful midair twirl half-turn sparkle, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 6,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f06-spin-2",
+     "part": "frame 6 spin 2",
+     "name": "Cloud lamb, frame 6 spin 2",
+     "http": "200",
+     "bytes": 45007,
+     "manifestBytes": 45007,
+     "sha256": "0e6b7f26b28bdb86de45cdeae5cfc7e46a40038d26bfbc79cfa647f70cae200e",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f06-spin-2.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 6 playful twirl completion happy perked ears, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 7,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f07-nuzzle",
+     "part": "frame 7 nuzzle",
+     "name": "Cloud lamb, frame 7 nuzzle",
+     "http": "200",
+     "bytes": 43444,
+     "manifestBytes": 43444,
+     "sha256": "b6e9134ece535d638d792ba65447b75292608bfce30c254a2a565a757d6c8942",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f07-nuzzle.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 7 affectionate head-tilt cozy companion pose, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 8,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f08-alert",
+     "part": "frame 8 alert",
+     "name": "Cloud lamb, frame 8 alert",
+     "http": "200",
+     "bytes": 44029,
+     "manifestBytes": 44029,
+     "sha256": "b6d0488344631cd9788f5cb3089e4e9b64c82f387286703c32d485e60e5faf8b",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f08-alert.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 8 startled perk-up spotting treasure or foe, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 9,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f09-charge",
+     "part": "frame 9 charge",
+     "name": "Cloud lamb, frame 9 charge",
+     "http": "200",
+     "bytes": 55030,
+     "manifestBytes": 55030,
+     "sha256": "8f23309a0e17aa02c76b7cb036cbee39a12b880d77008a47ebd816d57d8c5fa8",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f09-charge.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 9 puffed-up tiny battle-skill windup glow, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 10,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f10-zap",
+     "part": "frame 10 zap",
+     "name": "Cloud lamb, frame 10 zap",
+     "http": "200",
+     "bytes": 43619,
+     "manifestBytes": 43619,
+     "sha256": "c7747a425fa4351c036432bbce6dcd54cc01b2634cde9a10fe8fa8bdb4fa7bc1",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f10-zap.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 10 spirited mini-spell or assist bolt launch, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 11,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f11-buff",
+     "part": "frame 11 buff",
+     "name": "Cloud lamb, frame 11 buff",
+     "http": "200",
+     "bytes": 59344,
+     "manifestBytes": 59344,
+     "sha256": "9f547355418717fcdc70229a301ff58d87b04d4623796c831dddfad45dfd8fbb",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f11-buff.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 11 supportive glowing chime aura blessing pose, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 12,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f12-fetch",
+     "part": "frame 12 fetch",
+     "name": "Cloud lamb, frame 12 fetch",
+     "http": "200",
+     "bytes": 40774,
+     "manifestBytes": 40774,
+     "sha256": "0e76ff2f8f9ad33b782a24d42723af504276e588e68c2f08bad3f08b50a840f1",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f12-fetch.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 12 swooping forward gather-item dive pose, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 13,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f13-celebrate",
+     "part": "frame 13 celebrate",
+     "name": "Cloud lamb, frame 13 celebrate",
+     "http": "200",
+     "bytes": 43346,
+     "manifestBytes": 43346,
+     "sha256": "2aca088aa605b96e00f25fa7c5b91bba8d209a166966e48f826d00a781dbbbba",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f13-celebrate.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 13 joyful celebratory flip paws or wings raised, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 14,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f14-sleep-1",
+     "part": "frame 14 sleep 1",
+     "name": "Cloud lamb, frame 14 sleep 1",
+     "http": "200",
+     "bytes": 36242,
+     "manifestBytes": 36242,
+     "sha256": "4bc07c69ba7b3e00bbd4a01e3f47059e29cd4072fb54b873008c8576f20a6846",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f14-sleep-1.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 14 curled-up cozy nap resting posture, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 15,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f15-startle",
+     "part": "frame 15 startle",
+     "name": "Cloud lamb, frame 15 startle",
+     "http": "200",
+     "bytes": 40600,
+     "manifestBytes": 40600,
+     "sha256": "98e98132a07ab3013a561fd8faacf28bcd4530a5ec46efa30cb6e66cc756ccfd",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f15-startle.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 15 tiny comedic startled hop backward, exact same proportions, design and palette across all 16 frames."
+    },
+    {
+     "order": 16,
+     "id": "wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f16-wink",
+     "part": "frame 16 wink",
+     "name": "Cloud lamb, frame 16 wink",
+     "http": "200",
+     "bytes": 43847,
+     "manifestBytes": 43847,
+     "sha256": "43ccf832593eabe2076f669e4b0582a934abf6b7bdef986e163f5fe269220074",
+     "sha256Match": true,
+     "size": [
+      256,
+      256
+     ],
+     "mode": "RGBA",
+     "licenseId": "cc0-1.0",
+     "licenseName": "CC0 1.0 Universal",
+     "url": "https://openvfx.ai/assets/files/wave28-2d-cute-spirit-familiars/w28-csf-cloud-lamb-f16-wink.png",
+     "desc": "Consistent cute hovering 2D RPG familiar sprite of fluffy haloed floating tiny sky-cloud lamb, frame 16 charming resting wink mascot silhouette, exact same proportions, design and palette across all 16 frames. Clean isolated composition, crisp silhouette edges, zero artifacts."
+    }
+   ],
+   "saved": [
+    "10_2d-animated_cloud-lamb_f01-float1.png",
+    "10_2d-animated_cloud-lamb_16frame-strip.png"
+   ]
+  }
+ ],
+ "savedFiles": [
+  {
+   "file": "01_3d-rigged-animated_red-panda-explorer_preview.webp",
+   "bytes": 18486,
+   "sha256": "cd97b0b1fe5d227debd2b4083d4f42e6710a22af4532746dec1315001ecf552c"
+  },
+  {
+   "file": "02_3d-static_cartoon-brown-rabbit_preview.webp",
+   "bytes": 14262,
+   "sha256": "b1758166db8c508396d8e1b16e642622bf65ecb64e3573ae7d2175872c1ce30c"
+  },
+  {
+   "file": "03_3d-static_cat_preview.webp",
+   "bytes": 12792,
+   "sha256": "3e8bc917c98319a363e4df33b32c84cae89735d1d48c1ac0c2a15af6aad20872"
+  },
+  {
+   "file": "04_3d-static_fox_preview.webp",
+   "bytes": 13784,
+   "sha256": "22de4e80bf9d3d14fb604d9e68eb6687ff8eef8da6845b940803521350d0dc8d"
+  },
+  {
+   "file": "05_3d-static_penguin_preview.webp",
+   "bytes": 9906,
+   "sha256": "0dc92147a434ae2b97e2a85d80b62f74894c413bee76b9cd2da5837c53790069"
+  },
+  {
+   "file": "06_3d-static_polarbear_preview.webp",
+   "bytes": 11654,
+   "sha256": "2e2bda284f689377eb22890931b1c974350f7aeaa8c375f3305ed9411c5df4a2"
+  },
+  {
+   "file": "07_2d-animated_chibi-bakery-chef_16frame-strip.png",
+   "bytes": 345812,
+   "sha256": "00fd2a7dfd6a8d54e349d713c753a3872e841f0eb3ee96295149e5da41990b5f"
+  },
+  {
+   "file": "07_2d-animated_chibi-bakery-chef_f01-idle.png",
+   "bytes": 45403,
+   "sha256": "e43d23c14e27ae978eda79c2b47f021ee9cf8eb9a58439fc977009c9ad5fc5a2"
+  },
+  {
+   "file": "08_2d-8dir-walk_tavern-keeper_8dir-x2step-grid.png",
+   "bytes": 285089,
+   "sha256": "0b3c3a4c25689aa19e8f5213ac47dca2a3023d9fc56d8d7ebf9db0c59527bc80"
+  },
+  {
+   "file": "08_2d-8dir-walk_tavern-keeper_east-step-a.png",
+   "bytes": 37793,
+   "sha256": "5ec8fdf91582709afebf65842e6b5f840feed6a1f19e50c2855545924c5156d0"
+  },
+  {
+   "file": "09_2d-animated_lop-eared-bunny_16frame-strip.png",
+   "bytes": 330755,
+   "sha256": "826ed67da4728899d5edf25523ad0d8b6332e1efcd1603b7d5a3faf649d342f7"
+  },
+  {
+   "file": "09_2d-animated_lop-eared-bunny_f01.png",
+   "bytes": 61388,
+   "sha256": "314b5f7f0b7cddcb862658e49b08b4a108db9b35f2ddca692ea26d2d6ed65764"
+  },
+  {
+   "file": "10_2d-animated_cloud-lamb_16frame-strip.png",
+   "bytes": 305737,
+   "sha256": "fb1925e4df15f66434b799be242623335b12f2424c6e0c4803c84a8fa04e5664"
+  },
+  {
+   "file": "10_2d-animated_cloud-lamb_f01-float1.png",
+   "bytes": 42319,
+   "sha256": "1bb6e0e4c2b32f392461fbe73ec6e28e043e8681e713931f01fbc5605c3f8bdd"
+  }
+ ]
+}

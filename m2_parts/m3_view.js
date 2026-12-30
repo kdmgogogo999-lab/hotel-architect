@@ -510,6 +510,8 @@
       const tc = tileCache;
       const sc = cam.ppu / S;
       const ring = 5;
+      /* M6.6.1 — 5F 스카이 모드: 구름 바다·노을/별밤 배경 + 잔디·나무·울타리 제거 + 스카이라운지 통유리/난간 */
+      const _sky = !!(typeof window !== 'undefined' && window.__HA_M661__ && typeof window.__HA_M661__.skyOn === 'function' && window.__HA_M661__.skyOn());
       // visible world bounds from screen corners
       const c0 = unproject(0, 0), c1 = unproject(W, 0), c2 = unproject(0, H), c3 = unproject(W, H);
       const minX = Math.floor(Math.min(c0.x, c1.x, c2.x, c3.x)) - 1, maxX = Math.ceil(Math.max(c0.x, c1.x, c2.x, c3.x)) + 1;
@@ -517,20 +519,26 @@
       const gx0 = Math.max(-ring, minX), gx1 = Math.min(cols + ring, maxX);
       const gz0 = Math.max(-ring, minZ), gz1 = Math.min(rows + ring, maxZ);
 
-      // outer meadow backdrop (M5.9 — 계절별 하늘·잔디 배경색)
-      const _m59bd = (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.backdrop) ? window.__HA_M59_DRAW__.backdrop() : null;
-      const fillDark = ctx.createLinearGradient(0, 0, 0, H);
-      fillDark.addColorStop(0, _m59bd ? _m59bd[0] : '#b9dcae'); fillDark.addColorStop(1, _m59bd ? _m59bd[1] : '#a9d29f');
-      ctx.fillStyle = fillDark; ctx.fillRect(0, 0, W, H);
+      // outer meadow backdrop (M5.9 — 계절별 하늘·잔디 배경색 / M6.6.1 — 5F 스카이 배경)
+      let _skyDrawn = false;
+      if (_sky) { try { _skyDrawn = !!(window.__HA_M661__.skyBackdrop && window.__HA_M661__.skyBackdrop({ ctx: ctx, project: project, W: W, H: H, t: t, cam: cam, cols: cols, rows: rows })); } catch (eSkyB) {} }
+      if (!_skyDrawn) {
+        const _m59bd = (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.backdrop) ? window.__HA_M59_DRAW__.backdrop() : null;
+        const fillDark = ctx.createLinearGradient(0, 0, 0, H);
+        fillDark.addColorStop(0, _m59bd ? _m59bd[0] : '#b9dcae'); fillDark.addColorStop(1, _m59bd ? _m59bd[1] : '#a9d29f');
+        ctx.fillStyle = fillDark; ctx.fillRect(0, 0, W, H);
+      }
 
       // floors: ring grass first, then lot tiles
-      for (let gy = gz0; gy <= gz1; gy++) {
-        for (let gx = gx0; gx <= gx1; gx++) {
-          if (gx >= 0 && gy >= 0 && gx < cols && gy < rows) continue;
-          const p = project(gx + 0.5, 0, gy + 0.5);
-          if (p.x < -90 || p.x > W + 90 || p.y < -70 || p.y > H + 70) continue;
-          const r = Math.floor(m3Hash2(gx, gy, 7) * 4);
-          blitKey('fl:grass:' + r, p.x, p.y, sc);
+      if (!_sky) {
+        for (let gy = gz0; gy <= gz1; gy++) {
+          for (let gx = gx0; gx <= gx1; gx++) {
+            if (gx >= 0 && gy >= 0 && gx < cols && gy < rows) continue;
+            const p = project(gx + 0.5, 0, gy + 0.5);
+            if (p.x < -90 || p.x > W + 90 || p.y < -70 || p.y > H + 70) continue;
+            const r = Math.floor(m3Hash2(gx, gy, 7) * 4);
+            blitKey('fl:grass:' + r, p.x, p.y, sc);
+          }
         }
       }
       for (let gy = Math.max(0, gz0); gy <= Math.min(rows - 1, gz1); gy++) {
@@ -538,16 +546,21 @@
           const p = project(gx + 0.5, 0, gy + 0.5);
           if (p.x < -90 || p.x > W + 90 || p.y < -70 || p.y > H + 70) continue;
           const ft = FL_NAMES[tc.floorIdx[gy * cols + gx]];
+          if (_sky && ft === 'grass') { try { if (window.__HA_M661__.noteGrassSkip) window.__HA_M661__.noteGrassSkip(); } catch (eGS) {} continue; }
           const r = Math.floor(m3Hash2(gx, gy, 7) * 4);
           blitKey('fl:' + ft + ':' + r, p.x, p.y, sc);
         }
       }
 
       // M5.9 — 4계절 잔디 오버레이 + 바닥 디테일 (꽃·낙엽 더미·발자국) — 객체보다 아래
-      try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.ground) window.__HA_M59_DRAW__.ground({ ctx: ctx, project: project, cam: cam, sc: sc, W: W, H: H, cols: cols, rows: rows, tc: tc, FL_NAMES: FL_NAMES, gx0: gx0, gx1: gx1, gz0: gz0, gz1: gz1 }); } catch (eM59g) {}
+      if (!_sky) {
+        try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.ground) window.__HA_M59_DRAW__.ground({ ctx: ctx, project: project, cam: cam, sc: sc, W: W, H: H, cols: cols, rows: rows, tc: tc, FL_NAMES: FL_NAMES, gx0: gx0, gx1: gx1, gz0: gz0, gz1: gz1 }); } catch (eM59g) {}
+      } else {
+        try { if (window.__HA_M661__.skyGround) window.__HA_M661__.skyGround({ ctx: ctx, project: project, cam: cam, sc: sc, W: W, H: H, t: t, cols: cols, rows: rows }); } catch (eSkyG) {}
+      }
 
       // M3.1 — soft feathered lot rim + contact shadow / feather under the entrance arch
-      drawSoftGround();
+      if (!_sky) drawSoftGround();
       drawZoneFloorDecor();
 
       // zones: translucent fills + borders (ground level, under objects)
@@ -569,6 +582,8 @@
       }
 
       // grid lines in build/zone modes (under objects)
+      /* M6.6.1 — 5F 스카이라운지 바닥 무드 조명·벨벳 라운지 러그·화분·스탠드 조명 (가구 아래 레이어) */
+      if (_sky) { try { if (window.__HA_M661__.floorDecor) window.__HA_M661__.floorDecor({ ctx: ctx, project: project, cam: cam, sc: sc, W: W, H: H, t: t }); } catch (eSkyF) {} }
       const showGrid = (mode === 'build' || mode === 'zone') && cam.ppu < 110;
       if (showGrid) {
         ctx.strokeStyle = 'rgba(70,52,34,0.16)'; ctx.lineWidth = 1;
@@ -588,7 +603,7 @@
         if (x < gx0 - 1 || x > gx1 + 1 || y < gz0 - 1 || y > gz1 + 1) { culledN++; continue; }
         const p = project(x + 0.5, 0, y + 0.5);
         if (!inViewRect(p.x - 70, p.y - 140, 140, 190, 110)) { culledN++; continue; }
-        list.push({ d: x + y + 1, t: 0, u: 'w:' + x + ',' + y, k: 'wall', sx: p.x, sy: p.y, key: 'wall:' + w[2] + ':' + w[3] });
+        list.push({ d: x + y + 1, t: 0, u: 'w:' + x + ',' + y, k: 'wall', sx: p.x, sy: p.y, key: 'wall:' + w[2] + ':' + w[3], wx: x, wy: y, wdoor: 0 });
       }
       for (let i = 0; i < tc.doors.length; i++) {
         const d = tc.doors[i]; const x = d[0], y = d[1], horiz = d[2];
@@ -604,33 +619,37 @@
         const target = near ? -1.35 : 0;
         da.ang += (target - da.ang) * Math.min(1, dt * 9);
         const st = clamp(Math.round(-da.ang / 0.3375), 0, 4);
-        list.push({ d: x + y + 1, t: 0, u: 'd:' + x + ',' + y, k: 'wall', sx: p.x, sy: p.y, key: 'door:' + (horiz ? 'h' : 'v') + ':' + st });
+        list.push({ d: x + y + 1, t: 0, u: 'd:' + x + ',' + y, k: 'wall', sx: p.x, sy: p.y, key: 'door:' + (horiz ? 'h' : 'v') + ':' + st, wx: x, wy: y, wdoor: 1 });
       }
       // fence
       buildDecor();
-      for (let i = 0; i < decor.fence.length; i++) {
-        const f = decor.fence[i];
-        const p = project(f[0], 0, f[1]);
-        if (!inViewRect(p.x - 90, p.y - 90, 180, 140, 100)) { culledN++; continue; }
-        list.push({ d: f[0] + f[1], t: 0, u: 'f:' + i, k: 'decor', sx: p.x, sy: p.y, key: 'fence', flip: !f[2], fxScale: f[3] });
-      }
-      // trees, bushes, flowers
-      const decoKinds = [['bushes', 1], ['flowers', 1], ['trees', 1]];
-      for (let dk = 0; dk < decoKinds.length; dk++) {
-        const arr = decor[decoKinds[dk][0]];
-        for (let i = 0; i < arr.length; i++) {
-          const a = arr[i];
-          const p = project(a[0], 0, a[1]);
-          if (!inViewRect(p.x - 110, p.y - 150, 220, 220, 100)) { culledN++; continue; }
-          list.push({ d: a[0] + a[1], t: 0, u: 't:' + decoKinds[dk][0] + ':' + i, k: 'decor', sx: p.x, sy: p.y, key: a[2] });
+      if (!_sky) {
+        for (let i = 0; i < decor.fence.length; i++) {
+          const f = decor.fence[i];
+          const p = project(f[0], 0, f[1]);
+          if (!inViewRect(p.x - 90, p.y - 90, 180, 140, 100)) { culledN++; continue; }
+          list.push({ d: f[0] + f[1], t: 0, u: 'f:' + i, k: 'decor', sx: p.x, sy: p.y, key: 'fence', flip: !f[2], fxScale: f[3] });
         }
-      }
-      // stepping stones near entry
-      for (let i = 0; i < decor.stones.length; i++) {
-        const s = decor.stones[i];
-        const p = project(s[0], 0, s[1]);
-        if (!inViewRect(p.x - 60, p.y - 50, 120, 100, 80)) { culledN++; continue; }
-        list.push({ d: s[0] + s[1] - 0.5, t: 0, u: 'st:' + i, k: 'decor', sx: p.x, sy: p.y, key: 'stone' });
+        // trees, bushes, flowers
+        const decoKinds = [['bushes', 1], ['flowers', 1], ['trees', 1]];
+        for (let dk = 0; dk < decoKinds.length; dk++) {
+          const arr = decor[decoKinds[dk][0]];
+          for (let i = 0; i < arr.length; i++) {
+            const a = arr[i];
+            const p = project(a[0], 0, a[1]);
+            if (!inViewRect(p.x - 110, p.y - 150, 220, 220, 100)) { culledN++; continue; }
+            list.push({ d: a[0] + a[1], t: 0, u: 't:' + decoKinds[dk][0] + ':' + i, k: 'decor', sx: p.x, sy: p.y, key: a[2] });
+          }
+        }
+        // stepping stones near entry
+        for (let i = 0; i < decor.stones.length; i++) {
+          const s = decor.stones[i];
+          const p = project(s[0], 0, s[1]);
+          if (!inViewRect(p.x - 60, p.y - 50, 120, 100, 80)) { culledN++; continue; }
+          list.push({ d: s[0] + s[1] - 0.5, t: 0, u: 'st:' + i, k: 'decor', sx: p.x, sy: p.y, key: 'stone' });
+        }
+      } else {
+        try { if (window.__HA_M661__.noteDecorSkip) window.__HA_M661__.noteDecorSkip(decor.fence.length + decor.trees.length + decor.bushes.length + decor.flowers.length + decor.stones.length); } catch (eDS) {}
       }
       // instances (furniture)
       for (let i = 0; i < G.instances.length; i++) {
@@ -712,7 +731,9 @@
         const o = list[i];
         if (lastDrawOrder.length < 220) lastDrawOrder.push({ k: o.k, u: o.u, d: Math.round(o.d * 1000) / 1000, id: o.id || null });
         if (o.k === 'wall') {
-          blitKey(o.key, o.sx, o.sy, sc, { syScale: wallScaleY });
+          let _m661w = false;
+          if (_sky) { try { _m661w = !!(window.__HA_M661__.drawWall && window.__HA_M661__.drawWall({ ctx: ctx, project: project, cam: cam, t: t, sc: sc, W: W, H: H, x: o.wx, y: o.wy, door: !!o.wdoor, sx: o.sx, sy: o.sy, syScale: wallScaleY })); } catch (eM661w) {} }
+          if (!_m661w) blitKey(o.key, o.sx, o.sy, sc, { syScale: wallScaleY });
         } else if (o.k === 'decor') {
           let _m59dec = false;
           try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.decor) _m59dec = !!window.__HA_M59_DRAW__.decor({ ctx: ctx, o: o, sc: sc, t: t }); } catch (eM59d) {}
@@ -785,7 +806,7 @@
       }
 
       // M3.1 — entrance arch/sign drawn on the topmost world layer so nothing hides behind it (Pickle #1 / Muse #311-1)
-      {
+      if (!_sky) {
         const ap = project(G.entry.x + 0.5, 0, G.entry.y + 0.5);
         if (inViewRect(ap.x - 110, ap.y - 170, 220, 220, 80)) {
           let _m59arch = false;
@@ -1983,7 +2004,12 @@
       drawGroundAndObjects(t, dt);
       applyTint(hour, t);
       // M5.9 — 4계절 앰비언트 틴트(크로스페이드) + 날씨 입자 (라벨·버튼 오버레이보다 먼저 → UI 틴트 제외)
-      try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.weather) window.__HA_M59_DRAW__.weather({ ctx: ctx, project: project, cam: cam, t: t, dt: dt, W: W, H: H, hour: hour }); } catch (eM59w) {}
+      const _skyW = !!(typeof window !== 'undefined' && window.__HA_M661__ && typeof window.__HA_M661__.skyOn === 'function' && window.__HA_M661__.skyOn());
+      if (_skyW) {
+        try { if (window.__HA_M661__.skyWeather) window.__HA_M661__.skyWeather({ ctx: ctx, project: project, cam: cam, t: t, dt: dt, W: W, H: H, hour: hour }); } catch (eM661w2) {}
+      } else {
+        try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.weather) window.__HA_M59_DRAW__.weather({ ctx: ctx, project: project, cam: cam, t: t, dt: dt, W: W, H: H, hour: hour }); } catch (eM59w) {}
+      }
       drawOverlays(t, dt);
     }
 
@@ -2185,6 +2211,7 @@
       unproject: unproject, panByPixels: panByPixels,
       render: render,
       setHourOverride: function (h) { hourOverride = h; },
+      hour: function () { return lastHour; },
       debug: function () {
         let selUid = null;
         try { if (selected && selected.kind === 'inst' && instByUid(selected.id)) selUid = selected.id; } catch (eSel) {}
@@ -2195,7 +2222,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.6.0', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.6.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

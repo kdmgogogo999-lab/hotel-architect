@@ -31,7 +31,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.6.0'
+BUILD = 'M6.6.1'
 COLORS = (72, 48, 30)
 PIN_PREFIX = 'ha_m654_restore_candidate_'
 
@@ -902,7 +902,8 @@ def scenario_s5_facility_hire(b, URL, report):
     assert_true('120원' in role_costs['bartender'] and '100원' in role_costs['gymkeeper'] and '150원' in role_costs['dj'] and '180원' in role_costs['loungemgr'], ('S5b: 고용 카드 계약비 표기', role_costs))
     assert_true('바텐더' in row_txts['bartender'] and 'DJ 호스트' in row_txts['dj'] and '헬스장 관리' in row_txts['gymkeeper'] and '라운지 매니저' in row_txts['loungemgr'], ('S5b: 고용 카드 직군 이름', row_txts))
 
-    # DJ 호스트 직접 고용 (카드 버튼 클릭)
+    # DJ 호스트 직접 고용 (카드 버튼 클릭) — M6.6.1: 계약비 차감 검증이 영업 수입에 흔들리지 않게 입실 정지·손님 0
+    pg.evaluate("() => { try { const G = __HA.G; G.spawnT = 999999; G.guests.length = 0; } catch(e){} }")
     before = pg.evaluate("() => { const G = __HA.G; return { cash: Math.round(G.cash), recruit: G.daily.recruit || 0, dj: G.staff.filter(s => s.role === 'dj').length, total: G.staff.length, hireCounts: G.hireCounts.dj || 0 }; }")
     pg.click('#modalBody [data-m40hire="dj"]')
     pg.wait_for_timeout(400)

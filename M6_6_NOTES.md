@@ -1,3 +1,46 @@
+# M6.6.1 — 「나홀로 호텔 키우기」 P1 터치·층전환 수정 + 인재 시장 초상화 + 5F 스카이라운지 (GPT #573 · 뮤즈 #572 · 동명님 #15147/#15197)
+
+- 빌드: `BUILD=M6.6.1` · `data-build-end="M6.6.1"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.1`
+- 소스: `m2_parts/m661_visuals.js` (신규 — 인재 시장 초상화 + 5F 스카이/스카이라운지) + `m63_simple_ux.js`(P1-1·P1-2·P2 pill 배치/복도 연장 안내) · `m66_retention_coaching.js`(토스트 클램프·코칭 가격·현실 달력 출석) · `m3_view.js`(스카이 훅/`hour()` API) · `m38_extras.js`·`m34_extras.js`(초상화 카드 훅) · `m61_floors.js`(층 전환 flush) · `m633_fixes.js`(pill 우측 여유 6px) + `build_m3.py`(m661 주입)
+- 검증: `tests/m661_p1_and_visuals_qa.py` (S0~S5 ALL PASS, `data/m661_report.json`) · 직전 회귀 `tests/m66_dopamine_ux_qa.py` (S0~S6 · S5 출석은 현실 달력 기준으로 갱신) · `tests/m656_title_ux_qa.py` · `tests/m655_commit_failclosed_qa.py` · `tests/verify_m1.py` 18/18 · `tests/m42_overlap_audit.py` 173상태 0건
+- 스크린샷: `screenshots/m661_talent_market_portraits.png` · `screenshots/m661_5f_skylounge_night.png` · `screenshots/m661_ui_overlap_free.png`
+
+## 1) [P1-1] 방 pill 단일 탭 합성 click 차단 (GPT #573)
+- 원인: 1F/5F 추천 방 pill 1탭 → `pointerup → 모달 오픈 → touchend → (합성) mousedown/up/click` 이 모달 아래 '바(8,000원)' 카드로 들어가 400원 방 대신 8,000원 바 미리보기로 자동 전환.
+- 수정(`m63_simple_ux.js`): `m661TapGuard` + `m661GuardArm()`/`m661GuardFresh()`/`m661GuardSynthetic()`. 캔버스 탭(`m63OnCanvasTap`)으로 슬롯 카드를 열 때만 arm. document 캡처 단계 리스너가 (a) 새 `pointerdown`(터치·마우스 실제 누름)이 들어오면 fresh, (b) arm 후 600ms 이내에 새 pointerdown 없이 오는 `mousedown`/`mouseup`/`click`(그리고 웹뷰 호환용 `pointerdown` 이 없는 환경의 `mousedown`)은 합성으로 판정해 `stopImmediatePropagation` + `preventDefault` 로 삼킨다. 모달 카드 선택은 새 pointerdown(또는 독립 클릭)으로만 통과.
+- 프로그램matic `openSlotCard()`(테스트·내부 호출)는 arm 하지 않아 기존 `.click()` 자동화와 호환.
+- QA(S1, Playwright 터치): 1탭 = 방 1 선택 모달만 오픈(미리보기 null · 잔액 0 · 차단 ≥1 · 모달에 방/바 카드 공존), 2탭 = 방 400원 미리보기(바 아님 · 바 숨김 → '여기에 짓기'), 3탭 = 방 1 [4,2,7,5] 건설 확정 · 400원 차감.
+
+## 2) [P1-2] 층/호텔 전환 시 미리보기·고스트 즉시 취소 + 확정 시 floor/slot/rect 검증 (GPT #573)
+- `m63PreviewSlot`: `M63.preview = { slotId, kind, floor: floorNow(), rect(복사본), quote, label }` — 생성 시점의 층·rect 스냅샷 저장.
+- `m63ConfirmPreview`: ① `pv.floor !== curF` ② 현재 층 슬롯 목록에 동일 id 없음/`planned`/슬롯 `floor`·rect 불일치(`m63SameRect63`) 중 하나라도 걸리면 즉시 `m63CancelPreview(true)` + 토스트 `🏢 층이 바뀌어 미리보기를 취소했어요` + null 반환 → 유료 건설 0. 이전 슬롯 rect 로 확정하던 fallback 완전 제거(현재 슬롯 rect 로만 확정).
+- `m63FlushPreview(reason)` — preview=null · `#m63SlotBar` 숨김 · `m43CancelPreset(true)` · `m43SetGhost(null)` · `__HA_M43__.cancelPreset(true)`. 노출: `__HA_M63__.flushPreview`, `window.__HA_M63_FLUSH__`.
+- 즉시 취소 훅: `m61SwitchFloor`(층 변경) · `m34ResetViewAfterSlotChange`(호텔 전환) · `loadState`/`newGoshiwonGame`/`newEmptyGame` 래핑.
+- QA(S2): 5F 미리보기 → 3F 이동 시 미리보기 null·바 숨김, 3F에서 `confirmPreview()` null·차감 0. flush 우회 위조 상태(활성 층만 3F)에서도 `confirmPreview()` 가 불일치를 잡아 취소 + 전 층 구역 수 불변·차감 0.
+
+## 3) [P2] 토스트·pill·코칭 겹침 0px & UX 다듬기 (뮤즈 #572 + GPT #573)
+- 토스트 클램프(`m66ToastClamp`): 관찰 대상을 toast 뿐 아니라 `m62ReviewCard`·`m66Coach`·`m66MissionChip`·`m62Hud`(목표 pill `m62GoalChip` 포함) · `alertStrip` · `m66TalentToast` 로 확장, 실제 인라인 `t.style.top` 과 비교해 m42 layout 의 rAF `top=''` 덮어쓰기 뒤 같은 프레임에 재적용(`requestAnimationFrame` 후속).
+- 슬롯 pill 배치(`m63PlacePills`/`m63DomBlocks63`): 라벨을 한 번에 모아 충돌 검사 — 우측 층 레일·side-tools(`__HA_M633__.pillRightLimit`, 여유 3→6px)·HUD·목표 pill·미션 칩·리뷰 카드·코칭·토스트·슬롯 바와 겹치면 위/아래 오프셋(±1..4행)으로 밀어 배치, pill 끼리도 겹침 0. 탭 히트박스는 텍스트 ±6px·최소 40px 높이(가장 가까운 pill 우선).
+- 3~5F 복도 연장 등장 조건 안내: 추천 방이 남아 있는 동안(`baseRoomLeft>0`) 복도 연장 자리에 흐린 안내 pill `🚪 복도 연장 · 추천 방 다 지으면 열림`(`kind: corridor_ext_hint`, `planned`, id `derived_ext_hint_<f>`), 탭 시 토스트 `🚪 추천 방을 다 지으면 복도 연장이 열려요`.
+- 코칭 원터치 버튼 가격: `m66HireRoleOfAct`·`m66HirePrice(act)`(=`hireCost(role)`), 버튼 라벨 `청소 직원 고용 · 240원` 형식 + `data-m66price`, `m66SyncCoachPrices` 로 가격 동기화.
+- 현실 달력 출석: `m66DateKey(offDays)` — `Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'})` 기준 `YYYY-MM-DD`(+UTC+9 폴백). `attend.lastDate` 저장, `m66ClaimAttend`/`m66MissionsInfo` 의 `claimedToday`·`nextStreak`·`dateKey`·`prevDateKey` 를 날짜키 기준으로(어제=`prevDateKey` → streak+1, 아니면 1). 게임일 미션은 기존 그대로.
+- QA(S3, 384×824): 토스트↔HUD·목표 pill·미션 칩·리뷰 카드·코칭 겹침 0, pill 서로/DOM 겹침 0(1F·2F), 코칭 버튼 `청소 직원 고용 · N원` 실제 hireCost 일치, 2F 복도 연장 안내 pill, 1F 복도 연장 pill 탭 → 연장 카드, 현실 날짜 1일 1회 출석(같은 날 게임일 경과 already, 어제 → +20, 3일 전 → +10).
+
+## 4) 인재 시장(구인시장) 초상화 & 카드 대수술 (동명님 #15197)
+- `m2_parts/m661_visuals.js`: OpenAssets CC0 후보(`assets/openassets_char_candidates/`)를 112px WebP data-URI 9종으로 임베드 — 치비 셰프(요리사)·롭이어 토끼(프론트)·구름양(청소부)·바텐더(바리스타/바텐더)·레서판다 탐험가(벨보이)·펭귄(수영장 안전요원)·치즈 고양이(DJ)·아기 여우(헬스장)·북극곰(라운지 매니저). 기존 동그라미 SVG 복붙 얼굴은 인재 시장 카드에서 폐기.
+- `m661ScoutCardHtml(c, can)` (`m38_extras.js` 훅): `초상화(62px 라운드 타일) + 이름 ★등급 + 직업 출신 한 줄 + 핵심 스탯 2개(가장 높은 2개) + 일당 + [스카우트 N원]`. 긴 소개 문장·5스탯 나열·겹침 제거(카드 109px).
+- `m661StaffFaceHtml` — 내 직원 매각/등록 행에 26px 초상화 · `m661RoleFaceHtml` — 블라인드 구인 리빌 모달(`m34_extras.js`) 얼굴도 초상화로.
+- QA(S4): 카드 3장 초상화 서로 다름(webp data-URI·로드 완료·naturalWidth≥96·구 SVG 0), 스탯 2개·일당·스카우트 가격·카드 높이 ≤130·텍스트 ≤60자, 6개 직업 → 서로 다른 초상화, 가로 넘침 0.
+
+## 5) 5F 구름 위 스카이라운지 전면 리뉴얼 (동명님 #15147)
+- `m661SkyOn()` = 활성 층 4(5F) & 해금. `m3_view.drawGroundAndObjects` 에 `_sky` 훅: 배경(하늘 그라데이션·해 글로우·먼 구름 바다), 링 잔디 스킵, 로트 `grass` 타일 스킵(`noteGrassSkip`), 나무·풀·꽃·울타리·징검다리·아치 스킵(`noteDecorSkip`), `drawSoftGround`·m59 지면 스킵 → 구름 바다 전경(`skyGround`), 존 바닥 위 `floorDecor`, 벽은 `drawWall` 훅(스카이라운지 통유리 창문 / 남쪽 전면·복도는 루프탑 유리 난간, 방·로비 벽은 기존 유지), 틴트 이후 `skyWeather`(별 80·4각 별·초승달·7초 주기 별똥별·도시 불빛·라운지 전구 줄/스탠드 글로우).
+- 시간대 팔레트(밤·새벽·아침·낮·오후·노을·황혼) 보간 — `__HA_VIEW3D__.setHourOverride(h)`/`hour()` 로 검증.
+- 스카이라운지 감성: 벨벳 라운지 러그(딥 플럼+골드 트림), 바닥 무드 조명 풀 3곳 + 둘레 라이트 스트립, 화분 2개, 스탠드 조명, 벨벳 파우프 2개, 전망 바(SK04) 아래 웜 글로우.
+- 저장 구조·가구 좌표·청사진 무변경(시각 렌더 레이어만).
+- QA(S5): 스카이 모드/통계(grassSkipped·decorSkipped·glassWalls·railWalls·loungeZones), 밤 하늘 어두운 남색 + 별 밝은 픽셀, 노을 웜 톤, 낮 밝은 하늘색, 잔디 초록 우세 0, 1F 는 스카이 모드 아님.
+
+---
+
 # M6.6.0 — 「나홀로 호텔 키우기」 평판 코칭·칭찬·인재시장탭·시설재배치·리텐션 (동명님 #14642·#14663·#14678·#14695·#14707·#14762·#14778·#14722~#14754)
 
 - 빌드: `BUILD=M6.6.0` · `data-build-end="M6.6.0"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105`

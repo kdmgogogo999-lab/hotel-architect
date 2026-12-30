@@ -1,5 +1,5 @@
 {
- "build": "M6.6.0",
+ "build": "M6.6.1",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -15,7 +15,7 @@
   "readme_clean": true
  },
  "S1": {
-  "slotId": "c5c62c49-d6a4-25a5",
+  "slotId": "99055970-6d69-4390",
   "baseCounts": [
    26,
    1,
@@ -35,15 +35,15 @@
    "reason": "commit_save_failed",
    "detail": "not_saved",
    "saveStage": "slot_write",
-   "slotId": "c5c62c49-d6a4-25a5",
+   "slotId": "99055970-6d69-4390",
    "pinPreserved": true,
-   "pinKey": "ha_m654_restore_candidate_c5c62c49-d6a4-25a5",
-   "preRestoreKey": "ha_m653_pre_restore_c5c62c49-d6a4-25a5"
+   "pinKey": "ha_m654_restore_candidate_99055970-6d69-4390",
+   "preRestoreKey": "ha_m653_pre_restore_99055970-6d69-4390"
   },
   "modal": {
    "title": "↩ 이전 정상 저장본으로 복원",
    "tagText": "B버퍼 r42 · 후보 고정됨",
-   "body": "① 대상 호텔 커밋 실패 호텔 ② 슬롯 ID c5c62c49-d6a4-25a5 ③ 백업 시각 2026-12-30 15:52 · 1게임일차 B버퍼 r42 · 후보 고정됨 ④ 되돌아갈 진행 잔액 299,600원 · 객실 5칸 · 해금 층 1F·2F·3F·4F·5F · 가구 26/1/1/1/7 현재 상태는 별도 백업 후 복원됩니다 · 실패 시 복원 중단 자세히 취소 복원 실행"
+   "body": "① 대상 호텔 커밋 실패 호텔 ② 슬롯 ID 99055970-6d69-4390 ③ 백업 시각 2026-12-30 17:34 · 1게임일차 B버퍼 r42 · 후보 고정됨 ④ 되돌아갈 진행 잔액 299,600원 · 객실 5칸 · 해금 층 1F·2F·3F·4F·5F · 가구 26/1/1/1/7 현재 상태는 별도 백업 후 복원됩니다 · 실패 시 복원 중단 자세히 취소 복원 실행"
   },
   "toastsFail": [
    "⚠️ 복원 저장이 완료되지 않았어요 — 후보와 백업은 안전해요. 다시 시도해 주세요",
@@ -76,7 +76,7 @@
    "guests": 6,
    "day": 3,
    "cash": 304135,
-   "reviews": 36,
+   "reviews": 33,
    "errs": []
   },
   "shot": "m655_commit_failclosed_and_modal.png"
@@ -95,10 +95,10 @@
     "reason": "commit_index_failed",
     "detail": "not_saved",
     "saveStage": "index_write",
-    "slotId": "c4f41394-f974-fb21",
+    "slotId": "f29fcb8f-ce59-6460",
     "pinPreserved": true,
-    "pinKey": "ha_m654_restore_candidate_c4f41394-f974-fb21",
-    "preRestoreKey": "ha_m653_pre_restore_c4f41394-f974-fb21"
+    "pinKey": "ha_m654_restore_candidate_f29fcb8f-ce59-6460",
+    "preRestoreKey": "ha_m653_pre_restore_f29fcb8f-ce59-6460"
    },
    "pinPreserved": true,
    "buffersRolledBack": true,
@@ -114,7 +114,7 @@
   }
  },
  "S3": {
-  "slotId": "df322597-623c-607b",
+  "slotId": "374877a3-4f52-ea64",
   "counts": [
    26,
    1,
@@ -155,7 +155,7 @@
   },
   "bodyNoInternalKeys": true,
   "detailsCollapsed": true,
-  "cardInner": "⚠️ 저장된 가구 점검이 필요해요 · 4F의 🛏️ 간이 매트이 구역 밖에 있어요 최초 원본은 안전한 백업에 보관해 두었어요 — 자동으로 가구를 옮기거나 지우지 않았어요. 최초 원본 백업 시각: 2026-12-30 15:53 · 진단 1건 기록 · 슬롯 e86df28a… 자세히 복구 안내: 필수 가구가 빈 구역에는 해당 가구를 직접 다시 놓거나 구역을 철거 후 다시 지어 주세요. 소속이 어긋난 가구는 원래 층으로 옮겨 주세요. "
+  "cardInner": "⚠️ 저장된 가구 점검이 필요해요 · 4F의 🛏️ 간이 매트이 구역 밖에 있어요 최초 원본은 안전한 백업에 보관해 두었어요 — 자동으로 가구를 옮기거나 지우지 않았어요. 최초 원본 백업 시각: 2026-12-30 17:36 · 진단 1건 기록 · 슬롯 2908d05e… 자세히 복구 안내: 필수 가구가 빈 구역에는 해당 가구를 직접 다시 놓거나 구역을 철거 후 다시 지어 주세요. 소속이 어긋난 가구는 원래 층으로 옮겨 주세요. "
  },
  "S5": {
   "a_hidden_without_facility": {
@@ -263,7 +263,7 @@
       "id": "s_94",
       "role": "dj",
       "floor": 3,
-      "x": 8,
+      "x": 7.7,
       "y": 10.5,
       "wage": 23,
       "skill": 2
@@ -286,26 +286,26 @@
      "moves": 1
     },
     "p1": {
-     "moves": 6,
+     "moves": 5,
      "snaps": 0
     },
     "moved": true,
     "floor": 3,
     "inZone": true,
-    "x": 8.475000000000003,
-    "y": 10.5
+    "x": 10.5,
+    "y": 11.5
    },
    "bonus": {
     "used": 1,
     "bonusDelta": 1,
     "lastBonus": {
-     "at": 1798613665397,
+     "at": 1798619784508,
      "type": "dancehall",
      "role": "dj",
      "fee": 61,
      "bonus": 15,
      "sat": 8,
-     "gid": "g_m655_dj_1227"
+     "gid": "g_m655_dj_6089"
     }
    },
    "reload": {

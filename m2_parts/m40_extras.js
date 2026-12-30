@@ -449,7 +449,7 @@
         (stage >= 3 ? '🤝 인재 시장' : '🤝 인재 시장 <span class="m66-stab-lock">🔒</span>') + '</button>' +
       '</div>';
     let html = tabs + '<p class="m40-sq-lead">누르면 바로 출근해요 · 지금 <b>' + G.staff.length + '명</b> 근무 중</p><div class="m40-sq-list">';
-    /* M6.6.0 [동명님 #14492] 전담 직원 4종(바텐더·헬스장 관리·DJ·라운지 매니저)도 시설이 있으면 고용 목록에 노출 */
+    /* M6.6.1 [동명님 #14492] 전담 직원 4종(바텐더·헬스장 관리·DJ·라운지 매니저)도 시설이 있으면 고용 목록에 노출 */
     const hireRoles = (window.__HA_M64__ && typeof window.__HA_M64__.hireRoles === 'function') ? window.__HA_M64__.hireRoles() : STAFF_ROLES;
     for (let i = 0; i < hireRoles.length; i++) {
       const r = hireRoles[i];
@@ -841,7 +841,7 @@
   document.addEventListener('click', function (e) {
     const tg = e && e.target;
     if (!tg || !tg.closest) return;
-    /* M6.6.0 — 카드 우측 직접 버튼(시작하기/이어하기): 즉시 열어 오프라인 수익 팝업을 퀘스트 팝업보다 먼저 표시 */
+    /* M6.6.1 — 카드 우측 직접 버튼(시작하기/이어하기): 즉시 열어 오프라인 수익 팝업을 퀘스트 팝업보다 먼저 표시 */
     if (tg.closest('[data-go]')) {
       try { m40OfflineBootCheck(); m40EasySig = ''; m40QuoteKey = ''; m40OfflineAfterEnter(); } catch (eGo) {}
       return;

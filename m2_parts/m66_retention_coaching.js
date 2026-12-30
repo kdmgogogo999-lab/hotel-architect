@@ -11,7 +11,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.0';
+  var B = 'M6.6.1';
   var M66 = {
     build: B,
     stats: { coachShows: 0, coachActs: 0, hires: 0, repairs: 0, praise: 0, midPraise: 0, missionOpens: 0, missionClaims: 0, attendClaims: 0, roadmapOpens: 0, talentToasts: 0, sparkles: 0, errors: 0 },
@@ -155,6 +155,14 @@
     return out;
   }
   function m66StaffN(role) { try { return (typeof staffCount === 'function') ? (staffCount(role) | 0) : 0; } catch (e) { return 0; } }
+  /* M6.6.1 [GPT #573 P2 · 뮤즈 #572] — 코칭 원터치 고용 버튼에 현재 고용 가격 표시 */
+  function m66HireRoleOfAct(act) {
+    return act === 'clean' ? 'cleaner' : act === 'serve' ? 'server' : act === 'front' ? 'reception' : act === 'repairman' ? 'repair' : null;
+  }
+  function m66HirePrice(act) {
+    var role = m66HireRoleOfAct(act); if (!role) return 0;
+    try { return (typeof hireCost === 'function') ? Math.round(hireCost(role)) : 0; } catch (e) { return 0; }
+  }
   function m66Counts() {
     var g = G66();
     var out = { dirty: 0, broken: 0, waitServe: 0, waitFront: 0, cleaners: 0, servers: 0, chefs: 0, receptions: 0, repairers: 0, guests: 0 };
@@ -219,13 +227,28 @@
       try { m66ToastClamp(); } catch (eTC2) {}
     } catch (e) {}
   }
+  function m66SyncCoachPrices(el) {
+    try {
+      var bs = el.querySelectorAll('.m66-coach-btn[data-m66act]');
+      for (var i = 0; i < bs.length; i++) {
+        var act = bs[i].getAttribute('data-m66act');
+        var p = m66HirePrice(act);
+        if (String(p) === bs[i].getAttribute('data-m66price')) continue;
+        var base = (bs[i].textContent || '').replace(/\s*·\s*[\d,]+원\s*$/, '');
+        bs[i].setAttribute('data-m66price', String(p));
+        bs[i].textContent = base + (p ? (' · ' + p.toLocaleString() + '원') : '');
+      }
+    } catch (e) {}
+  }
   function m66RenderCoach(cause) {
     var el = m66EnsureCoach(); if (!el) return;
     var btns = '';
     for (var i = 0; i < cause.actions.length; i++) {
       var a = cause.actions[i];
       var go = (a.act === 'repair' || a.act === 'repairman' || a.act === 'clean' || a.act === 'serve' || a.act === 'front') ? ' go' : '';
-      btns += '<button type="button" class="m66-coach-btn' + go + '" data-m66act="' + a.act + '">' + esc66(a.label) + '</button>';
+      var price = m66HirePrice(a.act);
+      var lbl = a.label + (price ? (' · ' + price.toLocaleString() + '원') : '');
+      btns += '<button type="button" class="m66-coach-btn' + go + '" data-m66act="' + a.act + '" data-m66price="' + price + '">' + esc66(lbl) + '</button>';
     }
     el.innerHTML = '<button type="button" class="m66-coach-x" data-m66act="dismiss" aria-label="닫기">✕</button>' +
       '<div class="m66-coach-top"><span class="m66-coach-ico">' + cause.icon + '</span><span class="m66-coach-msg">' + esc66(cause.msg) + '</span></div>' +
@@ -264,16 +287,38 @@
   }
   function m66Busy() { return m66BusyHits().length > 0; }
   /* 코칭 카드 표시 주기 (simulate 0.5게임초 + 320ms 인터벌) */
+  /* M6.6.1 [GPT #573 P2] — 상단 알림 스트립 등으로 HUD 가 내려오면 코칭 카드도 그 아래로 내려 겹침 0px */
+  function m66PlaceCoach(el) {
+    try {
+      if (!el) return;
+      var vp = document.getElementById('viewport'); if (!vp) return;
+      var vpr = vp.getBoundingClientRect();
+      /* 좁은 인앱 뷰포트(mini 384×369)에서는 기존 고정 위치 유지 — 아래로 밀면 토스트/컨텍스트 바와 겹친다 */
+      if (vpr.height < 520) { if (el.style.top) el.style.top = ''; return; }
+      var topPx = 62;
+      var ids = ['m62Hud', 'm62GoalChip', 'alertStrip'];
+      for (var i = 0; i < ids.length; i++) {
+        var e = document.getElementById(ids[i]); if (!e || e.hidden) continue;
+        var r = e.getBoundingClientRect(); if (r.height < 2 || r.width < 2) continue;
+        if (r.bottom <= vpr.top || r.top >= vpr.top + vpr.height) continue;
+        var b = Math.round(r.bottom - vpr.top) + 4;
+        if (b > topPx) topPx = b;
+      }
+      var v = topPx + 'px';
+      if (el.style.top !== v) el.style.top = v;
+    } catch (ePC) {}
+  }
   function m66CoachTick() {
     var g = G66(); if (!g) return;
     var el = m66EnsureCoach(); if (!el) return;
+    m66PlaceCoach(el);
     if (m66Busy()) { if (M66.coach.key) m66HideCoach(); return; }
     var diag = m66Diagnose();
     if (!diag.length) { if (M66.coach.key) m66HideCoach(); return; }
     if (M66.coach.key) {
       var still = false;
       for (var i = 0; i < diag.length; i++) if (diag[i].key === M66.coach.key) { still = true; break; }
-      if (still) return;
+      if (still) { m66SyncCoachPrices(el); return; }
       m66HideCoach();
     }
     var now = now66();
@@ -534,12 +579,13 @@
   /* ======================================================================
    * 5) 오늘의 미션 3개 + 연속 출석 보너스 (G.m66 · 기존 저장 호환)
    * ====================================================================== */
-  function def66() { return { v: 1, attend: { lastDay: 0, streak: 0, best: 0, total: 0 }, day: { day: 0, base: null, missions: [], allClaimed: false } }; }
+  function def66() { return { v: 1, attend: { lastDay: 0, lastDate: '', streak: 0, best: 0, total: 0 }, day: { day: 0, base: null, missions: [], allClaimed: false } }; }
   function norm66(o) {
     var s = def66();
     if (!o || typeof o !== 'object') return s;
     if (o.attend && typeof o.attend === 'object') {
       s.attend.lastDay = Number(o.attend.lastDay) || 0; s.attend.streak = Number(o.attend.streak) || 0;
+      s.attend.lastDate = (typeof o.attend.lastDate === 'string') ? o.attend.lastDate : '';
       s.attend.best = Number(o.attend.best) || 0; s.attend.total = Number(o.attend.total) || 0;
     }
     if (o.day && typeof o.day === 'object') {
@@ -608,17 +654,36 @@
     }
     return out;
   }
+  /* M6.6.1 [GPT #573 P2] — 출석·연속일은 현실 달력 날짜(YYYY-MM-DD, Asia/Seoul) 기준 1일 1회.
+     게임일 미션(오늘의 미션 3개)은 기존 그대로 게임일 기준을 유지한다. */
+  function m66DateKey(offDays) {
+    var off = (offDays | 0) * 86400000;
+    try {
+      if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+        var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+        var pp = f.formatToParts(new Date(Date.now() + off));
+        var y = '', m = '', d = '';
+        for (var i = 0; i < pp.length; i++) { if (pp[i].type === 'year') y = pp[i].value; else if (pp[i].type === 'month') m = pp[i].value; else if (pp[i].type === 'day') d = pp[i].value; }
+        if (y && m && d) return y + '-' + m + '-' + d;
+      }
+    } catch (e) {}
+    try {
+      var d2 = new Date(Date.now() + off + 9 * 3600000);
+      return d2.getUTCFullYear() + '-' + ('0' + (d2.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d2.getUTCDate()).slice(-2);
+    } catch (e2) { return ''; }
+  }
   function m66MissionsInfo() {
     var g = G66(); if (!g) return null;
     var s = ensure66(); var ds = m66EnsureDay();
     var list = m66MissionProgress(ds);
     var att = s.attend; var today = g.day || 1;
-    var claimedToday = att.lastDay === today;
-    var nextStreak = claimedToday ? att.streak : (att.lastDay === today - 1 ? att.streak + 1 : 1);
+    var dk = m66DateKey(0), dprev = m66DateKey(-1);
+    var claimedToday = att.lastDate === dk;
+    var nextStreak = claimedToday ? att.streak : (att.lastDate === dprev ? att.streak + 1 : 1);
     var bonus = Math.min(50, 10 * Math.max(1, nextStreak));
     return {
       day: today, missions: list, allDone: list.length === 3 && list.every(function (m) { return m.done; }), allClaimed: !!ds.allClaimed,
-      attend: { lastDay: att.lastDay, streak: att.streak, best: att.best, total: att.total, claimedToday: claimedToday, nextStreak: nextStreak, nextBonus: bonus },
+      attend: { lastDay: att.lastDay, lastDate: att.lastDate, dateKey: dk, prevDateKey: dprev, streak: att.streak, best: att.best, total: att.total, claimedToday: claimedToday, nextStreak: nextStreak, nextBonus: bonus },
       cash: Math.round(g.cash)
     };
   }
@@ -645,22 +710,23 @@
     if (info.allDone && !info.allClaimed) html += '<button type="button" class="m66-ms-all" id="m66MissionAllClaim" data-m66ms="all">🎁 오늘의 미션 완성 보상 받기 (+30원)</button>';
     else if (info.allClaimed) html += '<div class="m66-ms-alldone">🎉 오늘의 미션 완료! 보상을 받았어요</div>';
     else html += '<div class="m66-ms-hint">3개 모두 완료 → <b>+30원</b></div>';
-    html += '<p class="m66-ms-note">🔄 매일 새로 · 🔥 연속 출석 최대 +50원</p></div>';
+    html += '<p class="m66-ms-note">🔄 매일 새로 · 📅 출석은 하루 1회(한국 시간) · 🔥 연속 출석 최대 +50원</p></div>';
     try { openModal('🎁 오늘의 미션', html); } catch (e) {}
   }
   function m66ClaimAttend() {
     var g = G66(); if (!g) return { ok: false };
-    var s = ensure66(); var att = s.attend; var today = g.day || 1;
-    if (att.lastDay === today) return { ok: false, reason: 'already' };
-    var next = (att.lastDay === today - 1) ? (att.streak + 1) : 1;
+    var s = ensure66(); var att = s.attend;
+    var dk = m66DateKey(0), dprev = m66DateKey(-1);
+    if (att.lastDate === dk) return { ok: false, reason: 'already' };
+    var next = (att.lastDate === dprev) ? (att.streak + 1) : 1;
     var bonus = Math.min(50, 10 * next);
-    att.lastDay = today; att.streak = next; if (next > att.best) att.best = next; att.total++;
+    att.lastDate = dk; att.lastDay = g.day || 1; att.streak = next; if (next > att.best) att.best = next; att.total++;
     g.cash = Math.round((g.cash + bonus) * 100) / 100;
     M66.stats.attendClaims++;
     sfx66('coin');
     toast66('🎉 출석 체크! 연속 ' + next + '일 · 보너스 +' + bonus + '원');
     save66();
-    return { ok: true, streak: next, bonus: bonus, cash: Math.round(g.cash) };
+    return { ok: true, streak: next, bonus: bonus, dateKey: dk, cash: Math.round(g.cash) };
   }
   function m66ClaimMissionAll() {
     var g = G66(); if (!g) return { ok: false };
@@ -845,10 +911,11 @@
       var vpr = vp.getBoundingClientRect();
       var tr = t.getBoundingClientRect();
       var bandL = tr.left, bandR = tr.right;
-      var ids = ['m62Hud', 'alertStrip', 'm66MissionChip', 'm62ReviewCard', 'm66Coach'];
+      var ids = ['m62Hud', 'm62GoalChip', 'alertStrip', 'm66MissionChip', 'm62ReviewCard', 'm66Coach', 'm66TalentToast'];
       var need = vpr.top + 4;
       for (var i = 0; i < ids.length; i++) {
         var el = document.getElementById(ids[i]); if (!el || el.hidden) continue;
+        if (el === t) continue;
         var cs = null; try { cs = getComputedStyle(el); } catch (eCS) {}
         if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) continue;
         var r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
@@ -858,16 +925,50 @@
       try { m66ToastClamp._dbg = { need: need, vpt: vpr.top, band: [bandL, bandR], ids: ids.length }; } catch (eDbg) {}
       var topPx = Math.round(need - vpr.top);
       if (topPx > Math.round(vpr.height * 0.55)) topPx = Math.round(vpr.height * 0.55);
+      /* M6.6.1 — 하단 바(컨텍스트·슬롯·툴 바) 위로 토스트가 넘어가지 않게 상한 클램프 */
+      try {
+        var bars = ['m34CtxBar', 'm63SlotBar', 'm43Bar', 'm52SetBar', 'm63MoreMenu'];
+        var barTop = 1e9;
+        for (var bi = 0; bi < bars.length; bi++) {
+          var be = document.getElementById(bars[bi]); if (!be || be.hidden) continue;
+          var bcs = null; try { bcs = getComputedStyle(be); } catch (eBCS) {}
+          if (bcs && (bcs.display === 'none' || bcs.visibility === 'hidden')) continue;
+          var brc = be.getBoundingClientRect(); if (brc.height < 2 || brc.width < 2) continue;
+          if (brc.top < vpr.top + vpr.height * 0.4) continue;
+          if (brc.top < barTop) barTop = brc.top;
+        }
+        if (barTop < 1e8) {
+          var th = Math.max(tr.height, 30);
+          var maxTop = Math.floor(barTop - vpr.top - 4 - th);
+          if (topPx > maxTop) topPx = maxTop;
+        }
+      } catch (eBar66) {}
       if (topPx < 4) topPx = 4;
       var v = topPx + 'px';
-      if (m66ToastClamp._applied !== v) { m66ToastClamp._busy = 1; t.style.top = v; m66ToastClamp._applied = v; m66ToastClamp._busy = 0; }
+      /* M6.6.1 — m42 layout 이 top 을 지운 뒤에도 다시 적용되도록 실제 인라인 값과 비교한다 */
+      if (t.style.top !== v || m66ToastClamp._applied !== v) { m66ToastClamp._busy = 1; t.style.top = v; m66ToastClamp._applied = v; m66ToastClamp._busy = 0; }
     } catch (e) {}
   }
   try {
     var _tEl66 = document.getElementById('toast');
     if (_tEl66 && typeof MutationObserver !== 'undefined') {
-      var _mo66 = new MutationObserver(function () { try { m66ToastClamp(); } catch (e) {} });
+      var _mo66 = new MutationObserver(function () {
+        try { m66ToastClamp(); } catch (e) {}
+        /* m42 layout 이 rAF 로 top 을 덮어쓴 뒤 같은 프레임에 다시 클램프 */
+        try { if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { try { m66ToastClamp(); } catch (e2) {} }); } catch (eR) {}
+      });
       _mo66.observe(_tEl66, { attributes: true, attributeFilter: ['class', 'style'], childList: true, subtree: true, characterData: true });
+      /* M6.6.1 [뮤즈 #572] — 목표 pill·미션 칩·리뷰 카드·코칭 카드가 뜨거나 사라지는 순간에도 바로 재클램프 */
+      ['m62ReviewCard', 'm66Coach', 'm66MissionChip', 'm62Hud'].forEach(function (id) {
+        try {
+          var oe = document.getElementById(id); if (!oe) return;
+          var mo = new MutationObserver(function () {
+            try { m66ToastClamp(); } catch (e3) {}
+            try { if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { try { m66ToastClamp(); } catch (e4) {} }); } catch (e5) {}
+          });
+          mo.observe(oe, { attributes: true, attributeFilter: ['class', 'style', 'hidden'], childList: true, subtree: true, characterData: true });
+        } catch (e6) {}
+      });
     }
   } catch (eMO66) {}
 
@@ -908,6 +1009,9 @@
     openMissions: m66OpenMissions,
     missionsInfo: m66MissionsInfo,
     claimAttend: m66ClaimAttend,
+    dateKey: m66DateKey,
+    hirePrice: m66HirePrice,
+    hireRoleOfAct: m66HireRoleOfAct,
     claimMissionAll: m66ClaimMissionAll,
     openRoadmap: m66OpenRoadmap,
     showTalentToast: m66ShowTalentToast,
