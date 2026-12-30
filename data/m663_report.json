@@ -1,0 +1,473 @@
+{
+ "build": "M6.6.3",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m663_part": true,
+   "speed_buttons_1x_only": true,
+   "speed_clamp_tokens": true,
+   "afford_tokens": true,
+   "origin_map_tokens": true,
+   "float_absorb": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 21,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "ui": {
+   "count": 2,
+   "texts": [
+    "⏸",
+    "1x"
+   ],
+   "spds": [
+    "0",
+    "1"
+   ],
+   "active": "1",
+   "bodyCls": true,
+   "speed": 1,
+   "eff": 1,
+   "paused": false
+  },
+  "clamp": {
+   "r": {
+    "set3": 1,
+    "s1": 1,
+    "eff1": 1,
+    "ha": "function"
+   },
+   "r2": {
+    "set2": 1,
+    "s2": 1,
+    "active": "1"
+   },
+   "r3": {
+    "set0": 0,
+    "s0": 0,
+    "active0": "0"
+   },
+   "afterFake": {
+    "speed": 1,
+    "eff": 1,
+    "clicks": 1,
+    "clamps": 3
+   },
+   "paused": {
+    "speed": 0,
+    "active": "0"
+   },
+   "resumed": {
+    "speed": 1,
+    "active": "1"
+   }
+  },
+  "time": {
+   "m1": {
+    "dg": 0.9499999999999986,
+    "dw": 1.1820999999996276,
+    "paused": false,
+    "speed": 1,
+    "eff": 1
+   },
+   "m2": {
+    "dg": 0.9999999999999964,
+    "dw": 1.1666999999992549,
+    "paused": false,
+    "speed": 1,
+    "eff": 1
+   },
+   "m3": {
+    "dg": 2.9999999999999893,
+    "dw": 1.13410000000149,
+    "paused": false,
+    "speed": 1,
+    "eff": 3
+   },
+   "m4": {
+    "dg": 1.0000000000000036,
+    "dw": 1.175300000000745,
+    "paused": false,
+    "speed": 1,
+    "eff": 1
+   },
+   "qa": {
+    "qa": 3,
+    "eff": 3,
+    "speed": 1,
+    "userSpeed": 1
+   },
+   "ratios": [
+    0.8,
+    0.86,
+    2.65,
+    0.85
+   ]
+  },
+  "crafted": {
+   "key": "ha_v4_slot_1fc3dd5f-983f-a373_B",
+   "speed": 3,
+   "m663speed": 3
+  },
+  "afterReload": {
+   "speed": 1,
+   "eff": 1,
+   "active": "1",
+   "clampStat": 0,
+   "snapM663": {
+    "v": 1,
+    "notified": {},
+    "speed": 1
+   },
+   "spdBtns": [
+    "0",
+    "1"
+   ]
+  }
+ },
+ "S2": {
+  "targets": [
+   {
+    "id": "room5",
+    "kind": "room",
+    "label": "방 5",
+    "title": "방 5 지을 수 있어요!",
+    "cost": 400,
+    "floor": 0
+   },
+   {
+    "id": "corridor_ext",
+    "kind": "corridor_ext",
+    "label": "중앙 복도 연장",
+    "title": "중앙 복도 연장할 수 있어요!",
+    "cost": 390,
+    "floor": 0
+   },
+   {
+    "id": "floor2",
+    "kind": "floor",
+    "label": "2F",
+    "title": "2F 해금할 수 있어요!",
+    "cost": 3000,
+    "floor": 1
+   }
+  ],
+  "s1": {
+   "cur": {
+    "id": "corridor_ext",
+    "kind": "corridor_ext",
+    "label": "중앙 복도 연장",
+    "title": "중앙 복도 연장할 수 있어요!",
+    "cost": 390,
+    "floor": 0,
+    "at": 1798632886126
+   },
+   "text": "🎉 중앙 복도 연장할 수 있어요! 바로 가기",
+   "stats": {
+    "bannerShows": 1,
+    "bannerHides": 0,
+    "goClicks": 0,
+    "soundPlays": 1,
+    "blockedByOverlay": 0,
+    "conflictPauses": 0,
+    "speedClamps": 0,
+    "speedClicks": 0,
+    "qaSpeedSets": 0,
+    "notifiedMarks": 1,
+    "crossings": 1,
+    "errors": 0
+   }
+  },
+  "go2": {
+   "id": "room5",
+   "at": 1798632889224,
+   "ok": true,
+   "action": "roomSlot",
+   "slot": "derived_next_11_10"
+  },
+  "s3": {
+   "cur": {
+    "id": "floor2",
+    "kind": "floor",
+    "label": "2F",
+    "title": "2F 해금할 수 있어요!",
+    "cost": 3000,
+    "floor": 1,
+    "at": 1798632889875
+   },
+   "text": "🎉 2F 해금할 수 있어요! 바로 가기"
+  },
+  "go3": {
+   "id": "floor2",
+   "at": 1798632891360,
+   "ok": true,
+   "action": "floorCard",
+   "slot": null
+  },
+  "repeat": {
+   "bannerShows": 3,
+   "bannerHides": 3,
+   "goClicks": 2,
+   "soundPlays": 3,
+   "blockedByOverlay": 0,
+   "conflictPauses": 0,
+   "speedClamps": 0,
+   "speedClicks": 0,
+   "qaSpeedSets": 0,
+   "notifiedMarks": 3,
+   "crossings": 3,
+   "errors": 0
+  },
+  "reload": {
+   "notified": {
+    "corridor_ext": 1,
+    "room5": 1,
+    "floor2": 1
+   },
+   "snapNotified": {
+    "corridor_ext": 1,
+    "room5": 1,
+    "floor2": 1
+   },
+   "cash": 9000
+  },
+  "reloadRepeat": {
+   "bannerShows": 0,
+   "bannerHides": 0,
+   "goClicks": 0,
+   "soundPlays": 0,
+   "blockedByOverlay": 0,
+   "conflictPauses": 0,
+   "speedClamps": 0,
+   "speedClicks": 0,
+   "qaSpeedSets": 0,
+   "notifiedMarks": 0,
+   "crossings": 0,
+   "errors": 0
+  },
+  "shot_room": "/workspace/hotel-architect-project/screenshots/_m663_tmp/_s2_banner_room5.png",
+  "shot_floor": "/workspace/hotel-architect-project/screenshots/_m663_tmp/_s2_banner_floor2.png"
+ },
+ "S3": {
+  "day": 5,
+  "cards": [
+   {
+    "cand": "fa_5_0_ad10",
+    "job": "청소부",
+    "role": "cleaner",
+    "portrait": "clean",
+    "expected": "clean",
+    "roleKey": "clean",
+    "tag": "🧹 청소부 출신",
+    "src": "data:image/webp;base64,UklGRvA",
+    "loaded": true,
+    "nat": 112,
+    "loadedOk": true,
+    "h": 109
+   },
+   {
+    "cand": "fa_5_1_ad23",
+    "job": "바리스타",
+    "role": "server",
+    "portrait": "bartender",
+    "expected": "bartender",
+    "roleKey": "serve",
+    "tag": "☕ 바리스타 출신",
+    "src": "data:image/webp;base64,UklGRo4",
+    "loaded": true,
+    "nat": 112,
+    "loadedOk": true,
+    "h": 109
+   },
+   {
+    "cand": "fa_5_2_ad05",
+    "job": "요리사",
+    "role": "server",
+    "portrait": "chef",
+    "expected": "chef",
+    "roleKey": "serve",
+    "tag": "🍳 요리사 출신",
+    "src": "data:image/webp;base64,UklGRqA",
+    "loaded": true,
+    "nat": 112,
+    "loadedOk": true,
+    "h": 109
+   }
+  ],
+  "originMap": [
+   [
+    "요리사",
+    "chef",
+    "chef"
+   ],
+   [
+    "바리스타",
+    "bartender",
+    "bartender"
+   ],
+   [
+    "청소부",
+    "clean",
+    "clean"
+   ],
+   [
+    "프론트",
+    "front",
+    "front"
+   ],
+   [
+    "벨보이",
+    "build",
+    "build"
+   ],
+   [
+    "수영장 안전요원",
+    "gymkeeper",
+    "gymkeeper"
+   ],
+   [
+    "수리공",
+    "repair",
+    "repair"
+   ],
+   [
+    "DJ 호스트",
+    "dj",
+    "dj"
+   ],
+   [
+    "라운지 매니저",
+    "loungemgr",
+    "loungemgr"
+   ]
+  ],
+  "rows": [
+   {
+    "staff": "s_3",
+    "portrait": "front",
+    "role": "reception",
+    "valTxt": "💼 가치 440원",
+    "sellTxt": "💰 즉시 매각 440원"
+   },
+   {
+    "staff": "s_4",
+    "portrait": "clean",
+    "role": "cleaner",
+    "valTxt": "💼 가치 390원",
+    "sellTxt": "💰 즉시 매각 390원"
+   }
+  ],
+  "shot": "/workspace/hotel-architect-project/screenshots/_m663_tmp/_s3_fa.png"
+ },
+ "S4": {
+  "stack": {
+   "banner": [
+    94,
+    232,
+    290,
+    270
+   ],
+   "hud": [
+    6,
+    30,
+    252,
+    79
+   ],
+   "goal": [
+    6,
+    60,
+    252,
+    79
+   ],
+   "mission": null,
+   "toast": [
+    8,
+    144,
+    328,
+    228
+   ],
+   "toastH": 84,
+   "review": [
+    96,
+    83,
+    288,
+    140
+   ],
+   "coach": null,
+   "sideTools": [
+    336,
+    8,
+    370,
+    317
+   ],
+   "rail": [
+    332,
+    323,
+    378,
+    559
+   ],
+   "placed": {
+    "top": 232,
+    "vpTop": 81
+   }
+  },
+  "modal": {
+   "modalOpen": true,
+   "banner": null
+  },
+  "modalClosed": {
+   "banner": [
+    94,
+    83,
+    290,
+    121
+   ],
+   "txt": "🎉 2F 해금할 수 있어요! 바로 가기"
+  },
+  "short": {
+   "vp": [
+    384,
+    232
+   ],
+   "banner": [
+    94,
+    96,
+    290,
+    134
+   ],
+   "hud": [
+    6,
+    6,
+    252,
+    55
+   ],
+   "toast": [
+    70,
+    59,
+    314,
+    92
+   ],
+   "sideTools": [
+    346,
+    4,
+    370,
+    132
+   ],
+   "rail": [
+    332,
+    138,
+    378,
+    182
+   ]
+  },
+  "shot_s4": "/workspace/hotel-architect-project/screenshots/_m663_tmp/_s4_stack.png"
+ }
+}

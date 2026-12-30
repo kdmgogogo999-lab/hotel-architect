@@ -22,10 +22,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M6.6.2', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M6.6.3', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M6.6.2 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M6.6.3 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -56,7 +56,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M6.6.2 · 3D ISO';
+      if (line) line.textContent = 'M6.6.3 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -401,6 +401,16 @@ def main():
     # M6.5 [동명님 #14033] 게임 이름 변경 — "귀여운 호텔 키우기" → "나홀로 호텔 키우기" (저장 키 ha_* 불변)
     src = src.replace('귀여운 호텔 키우기', '나홀로 호텔 키우기')
 
+    # M6.6.3 [동명님 #15452] — 피클 스토어 출시 RC: 1배속 고정 (2x/3x 버튼 완전 제거)
+    src = must_replace(src,
+        '        <button class="spd-btn" data-spd="0">⏸</button>\n'
+        '        <button class="spd-btn active" data-spd="1">1x</button>\n'
+        '        <button class="spd-btn" data-spd="2">2x</button>\n'
+        '        <button class="spd-btn" data-spd="3">3x</button>',
+        '        <button class="spd-btn" data-spd="0" aria-label="일시정지">⏸</button>\n'
+        '        <button class="spd-btn active" data-spd="1" aria-label="1배속">1x</button>',
+        label='M6.6.3 1x speed buttons')
+
     # ---------- 1. CSS ----------
     css = read(PROJ / 'm15_style.css')
     assert css.strip().startswith('<style>') and css.strip().endswith('</style>')
@@ -473,9 +483,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M6.6.2 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M6.6.3 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.6.2 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.6.3 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -488,7 +498,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M6.6.2" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M6.6.3" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -606,10 +616,11 @@ def main():
     m66extras = read(PARTS / 'm66_retention_coaching.js')
     m661extras = read(PARTS / 'm661_visuals.js')
     m662fixes = read(PARTS / 'm662_fixes.js')
+    m663extras = read(PARTS / 'm663_store_rc.js')
     marker = '  // ---------- 입력 ----------\n'
     if src.count(marker) != 1:
         raise SystemExit('[build] input marker count ' + str(src.count(marker)))
-    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + m59extras + '\n' + m60extras + '\n' + m601extras + '\n' + m602extras + '\n' + m61extras + '\n' + m611extras + '\n' + m612extras + '\n' + m613extras + '\n' + m62extras + '\n' + m63extras + '\n' + m632extras + '\n' + m633extras + '\n' + m64extras + '\n' + m65extras + '\n' + m651extras + '\n' + m66extras + '\n' + m661extras + '\n' + m662fixes + '\n' + marker)
+    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + m59extras + '\n' + m60extras + '\n' + m601extras + '\n' + m602extras + '\n' + m61extras + '\n' + m611extras + '\n' + m612extras + '\n' + m613extras + '\n' + m62extras + '\n' + m63extras + '\n' + m632extras + '\n' + m633extras + '\n' + m64extras + '\n' + m65extras + '\n' + m651extras + '\n' + m66extras + '\n' + m661extras + '\n' + m662fixes + '\n' + m663extras + '\n' + marker)
 
     # ---------- 4e. rename 2D render and add dispatcher ----------
     src = must_replace(src, '\n  function render() {\n    const w = viewport.clientWidth, h = viewport.clientHeight;\n    ctx.clearRect(0, 0, w, h);',
@@ -623,8 +634,15 @@ def main():
     # ---------- 4e-2. M5.8: 타이틀/시작 화면이 열려 있는 동안 시뮬레이션 일시정지 ----------
     src = must_replace(src,
         '    if (speed > 0) {\n      acc += rawDt * speed;',
-        '    if (speed > 0 && !(typeof window !== "undefined" && window.__HA_M58__ && window.__HA_M58__.simPaused && window.__HA_M58__.simPaused())) {\n      acc += rawDt * speed;',
-        label='M5.8 title pause')
+        '    var __m663Sp = (typeof window !== "undefined" && typeof window.__HA_M663_EFF__ === "function") ? window.__HA_M663_EFF__(speed) : (speed > 1 ? 1 : speed);\n'
+        '    if (__m663Sp > 0 && !(typeof window !== "undefined" && window.__HA_M58__ && window.__HA_M58__.simPaused && window.__HA_M58__.simPaused())) {\n'
+        '      acc += rawDt * __m663Sp;',
+        label='M5.8 title pause + M6.6.3 1x speed clamp')
+    # M6.6.3 — 배속 버튼 클릭도 1배속 고정(1 초과는 1로 클램프)
+    src = must_replace(src,
+        '    speed = Number(btn.dataset.spd);\n  }));',
+        '    speed = Math.min(1, Math.max(0, Number(btn.dataset.spd) || 0)); /* M6.6.3 1x 고정 */\n  }));',
+        label='M6.6.3 1x speed click clamp')
 
     # ---------- 4f. boot: M3 view ----------
     src = must_replace(src,
@@ -1037,6 +1055,14 @@ def main():
         "    if (['restaurant', 'bar', 'spa', 'gym'].indexOf(z.type) === -1) continue;",
         "    if (['restaurant', 'bar', 'spa', 'gym', 'dancehall', 'skylounge'].indexOf(z.type) === -1) continue;",
         label='M6.4 base chooseService list')
+
+    # ===================== M6.6.3 =====================
+    # 피클 스토어 공개 전 클린 스캔 — 게임 코드 주석에 남아 있던 실명(동명님)을 중립 표기로 치환
+    n_pii = src.count('동명님') + src.count('동명')
+    src = src.replace('동명님', '기획').replace('동명', '기획')
+    if '동명' in src:
+        raise SystemExit('[build] M6.6.3 clean scan: 실명 잔존')
+    print('[build] M6.6.3 clean scan sanitized tokens:', n_pii)
 
     OUT.write_text(src, encoding='utf-8')
     # M4.6 — 호텔 로비 BGM 루프본을 미니앱 폴더로 동봉 (상대경로 src="hotel_lobby_bgm_loop.mp3")

@@ -325,7 +325,7 @@
     return log;
   }
   function m61MigrationRecord(rep, from) {
-    return { at: Date.now(), build: 'M6.6.2', from: from || 'unknown', dupUids: rep.dupUids || 0, removed: rep.removed || 0,
+    return { at: Date.now(), build: 'M6.6.3', from: from || 'unknown', dupUids: rep.dupUids || 0, removed: rep.removed || 0,
       crossRemoved: rep.crossRemoved || 0, dedupedSame: rep.dedupedSame || 0, floorFix: rep.floorFix || 0,
       ambiguous: (rep.ambiguous || []).slice(0, 50).map(function (a) { return { uid: a.uid, itemId: a.itemId, picked: a.floor, candidates: a.candidates, margin: a.margin }; }),
       ambiguousCount: (rep.ambiguous || []).length,
@@ -345,7 +345,7 @@
         dedupedSame: mig.dedupedSame || 0, floorFix: mig.floorFix || 0, ambiguousCount: mig.ambiguousCount || (mig.ambiguous ? mig.ambiguous.length : 0), ambiguous: mig.ambiguous || [], counts: mig.counts || [] };
       var firstKey = m653FirstKey(skey);
       var diagKey = m653DiagKey(skey);
-      var rec = { version: 1, key: firstKey, slotId: slotId, slotName: slot ? (slot.name || null) : null, build: 'M6.6.2', at: now, source: summary.from, summary: summary };
+      var rec = { version: 1, key: firstKey, slotId: slotId, slotName: slot ? (slot.name || null) : null, build: 'M6.6.3', at: now, source: summary.from, summary: summary };
       if (extra && extra.reason) { rec.reason = extra.reason; summary.reason = extra.reason; }
       if (extra && extra.audit) {
         rec.audit = { summary: extra.audit.summary, issueCount: (extra.audit.issues || []).length, issues: (extra.audit.issues || []).slice(0, 60), signature: extra.audit.signature };
@@ -386,7 +386,7 @@
       /* ② 슬롯별 최신 진단/메타 — 매 오염 로드 갱신 (다른 슬롯 키는 건드리지 않음) */
       var prevDiag = m653ReadJson(diagKey) || {};
       var firstAt = existingFirst ? (existingFirst.firstBackupAt || existingFirst.at || null) : (firstWritten ? now : null);
-      var diag = { version: 1, build: 'M6.6.2', key: diagKey, slotId: slotId, slotName: slot ? (slot.name || null) : null,
+      var diag = { version: 1, build: 'M6.6.3', key: diagKey, slotId: slotId, slotName: slot ? (slot.name || null) : null,
         at: now, source: summary.from, reason: rec.reason || (existingFirst && existingFirst.reason) || null,
         firstBackupKey: firstKey, firstBackupAt: firstAt,
         diagCount: (typeof prevDiag.diagCount === 'number' ? prevDiag.diagCount : 0) + 1,
@@ -417,7 +417,7 @@
       var first = m653ReadJson(m653FirstKey(sid));
       var diag = m653ReadJson(m653DiagKey(sid));
       if (first) {
-        return { version: 1, build: 'M6.6.2', slotId: sid, slotName: slot ? (slot.name || null) : null, legacy: false,
+        return { version: 1, build: 'M6.6.3', slotId: sid, slotName: slot ? (slot.name || null) : null, legacy: false,
           firstBackupKey: m653FirstKey(sid), firstBackupAt: first.firstBackupAt || first.at || null,
           diagKey: m653DiagKey(sid), diagCount: diag ? (diag.diagCount || 0) : 0,
           at: (diag && diag.at) || first.at || null, source: (diag && diag.source) || first.source || null,
@@ -431,14 +431,14 @@
       var legMeta = m653ReadJson(M651_BACKUP_META_KEY);
       if (legRec && m653LegacyUsable(legRec, sid)) {
         var lm = legMeta || {};
-        return { version: 1, build: 'M6.6.2', slotId: lm.slotId !== undefined ? lm.slotId : (legRec.slotId !== undefined ? legRec.slotId : null), slotName: slot ? (slot.name || null) : null, legacy: true, legacyKey: M651_BACKUP_KEY,
+        return { version: 1, build: 'M6.6.3', slotId: lm.slotId !== undefined ? lm.slotId : (legRec.slotId !== undefined ? legRec.slotId : null), slotName: slot ? (slot.name || null) : null, legacy: true, legacyKey: M651_BACKUP_KEY,
           firstBackupKey: M651_BACKUP_KEY, firstBackupAt: lm.firstBackupAt || (lm.summary && lm.summary.at) || legRec.at || lm.at || null,
           diagKey: M651_BACKUP_META_KEY, diagCount: 1, at: lm.at || legRec.at || null, source: lm.source || legRec.source || null,
           reason: lm.reason || legRec.reason || null, audit: lm.audit || (legRec.audit ? { summary: legRec.audit.summary, issueCount: legRec.audit.issueCount, signature: legRec.audit.signature } : null),
           summary: lm.summary || legRec.summary || null, latestDiag: null };
       }
       if (legMeta && m653LegacyUsable(legMeta, sid)) {
-        return { version: 1, build: 'M6.6.2', slotId: legMeta.slotId !== undefined ? legMeta.slotId : null, slotName: slot ? (slot.name || null) : null, legacy: true, legacyKey: M651_BACKUP_KEY,
+        return { version: 1, build: 'M6.6.3', slotId: legMeta.slotId !== undefined ? legMeta.slotId : null, slotName: slot ? (slot.name || null) : null, legacy: true, legacyKey: M651_BACKUP_KEY,
           firstBackupKey: M651_BACKUP_KEY, firstBackupAt: legMeta.firstBackupAt || legMeta.at || null, diagKey: M651_BACKUP_META_KEY, diagCount: 1, at: legMeta.at || null,
           source: legMeta.source || null, reason: legMeta.reason || null, audit: legMeta.audit || null, summary: legMeta.summary || null, latestDiag: null };
       }
@@ -523,7 +523,7 @@
   }
   function m61AuditFloorHealth(floors, opts) {
     opts = opts || {};
-    var out = { version: 1, build: 'M6.6.2', at: Date.now(), ok: true, corrupt: false, issues: [],
+    var out = { version: 1, build: 'M6.6.3', at: Date.now(), ok: true, corrupt: false, issues: [],
       summary: { floorMismatch: 0, missingRequired: 0, ghostZone: 0, zoneViolation: 0, orphanNoHint: 0, dupUid: 0, misplacedRequired: 0, surplusRequired: 0 },
       counts: [], signature: '' };
     try {
@@ -679,7 +679,7 @@
     return out;
   }
   function m61AuditRecord(audit, from, mig) {
-    return { at: Date.now(), build: 'M6.6.2', from: from || 'restore', reason: 'unique_uid_corruption', corrupt: !!(audit && audit.corrupt),
+    return { at: Date.now(), build: 'M6.6.3', from: from || 'restore', reason: 'unique_uid_corruption', corrupt: !!(audit && audit.corrupt),
       summary: audit ? audit.summary : null, issues: (audit && audit.issues ? audit.issues.slice(0, 60) : []), signature: audit ? audit.signature : '',
       migration: mig ? { dupUids: mig.dupUids || 0, removed: mig.removed || 0, crossRemoved: mig.crossRemoved || 0, ambiguousCount: mig.ambiguousCount || 0 } : null, backupKey: null };
   }
@@ -828,7 +828,7 @@
           }
         }
       }
-      var pin = { version: 1, build: 'M6.6.2', kind: 'restore_candidate', key: key,
+      var pin = { version: 1, build: 'M6.6.3', kind: 'restore_candidate', key: key,
         schema: 4, slotId: sid, slotName: slot.name || null, buf: buf,
         revision: rec.revision, savedAt: rec.savedAt, checksum: rec.checksum, state: rec.state,
         pinnedAt: nowMs,
@@ -3046,7 +3046,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.6.2',
+        build: 'M6.6.3',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },
@@ -3177,7 +3177,7 @@
             try {
               var curSnap = snapshot();
               var curBody = JSON.stringify(curSnap);
-              var pre = { version: 1, build: 'M6.6.2', slotId: sid, slotName: active.name || null, at: preAt, reason: 'pre_restore',
+              var pre = { version: 1, build: 'M6.6.3', slotId: sid, slotName: active.name || null, at: preAt, reason: 'pre_restore',
                 checksum: (typeof hashStr === 'function') ? hashStr(curBody) : null, state: curBody,
                 audit: M61.integrity.lastAudit ? { summary: M61.integrity.lastAudit.summary, signature: M61.integrity.lastAudit.signature, issueCount: (M61.integrity.lastAudit.issues || []).length } : null };
               localStorage.setItem(preKey, JSON.stringify(pre));
@@ -3264,7 +3264,7 @@
           try {
             var slot = m653ActiveSlot(); var sid = slot ? String(slot.id) : 'legacy';
             var first = m653ReadFirstBackup();
-            var out = { exportedAt: Date.now(), build: 'M6.6.2', slotId: slot ? String(slot.id) : null, slotName: slot ? (slot.name || null) : null,
+            var out = { exportedAt: Date.now(), build: 'M6.6.3', slotId: slot ? String(slot.id) : null, slotName: slot ? (slot.name || null) : null,
               firstBackupKey: m653FirstKey(sid), firstBackupAt: first ? (first.firstBackupAt || first.at || null) : null,
               firstBackup: first, latestDiag: m653ReadJson(m653DiagKey(sid)), preRestoreAt: (m653ReadJson(m653PreKey(sid)) || {}).at || null, legacyCompatibleKey: M651_BACKUP_KEY };
             return JSON.stringify(out);

@@ -346,7 +346,7 @@
     /* ---------------- 4) 공개 API (M6.1.2) ---------------- */
     try {
       window.__HA_M612__ = {
-        build: 'M6.6.2',
+        build: 'M6.6.3',
         bump: m612Bump,
         stats: function () { return m612Json(M612.stats) || {}; },
         resetStats: function () {

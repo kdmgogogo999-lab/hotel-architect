@@ -1077,7 +1077,7 @@
           s = s.replace(/3×3/g, '4×4');
           if (info.key === 'restaurant' && G && G.cash < M52_PRICES.restaurant) {
             var need = Math.max(0, Math.ceil(M52_PRICES.restaurant - G.cash));
-            return '4/5 · 레스토랑 ' + M52_NUM(M52_PRICES.restaurant) + '원까지 ' + M52_NUM(need) + '원! 손님을 맞이하며 모아요 (3x 추천)';
+            return '4/5 · 레스토랑 ' + M52_NUM(M52_PRICES.restaurant) + '원까지 ' + M52_NUM(need) + '원! 손님을 맞이하며 모아요';
           }
         }
       } catch (e0) {}
@@ -1113,7 +1113,7 @@
     };
   } catch (eSI52) {}
 
-  /* ✅ 바로 설치: 레스토랑 자금이 모자라면 3x로 모으기 모드 */
+  /* ✅ 바로 설치: 레스토랑 자금이 모자라면 손님 맞이하며 모으기 모드 (M6.6.3 1x 고정) */
   try {
     var __m52GuideAuto = m46GuideAuto;
     m46GuideAuto = function () {
@@ -1122,9 +1122,8 @@
           var info = m46StepInfo();
           if (info && info.key === 'restaurant' && G.cash < M52_PRICES.restaurant) {
             try { if (m43Preset) m43CancelPreset(true); } catch (e0) {}
-            try { var sb = document.querySelector('.spd-btn[data-spd="3"]'); if (sb) sb.click(); } catch (e1) {}
             var need = Math.ceil(M52_PRICES.restaurant - G.cash);
-            try { showToast('💰 레스토랑까지 ' + M52_NUM(need) + '원 남았어요 · 3x로 손님 맞이하며 모아요!'); } catch (e2) {}
+            try { showToast('💰 레스토랑까지 ' + M52_NUM(need) + '원 남았어요 · 손님을 맞이하며 모아요!'); } catch (e2) {}
             try { m46Refresh(true); } catch (e3) {}
             return false;
           }

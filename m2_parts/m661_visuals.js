@@ -15,7 +15,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.2';
+  var B = 'M6.6.3';
 
   /* ===================== 1) 인재 시장 초상화 (M6.6.2 수인 3D 포트레이트 · 112px WebP data-URI) ===================== */
   /* 베이크: bake_m662_anthro.py → m662_portraits.json → embed_m662_portraits.py (직접 렌더 3D 상반신 3/4샷) */
@@ -57,20 +57,28 @@
 
   function esc661(v) { try { return (typeof esc === 'function') ? esc(v) : String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); } catch (e) { return String(v == null ? '' : v); } }
 
-  /* 직업 문자열 → 수인 초상화 키 (role 이 없는 레거시 호출용 · 6개 직업 각각 다른 초상화) */
-  function m661JobKey(job) {
+  /* 출신(job) → 수인 초상화 키 1:1 매핑 (M6.6.3 — 스카우트 카드 출신 ↔ 초상화 100% 일치)
+   *   요리사 → 레서판다(chef) · 바리스타 → 아기 여우(bartender) · 청소부 → 구름양(clean)
+   *   프론트 → 롭이어 토끼(front) · 벨보이 → 북극곰(build) · 수영장/헬스 → 펭귄(gymkeeper)
+   *   수리 → 비버(repair) · DJ → 치즈 고양이(dj) · 라운지 → 시바(loungemgr) */
+  function m661OriginKey(job) {
     var j = String(job || '');
+    if (!j) return null;
     if (j.indexOf('요리') !== -1) return 'chef';
     if (j.indexOf('청소') !== -1) return 'clean';
-    if (j.indexOf('프론트') !== -1) return 'front';
-    if (j.indexOf('벨보이') !== -1) return 'build';
-    if (j.indexOf('바리스타') !== -1) return 'bartender';
-    if (j.indexOf('바텐') !== -1) return 'bartender';
-    if (j.indexOf('수영') !== -1) return 'gymkeeper';
-    if (j.indexOf('헬스') !== -1) return 'gymkeeper';
-    if (j.indexOf('DJ') !== -1 || j.indexOf('댄스') !== -1) return 'dj';
+    if (j.indexOf('프론트') !== -1 || j.indexOf('리셉션') !== -1) return 'front';
+    if (j.indexOf('벨보이') !== -1 || j.indexOf('인부') !== -1) return 'build';
+    if (j.indexOf('바리스타') !== -1 || j.indexOf('바텐') !== -1) return 'bartender';
+    if (j.indexOf('수영') !== -1 || j.indexOf('헬스') !== -1 || j.indexOf('휘트니스') !== -1) return 'gymkeeper';
+    if (j.indexOf('수리') !== -1) return 'repair';
+    if (j.toUpperCase().indexOf('DJ') !== -1 || j.indexOf('댄스') !== -1) return 'dj';
     if (j.indexOf('라운지') !== -1) return 'loungemgr';
-    return 'front';
+    if (j.indexOf('서빙') !== -1 || j.indexOf('콩이') !== -1) return 'serve';
+    return null;
+  }
+  /* 직업 문자열 → 수인 초상화 키 (레거시 호출용 · 6개 직업 각각 다른 초상화) */
+  function m661JobKey(job) {
+    return m661OriginKey(job) || 'front';
   }
   /* 게임 직종(role) → 수인 초상화 키 = 3D 본체 직종과 100% 일치 */
   function m661RoleKey(role) { return M661_ROLE_KEY[role] || 'front'; }
@@ -80,6 +88,14 @@
     if (job) return m661JobKey(job);
     return 'front';
   }
+  /* M6.6.3 — 스카우트 카드·블라인드 공개 모달은 "출신(job)" 우선 → 출신 동물 초상화 1:1 일치
+   *   (요리사 출신 → 레서판다 · 바리스타 출신 → 아기 여우 · 수영장 출신 → 펭귄)
+   *   출신 job 이 없을 때만 합류 직종(role) 초상화로 폴백 */
+  function m661OriginPortraitKey(role, job) {
+    var ok = m661OriginKey(job);
+    if (ok) return ok;
+    return m661PortraitKey(role, '');
+  }
 
   /* ---------- 인재 시장 스카우트 카드: 초상화 + 이름 ★등급 + 핵심 스탯 1~2개 · 일당 + [스카우트 가격] ---------- */
   function m661ScoutCardHtml(c, can) {
@@ -87,7 +103,7 @@
       if (!c) return '';
       M661.stats.faCards++;
       var job = c.job || '';
-      var pk = m661PortraitKey(c.role, job);
+      var pk = m661OriginPortraitKey(c.role, job);
       var uri = M661_PORTRAITS[pk] || M661_PORTRAITS.front;
       var jobEmoji = (typeof M37_JOB_EMOJI !== 'undefined' && M37_JOB_EMOJI[job]) || '👤';
       var keys = (typeof M34_STAT_KEYS !== 'undefined') ? M34_STAT_KEYS : ['cook', 'kind', 'clean', 'repair', 'manage'];
@@ -129,7 +145,7 @@
   /* 블라인드 구인광고 공개(리빌) 모달용 큰 얼굴 */
   function m661RoleFaceHtml(role, size, job) {
     try {
-      var pk = m661PortraitKey(role, job);
+      var pk = m661OriginPortraitKey(role, job);
       var uri = M661_PORTRAITS[pk] || M661_PORTRAITS.front;
       var sz = size || 72;
       return '<span class="m661-bigface m661-face-' + pk + '" data-portrait="' + pk + '" style="width:' + sz + 'px;height:' + sz + 'px;background:' + (M661_PORTRAIT_META[pk] ? M661_PORTRAIT_META[pk].bg : '#FFF1E4') + '">' +
@@ -171,7 +187,7 @@
           '<div class="m661-top"><b class="m661-name">' + (roleInfo.emoji || '👤') + ' ' + esc661(label) + '</b>' +
             '<span class="m661-role">' + esc661(roleName) + ' · Lv.' + lv + '</span>' +
             '<span class="m38-star m661-star" aria-label="별 ' + starN + '">' + stars + '</span>' + (isListed ? ' <span class="m38-listed-badge">📋 등록 중</span>' : '') + '</div>' +
-          '<div class="m661-stats">' + top + '<span class="m661-val">💼 가치 <b>' + Number(val).toLocaleString() + '원</b></span></div>' +
+          '<div class="m661-stats">' + top + '<span class="m661-val">💼 가치 <b>' + Number(offer > 0 ? offer : val).toLocaleString() + '원</b></span></div>' +
           '<div class="m661-act-row">' +
             (isListed ? '' : '<button class="m38-btn m661-btn-list" type="button" data-list="' + esc661(s.id) + '">📋 인재 등록</button>') +
             '<button class="m38-btn go m661-btn-sell" type="button" data-sell="' + esc661(s.id) + '" data-price="' + offer + '" data-buyer="' + esc661(buyer) + '"' + (info.canSell === false ? ' disabled' : '') + '>💰 즉시 매각 ' + Number(offer).toLocaleString() + '원</button>' +
@@ -901,6 +917,8 @@
     jobKey: m661JobKey,
     roleKey: m661RoleKey,
     portraitKey: m661PortraitKey,
+    originKey: m661OriginKey,
+    originPortraitKey: m661OriginPortraitKey,
     scoutCardHtml: m661ScoutCardHtml,
     staffFaceHtml: m661StaffFaceHtml,
     roleFaceHtml: m661RoleFaceHtml,

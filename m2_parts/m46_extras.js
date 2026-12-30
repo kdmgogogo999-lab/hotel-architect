@@ -435,9 +435,7 @@
     var easyOn = (typeof m40EasyOn !== 'undefined') ? m40EasyOn : false;
     var k = info.key;
     if (k === 'welcome') {
-      var sp = (typeof speed !== 'number') ? 1 : speed;
-      if (sp < 2 && m46FindVisible('.spd-btn[data-spd="2"]')) return { sel: '.spd-btn[data-spd="2"]', label: '' };
-      if (sp < 3 && m46FindVisible('.spd-btn[data-spd="3"]')) return { sel: '.spd-btn[data-spd="3"]', label: '' };
+      /* M6.6.3 — 1배속 고정: 배속 버튼 안내·대상 없음 */
       return { sel: null, label: '' };
     }
     if (k === 'room') {
@@ -471,11 +469,7 @@
     var st = m46State();
     var k = info.key;
     if (k === 'welcome') {
-      var note = '';
-      var sp = (typeof speed !== 'number') ? 1 : speed;
-      if (sp < 2) note = ' 위쪽 [2x]를 누르면 더 빨리 볼 수 있어요!';
-      else if (sp < 3) note = ' [3x]로 조금 더 빨리 볼까요?';
-      return '안녕하세요! 호텔 관리인이에요 🛎️ 첫 손님이 로비로 오고 있어요.' + note;
+      return '안녕하세요! 호텔 관리인이에요 🛎️ 첫 손님이 로비로 오고 있어요.';
     }
     if (k === 'room') {
       if (m43Preset && m43Preset.preset && m43Preset.preset.zone === 'room') {
@@ -911,8 +905,7 @@
       if (!model || model.mode !== 'tutorial') return false;
       var k = model.key;
       if (k === 'welcome') {
-        var sb = m46FindVisible('.spd-btn[data-spd="2"]') || m46FindVisible('.spd-btn[data-spd="3"]');
-        if (sb && sb.click) sb.click();
+        /* M6.6.3 — 1배속 고정: 배속 클릭 없이 안내만 갱신 */
         m46Refresh(true);
         return true;
       }
@@ -1456,7 +1449,7 @@
 
   try {
     window.__HA_M46__ = {
-      build: 'M6.6.2',
+      build: 'M6.6.3',
       presets: function () {
         return M43_PRESETS.map(function (p) { return { key: p.key, zone: p.zone, name: p.name, short: p.short, w: p.w, h: p.h, floor: p.floor, items: p.items.slice(), sub: p.sub, rotates: !!p.m46Rotates }; });
       },
@@ -1562,6 +1555,6 @@
   try {
     if (window.__HA_M46__) {
       window.__HA_M46__.firstSale = function () { return !!(m46State() || {}).firstSale; };
-      window.__HA_M46__.copyVersion = 'M6.6.2';
+      window.__HA_M46__.copyVersion = 'M6.6.3';
     }
   } catch (eEx47) {}

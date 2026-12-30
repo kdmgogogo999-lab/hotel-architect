@@ -1,0 +1,144 @@
+{
+ "build": "M6.6.3",
+ "target_dir": "/workspace/mini-apps/hotel-tycoon",
+ "generated_at": "2026-12-30",
+ "patterns_checked": [
+  "실명(강동명/동명)",
+  "전화번호(010-4144-0658 / 일반 휴대폰 형식)",
+  "이메일(kdmgogogo999@gmail.com / 일반 이메일 형식)",
+  "핸들(@kangdongmyeong9)",
+  "주민번호 형태(생년월일6+성별1~8+6자리)"
+ ],
+ "file_count": 21,
+ "files": [
+  {
+   "file": "h7-caf-counter-bell-tap.mp3",
+   "size": 7984,
+   "sha256": "ecde6d5e492fa585",
+   "kind": "binary"
+  },
+  {
+   "file": "hotel_lobby_bgm_loop.mp3",
+   "size": 451532,
+   "sha256": "72b798ac5f9559a0",
+   "kind": "binary"
+  },
+  {
+   "file": "index.html",
+   "size": 3062703,
+   "sha256": "3b0cf0ac6bb79c16",
+   "kind": "text"
+  },
+  {
+   "file": "m3_atlas_0.webp",
+   "size": 352506,
+   "sha256": "4eb626cca1a0cc43",
+   "kind": "binary"
+  },
+  {
+   "file": "m3_atlas_1.webp",
+   "size": 465944,
+   "sha256": "6f2c4b6053cd7b43",
+   "kind": "binary"
+  },
+  {
+   "file": "m3_atlas_2.webp",
+   "size": 437532,
+   "sha256": "2b8ca05c5502e3ab",
+   "kind": "binary"
+  },
+  {
+   "file": "m3_atlas_3.webp",
+   "size": 508880,
+   "sha256": "26327da7b99d3691",
+   "kind": "binary"
+  },
+  {
+   "file": "m3_atlas_4.webp",
+   "size": 592994,
+   "sha256": "0ad75745982c6ab2",
+   "kind": "binary"
+  },
+  {
+   "file": "m3_atlas_5.webp",
+   "size": 168642,
+   "sha256": "805e69aa1a14e079",
+   "kind": "binary"
+  },
+  {
+   "file": "m3_atlas_shadow.webp",
+   "size": 3320,
+   "sha256": "0bd77d595bc18a71",
+   "kind": "binary"
+  },
+  {
+   "file": "m60_kong_atlas.webp",
+   "size": 19270,
+   "sha256": "a2e60b76fe41250e",
+   "kind": "binary"
+  },
+  {
+   "file": "m662_anthro_atlas.webp",
+   "size": 85192,
+   "sha256": "f392b68d7ac875da",
+   "kind": "binary"
+  },
+  {
+   "file": "sfx-caf-register-drawer-ding.mp3",
+   "size": 7357,
+   "sha256": "78df3a3ce5fdaad1",
+   "kind": "binary"
+  },
+  {
+   "file": "sfx-pick-health-heart-blip.mp3",
+   "size": 4222,
+   "sha256": "187a5d72a7873405",
+   "kind": "binary"
+  },
+  {
+   "file": "sfx-sting-level-up-marimba.mp3",
+   "size": 10700,
+   "sha256": "e5f202ad5ec07753",
+   "kind": "binary"
+  },
+  {
+   "file": "sfx-sting-quest-complete-harp.mp3",
+   "size": 15507,
+   "sha256": "21f02bd512d918c1",
+   "kind": "binary"
+  },
+  {
+   "file": "sfx-toon-balloon-pop-snap.mp3",
+   "size": 3177,
+   "sha256": "70c32aed423bc5be",
+   "kind": "binary"
+  },
+  {
+   "file": "sfx-toon-bubble-pop-cute.mp3",
+   "size": 2550,
+   "sha256": "c8968be9f7d13918",
+   "kind": "binary"
+  },
+  {
+   "file": "sfx-toon-powerup-spark-rise.mp3",
+   "size": 7148,
+   "sha256": "d36d75f3f00cec55",
+   "kind": "binary"
+  },
+  {
+   "file": "sfx-uifx-click-soft-pluck.mp3",
+   "size": 2759,
+   "sha256": "f2e4a79aedb1d441",
+   "kind": "binary"
+  },
+  {
+   "file": "sfx-uifx-error-soft-bonk.mp3",
+   "size": 3177,
+   "sha256": "80c5d21f8199f332",
+   "kind": "binary"
+  }
+ ],
+ "hits": [],
+ "hit_count": 0,
+ "pass": true
+}

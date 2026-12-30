@@ -9,7 +9,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.2';
+  var B = 'M6.6.3';
   var M651 = {
     build: B,
     stats: { ratingLift: 0, ratingDrift: 0, ratingDriftBlocked: 0, ratingLiftBlocked: 0, patrolMoves: 0, patrolStops: 0, patrolEmotes: 0, tipMerged: 0, hudLabels: 0, migrationNotices: 0, auditNotices: 0, errors: 0 },

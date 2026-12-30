@@ -310,8 +310,6 @@
       var sel = model.targetSel || '';
       var k = model.key;
       if (k === 'welcome') {
-        if (sel === '.spd-btn[data-spd="2"]') return '💡 [2x]를 누르면 손님이 더 빨리 와요!';
-        if (sel === '.spd-btn[data-spd="3"]') return '💡 [3x]로 조금 더 빨리 볼까요?';
         return '💡 첫 손님이 로비로 오고 있어요.';
       }
       if (k === 'room') {
@@ -627,7 +625,7 @@
 
     try {
       window.__HA_M49__ = {
-        build: 'M6.6.2',
+        build: 'M6.6.3',
         lines: function () { return M49_LINES.slice(); },
         moods: function () { return M49_LINE_MOODS.slice(); },
         story: function () { return JSON.parse(JSON.stringify(M49_STORY)); },
@@ -661,6 +659,6 @@
         resetGuideObserver: function () { m49LastObsKey = null; return true; },
         pending: function () { return !!m49PendingNew; }
       };
-      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.6.2'; } catch (eV) {}
+      try { if (window.__HA_M46__) window.__HA_M46__.copyVersion = 'M6.6.3'; } catch (eV) {}
     } catch (eAPI) {}
   })();

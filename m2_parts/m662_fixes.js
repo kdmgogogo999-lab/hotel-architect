@@ -9,7 +9,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.2';
+  var B = 'M6.6.3';
   var M662 = {
     build: B,
     stats: { floatCalls: 0, floatIn: 0, floatOut: 0, floatMerged: 0, floatCapped: 0, floatDroppedAmt: 0,
@@ -61,13 +61,22 @@
           continue;
         }
         if (outRev.length >= FLOAT_MAX_REV) {
-          /* 상한 초과: 근처(2.2타일) 합산 가능한 표시가 있으면 흡수, 아니면 버림 */
+          /* 상한 초과(M6.6.3 · 뮤즈 #578 P2): 근처(2.3타일) 합산 가능한 표시가 있으면 흡수,
+             멀리 있어도 가장 가까운 +원 표시에 합산해 표시 합계 = 실제 합계 일치(drop 0) */
           var nb = null, nbD = 1e9;
           for (var k2 = 0; k2 < outRev.length; k2++) {
             var o2 = outRev[k2];
             if ((o2.suffix || '') !== (x.suffix || '')) continue;
             var d2 = Math.hypot((o2.x - x.x) / T, (o2.y - x.y) / T);
             if (d2 <= 2.3 && d2 < nbD) { nbD = d2; nb = o2; }
+          }
+          if (!nb) {
+            for (var k3 = 0; k3 < outRev.length; k3++) {
+              var o3 = outRev[k3];
+              if ((o3.suffix || '') !== (x.suffix || '')) continue;
+              var d3 = Math.hypot((o3.x - x.x) / T, (o3.y - x.y) / T);
+              if (d3 < nbD) { nbD = d3; nb = o3; }
+            }
           }
           if (nb) { nb.amt += x.amt; nb.merged = (nb.merged || 0) + 1; merged++; }
           else { dropped++; droppedAmt += x.amt; }

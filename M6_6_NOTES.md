@@ -1,3 +1,51 @@
+# M6.6.3 — 「나홀로 호텔 키우기」 피클 스토어 출시 RC (1x 고정 · 달성 배너 · 클린 스캔)
+
+- 빌드: `BUILD=M6.6.3` · `data-build-end="M6.6.3"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.3`
+- 소스: `m2_parts/m663_store_rc.js`(신규 — 1x 고정·달성 배너·G.m663.notified) · `m2_parts/m661_visuals.js`(출신→수인 초상화 1:1 · 매각 카드 가치=매각가) · `m2_parts/m662_fixes.js`(`+원` 상한 초과분 합산) + `build_m3.py`(2x/3x 버튼 HTML 제거 · 루프/클릭 1x 클램프 · m663 주입 · 실명 토큰 치환)
+- 검증: `tests/m663_store_rc_qa.py` S0~S4 ALL PASS (`data/m663_report.json`) · 회귀 `tests/m662_anthro_and_p2_qa.py`·`tests/m661_p1_and_visuals_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`
+- 스크린샷: `screenshots/m663_1x_and_afford_banner.png` · `screenshots/m663_talent_origin_match.png`
+
+## 1) 피클 스토어 출시용 1배속 고정 (동명님 #15452)
+- `build_m3.py`: HTML 의 `.speed-group` 에서 `data-spd="2"`(2x)·`data-spd="3"`(3x) 버튼을 **빌드 단계에서 완전 제거** → `⏸`(일시정지) / `1x` 두 개만 존재. 배속 버튼 클릭 핸들러도 `Math.min(1, Math.max(0, Number(btn.dataset.spd) || 0))` 로 클램프.
+- `m663_store_rc.js`: 일반 API `window.setSpeed(n)` / `__HA.setSpeed` / `__HA_M663__.setSpeed` — 1 초과는 항상 `1`, 0 이하는 `0`(일시정지)으로 클램프 + 활성 버튼 동기화. `.speed-group` 클릭 캡처 리스너로 가짜 2x/3x 버튼을 주입해 눌러도 1 로 클램프. 250ms 틱 `enforceSpeed()` 로 `speed>1` 이면 1 로 되돌림.
+- 메인 루프: `var __m663Sp = window.__HA_M663_EFF__ ? __HA_M663_EFF__(speed) : (speed>1?1:speed)` 로 시뮬레이션 시간 가속을 1x 이하로 제한.
+- 저장/복원: `snapshot` 에 `m663`(`{v, notified, speed}` · speed ≤1) 포함, `restoreSnap` 에서 스냅샷의 `speed`(또는 `m663.speed`)가 2/3 이어도 항상 1 이하로 클램프. `newGame/newGoshiwonGame/newEmptyGame` 래핑으로 배너 기준선 초기화.
+- QA 전용 분리: `window.__HA_QA_SPEED__(n)` 로만 3배속 시간 가속(0~3, `null`/`'off'` 해제). 유저 화면·DOM 클릭·키보드·일반 API 로는 2배속/3배속 진입 불가.
+- QA S1: UI `⏸`/`1x` 2개만 · `setSpeed(3)`→1 · 가짜 3x 버튼 클릭→1 · ⏸/1x 클릭 동작 · 실제 게임 시간 1x(setSpeed(3) 후에도 ≈1x) · `__HA_QA_SPEED__(3)`만 ≈3x · `snapshot.speed=3`/`m663.speed=3` 저장본 리로드 후 1 클램프.
+
+## 2) 돈 모이면 즉시 뜨는 실시간 "🎉 OO 지을 수 있어요!" 배너 (동명님 #15444)
+- `m663_store_rc.js` — 250ms 틱마다 잔액과 다음 핵심 목표를 비교, 잔액이 목표 금액 이상이 되는 첫 순간 `#m663Afford` 알약 배너(`🎉 OO 지을 수 있어요!` + `[바로 가기]`) + `AudioFX.play('ding')`(띵동) 표시(4.6초).
+- 목표(아직 미보유/미해금인 "다음" 항목만): `방 1~6`(400원 = 최저 객실 패키지) · `중앙 복도 연장`(현재 층 견적 동적 비용) · `2F~5F 해금`(`__HA_M61__.unlockCost` 3,000/5,000/8,000/12,000) · `레스토랑 4,500` → `바 8,000` → `헬스장 15,000` → `댄스홀 6,000` → `스카이라운지 9,000`(시설은 앞 시설 완공 순서).
+- 중복 방지: `G.m663.notified[id]=1`(스냅샷 저장) — 항목별 1회. 잔액이 줄었다 다시 모여도 재알림 0, 리로드 후에도 0.
+- `[바로 가기]`: 방 → 해당 방 자리 슬롯 카드(`__HA_M63__.openSlotCard`), 복도 연장 → 복도 연장 슬롯 카드, 시설 → 해당 층 이동 후 시설 슬롯 카드(없으면 `[시설]` 선택 모달), 층 → `switchFloor`(잠긴 층이면 해금 확인 카드). **돈 소비 없음**(미리보기/확인 단계까지만).
+- 겹침 0px: `placeAfford()` 가 HUD(`m62Hud`)·목표 알약(`m62GoalChip`)·미션 칩(`m66MissionChip`)·알림 스트립·`#toast`·리뷰 카드(`m62ReviewCard`)·코칭 카드(`m66Coach`)의 bottom+4px 아래로 배너 top 을 맞춤(우측 툴바·층 레일과는 `max-width:calc(100% - 104px)` 로 가로 분리). 모달·인트로 등 오버레이가 열리면 배너를 잠시 숨기고(타이머 정지) 닫히면 이어서 표시.
+- QA S2: 390원→복도 연장 · 500원→방 5(`[바로 가기]`→방 5 자리 모달, 차감 0) · 3,500원→2F 해금(`[바로 가기]`→2층 공사 현장 3,000원 카드, 차감 0) · 잔액 재상승·리로드 후 중복 0. QA S4: 배너·#toast·리뷰 카드·코칭 동시 겹침 0px, 모달 중 숨김/닫으면 재표시, 384×369 겹침 0, `#toast` height ≤110px(대왕 박스 재발 0).
+
+## 3) 인재 시장 스카우트 카드 출신 ↔ 수인 3D 초상화 1:1
+- `m661_visuals.js`: `m661OriginKey(job)` — 출신 1:1 매핑(요리사→`chef` 레서판다 · 바리스타→`bartender` 아기 여우 · 청소부→`clean` 구름양 · 프론트→`front` 롭이어 토끼 · 벨보이→`build` 북극곰 · 수영장/헬스→`gymkeeper` 펭귄 · 수리→`repair` 비버 · DJ→`dj` 치즈 고양이 · 라운지→`loungemgr` 시바). `m661OriginPortraitKey(role, job)` 는 출신(job) 우선.
+- 스카우트 카드(`m661ScoutCardHtml`)·블라인드 공개 모달(`m661RoleFaceHtml`) = 출신 초상화 1:1. 내 직원 매각 행(`m661StaffFaceHtml`/`m661StaffRowHtml`)은 합류 직종(3D 본체) 초상화 유지.
+- QA S3: 20일 보드에서 출신 6종 확인, 요리사 출신=레서판다·바리스타 출신=아기 여우(둘 다 합류 role `server`여도 출신 초상화), 출신 9종 매핑 1:1, 내 직원 행 = 합류 직종.
+
+## 4) 피클 스토어 공개 전 클린 스캔 (개인정보 0건)
+- `build_m3.py` 가 빌드 산출물(`mini-apps/hotel-tycoon/index.html`)에서 게임 코드 주석에 남아 있던 실명 토큰(`동명님`)을 중립 표기(`기획`)로 치환(잔존 시 빌드 실패).
+- `tests/m663_store_rc_qa.py` S0 `clean_scan()` — `mini-apps/hotel-tycoon/` 전체 파일(21개)을 전수 스캔: 실명(강동명/동명)·전화번호(010-4144-0658/일반 휴대폰 형식)·이메일(kdmgogogo999@gmail.com/일반 이메일)·핸들(kangdongmyeong)·주민번호 형태(생년월일6+성별1~8+6자리). 결과 `data/m663_store_clean_scan.json` (hits 0 · pass true).
+
+## 5) 경량 P2 2건 (뮤즈 #578 · 93.3/100)
+- 매각 카드 `가치` 금액 = 오늘 매각가(offer)로 표시 → `가치 N원` 과 `[즉시 매각 N원]` 이 같은 기준 금액.
+- `+원` 플로팅 동시 5개 상한 초과분: 2.3타일 내 인접 표시가 없어도 가장 가까운 `+원` 에 합산 → drop 0, 표시 합계 = 실제 합계.
+
+## 공개 API 추가
+- `window.__HA_M663__`: `speed` · `effSpeed` · `setSpeed` · `enforceSpeed` · `qaSpeed` · `targets` · `notified` · `queue` · `current` · `lastBanner` · `lastGo` · `lastPlaced` · `notifyLog` · `evaluate` · `dismiss` · `resetRun` · `place` · `blocked` · `stats` · `resetStats`
+- `window.__HA_QA_SPEED__(n)` · `window.__HA_M663_EFF__` · `window.setSpeed` · `window.__HA.setSpeed`
+- `window.__HA_M661__`: `originKey` · `originPortraitKey`
+
+## 테스트 하네스 메모
+- `tests/m661_p1_and_visuals_qa.py` S4 · `tests/m662_anthro_and_p2_qa.py` S2: 카드 초상화 기대값을 출신(job) 기준(`originPortraitKey`)으로 갱신(합류 직종 기준 → 출신 기준).
+- `tests/m662_anthro_and_p2_qa.py` S3: `+원` 상한 초과분 흡수 합산(drop 0 · capped 0 · 합계 40원 보존)으로 갱신.
+- `tests/m662_anthro_and_p2_qa.py` S0: `scout_origin_priority` 토큰으로 갱신.
+
+---
+
 # M6.6.2 — 「나홀로 호텔 키우기」 수인 3D 직원·초상화 통일 & Round 24 P2 마감 + P0 대왕 토스트 박스 수정
 
 - 빌드: `BUILD=M6.6.2` · `data-build-end="M6.6.2"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.2`

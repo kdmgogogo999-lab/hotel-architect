@@ -1,6 +1,6 @@
 {
- "build": "M6.6.2",
- "ts": "2026-12-30 20:03:19",
+ "build": "M6.6.3",
+ "ts": "2026-12-30 21:15:32",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -24,12 +24,12 @@
    "title": "✨ 방 1 자리 — 무엇을 지을까요?",
    "preview": null,
    "guard": {
-    "openedAt": 4898.9000000003725,
-    "downAt": 4897.800000000745,
+    "openedAt": 4926,
+    "downAt": 4924.9000000003725,
     "downN": 3,
     "seenN": 3,
     "blocked": 1,
-    "lastBlockAt": 1798628606513
+    "lastBlockAt": 1798632938740
    },
    "cash": 198485
   },
@@ -444,80 +444,80 @@
  "S4": {
   "cards": [
    {
-    "cand": "fa_2_0_ad04",
-    "portrait": "serve",
-    "job": "요리사",
-    "role": "server",
-    "expected": "serve",
-    "name": "베테랑 유리",
-    "stars": "★★★★☆",
-    "tag": "🍳 요리사 출신",
+    "cand": "fa_1_0_ad20",
+    "portrait": "build",
+    "job": "벨보이",
+    "role": "builder",
+    "expected": "build",
+    "name": "전설 미소",
+    "stars": "★★★★★",
+    "tag": "🧳 벨보이 출신",
     "statsCount": 2,
     "stats": [
-     "😊 친절 75",
-     "🍳 요리 49"
+     "🔧 수리 80",
+     "🧹 청소 39"
     ],
-    "wage": "일당 25원",
-    "btn": "스카우트 860원",
-    "price": 860,
+    "wage": "일당 26원",
+    "btn": "스카우트 1,100원",
+    "price": 1100,
     "hasImg": true,
-    "src": "data:image/webp;base64,UklGRnQ",
+    "src": "data:image/webp;base64,UklGRro",
     "loaded": true,
     "nat": 112,
     "oldSvg": false,
     "hasQuote": false,
     "hasLine": false,
-    "textLen": 57,
+    "textLen": 58,
     "h": 109,
     "w": 284
    },
    {
-    "cand": "fa_2_1_ad08",
+    "cand": "fa_1_1_ad15",
+    "portrait": "front",
+    "job": "프론트",
+    "role": "reception",
+    "expected": "front",
+    "name": "전설 소민",
+    "stars": "★★★★★",
+    "tag": "🛎️ 프론트 출신",
+    "statsCount": 2,
+    "stats": [
+     "😊 친절 90",
+     "📊 경영 49"
+    ],
+    "wage": "일당 30원",
+    "btn": "스카우트 1,180원",
+    "price": 1180,
+    "hasImg": true,
+    "src": "data:image/webp;base64,UklGRj4",
+    "loaded": true,
+    "nat": 112,
+    "oldSvg": false,
+    "hasQuote": false,
+    "hasLine": false,
+    "textLen": 59,
+    "h": 109,
+    "w": 284
+   },
+   {
+    "cand": "fa_1_2_ad09",
     "portrait": "clean",
     "job": "청소부",
     "role": "cleaner",
     "expected": "clean",
-    "name": "경력자 지훈",
-    "stars": "★★★☆☆",
+    "name": "베테랑 하늘",
+    "stars": "★★★★☆",
     "tag": "🧹 청소부 출신",
     "statsCount": 2,
     "stats": [
-     "🧹 청소 72",
-     "😊 친절 28"
+     "🧹 청소 84",
+     "😊 친절 35"
     ],
-    "wage": "일당 21원",
-    "btn": "스카우트 580원",
-    "price": 580,
+    "wage": "일당 22원",
+    "btn": "스카우트 800원",
+    "price": 800,
     "hasImg": true,
     "src": "data:image/webp;base64,UklGRvA",
-    "loaded": true,
-    "nat": 112,
-    "oldSvg": false,
-    "hasQuote": false,
-    "hasLine": false,
-    "textLen": 57,
-    "h": 109,
-    "w": 284
-   },
-   {
-    "cand": "fa_2_2_ad23",
-    "portrait": "serve",
-    "job": "바리스타",
-    "role": "server",
-    "expected": "serve",
-    "name": "경력자 나비",
-    "stars": "★★★☆☆",
-    "tag": "☕ 바리스타 출신",
-    "statsCount": 2,
-    "stats": [
-     "😊 친절 61",
-     "🍳 요리 41"
-    ],
-    "wage": "일당 23원",
-    "btn": "스카우트 630원",
-    "price": 630,
-    "hasImg": true,
-    "src": "data:image/webp;base64,UklGRnQ",
     "loaded": true,
     "nat": 112,
     "oldSvg": false,
@@ -571,12 +571,12 @@
    "backdropFrames": 8,
    "groundFrames": 8,
    "weatherFrames": 8,
-   "grassSkipped": 714,
+   "grassSkipped": 716,
    "decorSkipped": 1408,
    "loungeZones": 8,
    "glassWalls": 88,
-   "railWalls": 144,
-   "wallFrames": 232,
+   "railWalls": 146,
+   "wallFrames": 234,
    "floorFrames": 8,
    "faCards": 0,
    "faFaces": 0,
@@ -607,7 +607,7 @@
     115,
     91
    ],
-   "brightPx": 6980
+   "brightPx": 7092
   },
   "sunset": {
    "cw": 384,
@@ -623,7 +623,7 @@
     136,
     77
    ],
-   "brightPx": 62347
+   "brightPx": 57605
   },
   "day": {
    "cw": 384,
@@ -639,7 +639,7 @@
     124,
     68
    ],
-   "brightPx": 59268
+   "brightPx": 58782
   },
   "shots": [
    "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s5_sunset.png",

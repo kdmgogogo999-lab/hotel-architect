@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """M6.6.2 QA — 「나홀로 호텔 키우기」 수인 3D 직원·초상화 통일 & Round 24 P2 마감
-  S0  정적 (BUILD=M6.6.2 · 수인 10종 초상화 WebP 로드·서로 다름 · 구 OpenAssets 초상화 0 · 빌드/문서 토큰)
+  S0  정적 (BUILD=M6.6.3 · 수인 10종 초상화 WebP 로드·서로 다름 · 구 OpenAssets 초상화 0 · 빌드/문서 토큰)
   S1  인게임 전 직종 10종 본체 렌더 (수인 9종 + 콩이 · 투명 0 · 프레임 8방향 완비 · 크기/오프셋 정상 · 픽셀 확인)
   S2  인재 시장 스카우트 카드 + 내 직원 매각 카드(단순화 + [자세히] 펼치기) + 블라인드 공개 모달 10종 초상화 일치
   S3  5F 밤 따뜻한 실내 조명 대비(캐릭터 주변 휘도 상승) + +원 플로팅 동시 상한/합산
@@ -26,7 +26,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = PROJ / 'screenshots' / '_m662_tmp'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.6.2'
+BUILD = 'M6.6.3'
 COLORS = (72, 48, 30)
 ROLES10 = ['front', 'clean', 'chef', 'serve', 'repair', 'build', 'bartender', 'gymkeeper', 'dj', 'loungemgr']
 GAME_ROLES = ['reception', 'cleaner', 'builder', 'repair', 'server', 'chef', 'bartender', 'gymkeeper', 'dj', 'loungemgr']
@@ -277,7 +277,7 @@ def scenario_s0_static(report):
         'portrait_no_old': ('m661-face-bunny' not in m661) and ('치비 셰프' not in m661) and all(f"m661JobKey" in m661 for _ in [0]) and ("return 'lamb'" not in m661) and ("return 'bunny'" not in m661),
         'portrait_json_10_webp': len(pj_ps) == 10 and all(pj_ps[r].startswith('data:image/webp;base64,') for r in ROLES10) and len(set(pj_ps[r] for r in ROLES10)) == 10,
         'role_map_100': 'M661_ROLE_KEY' in m661 and all(f"{g}: '{r}'" in m661 for g, r in ROLE_MAP.items()),
-        'scout_role_priority': 'm661PortraitKey(c.role, job)' in m661 and 'm661PortraitKey(s.role, job)' in m661 and 'm661PortraitKey(role, job)' in m661,
+        'scout_origin_priority': 'm661OriginPortraitKey(c.role, job)' in m661 and 'm661OriginKey' in m661 and 'm661PortraitKey(s.role, job)' in m661 and 'm661OriginPortraitKey(role, job)' in m661,
         'sell_row_simplify': 'm661StaffRowHtml' in m661 and 'data-m661detail' in m661 and '자세히 ▾' in m661 and '__HA_M661__.staffRowHtml' in m38,
         'view_anthro': 'STAFF_ANTHRO_ROLE' in view and 'staffAnthroRole' in view and "'anthro:' + anthroRole" in view and 'anthro:front' in view,
         'night_warm': 'm661NightWarm' in m661 and 'nightWarm' in m661 and '__HA_M661__.nightWarm' in view and 'm661SkyZones' in m661,
@@ -446,7 +446,7 @@ def scenario_s2_talent_market(b, URL, report):
         const img = c.querySelector('img.m661-portrait'); const r = c.getBoundingClientRect();
         const cand = board.find(b => b.id === c.dataset.cand) || {};
         return { cand: c.dataset.cand, portrait: c.dataset.portrait || '', role: c.dataset.portraitRole || '', candRole: cand.role || '', job: c.dataset.portraitJob || '',
-          expected: window.__HA_M661__.roleKey(cand.role || ''),
+          expected: window.__HA_M661__.originPortraitKey(cand.role || '', cand.job || c.dataset.portraitJob || ''),
           img: !!img, src: img ? img.getAttribute('src').slice(0, 30) : '', loaded: img ? (img.complete && img.naturalWidth >= 96) : false,
           stats: c.querySelectorAll('.m661-st').length, h: Math.round(r.height), w: Math.round(r.width),
           oldSvg: !!c.querySelector('.m38-scout-face svg, svg.m37-face'), textLen: (c.innerText || '').replace(/\\s+/g, ' ').trim().length };
@@ -475,13 +475,15 @@ def scenario_s2_talent_market(b, URL, report):
     assert_true(2 <= len(fa['cards']) <= 3, ('S2: 스카우트 후보 2~3명', len(fa['cards'])))
     for c in fa['cards']:
         assert_true(c['img'] and c['src'].startswith('data:image/webp;base64,') and c['loaded'], ('S2: 수인 초상화 WebP 로드', c))
-        assert_true(c['portrait'] == c['expected'], ('S2: 스카우트 카드 초상화 = 합류 직종 3D 본체(100% 일치)', c))
+        assert_true(c['portrait'] == c['expected'], ('S2: 스카우트 카드 초상화 = 출신(job) 동물 1:1 (100% 일치)', c))
         assert_true(c['oldSvg'] is False and c['stats'] == 2 and c['h'] <= 130 and c['textLen'] <= 60, ('S2: 단순 카드(핵심 스탯 2·높이·간결)', c))
     # 같은 직종 후보는 같은 초상화, 다른 직종은 다른 초상화
     byrole = {}
     for c in fa['cards']:
-        byrole.setdefault(c['portrait'], set()).add(c['candRole'])
-    assert_true(all(len(v) == 1 for v in byrole.values()), ('S2: 초상화 ↔ 직종 1:1', byrole))
+        byrole.setdefault(c['portrait'], set()).add(c['job'])
+    assert_true(all(len(v) == 1 for v in byrole.values()), ('S2: 초상화 ↔ 출신 1:1', byrole))
+    jm = pg.evaluate("""() => { const M = window.__HA_M661__; return ['요리사','바리스타','청소부','프론트','벨보이','수영장 안전요원'].map(j => M.originKey(j)); }""")
+    assert_true(jm == ['chef','bartender','clean','front','build','gymkeeper'], ('S2: 출신별 초상화 매핑(요리사→레서판다·바리스타→아기 여우)', jm))
     assert_true(len(fa['rows']) == 10, ('S2: 내 직원 매각 카드 10장', len(fa['rows'])))
     assert_true(len(set(r['portrait'] for r in fa['rows'])) == 10, ('S2: 10직종 매각 카드 초상화 모두 다름', [r['portrait'] for r in fa['rows']]))
     for r in fa['rows']:
@@ -639,7 +641,8 @@ def scenario_s3_night_and_floats(b, URL, report):
     r1 = fl['res1']
     assert_true(r1['out'] <= 5 and r1['out'] >= 1 and r1['sumOut'] == 36 and r1['merged'] >= 7, ('S3: 근접 +원 합산 + 상한 5', r1))
     r2 = fl['res2']
-    assert_true(r2['out'] <= 5 and r2['out'] == 5 and r2['capped'] == 3 and r2['droppedAmt'] == 15, ('S3: 동시 상한 5 · 초과분 처리', r2))
+    # M6.6.3 (뮤즈 #578 P2) — 상한 초과분도 가장 가까운 +원 에 합산(드롭 0) → 표시 합계 = 실제 합계(40원)
+    assert_true(r2['out'] <= 5 and r2['out'] == 5 and r2['capped'] == 0 and r2['droppedAmt'] == 0 and r2['sumOut'] == 40, ('S3: 동시 상한 5 · 초과분 합산(드롭 0·합계 보존)', r2))
     assert_true(fl['res3']['a'] == fl['res3']['b'] and fl['res3']['a'] == ['+15원'], ('S3: prepareFloats 멱등', fl['res3']))
     assert_true(any('새 방' in t for t in fl['res4']['texts']) and any('+9원' == t for t in fl['res4']['texts']), ('S3: 일반 플로팅 텍스트 보존', fl['res4']))
     pg.wait_for_timeout(120)

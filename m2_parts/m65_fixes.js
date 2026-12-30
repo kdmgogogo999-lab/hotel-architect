@@ -11,7 +11,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.2';
+  var B = 'M6.6.3';
   var M65 = {
     build: B,
     stats: { m51Repaths: 0, m51RepathTries: 0, m51StallCancels: 0, m51MaxStale: 0, guardTicks: 0, ratingBoosts: 0, ratingReviews: 0, focusCount: 0, hudTicks: 0, errors: 0 },
