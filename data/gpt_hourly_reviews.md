@@ -80,3 +80,9 @@
 - P0: m61ScanPriorGoodSnapshots 타 슬롯 검색·checksum 미검증 → 활성 slotId+record.slotId 일치, checksum/스키마/revision 검증, 복원 전 명시 확인
 - P1: m61WriteCorruptBackup 단일 키 덮어쓰기 → 슬롯별 immutable 최초 백업 + 별도 최신 진단
 - P2: 영업 불능/감사 경고 중 자동 평점 상향 드리프트 차단, 칩/도크·복원 패널 표시 개선
+
+### Round 20 — M6.5.3 (v6.5.3) GPT 독립 검수 (#557, 2026-12-30 09:08)
+- 점수: **도파민 92 / 완성도 85 / UX 90 = 89.0/100 (업그레이드 HOLD)**
+- [P0] **뮤즈 #556과 동일 재현 + 정확한 원인 지목**: `m34EnterGame`에서 `saveState(true)`가 호출되고 이후 자동저장도 번갈아 기록하므로 `m61ScanPriorGoodSnapshots`가 찾아낸 정상 A/B 원본이 확인 창 띄우기 전에 소멸.
+  - 추가 필수 요구: ① 검출 즉시 전체 레코드(checksum·slotId·revision 포함)를 슬롯별 별도 키에 영속 핀 고정하고 **고정 성공을 검증(재읽기 등)해서만 버튼 활성화** ② 고정 저장 실패 시 기존 정상 버퍼 보호+안내 ③ 재접속 시 고정본 재검증, 취소·재오염·다중 슬롯 전환까지 확인 ④ **정상 복원 시 `pre_restore` 백업 쓰기/재읽기 검증 실패하면 복원 중단(fail-closed, 예외 무시 금지)** ⑤ 복원 성공 후 실제 양쪽(A/B) 재저장/재로드 및 정상 영업 확인.
+- [P2] **`m653ExportBackup` `clipboard.writeText` Promise 미처리**: await/catch 처리 없어 권한 거부 시 오류 및 복사 성공 오표시 가능 → 복사/파일 다운로드 각각의 실제 결과를 정확히 안내.

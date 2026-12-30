@@ -1066,7 +1066,7 @@
     /* ---------------- 13) 공개 API ---------------- */
     try {
       window.__HA_M59__ = {
-        build: 'M6.5.3',
+        build: 'M6.5.4',
         seasons: function () { return M59_SEASONS.map(function (s) { return { key: s.key, name: s.name, emoji: s.emoji, grass: s.grass, tree: s.tree, treeAlt: s.treeAlt, roof: s.roof, tint: s.tint, win: s.win, demand: s.demand, tip: s.tip, power: s.power, maint: s.maint, theme: s.theme.slice(), mongsil: s.mongsil, guest: s.guest }; }); },
         seasonOf: m59SeasonOfDay,
         current: function () { return m59Info(); },

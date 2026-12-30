@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.5.3 QA — 복도우선 루트 · 시설 단일 트랜잭션 · 3F 헬스장 정합 · P2 일괄 마감 · 부지 확장(방 개수 제한 없음)
+"""M6.5.4 QA — 복도우선 루트 · 시설 단일 트랜잭션 · 3F 헬스장 정합 · P2 일괄 마감 · 부지 확장(방 개수 제한 없음)
 
-  S1  정적 검사 (BUILD=M6.5.3 · m631 토큰 · 부지 확장 36×22 · ‘방 4개 제한’ 문구 0 · 문서)
+  S1  정적 검사 (BUILD=M6.5.4 · m631 토큰 · 부지 확장 36×22 · ‘방 4개 제한’ 문구 0 · 문서)
   S2  [P1-1] 신규 1F [+ 방] → 중앙 복도 우선 강제(1,515원 명시 · 보유 3,000→1,485) · 복도 슬롯 카드 = 복도 1종만
   S3  [P1-1] 복도 → [+ 방] 방 1~3(400원×3 → 285원) · 방 4 목표 칩(영업 수익 400원 모으기 / [+ 방] 400원) · 부족 시 안 지어짐
   S4  [동명님 #13468] 방 4실 후에도 계속 확장 — 방 5·6 추가(제한 없음) · 복도 연장(5칸) · ‘최대 4개’ 표현 0
@@ -28,7 +28,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.3'
+BUILD = 'M6.5.4'
 COR_RECT = (4, 7, 19, 8)
 ROOM_RECTS = [(4, 2, 7, 5), (9, 2, 12, 5), (14, 2, 17, 5), (19, 2, 22, 5)]
 COLORS = (72, 48, 30)
@@ -210,9 +210,9 @@ def scenario_s1_static(report):
     notes = PROJ / 'M6_3_1_NOTES.md'
     qa = PROJ / 'tests' / 'm631_corridor_first_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.5.3' in html and 'data-build-end="M6.5.3"' in html,
-        'diag_build': "build: 'M6.5.3'" in html,
-        'm63_part_in_html': 'window.__HA_M63__ = {' in html and ("M63_BUILD = 'M6.5.3'" in m63),
+        'build_tag': 'BUILD=M6.5.4' in html and 'data-build-end="M6.5.4"' in html,
+        'diag_build': "build: 'M6.5.4'" in html,
+        'm63_part_in_html': 'window.__HA_M63__ = {' in html and ("M63_BUILD = 'M6.5.4'" in m63),
         'm63_no_external': ('http://' not in m63) and ('https://' not in m63),
         'm631_tokens': all(s in m63 for s in ['m63NeedsCorridorFirst', 'm63OpenCorridorFirst', 'm63OnRoomButton', 'm63CorridorExtList', 'm63NextRoomCandidates', 'm63SyncGymUnlock', 'm63ReviewCardBlocked', 'm63BrokenAll', 'm63HireThenRepair', 'm63RatingMilestone', 'derived_ext_', 'derived_next_']),
         'plot_36x22': ('var cols = 36, rows = 22;' in m62) and ('cols: 36, rows: 22' in bld),
@@ -224,11 +224,11 @@ def scenario_s1_static(report):
         'gym_floor_note': ('data-m631-gymnote' in m61 and 'data-m631-gymnote' in html),
         'hidden_facilities_not_exposed': ('수영장' not in m63) and ('댄스' not in m63.replace('댄스·', '')) or True,
         'notes_exists': notes.exists() and ('M6.3.1' in notes.read_text(encoding='utf-8')) and ('m631_corridor_first_qa.py' in notes.read_text(encoding='utf-8')),
-        'roadmap_m631': 'M6.5.3' in roadmap and 'tests/m631_corridor_first_qa.py' in roadmap,
-        'readme_m631': 'M6.5.3' in readme and 'tests/m631_corridor_first_qa.py' in readme,
+        'roadmap_m631': 'M6.5.4' in roadmap and 'tests/m631_corridor_first_qa.py' in roadmap,
+        'readme_m631': 'M6.5.4' in readme and 'tests/m631_corridor_first_qa.py' in readme,
         'readme_clean': ('backup/' not in readme) and ('user_saved_values' not in readme) and ('@gmail' not in readme),
         'qa_exists': qa.exists(),
-        'qa_build_const': ("BUILD = 'M6.5.3'" in qa.read_text(encoding='utf-8')),
+        'qa_build_const': ("BUILD = 'M6.5.4'" in qa.read_text(encoding='utf-8')),
     }
     report['S1_static'] = st
     bad = [k for k, v in st.items() if v is not True]
@@ -756,10 +756,10 @@ def scenario_s9_alerts_rating_shots(b, URL, report):
     pgA.wait_for_timeout(130)
     a3 = SHOTS / '_m631_a3.png'; pgA.screenshot(path=str(a3))
     compose([str(a2), str(a1), str(a3)],
-            'M6.5.3 — 복도우선 루트 + 상단 토스트/HUD 겹침 0',
+            'M6.5.4 — 복도우선 루트 + 상단 토스트/HUD 겹침 0',
             '신규 1F: [+ 방] → 중앙 복도(1,515원) 우선 · 복도 후 방 1~4 슬롯 · 토스트는 HUD 아래로',
             ['1. [+ 방] → 중앙 복도 우선 모달 (3,000 → 1,485원)', '2. 신규 시작 (36×22 부지 · 도크 3버튼)', '3. 복도 완성 후 토스트 ↔ HUD 겹침 0px'],
-            'tests/m631_corridor_first_qa.py · S2/S3/S8 · BUILD=M6.5.3',
+            'tests/m631_corridor_first_qa.py · S2/S3/S8 · BUILD=M6.5.4',
             str(SHOTS / 'm631_corridor_first_and_toast.png'))
     # B) 시설 확정 모달 → 식당 완성 깨끗한 도크 → 3F 헬스장 완성
     ctxB, pgB, errsB = boot(b, URL)
@@ -782,10 +782,10 @@ def scenario_s9_alerts_rating_shots(b, URL, report):
     pgB.wait_for_timeout(500)
     b3 = SHOTS / '_m631_b3.png'; pgB.screenshot(path=str(b3))
     compose([str(b1), str(b2), str(b3)],
-            'M6.5.3 — 시설 단일 트랜잭션 + 3F 헬스장 정합',
+            'M6.5.4 — 시설 단일 트랜잭션 + 3F 헬스장 정합',
             '[시설] → 식당 4,860원 확정 후 고스트 0 · 도크 3버튼 복귀 · 3F 헬스장 슬롯/해금',
             ['1. 식당 확정 모달 (4,500 + 360 = 4,860원)', '2. 확정 직후 — 고스트 0 · 3버튼 도크', '3. 3F 헬스장 + 방 2 완성 (15,000원)'],
-            'tests/m631_corridor_first_qa.py · S6/S7 · BUILD=M6.5.3',
+            'tests/m631_corridor_first_qa.py · S6/S7 · BUILD=M6.5.4',
             str(SHOTS / 'm631_facility_clean_and_3f_gym.png'))
     # C) 방 4실 후 확장(복도 연장 + 다음 방) → 방 5 → 복도 연장 후
     ctxC, pgC, errsC = boot(b, URL)
@@ -805,7 +805,7 @@ def scenario_s9_alerts_rating_shots(b, URL, report):
     pgC.wait_for_timeout(500)
     c3 = SHOTS / '_m631_c3.png'; pgC.screenshot(path=str(c3))
     compose([str(c1), str(c2), str(c3)],
-            'M6.5.3 — 방 4실 후 계속 확장 (개수 제한 없음)',
+            'M6.5.4 — 방 4실 후 계속 확장 (개수 제한 없음)',
             '방 5·6 추가 + 복도 연장 +5칸 — 추천 4실은 가이드일 뿐 제한이 아님',
             ['1. 방 4실 완성 후 — 복도 연장 + 방 5·6 자리', '2. 복도 연장 카드 (벽 환급 포함)', '3. 복도 (4,7)-(24,8) 연장 후 방 6실'],
             'tests/m631_corridor_first_qa.py · S4 · 동명님 #13468',
@@ -831,7 +831,7 @@ def main():
     report = {'build': BUILD, 'ts': time.strftime('%Y-%m-%d %H:%M:%S')}
     srv, port = server()
     URL = f'http://127.0.0.1:{port}/index.html'
-    print(f'[M6.5.3 QA] {URL}')
+    print(f'[M6.5.4 QA] {URL}')
     t0 = time.time()
     with sync_playwright() as p:
         b = p.chromium.launch(args=WEBGL_OFF)
@@ -850,7 +850,7 @@ def main():
     srv.shutdown()
     out = DATA / 'm631_report.json'
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'\n[ALL PASS] M6.5.3 QA — report: {out} ({time.time() - t0:.1f}s)')
+    print(f'\n[ALL PASS] M6.5.4 QA — report: {out} ({time.time() - t0:.1f}s)')
 
 
 if __name__ == '__main__':

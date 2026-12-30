@@ -30,18 +30,22 @@
     lastSwapUndo: null, lastUnlock: null, lastUnlockBlock: null, modalFloor: null, modalMode: null,
     railBuilt: false, lastToastAt: 0, toastTimer: null, swapUndoBar: null,
     restoring: false, combined: false,
-    integrity: { repairs: 0, lastRepair: null, lastCheck: null, deduped: 0, migrations: 0, lastMigration: null, audits: 0, corruptions: 0, health: null, lastAudit: null, priorGood: null, lastScan: null, lastRestore: null, lastPreRestore: null, backupKey: 'ha_m651_corrupt_backup', diagKey: null },
+    integrity: { repairs: 0, lastRepair: null, lastCheck: null, deduped: 0, migrations: 0, lastMigration: null, audits: 0, corruptions: 0, health: null, lastAudit: null, priorGood: null, lastScan: null, lastRestore: null, lastPreRestore: null, lastPreRestoreFail: null, backupKey: 'ha_m651_corrupt_backup', diagKey: null, pinKey: null, pinVerified: false, pinError: null, autosaveBlocked: 0, lastAutosaveBlocked: null }, m654: { pinWrites: 0, pinPreserved: 0, pinFailures: 0, lastPin: null, blockedSaves: 0 },
     test: {}
   };
 
   /* ---------------- 1-b) M6.51 [P0] 층별 가구 무결성 — UID 중복 0 · floorId 불변식 · 소속 보존 복구 ---------------- */
   var M651_BACKUP_KEY = 'ha_m651_corrupt_backup';
   var M651_BACKUP_META_KEY = 'ha_m651_corrupt_backup_meta';
-  /* M6.5.3 [P1 · GPT #554] 슬롯별 immutable 최초 백업 + 슬롯별 최신 진단 — 구 단일 키는 하위 호환 읽기만 */
+  /* M6.5.4 [P1 · GPT #554] 슬롯별 immutable 최초 백업 + 슬롯별 최신 진단 — 구 단일 키는 하위 호환 읽기만 */
   var M653_FIRST_PREFIX = 'ha_m653_first_backup_';
   var M653_DIAG_PREFIX = 'ha_m653_latest_diag_';
   var M653_PRE_PREFIX = 'ha_m653_pre_restore_';
+  /* M6.5.4 [P0 · 뮤즈 #556 · GPT #557] 복원 후보 핀 고정 + 자동저장 보호 + pre_restore fail-closed */
+  var M654_PIN_PREFIX = 'ha_m654_restore_candidate_';
   var M653_LAST_WRITE = null;
+  function m654PinKey(sid) { return M654_PIN_PREFIX + (sid || 'legacy'); }
+  function m654ReadPin(sid) { return m653ReadJson(m654PinKey(sid)); }
   function m653Index() { try { return JSON.parse(localStorage.getItem('ha_v4_index') || 'null'); } catch (e) { return null; } }
   function m653ActiveSlot() {
     try {
@@ -304,7 +308,7 @@
         for (var i3 = 0; i3 < fl3.instances.length; i3++) {
           var it3 = fl3.instances[i3];
           if (it3.floorId !== f3) {
-            /* M6.5.3 [P0] 유일 UID(중복 0)인데 소속 floorId 가 실제 배열 층과 다르면 보정 전에 원본 힌트로 기록 — 억지 이동 금지, 감사·백업·안내 대상 */
+            /* M6.5.4 [P0] 유일 UID(중복 0)인데 소속 floorId 가 실제 배열 층과 다르면 보정 전에 원본 힌트로 기록 — 억지 이동 금지, 감사·백업·안내 대상 */
             if (typeof it3.floorId === 'number' && it3.floorId >= 0 && it3.floorId <= 4 && log.hintMismatch.length < 200) log.hintMismatch.push({ uid: it3.uid, itemId: it3.itemId, floor: f3, hint: it3.floorId | 0, x: it3.x, y: it3.y, src: 'floorId' });
             it3.floorId = f3; log.floorFix++;
           }
@@ -321,7 +325,7 @@
     return log;
   }
   function m61MigrationRecord(rep, from) {
-    return { at: Date.now(), build: 'M6.5.3', from: from || 'unknown', dupUids: rep.dupUids || 0, removed: rep.removed || 0,
+    return { at: Date.now(), build: 'M6.5.4', from: from || 'unknown', dupUids: rep.dupUids || 0, removed: rep.removed || 0,
       crossRemoved: rep.crossRemoved || 0, dedupedSame: rep.dedupedSame || 0, floorFix: rep.floorFix || 0,
       ambiguous: (rep.ambiguous || []).slice(0, 50).map(function (a) { return { uid: a.uid, itemId: a.itemId, picked: a.floor, candidates: a.candidates, margin: a.margin }; }),
       ambiguousCount: (rep.ambiguous || []).length,
@@ -341,7 +345,7 @@
         dedupedSame: mig.dedupedSame || 0, floorFix: mig.floorFix || 0, ambiguousCount: mig.ambiguousCount || (mig.ambiguous ? mig.ambiguous.length : 0), ambiguous: mig.ambiguous || [], counts: mig.counts || [] };
       var firstKey = m653FirstKey(skey);
       var diagKey = m653DiagKey(skey);
-      var rec = { version: 1, key: firstKey, slotId: slotId, slotName: slot ? (slot.name || null) : null, build: 'M6.5.3', at: now, source: summary.from, summary: summary };
+      var rec = { version: 1, key: firstKey, slotId: slotId, slotName: slot ? (slot.name || null) : null, build: 'M6.5.4', at: now, source: summary.from, summary: summary };
       if (extra && extra.reason) { rec.reason = extra.reason; summary.reason = extra.reason; }
       if (extra && extra.audit) {
         rec.audit = { summary: extra.audit.summary, issueCount: (extra.audit.issues || []).length, issues: (extra.audit.issues || []).slice(0, 60), signature: extra.audit.signature };
@@ -382,7 +386,7 @@
       /* ② 슬롯별 최신 진단/메타 — 매 오염 로드 갱신 (다른 슬롯 키는 건드리지 않음) */
       var prevDiag = m653ReadJson(diagKey) || {};
       var firstAt = existingFirst ? (existingFirst.firstBackupAt || existingFirst.at || null) : (firstWritten ? now : null);
-      var diag = { version: 1, build: 'M6.5.3', key: diagKey, slotId: slotId, slotName: slot ? (slot.name || null) : null,
+      var diag = { version: 1, build: 'M6.5.4', key: diagKey, slotId: slotId, slotName: slot ? (slot.name || null) : null,
         at: now, source: summary.from, reason: rec.reason || (existingFirst && existingFirst.reason) || null,
         firstBackupKey: firstKey, firstBackupAt: firstAt,
         diagCount: (typeof prevDiag.diagCount === 'number' ? prevDiag.diagCount : 0) + 1,
@@ -413,7 +417,7 @@
       var first = m653ReadJson(m653FirstKey(sid));
       var diag = m653ReadJson(m653DiagKey(sid));
       if (first) {
-        return { version: 1, build: 'M6.5.3', slotId: sid, slotName: slot ? (slot.name || null) : null, legacy: false,
+        return { version: 1, build: 'M6.5.4', slotId: sid, slotName: slot ? (slot.name || null) : null, legacy: false,
           firstBackupKey: m653FirstKey(sid), firstBackupAt: first.firstBackupAt || first.at || null,
           diagKey: m653DiagKey(sid), diagCount: diag ? (diag.diagCount || 0) : 0,
           at: (diag && diag.at) || first.at || null, source: (diag && diag.source) || first.source || null,
@@ -427,14 +431,14 @@
       var legMeta = m653ReadJson(M651_BACKUP_META_KEY);
       if (legRec && m653LegacyUsable(legRec, sid)) {
         var lm = legMeta || {};
-        return { version: 1, build: 'M6.5.3', slotId: lm.slotId !== undefined ? lm.slotId : (legRec.slotId !== undefined ? legRec.slotId : null), slotName: slot ? (slot.name || null) : null, legacy: true, legacyKey: M651_BACKUP_KEY,
+        return { version: 1, build: 'M6.5.4', slotId: lm.slotId !== undefined ? lm.slotId : (legRec.slotId !== undefined ? legRec.slotId : null), slotName: slot ? (slot.name || null) : null, legacy: true, legacyKey: M651_BACKUP_KEY,
           firstBackupKey: M651_BACKUP_KEY, firstBackupAt: lm.firstBackupAt || (lm.summary && lm.summary.at) || legRec.at || lm.at || null,
           diagKey: M651_BACKUP_META_KEY, diagCount: 1, at: lm.at || legRec.at || null, source: lm.source || legRec.source || null,
           reason: lm.reason || legRec.reason || null, audit: lm.audit || (legRec.audit ? { summary: legRec.audit.summary, issueCount: legRec.audit.issueCount, signature: legRec.audit.signature } : null),
           summary: lm.summary || legRec.summary || null, latestDiag: null };
       }
       if (legMeta && m653LegacyUsable(legMeta, sid)) {
-        return { version: 1, build: 'M6.5.3', slotId: legMeta.slotId !== undefined ? legMeta.slotId : null, slotName: slot ? (slot.name || null) : null, legacy: true, legacyKey: M651_BACKUP_KEY,
+        return { version: 1, build: 'M6.5.4', slotId: legMeta.slotId !== undefined ? legMeta.slotId : null, slotName: slot ? (slot.name || null) : null, legacy: true, legacyKey: M651_BACKUP_KEY,
           firstBackupKey: M651_BACKUP_KEY, firstBackupAt: legMeta.firstBackupAt || legMeta.at || null, diagKey: M651_BACKUP_META_KEY, diagCount: 1, at: legMeta.at || null,
           source: legMeta.source || null, reason: legMeta.reason || null, audit: legMeta.audit || null, summary: legMeta.summary || null, latestDiag: null };
       }
@@ -454,7 +458,7 @@
   }
 
   /* ==================================================================
-   * 1-c) M6.5.3 [P0 · GPT #551] 독립 무결성 감사 m61AuditFloorHealth
+   * 1-c) M6.5.4 [P0 · GPT #551] 독립 무결성 감사 m61AuditFloorHealth
    *   중복 UID가 0건이어도 전 층을 검사한다:
    *    ① 층별 가구 소속 불일치 — 신뢰 힌트(원본 floorId/floor/floorIdx) ↔ 실제 배열 층
    *    ② 완성 구역(객실·프런트·식당·바·헬스·댄스·라운지)의 ZONE_TYPES.requiredTags 결손
@@ -519,7 +523,7 @@
   }
   function m61AuditFloorHealth(floors, opts) {
     opts = opts || {};
-    var out = { version: 1, build: 'M6.5.3', at: Date.now(), ok: true, corrupt: false, issues: [],
+    var out = { version: 1, build: 'M6.5.4', at: Date.now(), ok: true, corrupt: false, issues: [],
       summary: { floorMismatch: 0, missingRequired: 0, ghostZone: 0, zoneViolation: 0, orphanNoHint: 0, dupUid: 0, misplacedRequired: 0, surplusRequired: 0 },
       counts: [], signature: '' };
     try {
@@ -675,11 +679,11 @@
     return out;
   }
   function m61AuditRecord(audit, from, mig) {
-    return { at: Date.now(), build: 'M6.5.3', from: from || 'restore', reason: 'unique_uid_corruption', corrupt: !!(audit && audit.corrupt),
+    return { at: Date.now(), build: 'M6.5.4', from: from || 'restore', reason: 'unique_uid_corruption', corrupt: !!(audit && audit.corrupt),
       summary: audit ? audit.summary : null, issues: (audit && audit.issues ? audit.issues.slice(0, 60) : []), signature: audit ? audit.signature : '',
       migration: mig ? { dupUids: mig.dupUids || 0, removed: mig.removed || 0, crossRemoved: mig.crossRemoved || 0, ambiguousCount: mig.ambiguousCount || 0 } : null, backupKey: null };
   }
-  /* 이전 정상 스냅샷 탐색 — M6.5.3 [P0 · GPT #554] 활성 slotId 의 A/B 버퍼만 · checksum·record.slotId·스키마·이전 시각·감사 전수 검증 */
+  /* 이전 정상 스냅샷 탐색 — M6.5.4 [P0 · GPT #554] 활성 slotId 의 A/B 버퍼만 · checksum·record.slotId·스키마·이전 시각·감사 전수 검증 */
   function m61ParseSnapState(raw) {
     try {
       if (!raw) return null;
@@ -722,7 +726,44 @@
     } catch (e) {}
     return out;
   }
-  /* v4 슬롯 레코드 1건 전수 검증 — 반환: {ok:true, rec, snap, clean, progress} 또는 {ok:false, reason} */
+  /* v4 슬롯 '레코드' 1건 전수 검증 (버퍼 객체·핀 고정 레코드 공통) — 반환: {ok:true, rec, snap, clean, progress} 또는 {ok:false, reason} */
+  function m653VerifyV4Record(slot, rec, buf, opts) {
+    try {
+      if (typeof localStorage === 'undefined') return { ok: false, reason: 'no_storage' };
+      if (!slot || !slot.id) return { ok: false, reason: 'no_slot' };
+      if (!rec || typeof rec !== 'object') return { ok: false, reason: 'shape' };
+      if (rec.schema !== 4) return { ok: false, reason: 'schema' };
+      /* 레코드 내부 slotId 는 활성 slotId 와 정확히 일치해야 한다 (불일치·부재 즉시 탈락) */
+      if (typeof rec.slotId !== 'string' || rec.slotId !== String(slot.id)) return { ok: false, reason: 'slot_mismatch' };
+      if (typeof rec.state !== 'string' || !rec.state.length) return { ok: false, reason: 'state' };
+      /* checksum 필수 — 프로젝트 v4 저장본 체크섬 함수(hashStr) 재사용 */
+      if (typeof rec.checksum !== 'string' || !rec.checksum.length) return { ok: false, reason: 'checksum_missing' };
+      if (typeof hashStr !== 'function' || hashStr(rec.state) !== rec.checksum) return { ok: false, reason: 'checksum_fail' };
+      if (typeof rec.revision !== 'number' || !isFinite(rec.revision) || rec.revision < 1 || Math.floor(rec.revision) !== rec.revision) return { ok: false, reason: 'revision_invalid' };
+      if (typeof rec.savedAt !== 'number' || !isFinite(rec.savedAt) || rec.savedAt <= 0) return { ok: false, reason: 'saved_at_unknown' };
+      var nowMs = (opts && typeof opts.now === 'number') ? opts.now : Date.now();
+      if (rec.savedAt > nowMs) return { ok: false, reason: 'saved_at_future' };
+      if (typeof slot.revision === 'number' && rec.revision > slot.revision) return { ok: false, reason: 'revision_future' };
+      if (typeof slot.updatedAt === 'number' && slot.updatedAt > 0 && rec.savedAt > slot.updatedAt) return { ok: false, reason: 'saved_at_after_index' };
+      /* 스키마 버전·기본 구조 검증 */
+      var snap = m61ParseSnapState(rec.state);
+      if (!snap) return { ok: false, reason: 'snap_parse' };
+      if (typeof SCHEMA_VERSION !== 'undefined' && snap.schemaVersion !== SCHEMA_VERSION) return { ok: false, reason: 'schema_version' };
+      if (typeof CATALOG_VERSION !== 'undefined' && snap.catalogVersion !== CATALOG_VERSION) return { ok: false, reason: 'catalog_version' };
+      if (!snap.tiles || typeof snap.tiles.w !== 'number' || typeof snap.day !== 'number' || typeof snap.cash !== 'number') return { ok: false, reason: 'snap_fields' };
+      if (!snap.m61 || snap.m61.version !== 1 || !Array.isArray(snap.m61.floors) || snap.m61.floors.length !== 5) return { ok: false, reason: 'm61_schema' };
+      for (var f = 0; f < 5; f++) {
+        var fl = snap.m61.floors[f];
+        if (!fl || !Array.isArray(fl.instances) || !Array.isArray(fl.zones) || !fl.tiles) return { ok: false, reason: 'floor_fields' };
+      }
+      /* 감사 통과(corrupt:false) 필수 + 중복 UID 0 */
+      var clean = m61SnapshotAuditClean(snap);
+      if (!clean || !clean.zones) return { ok: false, reason: 'audit_corrupt' };
+      clean.progress = m653SnapshotProgress(snap);
+      return { ok: true, rec: rec, snap: snap, clean: clean, progress: clean.progress, buf: (buf || rec.buf || null) };
+    } catch (e) { return { ok: false, reason: 'error' }; }
+  }
+  /* v4 슬롯 버퍼 레코드 1건 전수 검증 — 반환: {ok:true, rec, snap, clean, progress} 또는 {ok:false, reason} */
   function m653VerifyV4SlotRecord(slot, buf, opts) {
     try {
       if (typeof localStorage === 'undefined') return { ok: false, reason: 'no_storage' };
@@ -759,28 +800,162 @@
       var clean = m61SnapshotAuditClean(snap);
       if (!clean || !clean.zones) return { ok: false, reason: 'audit_corrupt' };
       clean.progress = m653SnapshotProgress(snap);
-      return { ok: true, rec: rec, snap: snap, clean: clean, progress: clean.progress };
+      return { ok: true, rec: rec, snap: snap, clean: clean, progress: clean.progress, buf: buf };
     } catch (e) { return { ok: false, reason: 'error' }; }
+  }
+  /* M6.5.4 [P0 · GPT #557] 복원 후보 핀 고정 — 검증 통과한 레코드 전체(checksum·slotId·revision·savedAt·state)를 슬롯별 키에 영속 저장
+   *  · 이미 검증된 같은/더 높은 유효 revision 핀이 있으면 보존(오염본으로 덮어쓰지 않음)
+   *  · 저장 후 재읽기(read-back) + 전수 재검증이 통과해야만 ok:true (fail-closed) */
+  function m654PinCandidate(slot, buf, rec, progress) {
+    var out = { ok: false, pinned: false, preserved: false, reason: null, key: null, pin: null, meta: null };
+    try {
+      if (typeof localStorage === 'undefined') { out.reason = 'no_storage'; return out; }
+      if (!slot || !slot.id) { out.reason = 'no_slot'; return out; }
+      if (!rec || typeof rec.state !== 'string' || typeof rec.checksum !== 'string') { out.reason = 'bad_rec'; return out; }
+      var sid = String(slot.id);
+      var key = m654PinKey(sid); out.key = key;
+      var nowMs = Date.now();
+      /* ① 기존 핀 확인 — 검증 통과 + 같거나 더 높은 유효 revision 이면 보존 */
+      var existing = null; try { var er = localStorage.getItem(key); existing = er ? JSON.parse(er) : null; } catch (eE) { existing = null; }
+      if (existing) {
+        var ev = m653VerifyV4Record(slot, existing, existing.buf || buf, { now: nowMs });
+        if (ev.ok) {
+          var sameNewer = (existing.revision | 0) > (rec.revision | 0) || (((existing.revision | 0) === (rec.revision | 0)) && ((existing.savedAt || 0) >= (rec.savedAt || 0)));
+          if (sameNewer) {
+            out.ok = true; out.pinned = false; out.preserved = true; out.pin = existing; out.meta = m654MetaOf(sid, existing.buf || buf, existing, ev);
+            try { M61.m654.pinPreserved = (M61.m654.pinPreserved || 0) + 1; } catch (eS1) {}
+            return out;
+          }
+        }
+      }
+      var pin = { version: 1, build: 'M6.5.4', kind: 'restore_candidate', key: key,
+        schema: 4, slotId: sid, slotName: slot.name || null, buf: buf,
+        revision: rec.revision, savedAt: rec.savedAt, checksum: rec.checksum, state: rec.state,
+        pinnedAt: nowMs,
+        meta: progress ? { day: progress.day, cash: progress.cash, rooms: progress.rooms, unlocked: progress.unlocked, unlockedFloors: (progress.unlockedFloors || []).slice(), zones: progress.zones, counts: (progress.counts || []).slice() } : null };
+      var body = null; try { body = JSON.stringify(pin); } catch (eS) { out.reason = 'pin_json_fail'; return out; }
+      try {
+        if (typeof localStorage.setItem !== 'function') { out.reason = 'pin_write_fail'; return out; }
+        localStorage.setItem(key, body);
+      } catch (eW) { out.reason = 'pin_write_fail'; return out; }
+      /* ② 저장 후 재읽기(read-back) 검증 — 실패 시 fail-closed */
+      var backRaw = null; try { backRaw = localStorage.getItem(key); } catch (eR) { backRaw = null; }
+      var back = null; try { back = backRaw ? JSON.parse(backRaw) : null; } catch (eP) { back = null; }
+      if (!back || typeof back !== 'object' || back.slotId !== sid || back.revision !== pin.revision || back.savedAt !== pin.savedAt || back.checksum !== pin.checksum || back.state !== pin.state) { out.reason = 'pin_readback_mismatch'; return out; }
+      var bv = m653VerifyV4Record(slot, back, back.buf || buf, { now: nowMs });
+      if (!bv.ok) { out.reason = 'pin_readback_' + bv.reason; return out; }
+      out.ok = true; out.pinned = true; out.pin = back; out.meta = m654MetaOf(sid, back.buf || buf, back, bv);
+      try { M61.m654.pinWrites = (M61.m654.pinWrites || 0) + 1; M61.m654.lastPin = { at: nowMs, key: key, buf: buf, revision: pin.revision, savedAt: pin.savedAt, checksum: pin.checksum, readBack: true }; } catch (eS2) {}
+      return out;
+    } catch (e) { out.reason = 'error'; return out; }
+  }
+  function m654MetaOf(sid, buf, rec, v) {
+    var p = (v && v.progress) || { day: 0, cash: 0, rooms: 0, unlocked: 0, unlockedFloors: [], zones: 0, counts: [] };
+    var slot = null; try { slot = m653ActiveSlot(); } catch (eS) {}
+    return { source: 'v4', slotId: String(sid), slotName: (slot && String(slot.id) === String(sid) && slot.name) || rec.slotName || null, buf: buf,
+      revision: rec.revision, savedAt: rec.savedAt, checksum: rec.checksum || null,
+      day: p.day, cash: p.cash, rooms: p.rooms, unlocked: p.unlocked, unlockedFloors: (p.unlockedFloors || []).slice(), zones: p.zones, counts: (p.counts || []).slice(),
+      pinned: true, pinKey: m654PinKey(String(sid)) };
+  }
+  /* M6.5.4 [P0 · GPT #557] 오염 상태 + 복원 후보 존재 중 자동저장(강제 저장 포함) 보호 — 정상 버퍼를 덮어쓰지 않는다 */
+  function m654AutosaveGuard() {
+    try {
+      var h = m654HealthScoped();
+      if (!(h && h.corrupt)) return { block: false, reason: null };
+      var slot = m653ActiveSlot();
+      if (!slot || !slot.id) return { block: true, reason: 'corrupt_no_slot' };
+      var sid = String(slot.id);
+      var nowMs = Date.now();
+      /* ① 핀 고정 후보(검증 통과) */
+      var pin = m654ReadPin(sid);
+      if (pin) {
+        var pv = m653VerifyV4Record(slot, pin, pin.buf, { now: nowMs });
+        if (pv.ok) return { block: true, reason: 'corrupt_candidate_protected', candidate: { kind: 'pin', buf: pin.buf, revision: pin.revision, savedAt: pin.savedAt }, pinKey: m654PinKey(sid) };
+      }
+      /* ② 메모리 후보 */
+      if (M61.integrity.priorGood && M61._priorGoodMeta && String(M61._priorGoodMeta.slotId) === sid) {
+        return { block: true, reason: 'corrupt_candidate_protected', candidate: { kind: 'priorGood', buf: M61._priorGoodMeta.buf, revision: M61._priorGoodMeta.revision, savedAt: M61._priorGoodMeta.savedAt }, pinKey: m654PinKey(sid) };
+      }
+      /* ③ 핀 저장 실패 시에도 검증 통과한 정상 버퍼가 있으면 보호(덮어쓰기 금지) */
+      for (var b = 0; b < 2; b++) {
+        var buf = b === 0 ? 'A' : 'B';
+        var v = m653VerifyV4SlotRecord(slot, buf, { now: nowMs });
+        if (v.ok) return { block: true, reason: 'corrupt_buffer_protected', candidate: { kind: 'buffer', buf: buf, revision: v.rec.revision, savedAt: v.rec.savedAt }, pinKey: m654PinKey(sid) };
+      }
+      return { block: false, reason: 'no_candidate' };
+    } catch (e) { return { block: false, reason: 'error' }; }
+  }
+  function m61SetPriorGood(pg) {
+    if (pg && pg.snap && pg.meta) {
+      M61._priorGoodSnap = pg.snap;
+      M61._priorGoodMeta = pg.meta;
+      M61.integrity.priorGood = { source: pg.meta.source, slotId: pg.meta.slotId, slotName: pg.meta.slotName || null, buf: pg.meta.buf, revision: pg.meta.revision, savedAt: pg.meta.savedAt, checksum: pg.meta.checksum || null, counts: pg.counts, zones: pg.zones, day: pg.meta.day, cash: pg.meta.cash, rooms: pg.meta.rooms, unlocked: pg.meta.unlocked, unlockedFloors: pg.meta.unlockedFloors || [], pinned: !!pg.meta.pinned, pinKey: pg.meta.pinKey || null };
+      return true;
+    }
+    M61._priorGoodSnap = null; M61._priorGoodMeta = null; M61.integrity.priorGood = null;
+    return false;
   }
   function m61ScanPriorGoodSnapshots(opts) {
     var best = null;
-    var log = { slotId: null, checked: 0, rejected: [], reasons: [] };
+    var log = { slotId: null, checked: 0, rejected: [], reasons: [], pin: null, pinned: null };
     try {
       if (typeof localStorage === 'undefined') { M61.integrity.lastScan = log; return null; }
       var slot = m653ActiveSlot();
       if (!slot || !slot.id) { log.reasons.push('no_active_slot'); M61.integrity.lastScan = log; return null; }
-      log.slotId = String(slot.id);
+      var sid = String(slot.id);
+      log.slotId = sid;
       var nowMs = (opts && typeof opts.now === 'number') ? opts.now : Date.now();
-      /* 활성 슬롯의 A/B 버퍼만 — 타 호텔·타 슬롯 키는 조회조차 하지 않는다 */
+      var pinKeyNow = m654PinKey(sid);
+      /* ① 핀 고정 후보 검증(버퍼가 이미 덮어써졌어도 살아남는 후보) */
+      var existingPin = null; try { existingPin = m654ReadPin(sid); } catch (ePin) { existingPin = null; }
+      if (existingPin) {
+        var pinV = m653VerifyV4Record(slot, existingPin, existingPin.buf, { now: nowMs });
+        if (pinV.ok) {
+          best = { snap: pinV.snap, clean: pinV.clean, rec: existingPin, buf: existingPin.buf, pinned: true, pinKey: pinKeyNow, counts: pinV.clean.counts, zones: pinV.clean.zones, progress: pinV.progress, meta: m654MetaOf(sid, existingPin.buf, existingPin, pinV) };
+          log.pin = { key: pinKeyNow, ok: true, revision: existingPin.revision, savedAt: existingPin.savedAt, buf: existingPin.buf, state: 'valid' };
+        } else {
+          log.pin = { key: pinKeyNow, ok: false, reason: pinV.reason, revision: existingPin.revision || 0, savedAt: existingPin.savedAt || 0, buf: existingPin.buf || null, state: 'invalid' };
+        }
+      }
+      /* ② 활성 슬롯의 A/B 버퍼만 — 타 호텔·타 슬롯 키는 조회조차 하지 않는다 */
+      var bestBufV = null, bestBufBuf = null;
       for (var b = 0; b < 2; b++) {
         var buf = b === 0 ? 'A' : 'B';
         var v = m653VerifyV4SlotRecord(slot, buf, { now: nowMs });
         if (!v.ok) { log.rejected.push({ buf: buf, reason: v.reason }); continue; }
         log.checked++;
-        var meta = { source: 'v4', slotId: String(slot.id), slotName: slot.name || null, buf: buf, revision: v.rec.revision, savedAt: v.rec.savedAt, checksum: v.rec.checksum,
+        var meta = { source: 'v4', slotId: sid, slotName: slot.name || null, buf: buf, revision: v.rec.revision, savedAt: v.rec.savedAt, checksum: v.rec.checksum,
           day: v.progress.day, cash: v.progress.cash, rooms: v.progress.rooms, unlocked: v.progress.unlocked, unlockedFloors: v.progress.unlockedFloors.slice(), zones: v.progress.zones, counts: v.progress.counts.slice() };
         v.clean.meta = meta;
-        if (!best || (meta.savedAt || 0) > (best.meta.savedAt || 0) || ((meta.savedAt || 0) === (best.meta.savedAt || 0) && (meta.revision || 0) > (best.meta.revision || 0))) best = v.clean;
+        if (!bestBufV || (meta.savedAt || 0) > (bestBufV.meta.savedAt || 0) || ((meta.savedAt || 0) === (bestBufV.meta.savedAt || 0) && (meta.revision || 0) > (bestBufV.meta.revision || 0))) { bestBufV = v; bestBufBuf = buf; }
+      }
+      /* ③ 버퍼 후보가 핀보다 새로우면 핀 고정(재읽기 검증 통과 시에만 후보로 인정 · 실패 시 fail-closed) */
+      var bufNewer = !!bestBufV && (!best || (bestBufV.clean.meta.savedAt || 0) > (best.meta.savedAt || 0) || ((bestBufV.clean.meta.savedAt || 0) === (best.meta.savedAt || 0) && (bestBufV.clean.meta.revision || 0) > (best.meta.revision || 0)));
+      if (bufNewer) {
+        var out = m654PinCandidate(slot, bestBufBuf, bestBufV.rec, bestBufV.progress);
+        if (out.ok && out.pin) {
+          var pv2 = m653VerifyV4Record(slot, out.pin, out.pin.buf || bestBufBuf, { now: nowMs });
+          if (pv2.ok) {
+            best = { snap: pv2.snap, clean: pv2.clean, rec: out.pin, buf: out.pin.buf || bestBufBuf, pinned: true, pinKey: out.key, counts: pv2.clean.counts, zones: pv2.clean.zones, progress: pv2.progress, meta: out.meta || m654MetaOf(sid, out.pin.buf || bestBufBuf, out.pin, pv2) };
+            log.pinned = out.preserved ? 'preserved' : 'written';
+            log.pin = { key: out.key, ok: true, revision: out.pin.revision, savedAt: out.pin.savedAt, buf: out.pin.buf || bestBufBuf, state: out.preserved ? 'valid_preserved' : 'written_verified' };
+            M61.integrity.pinKey = out.key; M61.integrity.pinVerified = true; M61.integrity.pinError = null;
+          } else {
+            best = null; log.pinned = 'readback_failed'; log.pin = { key: out.key, ok: false, reason: 'readback_' + pv2.reason }; M61.integrity.pinVerified = false; M61.integrity.pinError = { at: nowMs, reason: 'pin_readback_' + pv2.reason, key: out.key, buf: bestBufBuf, revision: bestBufV.rec.revision }; try { M61.m654.pinFailures = (M61.m654.pinFailures || 0) + 1; } catch (ePF) {}
+          }
+        } else {
+          /* 핀 저장·재읽기 실패 → fail-closed(복원 버튼 비활성) + 안전 안내용 오류 기록, 정상 버퍼는 자동저장 가드가 보호 */
+          best = null; log.pinned = 'failed'; log.pin = { key: out.key, ok: false, reason: out.reason };
+          M61.integrity.pinVerified = false;
+          M61.integrity.pinError = { at: nowMs, reason: out.reason || 'pin_fail', key: out.key, buf: bestBufBuf, revision: bestBufV.rec.revision, savedAt: bestBufV.rec.savedAt };
+          try { M61.m654.pinFailures = (M61.m654.pinFailures || 0) + 1; } catch (ePF2) {}
+        }
+      } else if (best) {
+        /* 핀 보존(기존 유효 핀 유지) */
+        M61.integrity.pinKey = pinKeyNow; M61.integrity.pinVerified = true; M61.integrity.pinError = null;
+        log.pinned = 'preserved';
+      } else {
+        M61.integrity.pinVerified = false;
       }
       /* 레거시 저장(ha_m1_saveA/B)은 슬롯 귀속을 확인할 수 없으므로 후보에서 제외 (타 호텔 오염 방지) */
     } catch (e) { log.reasons.push('error'); }
@@ -881,10 +1056,24 @@
   function m61AfterNewGame() {
     try {
       M61.ready = false; M61.floors = []; M61.stats.lastNewAt = Date.now();
+      /* M6.5.4 — 새 호텔(새 게임·슬롯 전환)에서는 이전 슬롯의 감사/복원 후보 상태를 승계하지 않는다 */
+      M61.integrity.health = null; M61.integrity.healthSlotId = null;
+      M61.integrity.lastAudit = null; M61.integrity.pinVerified = false; M61.integrity.pinError = null; M61.integrity.pinKey = null;
+      M61._priorGoodSnap = null; M61._priorGoodMeta = null; M61.integrity.priorGood = null;
+      M61.integrity.lastAutosaveBlocked = null;
       m61FromG();
       m61RefreshAll();
       m61RailSync();
     } catch (e) {}
+  }
+  /* M6.5.4 — 감사 결과는 슬롯 종속: 다른 슬롯에서 계산된 감사 결과는 현재 슬롯에 적용하지 않는다 */
+  function m654HealthScoped() {
+    try {
+      var h = M61.integrity.health; if (!h) return null;
+      var sid = m653Slug(); var hs = M61.integrity.healthSlotId;
+      if (hs && sid && String(hs) !== String(sid)) return null;
+      return h;
+    } catch (e) { return M61.integrity.health || null; }
   }
   function m61Ensure() {
     if (M61.ready) return true;
@@ -1950,11 +2139,11 @@
       m61UseFloor(M61.active);
       /* M6.2.2 — 저장된 상태가 빈 상층이면 로드 직후에도 최소 랜딩 보장 */
       try { if (M61.active >= 1) m61EnsureLanding(M61.active, { noSave: true }); } catch (eLand2) {}
-      /* M6.5.3 [P0] 독립 무결성 감사 — 중복 0건이어도 유일 UID 오염(층 소속 뒤틀림·필수 가구 결손·유령 구역) 검출 */
+      /* M6.5.4 [P0] 독립 무결성 감사 — 중복 0건이어도 유일 UID 오염(층 소속 뒤틀림·필수 가구 결손·유령 구역) 검출 */
       try {
         var audR = m61AuditFloorHealth(M61.floors, { hintMap: rawHintMap, hintMismatch: repR0 ? repR0.hintMismatch : null, from: 'restore' });
         M61.integrity.audits = (M61.integrity.audits || 0) + 1;
-        M61.integrity.health = audR;
+        M61.integrity.health = audR; M61.integrity.healthSlotId = m653Slug();
         M61.integrity.lastCheck = { at: m61Now(), active: M61.active, counts: audR.counts, repairs: M61.integrity.repairs, deduped: M61.integrity.deduped };
         if (audR.corrupt) {
           M61.integrity.corruptions = (M61.integrity.corruptions || 0) + 1;
@@ -1963,14 +2152,12 @@
           try { wroteA = m61WriteCorruptBackup(snap, { at: recA.at, from: 'restore', counts: audR.counts }, { reason: 'unique_uid_corruption', audit: audR, migration: recA.migration, guidance: m61AuditGuidance(audR) }); } catch (eBKA) {}
           if (wroteA) recA.backupKey = m653KeyNow();
           var pg = null; try { pg = m61ScanPriorGoodSnapshots(); } catch (ePG) {}
-          if (pg && pg.snap && pg.meta) {
-            M61._priorGoodSnap = pg.snap;
-            M61._priorGoodMeta = pg.meta;
-            M61.integrity.priorGood = { source: pg.meta.source, slotId: pg.meta.slotId, slotName: pg.meta.slotName || null, buf: pg.meta.buf, revision: pg.meta.revision, savedAt: pg.meta.savedAt, checksum: pg.meta.checksum || null, counts: pg.counts, zones: pg.zones, day: pg.meta.day, cash: pg.meta.cash, rooms: pg.meta.rooms, unlocked: pg.meta.unlocked, unlockedFloors: pg.meta.unlockedFloors || [] };
-          } else { M61._priorGoodSnap = null; M61._priorGoodMeta = null; M61.integrity.priorGood = null; }
+          /* M6.5.4 [P0] 핀 고정 성공(read-back 검증) 후보만 priorGood 으로 노출(fail-closed) */
+          try { m61SetPriorGood(pg); } catch (ePGS) {}
           M61.integrity.lastAudit = recA;
         } else {
-          M61.integrity.lastAudit = null; M61.integrity.priorGood = null; M61._priorGoodSnap = null; M61._priorGoodMeta = null;
+          M61.integrity.lastAudit = null; try { m61SetPriorGood(null); } catch (ePG1) {}
+          M61.integrity.pinVerified = false; M61.integrity.pinError = null;
           try { m653UpdateCleanDiag(audR); } catch (eCD) {}
         }
       } catch (eAudR) {}
@@ -1984,7 +2171,7 @@
       try {
         var audL = m61AuditFloorHealth(M61.floors, { hintMap: null, hintMismatch: null, from: 'restore-legacy' });
         M61.integrity.audits = (M61.integrity.audits || 0) + 1;
-        M61.integrity.health = audL;
+        M61.integrity.health = audL; M61.integrity.healthSlotId = m653Slug();
         if (!audL.corrupt) { M61.integrity.lastAudit = null; M61.integrity.priorGood = null; M61._priorGoodSnap = null; }
       } catch (eAudL) {}
     }
@@ -2830,7 +3017,7 @@
   try {
     if (m61Win) {
       window.__HA_M61__ = {
-        build: 'M6.5.3',
+        build: 'M6.5.4',
         ready: function () { return M61.ready; },
         active: function () { return M61.active; },
         activeFloor: function () { return M61.active; },
@@ -2897,56 +3084,96 @@
           try {
             for (var f = 0; f < 5; f++) { var fl = M61.floors[f]; if (!fl) continue; for (var i = 0; i < fl.instances.length; i++) { var u = fl.instances[i].uid; if (where[u] !== undefined) dup++; else where[u] = f; } }
           } catch (e) {}
-          var hf = M61.integrity.health ? { ok: M61.integrity.health.ok, corrupt: M61.integrity.health.corrupt, summary: M61.integrity.health.summary, signature: M61.integrity.health.signature, issueCount: (M61.integrity.health.issues || []).length } : null;
-          return JSON.parse(JSON.stringify({ repairs: M61.integrity.repairs, deduped: M61.integrity.deduped, migrations: M61.integrity.migrations || 0, lastRepair: M61.integrity.lastRepair, lastMigration: M61.integrity.lastMigration, lastCheck: M61.integrity.lastCheck, audits: M61.integrity.audits || 0, corruptions: M61.integrity.corruptions || 0, health: hf, lastAudit: M61.integrity.lastAudit, priorGood: M61.integrity.priorGood, lastScan: M61.integrity.lastScan, lastRestore: M61.integrity.lastRestore, lastPreRestore: M61.integrity.lastPreRestore, backupKey: m653FirstKey(m653Slug()), diagKey: m653DiagKey(m653Slug()), legacyBackupKey: M651_BACKUP_KEY, dupAcrossFloors: dup, counts: M61.floors.map(function (fl) { return fl ? fl.instances.length : 0; }) }));
+          var hSc = m654HealthScoped();
+          var hf = hSc ? { ok: hSc.ok, corrupt: hSc.corrupt, summary: hSc.summary, signature: hSc.signature, issueCount: (hSc.issues || []).length } : null;
+          return JSON.parse(JSON.stringify({ repairs: M61.integrity.repairs, deduped: M61.integrity.deduped, migrations: M61.integrity.migrations || 0, lastRepair: M61.integrity.lastRepair, lastMigration: M61.integrity.lastMigration, lastCheck: M61.integrity.lastCheck, audits: M61.integrity.audits || 0, corruptions: M61.integrity.corruptions || 0, health: hf, lastAudit: M61.integrity.lastAudit, priorGood: M61.integrity.priorGood, lastScan: M61.integrity.lastScan, lastRestore: M61.integrity.lastRestore, lastPreRestore: M61.integrity.lastPreRestore, lastPreRestoreFail: M61.integrity.lastPreRestoreFail, pinKey: m654PinKey(m653Slug()), pinVerified: !!M61.integrity.pinVerified, pinError: M61.integrity.pinError || null, autosaveBlocked: M61.integrity.autosaveBlocked || 0, lastAutosaveBlocked: M61.integrity.lastAutosaveBlocked || null, m654: M61.m654, backupKey: m653FirstKey(m653Slug()), diagKey: m653DiagKey(m653Slug()), legacyBackupKey: M651_BACKUP_KEY, dupAcrossFloors: dup, counts: M61.floors.map(function (fl) { return fl ? fl.instances.length : 0; }) }));
         },
         migrationInfo: function () {
           var mig = M61.integrity.lastMigration ? JSON.parse(JSON.stringify(M61.integrity.lastMigration)) : null;
           return { migrations: M61.integrity.migrations || 0, lastMigration: mig, backupKey: m653KeyNow(), diagKey: m653DiagKey(m653Slug()), legacyBackupKey: M651_BACKUP_KEY, backupMeta: m61ReadBackupMeta() };
         },
-        audit: function () { return M61.integrity.health ? JSON.parse(JSON.stringify(M61.integrity.health)) : null; },
+        audit: function () { var h = m654HealthScoped(); return h ? JSON.parse(JSON.stringify(h)) : null; },
         auditNow: function () {
           var hm = null; try { hm = m61HintMapOf(M61.floors); } catch (eHM) {}
           var a = m61AuditFloorHealth(M61.floors, { hintMap: hm, hintMismatch: null, from: 'manual' });
-          M61.integrity.audits = (M61.integrity.audits || 0) + 1; M61.integrity.health = a;
+          M61.integrity.audits = (M61.integrity.audits || 0) + 1; M61.integrity.health = a; M61.integrity.healthSlotId = m653Slug();
           if (a.corrupt) { M61.integrity.corruptions = (M61.integrity.corruptions || 0) + 1; M61.integrity.lastAudit = m61AuditRecord(a, 'manual', null); }
           return JSON.parse(JSON.stringify(a));
         },
         lastAuditInfo: function () { return M61.integrity.lastAudit ? JSON.parse(JSON.stringify(M61.integrity.lastAudit)) : null; },
-        corruptionInfo: function () { var bm = m61ReadBackupMeta(); return JSON.parse(JSON.stringify({ corrupt: !!(M61.integrity.health && M61.integrity.health.corrupt), audits: M61.integrity.audits || 0, corruptions: M61.integrity.corruptions || 0, lastAudit: M61.integrity.lastAudit, priorGood: M61.integrity.priorGood, lastScan: M61.integrity.lastScan, lastRestore: M61.integrity.lastRestore, lastPreRestore: M61.integrity.lastPreRestore, slotId: m653Slug(), slotName: (m653ActiveSlot() || {}).name || null, backupMeta: bm, firstBackupKey: m653FirstKey(m653Slug()), firstBackupAt: bm ? bm.firstBackupAt : null, diagKey: m653DiagKey(m653Slug()), diagCount: bm ? bm.diagCount : 0 })); },
+        corruptionInfo: function () { var bm = m61ReadBackupMeta(); var hNow = m654HealthScoped(); return JSON.parse(JSON.stringify({ corrupt: !!(hNow && hNow.corrupt), audits: M61.integrity.audits || 0, corruptions: M61.integrity.corruptions || 0, lastAudit: M61.integrity.lastAudit, priorGood: M61.integrity.priorGood, lastScan: M61.integrity.lastScan, lastRestore: M61.integrity.lastRestore, lastPreRestore: M61.integrity.lastPreRestore, lastPreRestoreFail: M61.integrity.lastPreRestoreFail || null, pinKey: m654PinKey(m653Slug()), pinVerified: !!M61.integrity.pinVerified, pinError: M61.integrity.pinError || null, autosaveBlocked: M61.integrity.autosaveBlocked || 0, lastAutosaveBlocked: M61.integrity.lastAutosaveBlocked || null, slotId: m653Slug(), slotName: (m653ActiveSlot() || {}).name || null, backupMeta: bm, firstBackupKey: m653FirstKey(m653Slug()), firstBackupAt: bm ? bm.firstBackupAt : null, diagKey: m653DiagKey(m653Slug()), diagCount: bm ? bm.diagCount : 0 })); },
+        /* M6.5.4 [P0] 모달을 열기 직전 재스캔/핀 확인 — 후보가 바뀌었거나 사라졌으면 priorGood 을 갱신 */
+        rescanPriorGood: function () {
+          try {
+            var hNow = m654HealthScoped();
+            if (!hNow || !hNow.corrupt) {
+              try { m61SetPriorGood(null); } catch (e0) {}
+              return JSON.parse(JSON.stringify({ corrupt: false, priorGood: null, pinError: M61.integrity.pinError || null }));
+            }
+            var pg = null; try { pg = m61ScanPriorGoodSnapshots(); } catch (ePG) {}
+            m61SetPriorGood(pg);
+            return JSON.parse(JSON.stringify({ corrupt: true, priorGood: M61.integrity.priorGood, pinError: M61.integrity.pinError || null, pinVerified: !!M61.integrity.pinVerified, lastScan: M61.integrity.lastScan }));
+          } catch (e) { return { corrupt: false, priorGood: null, error: String(e) }; }
+        },
+        restoreCandidate: function () { try { return m654ReadPin(m653Slug()); } catch (e) { return null; } },
+        pinKey: function () { return m654PinKey(m653Slug()); },
+        autosaveGuard: m654AutosaveGuard,
         restorePriorGood: function () {
           try {
-            var snap = M61._priorGoodSnap, meta = M61._priorGoodMeta;
-            if (!snap || !meta) return { ok: false, reason: 'no_prior_good' };
-            /* 복원 직전 재검증 — 후보는 반드시 활성 slotId 의 검증 통과 버퍼여야 한다 */
             var active = m653ActiveSlot();
-            if (!active || !active.id || String(active.id) !== String(meta.slotId)) return { ok: false, reason: 'slot_changed' };
-            var v = m653VerifyV4SlotRecord(active, meta.buf, { now: Date.now() });
-            if (!v.ok) return { ok: false, reason: 'reverify_' + v.reason };
-            if (v.rec.revision !== meta.revision || v.rec.checksum !== meta.checksum) return { ok: false, reason: 'reverify_changed' };
-            /* 현재 상태는 별도 백업 후 복원 */
+            if (!active || !active.id) return { ok: false, reason: 'no_slot' };
+            var sid = String(active.id);
+            var pinKey = m654PinKey(sid);
+            var pin = null; try { pin = m654ReadPin(sid); } catch (ePin) { pin = null; }
+            var candSnap = null, candBuf = null, candRev = null, candSavedAt = null, candChecksum = null, fromPin = false;
+            if (pin) {
+              /* M6.5.4 [P0] 핀 고정 레코드 자체를 전수 재검증(slotId 일치·checksum 일치·스키마·audit.corrupt:false) */
+              var vp = m653VerifyV4Record(active, pin, pin.buf, { now: Date.now() });
+              if (!vp.ok) return { ok: false, reason: 'reverify_' + vp.reason };
+              candSnap = vp.snap; candBuf = pin.buf; candRev = pin.revision; candSavedAt = pin.savedAt; candChecksum = pin.checksum; fromPin = true;
+            } else {
+              /* 핀 없는 호환 경로 — 메모리 후보의 버퍼를 직전 재검증 */
+              var snap = M61._priorGoodSnap, meta = M61._priorGoodMeta;
+              if (!snap || !meta) return { ok: false, reason: 'no_prior_good' };
+              if (String(meta.slotId) !== sid) return { ok: false, reason: 'slot_changed' };
+              var v = m653VerifyV4SlotRecord(active, meta.buf, { now: Date.now() });
+              if (!v.ok) return { ok: false, reason: 'reverify_' + v.reason };
+              if (v.rec.revision !== meta.revision || v.rec.checksum !== meta.checksum) return { ok: false, reason: 'reverify_changed' };
+              candSnap = v.snap; candBuf = meta.buf; candRev = meta.revision; candSavedAt = meta.savedAt; candChecksum = meta.checksum;
+            }
+            /* 현재 상태는 별도 백업 후 복원 — M6.5.4 fail-closed: 쓰기 또는 재읽기 검증 실패 시 복원 즉시 중단 */
             var preAt = Date.now();
+            var preKey = m653PreKey(sid);
             try {
               var curSnap = snapshot();
               var curBody = JSON.stringify(curSnap);
-              var pre = { version: 1, build: 'M6.5.3', slotId: String(active.id), slotName: active.name || null, at: preAt, reason: 'pre_restore',
+              var pre = { version: 1, build: 'M6.5.4', slotId: sid, slotName: active.name || null, at: preAt, reason: 'pre_restore',
                 checksum: (typeof hashStr === 'function') ? hashStr(curBody) : null, state: curBody,
                 audit: M61.integrity.lastAudit ? { summary: M61.integrity.lastAudit.summary, signature: M61.integrity.lastAudit.signature, issueCount: (M61.integrity.lastAudit.issues || []).length } : null };
-              localStorage.setItem(m653PreKey(String(active.id)), JSON.stringify(pre));
-              M61.integrity.lastPreRestore = { at: preAt, key: m653PreKey(String(active.id)), slotId: String(active.id) };
-            } catch (ePre) {}
-            var ok = restoreSnap(v.snap);
-            if (ok) {
-              try { saveState(true); } catch (eS) {}
-              try {
-                var dkey = m653DiagKey(String(active.id)); var dg = m653ReadJson(dkey) || {};
-                dg.lastRestoreAt = Date.now(); dg.lastRestoreFrom = { buf: meta.buf, revision: meta.revision, savedAt: meta.savedAt, checksum: meta.checksum };
-                dg.preRestoreKey = m653PreKey(String(active.id)); m653WriteJson(dkey, dg);
-              } catch (eD) {}
-              M61.integrity.lastRestore = { at: Date.now(), slotId: String(active.id), buf: meta.buf, revision: meta.revision, savedAt: meta.savedAt, preRestoreKey: m653PreKey(String(active.id)) };
-              M61.integrity.priorGood = null; M61._priorGoodSnap = null; M61._priorGoodMeta = null;
+              localStorage.setItem(preKey, JSON.stringify(pre));
+              var preBack = null; try { var preBackRaw = localStorage.getItem(preKey); preBack = preBackRaw ? JSON.parse(preBackRaw) : null; } catch (ePB) { preBack = null; }
+              if (!preBack || typeof preBack.state !== 'string' || preBack.state !== curBody || preBack.checksum !== pre.checksum || String(preBack.slotId) !== sid) throw new Error('pre_restore_verify_fail');
+              M61.integrity.lastPreRestore = { at: preAt, key: preKey, slotId: sid };
+              M61.integrity.lastPreRestoreFail = null;
+            } catch (ePre) {
+              var failInfo = { at: Date.now(), key: preKey, slotId: sid, reason: String((ePre && ePre.message) || ePre) };
+              M61.integrity.lastPreRestoreFail = failInfo;
+              return { ok: false, reason: 'pre_restore_failed', detail: failInfo.reason, preRestoreKey: preKey };
             }
-            return { ok: !!ok, slotId: String(active.id), buf: meta.buf, revision: meta.revision, savedAt: meta.savedAt, preRestoreAt: preAt };
+            var ok = restoreSnap(candSnap);
+            if (!ok) return { ok: false, reason: 'restore_failed' };
+            try { saveState(true); } catch (eS) {}
+            try {
+              var dkey = m653DiagKey(sid); var dg = m653ReadJson(dkey) || {};
+              dg.lastRestoreAt = Date.now(); dg.lastRestoreFrom = { buf: candBuf, revision: candRev, savedAt: candSavedAt, checksum: candChecksum, fromPin: !!fromPin };
+              dg.preRestoreKey = preKey; m653WriteJson(dkey, dg);
+            } catch (eD) {}
+            M61.integrity.lastRestore = { at: Date.now(), slotId: sid, buf: candBuf, revision: candRev, savedAt: candSavedAt, preRestoreKey: preKey, fromPin: !!fromPin };
+            /* 정상 복원 완료 후에만 핀 고정 키 정리 + 자동저장 재개 */
+            try { if (fromPin) localStorage.removeItem(pinKey); } catch (eC) {}
+            M61.integrity.pinKey = null; M61.integrity.pinVerified = false; M61.integrity.pinError = null;
+            try { m61SetPriorGood(null); } catch (ePG2) {}
+            return { ok: true, slotId: sid, buf: candBuf, revision: candRev, savedAt: candSavedAt, preRestoreAt: preAt, fromPin: !!fromPin, pinCleared: !!fromPin };
           } catch (e) { return { ok: false, reason: String((e && e.message) || e) }; }
         },
         backupMeta: function () { return m61ReadBackupMeta(); },
@@ -2967,7 +3194,7 @@
           try {
             var slot = m653ActiveSlot(); var sid = slot ? String(slot.id) : 'legacy';
             var first = m653ReadFirstBackup();
-            var out = { exportedAt: Date.now(), build: 'M6.5.3', slotId: slot ? String(slot.id) : null, slotName: slot ? (slot.name || null) : null,
+            var out = { exportedAt: Date.now(), build: 'M6.5.4', slotId: slot ? String(slot.id) : null, slotName: slot ? (slot.name || null) : null,
               firstBackupKey: m653FirstKey(sid), firstBackupAt: first ? (first.firstBackupAt || first.at || null) : null,
               firstBackup: first, latestDiag: m653ReadJson(m653DiagKey(sid)), preRestoreAt: (m653ReadJson(m653PreKey(sid)) || {}).at || null, legacyCompatibleKey: M651_BACKUP_KEY };
             return JSON.stringify(out);

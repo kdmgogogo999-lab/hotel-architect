@@ -85,3 +85,5 @@
   - 개인정보·백업·저장값 파일은 커밋/자산에 포함하지 않음(noreply 이메일 사용)
 
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m63_simple_ux_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m63_simple_ux_qa.py` ALL PASS (하단 3버튼·청사진 슬롯 UX 유지 확인).

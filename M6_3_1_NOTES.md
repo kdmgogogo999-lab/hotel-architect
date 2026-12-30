@@ -83,3 +83,5 @@
 - URL: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.3.1
 
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m631_corridor_first_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m631_corridor_first_qa.py` ALL PASS (점검 패널 클램프·가드 추가 후에도 복도우선 루트·시설 단일 트랜잭션 유지 확인).

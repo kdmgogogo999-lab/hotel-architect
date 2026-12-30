@@ -64,3 +64,5 @@
 > M6.5.2 회귀 유지: BUILD=M6.5.2 에서도 `tests/m651_floor_migration_qa.py` ALL PASS (유일 UID 독립 감사·장기 평점 보강 후 기존 마이그레이션·백업·안내 유지 확인).
 
 > M6.5.3 회귀 유지: BUILD=M6.5.3 에서도 `tests/m651_floor_migration_qa.py` ALL PASS (복원 후보 활성 슬롯 한정·checksum 검증 후 기존 마이그레이션·백업·안내 유지 확인).
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m651_floor_migration_qa.py` ALL PASS (핀 고정·자동저장 보호 이후에도 오염 저장 층별 소속 보존 마이그레이션·백업·안내 유지 확인).

@@ -1,5 +1,5 @@
 {
- "build": "M6.5.3",
+ "build": "M6.5.4",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -139,7 +139,7 @@
  },
  "S6": {
   "earlyStars": 3.53,
-  "lateStars": 4.79,
+  "lateStars": 4.78,
   "gradeTargetAvg": 87,
   "bar": {
    "cashDelta": 46,
@@ -157,7 +157,7 @@
    "elTag": "B."
   },
   "focus": {
-   "at": 7.1,
+   "at": 7.15,
    "floor": 4,
    "zoneId": "z_95",
    "type": "skylounge",

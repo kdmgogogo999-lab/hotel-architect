@@ -1,5 +1,5 @@
 {
- "build": "M6.5.3",
+ "build": "M6.5.4",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -96,12 +96,12 @@
   "notice": "⚠️ 저장된 가구 점검이 필요해요 — 허용 구역 밖 가구 1개 · 원본은 자동 백업했어요",
   "priorGood": {
    "source": "v4",
-   "slotId": "8aea1b1a-b581-6f06",
+   "slotId": "1e770e35-5df7-e275",
    "slotName": "나의 첫 호텔",
    "buf": "A",
    "revision": 41,
-   "savedAt": 1798586305435,
-   "checksum": "298f5618",
+   "savedAt": 1798593070777,
+   "checksum": "e98580",
    "counts": [
     26,
     1,
@@ -120,7 +120,9 @@
     "3F",
     "4F",
     "5F"
-   ]
+   ],
+   "pinned": true,
+   "pinKey": "ha_m654_restore_candidate_1e770e35-5df7-e275"
   },
   "restoreApplied": {
    "ok": true,
@@ -165,28 +167,28 @@
  },
  "S5": {
   "days": 160,
-  "minStars": 4.21,
-  "maxStars": 4.74,
+  "minStars": 4.28,
+  "maxStars": 4.7,
   "last": {
    "day": 161,
-   "stars": 4.63,
+   "stars": 4.56,
    "rep": {
-    "clean": 88,
-    "wait": 91,
-    "grade": 94,
+    "clean": 87,
+    "wait": 81,
+    "grade": 96,
     "kind": 100,
-    "price": 83
+    "price": 81
    },
-   "guests": 4,
-   "reviews": 1477
+   "guests": 5,
+   "reviews": 1486
   },
   "patrol": {
    "samples": 1500,
    "bad": 0,
    "stats": {
-    "moves": 825,
-    "stops": 53,
-    "emotes": 53,
+    "moves": 809,
+    "stops": 55,
+    "emotes": 55,
     "roles": [
      "gymkeeper",
      "dj",

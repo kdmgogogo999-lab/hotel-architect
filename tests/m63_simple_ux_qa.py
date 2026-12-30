@@ -33,7 +33,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 KONG_FONT = '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.5.3'
+BUILD = 'M6.5.4'
 GUARD_MSG = '1층 객실 1개 이상이고 해금 후 400원 이상 필요'
 BLUEPRINT_1F_COR = (4, 7, 19, 8)
 
@@ -197,9 +197,9 @@ def scenario_s1_static(report):
     notes = PROJ / 'M6_3_NOTES.md'
     qa = PROJ / 'tests' / 'm63_simple_ux_qa.py'
     st = {
-        'build_tag': 'BUILD=M6.5.3' in html and 'data-build-end="M6.5.3"' in html,
-        'diag_build': "build: 'M6.5.3'" in html,
-        'm63_part_in_html': 'window.__HA_M63__ = {' in html and ("M63_BUILD = 'M6.5.3'" in m63 or "build: 'M6.3.0'" in m63),
+        'build_tag': 'BUILD=M6.5.4' in html and 'data-build-end="M6.5.4"' in html,
+        'diag_build': "build: 'M6.5.4'" in html,
+        'm63_part_in_html': 'window.__HA_M63__ = {' in html and ("M63_BUILD = 'M6.5.4'" in m63 or "build: 'M6.3.0'" in m63),
         'm63_no_external': ('http://' not in m63) and ('https://' not in m63),
         'm63_core_tokens': all(s in m63 for s in ['ha_ux_mode', 'M63_BLUEPRINTS', 'm63OpenRepairModal', 'm63Diagnose', 'm63MaybeRescue', 'm63BarAudit', 'm63RatingInfo', 'm63SegWallCross', 'm63BrokenGuard']),
         'm63_hidden_facilities_not_exposed': ('수영장' not in m63) and ('pool' not in m63.lower().replace('mappool', '')),
@@ -212,7 +212,7 @@ def scenario_s1_static(report):
         'readme_m63': 'M6.3' in readme and 'tests/m63_simple_ux_qa.py' in readme,
         'readme_clean': ('backup/' not in readme) and ('user_saved_values' not in readme) and ('@gmail' not in readme),
         'qa_exists': qa.exists(),
-        'qa_build_const': "BUILD = 'M6.5.3'" in qa.read_text(encoding='utf-8'),
+        'qa_build_const': "BUILD = 'M6.5.4'" in qa.read_text(encoding='utf-8'),
     }
     report['S1_static'] = st
     bad = [k for k, v in st.items() if v is not True]
@@ -240,7 +240,7 @@ def scenario_s2_dock(b, URL, report):
     assert_true(r0['d']['modeTabsVisible'] == 0 and r0['d']['toolStripVisible'] is False, ('S2: 건설·구역·가구 탭 기본 숨김', r0['d']))
     txt = r0['d']['text']
     assert_true('＋ 방' in txt and '시설' in txt and '직원' in txt, ('S2: 3버튼 라벨', txt))
-    # M6.5.3 [P2] 도크 [+ 방] 보조문구가 '복도 먼저 · 1,515원' 로 통일됨 → 고급 도구 라벨('복도 확장' 등)만 0 검사
+    # M6.5.4 [P2] 도크 [+ 방] 보조문구가 '복도 먼저 · 1,515원' 로 통일됨 → 고급 도구 라벨('복도 확장' 등)만 0 검사
     assert_true(('건설' not in txt) and ('구역' not in txt) and ('가구' not in txt) and ('복도 확장' not in txt) and ('복도 놓기' not in txt) and ('직접 꾸미기' not in txt), ('S2: 고급 도구 라벨 기본 도크에 0', txt))
     assert_true(r0['moreBtn'] is True and r0['mmOpen'] is False, ('S2: ⋯ 버튼 존재 · 메뉴 기본 닫힘', r0['moreBtn'], r0['mmOpen']))
     assert_true(r0['menuHasAdv'] is True, ('S2: ⋯ 메뉴에 🛠️ 고급 꾸미기', r0['mmItems']))
@@ -318,7 +318,7 @@ def scenario_s3_first_room_and_slots(b, URL, report):
     }""")
     print('[S3 card]', json.dumps(r1, ensure_ascii=False)[:500])
     kinds = [c['k'] for c in r1['cards']]
-    # M6.5.3 [P1-1] 의도적 적응: 중앙 복도 슬롯은 복도 설치만 노출 (방·식당·바 옵션 숨김)
+    # M6.5.4 [P1-1] 의도적 적응: 중앙 복도 슬롯은 복도 설치만 노출 (방·식당·바 옵션 숨김)
     assert_true(kinds == ['corridor'] and r1['n'] == 1, ('S3: 중앙 복도 슬롯 카드 = 복도 설치만', kinds))
     assert_true('중앙 복도' in r1['title'], ('S3: 카드 제목 = 슬롯 라벨', r1['title']))
     assert_true('1,515원' in r1['cards'][0]['t'], ('S3: 복도 카드에 1,515원 명시', r1['cards'][0]['t']))
@@ -855,7 +855,7 @@ def scenario_s8_rescue_and_bar(b, URL, report):
       const r = __HA_M63__.buildKindAt('bar', {x1:7, y1:10, x2:10, y2:12});
       const bars = __HA_M61__.__M.floors.reduce((n, f) => n + f.zones.filter(z => z.type === 'bar').length, 0);
       __HA_M61__.switchFloor(0, {force:true});
-      // M6.5.3 적응: 위층 주문 대기 여유(층당 +5초 · 3F 바 서빙 가능) 도입 후 '서버 1명'으로는 바 매출 0이 재현되지 않음(실측 6건).
+      // M6.5.4 적응: 위층 주문 대기 여유(층당 +5초 · 3F 바 서빙 가능) 도입 후 '서버 1명'으로는 바 매출 0이 재현되지 않음(실측 6건).
       // 바 매출 0 → 원클릭 고용 복구 경로를 검증하기 위해 서버를 0명으로 만든다.
       const srvs = G.staff.filter(s => s.role === 'server');
       for (const s of srvs) __HA.fireStaff(s.id);

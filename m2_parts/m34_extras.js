@@ -216,6 +216,21 @@
     if (!force && now - m34LastSaveAt < 2500) { saveDirty = true; return false; }
     m34LastSaveAt = now; saveDirty = false;
     try {
+      /* M6.5.4 [P0 · 뮤즈 #556 · GPT #557] 오염 상태 + 복원 후보 존재 중에는 자동저장(강제 저장·m34EnterGame 포함)을
+         일시정지 — 검증된 정상 버퍼·핀 고정 후보를 덮어쓰지 않는다(진단 키 갱신은 오염 로드 시 별도 유지) */
+      if (typeof m654AutosaveGuard === 'function') {
+        var g654 = m654AutosaveGuard();
+        if (g654 && g654.block) {
+          try {
+            if (typeof M61 !== 'undefined' && M61.integrity) {
+              M61.integrity.autosaveBlocked = (M61.integrity.autosaveBlocked || 0) + 1;
+              M61.integrity.lastAutosaveBlocked = { at: now, reason: g654.reason, candidate: g654.candidate || null, forced: !!force, pinKey: g654.pinKey || null };
+              if (M61.m654) M61.m654.blockedSaves = (M61.m654.blockedSaves || 0) + 1;
+            }
+          } catch (e654) {}
+          return false;
+        }
+      }
       if (!m34V4) m34V4 = m34V4Load();
       const slot = m34ActiveSlot();
       if (!slot) { m34SaveFailWarn(); return false; }

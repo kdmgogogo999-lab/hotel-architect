@@ -65,3 +65,5 @@
 > M6.5.2 회귀 유지: BUILD=M6.5.2 에서도 `tests/m633_idle_guest_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
 
 > M6.5.3 회귀 유지: BUILD=M6.5.3 에서도 `tests/m633_idle_guest_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m633_idle_guest_qa.py` ALL PASS (자동저장 보호 이후에도 재접속 idle 정지·전 층 방치수익 유지 확인).

@@ -64,3 +64,5 @@
 - 에셋 `hotel-architect-m652-runnable.zip` (asset id `967646990`, state `uploaded`): 재다운로드 **HTTP 200** · **3,792,473 bytes** · sha256 **`be1f0f7da071d71095a8e342ea98204159cf017aa54862be480c31fce93f4eaa`** (64자 · 로컬 ZIP과 일치) · 개인정보 0건(`@gmail`·전화번호·`user_saved_values` 미포함).
 
 > M6.5.3 회귀 유지: BUILD=M6.5.3 에서도 `tests/m652_unique_uid_audit_qa.py` ALL PASS (슬롯별 immutable 최초 백업·최신 진단 분리·한글 가구명·겹침 0px 이후에도 유일 UID 감사·장기 평점·순찰 유지 확인).
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m652_unique_uid_audit_qa.py` ALL PASS (자동저장 보호·핀 고정 이후에도 유일 UID 감사·원본 보존·복구 안내·장기 평점·순찰 유지 확인).

@@ -631,7 +631,7 @@
   try {
     if (m602Win) {
       window.__HA_M602__ = {
-        build: 'M6.5.3',
+        build: 'M6.5.4',
         cleanThreshold: 70,
         stats: function () { return JSON.parse(JSON.stringify(M602.stats)); },
         roomStatus: m602RoomStatus,

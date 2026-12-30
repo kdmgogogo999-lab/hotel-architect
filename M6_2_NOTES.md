@@ -40,3 +40,5 @@
 ## 배포 · 릴리스
 - 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` 업데이트 완료(M6.2.0) · 저장값 131개 **131/131 바이트 동일 보존** (`backup/m62_state_compare.json`, agg md5 `5d81f1a41e3e84142a9551fea6a1c41b`) · pull 페이지 md5 `70960b4e9f3bbb7be2e0188e08cf654b` 일치.
 - GitHub `kdmgogogo999-lab/hotel-architect` main 푸시: 기능 커밋 `6c579fa` · Release **v6.2.0** (`hotel-architect-m620-runnable.zip`, 3,595,991 bytes, sha256 `512691af7442881bd6299fa168bb1d86b3559bd8c5dffdd3af4f464b44b11df4`, HTTP 200, 개인정보 0건).
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m62_simplify_dopamine_qa.py` ALL PASS (테마 패키지·몽글타임·단골 유지 확인).

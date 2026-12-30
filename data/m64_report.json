@@ -1,6 +1,6 @@
 {
- "build": "M6.5.3",
- "ts": "2026-12-30 08:22:40",
+ "build": "M6.5.4",
+ "ts": "2026-12-30 10:14:31",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -85,7 +85,7 @@
   "restaurant": {
    "cashDelta": 4500,
    "ledger": {
-    "at": 3.2499999999999964,
+    "at": 3.2999999999999963,
     "day": 1,
     "roles": [
      "chef",
@@ -109,8 +109,8 @@
     {
      "id": "s_69",
      "m64": "q_bar",
-     "x": 15,
-     "y": 11
+     "x": 15.213453742061366,
+     "y": 11.07115124735379
     }
    ]
   },
@@ -119,15 +119,15 @@
     "state": "done",
     "openedAt": 0.1,
     "prompted": true,
-    "builtAt": 3.2499999999999964,
+    "builtAt": 3.2999999999999963,
     "used0": 0,
-    "doneAt": 14.45000000000007
+    "doneAt": 14.40000000000007
    },
    "q_bar": {
     "state": "done",
-    "openedAt": 14.45000000000007,
+    "openedAt": 14.40000000000007,
     "prompted": true,
-    "builtAt": 15.550000000000086,
+    "builtAt": 15.500000000000085,
     "used0": 0,
     "doneAt": 17.90000000000012
    },
@@ -175,18 +175,18 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798586599079,
+    "at": 1798593309336,
     "type": "dancehall",
     "role": "dj",
     "fee": 64,
     "bonus": 16,
     "sat": 8,
-    "gid": "g_m64_dancehall_3440"
+    "gid": "g_m64_dancehall_2538"
    },
    "reviews": [
     {
      "stars": 5,
-     "text": "DJ 음악에 맞춰 다 같이 춤추니 여행이 꿈같아요!",
+     "text": "미러볼 아래에서 한 곡, 최고의 밤이었어요!",
      "facility": "dancehall"
     }
    ],
@@ -233,18 +233,18 @@
    "satDelta": 18,
    "bonusDelta": 1,
    "lastBonus": {
-    "at": 1798586613139,
+    "at": 1798593323203,
     "type": "skylounge",
     "role": "loungemgr",
     "fee": 72,
     "bonus": 14,
     "sat": 8,
-    "gid": "g_m64_skylounge_1944"
+    "gid": "g_m64_skylounge_3917"
    },
    "reviews": [
     {
      "stars": 5,
-     "text": "별똥별이 쏟아지는 창가 자리, 꼭 다시 오고 싶어요.",
+     "text": "구름 위에서 본 노을과 야경이 정말 최고였어요!",
      "facility": "skylounge"
     }
    ],
@@ -454,28 +454,28 @@
     "id": "g_m64_icon0",
     "icon": "💖",
     "x": 137,
-    "y": 227
+    "y": 225
    },
    {
     "kind": "guest",
     "id": "g_m64_icon1",
     "icon": "💢",
     "x": 192,
-    "y": 261
+    "y": 260
    },
    {
     "kind": "guest",
     "id": "g_m64_icon2",
     "icon": "🌧️",
     "x": 247,
-    "y": 297
+    "y": 299
    },
    {
     "kind": "guest",
     "id": "g_m64_icon3",
     "icon": "😄",
     "x": 302,
-    "y": 336
+    "y": 337
    }
   ],
   "bubbles": [],

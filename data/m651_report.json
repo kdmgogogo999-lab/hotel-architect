@@ -1,5 +1,5 @@
 {
- "build": "M6.5.3",
+ "build": "M6.5.4",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -54,7 +54,7 @@
  "S4": {
   "ops": {
    "checkinsDelta": 5,
-   "reviews": 1,
+   "reviews": 2,
    "totalRevenue": 750,
    "sawDirty": true,
    "sawClean": true,
@@ -95,13 +95,13 @@
  },
  "S5": {
   "rating": {
-   "start": 3.07,
-   "end": 4.7,
-   "longEnd": 4.75,
-   "drift": 83,
+   "start": 3.09,
+   "end": 4.64,
+   "longEnd": 4.76,
+   "drift": 181,
    "lift": 16
   },
-  "toastAllBuilt": "📊 1일차 정산: 순이익 -164.8원",
+  "toastAllBuilt": "📊 1일차 정산: 순이익 -164.9원",
   "toastUnfinished": "📊 3일차 정산: 순이익 -427.3원⭐ 2.1★ — 새 시설을 열면 별점이 쑥 올라가요!",
   "tipFloats": [
    "🥬 식자재 -40원 (+12)",
@@ -117,22 +117,22 @@
    "regUnit": true
   },
   "patrol": {
-   "moves": 72,
+   "moves": 79,
    "stops": 5,
    "moved": [
     {
      "role": "bartender",
-     "dist": 2.07,
+     "dist": 2.47,
      "state": "idle"
     },
     {
      "role": "gymkeeper",
-     "dist": 2.43,
+     "dist": 0.65,
      "state": "idle"
     },
     {
      "role": "dj",
-     "dist": 4,
+     "dist": 6.33,
      "state": "idle"
     },
     {

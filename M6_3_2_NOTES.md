@@ -64,3 +64,5 @@
 > M6.5.1 회귀 유지: BUILD=M6.5.1 에서도 `tests/m632_inactive_floor_save_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
 
 > M6.5.2 회귀 유지: BUILD=M6.5.2 에서도 `tests/m632_inactive_floor_save_qa.py` ALL PASS (기능·표기·저장 호환 유지 확인).
+
+> M6.5.4 회귀 유지: BUILD=M6.5.4 에서도 `tests/m632_inactive_floor_save_qa.py` ALL PASS (감사 결과 슬롯 종속 처리 후에도 상층 재접속 프런트 예약 정합 유지 확인).

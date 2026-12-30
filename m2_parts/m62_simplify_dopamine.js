@@ -1660,7 +1660,7 @@
                   honeyMult: hm, feverMult: feverMult, day: G.day || 1, at: G.gameTime || 0 };
                 try { g.bubble = '👑 단골이라니! 또 와줘서 고마워요 ♥'; g.bubbleT = 3; } catch (e2) {}
                 m62Polaroid('firstRegular');
-                /* M6.5.3 [뮤즈 #547 P2] 미세 단골 팁(+1원)은 숫자 대신 반가운 인사로 */
+                /* M6.5.4 [뮤즈 #547 P2] 미세 단골 팁(+1원)은 숫자 대신 반가운 인사로 */
                 if (honeyTip >= 5) m62Toast('👑 단골 팁 +' + honeyTip + '원!');
                 else m62Toast('👑 단골 손님! 또 찾아와 줘서 고마워요 ♥');
                 m62Sound('fanfare');

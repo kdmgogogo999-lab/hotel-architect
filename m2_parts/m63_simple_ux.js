@@ -17,7 +17,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var M63_BUILD = 'M6.5.3';
+    var M63_BUILD = 'M6.5.4';
     var UX_KEY = 'ha_ux_mode';
     var M63 = { uxMode: 'simple', ready: false, preview: null, moreOpen: false, slotCache: null };
     var stat = { modeSets: 0, dockRenders: 0, moreOpens: 0, slotTaps: 0, previews: 0, slotBuilds: 0, facOpens: 0, facBuilds: 0,
@@ -1897,7 +1897,7 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
               M63._repTipAt = now;
               var inf = m63RatingInfo();
               var wk = ''; for (var k = 0; k < inf.factors.length; k++) if (inf.factors[k].name === inf.weakest) wk = inf.factors[k];
-              /* M6.5.3 [뮤즈 #547 P2] 미완공 시설이 있을 때만 안내 — 전 시설 완공 후엔 토스트 숨김 */
+              /* M6.5.4 [뮤즈 #547 P2] 미완공 시설이 있을 때만 안내 — 전 시설 완공 후엔 토스트 숨김 */
               var fsNow = null; try { fsNow = (window.__HA_M65__ && __HA_M65__.facilityState) ? __HA_M65__.facilityState() : null; } catch (eFs) {}
               var allFacBuilt = !!(fsNow && (fsNow.facCount || 0) >= 5);
               if (wk && !allFacBuilt) toast63('⭐ ' + st.toFixed(1) + '★ — 새 시설을 열면 별점이 쑥 올라가요!');

@@ -74,7 +74,7 @@
 
     try {
       window.__HA_M613__ = {
-        build: 'M6.5.3',
+        build: 'M6.5.4',
         stats: function () { return m613Json(M613.stats) || {}; },
         resetStats: function () { M613.stats = { legacyResets: 0, normalized: 0, markPrunes: 0, lastReset: null, lastPrune: null, snapshots: 0 }; return true; },
         storeCounts: m613StoreCounts,
