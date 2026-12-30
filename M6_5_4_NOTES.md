@@ -33,7 +33,7 @@
 - `navigator.clipboard.writeText()` 반환 Promise 를 `.then/.catch` 로 처리 — 권한 거부(`reject`·`NotAllowedError`)·동기 예외(`throw`)·미응답(1.2s `timeout`)에서 **거짓 복사 성공 안내 금지**.
 - 클립보드와 파일 다운로드의 **실제 결과를 각각** 기록(`M651.lastExport {clipboard, clipboardState, download, fileName}`)하고 안내를 분기: 둘 다 성공 / 복사만 / 파일만(`클립보드 복사 불가`) / 둘 다 실패(`⚠️ 백업을 복사·내보내지 못했어요`).
 
-## 7. 검증 실측 (`tests/m654_restore_pin_qa.py`, S0~S5 ALL PASS · `data/m654_report.json`)
+## 7. 검증 실측 (`tests/m654_restore_pin_qa.py`, S0~S5 ALL PASS — 배치 실행 S0+S1 / S2+S3 / S4+S5)
 - **S0 정적**: `BUILD=M6.5.4`·`data-build-end` · 핀/가드/fail-closed/export 토큰 · README/ROADMAP/노트.
 - **S1 핵심 재현(뮤즈 #556 직결)**: 오염 활성 버퍼(A) + 정상 이전본(B r42, counts `[26,1,1,1,7]`) → 이어하기(`m34EnterGame` 즉시 저장 포함) 직후 `autosaveBlocked 1`, 핀 키 `ha_m654_restore_candidate_<slotId>` 생성(state 41,638B · checksum·revision·savedAt 보존) →
   **30초 대기 + 자동저장 15회 이상 유도 → 차단 17회 · A/B 버퍼·인덱스·핀·최초 백업 바이트 동일** →
