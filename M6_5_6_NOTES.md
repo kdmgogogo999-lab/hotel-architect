@@ -50,4 +50,13 @@
 - 이전 QA 스크립트(`m58`·`m59`·`m60`·`m61`·`m601`·`m602`·`m611`·`m612`·`m613`·`m62`·`m63`·`m631`·`m632`·`m633`·`m64`·`m651`·`m652`·`m653`·`m623`)는 빌드 토큰만 M6.5.6으로 동기화했고 이번 라운드에서 재실행하지 않았다(이전 노트에 기록만 남김).
 
 ## 7. 배포 · 저장값 · 릴리스 (실측)
-(배포 후 기입)
+- 로컬 `index.html` **2,805,951 bytes** · md5 **`8f8ce26e976d5d39ee545037b955659b`** (`backup/m656_local_md5.txt` · `backup/m656_local_index.html`).
+- 배포 전 저장값 백업 **166키**(`backup/m656_state_predeploy_keys.json` · `backup/m656_state_predeploy_values.json`) → `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file /workspace/mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBeJCbcTqEENJiiBlRj2xqaw` → `ok:true, code:updated` (19 files · 표시명 `나홀로 호텔 키우기` · **166 saved values kept** · 새 seen `p4IerbzxtRaSaJRCLhanBBdr9kS-FA0rOuI_sCEUADC0`).
+  - 앱 안내 경고 1건(`clipboard_blocked` — 기존 export 안내 그대로 정확 처리).
+- `mini-app pull` → `backup/m656_pulled.html` md5 **`8f8ce26e976d5d39ee545037b955659b` = 로컬 md5** (일치).
+- 저장값: 배포 전 166키 → 후 166키 · **누락 0 · 추가 0 · 크기 변화 0**(`backup/m656_state_compare.json`). 값 차이 33건은 전부 라이브 자동저장 슬롯(`ha_v4_slot_*` 32 + `ha_v1_map` 1)의 실시간 저장분(키·크기 동일).
+- 릴리스 ZIP `hotel-architect-m656-runnable.zip` **3,814,895 bytes** · sha256 **`b59cf4124a64e71590a3df5ff2cad784007ab17adca63284c0e0da758a94bdfd`** · 20 files · 개인정보 0건(`@gmail`·전화번호·`user_saved_values`·이름 미포함).
+- GitHub `kdmgogogo999-lab/hotel-architect` `main` 푸시 `0170e2f..9bf85ba` · feat 컴밋 **`9bf85ba3c9adf6ba0970359d626d52ffa91ee201`**.
+- Release **v6.5.6**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.5.6 (release id `503415739` · target `9bf85ba3c9adf6ba0970359d626d52ffa91ee201`).
+- 에셋 `hotel-architect-m656-runnable.zip` (asset id `969350202`, state `uploaded`): 재다운로드 **HTTP 200** · **3,814,895 bytes** · sha256 **`b59cf4124a64e71590a3df5ff2cad784007ab17adca63284c0e0da758a94bdfd`** (64자 · 로컬 ZIP과 일치 · `backup/m656_asset.txt`).
+- 셋톡 방 직접 발송은 하지 않았다(메인에서 보고 후 필요 시 요청).
