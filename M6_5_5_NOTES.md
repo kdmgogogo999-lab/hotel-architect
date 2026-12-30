@@ -60,5 +60,7 @@
 - `mini-app pull` → `backup/m655_pulled.html` md5 **`4a2cb4ce33b16de87c8b10581bb7851b` = 로컬 md5** (일치).
 - 저장값: 배포 전 162키 → 후 162키 · **누락 0 · 추가 0 · 삭제 0 · 크기 변화 0** (`backup/m655_state_compare.json`). 값 차이 31건은 전부 라이브 자동저장 슬롯(`ha_v4_slot_*` 30 + `ha_v1_map` 1)의 실시간 저장분(키·크기 동일).
 - 릴리스 ZIP `hotel-architect-m655-runnable.zip` **3,812,675 bytes** · sha256 **`4991d86fa7803451b4fa15fd41be73326350ddcf6ade88f13e16201e6e673899`** · 20 files · 개인정보 0건(`@gmail`·전화번호·`user_saved_values`·이름 미포함).
-- GitHub `kdmgogogo999-lab/hotel-architect` `main` 푸시·Release **v6.5.5** 실측값은 아래(릴리스 후 갱신).
+- GitHub `kdmgogogo999-lab/hotel-architect` `main` 푸시 `115c77f..9658d28` · feat 커밋 **`9658d2826dca0f8e0b4e45919e6811ce61000b3a`**.
+- Release **v6.5.5**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.5.5 (release id `503348409` · target `9658d2826dca0f8e0b4e45919e6811ce61000b3a`).
+- 에셋 `hotel-architect-m655-runnable.zip` (asset id `969015685`, state `uploaded`): 재다운로드 **HTTP 200** · **3,812,675 bytes** · sha256 **`4991d86fa7803451b4fa15fd41be73326350ddcf6ade88f13e16201e6e673899`** (64자 · 로컬 ZIP과 일치 · `backup/m655_asset.txt`).
 - 셋톡 방 직접 발송은 하지 않았다(메인인 내가 검수 요청 발송).
