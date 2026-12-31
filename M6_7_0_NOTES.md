@@ -70,4 +70,9 @@
 - 이번 M6.7.0 은 Canvas 2D 도형 + 이모지 메타포 빌딩으로 안정 릴리스 — 18종 아틀라스 베이크·3D 스프라이트 적용은 **M6.7.1** 후속 (구역별 시설 스프라이트 교체 후보: 🤖 로봇 라인 → 로봇팔/미니로봇 · 💻 소프트 → 서버랙/PC · 🚢 무역 → 컨테이너 바지선/크레인 · 🎮 게임 → 아케이드/네온 아치/트로피 · 🏦 은행 → 은행 홀/금고/금괴 · 도로/가로등/벚꽃 → 배경 데코)
 
 ## 8) 배포·릴리스 기록 (2026-12-31)
-- (배포 후 기록)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` 업데이트: 페이지 + 22파일(23파일 · `preview/`·SFX·아틀라스 포함) · `index.html` 3,181,034B
+- 저장값 보존: 배포 전 `mini-app state get` **170키** → 배포 후 **170키** (누락 0 · 추가 0 · 크기 변경 0) — 미해금 상태라 m67 키 신규 생성 0
+- `mini-app pull` md5 **`e320bf894ad4a43f1a34fc771df2bb9f`** = 로컬 `mini-apps/hotel-tycoon/index.html` md5 일치
+- GitHub `kdmgogogo999-lab/hotel-architect` main **`388ee4e0ff313b18c73bec72a87eacf0a4d08f53`** 푸시 · tag `v6.7.0` 푸시
+- GitHub Release **v6.7.0** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.0 (id 505181113) — asset `hotel-architect-m670-runnable.zip` (4,171,084B · 23파일 · sha256 `dbe5de92465e144e75ae99306cd53d5e1261c815f71b31e1f98312c1ec2668e6` · asset id 977241068) · **재다운로드 HTTP 200 · sha256 일치 확인**
+- QA: `tests/m670_city_branch_qa.py` S0~S5 **ALL PASS** · `tests/m665_audit_p1_qa.py` PASS · `tests/m664_preview_gallery_qa.py` PASS · `tests/verify_m1.py` 18/18 · `tests/m42_overlap_audit.py` 173상태 0건
