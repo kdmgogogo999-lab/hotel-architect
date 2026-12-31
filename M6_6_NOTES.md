@@ -25,6 +25,15 @@
 ## 공개 API `window.__HA_M665__`
 `build` · `zoneReq` · `facilities` · `operated(type)` · `validCount(type)` · `hint()` · `goalProgress(i)` · `stats()` · `resetStats()` · `lastHint()`
 
+## 배포 · 릴리스 기록 (2026-12-31)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` **BUILD=M6.6.5** 배포 — 페이지 + **22파일**(preview/p1_play.jpg·p2_sky.jpg 포함). `mini-app pull` md5 `2f42a06b50b4ed904416c471e32ab625` = 로컬 `mini-apps/hotel-tycoon/index.html`(3,087,759B) 일치 · `data-build-end="M6.6.5"`.
+- 저장값: 전 170키 → 후 **170/170키 보존**(누락 0·추가 0·값 차이 0 — `tmp/m665/deploy/` 백업/대조).
+- GitHub main **`1301e60`** 푸시 · tag `v6.6.5` 푸시 · Release **v6.6.5** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.6.5 — asset `hotel-architect-m665-runnable.zip` · 4,148,212B · 23파일 · sha256 `e082cea1f4b7ad7218c5f2e50f08ef722685a1b92fa66e4c6a8865676f3cbf32` · asset id `975342281` · **재다운로드 HTTP 200 · sha256 일치 확인**.
+- 검증: `tests/m665_audit_p1_qa.py` **S0~S3 ALL PASS** · 회귀 `tests/m664_preview_gallery_qa.py` ALL PASS · `tests/m662_anthro_and_p2_qa.py` ALL PASS · `tests/m661_p1_and_visuals_qa.py` ALL PASS · `tests/verify_m1.py` **18/18** · `tests/m42_overlap_audit.py` **173상태 0건** · 클린 스캔 **23파일 0건**.
+- 스크린샷: `screenshots/m665_goal5_achieved.png` · `screenshots/m665_prebuilt_rewards.png`
+- 참고: `gh release create` 가 `releases/tags/v6.6.5` 조회에서 HTTP 403 을 내어, 같은 날짜 REST API(`POST /releases` → `uploads.github.com` asset 업로드)로 생성·업로드했다.
+- 요청대로 `mini-app store-draft` 제출/수정과 셋톡 발송은 하지 않았다.
+
 # M6.6.4 — 「나홀로 호텔 키우기」 타이틀 [👀 게임 미리보기] 풀스크린 갤러리 + 스토어 캡처 대응
 
 - 빌드: `BUILD=M6.6.4` · `data-build-end="M6.6.4"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.4`
