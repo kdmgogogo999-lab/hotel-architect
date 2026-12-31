@@ -29,4 +29,5 @@
 ## 배포·Release
 - 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` update 완료 → `mini-app pull` md5 **1e77b7b06fe5c36cfd0c02eed53acd3c** 일치.
 - 저장값 **170/170키** 이름·크기 전부 동일 보존(`data/m673_state_before_keys.json` 대조).
-- GitHub `main` 커밋·푸시 · tag `v6.7.3` · Release `v6.7.3`(asset `hotel-architect-m673-runnable.zip`, HTTP 200·sha256 검증 — 최종 보고 참조).
+- GitHub `main` 커밋 **d68b67b** 푸시(M6.7.3 관련만 스테이징 — 원래 있던 미커밋 data/screenshot/city_v2 변경은 제외) · tag **v6.7.3** → 커밋 d68b67b.
+- Release **v6.7.3** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.3 (id 505402669) — asset `hotel-architect-m673-runnable.zip` 4,373,664B · 23파일 · sha256 `a44573366d52b32b0aef051279b3e476df656e8ddf48ac40c28925a47ef48b91`(asset id 978243546, digest 일치) · 재다운로드 **HTTP 200**·sha256 일치·zip 무결. (`gh release create` 사전 체크가 403을 내서 REST API로 생성·업로드했습니다.)
