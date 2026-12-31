@@ -6,11 +6,16 @@
 
 ---
 
-## 0. 현재 상태 (2026-12-31 · `BUILD=M6.6.5`)
+## 0. 현재 상태 (2026-12-31 · `BUILD=M6.7.0`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.6.5 「나홀로 호텔 키우기」 300게임일 감사 P1 2건 + P2 1건 — 목표 5단계 도달 가능 · 선건설 무료 직원 보상 · goalChip 남은 조건 안내**
+- 현재 빌드: **M6.7.0 「2단계 나홀로 도시 키우기」 — 🤖 뚝딱 로봇공장 · 💻 반짝 소프트 · 🚢 물결 무역 · 🎮 두근 게임회사 · 🏦 통통 은행 5개 산업 구역 + 통합 지갑(공유 자금) + ★4.0 해금 사다리**
+  - [M6.7.0] `m2_parts/m67_city_branch.js`(신규) — 상단 지점 스위처(`🏨 호텔` ↔ `🏙️ 도시`, 잠김 시 `🔒 도시 ★4.0`) → 조건 모달(1호점 평판 ★4.0 게이지 + 오픈 투자금 100,000원) → `[🏙️ 해금하고 오픈하기]` · 시티 전용 도심 야경 캔버스(아스팔트 도로 · 네이비 밤하늘 · 별·달 · 스카이라인 골드 창문 · 구역별 테마색) · 우측 5개 구역 레일(`🤖 공장`·`💻 소프트`·`🚢 무역`·`🎮 게임`·`🏦 은행`) · 빈 타일 탭 → 원터치 건설 모달(구역 전용 시설 3~4종) · 시설 탭 → 업그레이드/수확/시너지 모달 · 하단 범례(현재 구역 시설) · 도시 평판 ★1.0→★4.0 게이지 + 3단계 `나홀로 귀여운 게임회사 키우기` 🔒 추후 업데이트 예정 티저 · `🗺️ 다음 이야기` 모달에 도시 진행도 연결
+  - [M6.7.0 · 경제 10배 스케일] 오픈 투자금 `100,000원` · 구역 해금 `50,000 / 80,000 / 120,000 / 200,000원`(도시 점수 2/5/8/11) · 시설 `20,000~250,000원` · 업그레이드 `×1.6^Lv` · 시너지 `🤖→💻🚢 +12%` `💻→🎮🚢 +12%` `🎮→타구역 +8%` `🏦→타구역 +20%`/Lv · 자동 입금(로봇·소프트·은행) + 수확(무역·게임) · `M67_BAL` 상수화
+  - [M6.7.0 · 통합 지갑] `ha_m67_ledger_<slotId>` 단일 원장 — `txId` 멱등(중복 무동작) · read-back 해시 검증 fail-closed(실패 시 잔액 불변) · 호텔↔시티 전환 시 원장 커밋 후 스냅샷 저장 · `G.m67` 스냅샷 훅(구 세이브 호환 · 미해금 시 localStorage 쓰기 0) · `m3_ui_extra.js`/`m3_view.js` BUILD 태그 M6.7.0
+  - [M6.7.0] 검증 `tests/m670_city_branch_qa.py` (S0~S5) · 회귀 `tests/m665_audit_p1_qa.py`·`tests/m664_preview_gallery_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py` · 스크린샷 `screenshots/m670_city_branch_overview.png`·`screenshots/m670_branch_switch_and_wallet.png` · 노트 `M6_7_0_NOTES.md`
+- 이전 빌드: **M6.6.5 「나홀로 호텔 키우기」 300게임일 감사 P1 2건 + P2 1건 — 목표 5단계 도달 가능 · 선건설 무료 직원 보상 · goalChip 남은 조건 안내**
   - [M6.6.5] `m2_parts/m665_fixes.js`(신규 — `goalProgress(4)` 전 시설 운영 8종 기준 · `m665GoalChipHint`) · `m2_parts/m64_quests_and_topfloors.js`(`legacySave` 엄격 분리 · 선건설 시 `prebuilt` 보상 1회 · 원장 중복 차단) · `m2_parts/m62_simplify_dopamine.js`(goalChip 훅) · 검증 `tests/m665_audit_p1_qa.py` (S0~S3) · 회귀 `tests/m664_preview_gallery_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`
 - 이전 빌드: **M6.6.4 「나홀로 호텔 키우기」 스토어 캡처 대응 — 타이틀 `👀 게임 미리보기` 풀스크린 갤러리 모달 + `preview/p1_play.jpg`·`p2_sky.jpg`**
   - [M6.6.4] `m2_parts/m664_preview_gallery.js`(신규) · `build_m664_preview.py`(신규 — QA 시트 `m663_1x_and_afford_banner.png`·`m661_5f_skylounge_night.png`에서 실제 폰 화면 1장씩 테두리/캡션 0px 크롭 · JPEG q90) · `build_m3.py`(m664 주입 · `preview/` 복사 · BUILD=M6.6.4) · `#m664PreviewBtn` → `#m664PreviewModal` · `#m664TabPlay`/`#m664TabSky`/`#m664CloseBtn` · 검증 `tests/m664_preview_gallery_qa.py` (S0~S4) · 회귀 `tests/m663_store_rc_qa.py`·`tests/m662_anthro_and_p2_qa.py`·`tests/m661_p1_and_visuals_qa.py`·`tests/verify_m1.py`·`tests/m42_overlap_audit.py`

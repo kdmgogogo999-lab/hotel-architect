@@ -1,5 +1,5 @@
 {
- "build": "M6.6.5",
+ "build": "M6.7.0",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -78,7 +78,7 @@
      "gameTime": 36059
     }
    ],
-   "rep": 4.73,
+   "rep": 4.56,
    "chip": "🎯 🏆 모든 목표 달성 — 새 도시가 기다려요!"
   },
   "stage5": {
@@ -96,13 +96,13 @@
   },
   "gymDone": {
    "state": "built",
-   "builtAt": 23.6500000000002,
+   "builtAt": 23.250000000000195,
    "used0": 0,
    "prebuilt": true
   },
   "dancehallDone": {
    "state": "built",
-   "builtAt": 31.750000000000316,
+   "builtAt": 31.35000000000031,
    "used0": 0,
    "prebuilt": true
   },

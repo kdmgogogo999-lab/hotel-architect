@@ -1,0 +1,364 @@
+{
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m67_part": true,
+   "m67_tokens": true,
+   "m67_scale": true,
+   "m67_ledger_api": true,
+   "m67_headless_guard": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "m3_boot_build": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "save0": {
+   "day": 301,
+   "cash": 1470874,
+   "rep": 4.43,
+   "goals": 4,
+   "zones": 28,
+   "insts": 133,
+   "staff": 10
+  },
+  "reload": {
+   "day": 301,
+   "rep": 4.51,
+   "goals": 4,
+   "zones": 28,
+   "insts": 133,
+   "staff": 10,
+   "unlocked": false,
+   "cur": "hotel",
+   "m67keys": []
+  },
+  "gate39": {
+   "rep": 3.9,
+   "btnOk": "0",
+   "btnText": "🏙️ 해금하고 오픈하기"
+  },
+  "gateCash": {
+   "rep": 4,
+   "btnOk": "0"
+  },
+  "unlock": {
+   "okAttr": "1",
+   "unlocked": true,
+   "cur": "city",
+   "cash": 0,
+   "cashAfter2": 0
+  },
+  "reloadCity": {
+   "cur": "city",
+   "vis": true
+  }
+ },
+ "S2": {
+  "canvas": {
+   "w": 740,
+   "h": 1334,
+   "rw": 370,
+   "rh": 667,
+   "total": 26680,
+   "dark": 0.988455772113943,
+   "navy": 0.5890554722638681,
+   "gold": 56
+  },
+  "rail": [
+   "🤖 공장보는 중",
+   "💻 소프트🔒 5만",
+   "🚢 무역🔒 8만",
+   "🎮 게임🔒 12만",
+   "🏦 은행🔒 20만"
+  ],
+  "tick": {
+   "inc": [
+    450,
+    900
+   ],
+   "pay": [
+    3,
+    3
+   ],
+   "expPay": [
+    3,
+    3
+   ],
+   "deltaCash": 4050,
+   "deltaEarned": 4050,
+   "exp": 4050,
+   "led": 1839050,
+   "cash": 1839050,
+   "autoPays": 6
+  },
+  "synergy": {
+   "inc": 806,
+   "exp": 806
+  },
+  "upgrade": {
+   "txt": "⬆️ 업그레이드 · 48,000원Lv.2 → 2,360원",
+   "lv": 2,
+   "cost": 48000,
+   "incBefore": 806,
+   "incAfter": 2360
+  },
+  "trade": {
+   "inc": 3710,
+   "exp": 3710,
+   "collect": 3710
+  },
+  "tx": {
+   "txIds": 24,
+   "uniq": 24,
+   "dup": 0,
+   "fails": 0,
+   "reconciles": 0,
+   "led": 1546060,
+   "cash": 1546060
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m670_city_branch_overview.png",
+  "cash": 925350,
+  "points": 12,
+  "rep": 4
+ },
+ "S3": {
+  "trace": [
+   {
+    "i": 0,
+    "s1": true,
+    "act": "build:true",
+    "back": true,
+    "cash": 1880000,
+    "exp": 1880000,
+    "ledCash": 1880000,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   },
+   {
+    "i": 1,
+    "s1": true,
+    "act": "tick20",
+    "back": true,
+    "cash": 1880450,
+    "exp": 1880450,
+    "ledCash": 1880450,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   },
+   {
+    "i": 2,
+    "s1": true,
+    "act": "upgrade:true",
+    "back": true,
+    "cash": 1848450,
+    "exp": 1848450,
+    "ledCash": 1848450,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   },
+   {
+    "i": 3,
+    "s1": true,
+    "act": "sec1:true",
+    "back": true,
+    "cash": 1798450,
+    "exp": 1798450,
+    "ledCash": 1798450,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   },
+   {
+    "i": 4,
+    "s1": true,
+    "act": "buildSoft:true",
+    "back": true,
+    "cash": 1768450,
+    "exp": 1768450,
+    "ledCash": 1768450,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   },
+   {
+    "i": 5,
+    "s1": true,
+    "act": "tick20",
+    "back": true,
+    "cash": 1770156,
+    "exp": 1770156,
+    "ledCash": 1770156,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   },
+   {
+    "i": 6,
+    "s1": true,
+    "act": "upgSoft:true",
+    "back": true,
+    "cash": 1722156,
+    "exp": 1722156,
+    "ledCash": 1722156,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   },
+   {
+    "i": 7,
+    "s1": true,
+    "act": "tick20",
+    "back": true,
+    "cash": 1726316,
+    "exp": 1726316,
+    "ledCash": 1726316,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   },
+   {
+    "i": 8,
+    "s1": true,
+    "act": "buildCloud:true",
+    "back": true,
+    "cash": 1666316,
+    "exp": 1666316,
+    "ledCash": 1666316,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   },
+   {
+    "i": 9,
+    "s1": true,
+    "act": "tick10",
+    "back": true,
+    "cash": 1666316,
+    "exp": 1666316,
+    "ledCash": 1666316,
+    "ledCur": "hotel",
+    "cur": "hotel",
+    "gap": 0,
+    "ledGap": 0,
+    "ledCityGap": 0
+   }
+  ],
+  "final": {
+   "cash": 1666316,
+   "exp": 1666316,
+   "led": {
+    "cash": 1666316,
+    "cur": "hotel",
+    "rev": 36,
+    "n": 36,
+    "uniq": 36
+   },
+   "stats": {
+    "dupTx": 0,
+    "ledgerFails": 0,
+    "reconciles": 0,
+    "switches": 22
+   }
+  },
+  "reloadHotel": {
+   "cur": "hotel",
+   "cash": 1666316,
+   "led": 1666316
+  },
+  "reloadCity": {
+   "cur": "city",
+   "vis": true,
+   "cash": 1666316,
+   "led": 1666316
+  },
+  "idempotent": {
+   "c1": 1665316,
+   "c2": 1665316
+  },
+  "failClosed": {
+   "reason": "ledger_write",
+   "c0": 1665316,
+   "c1": 1665316,
+   "c2": 1660316
+  }
+ },
+ "S4": {
+  "grow": {
+   "points": 12,
+   "rep": 4,
+   "reached": true,
+   "counts": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "teaser": {
+   "txt": "🎉 도시 ★4.0 달성! 3단계 🔒 게임회사 키우기 준비 중",
+   "cls": "m67c-teaser done",
+   "repTxt": "⭐ 4.0 / ★4.0",
+   "pts": "점수 12/12",
+   "wallet": "💰 330만"
+  },
+  "roadmap": {
+   "row2": "2 나홀로 도시 키우기 🤖 로봇 · 💻 소프트 · 🚢 무역 · 🎮 게임 · 🏦 은행 ⭐ 4.0 / ★4.0 · 12/12",
+   "row3": "3 나홀로 귀여운 게임회사 키우기 🎮 게임회사 🔒 추후 업데이트 예정 · 도시 ★4.0 달성!"
+  },
+  "overlapCity": [],
+  "overlapHotel": [],
+  "shots": [
+   "/workspace/hotel-architect-project/screenshots/m670_city_branch_overview.png",
+   "/workspace/hotel-architect-project/screenshots/m670_branch_switch_and_wallet.png"
+  ]
+ },
+ "S5": {
+  "tests/m665_audit_p1_qa.py": {
+   "code": 0,
+   "sec": 24.3
+  },
+  "tests/m664_preview_gallery_qa.py": {
+   "code": 0,
+   "sec": 29.0
+  },
+  "tests/verify_m1.py": {
+   "code": 0,
+   "sec": 5.1
+  },
+  "tests/m42_overlap_audit.py": {
+   "code": 0,
+   "sec": 149.4
+  }
+ }
+}
