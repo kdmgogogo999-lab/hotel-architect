@@ -28,7 +28,7 @@ DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 HELP = PROJ / 'tests' / 'm664_300day_audit_helpers.js'
-BUILD = 'M6.7.1'
+BUILD = 'M6.7.2'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
 
 sys.path.insert(0, str(PROJ / 'tests'))

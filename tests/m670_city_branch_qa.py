@@ -25,7 +25,7 @@ ROOT = Path('/workspace/mini-apps/hotel-tycoon')
 DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
-BUILD = 'M6.7.1'
+BUILD = 'M6.7.2'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
 
 sys.path.insert(0, str(PROJ / 'tests'))

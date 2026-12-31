@@ -1092,6 +1092,7 @@
       return null;
     }
     function guestGauge(g) {
+      if (g.m672Visitor) return null; /* M6.7.2 — 방문객(구경꾼)은 게이지를 그리지 않아 조용히 걷고 이용한다 */
       const tm = g.timerMax || 0;
       const fracOf = function (defMax) { const mx = tm > 0 ? tm : defMax; return clamp(1 - (g.timer || 0) / mx, 0, 1); };
       if (g.state === 'checkin') return { frac: fracOf(2.4), color: '#4a90d9', icon: '🛎️' };
@@ -1482,6 +1483,7 @@
       const m601QuoteActive = (typeof window !== 'undefined' && window.__HA_M51__ && window.__HA_M51__.isQuoteActive) ? window.__HA_M51__.isQuoteActive : null;
       for (let i = 0; i < guestOv.length; i++) {
         const o = guestOv[i], g = o.g;
+        if (g.m672Visitor) continue; /* M6.7.2 — 방문객(구경꾼)은 말풍선·아이콘 없이 조용히 걷고 이용한다 */
         if (g.bubbleT > 0 && g.bubble) {
           const _sk = 'guest|' + g.id + '|' + g.bubble;
           if (m601SpeechSeen[_sk] || (m601QuoteActive && m601QuoteActive('guest', g.id, g.bubble))) continue;
@@ -2244,7 +2246,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.7.1', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.7.2', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,
