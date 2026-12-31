@@ -14,7 +14,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.4';
+  var B = 'M6.6.5';
   var M663 = {
     build: B,
     stats: { bannerShows: 0, bannerHides: 0, goClicks: 0, soundPlays: 0, blockedByOverlay: 0, conflictPauses: 0,

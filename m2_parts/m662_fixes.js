@@ -9,7 +9,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.4';
+  var B = 'M6.6.5';
   var M662 = {
     build: B,
     stats: { floatCalls: 0, floatIn: 0, floatOut: 0, floatMerged: 0, floatCapped: 0, floatDroppedAmt: 0,

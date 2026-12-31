@@ -15,7 +15,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.4';
+  var B = 'M6.6.5';
 
   /* ===================== 1) 인재 시장 초상화 (M6.6.2 수인 3D 포트레이트 · 112px WebP data-URI) ===================== */
   /* 베이크: bake_m662_anthro.py → m662_portraits.json → embed_m662_portraits.py (직접 렌더 3D 상반신 3/4샷) */

@@ -1,6 +1,6 @@
 {
- "build": "M6.6.4",
- "ts": "2026-12-31 05:53:18",
+ "build": "M6.6.5",
+ "ts": "2026-12-31 10:56:43",
  "S0": {
   "build_tag": true,
   "diag_build": true,
@@ -24,12 +24,12 @@
    "title": "✨ 방 1 자리 — 무엇을 지을까요?",
    "preview": null,
    "guard": {
-    "openedAt": 5438,
-    "downAt": 5436.799999999814,
+    "openedAt": 4626.89999999851,
+    "downAt": 4625.89999999851,
     "downN": 3,
     "seenN": 3,
     "blocked": 1,
-    "lastBlockAt": 1798664005962
+    "lastBlockAt": 1798682210005
    },
    "cash": 198485
   },
@@ -112,9 +112,9 @@
    ],
    "rect": [
     6,
-    83,
+    62,
     268,
-    156
+    135
    ]
   },
   "measureA": {
@@ -138,9 +138,9 @@
     156
    ],
    "toast": [
-    68,
+    16,
     160,
-    316,
+    320,
     203
    ],
    "m66MissionChip": [
@@ -444,12 +444,12 @@
  "S4": {
   "cards": [
    {
-    "cand": "fa_1_0_ad08",
+    "cand": "fa_2_0_ad08",
     "portrait": "clean",
     "job": "청소부",
     "role": "cleaner",
     "expected": "clean",
-    "name": "경력자 찬우",
+    "name": "경력자 아린",
     "stars": "★★★☆☆",
     "tag": "🧹 청소부 출신",
     "statsCount": 2,
@@ -472,12 +472,12 @@
     "w": 284
    },
    {
-    "cand": "fa_1_1_ad14",
+    "cand": "fa_2_1_ad14",
     "portrait": "front",
     "job": "프론트",
     "role": "reception",
     "expected": "front",
-    "name": "베테랑 도담",
+    "name": "베테랑 미소",
     "stars": "★★★★☆",
     "tag": "🛎️ 프론트 출신",
     "statsCount": 2,
@@ -500,12 +500,12 @@
     "w": 284
    },
    {
-    "cand": "fa_1_2_ad05",
+    "cand": "fa_2_2_ad05",
     "portrait": "chef",
     "job": "요리사",
     "role": "server",
     "expected": "chef",
-    "name": "전설 현수",
+    "name": "전설 채린",
     "stars": "★★★★★",
     "tag": "🍳 요리사 출신",
     "statsCount": 2,
@@ -568,23 +568,23 @@
  "S5": {
   "stats": {
    "skyFrames": 0,
-   "backdropFrames": 6,
-   "groundFrames": 6,
-   "weatherFrames": 6,
-   "grassSkipped": 532,
-   "decorSkipped": 1056,
-   "loungeZones": 6,
-   "glassWalls": 66,
-   "railWalls": 108,
-   "wallFrames": 174,
-   "floorFrames": 6,
+   "backdropFrames": 8,
+   "groundFrames": 8,
+   "weatherFrames": 8,
+   "grassSkipped": 716,
+   "decorSkipped": 1408,
+   "loungeZones": 8,
+   "glassWalls": 88,
+   "railWalls": 146,
+   "wallFrames": 234,
+   "floorFrames": 8,
    "faCards": 0,
    "faFaces": 0,
    "errors": 0,
-   "nightWarmFrames": 3,
-   "nightWarmHalos": 6,
-   "nightWarmZones": 3,
-   "nightWarmFurn": 18,
+   "nightWarmFrames": 4,
+   "nightWarmHalos": 8,
+   "nightWarmZones": 4,
+   "nightWarmFurn": 24,
    "nightWarmLast": {
     "halos": 2,
     "zones": 1,
@@ -603,11 +603,11 @@
     81
    ],
    "left": [
-    148,
+    149,
     115,
-    90
+    91
    ],
-   "brightPx": 8768
+   "brightPx": 7170
   },
   "sunset": {
    "cw": 384,
@@ -623,7 +623,7 @@
     136,
     77
    ],
-   "brightPx": 60584
+   "brightPx": 60733
   },
   "day": {
    "cw": 384,
@@ -639,7 +639,7 @@
     124,
     68
    ],
-   "brightPx": 57050
+   "brightPx": 59694
   },
   "shots": [
    "/workspace/hotel-architect-project/screenshots/_m661_tmp/_s5_sunset.png",

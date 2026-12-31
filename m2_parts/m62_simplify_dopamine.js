@@ -1881,6 +1881,8 @@
         for (var sj = 0; sj < (G.staff || []).length; sj++) { var stf = G.staff[sj]; if (!stf) continue; if (stf.role === 'chef') chefN++; else if (stf.role === 'server') srvN++; }
         if (chefN < 1 || srvN < 1) return '👨‍🍳 레스토랑 인력 고용 — 요리사 190원 · 콩이 170원';
         if (!m62Floor2Unlocked()) return '🏢 2층 열기';
+        /* M6.6.5 [P2] — 5F 완공 후에도 실제 남은 목표 조건(스파 짓기·평판 4.5★·남은 시설 수 등)을 결론형 한 줄로 안내 */
+        try { if (typeof m665GoalChipHint === 'function') { var hint665 = m665GoalChipHint(); if (hint665) return hint665; } } catch (eH665) {}
         return '⭐ 손님 만족 리뷰 모으기';
       } catch (e) { return '🛏️ 방 만들기'; }
     }

@@ -1,0 +1,198 @@
+{
+ "build": "M6.6.5",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m665_part": true,
+   "m665_tokens": true,
+   "m665_zoneReq": true,
+   "m64_legacy_save": true,
+   "m64_prebuilt": true,
+   "m64_grant_block": true,
+   "m62_hint_hook": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "save": {
+   "day": 301,
+   "goals": 4,
+   "rep": 4.43,
+   "zonesValid": {
+    "lobby": 1,
+    "room": 16,
+    "bar": 1,
+    "spa": 1,
+    "restaurant": 1,
+    "gym": 1,
+    "dancehall": 1,
+    "skylounge": 1
+   },
+   "oldZoneOrderOk": 6,
+   "chip": "🎯 ⭐ 평판 4.5★까지 — 지금 4.4★"
+  },
+  "facilitiesUI": [
+   "레스토랑",
+   "바",
+   "스파",
+   "헬스장",
+   "몽글 댄스홀",
+   "구름 위 스카이라운지"
+  ],
+  "achieved": {
+   "day": 301,
+   "goals": 5,
+   "achieved": [
+    {
+     "stage": 1,
+     "day": 1,
+     "gameTime": 9
+    },
+    {
+     "stage": 2,
+     "day": 6,
+     "gameTime": 611
+    },
+    {
+     "stage": 3,
+     "day": 17,
+     "gameTime": 2018
+    },
+    {
+     "stage": 4,
+     "day": 29,
+     "gameTime": 3457
+    },
+    {
+     "stage": 5,
+     "day": 301,
+     "gameTime": 36059
+    }
+   ],
+   "rep": 4.73,
+   "chip": "🎯 🏆 모든 목표 달성 — 새 도시가 기다려요!"
+  },
+  "stage5": {
+   "stage": 5,
+   "day": 301,
+   "gameTime": 36059
+  },
+  "wallSec": 1.1,
+  "shot": "/workspace/hotel-architect-project/screenshots/m665_goal5_achieved.png"
+ },
+ "S2": {
+  "basePrebuilt": {
+   "dh": true,
+   "sk": true
+  },
+  "gymDone": {
+   "state": "built",
+   "builtAt": 23.6500000000002,
+   "used0": 0,
+   "prebuilt": true
+  },
+  "dancehallDone": {
+   "state": "built",
+   "builtAt": 31.750000000000316,
+   "used0": 0,
+   "prebuilt": true
+  },
+  "staffAfter": [
+   "reception:",
+   "cleaner:",
+   "chef:q_restaurant",
+   "server:q_restaurant",
+   "bartender:q_bar",
+   "gymkeeper:q_gym",
+   "dj:q_dancehall",
+   "loungemgr:q_skylounge"
+  ],
+  "reload": {
+   "dj": 1,
+   "lm": 1,
+   "stats": {
+    "questOpens": 0,
+    "questDones": 0,
+    "rewards": 0,
+    "skippedRoles": 0,
+    "popups": 0,
+    "legacySkip": 0,
+    "bonusPays": 0,
+    "forceCorr": 0,
+    "corrFloors": [],
+    "quoteWaives": 0,
+    "dailyMuted": 0,
+    "emotes": 0,
+    "errors": 0,
+    "prebuiltRewards": 0
+   }
+  },
+  "legacy": {
+   "legacySave": true,
+   "q_restaurant": {
+    "state": "done",
+    "legacyDone": true,
+    "doneAt": 0
+   },
+   "ledger": {
+    "legacy": true,
+    "skippedAll": true,
+    "at": 0,
+    "day": 50
+   },
+   "rewardStaff": []
+  }
+ },
+ "S3": {
+  "base": {
+   "goals": 4,
+   "rep": 4.43,
+   "chip": "🎯 ⭐ 평판 4.5★까지 — 지금 4.4★",
+   "nextGoal": "⭐ 평판 4.5★까지 — 지금 4.4★"
+  },
+  "branches": {
+   "stage4NoSpa": "♨️ 스파 짓기 — ✨ 새 시설",
+   "stage4HasSpa": "♨️ 스파 첫 손님 맞이하기",
+   "checkins": "🧳 누적 투숙객 120/300명",
+   "kinds": "🎭 고유 손님 12/20종",
+   "facGap": "🏙️ 전 시설 7/8 — 🪩 댄스홀 첫 손님 맞이",
+   "restored": "⭐ 평판 4.5★까지 — 지금 4.4★",
+   "gpItems": [
+    {
+     "label": "전 시설 운영 (8종)",
+     "cur": 8,
+     "need": 8,
+     "ok": true
+    },
+    {
+     "label": "평판 (×10)",
+     "cur": 44,
+     "need": 45,
+     "ok": false
+    },
+    {
+     "label": "누적 투숙객",
+     "cur": 6444,
+     "need": 300,
+     "ok": true
+    },
+    {
+     "label": "고유 손님 종류",
+     "cur": 120,
+     "need": 20,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "ok": true
+}

@@ -1,6 +1,6 @@
 {
- "build": "M6.6.4",
- "ts": "2026-12-31 05:52:18",
+ "build": "M6.6.5",
+ "ts": "2026-12-31 10:57:32",
  "S0": {
   "build_tag": true,
   "no_old_build": true,
@@ -40,34 +40,34 @@
   "render": {
    "roles": {
     "reception": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "anthro:front:0",
-     "pixelFrac": 0.872,
+     "pixelFrac": 0.592,
      "ref": [
+      205,
       178,
-      145,
-      127
+      160
      ],
      "box": [
-      93,
-      334
+      64,
+      354
      ],
      "x": 9,
-     "y": 8.918000000000003,
+     "y": 9.54,
      "floor": 0
     },
     "cleaner": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "anthro:clean:1",
-     "pixelFrac": 0.768,
+     "pixelFrac": 0.55,
      "ref": [
       184,
-      162,
-      138
+      161,
+      135
      ],
      "box": [
       77,
@@ -78,15 +78,15 @@
      "floor": 0
     },
     "builder": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "anthro:build:1",
      "pixelFrac": 0.547,
      "ref": [
       206,
-      184,
-      163
+      183,
+      162
      ],
      "box": [
       204,
@@ -97,15 +97,15 @@
      "floor": 0
     },
     "repair": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "anthro:repair:1",
-     "pixelFrac": 0.85,
+     "pixelFrac": 0.867,
      "ref": [
       176,
-      148,
-      134
+      142,
+      125
      ],
      "box": [
       172,
@@ -116,11 +116,11 @@
      "floor": 0
     },
     "server": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "kong:1",
-     "pixelFrac": 0.988,
+     "pixelFrac": 0.987,
      "ref": [
       168,
       134,
@@ -135,11 +135,11 @@
      "floor": 0
     },
     "chef": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "anthro:chef:1",
-     "pixelFrac": 0.784,
+     "pixelFrac": 0.671,
      "ref": [
       183,
       161,
@@ -154,11 +154,11 @@
      "floor": 0
     },
     "bartender": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "anthro:bartender:1",
-     "pixelFrac": 0.575,
+     "pixelFrac": 0.583,
      "ref": [
       207,
       185,
@@ -173,11 +173,11 @@
      "floor": 0
     },
     "gymkeeper": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "anthro:gymkeeper:1",
-     "pixelFrac": 0.564,
+     "pixelFrac": 0.573,
      "ref": [
       189,
       161,
@@ -192,11 +192,11 @@
      "floor": 0
     },
     "dj": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "anthro:dj:1",
-     "pixelFrac": 0.851,
+     "pixelFrac": 0.85,
      "ref": [
       175,
       142,
@@ -211,15 +211,15 @@
      "floor": 0
     },
     "loungemgr": {
-     "draw": 4,
-     "ok": 4,
+     "draw": 5,
+     "ok": 5,
      "miss": 0,
      "key": "anthro:loungemgr:1",
-     "pixelFrac": 0.623,
+     "pixelFrac": 0.637,
      "ref": [
       207,
       185,
-      164
+      163
      ],
      "box": [
       331,
@@ -235,8 +235,8 @@
      "role": "reception",
      "key": "anthro:front:0",
      "vis": [
-      8.98,
-      8.69
+      9,
+      9.42
      ]
     },
     {
@@ -318,7 +318,7 @@
  "S2": {
   "cards": [
    {
-    "cand": "fa_2_0_ad04",
+    "cand": "fa_1_0_ad04",
     "portrait": "chef",
     "role": "server",
     "candRole": "server",
@@ -334,7 +334,23 @@
     "textLen": 57
    },
    {
-    "cand": "fa_2_1_ad14",
+    "cand": "fa_1_1_ad23",
+    "portrait": "bartender",
+    "role": "server",
+    "candRole": "server",
+    "job": "바리스타",
+    "expected": "bartender",
+    "img": true,
+    "src": "data:image/webp;base64,UklGRo4",
+    "loaded": true,
+    "stats": 2,
+    "h": 109,
+    "w": 284,
+    "oldSvg": false,
+    "textLen": 57
+   },
+   {
+    "cand": "fa_1_2_ad15",
     "portrait": "front",
     "role": "reception",
     "candRole": "reception",
@@ -347,23 +363,7 @@
     "h": 109,
     "w": 284,
     "oldSvg": false,
-    "textLen": 58
-   },
-   {
-    "cand": "fa_2_2_ad19",
-    "portrait": "build",
-    "role": "builder",
-    "candRole": "builder",
-    "job": "벨보이",
-    "expected": "build",
-    "img": true,
-    "src": "data:image/webp;base64,UklGRro",
-    "loaded": true,
-    "stats": 2,
-    "h": 109,
-    "w": 284,
-    "oldSvg": false,
-    "textLen": 57
+    "textLen": 59
    }
   ],
   "rows": [
@@ -377,7 +377,7 @@
     "src": "data:image/webp;base64,UklGRj4",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 430원",
+    "valTxt": "💼 가치 460원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -397,7 +397,7 @@
     "src": "data:image/webp;base64,UklGRvA",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 440원",
+    "valTxt": "💼 가치 340원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -417,7 +417,7 @@
     "src": "data:image/webp;base64,UklGRro",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 390원",
+    "valTxt": "💼 가치 350원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -437,7 +437,7 @@
     "src": "data:image/webp;base64,UklGRlA",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 300원",
+    "valTxt": "💼 가치 340원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -457,7 +457,7 @@
     "src": "data:image/webp;base64,UklGRnQ",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 340원",
+    "valTxt": "💼 가치 390원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -477,7 +477,7 @@
     "src": "data:image/webp;base64,UklGRqA",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 310원",
+    "valTxt": "💼 가치 390원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -497,7 +497,7 @@
     "src": "data:image/webp;base64,UklGRo4",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 350원",
+    "valTxt": "💼 가치 430원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -517,7 +517,7 @@
     "src": "data:image/webp;base64,UklGRuw",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 360원",
+    "valTxt": "💼 가치 310원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -537,7 +537,7 @@
     "src": "data:image/webp;base64,UklGRtg",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 350원",
+    "valTxt": "💼 가치 310원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -557,7 +557,7 @@
     "src": "data:image/webp;base64,UklGRng",
     "topStats": 2,
     "hasVal": true,
-    "valTxt": "💼 가치 430원",
+    "valTxt": "💼 가치 450원",
     "hasListBtn": true,
     "hasSellBtn": true,
     "detailBtn": "자세히 ▾",
@@ -588,10 +588,10 @@
  },
  "S3": {
   "warm": {
-   "nightWarmFrames": 5,
-   "nightWarmHalos": 25,
-   "nightWarmZones": 5,
-   "nightWarmFurn": 30,
+   "nightWarmFrames": 6,
+   "nightWarmHalos": 30,
+   "nightWarmZones": 6,
+   "nightWarmFurn": 36,
    "nightWarmLast": {
     "halos": 5,
     "zones": 1,
@@ -606,21 +606,21 @@
      "kind": "staff",
      "role": "loungemgr",
      "pt": [
-      151,
-      301
+      161,
+      314
      ],
      "halo": [
-      164,
-      135,
-      130
+      176,
+      146,
+      139
      ],
      "far": [
-      133,
-      107,
+      128,
+      104,
       100
      ],
-     "lumHalo": 143,
-     "lumFar": 114
+     "lumHalo": 154,
+     "lumFar": 111
     },
     {
      "kind": "staff",
@@ -630,17 +630,17 @@
       333
      ],
      "halo": [
-      184,
-      156,
-      145
+      195,
+      164,
+      151
      ],
      "far": [
-      144,
-      129,
-      159
+      142,
+      128,
+      158
      ],
-     "lumHalo": 163,
-     "lumFar": 137
+     "lumHalo": 172,
+     "lumFar": 136
     },
     {
      "kind": "staff",
@@ -651,16 +651,16 @@
      ],
      "halo": [
       196,
-      180,
+      179,
       205
      ],
      "far": [
-      129,
-      110,
-      155
+      133,
+      114,
+      157
      ],
-     "lumHalo": 188,
-     "lumFar": 121
+     "lumHalo": 187,
+     "lumFar": 124
     },
     {
      "kind": "staff",
@@ -671,16 +671,16 @@
      ],
      "halo": [
       177,
-      163,
+      164,
       151
      ],
      "far": [
-      137,
-      105,
-      155
+      126,
+      97,
+      149
      ],
      "lumHalo": 166,
-     "lumFar": 120
+     "lumFar": 111
     },
     {
      "kind": "staff",
@@ -690,17 +690,17 @@
       330
      ],
      "halo": [
-      238,
-      204,
+      239,
+      205,
       185
      ],
      "far": [
-      168,
-      139,
-      164
+      180,
+      150,
+      167
      ],
-     "lumHalo": 212,
-     "lumFar": 150
+     "lumHalo": 213,
+     "lumFar": 161
     }
    ],
    "corner": [
@@ -961,7 +961,7 @@
     "barHidden": true,
     "titleFlush": {
      "reason": "showIntro",
-     "at": 1798663990252
+     "at": 1798682294721
     },
     "stats": {
      "floatCalls": 0,
@@ -1012,7 +1012,7 @@
      "roomReady": 2,
      "lastExt": {
       "kind": "m63",
-      "at": 1798663990482,
+      "at": 1798682294875,
       "roomSlots": 2,
       "cost": 450,
       "msg": "room"
@@ -1027,7 +1027,7 @@
      "roomReady": 2,
      "lastExt": {
       "kind": "m63",
-      "at": 1798663990540,
+      "at": 1798682294917,
       "roomSlots": 2,
       "cost": 450,
       "msg": "room"
@@ -1050,7 +1050,7 @@
     "built": true,
     "lastExt": {
      "kind": "m63",
-     "at": 1798663990411,
+     "at": 1798682294827,
      "roomSlots": 0,
      "cost": 390,
      "msg": "plain"

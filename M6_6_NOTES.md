@@ -1,3 +1,30 @@
+# M6.6.5 — 「나홀로 호텔 키우기」 300게임일 무치트 건강검진 감사 P1 2건 + P2 1건
+
+- 빌드: `BUILD=M6.6.5` · `data-build-end="M6.6.5"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.5`
+- 소스: `m2_parts/m665_fixes.js`(신규) · `m2_parts/m64_quests_and_topfloors.js` · `m2_parts/m62_simplify_dopamine.js` · `build_m3.py`(m665 주입 · BUILD=M6.6.5)
+- 검증: `tests/m665_audit_p1_qa.py` S0~S3 ALL PASS (`data/m665_report.json`) · 클린 스캔 `data/m665_store_clean_scan.json` (hits 0) · 회귀 `tests/m664_preview_gallery_qa.py`·`tests/verify_m1.py`(18/18)·`tests/m42_overlap_audit.py`(173상태 0건)
+
+## 1) [P1-1] 목표 5단계 「도시의 랜드마크」 간단 모드 도달 불가 해결 (`m2_parts/m665_fixes.js`)
+- 감사(data/m664_300day_audit.md): `goalProgress(4)` 가 `ZONE_ORDER` 7종(room·lobby·restaurant·bar·spa·gym·**backoffice**)을 요구했지만 간단 모드 [시설] 목록(`m40OpenFacilities`: restaurant·bar·spa·gym·dancehall·skylounge)에 백오피스가 없어 평생 **6/7** 에 막힘.
+- 수정: 목표 5단계 '전 시설 운영' 기준을 **실제 플레이로 지을 수 있는 8종**(room·lobby·restaurant·bar·spa·gym·dancehall·skylounge)으로 교정. 간단 모드 [시설] 6종 + 기본 객실·로비로 8/8 달성 가능하고, 직접 꾸미기 모드에서도 같은 8종을 모두 지을 수 있다(백오피스 제거 — 더 작고 회귀 위험 낮은 방식).
+- `zoneOperated` 상당 판정: 시설 valid + 실제 이용(restaurantServed·barServed·spaUsed·gymUsed·dancehallUsed·skyloungeUsed > 0). `GOAL_COPY[4].cond` 문구도 '전 시설 운영'으로 동기화.
+- 검증(S1): 감사 런 B(M6.6.4 실제 300게임일 무치트 플레이 세이브)를 M6.6.5 로 이어 열어 '전 시설 운영 8/8'(기존 ZONE_ORDER 기준 6/7 막힘 재현) 확인 → 같은 세이브로 정상 정책(__AUDIT__) 시간 진행 → **day 301~306 에 목표 5단계 「도시의 랜드마크」 달성**(`goals.completed=5`, `goalsAchieved` stage 5 기록 · goalChip '🏆 모든 목표 달성 — 새 도시가 기다려요!'). 간단 모드 [시설] UI 6종 모두 '짓기' 버튼 활성 확인.
+
+## 2) [P1-2] 퀘스트 오픈 전 시설 선건설 시 무료 직원 보상 스킵 방지 (`m2_parts/m64_quests_and_topfloors.js`)
+- 원인: `m64QuestTick` 이 `locked && 이미 시설 있음 → legacyDone·skippedAll` 로 처리해, 4F·5F 를 먼저 열고 댄스홀·스카이라운지를 먼저 지르면 DJ·라운지 매니저 무료 합류 보상이 통째로 사라졌음(감사 런 A·B 에서 재현).
+- 수정: `G.m64.legacySave` 를 세이브에 영구 기록하고, **퀘스트 엔진이 한 번도 상태를 남기지 않은 세이브(구 세이브)에서 이미 시설이 있을 때만** legacyDone·skippedAll 처리. 신규 게임(M6.6.4+)은 시설을 먼저 지었어도 퀘스트 도달 시 `state='built'·prebuilt=true` 로 전환하고 `grantRewards64` 로 무료 직원 1회 지급(원장 `S.ledger` + 역할 중복 검사로 중복 차단). 보상 지급 시 `🎁 {rewardTxt}` 토스트.
+- 검증(S2): 4F 댄스홀·5F 스카이라운지를 퀘스트 도달 전 선건설 → 체인(레스토랑→바→헬스장) 완주 → gym 손님 응대 직후 DJ 호스트 1명(q_dancehall·prebuilt·ledger roles['dj']), 댄스홀 응대 후 라운지 매니저 1명(q_skylounge·prebuilt·ledger roles['loungemgr']·+300원) 지급 확인(`legacySkip=0`, `prebuiltRewards=2`). 저장→reload→5회 tick 후에도 DJ 1·라운지 매니저 1·원장 유지·재지급 0. 구 세이브(레스토랑 기보유·m64 상태 없음)는 기존처럼 **보상 없이 legacyDone·skippedAll**(`legacySave=true`).
+
+## 3) [P2] 5F 완공 후 goalChip 안내 개선 (`m2_parts/m665_fixes.js` + `m2_parts/m62_simplify_dopamine.js`)
+- `m62NextGoal` 꼬리에서 `m665GoalChipHint()` 호출 → 남은 실제 목표 조건을 짧은 결론형 한 줄로 표시:
+  - 5단계: `⭐ 평판 4.5★까지 — 지금 4.4★` · `🏙️ 전 시설 6/8 — ♨️ 스파 짓기` · `🧳 누적 투숙객 120/300명` · `🎭 고유 손님 12/20종`
+  - 4단계: `♨️ 스파 짓기 — ✨ 새 시설` / `♨️ 스파 첫 손님 맞이하기` · `🏋️ 헬스장 ...` · `⭐ 평판 4.0★까지 — 지금 3.8★` · `🔄 재방문 손님 3/10명`
+  - 5단계 달성 후: `🏆 모든 목표 달성 — 새 도시가 기다려요!`
+- 검증(S3): 5F 완공·목표 4/5 세이브에서 goalChip 이 `⭐ 평판 4.5★까지 — 지금 4.4★`(리뷰 모으기 고정 문구 제거), 스파 미보유/미이용·누적 투숙객·고유 손님·전 시설 7/8(댄스홀) 분기 모두 실제 남은 조건을 가리킴.
+
+## 공개 API `window.__HA_M665__`
+`build` · `zoneReq` · `facilities` · `operated(type)` · `validCount(type)` · `hint()` · `goalProgress(i)` · `stats()` · `resetStats()` · `lastHint()`
+
 # M6.6.4 — 「나홀로 호텔 키우기」 타이틀 [👀 게임 미리보기] 풀스크린 갤러리 + 스토어 캡처 대응
 
 - 빌드: `BUILD=M6.6.4` · `data-build-end="M6.6.4"` · 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` · Release `v6.6.4`

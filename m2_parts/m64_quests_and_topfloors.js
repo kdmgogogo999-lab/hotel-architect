@@ -9,11 +9,11 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.4';
+  var B = 'M6.6.5';
   var M64 = {
     build: B,
     stats: { questOpens: 0, questDones: 0, rewards: 0, skippedRoles: 0, popups: 0, legacySkip: 0,
-      bonusPays: 0, forceCorr: 0, corrFloors: [], quoteWaives: 0, dailyMuted: 0, emotes: 0, errors: 0 },
+      bonusPays: 0, forceCorr: 0, corrFloors: [], quoteWaives: 0, dailyMuted: 0, emotes: 0, errors: 0, prebuiltRewards: 0 },
     _tickAcc: 0, _lastGoalAttr: '', _corrMemo: {}, _corrTimer: null, _popupPending: null, _popupOpen: false, _popupTimer: null, _initAt: Date.now(),
     _lastBonus: null, _lastCorr: null
   };
@@ -354,13 +354,15 @@
   function questById(id) { for (var i = 0; i < QUESTS.length; i++) if (QUESTS[i].id === id) return QUESTS[i]; return null; }
   function questByKind(kind) { for (var i = 0; i < QUESTS.length; i++) if (QUESTS[i].kind === kind) return QUESTS[i]; return null; }
 
-  function def64() { return { v: 1, quests: {}, ledger: {}, pendingPopup: null }; }
+  function def64() { return { v: 1, quests: {}, ledger: {}, pendingPopup: null, legacySave: false }; }
   function norm64(o) {
     var s = def64();
     if (!o || typeof o !== 'object') return s;
     if (o.quests && typeof o.quests === 'object') s.quests = o.quests;
     if (o.ledger && typeof o.ledger === 'object') s.ledger = o.ledger;
     s.pendingPopup = o.pendingPopup || null;
+    /* M6.6.5 [P1-2] — 구 세이브(퀘스트 엔진 도입 전) 판정은 세이브에 영구 기록해 엄격히 분리 */
+    s.legacySave = !!o.legacySave;
     return s;
   }
   function ensure64() {
@@ -500,6 +502,19 @@
       var g = G64(); var S = ensure64();
       if (!g || !S) return;
       if (!g.tiles) return;
+      /* M6.6.5 [P1-2] — 구 세이브(legacy) 판정을 엄격히 분리:
+         퀘스트 엔진이 한 번도 상태를 남기지 않은 세이브에서 이미 퀘스트 시설이 지어져 있을 때만 legacySave.
+         신규 게임(M6.6.4+)은 퀘스트 상태가 쌓이므로, 시설을 퀘스트보다 먼저 지었어도 퀘스트 도달 시 무료 직원을 1회 지급한다. */
+      var isLegacySave = !!S.legacySave;
+      if (!isLegacySave) {
+        var qKeys0 = 0;
+        for (var qk0 in S.quests) { if (Object.prototype.hasOwnProperty.call(S.quests, qk0)) qKeys0++; }
+        if (qKeys0 === 0) {
+          for (var lq0 = 0; lq0 < QUESTS.length; lq0++) {
+            if (validZoneOfKind(QUESTS[lq0].kind)) { isLegacySave = true; S.legacySave = true; break; }
+          }
+        }
+      }
       for (var i = 0; i < QUESTS.length; i++) {
         var D = QUESTS[i];
         var st = S.quests[D.id];
@@ -508,22 +523,33 @@
         var z = validZoneOfKind(D.kind);
         if (st.state === 'locked') {
           if (z) {
-            /* 기존 세이브 호환: 이미 지어져 있으면 보상 없이 완료 처리(다음 퀘스트로 자연 연계) */
-            st.state = 'done'; st.legacyDone = true; st.doneAt = now64();
-            S.ledger[D.id] = { legacy: true, skippedAll: true, at: now64(), day: g.day || 1 };
-            M64.stats.legacySkip++;
-            continue;
+            if (isLegacySave) {
+              /* 구 세이브 호환: 이미 지어져 있으면 보상 없이 완료 처리(다음 퀘스트로 자연 연계) */
+              st.state = 'done'; st.legacyDone = true; st.doneAt = now64();
+              S.ledger[D.id] = { legacy: true, skippedAll: true, at: now64(), day: g.day || 1 };
+              M64.stats.legacySkip++;
+              continue;
+            }
+            /* M6.6.5 [P1-2] 신규 게임: 퀘스트보다 먼저 지은 시설도 퀘스트 도달 시 무료 직원 보상 1회 지급.
+               원장(S.ledger)으로 중복 지급 차단 → 아래 built 판정으로 이어져 첫 손님 응대 후 done. */
+            st.state = 'built'; st.builtAt = now64(); st.used0 = servedCount64(D.kind); st.prebuilt = true;
+            var recPre = grantRewards64(D);
+            M64.stats.prebuiltRewards++;
+            if (recPre && recPre.roles && recPre.roles.length) toast64('🎁 ' + D.rewardTxt);
+            save64();
+            /* 아래 built 블록에서 cur > used0 판정 (used0 = 현재 서비스 수 → 다음 손님 응대 시 done) */
+          } else {
+            var canOpen = false;
+            if (i === 0) canOpen = (rooms1FValid64() >= 4);
+            else { var prev = S.quests[QUESTS[i - 1].id]; canOpen = !!(prev && prev.state === 'done'); }
+            if (D.needFloor >= 0) canOpen = canOpen && floorUnlocked64(D.needFloor);
+            if (canOpen) {
+              st.state = 'open'; st.openedAt = now64(); st.prompted = false;
+              M64.stats.questOpens++;
+              S.pendingPopup = D.id;
+            }
+            break;
           }
-          var canOpen = false;
-          if (i === 0) canOpen = (rooms1FValid64() >= 4);
-          else { var prev = S.quests[QUESTS[i - 1].id]; canOpen = !!(prev && prev.state === 'done'); }
-          if (D.needFloor >= 0) canOpen = canOpen && floorUnlocked64(D.needFloor);
-          if (canOpen) {
-            st.state = 'open'; st.openedAt = now64(); st.prompted = false;
-            M64.stats.questOpens++;
-            S.pendingPopup = D.id;
-          }
-          break;
         }
         if (st.state === 'open') {
           if (z) {
@@ -1115,7 +1141,7 @@
   window.__HA_M64__ = {
     build: B,
     stats: function () { return JSON.parse(JSON.stringify(M64.stats)); },
-    resetStats: function () { M64.stats = { questOpens: 0, questDones: 0, rewards: 0, skippedRoles: 0, popups: 0, legacySkip: 0, bonusPays: 0, forceCorr: 0, corrFloors: [], quoteWaives: 0, dailyMuted: 0, emotes: 0, errors: 0 }; return true; },
+    resetStats: function () { M64.stats = { questOpens: 0, questDones: 0, rewards: 0, skippedRoles: 0, popups: 0, legacySkip: 0, bonusPays: 0, forceCorr: 0, corrFloors: [], quoteWaives: 0, dailyMuted: 0, emotes: 0, errors: 0, prebuiltRewards: 0 }; return true; },
     quests: function () { var S = ensure64(); return S ? JSON.parse(JSON.stringify(S)) : null; },
     questDefs: function () { return JSON.parse(JSON.stringify(QUESTS)); },
     goalText: goalText64,
