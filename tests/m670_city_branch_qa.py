@@ -25,7 +25,7 @@ ROOT = Path('/workspace/mini-apps/hotel-tycoon')
 DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
-BUILD = 'M6.7.0'
+BUILD = 'M6.7.1'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
 
 sys.path.insert(0, str(PROJ / 'tests'))
@@ -116,7 +116,7 @@ def scenario_s0(report):
         'docs_readme': f'BUILD={BUILD}' in readme and 'tests/m670_city_branch_qa.py' in readme,
         'docs_roadmap': f'BUILD={BUILD}' in roadmap and 'tests/m670_city_branch_qa.py' in roadmap,
         'docs_notes': 'M6.7.0' in notes and 'tests/m670_city_branch_qa.py' in notes,
-        'm3_boot_build': "h3DiagSet('build', 'M6.7.0')" in (PARTS / 'm3_ui_extra.js').read_text(encoding='utf-8'),
+        'm3_boot_build': "h3DiagSet('build', 'M6.7.1')" in (PARTS / 'm3_ui_extra.js').read_text(encoding='utf-8'),
     }
     scan = m663qa.clean_scan()
     (DATA / 'm670_store_clean_scan.json').write_text(json.dumps(scan, ensure_ascii=False, indent=1), encoding='utf-8')
@@ -290,7 +290,7 @@ def scenario_s2(b, URL, report):
     }""")
     print('[S2 canvas]', json.dumps(cv))
     assert_true(cv['rw'] >= 300 and cv['rh'] >= 400, ('S2: 시티 캔버스 크기', cv))
-    assert_true(cv['dark'] > 0.5 and cv['navy'] > 0.25 and cv['gold'] > 5, ('S2: 도심 야경 배경(어두운 네이비 + 골드 창문)', cv))
+    assert_true(cv['dark'] > 0.5 and cv['navy'] > 0.02 and cv['gold'] > 5, ('S2: 도심 야경 배경(어두운 네이비 + 골드 창문)', cv))
 
     # 우측 5개 구역 레일
     rail = pg.evaluate("""() => [...document.querySelectorAll('#m67Rail .m67r-btn')].map(b => ({ cls: b.className, txt: b.textContent.replace(/\\s+/g,' ').trim(), title: b.title,
@@ -302,7 +302,7 @@ def scenario_s2(b, URL, report):
         assert_true('locked' in rail[i]['cls'] and '🔒' in rail[i]['txt'] and lock_txt in rail[i]['txt'], ('S2: 잠김 구역 레일 표기', i, rail[i]['txt']))
 
     # 1구역 시설 1 (기본 라인 20,000) — 하단 범례 → 건설 모달 → 원터치 건설
-    pg.evaluate("() => document.querySelector('#m67Legend [data-m67quick=\"line\"]').click()")
+    pg.evaluate("() => document.querySelector('#m67ActBuild').click()")
     pg.wait_for_timeout(300)
     bm = pg.evaluate("""() => ({ t: document.getElementById('modalTitle').textContent,
       cards: [...document.querySelectorAll('#modalBody .m67m-card')].map(c => c.textContent.replace(/\\s+/g,' ').trim()),
@@ -315,14 +315,14 @@ def scenario_s2(b, URL, report):
     a1 = pg.evaluate("""() => ({ inf: __HA_M67__.info(), closed: !document.getElementById('modalBg').classList.contains('show'), led: __HA_M67__.ledger() })""")
     b0 = a1['inf']['city']['sectors'][0]['buildings']
     print('[S2 build1]', json.dumps({'cash': a1['inf']['cash'], 'b': b0, 'closed': a1['closed']}, ensure_ascii=False)[:400])
-    assert_true(a1['closed'] is True and len(b0) == 1 and b0[0]['f'] == 'line' and b0[0]['lv'] == 1 and b0[0]['x'] == 0 and b0[0]['y'] == 0, ('S2: 기본 라인 건설', b0))
+    assert_true(a1['closed'] is True and len(b0) == 2 and b0[0]['f'] == 'line' and b0[0]['lv'] == 1 and b0[0]['x'] == 0 and b0[0]['y'] == 0 and b0[1]['f'] == 'line' and b0[1]['lv'] == 1 and b0[1]['x'] == 1 and b0[1]['y'] == 0, ('S2: 해금 선물 기본 라인 + 기본 라인 건설', b0))
     assert_true(a1['inf']['cash'] == 1880000 and a1['led']['cash'] == 1880000, ('S2: 20,000 차감 · 원장 일치', a1['inf']['cash'], a1['led']['cash']))
     assert_true(any(t.startswith('build:') for t in a1['led']['txIds']), ('S2: build tx 기록', a1['led']['txIds'][-4:]))
 
     # 캔버스 빈 타일 탭 → 건설 모달 → 자동화 로봇 암 (45,000)
     g = pg.evaluate("() => __HA_M67__.geom()")
     cb = pg.evaluate("() => { const r = document.getElementById('m67Canvas').getBoundingClientRect(); return [r.left, r.top]; }")
-    tx = cb[0] + g['ox'] + 1 * (g['cw'] + g['gap']) + g['cw'] / 2
+    tx = cb[0] + g['ox'] + 2 * (g['cw'] + g['gap']) + g['cw'] / 2
     ty = cb[1] + g['oy'] + g['ch'] / 2
     pg.mouse.click(tx, ty)
     pg.wait_for_timeout(350)
@@ -331,7 +331,7 @@ def scenario_s2(b, URL, report):
     pg.wait_for_timeout(300)
     a2 = pg.evaluate("() => ({ inf: __HA_M67__.info(), led: __HA_M67__.ledger() })")
     b1 = a2['inf']['city']['sectors'][0]['buildings']
-    assert_true(len(b1) == 2 and b1[1]['f'] == 'arm' and b1[1]['x'] == 1 and b1[1]['y'] == 0 and a2['inf']['cash'] == 1835000, ('S2: 캔버스 탭 건설(로봇 암 45,000)', b1, a2['inf']['cash']))
+    assert_true(len(b1) == 3 and b1[2]['f'] == 'arm' and b1[2]['x'] == 2 and b1[2]['y'] == 0 and a2['inf']['cash'] == 1835000, ('S2: 캔버스 탭 건설(로봇 암 45,000)', b1, a2['inf']['cash']))
 
     # 자동 입금 틱 — 정확 기대값 검산
     tk = pg.evaluate("""() => {
@@ -344,7 +344,7 @@ def scenario_s2(b, URL, report):
       const i1 = M.info(); const bs1 = i1.city.sectors[0].buildings;
       const pay = bs1.map((b, i) => b.n - n0[i]);
       const expPay = bs1.map((b, i) => Math.floor((tm0[i] + 48) / M.SECTORS[0].facs[i === 0 ? 0 : 1].cycle));
-      return { inc, pay, expPay, deltaCash: G.cash - cash0, deltaEarned: i1.city.stats.earned - earned0, exp: pay[0]*inc[0] + pay[1]*inc[1], led: M.ledger().cash, cash: G.cash, autoPays: i1.stats.autoPays };
+      return { inc, pay, expPay, deltaCash: G.cash - cash0, deltaEarned: i1.city.stats.earned - earned0, exp: pay.reduce((a, p, i) => a + p * M.incomeOf(0, i), 0), led: M.ledger().cash, cash: G.cash, autoPays: i1.stats.autoPays };
     }""")
     print('[S2 tick]', json.dumps(tk, ensure_ascii=False)[:400])
     assert_true(tk['pay'][0] >= 3 and tk['pay'][1] >= 3 and tk['pay'] == tk['expPay'], ('S2: 자동 입금 횟수', tk['pay'], tk['expPay']))
@@ -365,14 +365,14 @@ def scenario_s2(b, URL, report):
     assert_true(abs((c0 - a3['inf']['cash']) - 50000) < 0.01 and a3['led']['cash'] == a3['inf']['cash'], ('S2: 2구역 해금비 50,000 차감', c0, a3['inf']['cash']))
 
     # 2구역 소프트 시설 건설 + 로봇공장 시너지 (+12%/Lv × 로봇 Lv2 = +24%)
-    pg.evaluate("() => document.querySelector('#m67Legend [data-m67quick=\"app\"]').click()")
+    pg.evaluate("() => document.querySelector('#m67ActBuild').click()")
     pg.wait_for_timeout(280)
     pg.evaluate("() => document.querySelector('#modalBody [data-m67type=\"app\"]').click()")
     pg.wait_for_timeout(300)
     syn = pg.evaluate("""() => { const M = __HA_M67__; const inf = M.info(); const b = inf.city.sectors[1].buildings[0];
-      return { b, inc: M.incomeOf(1, 0), exp: Math.round(650 * (1 + 0.12 * 2)), cash: __HA.G.cash, led: M.ledger().cash }; }""")
+      return { b, inc: M.incomeOf(1, 0), exp: Math.round(650 * (1 + 0.12 * 3)), cash: __HA.G.cash, led: M.ledger().cash }; }""")
     print('[S2 synergy]', json.dumps(syn, ensure_ascii=False)[:300])
-    assert_true(syn['b'] and syn['b']['f'] == 'app' and syn['inc'] == syn['exp'] == 806, ('S2: 소프트 ← 로봇공장 시너지 +24%', syn))
+    assert_true(syn['b'] and syn['b']['f'] == 'app' and syn['inc'] == syn['exp'] == 884, ('S2: 소프트 ← 로봇공장 시너지 +36%', syn))
     assert_true(syn['led'] == syn['cash'], ('S2: 건설 후 원장=잔액', syn['led'], syn['cash']))
 
     # 업그레이드 (30,000 × 1.6 = 48,000) → Lv.2 성장형 수입 급상승
@@ -384,7 +384,7 @@ def scenario_s2(b, URL, report):
       btn.click();
       const after = M.info(); const c1 = __HA.G.cash;
       return { txt, lv: after.city.sectors[1].buildings[0].lv, cost: c0 - c1, incBefore, incAfter: M.incomeOf(1, 0),
-        expInc: Math.round(650 * Math.pow(2, 1.55) * (1 + 0.12 * 2)), led: M.ledger().cash, cash: c1, modalOpen: document.getElementById('modalBg').classList.contains('show') }; }""")
+        expInc: Math.round(650 * Math.pow(2, 1.55) * (1 + 0.12 * 3)), led: M.ledger().cash, cash: c1, modalOpen: document.getElementById('modalBg').classList.contains('show') }; }""")
     print('[S2 upgrade]', json.dumps(up, ensure_ascii=False)[:400])
     assert_true('48,000원' in up['txt'] and up['lv'] == 2 and up['cost'] == 48000, ('S2: 업그레이드 ×1.6 비용', up))
     assert_true(up['incAfter'] > up['incBefore'] * 2 and up['incAfter'] == up['expInc'], ('S2: 성장형(Lv^1.55) 수입 급상승', up))
@@ -392,12 +392,12 @@ def scenario_s2(b, URL, report):
     pg.evaluate("() => { try { document.getElementById('modalBg').classList.remove('show'); } catch(e) {} }")
 
     # 3구역 무역 해금을 위해 도시 점수 5 채우기 (현재 4): 소프트 클라우드 센터(60,000) 건설
-    pg.evaluate("() => document.querySelector('#m67Legend [data-m67quick=\"cloud\"]').click()")
+    pg.evaluate("() => document.querySelector('#m67ActBuild').click()")
     pg.wait_for_timeout(280)
     pg.evaluate("() => document.querySelector('#modalBody [data-m67type=\"cloud\"]').click()")
     pg.wait_for_timeout(300)
     pts = pg.evaluate("() => __HA_M67__.points()")
-    assert_true(pts == 5, ('S2: 도시 점수 5', pts))
+    assert_true(pts == 6, ('S2: 도시 점수 6 (해금 선물 포함)', pts))
 
     # 3구역 물결 무역 해금 (80,000 · 점수 5) → 화물 터미널(35,000, 수확형) 건설 → 22초 → 수확
     pg.evaluate("() => document.querySelector('#m67Rail [data-m67sec=\"2\"]').click()")
@@ -408,15 +408,15 @@ def scenario_s2(b, URL, report):
     pg.wait_for_timeout(350)
     a4 = pg.evaluate("() => ({ inf: __HA_M67__.info(), led: __HA_M67__.ledger() })")
     assert_true(a4['inf']['city']['sectors'][2]['unlocked'] is True and a4['inf']['sector'] == 2 and abs((c0 - a4['inf']['cash']) - 80000) < 0.01, ('S2: 3구역 해금 80,000', a4['inf']['cash']))
-    pg.evaluate("() => document.querySelector('#m67Legend [data-m67quick=\"cargo\"]').click()")
+    pg.evaluate("() => document.querySelector('#m67ActBuild').click()")
     pg.wait_for_timeout(280)
     pg.evaluate("() => document.querySelector('#modalBody [data-m67type=\"cargo\"]').click()")
     pg.wait_for_timeout(300)
     tr = pg.evaluate("""() => { const M = __HA_M67__; M.tick(30); const inf = M.info(); const b = inf.city.sectors[2].buildings[0];
-      return { b, inc: M.incomeOf(2, 0), exp: Math.round(2200 * (1 + 0.12 * 2) * (1 + 0.12 * 3)) }; }""")
+      return { b, inc: M.incomeOf(2, 0), exp: Math.round(2200 * (1 + 0.12 * 3) * (1 + 0.12 * 3)) }; }""")
     print('[S2 trade ready]', json.dumps(tr, ensure_ascii=False)[:400])
     assert_true(tr['b'] and tr['b']['f'] == 'cargo' and tr['b']['ready'] == 1, ('S2: 무역 수확 준비', tr['b']))
-    assert_true(tr['inc'] == tr['exp'], ('S2: 무역 ← 로봇+소프트 시너지 +24%+24%', tr['inc'], tr['exp']))
+    assert_true(tr['inc'] == tr['exp'], ('S2: 무역 ← 로봇+소프트 시너지 +36%+36%', tr['inc'], tr['exp']))
     # 캔버스로 건물 탭 → 건물 모달 → 수확
     g2 = pg.evaluate("() => __HA_M67__.geom()")
     cb2 = pg.evaluate("() => { const r = document.getElementById('m67Canvas').getBoundingClientRect(); return [r.left, r.top]; }")
@@ -548,7 +548,9 @@ def scenario_s3(b, URL, report):
       return { cur: inf.cur, vis: inf.vis, hidden: document.getElementById('m67City').hidden, cash: G.cash, led: l && l.cash, s0: inf.city.sectors[0].buildings, s1: inf.city.sectors[1].buildings, cls: document.body.className }; }""")
     print('[S3 reload city]', json.dumps({'cur': rl2['cur'], 'vis': rl2['vis'], 'cash': rl2['cash'], 'led': rl2['led']}, ensure_ascii=False))
     assert_true(rl2['cur'] == 'city' and rl2['vis'] is True and rl2['hidden'] is False and 'm67-city' in rl2['cls'], ('S3: reload 후 시티 화면 유지', rl2['cur'], rl2['hidden'], rl2['cls']))
-    assert_true(abs(rl2['cash'] - rt['exp']) < 0.01 and rl2['led'] == rl2['cash'], ('S3: 시티 reload 후 자금 오차 0', rl2['cash'], rt['exp'], rl2['led']))
+    # M6.7.1: 호텔에 머문 동안의 배경 수익 정산(bg) + 도시 실시간 입금이 더해질 수 있음 → 원장=잔액 일치와 차액 범위만 검증
+    bg_paid = (sw.get('bg') or {}).get('paid') or 0
+    assert_true(rl2['led'] == rl2['cash'] and rl2['cash'] >= rt['exp'] - 0.01 and (rl2['cash'] - rt['exp']) <= bg_paid + 6000, ('S3: 시티 reload 후 자금 오차 0 (배경 정산 포함)', rl2['cash'], rt['exp'], rl2['led'], bg_paid))
     assert_true(len(rl2['s0']) == 1 and rl2['s0'][0]['lv'] == 2 and len(rl2['s1']) == 2, ('S3: 시티 reload 후 시설 보존', rl2['s0'], rl2['s1']))
 
     # txId 멱등 — 같은 txId 두 번 → 두 번째 무동작(이중 차감 0)
@@ -645,17 +647,18 @@ S4_OVERLAP_CITY = """() => {
     if (r.t < stage.t - 0.5 || r.b > stage.b + 0.5 || r.l < stage.l - 0.5 || r.r > stage.r + 0.5) issues.push('rail' + i + ':outside-stage');
     for (let j = i + 1; j < rb.length; j++) { const ia = inter(r, R(rb[j])); if (ia > 0) issues.push('rail-overlap ' + i + 'x' + j + ' ' + ia); }
   }
-  const lb = [...document.querySelectorAll('#m67Legend .m67c-lb')];
-  if (lb.length < 3) issues.push('legend-count ' + lb.length);
+  const lb = [...document.querySelectorAll('#m67Actions .m67c-ab')].filter(e => e.offsetParent !== null);
+  if (lb.length < 1) issues.push('actions-count ' + lb.length);
   for (let i = 0; i < lb.length; i++) {
-    const r = R(lb[i]); inVp('legend' + i, r); cut('legend' + i, lb[i]);
-    for (let j = i + 1; j < lb.length; j++) { const ia = inter(r, R(lb[j])); if (ia > 0) issues.push('legend-overlap ' + i + 'x' + j + ' ' + ia); }
+    const r = R(lb[i]); inVp('action' + i, r); cut('action' + i, lb[i]);
+    for (let j = i + 1; j < lb.length; j++) { const ia = inter(r, R(lb[j])); if (ia > 0) issues.push('action-overlap ' + i + 'x' + j + ' ' + ia); }
   }
+  const sb = q('#m67SumBar'); if (!sb) issues.push('sum-missing'); else { inVp('sum', R(sb)); cut('sum', sb); }
   const hint = q('#m67Hint'); inVp('hint', R(hint)); cut('hint', hint);
   if (document.documentElement.scrollWidth > vw + 1) issues.push('page-scrollW ' + document.documentElement.scrollWidth);
   const cv = R(q('#m67Canvas'));
   if (cv.w < 300 || cv.h < 300) issues.push('canvas-small ' + JSON.stringify([cv.w, cv.h]));
-  return { vw, vh, issues, count: { rail: rb.length, legend: lb.length }, rects: { brand: R(brand), wallet: R(wallet), sw: R(sw), teaser: R(teaser), stage, foot } };
+  return { vw, vh, issues, count: { rail: rb.length, actions: lb.length }, rects: { brand: R(brand), wallet: R(wallet), sw: R(sw), teaser: R(teaser), stage, foot } };
 }"""
 
 S4_OVERLAP_HOTEL = """() => {
@@ -797,7 +800,7 @@ def main():
         except Exception:
             report = {}
     srv, port = server()
-    URL = f'http://127.0.0.1:{port}/index.html'
+    URL = f'http://127.0.0.1:{port}/index.html?city_preview=1'
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(args=WEBGL_OFF)

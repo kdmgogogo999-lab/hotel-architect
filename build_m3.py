@@ -7,6 +7,7 @@ From the verified M1 backup + M3 parts:
   - injects m3_view.js (Canvas 2D sprite engine) + m3_ui_extra.js (boot/guide) + inline M3_META
   - writes index.html and copies the m3/ atlas folder is already in mini-apps/hotel-tycoon/m3
 """
+import base64
 import json
 import re
 import shutil
@@ -22,10 +23,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M6.7.0', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M6.7.1', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M6.7.0 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M6.7.1 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -56,7 +57,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M6.7.0 · 3D ISO';
+      if (line) line.textContent = 'M6.7.1 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -483,9 +484,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M6.7.0 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M6.7.1 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.7.0 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.7.1 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -498,7 +499,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M6.7.0" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M6.7.1" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -620,6 +621,20 @@ def main():
     m664extras = read(PARTS / 'm664_preview_gallery.js')
     m665fixes = read(PARTS / 'm665_fixes.js')
     m67extras = read(PARTS / 'm67_city_branch.js')
+    # M6.7.1 — OpenAssets CC0 3D 스프라이트 아틀라스(WebP)를 data URI 로 주입 (런타임 GLB 로드 0 · WebGL 미사용)
+    __m67_atlas_meta = json.loads((PROJ / 'm671_city_meta.json').read_text(encoding='utf-8'))
+    __m67_atlas_b64 = base64.b64encode((PROJ / 'm671_city_atlas.webp').read_bytes()).decode('ascii')
+    __m67_atlas_meta['uri'] = 'data:image/webp;base64,' + __m67_atlas_b64
+    if '/*__M671_ATLAS__*/null' not in m67extras:
+        raise SystemExit('[build] m671 atlas placeholder missing')
+    m67extras = m67extras.replace('/*__M671_ATLAS__*/null', json.dumps(__m67_atlas_meta, ensure_ascii=False, separators=(',', ':')))
+    # M6.7.1 — 살아 움직이는 도시(작업자·지게차) 애니메이션 아틀라스도 data URI 로 주입
+    __m67_alive_meta = dict(__m67_atlas_meta.get('alive') or {})
+    __m67_alive_b64 = base64.b64encode((PROJ / 'm671_alive_atlas.webp').read_bytes()).decode('ascii')
+    __m67_alive_meta['uri'] = 'data:image/webp;base64,' + __m67_alive_b64
+    if '/*__M671_ALIVE__*/null' not in m67extras:
+        raise SystemExit('[build] m671 alive placeholder missing')
+    m67extras = m67extras.replace('/*__M671_ALIVE__*/null', json.dumps(__m67_alive_meta, ensure_ascii=False, separators=(',', ':')))
     marker = '  // ---------- 입력 ----------\n'
     if src.count(marker) != 1:
         raise SystemExit('[build] input marker count ' + str(src.count(marker)))

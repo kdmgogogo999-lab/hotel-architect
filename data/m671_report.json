@@ -1,0 +1,276 @@
+{
+ "S1": {
+  "title": {
+   "pub": false,
+   "sw": false,
+   "city": false,
+   "introOpen": true,
+   "introShown": true,
+   "note": "💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요",
+   "noteRect": {
+    "l": 65,
+    "t": 660,
+    "r": 319,
+    "b": 685,
+    "w": 255,
+    "h": 25
+   },
+   "inVp": true,
+   "cut": false,
+   "card": {
+    "l": 14,
+    "t": 101,
+    "r": 370,
+    "b": 723,
+    "w": 356,
+    "h": 621
+   },
+   "overlaps": [],
+   "inCard": true
+  },
+  "hotel": {
+   "day": 301,
+   "goals": 4,
+   "zones": 28,
+   "insts": 133,
+   "staff": 10,
+   "title": "🗺️ 다음 이야기 — DM소프트 유니버스",
+   "cityRows": 0,
+   "cityVis": false,
+   "sw": false
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m671_title_save_notice.png"
+ },
+ "S2": {
+  "gate": {
+   "starsTxt": "3.2 / ★4.0",
+   "cashTxt": "100,000원 (10만) · 지금 6.2만원",
+   "starBar": 80,
+   "cashBar": 62,
+   "thumbs": 5,
+   "pvBtn": true
+  },
+  "preview": {
+   "pv": {
+    "on": true,
+    "si": 0
+   },
+   "vis": true,
+   "bright": 1030,
+   "colorKinds": 380,
+   "sum": "👀 미리보기 — 🤖 뚝딱 로봇공장 · ★4.0 달성하면 이 도시에서 지을 수 있어요!"
+  },
+  "preview2": {
+   "afterClick": {
+    "on": true,
+    "si": 2
+   },
+   "toast": "👀 미리보기예요 — ★4.0 달성하면 여기에 지을 수 있어요!",
+   "modalOpen": false,
+   "sec": "👀 🚢 3구역 · 물결 무역"
+  }
+ },
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m67_part": true,
+   "atlas_files": true,
+   "atlas_meta": true,
+   "atlas_injected": true,
+   "sprites_3d_tokens": true,
+   "alive_tokens": true,
+   "p1_597_tokens": true,
+   "p1_598_tokens": true,
+   "flag_and_notice": true,
+   "rename_clean": true,
+   "size_under_3_8mb": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  },
+  "index_bytes": 3470462,
+  "atlas_bytes": 69614,
+  "alive_bytes": 102840
+ },
+ "S3": {
+  "unlock": {
+   "unlocked": true,
+   "cur": "city",
+   "cash": 0,
+   "b0": [
+    {
+     "id": 1,
+     "f": "line",
+     "x": 0,
+     "y": 0,
+     "lv": 1,
+     "tm": 0,
+     "ready": 0,
+     "n": 0
+    }
+   ],
+   "giftTxt": "투자금 10만 · 차감 후 잔액 0원 · 혜택: 🤖 기본 라인 1호기 무료 포함!"
+  },
+  "draw": {
+   "drawn": 15,
+   "fallback": 0,
+   "workers": 4,
+   "agvs": 1,
+   "boxes": 4,
+   "bright": 690,
+   "colorKinds": 283,
+   "delta": 450,
+   "led": 450,
+   "cash": 450
+  },
+  "modals": {
+   "cardAfter": [
+    "호텔 공용 자금 사용 · 결제 후 잔액 1,980,450원",
+    "호텔 공용 자금 사용 · 결제 후 잔액 1,955,450원",
+    "호텔 공용 자금 사용 · 결제 후 잔액 1,910,450원",
+    "호텔 공용 자금 사용 · 결제 후 잔액 1,820,450원"
+   ],
+   "afterTxt": "호텔 공용 자금 사용 · 결제 후 잔액 1,968,450원",
+   "synTxt": "현재 시너지 보너스: +0% (없음)",
+   "sum": "총 수입 +450원/15초 · 다음 입금 15초 · 수확 대기 0건",
+   "act": "⬆️ 최저가 업그레이드 3.2만원"
+  },
+  "quickUp": {
+   "lv0": 1,
+   "lv1": 2,
+   "spent": 32000,
+   "led": 1968450,
+   "cash": 1968450
+  },
+  "failClosed": {
+   "r": {
+    "ok": false,
+    "reason": "ledger"
+   },
+   "c0": 1968450,
+   "c1": 1968450,
+   "toast": "저장 오류로 결제되지 않았어요. 잔액은 그대로예요."
+  }
+ },
+ "S4": {
+  "sectors": {
+   "0": {
+    "n": 4,
+    "drawn": 69,
+    "fallback": 0,
+    "workers": 11,
+    "agvs": 3,
+    "boxes": 9,
+    "bright": 1145,
+    "colorKinds": 395
+   },
+   "1": {
+    "n": 3,
+    "drawn": 118,
+    "fallback": 0,
+    "workers": 8,
+    "agvs": 0,
+    "boxes": 0,
+    "bright": 1057,
+    "colorKinds": 324
+   },
+   "2": {
+    "n": 3,
+    "drawn": 163,
+    "fallback": 0,
+    "workers": 9,
+    "agvs": 0,
+    "boxes": 0,
+    "bright": 862,
+    "colorKinds": 345
+   },
+   "3": {
+    "n": 3,
+    "drawn": 211,
+    "fallback": 0,
+    "workers": 7,
+    "agvs": 0,
+    "boxes": 0,
+    "bright": 1330,
+    "colorKinds": 386
+   },
+   "4": {
+    "n": 3,
+    "drawn": 259,
+    "fallback": 0,
+    "workers": 9,
+    "agvs": 0,
+    "boxes": 0,
+    "bright": 1324,
+    "colorKinds": 292
+   }
+  },
+  "overlap": [],
+  "shots": [
+   "/workspace/hotel-architect-project/screenshots/m671_city_3d_robot_and_soft.png",
+   "/workspace/hotel-architect-project/screenshots/m671_city_3d_5zones_and_modals.png"
+  ]
+ },
+ "S5": {
+  "bg1h": {
+   "exp": 310500,
+   "paid": 310500,
+   "c0": 2355000,
+   "c1": 2665500,
+   "led": 2665500,
+   "toast": "🏙️ 자리를 비운 동안 도시에서 +310,500원 벌었어요! (상한 2시간)"
+  },
+  "cap": {
+   "paidAgain": 0,
+   "expCap": 621000,
+   "capPaid": 621000,
+   "capElapsed": 7200,
+   "twicePaid": 0
+  },
+  "reload": {
+   "cur": "city",
+   "vis": true,
+   "cash": 3286500,
+   "led": 3286500,
+   "b0": 2,
+   "sig": {
+    "day": 301,
+    "goals": 4,
+    "zones": 28,
+    "insts": 133,
+    "staff": 10
+   },
+   "n": 6
+  }
+ },
+ "S6": {
+  "tests/m670_city_branch_qa.py s0 s1 s2 s3 s4": {
+   "code": 0,
+   "sec": 43.3
+  },
+  "tests/m665_audit_p1_qa.py": {
+   "code": 0,
+   "sec": 24.9
+  },
+  "tests/m664_preview_gallery_qa.py": {
+   "code": 0,
+   "sec": 28.9
+  },
+  "tests/verify_m1.py": {
+   "code": 0,
+   "sec": 5.3
+  },
+  "tests/m42_overlap_audit.py": {
+   "code": 0,
+   "sec": 151.4
+  }
+ }
+}

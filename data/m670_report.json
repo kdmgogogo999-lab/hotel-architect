@@ -32,7 +32,7 @@
   },
   "reload": {
    "day": 301,
-   "rep": 4.51,
+   "rep": 4.33,
    "goals": 4,
    "zones": 28,
    "insts": 133,
@@ -65,13 +65,13 @@
  "S2": {
   "canvas": {
    "w": 740,
-   "h": 1334,
+   "h": 1284,
    "rw": 370,
-   "rh": 667,
-   "total": 26680,
-   "dark": 0.988455772113943,
-   "navy": 0.5890554722638681,
-   "gold": 56
+   "rh": 642,
+   "total": 25680,
+   "dark": 0.9429517133956387,
+   "navy": 0.03835669781931464,
+   "gold": 293
   },
   "rail": [
    "🤖 공장보는 중",
@@ -83,51 +83,53 @@
   "tick": {
    "inc": [
     450,
-    900
+    450
    ],
    "pay": [
+    3,
     3,
     3
    ],
    "expPay": [
     3,
+    3,
     3
    ],
-   "deltaCash": 4050,
-   "deltaEarned": 4050,
-   "exp": 4050,
-   "led": 1839050,
-   "cash": 1839050,
-   "autoPays": 6
+   "deltaCash": 5400,
+   "deltaEarned": 5400,
+   "exp": 5400,
+   "led": 1840400,
+   "cash": 1840400,
+   "autoPays": 9
   },
   "synergy": {
-   "inc": 806,
-   "exp": 806
+   "inc": 884,
+   "exp": 884
   },
   "upgrade": {
-   "txt": "⬆️ 업그레이드 · 48,000원Lv.2 → 2,360원",
+   "txt": "⬆️ 업그레이드 · 48,000원Lv.2 → 2,589원",
    "lv": 2,
    "cost": 48000,
-   "incBefore": 806,
-   "incAfter": 2360
+   "incBefore": 884,
+   "incAfter": 2589
   },
   "trade": {
-   "inc": 3710,
-   "exp": 3710,
-   "collect": 3710
+   "inc": 4069,
+   "exp": 4069,
+   "collect": 4069
   },
   "tx": {
-   "txIds": 24,
-   "uniq": 24,
+   "txIds": 29,
+   "uniq": 29,
    "dup": 0,
    "fails": 0,
    "reconciles": 0,
-   "led": 1546060,
-   "cash": 1546060
+   "led": 1549018,
+   "cash": 1549018
   },
   "shot": "/workspace/hotel-architect-project/screenshots/m670_city_branch_overview.png",
-  "cash": 925350,
-  "points": 12,
+  "cash": 1103507,
+  "points": 13,
   "rep": 4
  },
  "S3": {
@@ -135,11 +137,11 @@
    {
     "i": 0,
     "s1": true,
-    "act": "build:true",
+    "act": "build:false",
     "back": true,
-    "cash": 1880000,
-    "exp": 1880000,
-    "ledCash": 1880000,
+    "cash": 1900000,
+    "exp": 1900000,
+    "ledCash": 1900000,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -151,9 +153,9 @@
     "s1": true,
     "act": "tick20",
     "back": true,
-    "cash": 1880450,
-    "exp": 1880450,
-    "ledCash": 1880450,
+    "cash": 1900450,
+    "exp": 1900450,
+    "ledCash": 1900450,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -165,9 +167,9 @@
     "s1": true,
     "act": "upgrade:true",
     "back": true,
-    "cash": 1848450,
-    "exp": 1848450,
-    "ledCash": 1848450,
+    "cash": 1868450,
+    "exp": 1868450,
+    "ledCash": 1868450,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -179,9 +181,9 @@
     "s1": true,
     "act": "sec1:true",
     "back": true,
-    "cash": 1798450,
-    "exp": 1798450,
-    "ledCash": 1798450,
+    "cash": 1818450,
+    "exp": 1818450,
+    "ledCash": 1818450,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -193,9 +195,9 @@
     "s1": true,
     "act": "buildSoft:true",
     "back": true,
-    "cash": 1768450,
-    "exp": 1768450,
-    "ledCash": 1768450,
+    "cash": 1788450,
+    "exp": 1788450,
+    "ledCash": 1788450,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -207,9 +209,9 @@
     "s1": true,
     "act": "tick20",
     "back": true,
-    "cash": 1770156,
-    "exp": 1770156,
-    "ledCash": 1770156,
+    "cash": 1790156,
+    "exp": 1790156,
+    "ledCash": 1790156,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -221,9 +223,9 @@
     "s1": true,
     "act": "upgSoft:true",
     "back": true,
-    "cash": 1722156,
-    "exp": 1722156,
-    "ledCash": 1722156,
+    "cash": 1742156,
+    "exp": 1742156,
+    "ledCash": 1742156,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -235,9 +237,9 @@
     "s1": true,
     "act": "tick20",
     "back": true,
-    "cash": 1726316,
-    "exp": 1726316,
-    "ledCash": 1726316,
+    "cash": 1746316,
+    "exp": 1746316,
+    "ledCash": 1746316,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -249,9 +251,9 @@
     "s1": true,
     "act": "buildCloud:true",
     "back": true,
-    "cash": 1666316,
-    "exp": 1666316,
-    "ledCash": 1666316,
+    "cash": 1686316,
+    "exp": 1686316,
+    "ledCash": 1686316,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -263,9 +265,9 @@
     "s1": true,
     "act": "tick10",
     "back": true,
-    "cash": 1666316,
-    "exp": 1666316,
-    "ledCash": 1666316,
+    "cash": 1686316,
+    "exp": 1686316,
+    "ledCash": 1686316,
     "ledCur": "hotel",
     "cur": "hotel",
     "gap": 0,
@@ -274,14 +276,14 @@
    }
   ],
   "final": {
-   "cash": 1666316,
-   "exp": 1666316,
+   "cash": 1686316,
+   "exp": 1686316,
    "led": {
-    "cash": 1666316,
+    "cash": 1686316,
     "cur": "hotel",
-    "rev": 36,
-    "n": 36,
-    "uniq": 36
+    "rev": 35,
+    "n": 35,
+    "uniq": 35
    },
    "stats": {
     "dupTx": 0,
@@ -292,24 +294,24 @@
   },
   "reloadHotel": {
    "cur": "hotel",
-   "cash": 1666316,
-   "led": 1666316
+   "cash": 1686316,
+   "led": 1686316
   },
   "reloadCity": {
    "cur": "city",
    "vis": true,
-   "cash": 1666316,
-   "led": 1666316
+   "cash": 1687216,
+   "led": 1687216
   },
   "idempotent": {
-   "c1": 1665316,
-   "c2": 1665316
+   "c1": 1686216,
+   "c2": 1686216
   },
   "failClosed": {
    "reason": "ledger_write",
-   "c0": 1665316,
-   "c1": 1665316,
-   "c2": 1660316
+   "c0": 1686216,
+   "c1": 1686216,
+   "c2": 1681216
   }
  },
  "S4": {
@@ -330,7 +332,7 @@
    "cls": "m67c-teaser done",
    "repTxt": "⭐ 4.0 / ★4.0",
    "pts": "점수 12/12",
-   "wallet": "💰 330만"
+   "wallet": "💰 332만"
   },
   "roadmap": {
    "row2": "2 나홀로 도시 키우기 🤖 로봇 · 💻 소프트 · 🚢 무역 · 🎮 게임 · 🏦 은행 ⭐ 4.0 / ★4.0 · 12/12",

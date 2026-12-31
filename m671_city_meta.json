@@ -1,0 +1,771 @@
+{
+ "v": "M6.7.1",
+ "file": "m671_city_atlas.webp",
+ "w": 1152,
+ "h": 2240,
+ "cw": 192,
+ "ch": 320,
+ "ax": 96,
+ "ay": 256,
+ "designW": 144,
+ "cols": 6,
+ "rows": 7,
+ "sprites": {
+  "robot_workshop": [
+   0,
+   0
+  ],
+  "robot_arm": [
+   1,
+   0
+  ],
+  "robot_butler": [
+   2,
+   0
+  ],
+  "robot_bot": [
+   3,
+   0
+  ],
+  "robot_conveyor": [
+   4,
+   0
+  ],
+  "robot_line": [
+   5,
+   0
+  ],
+  "robot_auto": [
+   0,
+   1
+  ],
+  "soft_tower": [
+   1,
+   1
+  ],
+  "soft_pc": [
+   2,
+   1
+  ],
+  "soft_rack": [
+   3,
+   1
+  ],
+  "trade_barge": [
+   4,
+   1
+  ],
+  "trade_container_red": [
+   5,
+   1
+  ],
+  "trade_container_blue": [
+   0,
+   2
+  ],
+  "trade_container_green": [
+   1,
+   2
+  ],
+  "trade_container_yellow": [
+   2,
+   2
+  ],
+  "trade_cargo": [
+   3,
+   2
+  ],
+  "trade_crane": [
+   4,
+   2
+  ],
+  "trade_gantry": [
+   5,
+   2
+  ],
+  "game_cabinet": [
+   0,
+   3
+  ],
+  "game_arch": [
+   1,
+   3
+  ],
+  "game_trophy": [
+   2,
+   3
+  ],
+  "bank_hall": [
+   3,
+   3
+  ],
+  "bank_vault": [
+   4,
+   3
+  ],
+  "bank_bullion": [
+   5,
+   3
+  ],
+  "bank_exchange": [
+   0,
+   4
+  ],
+  "city_road": [
+   1,
+   4
+  ],
+  "city_lantern": [
+   2,
+   4
+  ],
+  "city_tree": [
+   3,
+   4
+  ],
+  "city_highrise": [
+   4,
+   4
+  ],
+  "robot_arm_1": [
+   5,
+   4
+  ],
+  "robot_arm_2": [
+   0,
+   5
+  ],
+  "robot_arm_3": [
+   1,
+   5
+  ],
+  "trade_gantry_1": [
+   2,
+   5
+  ],
+  "trade_gantry_2": [
+   3,
+   5
+  ],
+  "trade_gantry_3": [
+   4,
+   5
+  ],
+  "game_trophy_1": [
+   5,
+   5
+  ],
+  "game_trophy_2": [
+   0,
+   6
+  ],
+  "game_trophy_3": [
+   1,
+   6
+  ]
+ },
+ "count": 38,
+ "license": "CC0 1.0 Universal (OpenVFX OpenAssets) + 자체 제작 작업자/지게차",
+ "models": [
+  "casual-models/brass-lantern-post",
+  "casual-models/robot",
+  "casual-models/workshop",
+  "wave10-3d-factory-lab/factory-conveyor-straight",
+  "wave10-3d-loot-alchemy-food/loot-gold-bullion-stack",
+  "wave10-3d-modular-roads/road-asphalt-crossroad",
+  "wave10-3d-pirate-harbor/harbor-cargo-crane",
+  "wave10-3d-scifi-corridors/station-server-rack",
+  "wave15-3d-harbor-nautical/harbor-gantry-crane",
+  "wave16-3d-mechs-robots/robot-domestic-butler-bot",
+  "wave16-3d-modern-city-buildings/city-art-deco-highrise",
+  "wave16-3d-modern-city-buildings/city-downtown-bank-hall",
+  "wave16-3d-modern-city-buildings/city-glass-skyscraper-tower",
+  "wave18-3d-industrial-factory-machinery/factory-articulated-robot-arm",
+  "wave18-3d-industrial-factory-machinery/factory-cargo-shipping-container",
+  "wave18-3d-vehicles-aircraft-boats/veh-container-river-barge",
+  "wave22-3d-arcade-cabinets-pinball/coinop-classic-upright-cabinet",
+  "wave22-3d-arcade-cabinets-pinball/coinop-glowing-trophy-case",
+  "wave22-3d-arcade-cabinets-pinball/coinop-neon-arcade-marquee-arch",
+  "wave24-3d-western-frontier-saloon-rail/dustspur-bank-iron-safe-vault",
+  "wave9-3d-home-office-furniture/furn-monitor-pc-setup",
+  "wave9-3d-trees-foliage/tree-cherry-blossom"
+ ],
+ "alive": {
+  "file": "m671_alive_atlas.webp",
+  "w": 576,
+  "h": 1632,
+  "cw": 72,
+  "ch": 96,
+  "ax": 36,
+  "ay": 80,
+  "cols": 8,
+  "rows": 17,
+  "dirs": 8,
+  "frames": 4,
+  "angles": [
+   153.4,
+   90.0,
+   26.6,
+   0.0,
+   -26.6,
+   -90.0,
+   -153.4,
+   -180.0
+  ],
+  "sprites": {
+   "wy_0_0": [
+    0,
+    0
+   ],
+   "wy_0_1": [
+    1,
+    0
+   ],
+   "wy_0_2": [
+    2,
+    0
+   ],
+   "wy_0_3": [
+    3,
+    0
+   ],
+   "wy_1_0": [
+    4,
+    0
+   ],
+   "wy_1_1": [
+    5,
+    0
+   ],
+   "wy_1_2": [
+    6,
+    0
+   ],
+   "wy_1_3": [
+    7,
+    0
+   ],
+   "wy_2_0": [
+    0,
+    1
+   ],
+   "wy_2_1": [
+    1,
+    1
+   ],
+   "wy_2_2": [
+    2,
+    1
+   ],
+   "wy_2_3": [
+    3,
+    1
+   ],
+   "wy_3_0": [
+    4,
+    1
+   ],
+   "wy_3_1": [
+    5,
+    1
+   ],
+   "wy_3_2": [
+    6,
+    1
+   ],
+   "wy_3_3": [
+    7,
+    1
+   ],
+   "wy_4_0": [
+    0,
+    2
+   ],
+   "wy_4_1": [
+    1,
+    2
+   ],
+   "wy_4_2": [
+    2,
+    2
+   ],
+   "wy_4_3": [
+    3,
+    2
+   ],
+   "wy_5_0": [
+    4,
+    2
+   ],
+   "wy_5_1": [
+    5,
+    2
+   ],
+   "wy_5_2": [
+    6,
+    2
+   ],
+   "wy_5_3": [
+    7,
+    2
+   ],
+   "wy_6_0": [
+    0,
+    3
+   ],
+   "wy_6_1": [
+    1,
+    3
+   ],
+   "wy_6_2": [
+    2,
+    3
+   ],
+   "wy_6_3": [
+    3,
+    3
+   ],
+   "wy_7_0": [
+    4,
+    3
+   ],
+   "wy_7_1": [
+    5,
+    3
+   ],
+   "wy_7_2": [
+    6,
+    3
+   ],
+   "wy_7_3": [
+    7,
+    3
+   ],
+   "wo_0_0": [
+    0,
+    4
+   ],
+   "wo_0_1": [
+    1,
+    4
+   ],
+   "wo_0_2": [
+    2,
+    4
+   ],
+   "wo_0_3": [
+    3,
+    4
+   ],
+   "wo_1_0": [
+    4,
+    4
+   ],
+   "wo_1_1": [
+    5,
+    4
+   ],
+   "wo_1_2": [
+    6,
+    4
+   ],
+   "wo_1_3": [
+    7,
+    4
+   ],
+   "wo_2_0": [
+    0,
+    5
+   ],
+   "wo_2_1": [
+    1,
+    5
+   ],
+   "wo_2_2": [
+    2,
+    5
+   ],
+   "wo_2_3": [
+    3,
+    5
+   ],
+   "wo_3_0": [
+    4,
+    5
+   ],
+   "wo_3_1": [
+    5,
+    5
+   ],
+   "wo_3_2": [
+    6,
+    5
+   ],
+   "wo_3_3": [
+    7,
+    5
+   ],
+   "wo_4_0": [
+    0,
+    6
+   ],
+   "wo_4_1": [
+    1,
+    6
+   ],
+   "wo_4_2": [
+    2,
+    6
+   ],
+   "wo_4_3": [
+    3,
+    6
+   ],
+   "wo_5_0": [
+    4,
+    6
+   ],
+   "wo_5_1": [
+    5,
+    6
+   ],
+   "wo_5_2": [
+    6,
+    6
+   ],
+   "wo_5_3": [
+    7,
+    6
+   ],
+   "wo_6_0": [
+    0,
+    7
+   ],
+   "wo_6_1": [
+    1,
+    7
+   ],
+   "wo_6_2": [
+    2,
+    7
+   ],
+   "wo_6_3": [
+    3,
+    7
+   ],
+   "wo_7_0": [
+    4,
+    7
+   ],
+   "wo_7_1": [
+    5,
+    7
+   ],
+   "wo_7_2": [
+    6,
+    7
+   ],
+   "wo_7_3": [
+    7,
+    7
+   ],
+   "wc_0_0": [
+    0,
+    8
+   ],
+   "wc_0_1": [
+    1,
+    8
+   ],
+   "wc_0_2": [
+    2,
+    8
+   ],
+   "wc_0_3": [
+    3,
+    8
+   ],
+   "wc_1_0": [
+    4,
+    8
+   ],
+   "wc_1_1": [
+    5,
+    8
+   ],
+   "wc_1_2": [
+    6,
+    8
+   ],
+   "wc_1_3": [
+    7,
+    8
+   ],
+   "wc_2_0": [
+    0,
+    9
+   ],
+   "wc_2_1": [
+    1,
+    9
+   ],
+   "wc_2_2": [
+    2,
+    9
+   ],
+   "wc_2_3": [
+    3,
+    9
+   ],
+   "wc_3_0": [
+    4,
+    9
+   ],
+   "wc_3_1": [
+    5,
+    9
+   ],
+   "wc_3_2": [
+    6,
+    9
+   ],
+   "wc_3_3": [
+    7,
+    9
+   ],
+   "wc_4_0": [
+    0,
+    10
+   ],
+   "wc_4_1": [
+    1,
+    10
+   ],
+   "wc_4_2": [
+    2,
+    10
+   ],
+   "wc_4_3": [
+    3,
+    10
+   ],
+   "wc_5_0": [
+    4,
+    10
+   ],
+   "wc_5_1": [
+    5,
+    10
+   ],
+   "wc_5_2": [
+    6,
+    10
+   ],
+   "wc_5_3": [
+    7,
+    10
+   ],
+   "wc_6_0": [
+    0,
+    11
+   ],
+   "wc_6_1": [
+    1,
+    11
+   ],
+   "wc_6_2": [
+    2,
+    11
+   ],
+   "wc_6_3": [
+    3,
+    11
+   ],
+   "wc_7_0": [
+    4,
+    11
+   ],
+   "wc_7_1": [
+    5,
+    11
+   ],
+   "wc_7_2": [
+    6,
+    11
+   ],
+   "wc_7_3": [
+    7,
+    11
+   ],
+   "wk_0_0": [
+    0,
+    12
+   ],
+   "wk_0_1": [
+    1,
+    12
+   ],
+   "wk_0_2": [
+    2,
+    12
+   ],
+   "wk_0_3": [
+    3,
+    12
+   ],
+   "wk_1_0": [
+    4,
+    12
+   ],
+   "wk_1_1": [
+    5,
+    12
+   ],
+   "wk_1_2": [
+    6,
+    12
+   ],
+   "wk_1_3": [
+    7,
+    12
+   ],
+   "wk_2_0": [
+    0,
+    13
+   ],
+   "wk_2_1": [
+    1,
+    13
+   ],
+   "wk_2_2": [
+    2,
+    13
+   ],
+   "wk_2_3": [
+    3,
+    13
+   ],
+   "wk_3_0": [
+    4,
+    13
+   ],
+   "wk_3_1": [
+    5,
+    13
+   ],
+   "wk_3_2": [
+    6,
+    13
+   ],
+   "wk_3_3": [
+    7,
+    13
+   ],
+   "wk_4_0": [
+    0,
+    14
+   ],
+   "wk_4_1": [
+    1,
+    14
+   ],
+   "wk_4_2": [
+    2,
+    14
+   ],
+   "wk_4_3": [
+    3,
+    14
+   ],
+   "wk_5_0": [
+    4,
+    14
+   ],
+   "wk_5_1": [
+    5,
+    14
+   ],
+   "wk_5_2": [
+    6,
+    14
+   ],
+   "wk_5_3": [
+    7,
+    14
+   ],
+   "wk_6_0": [
+    0,
+    15
+   ],
+   "wk_6_1": [
+    1,
+    15
+   ],
+   "wk_6_2": [
+    2,
+    15
+   ],
+   "wk_6_3": [
+    3,
+    15
+   ],
+   "wk_7_0": [
+    4,
+    15
+   ],
+   "wk_7_1": [
+    5,
+    15
+   ],
+   "wk_7_2": [
+    6,
+    15
+   ],
+   "wk_7_3": [
+    7,
+    15
+   ],
+   "fk_0": [
+    0,
+    16
+   ],
+   "fk_1": [
+    1,
+    16
+   ],
+   "fk_2": [
+    2,
+    16
+   ],
+   "fk_3": [
+    3,
+    16
+   ],
+   "fk_4": [
+    4,
+    16
+   ],
+   "fk_5": [
+    5,
+    16
+   ],
+   "fk_6": [
+    6,
+    16
+   ],
+   "fk_7": [
+    7,
+    16
+   ]
+  },
+  "count": 136,
+  "cssH": {
+   "worker": 30,
+   "forklift": 20
+  },
+  "fitH": {
+   "worker": 68,
+   "forklift": 60
+  }
+ }
+}

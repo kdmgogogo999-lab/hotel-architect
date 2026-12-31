@@ -1,18 +1,28 @@
 /* =========================================================================
- * M6.7.0 — 「나홀로 호텔 키우기」 2단계 🏙️ 나홀로 도시 키우기 (은행·무역·소프트·로봇공장·게임회사)
- *   · 1호점 평판 ★4.0 + 오픈 투자금 30,000원 해금 게이트
- *   · 시티 5개 산업 구역 레일 (1구역 🤖 로봇공장 → 2구역 💻 소프트회사 → 3구역 🚢 무역회사
- *     → 4구역 🎮 게임회사 → 5구역 🏦 은행) — 1호점 1F~5F 층 레일에 대응
- *   · 구역별 전용 시설 3~4종: 빈 타일 탭 → 원터치 건설 모달 → 시설 탭 → 업그레이드 · 수확 · 시너지
- *   · 통합 지갑(공유 자금) 단일 원장: ha_m67_ledger_<slotId> · txId 멱등 · read-back 검증 fail-closed
- *   · 시티 평판 ★1.0 → ★4.0 게이지 + 3단계 「나홀로 귀여운 게임회사 키우기」 🔒 추후 업데이트 예정 티저
+ * M6.7.1 — 「나홀로 도시 키우기」 3D: OpenAssets CC0 2:1 아이소메트릭 스프라이트 아틀라스 29종
+ *   · M6.7.0 2단계(은행·무역·소프트·로봇공장·게임회사) 위에 3D 에셋 베이크 스프라이트 + 도심 데코(도로·가로등·벚꽃)
+ *   · P1-① 잠김 게이트: 평판/자금 진행 막대 + 5구역 3D 썸네일 + [👀 5구역 미리보기] 구경 모드(건설 불가)
+ *   · P1-② 통합 지갑 투명성: 건설/업그레이드/구역 해금 모달에 '호텔 공용 자금 사용 · 결제 후 잔액 OO원' + fail-closed 토스트
+ *   · P2 시너지 합계: 시설 상세 모달에 '현재 시너지 보너스: +OO% (...)' 한 줄
  *   · 1호점 데이터·기존 저장값 100% 보존 (G.m67 네임스페이스만 추가 · 미해금 시 localStorage 쓰기 0)
+ *   · 스프라이트 로드 실패 시 기존 2D 이모지 카드로 안전 폴백(drawBld2D67)
  * ========================================================================= */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B67 = 'M6.7.0';
+  var B67 = 'M6.7.1';
+  /* M6.7.1 공개 플래그 — 기본(false)에서는 스토어 배포판에 도시(2단계) 스위처·진행도 비노출.
+     ?city_preview=1 또는 window.__M67_PREVIEW__===true 로만 도시 3D 미리보기/검증 모드 활성화 */
+  var CITY_PUBLIC_ENABLED = false;
+  try { CITY_PUBLIC_ENABLED = !!(typeof window !== 'undefined' && (window.__M67_PREVIEW__ === true || /[?&]city_preview=1(?:&|$)/.test(String((window.location && window.location.search) || '')))); } catch (eCE) {}
+
+  /* M6.7.1 — m671_city_atlas.webp (1152×1600 WebP, 29셀 192×320 · 앵커 96,256 · build_m3.py 가 data URI 로 주입) */
+  var M67_ATLAS = /*__M671_ATLAS__*/null;
+  var M67_SPR_IMG = null, M67_SPR_READY = false, M67_SPR_ERR = 0;
+  /* M6.7.1 — 살아 움직이는 도시(작업자 4종×8방향×4프레임 + 미니 지게차 8방향) 애니메이션 아틀라스 */
+  var M67_ALIVE = /*__M671_ALIVE__*/null;
+  var M67_ALIVE_IMG = null, M67_ALIVE_READY = false, M67_ALIVE_ERR = 0;
 
   /* ======================================================================
    * 0) 밸런스 상수 (GPT 밸런스 피드백 즉시 반영용 — 코드 상단 분리)
@@ -38,10 +48,10 @@
       sky: ['#160f06', '#2a1a0a', '#120c06'],
       unlock: null,   // 시티 해금 시 기본 오픈
       facs: [
-        { id: 'line',   name: '기본 라인',       short: '기본 라인', emoji: '⚙️', cost: 20000,  cycle: 15, per: 450,  lvPow: 1, kind: 'auto', desc: '꾸준한 제조' },
-        { id: 'arm',    name: '자동화 로봇 암',  short: '로봇 암', emoji: '🦾', cost: 45000,  cycle: 16, per: 900,  lvPow: 1, kind: 'auto', desc: '자동화 제조' },
-        { id: 'aiLine', name: '스마트 AI 조립라인', short: 'AI 라인', emoji: '🤖', cost: 90000,  cycle: 18, per: 1600, lvPow: 1, kind: 'auto', desc: 'AI 스마트 제조' },
-        { id: 'autoFac', name: '무인 풀오토 팩토리', short: '풀오토', emoji: '🏭', cost: 180000, cycle: 20, per: 3000, lvPow: 1, kind: 'auto', desc: '무인 최고급 제조' }
+        { id: 'line',   name: '기본 라인',       short: '기본 라인', emoji: '⚙️', spr: 'robot_workshop', cost: 20000,  cycle: 15, per: 450,  lvPow: 1, kind: 'auto', desc: '꾸준한 제조' },
+        { id: 'arm',    name: '자동화 로봇 암',  short: '로봇 암', emoji: '🦾', spr: 'robot_arm', cost: 45000,  cycle: 16, per: 900,  lvPow: 1, kind: 'auto', desc: '자동화 제조' },
+        { id: 'aiLine', name: '스마트 AI 조립라인', short: 'AI 라인', emoji: '🤖', spr: 'robot_line', cost: 90000,  cycle: 18, per: 1600, lvPow: 1, kind: 'auto', desc: 'AI 스마트 제조' },
+        { id: 'autoFac', name: '무인 풀오토 팩토리', short: '풀오토', emoji: '🏭', spr: 'robot_auto', cost: 180000, cycle: 20, per: 3000, lvPow: 1, kind: 'auto', desc: '무인 최고급 제조' }
       ]
     },
     {
@@ -49,9 +59,9 @@
       sky: ['#0a1230', '#16234d', '#0c1430'],
       unlock: { cost: 50000, points: 2 },
       facs: [
-        { id: 'app',   name: '앱 스튜디오',  short: '앱 스튜디오', emoji: '📱', cost: 30000,  cycle: 20, per: 650,  lvPow: 1.55, kind: 'auto', desc: '성장형 개발' },
-        { id: 'cloud', name: '클라우드 센터', short: '클라우드', emoji: '☁️', cost: 60000,  cycle: 20, per: 1000, lvPow: 1.55, kind: 'auto', desc: '성장형 개발' },
-        { id: 'ailab', name: 'AI 연구소',    short: 'AI 연구소', emoji: '🧠', cost: 120000, cycle: 22, per: 1700, lvPow: 1.55, kind: 'auto', desc: '성장형 개발' }
+        { id: 'app',   name: '앱 스튜디오',  short: '앱 스튜디오', emoji: '📱', spr: 'soft_pc', cost: 30000,  cycle: 20, per: 650,  lvPow: 1.55, kind: 'auto', desc: '성장형 개발' },
+        { id: 'cloud', name: '클라우드 센터', short: '클라우드', emoji: '☁️', spr: 'soft_rack', cost: 60000,  cycle: 20, per: 1000, lvPow: 1.55, kind: 'auto', desc: '성장형 개발' },
+        { id: 'ailab', name: 'AI 연구소',    short: 'AI 연구소', emoji: '🧠', spr: 'soft_tower', cost: 120000, cycle: 22, per: 1700, lvPow: 1.55, kind: 'auto', desc: '성장형 개발' }
       ]
     },
     {
@@ -59,9 +69,9 @@
       sky: ['#04202e', '#0b3550', '#051a28'],
       unlock: { cost: 80000, points: 5 },
       facs: [
-        { id: 'cargo', name: '화물 터미널', short: '화물 터미널', emoji: '📦', cost: 35000,  cycle: 22, per: 2200, lvPow: 1, kind: 'collect', desc: '주기 수출 정산' },
-        { id: 'ship',  name: '수출선',      short: '수출선', emoji: '🚢', cost: 70000,  cycle: 28, per: 4800, lvPow: 1, kind: 'collect', desc: '주기 수출 정산' },
-        { id: 'port',  name: '항만 크레인', short: '항만 크레인', emoji: '🏗️', cost: 140000, cycle: 32, per: 9500, lvPow: 1, kind: 'collect', desc: '큰 수출 정산' }
+        { id: 'cargo', name: '화물 터미널', short: '화물 터미널', emoji: '📦', spr: 'trade_cargo', cost: 35000,  cycle: 22, per: 2200, lvPow: 1, kind: 'collect', desc: '주기 수출 정산' },
+        { id: 'ship',  name: '수출선',      short: '수출선', emoji: '🚢', spr: 'trade_barge', cost: 70000,  cycle: 28, per: 4800, lvPow: 1, kind: 'collect', desc: '주기 수출 정산' },
+        { id: 'port',  name: '항만 크레인', short: '항만 크레인', emoji: '🏗️', spr: 'trade_gantry', cost: 140000, cycle: 32, per: 9500, lvPow: 1, kind: 'collect', desc: '큰 수출 정산' }
       ]
     },
     {
@@ -69,9 +79,9 @@
       sky: ['#190a2c', '#2b144d', '#150926'],
       unlock: { cost: 120000, points: 8 },
       facs: [
-        { id: 'studio',  name: '게임 스튜디오', short: '스튜디오', emoji: '🕹️', cost: 40000,  cycle: 20, per: 900,  lvPow: 1, kind: 'auto',    desc: '꾸준한 개발' },
-        { id: 'hit',     name: '히트작 스튜디오', short: '히트작', emoji: '👾', cost: 80000,  cycle: 25, per: 2200, lvPow: 1, kind: 'collect', desc: '히트작 출시!' },
-        { id: 'esports', name: 'e스포츠 아레나', short: '아레나', emoji: '🏆', cost: 160000, cycle: 30, per: 4200, lvPow: 1, kind: 'collect', desc: '히트작 출시!' }
+        { id: 'studio',  name: '게임 스튜디오', short: '스튜디오', emoji: '🕹️', spr: 'game_cabinet', cost: 40000,  cycle: 20, per: 900,  lvPow: 1, kind: 'auto',    desc: '꾸준한 개발' },
+        { id: 'hit',     name: '히트작 스튜디오', short: '히트작', emoji: '👾', spr: 'game_arch', cost: 80000,  cycle: 25, per: 2200, lvPow: 1, kind: 'collect', desc: '히트작 출시!' },
+        { id: 'esports', name: 'e스포츠 아레나', short: '아레나', emoji: '🏆', spr: 'game_trophy', cost: 160000, cycle: 30, per: 4200, lvPow: 1, kind: 'collect', desc: '히트작 출시!' }
       ]
     },
     {
@@ -79,9 +89,9 @@
       sky: ['#0b1226', '#1b2442', '#0a0f1e'],
       unlock: { cost: 200000, points: 11 },
       facs: [
-        { id: 'branch',   name: '도시 은행 본점', short: '은행 본점', emoji: '🏦', cost: 50000,  cycle: 20, per: 1600, lvPow: 1, kind: 'auto', desc: '안정 배당' },
-        { id: 'vault',    name: '금고 타워',     short: '금고 타워', emoji: '💎', cost: 110000, cycle: 22, per: 3100, lvPow: 1, kind: 'auto', desc: '안정 배당' },
-        { id: 'exchange', name: '증권 거래소',   short: '거래소', emoji: '📈', cost: 250000, cycle: 25, per: 6000, lvPow: 1, kind: 'auto', desc: '도시 수익 증폭' }
+        { id: 'branch',   name: '도시 은행 본점', short: '은행 본점', emoji: '🏦', spr: 'bank_hall', cost: 50000,  cycle: 20, per: 1600, lvPow: 1, kind: 'auto', desc: '안정 배당' },
+        { id: 'vault',    name: '금고 타워',     short: '금고 타워', emoji: '💎', spr: 'bank_vault', cost: 110000, cycle: 22, per: 3100, lvPow: 1, kind: 'auto', desc: '안정 배당' },
+        { id: 'exchange', name: '증권 거래소',   short: '거래소', emoji: '📈', spr: 'bank_exchange', cost: 250000, cycle: 25, per: 6000, lvPow: 1, kind: 'auto', desc: '도시 수익 증폭' }
       ]
     }
   ];
@@ -96,7 +106,7 @@
   var M67 = {
     build: B67, stats: { built: 0, upgrades: 0, collects: 0, autoPays: 0, switches: 0, unlocks: 0, sectorUnlocks: 0, dupTx: 0, ledgerFails: 0, reconciles: 0, txOk: 0, txFail: 0, errors: 0 },
     visible: false, floats: [], raf: 0, lastTs: 0, hudAt: 0, saveAt: 0, lastLedgerPrev: null,
-    ready: false, lastTapAt: 0
+    ready: false, lastTapAt: 0, preview: { on: false, si: 0 }, sprDrawn: 0, sprFallback: 0
   };
 
   /* ======================================================================
@@ -135,7 +145,7 @@
   function newCity67() {
     var secs = [];
     for (var i = 0; i < M67_SECTORS.length; i++) secs.push(newSector67(M67_SECTORS[i]));
-    return { v: 1, t: 0, seq: 1, cur: 0, rep: 1, sectors: secs, stats: { built: 0, upgrades: 0, collects: 0, earned: 0, auto: 0 } };
+    return { v: 1, t: 0, seq: 1, cur: 0, rep: 1, lastAt: Date.now(), bgSeq: 0, sectors: secs, stats: { built: 0, upgrades: 0, collects: 0, earned: 0, auto: 0 } };
   }
   function def67() {
     return { v: 1, unlocked: false, cur: 'hotel', swSeq: 0, txSeq: 0, unlockedAt: 0, city: null };
@@ -154,6 +164,8 @@
     if (!c || typeof c !== 'object') return nc;
     nc.t = Math.max(0, Number(c.t) || 0);
     nc.seq = Math.max(1, c.seq | 0 || 1);
+    nc.lastAt = Math.max(0, Number(c.lastAt) || Date.now());
+    nc.bgSeq = Math.max(0, c.bgSeq | 0);
     nc.cur = clamp67(c.cur | 0, 0, M67_SECTORS.length - 1);
     if (Array.isArray(c.sectors)) {
       for (var i = 0; i < M67_SECTORS.length; i++) {
@@ -358,6 +370,32 @@
     return out;
   }
 
+  /* P2 — 시너지 합계(%) 한 줄: income67 의 곱셈 배율과 동일 공식 */
+  function synergyTotal67(city, si, b) {
+    try {
+      var sc = M67_SECTORS[si]; var def = facDef67(si, b); if (!sc || !def) return { pct: 0, parts: [] };
+      var parts = []; var mul = 1;
+      var bankLv = totalLv67(city, 'bank') - (sc.key === 'bank' ? b.lv : 0);
+      var gameLv = totalLv67(city, 'game') - (sc.key === 'game' ? b.lv : 0);
+      if (bankLv > 0) { mul *= 1 + M67_BAL.bankAllBonus * bankLv; parts.push('🏦 은행 +' + Math.round(M67_BAL.bankAllBonus * bankLv * 100) + '%'); }
+      if (gameLv > 0) { mul *= 1 + M67_BAL.gameFanBonus * gameLv; parts.push('🎮 팬덤 +' + Math.round(M67_BAL.gameFanBonus * gameLv * 100) + '%'); }
+      if (sc.key === 'soft' || sc.key === 'trade') { var r = totalLv67(city, 'robot'); if (r > 0) { mul *= 1 + M67_BAL.robotSynBonus * r; parts.push('🤖 로봇 +' + Math.round(M67_BAL.robotSynBonus * r * 100) + '%'); } }
+      if (sc.key === 'game' || sc.key === 'trade') { var sf = totalLv67(city, 'soft'); if (sf > 0) { mul *= 1 + M67_BAL.softSynBonus * sf; parts.push('💻 소프트 +' + Math.round(M67_BAL.softSynBonus * sf * 100) + '%'); } }
+      return { pct: Math.round((mul - 1) * 100), parts: parts };
+    } catch (e) { return { pct: 0, parts: [] }; }
+  }
+  function synergyLine67(city, si, b) {
+    var t = synergyTotal67(city, si, b);
+    return '현재 시너지 보너스: +' + t.pct + '% (' + (t.parts.length ? t.parts.join(', ') : '없음') + ')';
+  }
+  /* P1-② — 통합 지갑 확인 모달 한 줄: '호텔 공용 자금 사용 · 결제 후 잔액 OO원' */
+  function afterPayLine67(cost, cash) {
+    var c = Number(cash) || 0; var d = Number(cost) || 0;
+    var after = Math.round(c - d);
+    if (d > 0 && after < 0) return '호텔 공용 자금 사용 · 결제 후 잔액 부족 (지금 ' + fmt67(Math.round(c)) + '원)';
+    return '호텔 공용 자금 사용 · 결제 후 잔액 ' + fmt67(Math.max(0, after)) + '원';
+  }
+
   /* ======================================================================
    * 5) 해금 게이트 · 구역 해금 · 자금 액션
    * ====================================================================== */
@@ -376,9 +414,11 @@
       if (!info.starsOk) { toast67('⭐ 1호점 평판 ★4.0 달성 후 열려요 · 지금 ★' + info.stars.toFixed(1)); sfx67('err'); return { ok: false, reason: 'stars', info: info }; }
       if (!info.cashOk) { toast67('💰 오픈 투자금 ' + fmt67(info.cost) + '원이 필요해요'); sfx67('err'); return { ok: false, reason: 'cash', info: info }; }
       var tx = tx67('unlock:' + slot67() + ':city', -info.cost, 'unlock_city');
-      if (!tx.ok) { toast67('⚠️ 통합 지갑 기록 실패 — 잠시 후 다시 시도해 주세요'); return { ok: false, reason: 'ledger' }; }
+      if (!tx.ok) { toastAny67('저장 오류로 결제되지 않았어요. 잔액은 그대로예요.'); return { ok: false, reason: 'ledger' }; }
       if (tx.dup) return { ok: true, already: true };
-      st.unlocked = true; st.unlockedAt = Date.now(); st.city = newCity67(); st.cur = 'hotel';
+      st.unlocked = true; st.unlockedAt = Date.now(); st.city = newCity67(); st.cur = 'hotel'; if (M67.preview && M67.preview.on) M67.preview.on = false;
+      /* P1-1 — 해금 즉시 1구역 로봇공장 '기본 라인 Lv.1' 1호기 무료 선물 (빈 그리드 방지 · 450원/15초 자동 입금 즉시 가동) */
+      try { st.city.sectors[0].buildings.push({ id: st.city.seq++, f: 'line', x: 0, y: 0, lv: 1, tm: 0, ready: 0, n: 0 }); st.city.stats.built += 1; } catch (eGift) {}
       var sw = switch67('city', { skipUnlockModal: true });
       if (!sw.ok) { toast67('⚠️ 저장 실패 — 잠시 후 다시 시도해 주세요'); return { ok: false, reason: 'switch' }; }
       M67.stats.unlocks++;
@@ -406,7 +446,7 @@
       if (!info.pointsOk) { toast67('🏙️ 도시 점수 ' + info.needPoints + ' 필요 · 지금 ' + info.points); sfx67('err'); return { ok: false, reason: 'points', info: info }; }
       if (!info.cashOk) { toast67('💰 ' + fmtS67(info.cost) + '원이 필요해요'); sfx67('err'); return { ok: false, reason: 'cash', info: info }; }
       var tx = tx67('sec:' + slot67() + ':' + sc.key, -info.cost, 'unlock_sector:' + sc.key);
-      if (!tx.ok) { toast67('⚠️ 통합 지갑 기록 실패'); return { ok: false, reason: 'ledger' }; }
+      if (!tx.ok) { toastAny67('저장 오류로 결제되지 않았어요. 잔액은 그대로예요.'); return { ok: false, reason: 'ledger' }; }
       if (tx.dup) return { ok: true, already: true };
       sec.unlocked = true; city.cur = si; M67.stats.sectorUnlocks++;
       sfx67('fanfare'); save67(true); applyMode67();
@@ -425,7 +465,7 @@
       if (g.cash < cost) { toast67('💰 자금 부족 · ' + fmtS67(cost) + '원 필요'); sfx67('err'); return { ok: false, reason: 'cash', cost: cost, cash: g.cash }; }
       st.txSeq = (st.txSeq | 0) + 1;
       var tx = tx67('build:' + st.txSeq, -cost, 'build:' + def.id);
-      if (!tx.ok) { toast67('⚠️ 통합 지갑 기록 실패 — 건설 취소'); return { ok: false, reason: 'ledger' }; }
+      if (!tx.ok) { toastAny67('저장 오류로 결제되지 않았어요. 잔액은 그대로예요.'); return { ok: false, reason: 'ledger' }; }
       var b = { id: city.seq++, f: def.id, x: idx % M67_BAL.gridW, y: Math.floor(idx / M67_BAL.gridW), lv: 1, tm: 0, ready: 0, n: 0 };
       sec.buildings.push(b); city.stats.built++; M67.stats.built++;
       sfx67('place'); float67(si, b, def.emoji + ' 건설!', '#ffffff');
@@ -444,17 +484,17 @@
       if (g.cash < cost) { toast67('💰 자금 부족 · ' + fmtS67(cost) + '원 필요'); sfx67('err'); return { ok: false, reason: 'cash', cost: cost }; }
       st.txSeq = (st.txSeq | 0) + 1;
       var tx = tx67('upg:' + st.txSeq, -cost, 'upgrade:' + def.id);
-      if (!tx.ok) { toast67('⚠️ 통합 지갑 기록 실패 — 업그레이드 취소'); return { ok: false, reason: 'ledger' }; }
+      if (!tx.ok) { toastAny67('저장 오류로 결제되지 않았어요. 잔액은 그대로예요.'); return { ok: false, reason: 'ledger' }; }
       b.lv++; city.stats.upgrades++; M67.stats.upgrades++;
       sfx67('fanfare'); float67(si, b, '⬆️ Lv.' + b.lv, '#fff2a8');
       updateHud67(); save67(false);
       return { ok: true, lv: b.lv, cost: cost, cash: g.cash };
     } catch (e) { M67.stats.errors++; return { ok: false, reason: 'exception' }; }
   }
-  function collectReady67(bi) {
+  function collectReady67(bi, siOpt) {
     try {
       var st = state67(); var city = st.city; if (!st.unlocked || !city) return { ok: false, reason: 'locked' };
-      var si = city.cur | 0; var sec = sec67(city, si); var b = sec && sec.buildings[bi | 0]; if (!b) return { ok: false, reason: 'no_building' };
+      var si = (siOpt === undefined || siOpt === null) ? (city.cur | 0) : (siOpt | 0); var sec = sec67(city, si); var b = sec && sec.buildings[bi | 0]; if (!b) return { ok: false, reason: 'no_building' };
       var def = facDef67(si, b); if (!def) return { ok: false, reason: 'fac' };
       if (def.kind !== 'collect' || !b.ready) return { ok: false, reason: 'not_ready' };
       var inc = income67(city, si, b);
@@ -501,6 +541,7 @@
           }
         }
       }
+      try { city.lastAt = Date.now(); } catch (eLA) {}
       return { ok: true, t: city.t, cash: g.cash };
     } catch (e) { M67.stats.errors++; return { ok: false }; }
   }
@@ -508,6 +549,110 @@
   /* ======================================================================
    * 6) 지점 전환 (호텔 ↔ 시티) — 미리보기/모달 정리 · 원장 커밋 · 저장
    * ====================================================================== */
+  /* ======================================================================
+   * 6b) P1-2 호텔 ↔ 도시 배경 수익 정산 — 호텔에 있는 동안에도 도시 자동 입금 계열이
+   *     실제 경과 시간(최대 2시간 = 7,200초 상한)만큼 누적 → 도시 복귀 시 원자적 원장으로 1회 정산
+   * ====================================================================== */
+  function bgCap67() { return 7200; }
+  function settleBg67(nowMs) {
+    try {
+      var st = state67(); var city = st.city; if (!st.unlocked || !city) return { ok: false, reason: 'locked' };
+      var now = (nowMs === undefined || nowMs === null) ? Date.now() : Number(nowMs);
+      var last = Number(city.lastAt) || now;
+      var elapsed = (now - last) / 1000;
+      if (!(elapsed > 0)) { city.lastAt = now; return { ok: true, paid: 0, elapsed: 0, capped: false, pays: 0 }; }
+      var capped = elapsed > bgCap67();
+      var secs = capped ? bgCap67() : elapsed;
+      if (secs < 0.5) { city.lastAt = now; return { ok: true, paid: 0, elapsed: secs, capped: false, pays: 0 }; }
+      var plan = []; var total = 0; var paysTotal = 0;
+      for (var si = 0; si < city.sectors.length; si++) {
+        var sec = city.sectors[si]; if (!sec || !sec.unlocked) continue;
+        for (var i = 0; i < sec.buildings.length; i++) {
+          var b = sec.buildings[i]; var def = facDef67(si, b); if (!def) continue;
+          if (def.kind === 'collect') continue;   /* 수확형은 배경 정산 제외 */
+          var pays = Math.floor(((b.tm || 0) + secs) / def.cycle);
+          if (pays <= 0) { plan.push({ b: b, newTm: (b.tm || 0) + secs }); continue; }
+          var inc = income67(city, si, b);
+          var pay = pays * inc;
+          total += pay; paysTotal += pays;
+          plan.push({ b: b, pays: pays, inc: inc, newTm: ((b.tm || 0) + secs) - pays * def.cycle });
+        }
+      }
+      if (total <= 0) {
+        for (var p0 = 0; p0 < plan.length; p0++) if (plan[p0].newTm !== undefined) plan[p0].b.tm = plan[p0].newTm;
+        city.lastAt = now;
+        return { ok: true, paid: 0, elapsed: secs, capped: capped, pays: 0 };
+      }
+      var seq = (city.bgSeq | 0) + 1;
+      var txId = 'bg:' + slot67() + ':' + seq;
+      var tx = tx67(txId, total, 'bg_city_income');
+      if (!tx.ok || tx.dup) return { ok: false, reason: tx.reason || 'dup', paid: 0, txId: txId };
+      for (var p1 = 0; p1 < plan.length; p1++) {
+        var pl = plan[p1]; var bb = pl.b;
+        bb.tm = pl.newTm;
+        if (pl.pays > 0) { bb.n = (bb.n | 0) + pl.pays; city.stats.earned += pl.pays * pl.inc; city.stats.auto += pl.pays * pl.inc; }
+      }
+      city.bgSeq = seq; city.lastAt = now;
+      M67.stats.bgSettles = (M67.stats.bgSettles || 0) + 1; M67.stats.bgPaid = (M67.stats.bgPaid || 0) + total;
+      return { ok: true, paid: total, elapsed: secs, capped: capped, pays: paysTotal, txId: txId };
+    } catch (e) { M67.stats.errors++; return { ok: false, reason: 'exception' }; }
+  }
+
+  /* P2 — 도시 총 수입 요약 바 + 원터치 액션([수확하기 N건] / [최저가 업그레이드 OO원]) */
+  function updateSum67(city, si) {
+    try {
+      var sum = document.getElementById('m67SumBar');
+      var pr = document.getElementById('m67ActPrimary');
+      var bd = document.getElementById('m67ActBuild');
+      if (!sum || !pr || !bd) return;
+      var si0 = si | 0; var sec = sec67(city, si0); if (!sec) return;
+      var rate15 = 0, nextPay = -1;
+      for (var i = 0; i < sec.buildings.length; i++) {
+        var b = sec.buildings[i]; var def = facDef67(si0, b); if (!def) continue;
+        var inc = income67(city, si0, b);
+        if (def.kind === 'collect') continue;
+        rate15 += inc * 15 / def.cycle;
+        var rem = Math.max(0, Math.ceil(def.cycle - (b.tm || 0)));
+        if (nextPay < 0 || rem < nextPay) nextPay = rem;
+      }
+      var readyAll = 0;
+      for (var s2 = 0; s2 < city.sectors.length; s2++) {
+        var sec2 = city.sectors[s2]; if (!sec2 || !sec2.unlocked) continue;
+        for (var j = 0; j < sec2.buildings.length; j++) {
+          var b2 = sec2.buildings[j]; var d2 = facDef67(s2, b2);
+          if (d2 && d2.kind === 'collect' && b2.ready) readyAll++;
+        }
+      }
+      sum.textContent = '총 수입 +' + fmt67(Math.round(rate15)) + '원/15초 · 다음 입금 ' + (nextPay < 0 ? '—' : (nextPay + '초')) + ' · 수확 대기 ' + readyAll + '건';
+      if (readyAll > 0) {
+        pr.textContent = '🧺 수확하기 ' + readyAll + '건';
+        pr.className = 'm67c-ab go';
+        pr.setAttribute('data-m67mode', 'collect');
+        pr.removeAttribute('data-m67idx');
+      } else {
+        var bestI = -1, bestC = 0;
+        for (var k = 0; k < sec.buildings.length; k++) {
+          var bk = sec.buildings[k]; var dk = facDef67(si0, bk); if (!dk || bk.lv >= M67_BAL.maxLv) continue;
+          var ck = upgradeCost67(bk, si0);
+          if (bestI < 0 || ck < bestC) { bestI = k; bestC = ck; }
+        }
+        if (bestI >= 0) {
+          var afford = (Number(G67().cash) || 0) >= bestC;
+          pr.textContent = '⬆️ 최저가 업그레이드 ' + fmtS67(bestC) + '원';
+          pr.className = 'm67c-ab' + (afford ? ' go' : ' lack');
+          pr.setAttribute('data-m67mode', 'upgrade');
+          pr.setAttribute('data-m67idx', String(bestI));
+        } else {
+          pr.textContent = '🏆 업그레이드 최고 등급';
+          pr.className = 'm67c-ab lack';
+          pr.setAttribute('data-m67mode', 'none');
+          pr.removeAttribute('data-m67idx');
+        }
+      }
+      bd.style.display = '';
+    } catch (e) {}
+  }
+
   function flush67() {
     try { if (typeof window !== 'undefined' && typeof window.__HA_M63_FLUSH__ === 'function') window.__HA_M63_FLUSH__('branch'); } catch (e0) {}
     try { if (typeof m43CancelPreset === 'function') m43CancelPreset(true); } catch (e1) {}
@@ -521,10 +666,12 @@
     opts = opts || {};
     try {
       if (target !== 'hotel' && target !== 'city') return { ok: false, reason: 'bad_target' };
+      if (M67.preview && M67.preview.on) { M67.preview.on = false; }
       var st = state67();
       if (target === 'city' && !st.unlocked) { if (!opts.skipUnlockModal) openUnlock67(); return { ok: false, reason: 'locked' }; }
       if (st.cur === target && !opts.force) { applyMode67(); return { ok: true, same: true, cur: target }; }
       var prev = st.cur;
+      if (prev === 'city') { try { if (st.city) st.city.lastAt = Date.now(); } catch (eLA0) {} }
       flush67();
       try { closeModal(); } catch (e0) {}
       var swSeq = (st.swSeq | 0) + 1;
@@ -552,7 +699,15 @@
       ledgerSync67();
       M67.stats.switches++;
       applyMode67();
-      return { ok: true, cur: target, seq: swSeq, cash: G67().cash };
+      var bg67 = null;
+      if (target === 'city') {
+        bg67 = settleBg67();
+        if (bg67 && bg67.ok && bg67.paid > 0) {
+          try { toastCity67('🏙️ 자리를 비운 동안 도시에서 +' + fmt67(Math.round(bg67.paid)) + '원 벌었어요! (상한 2시간)'); sfx67('coin'); } catch (eBG) {}
+          try { updateHud67(); draw67(); save67(false); } catch (eBG2) {}
+        }
+      }
+      return { ok: true, cur: target, seq: swSeq, cash: G67().cash, bg: bg67 };
     } catch (e) { M67.stats.errors++; return { ok: false, reason: 'exception' }; }
   }
   function switchSector67(si) {
@@ -660,6 +815,31 @@
         '.m67-rm-bar{height:7px;border-radius:999px;background:#eadfc6;overflow:hidden;margin:3px 0 6px;}' +
         '.m67-rm-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffd35c,#ff9d5c);}' +
         '.m67-rm-city{cursor:pointer;}' +
+        /* --- M6.7.1: 3D 썸네일 · 미리보기 · 지갑 잔액 줄 · 시너지 합계 --- */
+        '.m67u-wallet{margin-top:6px;text-align:center;font-size:9.5px;font-weight:900;color:#3f5480;background:#eef3ff;border:1px solid #cfdbf5;border-radius:9px;padding:4px 6px;}' +
+        '.m67u-ths{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:7px;}' +
+        '.m67u-th{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;padding:3px 1px 2px;border-radius:10px;border:1.3px solid #e6c48a;background:linear-gradient(180deg,#1a2440,#0e1630);color:#ffe9a8;font-family:inherit;cursor:pointer;min-width:0;overflow:hidden;height:66px;box-sizing:border-box;}' +
+        '.m67u-th .m67-th-spr{display:block;flex:0 0 auto;}' +
+        '.m67u-th small{font-size:7.5px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}' +
+        '.m67u-thacts{display:flex;flex-direction:column;gap:6px;margin-top:8px;}' +
+        '.m67u-pv{display:block;width:100%;min-height:38px;border-radius:12px;border:1.5px solid #7aa8ff;background:linear-gradient(180deg,#e8f0ff,#cddfff);color:#1c3b72;font-size:12.5px;font-weight:900;font-family:inherit;cursor:pointer;}' +
+        '.m67u-go{margin-top:0;}' +
+        '#m67City.m67-pv .m67c-legend{display:none;}' +
+        '.m67c-pvbar{display:flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(255,211,92,.16);border-top:1px solid rgba(255,211,92,.4);border-bottom:1px solid rgba(255,211,92,.4);font-size:10px;font-weight:900;color:#ffe08a;box-sizing:border-box;}' +
+        '.m67c-pvbar[hidden]{display:none !important;}' +
+        '.m67c-pvbar span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+        '.m67c-pvclose{flex:0 0 auto;min-height:24px;padding:2px 8px;border-radius:999px;border:1.3px solid #ffd35c;background:#ffe9a8;color:#3d2a08;font-size:10px;font-weight:900;font-family:inherit;cursor:pointer;}' +
+        '.m67m-after{display:block;font-size:7.5px;font-weight:800;color:#6b5a40;line-height:1.15;white-space:normal;text-align:center;margin-top:1px;}' +
+        '.m67b-syn b{font-size:10px;line-height:1.25;}' +
+        '.m67b-row span{white-space:nowrap;flex:0 0 auto;}' +
+        '.m67b-row.m67b-after b{font-size:10.5px;line-height:1.25;text-align:right;}' +
+        '.m67u-gift{margin-top:5px;text-align:center;font-size:10px;font-weight:900;color:#7a3c06;background:linear-gradient(180deg,#fff3c4,#ffe08a);border:1.3px solid #f0a53a;border-radius:9px;padding:4px 6px;line-height:1.3;}' +
+        '.m67c-sum{text-align:center;font-size:9.5px;font-weight:900;color:#ffe9a8;background:rgba(255,211,92,.10);border:1px solid rgba(255,211,92,.28);border-radius:9px;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+        '.m67c-actions{display:flex;gap:5px;align-items:stretch;margin-top:3px;}' +
+        '.m67c-ab{flex:1 1 0;min-height:36px;padding:3px 4px;border-radius:11px;border:1.3px solid rgba(255,255,255,.22);background:rgba(18,28,56,.85);color:#eaf1ff;font-size:10px;font-weight:900;font-family:inherit;cursor:pointer;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}' +
+        '.m67c-ab.go{background:linear-gradient(180deg,#ffe9a8,#ffc97a);border-color:#f0a53a;color:#3d2a08;}' +
+        '.m67c-ab.lack{opacity:.6;}' +
+        '.m671-save-note{margin:6px auto 4px;max-width:100%;text-align:center;font-size:10px;font-weight:900;color:#5a3d18;background:linear-gradient(180deg,#fff7dc,#ffe9b8);border:1.3px solid #e6c48a;border-radius:12px;padding:5px 8px;line-height:1.3;white-space:normal;box-sizing:border-box;box-shadow:0 2px 6px rgba(120,80,20,.12);}' +
         '';
       document.head.appendChild(st);
     } catch (e) {}
@@ -667,6 +847,7 @@
 
   function ensureSwitch67() {
     try {
+      if (!CITY_PUBLIC_ENABLED) { try { var oldSw = document.getElementById('m67Switch'); if (oldSw && oldSw.parentNode) oldSw.parentNode.removeChild(oldSw); } catch (eSW0) {} return null; }
       var host = document.querySelector('.toprow2'); if (!host) return null;
       var el = document.getElementById('m67Switch');
       if (el) { if (el.parentNode !== host) host.appendChild(el); return el; }
@@ -678,6 +859,7 @@
   }
   function ensureCity67() {
     try {
+      if (!CITY_PUBLIC_ENABLED) return null;
       var el = document.getElementById('m67City');
       if (el) return el;
       el = document.createElement('div'); el.id = 'm67City'; el.hidden = true; el.setAttribute('role', 'region'); el.setAttribute('aria-label', '나홀로 도시 키우기');
@@ -703,13 +885,18 @@
             '<span class="m67c-teaser" id="m67Teaser">3단계 🔒 게임회사 키우기 · ★4.0 해금</span>' +
           '</div>' +
         '</div>' +
+        '<div class="m67c-pvbar" id="m67PvBar" hidden><span>👀 미리보기 모드 · 건설은 ★4.0 달성 후!</span><button type="button" class="m67c-pvclose" data-m67act="pvclose">돌아가기</button></div>' +
         '<div class="m67c-stage">' +
           '<canvas id="m67Canvas"></canvas>' +
           '<div class="m67c-rail" id="m67Rail" role="navigation" aria-label="도시 구역 전환"></div>' +
           '<div class="m67c-toast" id="m67Toast"></div>' +
         '</div>' +
         '<div class="m67c-foot">' +
-          '<div class="m67c-legend" id="m67Legend"></div>' +
+          '<div class="m67c-sum" id="m67SumBar">총 수입 +0원/15초 · 다음 입금 0초 · 수확 대기 0건</div>' +
+          '<div class="m67c-actions" id="m67Actions">' +
+            '<button type="button" class="m67c-ab go" id="m67ActPrimary" data-m67act="quick">🧺 수확하기</button>' +
+            '<button type="button" class="m67c-ab" id="m67ActBuild" data-m67act="quickbuild">🏗️ 시설 건설</button>' +
+          '</div>' +
           '<div class="m67c-hint" id="m67Hint">빈 땅 탭 → 건설 · 시설 탭 → 업그레이드/수확</div>' +
         '</div>';
       document.body.appendChild(el);
@@ -740,8 +927,10 @@
 
   function syncSwitch67() {
     try {
+      if (!CITY_PUBLIC_ENABLED) { try { var osw = document.getElementById('m67Switch'); if (osw && osw.parentNode) osw.parentNode.removeChild(osw); } catch (eSW1) {} return; }
       var st = state67();
       var locked = !st.unlocked;
+      var pvOn = !!(M67.preview && M67.preview.on);
       /* 목표 칩(goalChip)이 보이는 동안은 스위처를 컴팩트(🏨 + 도시)로 줄여 목표 칩 가림 0px 유지 */
       var goalVis = false;
       try {
@@ -758,15 +947,15 @@
           b.textContent = goalVis ? '🏨' : '🏨 호텔';
           b.title = '1호점 나홀로 호텔 키우기';
         } else {
-          b.className = 'm67-sw-b' + (st.cur === 'city' ? ' on' : (locked ? ' lock' : ''));
-          b.textContent = locked ? (goalVis ? '🔒 도시' : '🔒 도시 ★4.0') : '🏙️ 도시';
+          b.className = 'm67-sw-b' + ((st.cur === 'city' || pvOn) ? ' on' : (locked ? ' lock' : ''));
+          b.textContent = locked ? ((pvOn || goalVis) ? '🔒 도시' : '🔒 도시 ★4.0') : '🏙️ 도시';
           b.title = locked ? ('2단계 나홀로 도시 키우기 — 1호점 ★' + M67_BAL.unlockStars.toFixed(1) + ' + ' + fmt67(M67_BAL.unlockCost) + '원 해금') : '2단계 나홀로 도시 키우기';
         }
       }
       var csw = document.querySelectorAll('#m67City .m67c-sw[data-m67sw]');
       for (var j = 0; j < csw.length; j++) {
         var cb = csw[j]; var ct = cb.getAttribute('data-m67sw');
-        cb.className = 'm67c-sw' + ((ct === 'hotel' && st.cur === 'hotel') || (ct === 'city' && st.cur === 'city') ? ' on' : '');
+        cb.className = 'm67c-sw' + ((ct === 'hotel' && st.cur === 'hotel' && !pvOn) || (ct === 'city' && (st.cur === 'city' || pvOn)) ? ' on' : '');
       }
     } catch (e) {}
   }
@@ -776,6 +965,30 @@
       var st = state67(); var city = st.city;
       var cashTxt = '💰 ' + fmtS67(Math.round((Number(G67().cash) || 0)));
       var w = document.getElementById('m67Wallet'); if (w) { w.textContent = cashTxt; w.title = fmt67(G67().cash) + '원'; }
+      var pv0 = !!(M67.preview && M67.preview.on);
+      if (pv0 && (!st.unlocked || !city)) {
+        /* P1-① 미리보기(구경 모드) — 1호점 평판/자금 진행도를 그대로 보여 동기 부여 */
+        var siP = M67.preview.si | 0; var scP = M67_SECTORS[siP]; var starsP = repStars67(); var cashP = Number(G67().cash) || 0;
+        var snP = document.getElementById('m67SecName'); if (snP) snP.textContent = '👀 ' + scP.emoji + ' ' + scP.no + '구역 · ' + scP.name;
+        var rtP = document.getElementById('m67RepTxt'); if (rtP) rtP.textContent = '⭐ ' + starsP.toFixed(1) + '/★4.0';
+        var barP = document.getElementById('m67RepBar'); if (barP) barP.style.width = Math.round(Math.min(1, starsP / M67_BAL.unlockStars) * 100) + '%';
+        var ptP = document.getElementById('m67Pts'); if (ptP) ptP.textContent = '💰 ' + fmtS67(Math.round(cashP)) + '/' + fmtS67(M67_BAL.unlockCost);
+        var tsP = document.getElementById('m67Teaser'); if (tsP) { tsP.textContent = '👀 구경 중 · ★4.0 달성하면 지을 수 있어요!'; tsP.className = 'm67c-teaser done'; }
+        var rbsP = document.querySelectorAll('#m67Rail [data-m67sec]');
+        for (var iP = 0; iP < rbsP.length; iP++) {
+          var rbP = rbsP[iP]; var ixP = parseInt(rbP.getAttribute('data-m67sec'), 10) | 0; var onP = (ixP === siP);
+          var clsP = 'm67r-btn' + (onP ? ' on' : '');
+          if (rbP.className !== clsP) rbP.className = clsP;
+          var smP = rbP.querySelector('small'); var stxP = onP ? '보는 중' : '👀 보기';
+          if (smP && smP.textContent !== stxP) smP.textContent = stxP;
+          rbP.title = M67_SECTORS[ixP].name + ' 구역 미리보기';
+        }
+        var sumP = document.getElementById('m67SumBar'); if (sumP) sumP.textContent = '👀 미리보기 — ' + scP.emoji + ' ' + scP.name + ' · ★4.0 달성하면 이 도시에서 지을 수 있어요!';
+        var apP = document.getElementById('m67ActPrimary'); if (apP) { apP.textContent = '🔒 ★4.0 달성 후 건설'; apP.className = 'm67c-ab'; }
+        var abP = document.getElementById('m67ActBuild'); if (abP) abP.style.display = 'none';
+        var hnP = document.getElementById('m67Hint'); if (hnP) hnP.textContent = '👀 미리보기 · 구역 레일을 눌러 5개 구역 구경 · 건설은 ★4.0 달성 후!';
+        return;
+      }
       if (city) {
         var info = rep67(city); var si = city.cur | 0; var sc = M67_SECTORS[si];
         var sn = document.getElementById('m67SecName'); if (sn) sn.textContent = sc.emoji + ' ' + sc.no + '구역 · ' + sc.name;
@@ -799,17 +1012,10 @@
           if (sm && sm.textContent !== stxt) sm.textContent = stxt;
           rb.title = un ? (sdef.name + ' 구역으로 이동') : ('🔒 ' + sdef.name + ' — 도시 점수 ' + sdef.unlock.points + ' · ' + fmt67(sdef.unlock.cost) + '원');
         }
-        /* 범례 (현재 구역 전용 시설 3~4종) */
-        var lg = document.getElementById('m67Legend');
-        var lhtml = '';
-        for (var f = 0; f < sc.facs.length; f++) {
-          var fd = sc.facs[f];
-          lhtml += '<button type="button" class="m67c-lb" data-m67quick="' + esc67(fd.id) + '" title="' + esc67(fd.name + ' · ' + fmt67(fd.cost) + '원 · ' + fd.desc) + '">' +
-            fd.emoji + ' ' + esc67(fd.short || fd.name) + '<em>' + fmtS67(fd.cost) + '</em></button>';
-        }
-        if (lg && lg.getAttribute('data-m67sig') !== sc.key) { lg.innerHTML = lhtml; lg.style.gridTemplateColumns = 'repeat(' + sc.facs.length + ',1fr)'; lg.setAttribute('data-m67sig', sc.key); }
+        /* P2 — 도시 총 수입 요약 바 + 원터치 액션([수확하기 N건] / [최저가 업그레이드 OO원]) */
+        updateSum67(city, si);
         var hn = document.getElementById('m67Hint');
-        if (hn) hn.textContent = '빈 땅 탭 → 건설 · 시설 탭 → 업그레이드/수확 · 💳 통합 지갑';
+        if (hn) hn.textContent = '빈 땅 탭 → 건설 · 시설 탭 → 업그레이드/수확 · 💳 호텔 공용 지갑';
       }
     } catch (e) {}
   }
@@ -823,23 +1029,44 @@
    * ====================================================================== */
   function openUnlock67() {
     try {
+      ensureAtlas67();
       var info = unlockInfo67();
       var pct = clamp67(Math.round(info.stars / info.needStars * 100), 0, 100);
+      var cpct = clamp67(Math.round(info.cash / Math.max(1, info.cost) * 100), 0, 100);
+      var thumbs = '';
+      for (var i = 0; i < M67_SECTORS.length; i++) {
+        var sc0 = M67_SECTORS[i];
+        var rep = (sc0.facs[0] && sc0.facs[0].spr) ? sc0.facs[0].spr : '';
+        var tcss = thumbCss67(rep, 24);
+        var nm0 = sc0.short ? String(sc0.short).replace(/^[^\s]+\s*/, '') : sc0.name;
+        thumbs += '<button type="button" class="m67u-th" data-m67act="preview" data-m67si="' + i + '" aria-label="' + esc67(sc0.name) + ' 미리보기">' +
+          (tcss ? '<span class="m67-th-spr" style="' + tcss + '"></span>' : '<span style="font-size:18px;line-height:1.3;">' + sc0.emoji + '</span>') +
+          '<small>' + esc67(nm0) + '</small></button>';
+      }
       var html = '<div class="m67u" data-m67u="unlock">' +
         '<div class="m67u-hero">🏙️ 나홀로 도시 키우기</div>' +
         '<div class="m67u-sub">🤖 로봇 · 💻 소프트 · 🚢 무역 · 🎮 게임 · 🏦 은행</div>' +
         '<div class="m67u-row"><span>⭐ 1호점 평판</span><b id="m67uStars">' + info.stars.toFixed(1) + ' / ★' + info.needStars.toFixed(1) + (info.starsOk ? ' ✅' : '') + '</b></div>' +
-        '<div class="m67u-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="m67u-bar"><i id="m67uStarsBar" style="width:' + pct + '%"></i></div>' +
         '<div class="m67u-row"><span>💰 오픈 투자금</span><b id="m67uCash">' + fmt67(info.cost) + '원 (' + fmtS67(info.cost) + ')' + (info.cashOk ? ' ✅' : ' · 지금 ' + fmtS67(info.cash) + '원') + '</b></div>' +
-        '<button type="button" class="m67u-go' + (info.ok ? '' : ' off') + '" id="m67UnlockGo" data-m67act="unlock" data-m67ok="' + (info.ok ? '1' : '0') + '">🏙️ 해금하고 오픈하기</button>' +
+        '<div class="m67u-bar"><i id="m67uCashBar" style="width:' + cpct + '%"></i></div>' +
+        '<div class="m67u-wallet" id="m67uAfter" data-m67after="1">' + esc67(afterPayLine67(info.cost, info.cash)) + '</div>' +
+        '<div class="m67u-gift" id="m67uGift" data-m67gift="1">투자금 ' + fmtS67(info.cost) + ' · 차감 후 잔액 ' + (info.cash >= info.cost ? (fmt67(Math.round(info.cash - info.cost)) + '원') : '부족') + ' · 혜택: 🤖 기본 라인 1호기 무료 포함!</div>' +
+        '<div class="m67u-ths" id="m67uThumbs" aria-label="5개 구역 대표 3D 썸네일">' + thumbs + '</div>' +
+        '<div class="m67u-thacts">' +
+          '<button type="button" class="m67u-pv" id="m67uPreview" data-m67act="preview" data-m67si="0">👀 5구역 미리보기</button>' +
+          '<button type="button" class="m67u-go' + (info.ok ? '' : ' off') + '" id="m67UnlockGo" data-m67act="unlock" data-m67ok="' + (info.ok ? '1' : '0') + '">🏙️ 해금하고 오픈하기</button>' +
+        '</div>' +
         '<div class="m67u-foot">💳 호텔과 하나의 통합 지갑으로 연결</div>' +
         '</div>';
       if (typeof openModal === 'function') openModal('🏙️ 2단계 · 나홀로 도시 키우기', html);
     } catch (e) {}
   }
+
   function openBuild67(idx) {
     try {
-      var st = state67(); if (!st.unlocked || !st.city) { openUnlock67(); return; }
+      var st = state67(); if (M67.preview.on) { toastCity67('👀 미리보기예요 — ★4.0 달성하면 여기에 지을 수 있어요!'); return; }
+      if (!st.unlocked || !st.city) { openUnlock67(); return; }
       var city = st.city; var si = city.cur | 0; var sc = M67_SECTORS[si]; var sec = sec67(city, si);
       idx = idx | 0;
       if (idx < 0 || idx >= M67_BAL.gridW * M67_BAL.gridH) {
@@ -851,36 +1078,45 @@
       var cards = '';
       for (var i = 0; i < sc.facs.length; i++) {
         var fd = sc.facs[i]; var lack = cash < fd.cost;
-        cards += '<button type="button" class="m67m-card' + (lack ? ' lack' : '') + '" data-m67act="build" data-m67type="' + esc67(fd.id) + '" data-m67tile="' + idx + '">' +
-          '<span class="m67m-ico">' + fd.emoji + '</span><b>' + esc67(fd.name) + '</b><small>' + esc67(fd.desc) + '</small><em>' + fmt67(fd.cost) + '원</em></button>';
+        var aft = Math.round(cash - fd.cost);
+        var afterTxt = aft >= 0 ? ('호텔 공용 자금 사용 · 결제 후 잔액 ' + fmt67(aft) + '원') : ('호텔 공용 자금 사용 · 결제 후 잔액 부족 (지금 ' + fmt67(Math.round(cash)) + '원)');
+        cards += '<button type="button" class="m67m-card' + (lack ? ' lack' : '') + '" data-m67act="build" data-m67type="' + esc67(fd.id) + '" data-m67tile="' + idx + '" data-m67after="' + aft + '">' +
+          '<span class="m67m-ico">' + fd.emoji + '</span><b>' + esc67(fd.name) + '</b><small>' + esc67(fd.desc) + '</small><em>' + fmt67(fd.cost) + '원</em>' +
+          '<small class="m67m-after">' + esc67(afterTxt) + '</small></button>';
       }
       var html = '<div class="m67m" data-m67m="build">' +
         '<div class="m67m-sub">' + sc.emoji + ' ' + esc67(sc.name) + ' · 빈 땅 · 💰 ' + fmt67(Math.round(cash)) + '원</div>' +
         '<div class="m67m-grid">' + cards + '</div>' +
-        '<div class="m67m-foot">💳 하나의 통합 지갑 · 원터치 건설</div></div>';
+        '<div class="m67m-foot">💳 호텔 공용 자금 사용 · 통합 지갑에서 바로 결제 · 원터치 건설</div></div>';
       if (typeof openModal === 'function') openModal('🏗️ 무엇을 지을까요?', html);
     } catch (e) {}
   }
+
   function openBuilding67(bi) {
     try {
-      var st = state67(); var city = st.city; if (!st.unlocked || !city) return;
+      var st = state67(); var city = st.city;
+      if (M67.preview.on) { toastCity67('👀 미리보기예요 — ★4.0 달성하면 지을 수 있어요!'); return; }
+      if (!st.unlocked || !city) return;
       var si = city.cur | 0; var sc = M67_SECTORS[si]; var sec = sec67(city, si);
       bi = bi | 0; var b = sec && sec.buildings[bi]; if (!b) return;
       var def = facDef67(si, b); if (!def) return;
       var inc = income67(city, si, b);
       var isCol = def.kind === 'collect';
       var syn = synergyInfo67(city, si, b);
+      var cash = Number(G67().cash) || 0;
+      var upCost = upgradeCost67(b, si);
       var html = '<div class="m67b" data-m67m="building" data-m67bi="' + bi + '">' +
         '<div class="m67b-head"><span class="m67b-ico">' + def.emoji + '</span><div><div class="m67b-name">' + esc67(def.name) + '</div><div class="m67b-lv">' + esc67(sc.name) + ' · Lv.' + b.lv + ' / ' + M67_BAL.maxLv + '</div></div></div>' +
         '<div class="m67b-row"><span>💰 수입</span><b>' + fmt67(inc) + '원 / ' + def.cycle + '초 ' + (isCol ? '수확' : '자동 입금') + '</b></div>' +
-        '<div class="m67b-row"><span>✨ 시너지</span><b>' + (syn.length ? esc67(syn.join(' · ')) : '—') + '</b></div>';
+        '<div class="m67b-row"><span>✨ 시너지</span><b>' + (syn.length ? esc67(syn.join(' · ')) : '—') + '</b></div>' +
+        '<div class="m67b-row m67b-syn"><span>📈 시너지 합계</span><b data-m67syn="1">' + esc67(synergyLine67(city, si, b)) + '</b></div>';
       if (isCol) {
         if (b.ready) html += '<div class="m67b-ready" data-m67ready="1">' + def.emoji + ' 수확 준비 완료! +' + fmt67(inc) + '원</div>';
         else html += '<div class="m67b-row"><span>⏳ 다음 수확</span><b data-m67next="1">' + Math.max(0, Math.ceil(def.cycle - (b.tm || 0))) + '초</b></div>';
       } else {
         html += '<div class="m67b-row"><span>⏳ 다음 입금</span><b data-m67next="1">' + Math.max(0, Math.ceil(def.cycle - (b.tm || 0))) + '초</b></div>';
       }
-      var upCost = upgradeCost67(b, si);
+      html += '<div class="m67b-row m67b-after"><span>💳 결제</span><b data-m67after="1">' + esc67(upCost > 0 ? afterPayLine67(upCost, cash) : ('호텔 공용 자금 사용 · 결제 후 잔액 ' + fmt67(Math.round(cash)) + '원')) + '</b></div>';
       html += '<div class="m67b-acts">';
       if (upCost > 0) {
         var nextInc = (function () { var bb = { lv: b.lv + 1, f: b.f, id: b.id }; return income67(city, si, bb); })();
@@ -890,12 +1126,14 @@
       }
       if (isCol && b.ready) html += '<button type="button" class="m67b-btn go" data-m67act="collect" data-m67idx="' + bi + '">' + def.emoji + ' 수확 +' + fmt67(inc) + '원</button>';
       html += '<button type="button" class="m67b-btn" data-m67act="close">닫기</button></div>' +
-        '<div class="m67m-foot">💳 통합 지갑 · 지금 ' + fmt67(Math.round(G67().cash)) + '원</div></div>';
+        '<div class="m67m-foot">💳 호텔 공용 자금 사용 · 통합 지갑 · 지금 ' + fmt67(Math.round(cash)) + '원</div></div>';
       if (typeof openModal === 'function') openModal(def.emoji + ' ' + def.name + ' Lv.' + b.lv, html);
     } catch (e) {}
   }
+
   function openSectorUnlock67(si) {
     try {
+      ensureAtlas67();
       var info = sectorInfo67(si); if (!info) return;
       var sc = M67_SECTORS[si | 0];
       var pct = clamp67(Math.round(info.points / Math.max(1, info.needPoints) * 100), 0, 100);
@@ -905,17 +1143,20 @@
         '<div class="m67u-row"><span>🏙️ 도시 점수</span><b>' + info.points + ' / ' + info.needPoints + (info.pointsOk ? ' ✅' : '') + '</b></div>' +
         '<div class="m67u-bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="m67u-row"><span>💰 구역 해금 비용</span><b>' + fmt67(info.cost) + '원 (' + fmtS67(info.cost) + ')' + (info.cashOk ? ' ✅' : ' · 지금 ' + fmtS67(info.cash) + '원') + '</b></div>' +
+        '<div class="m67u-wallet" data-m67after="1">' + esc67(afterPayLine67(info.cost, info.cash)) + '</div>' +
         '<button type="button" class="m67u-go' + (info.ok ? '' : ' off') + '" data-m67act="secunlock" data-m67si="' + (si | 0) + '" data-m67ok="' + (info.ok ? '1' : '0') + '">' + sc.emoji + ' 해금하고 열기</button>' +
-        '<div class="m67u-foot">💳 통합 지갑으로 결제</div></div>';
+        '<div class="m67u-foot">💳 호텔 공용 자금 사용 · 통합 지갑으로 결제</div></div>';
       if (typeof openModal === 'function') openModal(sc.emoji + ' ' + sc.no + '구역 · ' + sc.name, html);
     } catch (e) {}
   }
+
   function openRoadmap67() {
     try { if (window.__HA_M66__ && typeof window.__HA_M66__.openRoadmap === 'function') window.__HA_M66__.openRoadmap(); } catch (e) {}
     patchRoadmap67();
   }
   function patchRoadmap67() {
     try {
+      if (!CITY_PUBLIC_ENABLED) return false;
       var mt = document.getElementById('modalTitle');
       if (!mt || String(mt.textContent || '').indexOf('다음 이야기') === -1) return false;
       var mb = document.getElementById('modalBody'); if (!mb) return false;
@@ -969,12 +1210,13 @@
   function geom67(cvs) {
     var W = cvs.clientWidth || 360, H = cvs.clientHeight || 480;
     var cols = M67_BAL.gridW, rows = M67_BAL.gridH;
-    var padL = 8, padR = 60, padT = 34, padB = 12;   /* 우측 60px = 5개 구역 레일 자리 */
+    var padL = 8, padR = 60, padT = 26, padB = 8;   /* 우측 60px = 5개 구역 레일 자리 */
     var gap = 5;
     var availW = W - padL - padR, availH = H - padT - padB;
     var cw = Math.floor((availW - gap * (cols - 1)) / cols);
     var ch = Math.floor((availH - gap * (rows - 1)) / rows);
-    var cap = 92; if (cw > cap) cw = cap; if (ch > cap) ch = cap;
+    /* M6.7.1 P2-1 — 타일 셀을 키워(92→112) 그리드가 무대를 꽉 채우도록 */
+    var capW = 96, capH = 112; if (cw > capW) cw = capW; if (ch > capH) ch = capH;
     if (cw < 30) cw = 30; if (ch < 30) ch = 30;
     var gw = cols * cw + gap * (cols - 1), gh = rows * ch + gap * (rows - 1);
     var ox = padL + Math.round((availW - gw) / 2), oy = padT + Math.round((availH - gh) / 2);
@@ -1002,18 +1244,350 @@
       if (M67.floats.length > 14) M67.floats.shift();
     } catch (e) {}
   }
+  function hexA67(hex, a) {
+    try {
+      var h = String(hex || '#ffffff').replace('#', '');
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var n = parseInt(h, 16);
+      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    } catch (e) { return 'rgba(255,255,255,' + a + ')'; }
+  }
+  /* M6.7.1 — 3D 스프라이트 아틀라스 로더 (data URI · 실패 시 2D 폴백 유지) */
+  function ensureAtlas67() {
+    try {
+      if (M67_ATLAS && M67_ATLAS.uri && !document.getElementById('m67AtlasCss')) {
+        var stc = document.createElement('style'); stc.id = 'm67AtlasCss';
+        stc.textContent = '.m67-th-spr{background-image:url(' + M67_ATLAS.uri + ');background-repeat:no-repeat;}';
+        document.head.appendChild(stc);
+      }
+      if (!M67_ALIVE_IMG && M67_ALIVE && M67_ALIVE.uri) {
+        var imA = new Image();
+        imA.onload = function () { M67_ALIVE_READY = true; try { if (M67.visible) draw67(); } catch (eA0) {} };
+        imA.onerror = function () { M67_ALIVE_READY = false; M67_ALIVE_ERR = 1; };
+        imA.src = M67_ALIVE.uri;
+        M67_ALIVE_IMG = imA;
+        if (imA.complete && imA.naturalWidth > 0) M67_ALIVE_READY = true;
+      }
+      if (M67_SPR_IMG || !M67_ATLAS || !M67_ATLAS.uri) return M67_SPR_IMG;
+      var im = new Image();
+      im.onload = function () { M67_SPR_READY = true; try { if (M67.visible) draw67(); } catch (e0) {} };
+      im.onerror = function () { M67_SPR_READY = false; M67_SPR_ERR = 1; try { M67.stats.errors++; } catch (e0) {} };
+      im.src = M67_ATLAS.uri;
+      M67_SPR_IMG = im;
+      if (im.complete && im.naturalWidth > 0) M67_SPR_READY = true;
+    } catch (e) { M67_SPR_ERR = 1; }
+    return M67_SPR_IMG;
+  }
+  function sprCell67(key) {
+    try {
+      if (!M67_ATLAS || !M67_ATLAS.sprites) return null;
+      var rc = M67_ATLAS.sprites[key]; if (!rc) return null;
+      return { x: rc[0] * M67_ATLAS.cw, y: rc[1] * M67_ATLAS.ch, w: M67_ATLAS.cw, h: M67_ATLAS.ch };
+    } catch (e) { return null; }
+  }
+  function sprKeys67() { try { return M67_ATLAS && M67_ATLAS.sprites ? Object.keys(M67_ATLAS.sprites) : []; } catch (e) { return []; } }
+  /* 스프라이트 1장 그리기 — (cx,cy) = 타일 중심(바닥 앵커), tileW = 타일 폭(designW 144 기준) */
+  function drawSpr67(ctx, key, cx, cy, tileW, alpha) {
+    try {
+      if (!M67_SPR_READY || !M67_SPR_IMG || !M67_ATLAS) return false;
+      var c = sprCell67(key); if (!c) return false;
+      var A = M67_ATLAS; var k = tileW / (A.designW || 144);
+      var dw = A.cw * k, dh = A.ch * k;
+      var dx = cx - (A.ax || 96) * k, dy = cy - (A.ay || 256) * k;
+      var pa = ctx.globalAlpha;
+      if (alpha !== undefined && alpha !== null) ctx.globalAlpha = pa * alpha;
+      ctx.drawImage(M67_SPR_IMG, c.x, c.y, c.w, c.h, dx, dy, dw, dh);
+      ctx.globalAlpha = pa;
+      return true;
+    } catch (e) { return false; }
+  }
+  /* 모달 썸네일용 CSS (배경 이미지는 m67AtlasCss 1회 주입 · 여기는 크기/위치만) */
+  function thumbCss67(key, sizeW) {
+    try {
+      if (!M67_ATLAS || !M67_ATLAS.uri) return '';
+      var c = sprCell67(key); if (!c) return '';
+      var A = M67_ATLAS; var k = (sizeW * 1.15) / (A.designW || 144);
+      var vw = A.cw * k, vh = A.ch * k; var bw = A.w * k, bh = A.h * k;
+      return 'width:' + Math.round(vw) + 'px;height:' + Math.round(vh) + 'px;background-size:' + bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px;background-position:' + (-c.x * k).toFixed(1) + 'px ' + (-c.y * k).toFixed(1) + 'px;';
+    } catch (e) { return ''; }
+  }
+
+  /* ======================================================================
+   * 10a-2) M6.7.1 살아 움직이는 도시 — 작업자(안전모/시민)·AGV·지게차·컨베이어 상자·회전 설비
+   * ====================================================================== */
+  function aliveCell67(key) {
+    try { if (!M67_ALIVE || !M67_ALIVE.sprites) return null; var rc = M67_ALIVE.sprites[key]; if (!rc) return null; return { x: rc[0] * M67_ALIVE.cw, y: rc[1] * M67_ALIVE.ch, w: M67_ALIVE.cw, h: M67_ALIVE.ch }; } catch (e) { return null; }
+  }
+  function drawAlive67(ctx, key, cx, cy, type) {
+    try {
+      if (!M67_ALIVE_READY || !M67_ALIVE_IMG || !M67_ALIVE) return false;
+      var c = aliveCell67(key); if (!c) return false;
+      var A = M67_ALIVE; var ty = type || 'worker';
+      var hCss = (A.cssH && A.cssH[ty]) || 26; var fit = (A.fitH && A.fitH[ty]) || 68;
+      var k = hCss / fit;
+      ctx.drawImage(M67_ALIVE_IMG, c.x, c.y, c.w, c.h, cx - A.ax * k, cy - A.ay * k, A.cw * k, A.ch * k);
+      return true;
+    } catch (e) { return false; }
+  }
+  function aliveDir67(vx, vy) {
+    try {
+      var A = M67_ALIVE; if (!A || !A.angles) return 0;
+      var ang = Math.atan2(vy, vx) * 180 / Math.PI;
+      var best = 0, bd = 1e9;
+      for (var i = 0; i < A.angles.length; i++) {
+        var d = Math.abs(((A.angles[i] - ang) % 360 + 540) % 360 - 180);
+        if (d < bd) { bd = d; best = i; }
+      }
+      return best;
+    } catch (e) { return 0; }
+  }
+  /* 2:1 아이소 상자 (컨베이어 부품 박스 · AGV 적재함) */
+  function drawBox67(ctx, x, y, s, cTop, cLeft, cRight) {
+    try {
+      var bh = s * 1.0;
+      ctx.fillStyle = cLeft || '#c98a3e';
+      ctx.beginPath(); ctx.moveTo(x - s, y - bh); ctx.lineTo(x, y + s * 0.5 - bh); ctx.lineTo(x, y + s * 0.5); ctx.lineTo(x - s, y); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = cRight || '#9c6a2c';
+      ctx.beginPath(); ctx.moveTo(x + s, y - bh); ctx.lineTo(x, y + s * 0.5 - bh); ctx.lineTo(x, y + s * 0.5); ctx.lineTo(x + s, y); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = cTop || '#e9b35c';
+      ctx.beginPath(); ctx.moveTo(x, y - s * 0.5 - bh); ctx.lineTo(x + s, y - bh); ctx.lineTo(x, y + s * 0.5 - bh); ctx.lineTo(x - s, y - bh); ctx.closePath(); ctx.fill();
+    } catch (e) {}
+  }
+  /* 회전 프레임을 가진 설비 (로봇팔 스윙 · 크레인 붐 · 트로피 회전) */
+  function animSprKey67(def, b, tSec) {
+    try {
+      if (!def) return null;
+      var id = def.id; var Lv = b.lv || 1; var t = tSec;
+      if (id === 'arm') {
+        var seq = [0, 1, 2, 3, 2, 1]; var rate = 1.4 + Lv * 0.45;
+        var fi = seq[Math.floor(t * rate + (b.id || 0) * 0.7) % 6];
+        return fi === 0 ? 'robot_arm' : ('robot_arm_' + fi);
+      }
+      if (id === 'port') {
+        var rate2 = 0.35 + Lv * 0.12;
+        var f2 = Math.floor(t * rate2 + (b.id || 0) * 0.5) % 4;
+        return f2 === 0 ? 'trade_gantry' : ('trade_gantry_' + f2);
+      }
+      if (id === 'esports') {
+        var rate3 = 1.1 + Lv * 0.28;
+        var f3 = Math.floor(t * rate3 + (b.id || 0) * 0.4) % 4;
+        return f3 === 0 ? 'game_trophy' : ('game_trophy_' + f3);
+      }
+      return def.spr || null;
+    } catch (e) { return def.spr || null; }
+  }
+  /* 설비별 불빛·스파클·보안등 연출 (스프라이트 위에 얹는 이펙트) */
+  function drawBldFx67(ctx, rc, b, def, sc, tSec, pulse) {
+    try {
+      var cx = rc.x + rc.w / 2, cy = rc.y + rc.h / 2; var id = def.id; var Lv = b.lv || 1; var t = tSec; var bid = b.id || 0;
+      if (id === 'cloud') {
+        for (var i = 0; i < 3; i++) {
+          var on = (((Math.floor(t * (2.2 + i * 0.4) + bid + i * 1.3)) % 2) === 0);
+          ctx.fillStyle = on ? (i === 1 ? '#ffe066' : '#7dffa8') : 'rgba(40,60,90,.6)';
+          ctx.beginPath(); ctx.arc(cx + rc.w * 0.16, cy - rc.h * 0.20 + i * 4.2, 1.5, 0, 6.283); ctx.fill();
+        }
+      } else if (id === 'app') {
+        var gl = ctx.createRadialGradient(cx - 2, cy - rc.h * 0.16, 1, cx - 2, cy - rc.h * 0.16, 13);
+        gl.addColorStop(0, 'rgba(140,220,255,' + (0.30 + 0.16 * pulse) + ')'); gl.addColorStop(1, 'rgba(140,220,255,0)');
+        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(cx - 2, cy - rc.h * 0.16, 13, 0, 6.283); ctx.fill();
+      } else if (id === 'ailab') {
+        for (var w = 0; w < 5; w++) {
+          var onw = (((Math.floor(t * 1.8 + w * 1.7 + bid)) % 3) !== 0);
+          if (!onw) continue;
+          ctx.fillStyle = 'rgba(255,240,170,' + (0.55 + 0.3 * Math.sin(t * 3 + w)) + ')';
+          ctx.fillRect(cx - 8 + w * 4, cy - rc.h * 0.30 + (w % 2) * 7, 2.2, 2.6);
+        }
+      } else if (id === 'hit') {
+        var ng = ctx.createRadialGradient(cx, cy - rc.h * 0.14, 2, cx, cy - rc.h * 0.14, rc.w * 0.42);
+        ng.addColorStop(0, 'rgba(255,140,240,' + (0.26 + 0.18 * pulse) + ')'); ng.addColorStop(1, 'rgba(255,140,240,0)');
+        ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(cx, cy - rc.h * 0.14, rc.w * 0.42, 0, 6.283); ctx.fill();
+      } else if (id === 'studio') {
+        ctx.fillStyle = 'rgba(120,230,255,' + (0.30 + 0.22 * pulse) + ')';
+        ctx.fillRect(cx - 4, cy - rc.h * 0.14, 8, 5);
+      } else if (id === 'branch' || id === 'exchange') {
+        var bg = ctx.createRadialGradient(cx, cy - rc.h * 0.05, 2, cx, cy - rc.h * 0.05, rc.w * 0.5);
+        bg.addColorStop(0, 'rgba(255,220,120,' + (0.18 + 0.10 * pulse) + ')'); bg.addColorStop(1, 'rgba(255,220,120,0)');
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(cx, cy - rc.h * 0.05, rc.w * 0.5, 0, 6.283); ctx.fill();
+      } else if (id === 'vault') {
+        var a1 = t * 2.2 + bid, a2 = a1 + Math.PI;
+        for (var q = 0; q < 2; q++) {
+          var aa = q === 0 ? a1 : a2;
+          ctx.fillStyle = q === 0 ? 'rgba(255,224,102,.95)' : 'rgba(255,120,120,.95)';
+          ctx.beginPath(); ctx.arc(cx + Math.cos(aa) * rc.w * 0.30, cy - 5 + Math.sin(aa) * rc.w * 0.15, 1.9, 0, 6.283); ctx.fill();
+        }
+      }
+      /* 금괴/거래소 반짝임 ✦ */
+      if (id === 'exchange' || id === 'esports' || id === 'branch') {
+        for (var sp = 0; sp < 2; sp++) {
+          var ph = (t * 1.4 + sp * 0.5 + bid * 0.31) % 1;
+          if (ph > 0.35) continue;
+          var aa2 = ph / 0.35; var sz = 2 + 3 * Math.sin(aa2 * Math.PI);
+          var x = cx + (sp === 0 ? -rc.w * 0.2 : rc.w * 0.22), y = cy - rc.h * 0.10 - sp * 5;
+          ctx.strokeStyle = 'rgba(255,246,190,' + (0.9 * (1 - aa2 * 0.4)) + ')'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(x - sz, y); ctx.lineTo(x + sz, y); ctx.moveTo(x, y - sz); ctx.lineTo(x, y + sz); ctx.stroke();
+        }
+      }
+    } catch (e) {}
+  }
+  /* 살아 움직이는 현장 — 구역별 작업자·AGV·지게차·컨베이어 박스 */
+  function drawAliveScene67(ctx, g, si, city, sec, pv, nowMs, pulse) {
+    try {
+      if (!M67_ALIVE_READY || !M67_ALIVE) return;
+      var t = nowMs / 1000;
+      var bl = [];
+      if (pv) { var dm = demoBuildings67(si); for (var k in dm) { var bb = dm[k]; var dd = facDef67(si, bb); if (dd) bl.push({ b: bb, def: dd }); } }
+      else if (sec) { for (var i = 0; i < sec.buildings.length; i++) { var b0 = sec.buildings[i]; var d0 = facDef67(si, b0); if (d0) bl.push({ b: b0, def: d0 }); } }
+      var totalLv = 0;
+      for (var j = 0; j < bl.length; j++) totalLv += (bl[j].b.lv || 1);
+      if (!bl.length) { M67.aliveWorkers = 0; M67.aliveAgvs = 0; M67.aliveBoxes = 0; return; }
+      var bx0 = g.ox - 6, bx1 = g.ox + g.gw + 6, span = bx1 - bx0;
+      function sy(kk) { if (kk <= 0) return g.oy - 12; if (kk >= 4) return g.oy + g.gh + 14; return g.oy + kk * (g.ch + g.gap) - g.gap / 2; }
+      function tri(ph, sp) { var s = ((t * sp + ph) % (2 * span) + 2 * span) % (2 * span); return s < span ? { x: bx0 + s, dir: 1 } : { x: bx1 - (s - span), dir: -1 }; }
+      var CFG = [
+        { str: [2, 4], kinds: ['wy', 'wo', 'wy'], base: 2, sp: 24, fx: 'robot' },
+        { str: [2, 4], kinds: ['wc', 'wk'], base: 2, sp: 15, fx: 'soft' },
+        { str: [3, 4], kinds: ['wo', 'wy'], base: 2, sp: 18, fx: 'trade' },
+        { str: [1, 3], kinds: ['wc', 'wk'], base: 2, sp: 20, fx: 'game' },
+        { str: [1, 2], kinds: ['wc', 'wk', 'wc'], base: 2, sp: 16, fx: 'bank' }
+      ][si] || { str: [2], kinds: ['wc'], base: 1, sp: 15, fx: '' };
+      var workKind = (si === 0 || si === 2) ? ['wy', 'wo'] : ['wc', 'wk'];
+      var nW = Math.min(6, CFG.base + Math.floor(totalLv / 3));
+      var nAct = 0;
+      /* 1) 걷는 작업자/시민 */
+      for (var w = 0; w < nW; w++) {
+        var st = CFG.str[w % CFG.str.length];
+        var kind = CFG.kinds[w % CFG.kinds.length];
+        var pp = tri(w * 149.3 + 40, CFG.sp + (w % 3) * 5);
+        var yy = sy(st) + Math.abs(Math.sin(t * 7 + w * 1.7)) * 1.4 - 1.4;
+        var dirIdx = aliveDir67(pp.dir, 0);
+        var fr = Math.floor((t * 7.5 + w * 1.3) % 4);
+        drawAlive67(ctx, kind + '_' + dirIdx + '_' + fr, pp.x, yy, 'worker'); nAct++;
+      }
+      /* 2) 설비 앞에서 일하는 작업자 (상자 들기·용접 스파크) */
+      var maxWork = Math.min(4, bl.length);
+      for (var wa = 0; wa < maxWork; wa++) {
+        var b = bl[wa].b, def = bl[wa].def; var rc = tileRect67(g, (b.y | 0) * g.cols + (b.x | 0));
+        var cx = rc.x + rc.w / 2, wcy = rc.y + rc.h / 2;
+        var wx = cx + (wa % 2 === 0 ? -rc.w * 0.30 : rc.w * 0.30), wy = wcy + rc.h * 0.30;
+        var wkind = workKind[wa % workKind.length];
+        var wdir = aliveDir67(0.35, 1);
+        var wf = (Math.floor(t * 3.2 + wa * 0.9) % 2) ? 2 : 0;
+        drawAlive67(ctx, wkind + '_' + wdir + '_' + wf, wx, wy, 'worker');
+        nAct++;
+        /* 용접 스파크 */
+        if ((si === 0 || si === 2) && (def.id === 'arm' || def.id === 'aiLine' || def.id === 'autoFac' || def.id === 'port')) {
+          var sphp = (t * 1.15 + wa * 0.4 + b.id * 0.13) % 1;
+          if (sphp < 0.16) {
+            ctx.save(); ctx.globalAlpha = 1 - sphp / 0.16;
+            for (var s2 = 0; s2 < 4; s2++) {
+              var a = (s2 * 1.7 + t * 9) % 6.28; var d = 4 + s2 * 1.6;
+              ctx.fillStyle = s2 % 2 ? '#fff6b0' : '#ffb23a';
+              ctx.beginPath(); ctx.arc(wx + Math.cos(a) * d, wy - 15 + Math.sin(a) * d * 0.7, 1.4, 0, 6.283); ctx.fill();
+            }
+            ctx.restore();
+          }
+        }
+      }
+      /* 3) 로봇공장 — 컨베이어 위 부품 박스 + AGV 미니로봇 */
+      if (si === 0) {
+        var nb = Math.min(9, 3 + totalLv);
+        for (var bi2 = 0; bi2 < nb; bi2++) {
+          var bxp = bx0 + (((t * (18 + bi2 % 2 * 4) + bi2 * span / nb) % span) + span) % span;
+          var bcol = bi2 % 3 === 0 ? ['#e9b35c', '#c98a3e', '#9c6a2c'] : (bi2 % 3 === 1 ? ['#9fd0ff', '#6aa6da', '#4c7fae'] : ['#ffb0c8', '#e07f9c', '#b35f7a']);
+          drawBox67(ctx, bxp, sy(1) + Math.sin(t * 6 + bi2) * 0.6, 5.0, bcol[0], bcol[1], bcol[2]);
+        }
+        M67.aliveBoxes = nb;
+        var na = Math.min(3, 1 + Math.floor(bl.length / 2));
+        for (var a2 = 0; a2 < na; a2++) {
+          var rp = tri(a2 * 173.1 + 15, 30 + a2 * 7);
+          var ry = sy(a2 === 0 ? 3 : 2) + Math.sin(t * 8 + a2) * 1.0 - 1.0;
+          var rdir = aliveDir67(rp.dir, 0);
+          var rkey = a2 % 2 === 0 ? 'robot_bot' : 'robot_butler';
+          drawSpr67(ctx, rkey, rp.x, ry, 30);
+          drawBox67(ctx, rp.x, ry - 1, 3.6, '#d8e2f4', '#a9b7d0', '#7e8bab');
+          var blink = (Math.floor(t * 5 + a2 * 1.3) % 2) === 0;
+          ctx.fillStyle = blink ? '#ffe066' : '#ff6a6a';
+          ctx.beginPath(); ctx.arc(rp.x + (rp.dir > 0 ? 7 : -7), ry - 15, 2.2, 0, 6.283); ctx.fill();
+          M67.aliveAgvs = (M67.aliveAgvs || 0) + (a2 === 0 ? 1 : 0);
+          nAct++;
+        }
+        M67.aliveAgvs = na;
+      } else if (si === 1) {
+        /* 소프트 — 커피 배달 로봇 */
+        var cp = tri(60, 22);
+        drawSpr67(ctx, 'robot_butler', cp.x, sy(3) + Math.sin(t * 7) * 1.2 - 1.2, 28);
+        nAct++;
+      } else if (si === 2) {
+        /* 무역 — 미니 지게차 */
+        var nf = Math.min(2, 1 + (totalLv >= 4 ? 1 : 0));
+        for (var fi2 = 0; fi2 < nf; fi2++) {
+          var fp = tri(fi2 * 211.7 + 30, 20 + fi2 * 6);
+          var fdir = aliveDir67(fp.dir, 0);
+          drawAlive67(ctx, 'fk_' + fdir, fp.x, sy(fi2 === 0 ? 2 : 4) + Math.sin(t * 9 + fi2) * 0.7, 'forklift');
+          nAct++;
+        }
+      } else if (si === 4) {
+        /* 은행 — 줄 서는 고객 2명이 은행 본점 앞에 대기 */
+        for (var qi = 0; qi < 2; qi++) {
+          var qb = null; for (var qk = 0; qk < bl.length; qk++) if (bl[qk].def.id === 'branch') { qb = bl[qk]; break; }
+          if (qb) {
+            var qrc = tileRect67(g, (qb.b.y | 0) * g.cols + (qb.b.x | 0));
+            var qx = qrc.x + qrc.w * 0.22 + qi * 13, qy = qrc.y + qrc.h * 0.98;
+            var qd = aliveDir67(0.2, -1);
+            drawAlive67(ctx, (qi === 0 ? 'wc' : 'wk') + '_' + qd + '_0', qx, qy + Math.sin(t * 3 + qi) * 0.8, 'worker');
+            nAct++;
+          }
+        }
+      }
+      M67.aliveWorkers = nAct;
+    } catch (e) { try { M67.stats.errors++; } catch (e0) {} }
+  }
+
+  /* 도심 공통 데코 (도로·가로등·벚꽃) — 좌표는 격자 좌하단(bx,by) 기준 dx,dy */
+  var M67_DECOR_BASE = [
+    { spr: 'city_tree',    dx: 20,  dy: 46,  w: 78 },
+    { spr: 'city_lantern', dx: 80,  dy: 40,  w: 46 },
+    { spr: 'city_road',    dx: 176, dy: 62,  w: 136 },
+    { spr: 'city_lantern', dx: 266, dy: 42,  w: 44 },
+    { spr: 'city_tree',    dx: 290, dy: 92,  w: 86 },
+    { spr: 'city_tree',    dx: 24,  dy: 104, w: 70 }
+  ];
+  /* 구역별 포인트 데코 — 전환 시 확 다른 구역임을 체감 */
+  var M67_DECOR_SEC = [
+    [{ spr: 'robot_conveyor', dx: 130, dy: 34, w: 118 }, { spr: 'robot_bot', dx: 226, dy: 88, w: 60 }],
+    [{ spr: 'soft_rack', dx: 132, dy: 46, w: 60 }, { spr: 'soft_pc', dx: 222, dy: 92, w: 66 }],
+    [{ spr: 'trade_container_red', dx: 120, dy: 34, w: 82 }, { spr: 'trade_container_blue', dx: 152, dy: 78, w: 76 }, { spr: 'trade_crane', dx: 232, dy: 94, w: 70 }],
+    [{ spr: 'game_cabinet', dx: 128, dy: 36, w: 54 }, { spr: 'game_trophy', dx: 228, dy: 92, w: 56 }],
+    [{ spr: 'bank_bullion', dx: 126, dy: 40, w: 72 }, { spr: 'bank_vault', dx: 232, dy: 94, w: 56 }]
+  ];
+  /* 구역별 미리보기(구경 모드) 데모 배치 — 타일 idx → 레벨 */
+  function demoBuildings67(si) {
+    var sc = M67_SECTORS[si]; var out = {};
+    var tiles = [0, 1, 4, 3]; var lvs = [2, 1, 3, 2];
+    if (!sc) return out;
+    for (var i = 0; i < sc.facs.length && i < tiles.length; i++) {
+      var f = sc.facs[i]; var t = tiles[i];
+      out[t] = { id: i + 1, f: f.id, x: t % M67_BAL.gridW, y: Math.floor(t / M67_BAL.gridW), lv: lvs[i] || 1, tm: f.cycle * (0.35 + 0.2 * i), ready: (f.kind === 'collect' && i === 1) ? 1 : 0, n: 0 };
+    }
+    return out;
+  }
+
   function draw67() {
     try {
       var cvs = document.getElementById('m67Canvas'); if (!cvs) return;
-      var st = state67(); var city = st.city; if (!city) return;
+      var st = state67(); var city = st.city;
+      var pv = !!(M67.preview && M67.preview.on);
+      if (!city && !pv) return;
       var dpr = Math.min(2, window.devicePixelRatio || 1);
       var W = cvs.clientWidth || 360, H = cvs.clientHeight || 480;
       if (cvs.width !== Math.floor(W * dpr) || cvs.height !== Math.floor(H * dpr)) { cvs.width = Math.max(1, Math.floor(W * dpr)); cvs.height = Math.max(1, Math.floor(H * dpr)); }
       var ctx = cvs.getContext('2d'); if (!ctx) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var nowMs = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-      var si = city.cur | 0; var sc = M67_SECTORS[si]; var sec = sec67(city, si);
+      var si = pv ? (M67.preview.si | 0) : (city.cur | 0);
+      var sc = M67_SECTORS[si]; var sec = city ? sec67(city, si) : null;
       var g = geom67(cvs);
+      ensureAtlas67();
 
       /* 밤하늘 그라데이션 (구역별 테마) */
       var grad = ctx.createLinearGradient(0, 0, 0, H);
@@ -1039,19 +1613,31 @@
       var sky = [0.22, 0.34, 0.18, 0.42, 0.28, 0.5, 0.24, 0.38, 0.2, 0.46, 0.3, 0.2, 0.4, 0.26];
       var bw = W / sky.length;
       for (var b1 = 0; b1 < sky.length; b1++) {
-        var bh = sky[b1] * H * 0.55; var bx = b1 * bw; var by = g.oy - 6 - bh;
-        ctx.fillStyle = 'rgba(128,156,214,.16)'; ctx.fillRect(bx, by, bw * 0.86, bh);
-        ctx.fillStyle = 'rgba(255,211,92,.5)';
+        var bh = sky[b1] * H * 0.42; var bx = b1 * bw; var by = g.oy - 6 - bh;
+        ctx.fillStyle = hvah67(sc.sky[1], 0.55);
+        ctx.fillRect(bx, by, bw * 0.86, bh);
+        ctx.fillStyle = 'rgba(255,211,92,.42)';
         for (var wy = 0; wy < Math.floor(bh / 12); wy++) for (var wx = 0; wx < 3; wx++) {
           if (((b1 * 7 + wy * 3 + wx * 5) % 4) === 0) ctx.fillRect(bx + 4 + wx * (bw * 0.86 - 8) / 3, by + 4 + wy * 12, 4, 5);
         }
       }
+      /* 원경 랜드마크 타워 (3D 스프라이트) */
+      if (M67_SPR_READY) {
+        drawSpr67(ctx, 'city_highrise', g.ox + g.gw * 0.14, g.oy + 6, 62, 0.72);
+        drawSpr67(ctx, 'city_highrise', g.ox + g.gw * 0.86, g.oy + 2, 54, 0.6);
+      }
 
-      /* 도심 아스팔트 도로 바탕 */
-      var rx = 4, ry = g.oy - 14, rw = W - 8, rh = g.gh + 28;
-      ctx.fillStyle = 'rgba(14,18,30,.72)'; rr67(ctx, rx, ry, rw, rh, 14); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1; rr67(ctx, rx, ry, rw, rh, 14); ctx.stroke();
-      /* 도로 중앙선 (점선 골드) */
+      /* 도심 아스팔트 광장 (구역 테마 컬러 워시 + 테두리 글로우) */
+      var rx = 4, ry = g.oy - 16, rw = W - 8, rh = g.gh + 34;
+      ctx.fillStyle = 'rgba(12,16,28,.80)'; rr67(ctx, rx, ry, rw, rh, 16); ctx.fill();
+      try {
+        var pg = ctx.createLinearGradient(0, ry, 0, ry + rh);
+        pg.addColorStop(0, hexA67(sc.color, 0.16)); pg.addColorStop(0.5, hexA67(sc.color, 0.05)); pg.addColorStop(1, hexA67(sc.color, 0.12));
+        ctx.fillStyle = pg; rr67(ctx, rx, ry, rw, rh, 16); ctx.fill();
+      } catch (ePG) {}
+      ctx.strokeStyle = hexA67(sc.color, 0.42); ctx.lineWidth = 1.4; rr67(ctx, rx, ry, rw, rh, 16); ctx.stroke();
+
+      /* 도로 중앙선 (점선) */
       ctx.strokeStyle = 'rgba(255,210,110,.20)'; ctx.lineWidth = 1.5; ctx.setLineDash([7, 7]);
       ctx.beginPath(); ctx.moveTo(g.ox - 4, g.oy + g.gh / 2); ctx.lineTo(g.ox + g.gw + 4, g.oy + g.gh / 2); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(g.ox + g.gw / 2, g.oy - 8); ctx.lineTo(g.ox + g.gw / 2, g.oy + g.gh + 8); ctx.stroke();
@@ -1059,78 +1645,163 @@
 
       /* 구역 타이틀 배지 (좌상단) */
       ctx.font = '900 11px Pretendard, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(10,16,32,.72)'; rr67(ctx, 8, 8, 118, 22, 11); ctx.fill();
+      ctx.fillStyle = 'rgba(10,16,32,.78)'; rr67(ctx, 8, 8, 118, 22, 11); ctx.fill();
+      ctx.strokeStyle = hexA67(sc.color, 0.55); ctx.lineWidth = 1; rr67(ctx, 8.5, 8.5, 117, 21, 11); ctx.stroke();
       ctx.fillStyle = sc.color; ctx.fillText(sc.no + '구역 · ' + sc.name, 16, 20);
+      if (pv) {
+        ctx.fillStyle = 'rgba(255,211,92,.92)'; rr67(ctx, 131, 8, 62, 22, 11); ctx.fill();
+        ctx.fillStyle = '#3d2506'; ctx.font = '900 10px Pretendard, sans-serif'; ctx.fillText('👀 미리보기', 137, 20);
+      }
 
-      /* 빈 땅 + 시설 타일 */
+      /* 타일 (빈 땅 + 시설) */
       var pulse = 0.5 + 0.5 * Math.sin(tSec * 3.2);
+      var demo = pv ? demoBuildings67(si) : null;
       for (var ty = 0; ty < g.rows; ty++) for (var tx = 0; tx < g.cols; tx++) {
         var idx = ty * g.cols + tx; var rc = tileRect67(g, idx);
-        var bi = facAt67(sec, idx);
-        if (bi === -1) {
-          ctx.fillStyle = 'rgba(255,255,255,.05)'; rr67(ctx, rc.x, rc.y, rc.w, rc.h, 10); ctx.fill();
-          ctx.strokeStyle = 'rgba(255,215,120,' + (0.20 + 0.18 * pulse) + ')'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
-          rr67(ctx, rc.x + 0.5, rc.y + 0.5, rc.w - 1, rc.h - 1, 10); ctx.stroke(); ctx.setLineDash([]);
+        var b = null; var def = null;
+        if (pv) { if (demo[idx]) { b = demo[idx]; def = facDef67(si, b); } }
+        else { var bi = facAt67(sec, idx); if (bi !== -1) { b = sec.buildings[bi]; def = facDef67(si, b); } }
+        if (!b || !def) {
+          ctx.fillStyle = hexA67(sc.color, 0.05); rr67(ctx, rc.x, rc.y, rc.w, rc.h, 12); ctx.fill();
+          ctx.strokeStyle = hexA67(sc.color, 0.24 + 0.20 * pulse); ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
+          rr67(ctx, rc.x + 0.5, rc.y + 0.5, rc.w - 1, rc.h - 1, 12); ctx.stroke(); ctx.setLineDash([]);
           ctx.fillStyle = 'rgba(200,214,245,.5)'; ctx.font = '900 15px Pretendard, sans-serif'; ctx.textAlign = 'center';
           ctx.fillText('＋', rc.x + rc.w / 2, rc.y + rc.h / 2);
           continue;
         }
-        var b = sec.buildings[bi]; var def = facDef67(si, b); if (!def) continue;
-        drawBld67(ctx, rc, b, def, sc, tSec, pulse);
+        drawTileBld67(ctx, rc, b, def, sc, tSec, pulse);
       }
 
-      /* 떠오르는 +원 */
-      for (var f = M67.floats.length - 1; f >= 0; f--) {
-        var fl = M67.floats[f]; var age = (nowMs - fl.t0) / 1000;
-        if (age > 1.25) { M67.floats.splice(f, 1); continue; }
-        var alpha = Math.max(0, 1 - age / 1.25);
-        ctx.globalAlpha = alpha; ctx.font = '900 12px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,12,24,.85)'; ctx.strokeText(fl.txt, fl.x, fl.y - age * 26);
-        ctx.fillStyle = fl.color; ctx.fillText(fl.txt, fl.x, fl.y - age * 26);
-        ctx.globalAlpha = 1;
+      /* 도심 데코 (도로·가로등·벚꽃 + 구역 포인트) */
+      var bx = g.ox, by = g.oy + g.gh;
+      var dec = M67_DECOR_BASE.concat(M67_DECOR_SEC[si] || []);
+      for (var di = 0; di < dec.length; di++) {
+        var d = dec[di];
+        var dcx = bx + d.dx, dcy = by + d.dy;
+        if (dcx > W - 6) dcx = W - 6;
+        if (d.spr !== 'city_road') {
+          try {
+            ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.save(); ctx.translate(dcx, dcy + 2); ctx.scale(1, 0.5);
+            ctx.beginPath(); ctx.arc(0, 0, d.w * 0.42, 0, 6.283); ctx.fill(); ctx.restore();
+          } catch (eD0) {}
+        }
+        if (!drawSpr67(ctx, d.spr, dcx, dcy, d.w)) { /* 스프라이트 미로드 시 데코 생략 */ }
       }
-      /* 시티 평판 진행 바 (하단) */
-      var info = rep67(city);
+
+      /* 살아 움직이는 현장 — 작업자·AGV·지게차·컨베이어 박스 */
+      try { drawAliveScene67(ctx, g, si, city, sec, pv, nowMs, pulse); } catch (eAl) {}
+
+      /* 떠오르는 +원 (실제 도시 모드만) */
+      if (!pv) {
+        for (var f = M67.floats.length - 1; f >= 0; f--) {
+          var fl = M67.floats[f]; var age = (nowMs - fl.t0) / 1000;
+          if (age > 1.25) { M67.floats.splice(f, 1); continue; }
+          var alpha = Math.max(0, 1 - age / 1.25);
+          ctx.globalAlpha = alpha; ctx.font = '900 12px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,12,24,.85)'; ctx.strokeText(fl.txt, fl.x, fl.y - age * 26);
+          ctx.fillStyle = fl.color; ctx.fillText(fl.txt, fl.x, fl.y - age * 26);
+          ctx.globalAlpha = 1;
+        }
+      }
+      /* 시티 평판 진행 바 (하단) — 미리보기에서는 1호점 진행도 */
+      var info = city ? rep67(city) : null;
       ctx.fillStyle = 'rgba(8,12,24,.6)'; rr67(ctx, 10, H - 14, W - 20, 6, 3); ctx.fill();
-      ctx.fillStyle = sc.color; rr67(ctx, 10, H - 14, Math.max(6, (W - 20) * info.progress), 6, 3); ctx.fill();
+      if (info) { ctx.fillStyle = sc.color; rr67(ctx, 10, H - 14, Math.max(6, (W - 20) * info.progress), 6, 3); ctx.fill(); }
     } catch (e) { M67.stats.errors++; }
   }
-  function drawBld67(ctx, rc, b, def, sc, tSec, pulse) {
+  function hvah67(hex, a) { return hexA67(hex, a); }
+
+  function drawTileBld67(ctx, rc, b, def, sc, tSec, pulse) {
+    var cx = rc.x + rc.w / 2, cy = rc.y + rc.h / 2;
+    var Lv = b.lv || 1;
+    /* 바닥 그림자 (2:1 아이소 다이아몬드) */
+    try {
+      var sh = ctx.createRadialGradient(cx, cy + rc.h * 0.10, 2, cx, cy + rc.h * 0.10, rc.w * 0.66);
+      sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(0.58, 'rgba(0,0,0,.28)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sh; ctx.save(); ctx.translate(cx, cy + rc.h * 0.10); ctx.scale(1, 0.52);
+      ctx.beginPath(); ctx.arc(0, 0, rc.w * 0.64, 0, 6.283); ctx.fill(); ctx.restore();
+    } catch (e0) {}
+    /* Lv 상승 글로우 (Lv3+ 골드/구역색 오라 · Lv5 펄스) */
+    if (Lv >= 3) {
+      try {
+        var gr = rc.w * (Lv >= 5 ? 0.92 : 0.80);
+        var gg = ctx.createRadialGradient(cx, cy + rc.h * 0.08, 2, cx, cy + rc.h * 0.08, gr);
+        var ga = (Lv >= 5 ? 0.46 + 0.16 * pulse : 0.34) + 0.10 * pulse;
+        gg.addColorStop(0, hexA67(Lv >= 5 ? '#ffe08a' : sc.color, ga)); gg.addColorStop(0.55, hexA67(sc.color, 0.14)); gg.addColorStop(1, hexA67(sc.color, 0));
+        ctx.fillStyle = gg; ctx.save(); ctx.translate(cx, cy + rc.h * 0.08); ctx.scale(1, 0.55);
+        ctx.beginPath(); ctx.arc(0, 0, gr, 0, 6.283); ctx.fill(); ctx.restore();
+      } catch (e1) {}
+    }
+    /* 3D 스프라이트 (없으면 2D 폴백) — 회전 프레임(로봇팔·크레인·트로피) + 바지선 출렁임 */
+    var drew = false;
+    var sprKey = animSprKey67(def, b, tSec);
+    if (def.spr && (def.id === 'ship' || def.id === 'cargo') && M67_SPR_READY) {
+      try {
+        ctx.save();
+        ctx.translate(0, Math.sin(tSec * 1.7 + (b.id || 0) * 1.1) * 1.7);
+        ctx.translate(cx, cy + rc.h * 0.05);
+        ctx.rotate(Math.sin(tSec * 1.25 + (b.id || 0) * 0.8) * 0.028);
+        drew = drawSpr67(ctx, sprKey || def.spr, 0, 0, rc.w * 1.18);
+        ctx.restore();
+      } catch (eBob) { drew = false; }
+    } else if (sprKey) drew = drawSpr67(ctx, sprKey, cx, cy + rc.h * 0.05, rc.w * 1.18);
+    if (!drew) { try { M67.sprFallback = (M67.sprFallback || 0) + 1; } catch (eF0) {} drawBld2D67(ctx, rc, b, def, sc, tSec, pulse); }
+    else { try { M67.sprDrawn = (M67.sprDrawn || 0) + 1; } catch (eF1) {} try { drawBldFx67(ctx, rc, b, def, sc, tSec, pulse); } catch (eFx) {} }
+
+    /* Lv 배지 (우상단) */
+    try {
+      var bw2 = 30, bh2 = 15, bx2 = rc.x + rc.w - bw2 - 1, by2 = rc.y + 2;
+      ctx.fillStyle = Lv >= 5 ? 'rgba(255,224,138,.96)' : (Lv >= 3 ? 'rgba(255,211,92,.94)' : 'rgba(16,24,46,.82)');
+      rr67(ctx, bx2, by2, bw2, bh2, 7); ctx.fill();
+      ctx.strokeStyle = Lv >= 3 ? 'rgba(255,240,200,.9)' : hexA67(sc.color, 0.7); ctx.lineWidth = 1; rr67(ctx, bx2 + 0.5, by2 + 0.5, bw2 - 1, bh2 - 1, 7); ctx.stroke();
+      ctx.font = '900 8.5px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = Lv >= 3 ? '#3d2506' : '#ffe9a8'; ctx.fillText('Lv.' + Lv, bx2 + bw2 / 2, by2 + bh2 / 2 + 0.5);
+    } catch (e2) {}
+
+    /* 이름 칩 + 진행 바 (하단) */
+    try {
+      var nm = (def.short || def.name); if (nm.length > 6) nm = nm.slice(0, 5) + '…';
+      ctx.font = '900 8px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var tw2 = ctx.measureText(nm).width + 10;
+      ctx.fillStyle = 'rgba(8,12,24,.72)'; rr67(ctx, cx - tw2 / 2, rc.y + rc.h - 23, tw2, 12, 6); ctx.fill();
+      ctx.fillStyle = '#f4f8ff'; ctx.fillText(nm, cx, rc.y + rc.h - 17);
+      var pg = def.kind === 'collect' ? (b.ready ? 1 : Math.min(1, (b.tm || 0) / def.cycle)) : Math.min(1, (b.tm || 0) / def.cycle);
+      ctx.fillStyle = 'rgba(20,30,54,.55)'; rr67(ctx, cx - rc.w * 0.34, rc.y + rc.h - 9, rc.w * 0.68, 4, 2); ctx.fill();
+      ctx.fillStyle = b.ready ? '#ffd35c' : sc.color; rr67(ctx, cx - rc.w * 0.34, rc.y + rc.h - 9, Math.max(3, rc.w * 0.68 * pg), 4, 2); ctx.fill();
+    } catch (e3) {}
+
+    /* 수확 준비 반짝 배지 */
+    if (def.kind === 'collect' && b.ready) {
+      try {
+        var br = 8 + 2.5 * pulse;
+        ctx.fillStyle = 'rgba(255,211,92,' + (0.28 + 0.25 * pulse) + ')'; ctx.beginPath(); ctx.arc(rc.x + rc.w - 10, rc.y + rc.h * 0.42, br + 5, 0, 6.283); ctx.fill();
+        ctx.fillStyle = '#ffd35c'; ctx.beginPath(); ctx.arc(rc.x + rc.w - 10, rc.y + rc.h * 0.42, 9, 0, 6.283); ctx.fill();
+        ctx.fillStyle = '#5a3200'; ctx.font = '900 11px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('!', rc.x + rc.w - 10, rc.y + rc.h * 0.42 + 1);
+      } catch (e4) {}
+    }
+  }
+
+  /* 2D 이모지 카드 — 스프라이트 미로드/미지원 시 안전 폴백 (M6.7.0 원본) */
+  function drawBld2D67(ctx, rc, b, def, sc, tSec, pulse) {
     var pad = 4; var x = rc.x + pad, y = rc.y + pad, w = rc.w - pad * 2, h = rc.h - pad * 2;
-    /* 바닥 그림자 */
     ctx.fillStyle = 'rgba(0,0,0,.35)'; rr67(ctx, x + 2, y + 5, w, h, 10); ctx.fill();
-    /* 건물 본체 */
     var bg = ctx.createLinearGradient(0, y, 0, y + h);
     bg.addColorStop(0, def.emoji && b.lv >= 4 ? '#fff0b8' : '#e9eefb'); bg.addColorStop(1, '#b9c4de');
     ctx.fillStyle = bg; rr67(ctx, x, y, w, h, 10); ctx.fill();
     ctx.strokeStyle = def.color || sc.color; ctx.lineWidth = 1.6; rr67(ctx, x + 0.6, y + 0.6, w - 1.2, h - 1.2, 10); ctx.stroke();
-    /* 지붕 띠 + 레벨 표시 */
     ctx.fillStyle = sc.color; rr67(ctx, x + 5, y + 5, w - 10, 11, 5); ctx.fill();
     ctx.font = '900 8px Pretendard, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#3d2506'; ctx.fillText('Lv.' + b.lv, x + w - 9, y + 11);
-    /* 골드 창문 */
-    var winCols = 3, winRows = 1;
-    var ww = 6, wh = 6;
-    var startX = x + w / 2 - (winCols * (ww + 5) - 5) / 2, startY = y + 19;
-    for (var ry = 0; ry < winRows; ry++) for (var rx = 0; rx < winCols; rx++) {
-      var lit = ((b.id * 7 + ry * 3 + rx * 5 + b.lv) % 3) !== 0;
-      ctx.fillStyle = lit ? '#ffd35c' : 'rgba(60,74,108,.55)';
-      ctx.fillRect(startX + rx * (ww + 5), startY + ry * (wh + 4), ww, wh);
-    }
-    /* 유형 아이콘 */
-    ctx.textAlign = 'center';
+    ctx.fillStyle = '#1b2540'; ctx.textAlign = 'center';
     ctx.font = '900 ' + Math.round(Math.min(21, rc.w * 0.3)) + 'px Pretendard, sans-serif';
-    ctx.fillStyle = '#1b2540'; ctx.fillText(def.emoji, x + w / 2, y + h * 0.5);
-    /* 이름 */
+    ctx.fillText(def.emoji, x + w / 2, y + h * 0.48);
     ctx.font = '900 9px Pretendard, sans-serif'; ctx.fillStyle = '#26334f';
-    var nm = (def.short || def.name);
-    if (nm.length > 6) nm = nm.slice(0, 5) + '…';
+    var nm = (def.short || def.name); if (nm.length > 6) nm = nm.slice(0, 5) + '…';
     ctx.fillText(nm, x + w / 2, y + h - 15);
-    /* 진행 바 */
     var pg = def.kind === 'collect' ? (b.ready ? 1 : Math.min(1, (b.tm || 0) / def.cycle)) : Math.min(1, (b.tm || 0) / def.cycle);
     ctx.fillStyle = 'rgba(20,30,54,.35)'; rr67(ctx, x + 6, y + h - 6, w - 12, 3, 1.5); ctx.fill();
     ctx.fillStyle = b.ready ? '#ffd35c' : sc.color; rr67(ctx, x + 6, y + h - 6, Math.max(2, (w - 12) * pg), 3, 1.5); ctx.fill();
-    /* 수확 준비 반짝 배지 */
     if (def.kind === 'collect' && b.ready) {
       var br = 9 + 2.5 * pulse;
       ctx.fillStyle = 'rgba(255,211,92,' + (0.28 + 0.25 * pulse) + ')'; ctx.beginPath(); ctx.arc(x + w - 8, y + 8, br + 5, 0, 6.283); ctx.fill();
@@ -1138,9 +1809,11 @@
       ctx.fillStyle = '#5a3200'; ctx.font = '900 11px Pretendard, sans-serif'; ctx.fillText('!', x + w - 8, y + 9);
     }
   }
+
   function m67CanvasTap(ev) {
     try {
       if (!M67.visible) return;
+      if (M67.preview && M67.preview.on) { toastCity67('👀 미리보기예요 — ★4.0 달성하면 여기에 지을 수 있어요!'); return; }
       var cvs = ev.currentTarget || ev.target; if (!cvs || !cvs.getBoundingClientRect) return;
       var r = cvs.getBoundingClientRect();
       var px = (ev.clientX !== undefined ? ev.clientX : (ev.touches && ev.touches[0] ? ev.touches[0].clientX : 0)) - r.left;
@@ -1182,18 +1855,47 @@
   }
 
   /* ======================================================================
+   * 10b) P1-① 미리보기(구경 모드) — 잠긴 ★4.0 게이트에서 5구역 3D 를 구경만 (건설 불가)
+   * ====================================================================== */
+  function openPreview67(si) {
+    try {
+      if (!CITY_PUBLIC_ENABLED) return { ok: false, reason: 'disabled' };
+      si = si | 0; if (si < 0 || si >= M67_SECTORS.length) si = 0;
+      M67.preview.on = true; M67.preview.si = si;
+      try { closeModal(); } catch (e0) {}
+      try { flush67(); } catch (e1) {}
+      applyMode67();
+      try { toastCity67('👀 ' + M67_SECTORS[si].name + ' 미리보기 — ★4.0 달성하면 지을 수 있어요!'); } catch (e2) {}
+      return { ok: true, on: true, si: si };
+    } catch (e) { M67.stats.errors++; return { ok: false }; }
+  }
+  function closePreview67(silent) {
+    try {
+      if (!M67.preview.on) return { ok: true, already: true };
+      M67.preview.on = false;
+      applyMode67();
+      if (!silent) { try { toast67('🏨 1호점으로 돌아왔어요'); } catch (e0) {} }
+      return { ok: true, on: false };
+    } catch (e) { return { ok: false }; }
+  }
+
+  /* ======================================================================
    * 11) 모드 적용 (호텔 ↔ 시티 화면)
    * ====================================================================== */
   function applyMode67() {
     try {
       injectStyle67();
       ensureSwitch67(); ensureCity67();
+      ensureAtlas67();
       var st = state67();
-      var on = !!(st.unlocked && st.cur === 'city');
+      if (!CITY_PUBLIC_ENABLED) { M67.preview.on = false; }
+      var pv = CITY_PUBLIC_ENABLED && !!(M67.preview && M67.preview.on);
+      var on = CITY_PUBLIC_ENABLED && (pv || !!(st.unlocked && st.cur === 'city'));
       var was = M67.visible;
       M67.visible = on;
       if (document.body && document.body.classList) document.body.classList.toggle('m67-city', on);
-      var ov = document.getElementById('m67City'); if (ov) ov.hidden = !on;
+      var ov = document.getElementById('m67City'); if (ov) { ov.hidden = !on; if (ov.classList) ov.classList.toggle('m67-pv', pv); }
+      var pvb = document.getElementById('m67PvBar'); if (pvb) pvb.hidden = !pv;
       syncSwitch67(); updateHud67();
       if (on) {
         if (!was) { M67.lastTs = 0; M67.hudAt = 0; }
@@ -1216,6 +1918,7 @@
         ev.preventDefault(); ev.stopPropagation();
         var target = sw.getAttribute('data-m67sw');
         if (target === 'city' && !state67().unlocked) { openUnlock67(); return; }
+        if (target === 'hotel' && M67.preview && M67.preview.on) { closePreview67(); return; }
         if (target === state67().cur) { return; }
         switch67(target); return;
       }
@@ -1224,6 +1927,7 @@
       if (sb) {
         ev.preventDefault(); ev.stopPropagation();
         var si = parseInt(sb.getAttribute('data-m67sec'), 10) | 0;
+        if (M67.preview && M67.preview.on) { M67.preview.si = si; try { closeModal(); } catch (ePV0) {} updateHud67(); renderNow67(); try { toastCity67('👀 ' + M67_SECTORS[si].name + ' 미리보기'); } catch (ePV1) {} return; }
         var sec = state67().city ? state67().city.sectors[si] : null;
         if (sec && sec.unlocked) switchSector67(si); else openSectorUnlock67(si);
         return;
@@ -1232,6 +1936,7 @@
       var qk = t.closest('[data-m67quick]');
       if (qk) {
         ev.preventDefault(); ev.stopPropagation();
+        if (M67.preview && M67.preview.on) { toastCity67('👀 미리보기예요 — ★4.0 달성하면 지을 수 있어요!'); return; }
         var st0 = state67(); if (!st0.unlocked || !st0.city) return;
         var city0 = st0.city; var sec0 = sec67(city0, city0.cur | 0);
         var idx = -1; for (var k = 0; k < M67_BAL.gridW * M67_BAL.gridH; k++) { if (facAt67(sec0, k) === -1) { idx = k; break; } }
@@ -1243,6 +1948,8 @@
       if (a) {
         var act = a.getAttribute('data-m67act');
         ev.preventDefault(); ev.stopPropagation();
+        if (act === 'preview') { var siPV = parseInt(a.getAttribute('data-m67si'), 10) | 0; openPreview67(siPV); return; }
+        if (act === 'pvclose') { closePreview67(); return; }
         if (act === 'unlock') {
           var ur = unlock67();
           if (ur.ok) { try { closeModal(); } catch (e1) {} }
@@ -1268,6 +1975,36 @@
           var cr = collectReady67(bi2);
           if (cr.ok) { try { openBuilding67(bi2); } catch (e7) {} renderNow67(); }
           return;
+        }
+        if (act === 'quick') {
+          if (M67.preview && M67.preview.on) { toastCity67('👀 미리보기예요 — ★4.0 달성하면 지을 수 있어요!'); return; }
+          var stQ = state67(); var cityQ = stQ.city; if (!stQ.unlocked || !cityQ) return;
+          var modeQ = a.getAttribute('data-m67mode') || 'collect';
+          if (modeQ === 'collect') {
+            var totQ = 0, cntQ = 0;
+            for (var sq = 0; sq < cityQ.sectors.length; sq++) {
+              var secQ = cityQ.sectors[sq]; if (!secQ || !secQ.unlocked) continue;
+              for (var bq = 0; bq < secQ.buildings.length; bq++) {
+                var bbq = secQ.buildings[bq]; var ddq = facDef67(sq, bbq);
+                if (ddq && ddq.kind === 'collect' && bbq.ready) { var rrq = collectReady67(bq, sq); if (rrq.ok) { totQ += rrq.income; cntQ++; } }
+              }
+            }
+            if (cntQ > 0) { toastCity67('🧺 ' + cntQ + '건 수확 완료 · +' + fmt67(Math.round(totQ)) + '원'); updateHud67(); renderNow67(); }
+            else toastCity67('🧺 수확 대기 중인 시설이 없어요');
+            return;
+          }
+          if (modeQ === 'upgrade') {
+            var biq = parseInt(a.getAttribute('data-m67idx'), 10) | 0;
+            var urq = upgrade67(biq);
+            if (urq.ok) { updateHud67(); renderNow67(); }
+            return;
+          }
+          toastCity67('🏆 이미 모든 시설이 최고 등급이에요!');
+          return;
+        }
+        if (act === 'quickbuild') {
+          if (M67.preview && M67.preview.on) { toastCity67('👀 미리보기예요 — ★4.0 달성하면 지을 수 있어요!'); return; }
+          openBuild67(-1); return;
         }
         if (act === 'close') { try { closeModal(); } catch (e8) {} return; }
         if (act === 'secunlock') {
@@ -1325,6 +2062,7 @@
         if (ok && typeof G !== 'undefined' && G) {
           G.m67 = norm67(snapArg && snapArg.m67);
           M67.floats = []; M67.lastTs = 0;
+          if (G.m67.city && G.m67.cur === 'city') { try { G.m67.city.lastAt = Date.now(); } catch (eLA1) {} }
           if (G.m67.unlocked) { try { ledgerEnsure67(); } catch (eL) {} }
           applyMode67();
         }
@@ -1353,9 +2091,25 @@
   /* ======================================================================
    * 14) 부트
    * ====================================================================== */
+  /* M6.7.1 — 타이틀 화면 저장 안내 한 줄 (항상 표시 · 겹침 0px) */
+  function injectSaveNote67() {
+    try {
+      var card = document.querySelector('.m34-intro-card'); if (!card) return null;
+      var note = document.getElementById('m671SaveNote');
+      if (!note) {
+        note = document.createElement('div');
+        note.id = 'm671SaveNote'; note.className = 'm671-save-note';
+        note.setAttribute('role', 'note');
+        note.textContent = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요';
+        var cp = card.querySelector('.m34-copyright');
+        if (cp && cp.parentNode === card) card.insertBefore(note, cp); else card.appendChild(note);
+      }
+      return note;
+    } catch (e) { return null; }
+  }
   function boot67() {
     try {
-      injectStyle67(); ensureSwitch67(); ensureCity67();
+      injectStyle67(); injectSaveNote67(); ensureSwitch67(); ensureCity67();
       try { if (window.__HA_M66__ && typeof window.__HA_M66__.openRoadmap === 'function' && !window.__HA_M66__.openRoadmap.__m67wrapped) {
         var o = window.__HA_M66__.openRoadmap;
         var w = function () { var r = o.apply(this, arguments); try { patchRoadmap67(); } catch (e) {} return r; };
@@ -1449,6 +2203,21 @@
     mode: applyMode67,
     draw: draw67,
     geom: function () { try { var cv = document.getElementById('m67Canvas'); return cv ? geom67(cv) : null; } catch (e) { return null; } },
-    resetStats: function () { for (var k in M67.stats) M67.stats[k] = 0; }
+    resetStats: function () { for (var k in M67.stats) M67.stats[k] = 0; },
+    openPreview: openPreview67,
+    closePreview: closePreview67,
+    preview: function () { return { on: !!(M67.preview && M67.preview.on), si: (M67.preview.si | 0) }; },
+    atlas: function () { return { ready: !!M67_SPR_READY, err: M67_SPR_ERR, has: !!(M67_ATLAS && M67_ATLAS.uri), w: M67_ATLAS ? M67_ATLAS.w : 0, h: M67_ATLAS ? M67_ATLAS.h : 0, cw: M67_ATLAS ? M67_ATLAS.cw : 0, ch: M67_ATLAS ? M67_ATLAS.ch : 0, designW: M67_ATLAS ? M67_ATLAS.designW : 0, count: sprKeys67().length, keys: sprKeys67(), sprites: M67_ATLAS ? M67_ATLAS.sprites : null, drawn: M67.sprDrawn || 0, fallback: M67.sprFallback || 0 }; },
+    spriteFor: function (si, facId) { try { var sc = M67_SECTORS[si | 0]; var f = M67_FAC[sc.key] && M67_FAC[sc.key][facId]; return f ? (f.spr || null) : null; } catch (e) { return null; } },
+    synergyTotal: function (si, bi) { try { var st = state67(); var city = st.city; var sec = sec67(city, si | 0); var b = sec && sec.buildings[bi | 0]; if (!b) return null; var t = synergyTotal67(city, si | 0, b); return { pct: t.pct, parts: t.parts, line: synergyLine67(city, si | 0, b) }; } catch (e) { return null; } },
+    afterPayLine: afterPayLine67,
+    bgSettle: function (nowMs) { return settleBg67(nowMs); },
+    setLastAt: function (ms) { try { var c = state67().city; if (c) { c.lastAt = ms; return true; } return false; } catch (e) { return false; } },
+    bgInfo: function () { try { var c = state67().city; return c ? { lastAt: c.lastAt || 0, bgSeq: c.bgSeq | 0, cap: bgCap67(), settles: M67.stats.bgSettles || 0, paid: M67.stats.bgPaid || 0 } : null; } catch (e) { return null; } },
+    updateSum: function () { try { var st = state67(); if (st.city) updateSum67(st.city, st.city.cur | 0); } catch (e) {} },
+    cityPublic: function () { return !!CITY_PUBLIC_ENABLED; },
+    saveNote: function () { try { var n = document.getElementById('m671SaveNote'); return n ? n.textContent : null; } catch (e) { return null; } },
+    alive: function () { return { cw: M67_ALIVE?M67_ALIVE.cw:0, ch: M67_ALIVE?M67_ALIVE.ch:0, ax: M67_ALIVE?M67_ALIVE.ax:0, ay: M67_ALIVE?M67_ALIVE.ay:0, cssH: M67_ALIVE?M67_ALIVE.cssH:null, fitH: M67_ALIVE?M67_ALIVE.fitH:null, ready: !!M67_ALIVE_READY, err: M67_ALIVE_ERR, has: !!(M67_ALIVE && M67_ALIVE.uri), count: M67_ALIVE && M67_ALIVE.sprites ? Object.keys(M67_ALIVE.sprites).length : 0, workers: M67.aliveWorkers || 0, agvs: M67.aliveAgvs || 0, boxes: M67.aliveBoxes || 0, dirs: M67_ALIVE ? M67_ALIVE.dirs : 0, frames: M67_ALIVE ? M67_ALIVE.frames : 0, angles: M67_ALIVE ? M67_ALIVE.angles : null, sprites: M67_ALIVE ? M67_ALIVE.sprites : null }; },
+    animKey: function (si, facId) { try { var sc = M67_SECTORS[si | 0]; var f = M67_FAC[sc.key] && M67_FAC[sc.key][facId]; if (!f) return null; return animSprKey67(f, { lv: 1, id: 1 }, performance.now() / 1000); } catch (e) { return null; } }
   };
 })();

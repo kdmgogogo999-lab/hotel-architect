@@ -25,7 +25,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m664_tmp'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.0'
+BUILD = 'M6.7.1'
 
 sys.path.insert(0, str(PROJ / 'tests'))
 import m663_store_rc_qa as m663qa  # compose() · clean_scan() 재사용
