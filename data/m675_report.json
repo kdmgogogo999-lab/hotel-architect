@@ -1,5 +1,5 @@
 {
- "build": "M6.7.5",
+ "build": "M6.7.6",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -32,7 +32,7 @@
    "hit_count": 0,
    "pass": true
   },
-  "index_bytes": 3637160
+  "index_bytes": 3642045
  },
  "S1": {
   "title": {
@@ -105,7 +105,7 @@
      "draws": 0
     },
     "lastDraw": null,
-    "createdAt": "2027-01-01T01:50:13.400Z"
+    "createdAt": "2027-01-01T02:32:55.027Z"
    },
    "banner": "can",
    "status": "오늘 가능",
@@ -238,7 +238,7 @@
      "draws": 0
     },
     "lastDraw": null,
-    "createdAt": "2027-01-01T01:50:10.565Z"
+    "createdAt": "2027-01-01T02:32:52.304Z"
    }
   },
   "dup_banner": {
@@ -265,7 +265,7 @@
      "draws": 0
     },
     "lastDraw": null,
-    "createdAt": "2027-01-01T01:50:10.565Z"
+    "createdAt": "2027-01-01T02:32:52.304Z"
    },
    "banner": "done",
    "status": "오늘 완료 · 내일 또 와요!",
@@ -314,6 +314,7 @@
   "notes": {
    "open": true,
    "vers": [
+    "v6.7.6",
     "v6.7.5",
     "v6.7.4",
     "v6.7.3",
@@ -321,9 +322,9 @@
     "v6.7.1",
     "v6.6.5"
    ],
-   "firstTxt": "v6.7.5 최신 📅 타이틀 출석 도장 확인창이 바로 사라지던 문제를 고쳤어요 🎉 첫 화면에 출석 이벤트 배너 추가 — 매일 +1,000원 · 7일 완주하면 🎰 랜덤 직원!",
+   "firstTxt": "v6.7.6 최신 ✨ 달력 대신 깔끔한 '1일차' 배지로 변경했어요 💰 출석 보상 적용 즉시 호텔 목록 잔액도 바로 갱신됩니다 🎟️ 7일 완주하면 다음 주 1일차부터 다시 시작!",
    "latest": true,
-   "has674": true
+   "has675": true
   },
   "short": {
    "banner": [

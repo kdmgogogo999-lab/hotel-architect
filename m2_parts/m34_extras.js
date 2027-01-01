@@ -1605,6 +1605,8 @@
       openMonthly: m34OpenMonthly,
       closeMonthly: m34CloseMonthly,
       showIntro: m34ShowIntro,
+      /* M6.7.6 — 타이틀 호텔 슬롯 카드(잔액·일차)만 다시 그린다 (타이틀 열지 않음 · 감싼 m34RenderIntro 동적 호출) */
+      refreshIntro: function () { try { return m34RenderIntro(); } catch (eRI) { return false; } },
       getTool: function () { return tool; },
       enterGame: m34EnterGame,
       isIntroOpen: function () { return m34IntroOpen; },

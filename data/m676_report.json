@@ -1,0 +1,601 @@
+{
+ "build": "M6.7.6",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "part_build": true,
+   "no_calendar_emoji_in_attendance": true,
+   "day_badge_tokens": true,
+   "no_old_calendar_icon_slot": true,
+   "week_badge_tokens": true,
+   "header_badge": true,
+   "sync_fn": true,
+   "banner_kept": true,
+   "rank_kept": true,
+   "notes_676": true,
+   "notes_676_no_cal": true,
+   "notes_order": true,
+   "notes_675_not_latest": true,
+   "no_dialog_apis": true,
+   "no_personal_new_parts": true,
+   "no_spoiler_new_parts": true,
+   "confirm_copy": true,
+   "save_note_kept": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  },
+  "index_bytes": 3642045
+ },
+ "S1": {
+  "title": {
+   "build": "M6.7.6",
+   "headTxt": "🎁 주간 출석 도장",
+   "weekTxt": "1주차 · 0/7일",
+   "cell8": {
+    "txt": "1주차 7일 완주",
+    "t": "1주차",
+    "s": "7일 완주",
+    "ico": 0,
+    "oldSpans": 0,
+    "sw": 71,
+    "cw": 71,
+    "sh": 48,
+    "ch": 48,
+    "bg": "linear-gradient(rgb(255, 249, 239), rgb(255, 231, 203))",
+    "radius": "10px",
+    "border": "rgb(242, 160, 76)",
+    "badgeRect": [
+     286.3,
+     601.3,
+     332.5,
+     632.3
+    ],
+    "cellRect": [
+     272.8,
+     591.8,
+     346,
+     641.8
+    ],
+    "badgeScroll": [
+     44,
+     44,
+     29,
+     29
+    ]
+   },
+   "card": [
+    14,
+    48.2,
+    370,
+    775.8
+   ],
+   "cardScroll": [
+    726,
+    726
+   ],
+   "banner": [
+    29,
+    423.5,
+    355,
+    496.4
+   ],
+   "inline": [
+    29,
+    504.4,
+    355,
+    667.8
+   ],
+   "bannerState": "can",
+   "bannerTxt": "🎉 EVENT 오늘 가능 출석 도장 찍고 매일 +1,000원! 7일 완주하면 🎰 랜덤 직원!",
+   "note": [
+    64.8,
+    712.8,
+    319.3,
+    737.8
+   ],
+   "cr": [
+    29,
+    749.8,
+    355,
+    764.8
+   ],
+   "noteTxt": "💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요",
+   "rankText": "🏆 랭킹/인증",
+   "notesText": "🆕 업데이트 소식"
+  },
+  "cells": [
+   {
+    "id": "m674InCell1",
+    "tag": "BUTTON",
+    "rect": [
+     38,
+     536.8,
+     111.3,
+     586.8
+    ],
+    "text": "1일 · 오늘 👆 +1,000",
+    "sw": 71,
+    "cw": 71,
+    "sh": 48,
+    "ch": 48
+   },
+   {
+    "id": "m674InCell2",
+    "tag": "DIV",
+    "rect": [
+     116.3,
+     536.8,
+     189.5,
+     586.8
+    ],
+    "text": "2일 🎁 +1,000",
+    "sw": 71,
+    "cw": 71,
+    "sh": 48,
+    "ch": 48
+   },
+   {
+    "id": "m674InCell3",
+    "tag": "DIV",
+    "rect": [
+     194.5,
+     536.8,
+     267.8,
+     586.8
+    ],
+    "text": "3일 🎁 +1,000",
+    "sw": 71,
+    "cw": 71,
+    "sh": 48,
+    "ch": 48
+   },
+   {
+    "id": "m674InCell4",
+    "tag": "DIV",
+    "rect": [
+     272.8,
+     536.8,
+     346,
+     586.8
+    ],
+    "text": "4일 🎁 +1,000",
+    "sw": 71,
+    "cw": 71,
+    "sh": 48,
+    "ch": 48
+   },
+   {
+    "id": "m674InCell5",
+    "tag": "DIV",
+    "rect": [
+     38,
+     591.8,
+     111.3,
+     641.8
+    ],
+    "text": "5일 🎁 +1,000",
+    "sw": 71,
+    "cw": 71,
+    "sh": 48,
+    "ch": 48
+   },
+   {
+    "id": "m674InCell6",
+    "tag": "DIV",
+    "rect": [
+     116.3,
+     591.8,
+     189.5,
+     641.8
+    ],
+    "text": "6일 🎁 +1,000",
+    "sw": 71,
+    "cw": 71,
+    "sh": 48,
+    "ch": 48
+   },
+   {
+    "id": "m674InCell7",
+    "tag": "DIV",
+    "rect": [
+     194.5,
+     591.8,
+     267.8,
+     641.8
+    ],
+    "text": "7일차 🎰 직원 뽑기",
+    "sw": 71,
+    "cw": 71,
+    "sh": 48,
+    "ch": 48
+   },
+   {
+    "id": "",
+    "tag": "DIV",
+    "rect": [
+     272.8,
+     591.8,
+     346,
+     641.8
+    ],
+    "text": "1주차 7일 완주",
+    "sw": 71,
+    "cw": 71,
+    "sh": 48,
+    "ch": 48
+   }
+  ],
+  "shot": "/workspace/hotel-architect-project/screenshots/m676_title_no_july17.png"
+ },
+ "S2": {
+  "pre": {
+   "hudTxt": "💰 3,000",
+   "slotTxt": "새 호텔",
+   "allSlots": [
+    "새 호텔"
+   ],
+   "hudCash": 3000,
+   "slotCash": null,
+   "slotDay": null,
+   "cash": 3000,
+   "gday": 1
+  },
+  "confirm": {
+   "open": true,
+   "hidden": false,
+   "txt": "1일차 DAY 1 1일차 출석 도장 지금 선택한 호텔('나의 첫 호텔')에 적용할까요? 보상 현금 +1,000원 취소 적용하기",
+   "html": "<div class=\"m674a-cf-dim\" id=\"m674AttConfirmDim\" aria-hidden=\"true\"></div><div class=\"m674a-cf-card\" role=\"document\"><div class=\"m674a-cf-badge\" id=\"m674AttConfirmEmoji\" aria-hidden=\"true\"><span class=\"m674a-cf-ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9.2\" fill=\"none\" stroke=\"#d8563c\" stroke-width=\"2.1\"></circle><path d=\"M7.6 12.5l3 3 5.8-6.4\" fill=\"none\" stroke=\"#d8563c\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span><span class=\"m674a-cf-txt\"><span class=\"m674a-cf-day\" id=\"m674AttConfirmDay\">1일차</span><span class=\"m674a-cf-en\" id=\"m674AttConfirmDayEn\">DAY 1</span></span></div><div class=\"m674a-cf-ttl\" id=\"m674AttConfirmTitle\">1일차 출석 도장</div><div class=\"m674a-cf-msg\" id=\"m674AttConfirmMsg\">지금 선택한 호텔('나의 첫 호텔')에 적용할까요?</div><div class=\"m674a-cf-rew\"><span>보상</span><span id=\"m674AttConfirmRew\">현금 +1,000원</span></div><div class=\"m674a-cf-btns\"><button type=\"button\" class=\"m674a-cbtn cancel\" id=\"m674AttConfirmCancel\">취소</button><button type=\"button\" class=\"m674a-cbtn ok\" id=\"m674AttConfirmOk\">적용하기</button></div></div>",
+   "title": "1일차 출석 도장",
+   "msg": "지금 선택한 호텔('나의 첫 호텔')에 적용할까요?",
+   "rew": "현금 +1,000원",
+   "badgeCls": "m674a-cf-badge",
+   "day": "1일차",
+   "en": "DAY 1",
+   "badgeTxt": "1일차 DAY 1",
+   "svg": 1,
+   "svgPath": 223,
+   "radius": "18px",
+   "bg": "linear-gradient(135deg, rgb(255, 249, 240) 0%, rgb(255, 232, 207) 55%, rgb(255, 215, 173) 100%)",
+   "border": "rgb(240, 164, 90)",
+   "badgeRect": [
+    137,
+    319,
+    247,
+    366
+   ],
+   "cardRect": [
+    36,
+    302,
+    348,
+    522
+   ],
+   "badgeScroll": [
+    108,
+    108,
+    45,
+    45
+   ],
+   "hasCal": false
+  },
+  "after_3s": {
+   "open": true,
+   "hidden": false,
+   "txt": "1일차 DAY 1 1일차 출석 도장 지금 선택한 호텔('나의 첫 호텔')에 적용할까요? 보상 현금 +1,000원 취소 적용하기",
+   "html": "<div class=\"m674a-cf-dim\" id=\"m674AttConfirmDim\" aria-hidden=\"true\"></div><div class=\"m674a-cf-card\" role=\"document\"><div class=\"m674a-cf-badge\" id=\"m674AttConfirmEmoji\" aria-hidden=\"true\"><span class=\"m674a-cf-ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9.2\" fill=\"none\" stroke=\"#d8563c\" stroke-width=\"2.1\"></circle><path d=\"M7.6 12.5l3 3 5.8-6.4\" fill=\"none\" stroke=\"#d8563c\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span><span class=\"m674a-cf-txt\"><span class=\"m674a-cf-day\" id=\"m674AttConfirmDay\">1일차</span><span class=\"m674a-cf-en\" id=\"m674AttConfirmDayEn\">DAY 1</span></span></div><div class=\"m674a-cf-ttl\" id=\"m674AttConfirmTitle\">1일차 출석 도장</div><div class=\"m674a-cf-msg\" id=\"m674AttConfirmMsg\">지금 선택한 호텔('나의 첫 호텔')에 적용할까요?</div><div class=\"m674a-cf-rew\"><span>보상</span><span id=\"m674AttConfirmRew\">현금 +1,000원</span></div><div class=\"m674a-cf-btns\"><button type=\"button\" class=\"m674a-cbtn cancel\" id=\"m674AttConfirmCancel\">취소</button><button type=\"button\" class=\"m674a-cbtn ok\" id=\"m674AttConfirmOk\">적용하기</button></div></div>",
+   "title": "1일차 출석 도장",
+   "msg": "지금 선택한 호텔('나의 첫 호텔')에 적용할까요?",
+   "rew": "현금 +1,000원",
+   "badgeCls": "m674a-cf-badge",
+   "day": "1일차",
+   "en": "DAY 1",
+   "badgeTxt": "1일차 DAY 1",
+   "svg": 1,
+   "svgPath": 223,
+   "radius": "18px",
+   "bg": "linear-gradient(135deg, rgb(255, 249, 240) 0%, rgb(255, 232, 207) 55%, rgb(255, 215, 173) 100%)",
+   "border": "rgb(240, 164, 90)",
+   "badgeRect": [
+    137,
+    319,
+    247,
+    366
+   ],
+   "cardRect": [
+    36,
+    302,
+    348,
+    522
+   ],
+   "badgeScroll": [
+    108,
+    108,
+    45,
+    45
+   ],
+   "hasCal": false
+  },
+  "applied": {
+   "hudTxt": "💰 4,000",
+   "slotTxt": "1일차 · 4,000원",
+   "allSlots": [
+    "1일차 · 4,000원"
+   ],
+   "hudCash": 4000,
+   "slotCash": 4000,
+   "slotDay": 1,
+   "cash": 4000,
+   "gday": 1
+  },
+  "done_ui": {
+   "cell1Done": true,
+   "stamp": true,
+   "bannerState": "done",
+   "msg": "✅ 오늘 1일차 도장 완료! 내일 또 찍어요"
+  },
+  "reload": {
+   "hudTxt": "💰 4,000",
+   "slotTxt": "1일차 · 4,000원",
+   "allSlots": [
+    "1일차 · 4,000원"
+   ],
+   "hudCash": 4000,
+   "slotCash": 4000,
+   "slotDay": 1,
+   "cash": 4000,
+   "gday": 1
+  },
+  "confirm2": {
+   "open": true,
+   "hidden": false,
+   "txt": "2일차 DAY 2 2일차 출석 도장 지금 선택한 호텔('나의 첫 호텔')에 적용할까요? 보상 현금 +1,000원 취소 적용하기",
+   "html": "<div class=\"m674a-cf-dim\" id=\"m674AttConfirmDim\" aria-hidden=\"true\"></div><div class=\"m674a-cf-card\" role=\"document\"><div class=\"m674a-cf-badge\" id=\"m674AttConfirmEmoji\" aria-hidden=\"true\"><span class=\"m674a-cf-ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9.2\" fill=\"none\" stroke=\"#d8563c\" stroke-width=\"2.1\"></circle><path d=\"M7.6 12.5l3 3 5.8-6.4\" fill=\"none\" stroke=\"#d8563c\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span><span class=\"m674a-cf-txt\"><span class=\"m674a-cf-day\" id=\"m674AttConfirmDay\">2일차</span><span class=\"m674a-cf-en\" id=\"m674AttConfirmDayEn\">DAY 2</span></span></div><div class=\"m674a-cf-ttl\" id=\"m674AttConfirmTitle\">2일차 출석 도장</div><div class=\"m674a-cf-msg\" id=\"m674AttConfirmMsg\">지금 선택한 호텔('나의 첫 호텔')에 적용할까요?</div><div class=\"m674a-cf-rew\"><span>보상</span><span id=\"m674AttConfirmRew\">현금 +1,000원</span></div><div class=\"m674a-cf-btns\"><button type=\"button\" class=\"m674a-cbtn cancel\" id=\"m674AttConfirmCancel\">취소</button><button type=\"button\" class=\"m674a-cbtn ok\" id=\"m674AttConfirmOk\">적용하기</button></div></div>",
+   "title": "2일차 출석 도장",
+   "msg": "지금 선택한 호텔('나의 첫 호텔')에 적용할까요?",
+   "rew": "현금 +1,000원",
+   "badgeCls": "m674a-cf-badge",
+   "day": "2일차",
+   "en": "DAY 2",
+   "badgeTxt": "2일차 DAY 2",
+   "svg": 1,
+   "svgPath": 223,
+   "radius": "18px",
+   "bg": "linear-gradient(135deg, rgb(255, 249, 240) 0%, rgb(255, 232, 207) 55%, rgb(255, 215, 173) 100%)",
+   "border": "rgb(240, 164, 90)",
+   "badgeRect": [
+    137,
+    319,
+    247,
+    366
+   ],
+   "cardRect": [
+    36,
+    302,
+    348,
+    522
+   ],
+   "badgeScroll": [
+    108,
+    108,
+    45,
+    45
+   ],
+   "hasCal": false
+  },
+  "applied2": {
+   "hudTxt": "💰 5,000",
+   "slotTxt": "1일차 · 5,000원",
+   "allSlots": [
+    "1일차 · 5,000원"
+   ],
+   "hudCash": 5000,
+   "slotCash": 5000,
+   "slotDay": 1,
+   "cash": 5000,
+   "gday": 1
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m676_confirm_day1_badge.png"
+ },
+ "S3": {
+  "days": [
+   {
+    "d": 1,
+    "cash": 4000,
+    "diff": 1000
+   },
+   {
+    "d": 2,
+    "cash": 5000,
+    "diff": 1000
+   },
+   {
+    "d": 3,
+    "cash": 6000,
+    "diff": 1000
+   },
+   {
+    "d": 4,
+    "cash": 7000,
+    "diff": 1000
+   },
+   {
+    "d": 5,
+    "cash": 8000,
+    "diff": 1000
+   },
+   {
+    "d": 6,
+    "cash": 9000,
+    "diff": 1000
+   }
+  ],
+  "confirm7": {
+   "day": "7일차",
+   "en": "완주 · DAY 7",
+   "rew": "🎰 랜덤 직원 1명 뽑기"
+  },
+  "stamp7": {
+   "week": 1,
+   "day": 7,
+   "drawReady": true
+  },
+  "roll": {
+   "rolling": true,
+   "dur": 2003
+  },
+  "reset_state": {
+   "week": 2,
+   "day": 0,
+   "dates": [],
+   "drawReady": false,
+   "lastStampDate": "2027-01-07",
+   "totals": {
+    "stamps": 7,
+    "weeks": 1,
+    "draws": 1
+   }
+  },
+  "reset_ui": {
+   "week": "2주차 · 0/7일",
+   "inlineWeek": "2주차 · 0/7일",
+   "cell8": {
+    "txt": "2주차 7일 완주",
+    "t": "2주차",
+    "s": "7일 완주",
+    "ready": false
+   },
+   "inlineCell8": {
+    "txt": "2주차 7일 완주",
+    "t": "2주차",
+    "s": "7일 완주",
+    "ready": false
+   },
+   "m1": {
+    "tag": "DIV",
+    "txt": "1일 🎁 +1,000",
+    "done": false,
+    "next": false,
+    "ready": false,
+    "stamp": false,
+    "ico": "🎁"
+   },
+   "i1": {
+    "tag": "DIV",
+    "txt": "1일 🎁 +1,000",
+    "done": false,
+    "next": false,
+    "ready": false,
+    "stamp": false,
+    "ico": "🎁"
+   },
+   "action": "🎉 완주 완료! 내일부터 새 주차 도장",
+   "actionMode": "done",
+   "actionDis": true,
+   "msg": "🎉 이번 주 완주! 새 주차 도장은 내일부터 찍을 수 있어요.",
+   "inlineMsg": "🎉 이번 주 완주! 새 주차 도장은 내일부터 찍을 수 있어요",
+   "banner": "done",
+   "status": "오늘 완료 · 내일 또 와요!"
+  },
+  "guards": {
+   "draw": {
+    "ok": false,
+    "reason": "notReady"
+   },
+   "stamp": {
+    "ok": false,
+    "reason": "already"
+   },
+   "day": 0,
+   "week": 2
+  },
+  "reload_same_day": {
+   "state": {
+    "week": 2,
+    "day": 0,
+    "drawReady": false,
+    "lastStampDate": "2027-01-07"
+   },
+   "ui": {
+    "inlineWeek": "2주차 · 0/7일",
+    "inlineCell8": {
+     "txt": "2주차 7일 완주",
+     "t": "2주차",
+     "s": "7일 완주",
+     "ready": false
+    },
+    "i1": {
+     "tag": "DIV",
+     "txt": "1일 🎁 +1,000",
+     "done": false,
+     "next": false,
+     "ready": false,
+     "stamp": false,
+     "ico": "🎁"
+    },
+    "banner": "done"
+   }
+  },
+  "next_day": {
+   "confirm": {
+    "day": "1일차",
+    "en": "DAY 1",
+    "badgeTxt": "1일차 DAY 1",
+    "rew": "현금 +1,000원",
+    "title": "1일차 출석 도장"
+   },
+   "applied": {
+    "week": 2,
+    "day": 1,
+    "cash": 10000,
+    "hud": "💰 10,000",
+    "slot": "1일차 · 10,000원"
+   },
+   "ui": {
+    "inlineWeek": "2주차 · 1/7일",
+    "inlineCell8": {
+     "txt": "2주차 7일 완주",
+     "t": "2주차",
+     "s": "7일 완주",
+     "ready": false
+    },
+    "i1": {
+     "tag": "DIV",
+     "txt": "1일 출석 완료 쾅!",
+     "done": true,
+     "next": false,
+     "ready": false,
+     "stamp": true,
+     "ico": ""
+    }
+   }
+  },
+  "reload_day1": {
+   "state": {
+    "week": 2,
+    "day": 1
+   },
+   "ui": {
+    "inlineWeek": "2주차 · 1/7일",
+    "i1": {
+     "tag": "DIV",
+     "txt": "1일 출석 완료",
+     "done": true,
+     "next": false,
+     "ready": false,
+     "stamp": true,
+     "ico": ""
+    }
+   }
+  }
+ }
+}

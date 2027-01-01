@@ -6,11 +6,16 @@
 
 ---
 
-## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.5`)
+## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.6`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.7.5 「나홀로 호텔 키우기」 🐞 1호점 도장 확인창 즉시 사라짐 수정 + 🎉 타이틀 이벤트 배너**
+- 현재 빌드: **M6.7.6 「나홀로 호텔 키우기」 ✨ 1호점 '1일차' 배지 교체 + 💰 출석 보상 즉시 잔액 동기화**
+  - [M6.7.6 · 동명님 #18348] `m2_parts/m674_attendance.js` — 달력 이모지(📅) 제거: 출석판 헤더 `🎁 주간 출석 도장` · 모달 헤더 `🎁 출석 도장` · 8번째 요약 칸 크림/코랄 커스텀 텍스트 배지 `1주차` / `7일 완주`(완주 시 `7일 완주` / `뽑기 열림`) · 확인 모달 상단 `1일차` ~ `7일차` + `DAY 1` ~ `DAY 7` 커스텀 둥근 배지 + 도장(체크) SVG 아이콘(`confirmBadgeHtml` · `STAMP_SVG`) · `m674_attendance.js` 내 `📅` 0건
+  - [M6.7.6 · 셋톡 P2 #621·#622] 출석 보상 적용·저장 직후 `refreshBalanceUi()` 한 함수로 HUD(`#moneyPill`) + 타이틀 호텔 슬롯 카드 잔액을 reload 없이 즉시 동기화 — `__HA_M34__.refreshIntro()`(m34RenderIntro 동적 호출 · `m34_extras.js`) · 7일 완주 후 주차/일차 표시도 즉시 갱신 · 새 저장 키 0
+  - [M6.7.6 · 동명님 #18366] 7일차 🎰 랜덤 직원 뽑기 종료 → 정확히 다음 주차 `1일차`로 리셋(week+1 · day 0 · dates [] · drawReady false · 같은 날 중복 차단 · 다음 날 1일차 `+1,000원` · reload 유지) — `tests/m676_day_badge_sync_qa.py` S3
+  - [M6.7.6] `m673_patch_notes.js` v6.7.6 추가(✨/🎟️ 이모지만 · v6.7.5 `latest:false`) · `build_m3.py`/`m3_ui_extra.js`/`m3_view.js`/`m674_ranking.js` BUILD=M6.7.6 · 검증 `tests/m676_day_badge_sync_qa.py`(S0~S3) · 회귀 `tests/verify_m1.py`(18/18)·`tests/m674_ranking_attendance_qa.py`·`tests/m673_patch_notes_qa.py` · 스크린샷 `screenshots/m676_title_no_july17.png`·`screenshots/m676_confirm_day1_badge.png` · 노트 `M6_7_6_NOTES.md`
+- 이전 빌드: **M6.7.5 「나홀로 호텔 키우기」 🐞 1호점 도장 확인창 즉시 사라짐 수정 + 🎉 타이틀 이벤트 배너**
   - [M6.7.5 · 동명님 #18214] `m2_parts/m674_attendance.js` — 원인: `tick()` 이 `introVisible()` 인 동안 매 tick(300ms) `closeConfirm('introHidden')` → 타이틀 인라인 출석판에서 연 확인 모달이 즉시 닫힘 · 수정: 타이틀 false→true 전환에만 자동 닫힘(`introPrev`) · 열림 직후 350ms 배경 탭 무시(`confirmOpenedAt`) · 확인 모달 내부/배경 pointer·touch·click 전파 차단 · 도장 칸 pointer/touch 전파 차단 · `[취소]`/`[적용하기]`/`Escape` 로만 닫힘
   - [M6.7.5 · 이벤트 배너] `#m674EventBanner` — 인라인 출석판 바로 위 코랄/골드 배너 · `🎉 EVENT` 칩 + `출석 도장 찍고 매일 +1,000원!` + `7일 완주하면 🎰 랜덤 직원!` · 상태 배지 `오늘 가능`(빛남) / `오늘 완료 · 내일 또 와요!` / `🎰 뽑기 가능` · 배너 탭 → 오늘 도장 확인 모달 · 384×824 겹침 0px·잘림 0px·스크롤 없음
   - [M6.7.5] `m673_patch_notes.js` v6.7.5 추가 · `build_m3.py`/`m3_ui_extra.js`/`m3_view.js` BUILD=M6.7.5 · 검증 `tests/m675_attendance_fix_qa.py`(S0~S3) · 회귀 `tests/verify_m1.py`(18/18)·`tests/m674_ranking_attendance_qa.py` · 스크린샷 `screenshots/m675_title_event_banner.png`·`m675_confirm_persists.png` · 노트 `M6_7_5_NOTES.md`

@@ -36,7 +36,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m675_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.5'
+BUILD = 'M6.7.6'
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 
@@ -129,7 +129,7 @@ def scenario_s0_static(report):
         'diag_build': f"build: '{BUILD}'" in bld and f"build: '{BUILD}'" in html,
         'm3_boot_build': f"h3DiagSet('build', '{BUILD}')" in ui and f"build: '{BUILD}'" in ui and f"build: '{BUILD}'" in view,
         'm674_parts': 'm674_ranking' in bld and 'm674_attendance' in bld and 'window.__HA_M674__ = {' in html and 'window.__HA_M674_ATT__ = {' in html,
-        'part_build': "var B = 'M6.7.5';" in att_p and "var B = 'M6.7.5';" in rank_p and "var B = 'M6.7.5';" in m673_p,
+        'part_build': "var B = 'M6.7.6';" in att_p and "var B = 'M6.7.6';" in rank_p and "var B = 'M6.7.6';" in m673_p,
         'banner_tokens': all(t in att_p for t in ['m674EventBanner', '🎉 EVENT', '출석 도장 찍고 매일 +1,000원!', '7일 완주하면 🎰 랜덤 직원!',
                                                  '오늘 가능', '오늘 완료 · 내일 또 와요!', 'm674e-banner', 'm674EventStatus']),
         'banner_in_html': 'm674EventBanner' in html and 'm674e-banner' in html and '7일 완주하면 🎰 랜덤 직원!' in html,
@@ -378,18 +378,18 @@ def scenario_s3_banner_tap_and_notes(b, URL, report):
     pg.click('#m673NotesBtn')
     pg.wait_for_timeout(200)
     nt = pg.evaluate("""() => { const m = document.getElementById('m673NotesModal'); const list = document.getElementById('m673NotesList');
-      const first = list.querySelector('[data-m673ver="v6.7.5"]'); const v674 = list.querySelector('[data-m673ver="v6.7.4"]');
+      const first = list.querySelector('[data-m673ver="v6.7.6"]'); const v675 = list.querySelector('[data-m673ver="v6.7.5"]');
       return { open: __HA_M673__.isOpen(), vers: [...m.querySelectorAll('[data-m673ver]')].map(e => e.getAttribute('data-m673ver')),
         firstTxt: first ? first.innerText.replace(/\\s+/g, ' ').trim() : '', latest: first ? !!first.querySelector('.m673-badge') : false,
-        has674: !!v674, txt: list.innerText, ls: JSON.stringify(localStorage) }; }""")
-    print('[S3 notes]', json.dumps({k: nt[k] for k in ('open', 'vers', 'firstTxt', 'latest', 'has674')}, ensure_ascii=False)[:800])
-    assert_true(nt['open'] is True and nt['vers'][0] == 'v6.7.5' and nt['latest'] is True and nt['has674'] is True, ('S3: 최신 소식 v6.7.5 · v6.7.4 유지', nt['vers']))
-    assert_true('확인창' in nt['firstTxt'] and '이벤트 배너' in nt['firstTxt'] and '랜덤 직원' in nt['firstTxt'], ('S3: v6.7.5 항목 내용', nt['firstTxt']))
+        has675: !!v675, txt: list.innerText, ls: JSON.stringify(localStorage) }; }""")
+    print('[S3 notes]', json.dumps({k: nt[k] for k in ('open', 'vers', 'firstTxt', 'latest', 'has675')}, ensure_ascii=False)[:800])
+    assert_true(nt['open'] is True and nt['vers'][0] == 'v6.7.6' and nt['latest'] is True and nt['has675'] is True, ('S3: 최신 소식 v6.7.6 · v6.7.5 유지', nt['vers']))
+    assert_true('1일차' in nt['firstTxt'] and '잔액' in nt['firstTxt'], ('S3: v6.7.6 항목 내용', nt['firstTxt']))
     assert_true('도시' not in nt['txt'], ('S3: 미공개 모드 스포일러 0', nt['txt'][:200]))
     pg.click('#m673NotesClose')
     pg.wait_for_timeout(120)
     assert_true(pg.evaluate("() => !__HA_M673__.isOpen()"), ('S3: 소식 닫기', None))
-    report['S3']['notes'] = {k: nt[k] for k in ('open', 'vers', 'firstTxt', 'latest', 'has674')}
+    report['S3']['notes'] = {k: nt[k] for k in ('open', 'vers', 'firstTxt', 'latest', 'has675')}
 
     # 384×369 짧은 화면: 배너·출석판 렌더 + 좌우 잘림 0 + 서로 겹침 0
     ctx2, pg2, errs2 = boot_title(b, URL, 384, 369)

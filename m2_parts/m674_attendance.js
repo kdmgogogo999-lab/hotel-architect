@@ -1,5 +1,13 @@
 /* =========================================================================
- * M6.7.4 — 📅 주간 출석 도장(1~7일) & 7일 완주 🎰 랜덤 직원 뽑기
+ * M6.7.4 — 주간 출석 도장(1~7일) & 7일 완주 🎰 랜덤 직원 뽑기
+ * M6.7.6 — ✨ "달력 이모지 대신 1일차 배지" + 💰 출석 보상 즉시 잔액 동기화
+ *   · Android/Chrome 노토 이모지의 달력 글리프(July 17)가 크게 그려져 날짜로 오해되던 문제 제거
+ *       - 출석판 헤더: 🎁 주간 출석 도장 · 모달 헤더: 🎁 출석 도장 · 버튼/토스트의 달력 이모지 제거
+ *       - 8번째 요약 칸: 크림/코랄 커스텀 텍스트 배지(`1주차` / `7일 완주` · 완주 시 `7일 완주` / `뽑기 열림`)
+ *       - 확인 모달 상단: `1일차` ~ `7일차` + `DAY 1` ~ `DAY 7` 커스텀 둥근 배지 + 도장(체크) 아이콘
+ *   · 보상 적용·저장 직후 refreshBalanceUi() 한 함수로 HUD + 타이틀 호텔 슬롯 카드 잔액을 즉시 동기화
+ *       (reload 전까지 슬롯 카드가 옛 금액으로 남아 HUD 와 어긋나던 문제 · 7일 완주 후 주차/일차 표시도 즉시 갱신)
+ *       → __HA_M34__.refreshIntro() (m34RenderIntro) 호출 · 새 저장 키 0
  * M6.7.5 — 🐞 타이틀 인라인 도장 칸 탭 시 확인 모달이 즉시 사라지던 버그 수정
  *   · 원인: 300ms tick() 이 타이틀이 열려 있으면(introVisible) 확인 모달을 무조건 closeConfirm('introHidden') →
  *           타이틀 위에서 띄운 확인 모달이 다음 tick(≤300ms)에 바로 닫혔음
@@ -19,7 +27,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.5';
+  var B = 'M6.7.6';
   var KEY = 'ha_m674_att';
   var STYLE_ID = 'm674AttStyle';
   var INLINE_ID = 'm674AttInline';
@@ -31,6 +39,11 @@
   var ROLE_POOL = ['reception', 'cleaner', 'builder', 'repair', 'server', 'chef'];
   var FALLBACK_NAMES = ['지훈', '미소', '태오', '수진', '현수', '하영', '준영', '소민', '기범', '채린', '도현', '유리', '하늘', '은결', '서린', '찬우', '나비', '도담', '아린', '시온'];
   var STAR_W = [{ s: 1, w: 20 }, { s: 2, w: 28 }, { s: 3, w: 29 }, { s: 4, w: 16 }, { s: 5, w: 7 }];
+  /* M6.7.6 — 확인 모달 상단 배지용 도장(체크) 아이콘 — OS 이모지 글리프 편차 없이 항상 같은 모양 */
+  var STAMP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="12" r="9.2" fill="none" stroke="#d8563c" stroke-width="2.1"/>' +
+    '<path d="M7.6 12.5l3 3 5.8-6.4" fill="none" stroke="#d8563c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
 
   var A = {
     build: B,
@@ -190,6 +203,14 @@
         '.m674a-cell.ready{border-style:solid;border-color:#e98a3c;background:linear-gradient(180deg,#fff7e8,#ffe2b8);' +
         'box-shadow:0 0 0 2px rgba(246,165,58,.35);animation:m674Pulse 1.4s ease-in-out infinite;cursor:pointer;}' +
         '.m674a-cell-info{border-style:solid;background:#fff6e4;border-color:#efd9b4;}' +
+        /* M6.7.6 — 8번째 요약 칸: 달력 이모지 대신 크림/코랄 커스텀 텍스트 배지 */
+        '.m674a-wkbadge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 7px;' +
+        'border-radius:10px;border:1.5px solid #f2a04c;background:linear-gradient(180deg,#fff9ef,#ffe7cb);' +
+        'box-sizing:border-box;line-height:1;box-shadow:inset 0 1px 0 #fff;}' +
+        '.m674a-wkbadge .m674a-wk-t{font-family:Jua,Pretendard,sans-serif;font-size:13px;color:#c9583f;line-height:1;' +
+        'white-space:nowrap;letter-spacing:-.1px;}' +
+        '.m674a-wkbadge .m674a-wk-s{font-size:8px;font-weight:900;color:#b0702a;line-height:1;white-space:nowrap;letter-spacing:.1px;}' +
+        '.m674a-wkbadge.ready{border-color:#e8862a;background:linear-gradient(180deg,#fff3dc,#ffd79f);}' +
         '.m674a-stamp{width:26px;height:26px;border-radius:50%;border:2px solid #c94c38;color:#c94c38;' +
         'font-family:Jua,Pretendard,sans-serif;font-size:8.5px;line-height:1;display:flex;align-items:center;justify-content:center;' +
         'transform:rotate(-10deg);background:rgba(255,255,255,.62);box-sizing:border-box;}' +
@@ -243,7 +264,16 @@
         '#m674AttConfirm .m674a-cf-card{position:relative;z-index:1;width:min(312px,100%);box-sizing:border-box;padding:16px 14px 12px;' +
         'border-radius:22px;border:1.5px solid #e3c193;background:linear-gradient(180deg,#fffdf7,#fbf1de);' +
         'box-shadow:0 20px 46px rgba(40,24,10,.42),inset 0 1px 0 #fff;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;}' +
-        '#m674AttConfirm .m674a-cf-emoji{font-size:34px;line-height:1;}' +
+        '#m674AttConfirm .m674a-cf-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px 6px 11px;border-radius:18px;' +
+        'border:1.5px solid #f0a45a;background:linear-gradient(135deg,#fff9f0 0%,#ffe8cf 55%,#ffd7ad 100%);' +
+        'box-shadow:0 3px 10px rgba(200,110,50,.22),inset 0 1px 0 #fff;line-height:1;box-sizing:border-box;}' +
+        '#m674AttConfirm .m674a-cf-badge .m674a-cf-ico{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto;' +
+        'border-radius:50%;background:rgba(255,255,255,.88);border:1.5px dashed #e2704f;box-sizing:border-box;}' +
+        '#m674AttConfirm .m674a-cf-badge .m674a-cf-ico svg{display:block;width:17px;height:17px;}' +
+        '#m674AttConfirm .m674a-cf-badge .m674a-cf-txt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;}' +
+        '#m674AttConfirm .m674a-cf-badge .m674a-cf-day{font-family:Jua,Pretendard,sans-serif;font-size:21px;font-weight:400;color:#c9583f;' +
+        'letter-spacing:-.2px;line-height:1;white-space:nowrap;}' +
+        '#m674AttConfirm .m674a-cf-badge .m674a-cf-en{font-style:normal;font-size:9px;font-weight:900;color:#b0702a;letter-spacing:1.3px;line-height:1;white-space:nowrap;}' +
         '#m674AttConfirm .m674a-cf-ttl{font-family:Jua,Pretendard,sans-serif;font-size:18px;color:#5a3a1c;line-height:1.15;}' +
         '#m674AttConfirm .m674a-cf-msg{font-size:13px;font-weight:800;color:#4a2e16;line-height:1.45;word-break:keep-all;}' +
         '#m674AttConfirm .m674a-cf-rew{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;' +
@@ -337,8 +367,8 @@
       else h += '<div class="' + cls + '" id="' + prefix + 'Cell' + d + '" data-m674day="' + d + '">' + inner + '</div>';
     }
     var extra;
-    if (st.day >= 7 && st.drawReady) extra = '<span class="m674a-cday">7일 완주</span><span class="m674a-cico">🎉</span><span class="m674a-crew">뽑기 열림!</span>';
-    else extra = '<span class="m674a-cday">' + st.week + '주차</span><span class="m674a-cico">📅</span><span class="m674a-crew">매일 +1,000</span>';
+    if (st.day >= 7 && st.drawReady) extra = '<span class="m674a-wkbadge ready"><span class="m674a-wk-t">7일 완주</span><span class="m674a-wk-s">뽑기 열림</span></span>';
+    else extra = '<span class="m674a-wkbadge"><span class="m674a-wk-t">' + st.week + '주차</span><span class="m674a-wk-s">7일 완주</span></span>';
     h += '<div class="m674a-cell m674a-cell-info">' + extra + '</div>';
     return h;
   }
@@ -367,7 +397,7 @@
       if (st.day === 0) return { text: '🎉 완주 완료! 내일부터 새 주차 도장', disabled: true, mode: 'done' };
       return { text: '✅ 오늘 출석 완료! 내일 또 만나요', disabled: true, mode: 'done' };
     }
-    return { text: '📅 오늘 ' + (st.day + 1) + '일차 도장 찍기', disabled: false, mode: 'stamp' };
+    return { text: '🎁 오늘 ' + (st.day + 1) + '일차 도장 찍기', disabled: false, mode: 'stamp' };
   }
 
   function spawnAnim(cellId, day) {
@@ -401,7 +431,7 @@
       if (!card) return null;
       var box = document.createElement('div');
       box.id = INLINE_ID; box.className = 'm674a-inline';
-      box.innerHTML = '<div class="m674a-inline-head"><span class="m674a-inline-ttl">📅 주간 출석 도장</span><span class="m674a-inline-week" id="m674InWeek">1주차 · 0/7일</span></div>' +
+      box.innerHTML = '<div class="m674a-inline-head"><span class="m674a-inline-ttl">🎁 주간 출석 도장</span><span class="m674a-inline-week" id="m674InWeek">1주차 · 0/7일</span></div>' +
         '<div class="m674a-grid" id="m674InGrid"></div>' +
         '<div class="m674a-inline-msg" id="m674InMsg"></div>';
       var start = document.getElementById('m34StartBtn');
@@ -486,6 +516,13 @@
   /* =====================================================================
    * 확인 모달
    * ===================================================================== */
+  /* M6.7.6 — `1일차` ~ `7일차` + `DAY 1` ~ `DAY 7` 커스텀 둥근 배지 (달력 이모지 대체) */
+  function confirmBadgeHtml(day) {
+    var d = Math.max(1, Math.min(7, parseInt(day, 10) || 1));
+    return '<span class="m674a-cf-ico">' + STAMP_SVG + '</span>' +
+      '<span class="m674a-cf-txt"><span class="m674a-cf-day" id="m674AttConfirmDay">' + d + '일차</span>' +
+      '<span class="m674a-cf-en" id="m674AttConfirmDayEn">' + (d === 7 ? '완주 · DAY 7' : 'DAY ' + d) + '</span></span>';
+  }
   function ensureConfirm() {
     try {
       var el = document.getElementById(CONFIRM_ID);
@@ -497,7 +534,7 @@
       el.innerHTML = '' +
         '<div class="m674a-cf-dim" id="m674AttConfirmDim" aria-hidden="true"></div>' +
         '<div class="m674a-cf-card" role="document">' +
-          '<div class="m674a-cf-emoji" id="m674AttConfirmEmoji">📅</div>' +
+          '<div class="m674a-cf-badge" id="m674AttConfirmEmoji" aria-hidden="true"></div>' +
           '<div class="m674a-cf-ttl" id="m674AttConfirmTitle">출석 도장</div>' +
           '<div class="m674a-cf-msg" id="m674AttConfirmMsg"></div>' +
           '<div class="m674a-cf-rew"><span>보상</span><span id="m674AttConfirmRew"></span></div>' +
@@ -550,7 +587,7 @@
       if (day !== st.day + 1) { A.stats.blocked++; return false; }
       A.pendingDay = day;
       var name = activeHotelName();
-      document.getElementById('m674AttConfirmEmoji').textContent = (day === 7) ? '🎰' : '📅';
+      document.getElementById('m674AttConfirmEmoji').innerHTML = confirmBadgeHtml(day);
       document.getElementById('m674AttConfirmTitle').textContent = (day === 7) ? '7일차 완주 출석 도장' : (day + '일차 출석 도장');
       document.getElementById('m674AttConfirmMsg').textContent = '지금 선택한 호텔(\'' + name + '\')에 적용할까요?';
       document.getElementById('m674AttConfirmRew').textContent = (day === 7) ? '🎰 랜덤 직원 1명 뽑기' : '현금 +1,000원';
@@ -587,14 +624,14 @@
         '<div class="m674a-dim" id="m674AttDim" aria-hidden="true"></div>' +
         '<div class="m674a-card" role="document">' +
           '<div class="m674a-head">' +
-            '<div class="m674a-ttl">📅 출석 도장</div>' +
+            '<div class="m674a-ttl">🎁 출석 도장</div>' +
             '<button type="button" class="m674a-x" id="m674AttX" aria-label="출석 도장 닫기">✕</button>' +
           '</div>' +
           '<div class="m674a-sub"><span id="m674AttWeek">1주차 · 0/7일</span><span id="m674AttHotel"></span></div>' +
           '<div class="m674a-body" id="m674AttBody">' +
             '<div class="m674a-grid" id="m674AttBoard"></div>' +
             '<div class="m674a-msg" id="m674AttMsg"></div>' +
-            '<button type="button" class="m674a-action" id="m674AttAction">📅 오늘 도장 찍기</button>' +
+            '<button type="button" class="m674a-action" id="m674AttAction">🎁 오늘 도장 찍기</button>' +
             '<div class="m674a-reelwrap" id="m674AttReelWrap" hidden>' +
               '<div class="m674a-reel-ttl" id="m674AttReelTtl">🎰 랜덤 직원 뽑기</div>' +
               '<canvas id="' + CANVAS_ID + '" width="600" height="240"></canvas>' +
@@ -766,6 +803,12 @@
     openConfirm(day);
   }
 
+  /* M6.7.6 — 보상 적용·저장 직후 HUD 와 타이틀 호텔 슬롯 카드 잔액을 '한 함수'로 즉시 동기화 (reload 불필요) */
+  function refreshBalanceUi() {
+    try { if (typeof updateHud === 'function') updateHud(); } catch (e0) {}
+    try { if (window.__HA_M34__ && typeof window.__HA_M34__.refreshIntro === 'function') window.__HA_M34__.refreshIntro(); } catch (e1) {}
+  }
+
   function applyStamp(day, opts) {
     try {
       opts = opts || {};
@@ -790,9 +833,9 @@
       A.stampAnim = { day: day, at: nowMs() };
       saveAtt(st);
       try { if (typeof saveState === 'function') saveState(true); } catch (eS) {}
-      try { if (typeof updateHud === 'function') updateHud(); } catch (eU) {}
+      try { refreshBalanceUi(); } catch (eU) {}
       try { if (typeof renderStrip === 'function') renderStrip(); } catch (eR) {}
-      var toastMsg = (day <= 6) ? ('📅 ' + day + '일차 출석 도장! +1,000원') : '🎉 7일 완주! 🎰 랜덤 직원 뽑기 열림!';
+      var toastMsg = (day <= 6) ? ('🎁 ' + day + '일차 출석 도장! +1,000원') : '🎉 7일 완주! 🎰 랜덤 직원 뽑기 열림!';
       try { if (typeof showToast === 'function') showToast(toastMsg); } catch (eT) {}
       try { if (typeof AudioFX !== 'undefined' && AudioFX.play) AudioFX.play(day <= 6 ? 'ding' : 'fanfare'); } catch (eA) {}
       A.lastAction = { day: day, cash: cash, week: st.week, at: Date.now() };
@@ -977,7 +1020,7 @@
     /* lastStampDate 는 오늘 유지 → 새 주차라도 같은 날 도장 중복 차단 */
     saveAtt(st);
     try { if (typeof saveState === 'function') saveState(true); } catch (eS) {}
-    try { if (typeof updateHud === 'function') updateHud(); } catch (eU) {}
+    try { refreshBalanceUi(); } catch (eU) {}
     try { if (typeof renderStrip === 'function') renderStrip(); } catch (eR) {}
     A.lastResult = win;
     A.pendingStaff = null;

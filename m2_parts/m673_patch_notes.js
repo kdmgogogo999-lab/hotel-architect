@@ -12,7 +12,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.5';
+  var B = 'M6.7.6';
   var BTN_ID = 'm673NotesBtn';
   var MODAL_ID = 'm673NotesModal';
   var LIST_ID = 'm673NotesList';
@@ -20,12 +20,17 @@
 
   /* 최신 버전이 맨 위 — 짧고 쉬운 핵심만 */
   var NOTES = [
-    { v: 'v6.7.5', latest: true, items: [
-      '📅 타이틀 출석 도장 확인창이 바로 사라지던 문제를 고쳤어요',
+    { v: 'v6.7.6', latest: true, items: [
+      '✨ 달력 대신 깔끔한 \'1일차\' 배지로 변경했어요',
+      '💰 출석 보상 적용 즉시 호텔 목록 잔액도 바로 갱신됩니다',
+      '🎟️ 7일 완주하면 다음 주 1일차부터 다시 시작!'
+    ] },
+    { v: 'v6.7.5', latest: false, items: [
+      '✨ 타이틀 출석 도장 확인창이 바로 사라지던 문제를 고쳤어요',
       '🎉 첫 화면에 출석 이벤트 배너 추가 — 매일 +1,000원 · 7일 완주하면 🎰 랜덤 직원!'
     ] },
     { v: 'v6.7.4', latest: false, items: [
-      '📅 주간 출석 도장 이벤트 · 7일 완주하면 🎰 랜덤 직원 뽑기!',
+      '✨ 주간 출석 도장 이벤트 · 7일 완주하면 🎰 랜덤 직원 뽑기!',
       '🏆 명예의 전당 랭킹 · 📸 내 기록 인증 카드'
     ] },
     { v: 'v6.7.3', latest: false, items: [

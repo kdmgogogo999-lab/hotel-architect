@@ -1,5 +1,5 @@
 {
- "build": "M6.7.5",
+ "build": "M6.7.6",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -26,7 +26,7 @@
    "hit_count": 0,
    "pass": true
   },
-  "index_bytes": 3637160
+  "index_bytes": 3642045
  },
  "S1": {
   "info": {
@@ -131,6 +131,7 @@
     742
    ],
    "vers": [
+    "v6.7.6",
     "v6.7.5",
     "v6.7.4",
     "v6.7.3",
@@ -138,7 +139,7 @@
     "v6.7.1",
     "v6.6.5"
    ],
-   "listScroll": 577,
+   "listScroll": 707,
    "listClient": 515,
    "z": "10100",
    "stats": {
@@ -233,7 +234,7 @@
    351,
    333
   ],
-  "listScroll": 577,
+  "listScroll": 707,
   "listClient": 191,
   "shot_title": "/workspace/hotel-architect-project/screenshots/_m673_tmp/m673_short_title.png",
   "shot_modal": "/workspace/hotel-architect-project/screenshots/_m673_tmp/m673_short_modal.png"
