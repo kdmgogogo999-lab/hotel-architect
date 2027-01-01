@@ -1,0 +1,24 @@
+{
+ "generated_by": "city_v2/bake_m686_city.py",
+ "catalog": "openvfx.ai OpenAssets",
+ "license": "CC0 1.0 Universal + 자체 제작 절차적 3D",
+ "note": "CC0 1.0 — 상업 이용·수정·재배포 가능, 출처 표기 의무 없음. 원본 GLB 는 저장소에 넣지 않고 베이크 산출물(WebP 아틀라스)만 포함.",
+ "atlas": {
+  "file": "city_v2/src/city_m686_atlas.webp",
+  "bytes": 54794,
+  "sha256": "206998e6b3ada46649fdd10cf40c42a6ce2524340c61ff606acd285ff538039f",
+  "w": 768,
+  "h": 960,
+  "sprites": 12
+ },
+ "models": [
+  {
+   "id": "wave10-3d-scifi-corridors/station-server-rack",
+   "url": "https://openvfx.ai/assets/files/wave10-3d-scifi-corridors/station-server-rack.glb",
+   "bytes": 35316,
+   "sha256": "720f8053dee69c8e54c397d90265071e92b8dbe0ccb6284312dbd3c1df47785f",
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  }
+ ]
+}

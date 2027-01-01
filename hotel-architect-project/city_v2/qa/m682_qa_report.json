@@ -1,0 +1,281 @@
+{
+ "S0": {
+  "build_tag": true,
+  "size_ok": true,
+  "overlay_placeholder_replaced": true,
+  "m671_placeholders_replaced": true,
+  "overlay_meta": true,
+  "overlay_keys_16": true,
+  "overlay_keys_in_html": true,
+  "overlay_no_candy": true,
+  "overlay_overrides": true,
+  "sources_cc0": true,
+  "sources_hash_match": true,
+  "zone_robot_uses_overlay_keys": true,
+  "robot_line_retired": true,
+  "js_overlay_priority": true,
+  "pixel_not_candy": true,
+  "frames_animate": true,
+  "base_atlas_untouched": true,
+  "save_ns": true,
+  "no_hotel_keys": true,
+  "build_rc0": true,
+  "hotel_files_untouched_by_build": true,
+  "build_deterministic": true,
+  "dist_no_hotel_refs": true,
+  "bytes": 595328,
+  "pix": {
+   "robot_workshop": {
+    "hist_inter_vs_candy": 0.285,
+    "alpha_cov": 0.186,
+    "frame1_changed_px": 1642
+   },
+   "robot_arm": {
+    "hist_inter_vs_candy": 0.228,
+    "alpha_cov": 0.197,
+    "frame1_changed_px": 2354
+   },
+   "robot_inspect": {
+    "hist_inter_vs_candy": 0.159,
+    "alpha_cov": 0.2,
+    "frame1_changed_px": 215
+   },
+   "robot_auto": {
+    "hist_inter_vs_candy": 0.239,
+    "alpha_cov": 0.22,
+    "frame1_changed_px": 2261
+   }
+  },
+  "candy_alpha_cov": 0.188,
+  "overlay_models": [
+   "wave16-3d-mechs-robots/robot-factory-welding-arm",
+   "wave18-3d-industrial-factory-machinery/factory-control-room-console",
+   "wave18-3d-industrial-factory-machinery/factory-pallet-racking-bay",
+   "wave18-3d-industrial-factory-machinery/factory-roller-conveyor-belt",
+   "wave18-3d-industrial-factory-machinery/factory-welding-cell-booth"
+  ],
+  "hotel_md5_now": "2f1083e98f9529cf3c8472df52d02612"
+ },
+ "S1": {
+  "counters": {
+   "sprDrawn": 936,
+   "aliveDrawn": 234,
+   "atlasReady": true,
+   "aliveReady": true,
+   "atlasErr": 0,
+   "aliveErr": 0,
+   "overlayReady": true,
+   "overlayErr": 0,
+   "overlayDrawn": 78,
+   "liveReady": true,
+   "liveErr": 0,
+   "liveDrawn": 312
+  },
+  "spriteMap": [
+   {
+    "id": "line",
+    "name": "조립 라인",
+    "spr": "robot_workshop",
+    "anim": "robot_workshop",
+    "overlay": true,
+    "frames": [
+     "robot_workshop_1",
+     "robot_workshop_2",
+     "robot_workshop_3"
+    ],
+    "overlayAllFrames": true,
+    "baseOverlayKey": true
+   },
+   {
+    "id": "arm",
+    "name": "로봇 암실",
+    "spr": "robot_arm",
+    "anim": "robot_arm",
+    "overlay": true,
+    "frames": [
+     "robot_arm_1",
+     "robot_arm_2",
+     "robot_arm_3"
+    ],
+    "overlayAllFrames": true,
+    "baseOverlayKey": true
+   },
+   {
+    "id": "inspect",
+    "name": "AI 검수실",
+    "spr": "robot_inspect",
+    "anim": "robot_inspect",
+    "overlay": true,
+    "frames": [
+     "robot_inspect_1",
+     "robot_inspect_2",
+     "robot_inspect_3"
+    ],
+    "overlayAllFrames": true,
+    "baseOverlayKey": true
+   },
+   {
+    "id": "auto",
+    "name": "풀오토 라인",
+    "spr": "robot_auto",
+    "anim": "robot_auto",
+    "overlay": true,
+    "frames": [
+     "robot_auto_1",
+     "robot_auto_2",
+     "robot_auto_3"
+    ],
+    "overlayAllFrames": true,
+    "baseOverlayKey": true
+   }
+  ],
+  "sprSeen": {
+   "dock_leveler": 77,
+   "crate_stack": 77,
+   "tool_chest": 77,
+   "base:city_tree": 231,
+   "base:city_lantern": 231,
+   "robot_workshop": 49,
+   "mop_cart": 77,
+   "base:robot_bot": 77,
+   "robot_workshop_1": 28
+  },
+  "errs": []
+ },
+ "S2": {
+  "rooms": [
+   {
+    "uid": "r1",
+    "defId": "line",
+    "bx": 5,
+    "by": 4,
+    "lv": 1,
+    "tag": "1호기"
+   },
+   {
+    "uid": "r5",
+    "defId": "arm",
+    "bx": 3,
+    "by": 4,
+    "lv": 1,
+    "tag": null
+   },
+   {
+    "uid": "r6",
+    "defId": "inspect",
+    "bx": 7,
+    "by": 4,
+    "lv": 1,
+    "tag": null
+   },
+   {
+    "uid": "r7",
+    "defId": "auto",
+    "bx": 9,
+    "by": 4,
+    "lv": 1,
+    "tag": null
+   }
+  ],
+  "counters": {
+   "sprDrawn": 285,
+   "aliveDrawn": 57,
+   "atlasReady": true,
+   "aliveReady": true,
+   "atlasErr": 0,
+   "aliveErr": 0,
+   "overlayReady": true,
+   "overlayErr": 0,
+   "overlayDrawn": 76,
+   "liveReady": true,
+   "liveErr": 0,
+   "liveDrawn": 76
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m682_real_industrial_factory.png",
+  "shot_size": [
+   768,
+   1648
+  ],
+  "sprSeen": {
+   "dock_leveler": 19,
+   "crate_stack": 19,
+   "tool_chest": 19,
+   "base:city_tree": 57,
+   "base:city_lantern": 57,
+   "robot_arm_2": 9,
+   "robot_workshop_2": 19,
+   "robot_inspect_1": 19,
+   "robot_auto": 19,
+   "mop_cart": 19,
+   "base:robot_bot": 19,
+   "robot_arm_3": 10
+  },
+  "errs": []
+ },
+ "S3": {
+  "cards": [
+   "조립 라인 💰 20,000원 · ⏱ 2.4초 · +450원/건 꾸준한 조립 생산 · 대기열이 쌓이면 작업자를",
+   "로봇 암실 💰 45,000원 · ⏱ 2.6초 · +1,050원/건 정밀 로봇 암 용접 · 대기열이 쌓이면 작",
+   "AI 검수실 💰 90,000원 · ⏱ 3.4초 · +2,200원/건 AI 품질 검수 라인 · 대기열이 쌓이면",
+   "풀오토 라인 💰 180,000원 · ⏱ 4.0초 · +4,800원/건 · 🤖 무인 작업자 없이도 풀가동 · "
+  ],
+  "thumb_overlay": true,
+  "sizes": [
+   "216.0",
+   "216.0",
+   "216.0",
+   "216.0"
+  ]
+ },
+ "S4": {
+  "rooms": [
+   {
+    "uid": "r1",
+    "defId": "line",
+    "bx": 5,
+    "by": 4,
+    "lv": 1
+   },
+   {
+    "uid": "r5",
+    "defId": "arm",
+    "bx": 3,
+    "by": 4,
+    "lv": 1
+   },
+   {
+    "uid": "r6",
+    "defId": "inspect",
+    "bx": 7,
+    "by": 4,
+    "lv": 1
+   },
+   {
+    "uid": "r7",
+    "defId": "auto",
+    "bx": 9,
+    "by": 4,
+    "lv": 1
+   }
+  ],
+  "counters": {
+   "sprDrawn": 585,
+   "aliveDrawn": 116,
+   "atlasReady": true,
+   "aliveReady": true,
+   "atlasErr": 0,
+   "aliveErr": 0,
+   "overlayReady": true,
+   "overlayErr": 0,
+   "overlayDrawn": 156,
+   "liveReady": true,
+   "liveErr": 0,
+   "liveDrawn": 156
+  },
+  "overlaps": [],
+  "vh": 637,
+  "modal_title": "⚙️ 조립 라인 — 뚝딱 로봇공장"
+ },
+ "pass": true,
+ "at": "2027-01-01 11:09:37"
+}

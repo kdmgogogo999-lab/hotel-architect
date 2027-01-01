@@ -1,0 +1,328 @@
+{
+ "S0": {
+  "dist_exists": true,
+  "size_ok": true,
+  "build_tag": true,
+  "placeholders_replaced": true,
+  "soft8_meta": true,
+  "soft8_keys_18": true,
+  "soft8_rooms_meta": true,
+  "soft8_models_cc0": true,
+  "soft8_sources_hash": true,
+  "soft8_atlas_size": true,
+  "soft8_cells_nonempty": true,
+  "soft8_off_vs_on_diff": true,
+  "soft8_frame_diff": true,
+  "soft8_anchors": true,
+  "soft8_seat_gap": true,
+  "soft8_human_scale": true,
+  "soft8_human_metrics": true,
+  "m688_tokens": true,
+  "soft8_keep_m687": true,
+  "m685_tokens_kept": true,
+  "no_realtime_webgl": true,
+  "save_ns_unchanged": true,
+  "no_new_storage_key": true,
+  "no_hotel_keys": true,
+  "build_rc0": true,
+  "hotel_files_untouched_by_build": true,
+  "build_deterministic": true,
+  "dist_no_hotel_refs": true,
+  "bytes": 798359,
+  "cov": {
+   "soft8_app_base": 0.167,
+   "soft8_app_off": 0.019,
+   "soft8_app_on": 0.02,
+   "soft8_app_on_1": 0.02,
+   "soft8_app_on_2": 0.02,
+   "soft8_app_on_3": 0.02,
+   "soft8_srv_base": 0.247,
+   "soft8_srv_off": 0.019,
+   "soft8_srv_on": 0.02,
+   "soft8_srv_on_1": 0.02,
+   "soft8_srv_on_2": 0.02,
+   "soft8_srv_on_3": 0.02,
+   "soft8_ai_base": 0.196,
+   "soft8_ai_off": 0.019,
+   "soft8_ai_on": 0.019,
+   "soft8_ai_on_1": 0.02,
+   "soft8_ai_on_2": 0.02,
+   "soft8_ai_on_3": 0.02
+  },
+  "offOnDiff": {
+   "app": 399,
+   "srv": 397,
+   "ai": 382
+  },
+  "frameDiff": {
+   "app": [
+    55,
+    58,
+    75
+   ],
+   "srv": [
+    64,
+    63,
+    74
+   ],
+   "ai": [
+    43,
+    45,
+    70
+   ]
+  },
+  "seatGapCell": {
+   "app": [
+    54.8,
+    54.8
+   ],
+   "srv": [
+    55.5,
+    55.5
+   ],
+   "ai": [
+    55.3,
+    55.3
+   ]
+  },
+  "anchors": {
+   "app": {
+    "mainArea": 102.6,
+    "wallArea": 974.0,
+    "head": [
+     [
+      58.17,
+      214.67
+     ]
+    ],
+    "kbd": [
+     [
+      54.3,
+      226.87
+     ]
+    ]
+   },
+   "srv": {
+    "mainArea": 90.5,
+    "wallArea": 177.5,
+    "head": [
+     [
+      56.59,
+      213.71
+     ]
+    ],
+    "kbd": [
+     [
+      52.67,
+      226.49
+     ]
+    ]
+   },
+   "ai": {
+    "mainArea": 89.2,
+    "wallArea": 914.0,
+    "head": [
+     [
+      58.52,
+      214.47
+     ]
+    ],
+    "kbd": [
+     [
+      54.61,
+      226.58
+     ]
+    ]
+   }
+  },
+  "atlas_bytes": 25026,
+  "atlas_md5": "0dec09c1aeb3840244bb17817c37d65b",
+  "migration": {
+   "seededStaff": 8,
+   "afterSeated": 6,
+   "afterIdle": 2,
+   "cashSame": true
+  }
+ },
+ "S1": {
+  "emptyRegionChanged": 0,
+  "emptyRegionPx": 18939,
+  "emptySoftFx": {
+   "screens": 0,
+   "type": 0,
+   "bubble": 0,
+   "boost": 0
+  },
+  "rate0": 0.2917,
+  "rateFull": 0.9583,
+  "ratio": 3.286,
+  "after": {
+   "mul": 2.3,
+   "seated": 3,
+   "teamwork": true,
+   "frames": [
+    "soft8_app_on",
+    "soft8_app_on_2",
+    "soft8_app_on_1",
+    "soft8_app_on_3",
+    "__b"
+   ],
+   "nT": 1418,
+   "n": 500,
+   "nP": 82,
+   "screens": 7
+  },
+  "fullBtn": {
+   "disabled": true,
+   "text": "🪑 자리 없음 — 사무실을 더 지어 주세요"
+  },
+  "emptySeen": [
+   "soft8_app_base",
+   "soft8_app_off"
+  ]
+ },
+ "S2": {
+  "reloadSeated": 3,
+  "reloadMul": 2.3,
+  "reloadScreens": 7,
+  "reservedReload": {
+   "beforeCash": 4708000,
+   "afterCash": 4708000,
+   "uidKept": true,
+   "seated": true
+  },
+  "fire": {
+   "ok": true,
+   "mul": 0.7,
+   "seated": 0,
+   "offChanged": 0,
+   "offPx": 1560,
+   "onLuma": 90.3,
+   "offLuma": 68.7,
+   "seat0Screens": 0,
+   "cashSame": true
+  },
+  "rapidFull": {
+   "okN": 0,
+   "cashSame": true,
+   "staffSame": true,
+   "cash": 4700000
+  },
+  "genericHire": {
+   "seats": [
+    {
+     "st": "seated",
+     "kind": "worker"
+    },
+    {
+     "st": "seated",
+     "kind": "worker"
+    },
+    {
+     "st": "seated",
+     "kind": "engineer"
+    }
+   ],
+   "seated": 3,
+   "mul": 2.3,
+   "kindsSeated": [
+    "worker",
+    "worker",
+    "engineer"
+   ]
+  }
+ },
+ "S3": {
+  "pick1": {
+   "sc": 6,
+   "t": 23.14,
+   "frame": "soft8_app_on_1",
+   "scene": "code",
+   "seats": [
+    "seated",
+    "empty",
+    "empty"
+   ],
+   "scr": 3
+  },
+  "pick1Pixels": {
+   "seat0MainLuma": 89,
+   "wallLuma": 46,
+   "screens": [
+    "seat0_main:code",
+    "seat0_sub:net",
+    "wall:net"
+   ]
+  },
+  "pick2": {
+   "sc": 13.5,
+   "t": 65.62,
+   "scenes": [
+    "code",
+    "build",
+    "matrix"
+   ],
+   "seated": [
+    3,
+    3,
+    3
+   ],
+   "teamwork": [
+    true,
+    true,
+    true
+   ]
+  },
+  "layout": {
+   "screens": 21,
+   "clipped": 0,
+   "railOv": 0,
+   "toolsOv": 0,
+   "seatOv": 0,
+   "hitGapMin": 47.6,
+   "teamwork": [
+    true,
+    true,
+    true
+   ],
+   "seated": [
+    3,
+    3,
+    3
+   ],
+   "seatMul": [
+    2.3,
+    2.3,
+    2.3
+   ]
+  },
+  "overlaps": [],
+  "vh": 597,
+  "road": {
+   "w": 0.92,
+   "parkZ": 7.3,
+   "truckSt": "load"
+  },
+  "shots": [
+   "/workspace/hotel-architect-project/screenshots/m688_soft_empty_vs_seated.png",
+   "/workspace/hotel-architect-project/screenshots/m688_soft_full_3seats_teamwork.png"
+  ],
+  "shot_sizes": [
+   [
+    768,
+    1648
+   ],
+   [
+    768,
+    1648
+   ]
+  ],
+  "shots_md5": [
+   "9868d76081e12a3efc99452c6facd8b4",
+   "56c2832d607bb68da05c0745f85a9f8d"
+  ]
+ },
+ "regression": "skipped (QA_SKIP_REG=1)",
+ "pass": true,
+ "at": "2027-01-01 21:42:30"
+}

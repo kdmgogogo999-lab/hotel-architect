@@ -1,0 +1,149 @@
+{
+ "S0": {
+  "dist_exists": true,
+  "size_ok": true,
+  "build_tag": true,
+  "detect_fn": true,
+  "causes": true,
+  "guide_ui": true,
+  "guide_css": true,
+  "one_touch_tokens": true,
+  "no_manual_ship": true,
+  "effect_tokens": true,
+  "save_ns_unchanged": true,
+  "no_new_storage_key": true,
+  "no_hotel_keys": true,
+  "atlas_placeholder_replaced": true,
+  "build_rc0": true,
+  "hotel_files_untouched_by_build": true,
+  "build_deterministic": true,
+  "dist_no_hotel_refs": true,
+  "bytes": 798359,
+  "hotel_md5_now": "f48fc0131fad8ac79eeb2c586ecf77e1"
+ },
+ "S1": {
+  "shot": "/workspace/hotel-architect-project/screenshots/m683_bottleneck_guide_process.png",
+  "shot_size": [
+   768,
+   1648
+  ],
+  "chip": {
+   "hidden": false,
+   "text": "⚠️ 병목 1건 · 보기 ›",
+   "cls": "bn-chip bad",
+   "rect": {
+    "l": 127,
+    "t": 626,
+    "r": 257,
+    "b": 660
+   }
+  },
+  "upgrade_rate": 0.5083333333333333,
+  "flash_upgrade": "📉 ⬆️ 업그레이드! 0.42→0.51건/초 (+22%)",
+  "toast_upgrade": "⬆️ 업그레이드! 0.42→0.51건/초 (+22%)",
+  "flash_robot": "📉 🤖 로봇 투입! 작업자 1→2명 · 0.19→0.42건/초",
+  "rate_before_after_robot": [
+   0.1875,
+   0.4166666666666667
+  ],
+  "short_lock": "💸 잔액 부족 · 15,000원 부족 — 생산·출고로 자금 확보",
+  "short_acts": [
+   {
+    "act": "close",
+    "kind": null,
+    "uid": null,
+    "disabled": false,
+    "text": "✕"
+   },
+   {
+    "act": "upgrade",
+    "kind": null,
+    "uid": "r1",
+    "disabled": true,
+    "text": "⬆️ 업그레이드 20,000원 · 15,000원 부족"
+   },
+   {
+    "act": "hire",
+    "kind": "engineer",
+    "uid": null,
+    "disabled": true,
+    "text": "🧑‍🔧 엔지니어 30,000원 · 25,000원 부족"
+   }
+  ],
+  "errs": []
+ },
+ "S2": {
+  "shot": "/workspace/hotel-architect-project/screenshots/m683_bottleneck_guide_warehouse.png",
+  "shot_size": [
+   768,
+   1648
+  ],
+  "expand_flash": "📉 🏭 확장! 20→30칸 (+10칸 여유)",
+  "expand_toast": "✅ 병목 해소! 창고 85%→57% (17/30칸)",
+  "expand2_flash": "📉 🏭 확장! 30→40칸 (+10칸 여유)",
+  "wh_after_expand": {
+   "lv": 2,
+   "n": 17,
+   "val": 7650,
+   "cap": 30,
+   "autoT": 13.684099999999972,
+   "upCost": 54000
+  },
+  "wh_after_expand2": {
+   "lv": 3,
+   "n": 30,
+   "val": 13500,
+   "cap": 40,
+   "autoT": 11.118199999999936,
+   "upCost": 97200
+  },
+  "multi_keys": [
+   "wh",
+   "room:r1"
+  ],
+  "expand_reload": {
+   "before": {
+    "cash": 70000,
+    "shipped": 0,
+    "whN": 17,
+    "whLv": 2
+   },
+   "after": {
+    "cash": 70000,
+    "whLv": 2,
+    "rejected": false
+   }
+  },
+  "errs": []
+ },
+ "S3": {
+  "overlaps": [],
+  "chip": {
+   "l": 127,
+   "t": 626,
+   "r": 257,
+   "b": 660
+  },
+  "chip_h": 34,
+  "vh": 597,
+  "card": {
+   "l": 0,
+   "r": 384,
+   "t": 604,
+   "b": 824,
+   "scrollW": 384,
+   "clientW": 384,
+   "bad": [],
+   "actMinH": 50,
+   "innerW": 384,
+   "innerH": 824
+  },
+  "reload_bns": [
+   "room:r1"
+  ],
+  "errs": []
+ },
+ "S4": "skipped (QA_SKIP_S4=1)",
+ "pass": true,
+ "at": "2027-01-01 21:33:49"
+}

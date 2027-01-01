@@ -1,0 +1,162 @@
+{
+ "S0": {
+  "dist_exists": true,
+  "size_ok": true,
+  "build_tag": true,
+  "placeholders_replaced": true,
+  "no_manual_ship_dom": true,
+  "no_manual_ship_js": true,
+  "auto_bar_dom": true,
+  "auto_bar_css": true,
+  "m689_tokens": true,
+  "bottleneck_guide_tokens": true,
+  "seat_gain_tokens": true,
+  "keep_m688": true,
+  "keep_m687": true,
+  "keep_m685": true,
+  "no_realtime_webgl": true,
+  "save_ns_unchanged": true,
+  "no_new_storage_key": true,
+  "no_hotel_keys": true,
+  "build_rc0": true,
+  "hotel_files_untouched_by_build": true,
+  "build_deterministic": true,
+  "dist_no_hotel_refs": true,
+  "bytes": 884539,
+  "md5": "1d795a2e560440cabe192aea25da286e"
+ },
+ "S1": {
+  "initBar": "🏭 출고 창고 0/20 🚚 다음 트럭 16초 · 창고 0/20",
+  "arrive": "트럭 도착! 상차 준비 중 · 창고 4/20",
+  "loadTxts": [
+   "상차 0/4 · 창고 4/20",
+   "상차 1/4 · 창고 3/20",
+   "상차 2/4 · 창고 2/20",
+   "상차 3/4 · 창고 2/20"
+  ],
+  "loadBars": [
+   "0%",
+   "25%",
+   "50%",
+   "75%"
+  ],
+  "departTxt": "출발!",
+  "departAmt": "+1,800원 입금",
+  "departCls": "wh-truck depart",
+  "lastN": 4,
+  "lastPay": 1800,
+  "cashBefore": 100000,
+  "cashAfter": 101800,
+  "afterBar": "다음 트럭 14초 · 창고 2/20",
+  "afterCls": "wh-truck idle waiting"
+ },
+ "S2": {
+  "warnGuide": "📦 창고 85% 찼어요 → 창고 확장·운송직원 채용으로 빠르게 비우세요",
+  "fullGuide": "📦 창고 가득 참 → 창고 확장 또는 운송직원 채용으로 비우세요",
+  "actions": [
+   {
+    "act": "whUp",
+    "label": "창고 확장",
+    "eff": "+10칸",
+    "cost": 30000,
+    "primary": true
+   },
+   {
+    "act": "hire",
+    "label": "운송직원 고용",
+    "eff": "상차 속도 2배",
+    "cost": 10000,
+    "primary": false
+   }
+  ],
+  "expandFlash": "📉 🏭 확장! 20→30칸 (+10칸 여유)",
+  "courier": [
+   1,
+   2
+  ],
+  "expand2Flash": "📉 🏭 확장! 30→40칸 (+10칸 여유)",
+  "shot": "/workspace/hotel-architect-project/screenshots/m689_warehouse_bottleneck_guide.png",
+  "shotSize": [
+   768,
+   1648
+  ],
+  "shotMd5": "1f4935cd6fc384e1ed278a65334a9e49",
+  "errs": []
+ },
+ "S3": {
+  "layout": {
+   "vh": 597,
+   "dockB": 824,
+   "whInDock": true,
+   "dockBtnsIn": true,
+   "txtClip": false,
+   "barW": 323,
+   "infoW": 364,
+   "truckW": 364,
+   "scrollW": 384,
+   "innerW": 384
+  },
+  "seated": {
+   "seated": 3,
+   "mul": 2.3,
+   "full": true,
+   "seats": [
+    "seated",
+    "seated",
+    "seated"
+   ],
+   "screens": 7,
+   "teamwork": true
+  },
+  "cards": [
+   "🎯 직원 드래프트",
+   "🎯 직원 드래프트",
+   "🎯 직원 드래프트"
+  ],
+  "poorCands": [
+   {
+    "cost": 8000,
+    "poor": true,
+    "short": 3000
+   },
+   {
+    "cost": 8000,
+    "poor": true,
+    "short": 3000
+   },
+   {
+    "cost": 14000,
+    "poor": true,
+    "short": 9000
+   }
+  ],
+  "poorText": " 14,000원\n9,000원 부족\n🎲 후보 새로고침 · 무료 1회\n4스탯(💻 코드 · 🎨 디자인 · 🎵 사운드 · 💡 아이디어)이 고르게 찰수록 출시 리뷰 별점·🏆 히트작 확률이 크게 올라요. 🛡️ QA/마케팅은 버그 수정 ×2 · 판매 속도/기간 ↑",
+  "poorCashAfter": 5000,
+  "reload": {
+   "seated": 3,
+   "mul": 2.3,
+   "seats": [
+    "seated",
+    "seated",
+    "seated"
+   ],
+   "rejected": false
+  },
+  "truckShot": {
+   "txt": "상차 1/4 · 창고 3/20",
+   "amt": "",
+   "cls": "wh-truck load",
+   "barW": "25%"
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m689_auto_truck_bar.png",
+  "shotSize": [
+   768,
+   1648
+  ],
+  "shotMd5": "a1e2978b0d68a212124f5721bc41f144",
+  "errs": []
+ },
+ "regression": "skipped (QA_SKIP_REG=1)",
+ "pass": true,
+ "at": "2027-01-01 22:26:32"
+}

@@ -1,0 +1,117 @@
+{
+ "S0": {
+  "dist_exists": true,
+  "size_ok": true,
+  "build_tag": true,
+  "atlas_placeholders_replaced": true,
+  "live_meta_unchanged": true,
+  "road_tokens": true,
+  "m685_qa_hooks": true,
+  "old_sideways_removed": true,
+  "truck_axis_const": true,
+  "save_ns_unchanged": true,
+  "no_new_storage_key": true,
+  "no_hotel_keys": true,
+  "faq_tokens_kept": true,
+  "build_rc0": true,
+  "hotel_files_untouched_by_build": true,
+  "build_deterministic": true,
+  "dist_no_hotel_refs": true,
+  "bytes": 798359
+ },
+ "S1": {
+  "samples": 381,
+  "arrive_len": 6.25,
+  "depart_len": 3.87,
+  "angle_deg": 0.0,
+  "max_side_dev": 0.0,
+  "intrusions": 0,
+  "worst_overlap": 0.0,
+  "gap_to_dock": 0.15999999999999992,
+  "alpha_end": 0,
+  "park_z": 7.3,
+  "road": {
+   "x0": 1.04,
+   "x1": 1.96,
+   "cx": 1.5,
+   "z0": 0,
+   "z1": 12,
+   "w": 0.92,
+   "hw": 0.34,
+   "hl": 0.49,
+   "scale": 0.95,
+   "parkZ": 7.3,
+   "enterZ": 0.85,
+   "exitZ": 11.2,
+   "arriveT": 1.55,
+   "departT": 1.85
+  },
+  "shots": [
+   "/workspace/hotel-architect-project/screenshots/m685_truck_road_loading.png",
+   "/workspace/hotel-architect-project/screenshots/m685_truck_road_depart_straight.png"
+  ]
+ },
+ "S2": {
+  "truck_screen": {
+   "x0": 40.53430440399295,
+   "x1": 85.3616972401644,
+   "y0": 200.51260819813012,
+   "y1": 240.9397661546774,
+   "cx": 62.535478802113914,
+   "cy": 232.41431107540552,
+   "alpha": 1,
+   "vw": 384,
+   "vh": 596,
+   "ppu": 29.476761417634034
+  },
+  "dock_screen": {
+   "x0": 88.30499119201413,
+   "x1": 124.98905460951264,
+   "y0": 212.82129559850551,
+   "y1": 250.51102682837094,
+   "vw": 384,
+   "vh": 596
+  },
+  "cam": {
+   "gx": 6.6899999999999995,
+   "gz": 6.595,
+   "tx": 6.6899999999999995,
+   "tz": 6.595,
+   "ppu": 29.476761417634034,
+   "ppuT": 29.476761417634034
+  },
+  "left_margin": 40.53430440399295,
+  "pay": 1800,
+  "reload_no_double": {
+   "saved": 101800,
+   "after": 101800
+  },
+  "errs": []
+ },
+ "S3": {
+  "qa_m684": {
+   "rc": 0,
+   "tail": "[QA] S0~S4 ALL PASS"
+  },
+  "S4_merged": {
+   "qa_m680.py": {
+    "rc": 0,
+    "sec": 84.5
+   },
+   "qa_m681.py": {
+    "rc": 0,
+    "sec": 90.5
+   },
+   "qa_m682.py": {
+    "rc": 0,
+    "sec": 13.0
+   },
+   "qa_m683.py": {
+    "rc": 0,
+    "sec": 26.1
+   }
+  }
+ },
+ "pass": true,
+ "at": "2027-01-01 21:47:00"
+}

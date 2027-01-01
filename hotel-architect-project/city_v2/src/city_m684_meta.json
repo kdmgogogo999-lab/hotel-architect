@@ -1,0 +1,155 @@
+{
+ "v": "M6.8.4",
+ "file": "city_m684_atlas.webp",
+ "w": 768,
+ "h": 640,
+ "cw": 192,
+ "ch": 320,
+ "ax": 96,
+ "ay": 256,
+ "designW": 144,
+ "cols": 4,
+ "rows": 2,
+ "sprites": {
+  "truck": [
+   0,
+   0
+  ],
+  "dock_leveler": [
+   1,
+   0
+  ],
+  "crate_stack": [
+   2,
+   0
+  ],
+  "tool_chest": [
+   3,
+   0
+  ],
+  "mop_cart": [
+   0,
+   1
+  ]
+ },
+ "count": 5,
+ "overrides": [
+  "truck",
+  "dock_leveler",
+  "crate_stack",
+  "tool_chest",
+  "mop_cart"
+ ],
+ "frames": [
+  {
+   "base": "truck",
+   "frames": [
+    "truck"
+   ],
+   "px": 163.57291324832968,
+   "targetW": 172,
+   "label": "출고 박스트럭 — Vehicle cargo box truck (OpenAssets CC0 1.0)",
+   "bbox": [
+    0,
+    0,
+    0,
+    0.48708646589565946,
+    0.5244971657959256,
+    1
+   ],
+   "projW": 172,
+   "projTop": 117.30327763680465,
+   "projBot": 43.00608117663697
+  },
+  {
+   "base": "dock_leveler",
+   "frames": [
+    "dock_leveler"
+   ],
+   "px": 112.67674256329765,
+   "targetW": 150,
+   "label": "출고 도크 레벨러 — Loading Dock Leveler (OpenAssets CC0 1.0)",
+   "bbox": [
+    0,
+    0,
+    0,
+    1,
+    0.3757450484239483,
+    0.8826783940108066
+   ],
+   "projW": 150,
+   "projTop": 74.16977587826365,
+   "projBot": 37.5053033517183
+  },
+  {
+   "base": "crate_stack",
+   "frames": [
+    "crate_stack"
+   ],
+   "px": 114.17642690998024,
+   "targetW": 140,
+   "label": "화물 상자 더미 — Harbor smuggler crate stack (OpenAssets CC0 1.0)",
+   "bbox": [
+    0,
+    0,
+    0,
+    1,
+    0.7977405109688744,
+    0.7340864733731578
+   ],
+   "projW": 140,
+   "projTop": 113.88296734544014,
+   "projBot": 35.00494979493707
+  },
+  {
+   "base": "tool_chest",
+   "frames": [
+    "tool_chest"
+   ],
+   "px": 104.40622323848339,
+   "targetW": 122,
+   "label": "정비 공구함 — Hangar Tool Chest Cabinet (OpenAssets CC0 1.0)",
+   "bbox": [
+    0,
+    0,
+    0,
+    1,
+    1.4399518030759433,
+    0.6525423857234949
+   ],
+   "projW": 122,
+   "projTop": 160.69869225711759,
+   "projBot": 30.504313392730875
+  },
+  {
+   "base": "mop_cart",
+   "frames": [
+    "mop_cart"
+   ],
+   "px": 106.88797373817833,
+   "targetW": 122,
+   "label": "청소 대걸레 카트 — Janitor Mop Bucket Cart (OpenAssets CC0 1.0)",
+   "bbox": [
+    0,
+    0,
+    0,
+    1,
+    1.482113725288477,
+    0.6141732619754651
+   ],
+   "projW": 122,
+   "projTop": 167.69614852364506,
+   "projBot": 30.504313392730875
+  }
+ ],
+ "license": "CC0 1.0 Universal (OpenVFX OpenAssets GLB)",
+ "models": [
+  "wave10-3d-pirate-harbor/harbor-smuggler-crate-stack",
+  "wave16-3d-vehicles-cars-trucks/vehicle-cargo-box-truck",
+  "wave18-3d-industrial-factory-machinery/factory-loading-dock-leveler",
+  "wave24-3d-hospital-asylum-corridor-props/wardhall-janitor-mop-bucket-cart",
+  "wave24-3d-modern-airport-runway-equipment/tarmacops-hangar-tool-chest-cabinet"
+ ],
+ "bake": "city_v2/bake_m684_city.py + bake/harness_m684.html (Three.js r160 ortho 2:1 iso · cell 192×320 · anchor 96,256)",
+ "note": "M6.8.4 살아있는 공장 — 출고 박스트럭·도크 레벨러·상자 더미·정비 공구함·청소 대걸레 카트 5종."
+}

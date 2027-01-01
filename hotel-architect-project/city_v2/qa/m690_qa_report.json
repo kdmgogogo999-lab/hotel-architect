@@ -1,0 +1,512 @@
+{
+ "S0": {
+  "dist_exists": true,
+  "size_ok": true,
+  "build_tag": true,
+  "placeholders_replaced": true,
+  "zone_split_tokens": true,
+  "soft_no_truck_render": true,
+  "no_manual_ship_dom": true,
+  "pj_bar_dom": true,
+  "pj_bar_css": true,
+  "draft_css": true,
+  "m690_tokens": true,
+  "keep_m688": true,
+  "keep_m687": true,
+  "keep_m685": true,
+  "no_realtime_webgl": true,
+  "save_ns_unchanged": true,
+  "no_new_storage_key": true,
+  "no_hotel_keys": true,
+  "build_rc0": true,
+  "hotel_files_untouched_by_build": true,
+  "build_deterministic": true,
+  "dist_no_hotel_refs": true,
+  "bytes": 884539,
+  "md5": "1d795a2e560440cabe192aea25da286e"
+ },
+ "S1": {
+  "draftRoles": [
+   "design",
+   "sound",
+   "qa"
+  ],
+  "reroll": {
+   "freeCash": [
+    4920000,
+    4920000
+   ],
+   "paidCash": [
+    4920000,
+    4919000
+   ]
+  },
+  "hireProg": {
+   "grade": "normal",
+   "cost": 8000,
+   "ms": 1481,
+   "stats": {
+    "code": 18,
+    "design": 3,
+    "sound": 1,
+    "idea": 5
+   },
+   "flash": 1
+  },
+  "rolesAfter": {
+   "prog": 1,
+   "design": 1,
+   "sound": 0,
+   "plan": 1,
+   "qa": 0
+  },
+  "seatsRoles": [
+   "prog",
+   "design",
+   "plan"
+  ],
+  "statUp": {
+   "code": 5.65,
+   "design": 7.82,
+   "sound": 1.96,
+   "idea": 9.56
+  },
+  "marbleRoles": {
+   "design": 6,
+   "plan": 6,
+   "prog": 6
+  },
+  "marbleMax": 12,
+  "fullDisabled": true,
+  "poor": [
+   {
+    "cost": 8000,
+    "poor": true,
+    "short": 3000
+   },
+   {
+    "cost": 8000,
+    "poor": true,
+    "short": 3000
+   },
+   {
+    "cost": 14000,
+    "poor": true,
+    "short": 9000
+   }
+  ],
+  "errs": []
+ },
+ "S2": {
+  "devObs": [
+   {
+    "dev": 0,
+    "phaseTxt": "개발 중 · 완성도 0%",
+    "pct": "0%",
+    "fill": "0%",
+    "stats": {
+     "code": 0,
+     "design": 0,
+     "sound": 0,
+     "idea": 0
+    }
+   },
+   {
+    "dev": 1.9,
+    "phaseTxt": "개발 중 · 완성도 1%",
+    "pct": "1%",
+    "fill": "1%",
+    "stats": {
+     "code": 1.0968444444444445,
+     "design": 1.2670444444444444,
+     "sound": 0.983377777777778,
+     "idea": 1.2859555555555557
+    }
+   },
+   {
+    "dev": 3.8,
+    "phaseTxt": "개발 중 · 완성도 1%",
+    "pct": "1%",
+    "fill": "1%",
+    "stats": {
+     "code": 2.1936888888888895,
+     "design": 2.53408888888889,
+     "sound": 1.9667555555555563,
+     "idea": 2.571911111111112
+    }
+   },
+   {
+    "dev": 18.9,
+    "phaseTxt": "개발 중 · 완성도 11%",
+    "pct": "11%",
+    "fill": "11%",
+    "stats": {
+     "code": 10.968444444444442,
+     "design": 12.670444444444438,
+     "sound": 9.83377777777778,
+     "idea": 12.859555555555541
+    }
+   },
+   {
+    "dev": 34.0,
+    "phaseTxt": "개발 중 · 완성도 31%",
+    "pct": "32%",
+    "fill": "32%",
+    "stats": {
+     "code": 19.741006311111054,
+     "design": 22.804265911111077,
+     "sound": 17.69883324444439,
+     "idea": 23.144628088888847
+    }
+   },
+   {
+    "dev": 50.4,
+    "phaseTxt": "개발 중 · 완성도 41%",
+    "pct": "42%",
+    "fill": "42%",
+    "stats": {
+     "code": 29.248453955555437,
+     "design": 33.78700715555547,
+     "sound": 26.222751822222087,
+     "idea": 34.291290844444354
+    }
+   },
+   {
+    "dev": 65.6,
+    "phaseTxt": "개발 중 · 완성도 61%",
+    "pct": "61%",
+    "fill": "61%",
+    "stats": {
+     "code": 38.02320951111098,
+     "design": 43.92336271111084,
+     "sound": 34.089774044444226,
+     "idea": 44.57893528888866
+    }
+   },
+   {
+    "dev": 81.9,
+    "phaseTxt": "개발 중 · 완성도 81%",
+    "pct": "81%",
+    "fill": "81%",
+    "stats": {
+     "code": 47.52846346666646,
+     "design": 54.90356986666611,
+     "sound": 42.61172586666635,
+     "idea": 55.72302613333288
+    }
+   },
+   {
+    "dev": 97.1,
+    "phaseTxt": "개발 중 · 완성도 91%",
+    "pct": "91%",
+    "fill": "91%",
+    "stats": {
+     "code": 56.30321902222193,
+     "design": 65.03992542222151,
+     "sound": 50.47874808888848,
+     "idea": 66.01067057777728
+    }
+   }
+  ],
+  "bug": {
+   "total": 5,
+   "tapCash": 300,
+   "bugsBefore": 5,
+   "bugsAfter": 4,
+   "phaseTxt": "버그 잡는 중 · 남은 5개"
+  },
+  "review": {
+   "scores": {
+    "plan": 10,
+    "gfx": 10,
+    "sound": 10,
+    "polish": 10
+   },
+   "avg": 10,
+   "stars": 5,
+   "hit": true,
+   "balance": 0.76,
+   "phaseTxt": "출시 리뷰!",
+   "amt": "★ 5.0",
+   "cls": "pj-phase review hit"
+  },
+  "salesEntry": {
+   "demand": 1466.103496704,
+   "cap": 1200,
+   "interval": 0.6249999999999999,
+   "dur": 21.599999999999998,
+   "maxTicks": 35,
+   "hit": true,
+   "stars": 5,
+   "phaseTxt": "판매 중 · +0원/틱"
+  },
+  "preReload": {
+   "liveEarned": 3954,
+   "livePaid": 4,
+   "rawCash": 4664254,
+   "graphAlpha": 205473
+  },
+  "afterReload": {
+   "dCash": 0,
+   "dEarn": 0,
+   "dPaid": 0,
+   "cash": 4664254,
+   "paid": 4,
+   "earned": 3954
+  },
+  "done": {
+   "phase": "plan",
+   "done": 1,
+   "hits": 1,
+   "best": 5,
+   "total": 39387,
+   "cash": 4699687,
+   "dev": 0,
+   "stats": {
+    "code": 0,
+    "design": 0,
+    "sound": 0,
+    "idea": 0
+   },
+   "seq": 3
+  },
+  "saleCashDelta": 39387,
+  "errs": []
+ },
+ "S3": {
+  "layout": {
+   "vh": 579,
+   "dockB": 824,
+   "barW": 364,
+   "cardW": 364,
+   "phaseW": 364,
+   "scrollW": 384,
+   "innerW": 384,
+   "overlaps": [],
+   "cardOverlaps": [],
+   "clip": [
+    {
+     "id": "pjName",
+     "clip": false,
+     "sw": 69,
+     "cw": 69
+    },
+    {
+     "id": "pjPhaseTxt",
+     "clip": false,
+     "sw": 212,
+     "cw": 212
+    },
+    {
+     "id": "pjPhaseAmt",
+     "clip": false,
+     "sw": 47,
+     "cw": 47
+    },
+    {
+     "id": "pjPct",
+     "clip": false,
+     "sw": 14,
+     "cw": 14
+    }
+   ],
+   "chips": [
+    {
+     "id": "pjChipCode",
+     "clip": false,
+     "w": 84
+    },
+    {
+     "id": "pjChipDesign",
+     "clip": false,
+     "w": 84
+    },
+    {
+     "id": "pjChipSound",
+     "clip": false,
+     "w": 84
+    },
+    {
+     "id": "pjChipIdea",
+     "clip": false,
+     "w": 84
+    }
+   ],
+   "graph": {
+    "w": 52,
+    "h": 22
+   },
+   "hub": {
+    "x": 135,
+    "y": 276,
+    "vw": 384,
+    "vh2": 578
+   }
+  },
+  "draftCards": [
+   "🛡️ 🐰 알고 토끼 숙련 🛡️ QA/마케팅 💻 +5 · 🎨 +5 · 🎵 +5 · 💡 +5 🛡️ 버그 제거 ×2 · 판매 속도/기간 ↑ 💰 14,000원 영입",
+   "🎵 🐻 루프 곰 숙련 🎵 사운드 💻 +1 · 🎨 +7 · 🎵 +24 · 💡 +4 사운드 스탯 주력 · 리뷰 사운드 ↑ ✨ 부족 스탯 보완! 💰 14,000원 영입",
+   "💻 🐿️ 코딩 다람쥐 일반 💻 프로그래머 💻 +18 · 🎨 +3 · 🎵 +1 · 💡 +5 코드 스탯 주력 · 완성도 가속 💰 8,000원 영입"
+  ],
+  "draftShot": {
+   "path": "/workspace/hotel-architect-project/screenshots/m690_soft_draft_modal.png",
+   "size": [
+    768,
+    1648
+   ],
+   "md5": "55dcd7f8ed098b459373c5f390e86279"
+  },
+  "devShot": {
+   "path": "/workspace/hotel-architect-project/screenshots/m690_soft_dev_bubbles_bugs.png",
+   "size": [
+    768,
+    1648
+   ],
+   "md5": "d42479860f8e08402ff2c09756a87307",
+   "state": {
+    "phase": "bug",
+    "bugs": 3,
+    "bugTotal": 3,
+    "marbles": 5,
+    "marbleRoles": {
+     "prog": 13,
+     "design": 10,
+     "sound": 9,
+     "plan": 8
+    },
+    "dev": 100,
+    "domPhase": "버그 잡는 중 · 남은 3개",
+    "cls": "pj-phase bug",
+    "pct": "100%",
+    "truck": {
+     "tokens": 0,
+     "crew": 0,
+     "whN": 0,
+     "truckSt": "idle"
+    }
+   }
+  },
+  "salesShot": {
+   "path": "/workspace/hotel-architect-project/screenshots/m690_soft_release_review_sales.png",
+   "size": [
+    768,
+    1648
+   ],
+   "md5": "86f046266b2706a9c163cfab624744fe",
+   "state": {
+    "phase": "sales",
+    "hit": true,
+    "stars": 5,
+    "scores": {
+     "plan": 10,
+     "gfx": 10,
+     "sound": 10,
+     "polish": 10
+    },
+    "paid": 5,
+    "earned": 4968,
+    "hist": [
+     946,
+     1916,
+     2910,
+     3927,
+     4968
+    ],
+    "lastTick": 1041,
+    "domPhase": "판매 중 · +1,017원/틱",
+    "domAmt": "누적 +3,927원 🏆",
+    "cls": "pj-phase sales hit",
+    "graphAlpha": 205434,
+    "cash": 4621968
+   }
+  },
+  "legacy": {
+   "cash": 777777,
+   "rejected": false,
+   "loaded": true,
+   "conv": {
+    "legacyPct": 57,
+    "hadLegacy": true
+   },
+   "proj": {
+    "phase": "dev",
+    "dev": 63.792066666666685,
+    "legacy": true,
+    "stats": {
+     "code": 1.3584133333333366,
+     "design": 0.543365333333335,
+     "sound": 0.20376200000000036,
+     "idea": 1.562175333333336
+    }
+   },
+   "whN": 0,
+   "whLv": 2,
+   "tokens": 0,
+   "crew": 0,
+   "truck": "idle",
+   "roles": [
+    {
+     "kind": "worker",
+     "role": "prog",
+     "stats": {
+      "code": 18,
+      "design": 3,
+      "sound": 1,
+      "idea": 5
+     }
+    },
+    {
+     "kind": "engineer",
+     "role": "plan",
+     "stats": {
+      "code": 2,
+      "design": 5,
+      "sound": 2,
+      "idea": 18
+     }
+    }
+   ],
+   "seats": [
+    {
+     "st": "seated",
+     "role": "prog"
+    },
+    {
+     "st": "seated",
+     "role": "plan"
+    },
+    {
+     "st": "empty",
+     "role": null
+    }
+   ],
+   "type": "project"
+  },
+  "legacyReload": {
+   "cash": 777777,
+   "dev": 68.12933333333339,
+   "legacy": true,
+   "rejected": false,
+   "conv": null
+  },
+  "robot": {
+   "st": "depart",
+   "lastPay": 1800,
+   "lastN": 4,
+   "cash": 101800,
+   "txt": "출발!",
+   "amt": "+1,800원 입금",
+   "cls": "wh-truck depart"
+  },
+  "errs": []
+ },
+ "regression": {
+  "qa_m689": {
+   "rc": 0,
+   "sec": 26.5,
+   "tail": "[QA] S0~S3 ALL PASS"
+  }
+ },
+ "pass": true,
+ "at": "2027-01-01 22:26:33"
+}

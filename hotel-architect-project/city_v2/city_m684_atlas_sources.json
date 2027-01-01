@@ -1,0 +1,71 @@
+{
+ "generated_by": "city_v2/bake_m684_city.py",
+ "catalog": "openvfx.ai OpenAssets (live index)",
+ "license": "CC0 1.0 Universal",
+ "note": "CC0 1.0 — 상업 이용·수정·재배포 가능, 출처 표기 의무 없음. 원본 GLB 는 저장소에 넣지 않고 베이크 산출물(WebP 아틀라스)만 포함.",
+ "atlas": {
+  "file": "city_v2/src/city_m684_atlas.webp",
+  "bytes": 9022,
+  "sha256": "ae1fb15b1c6d732c3cd0b071f990e9419d73aa6e1b6901c91acf3d1b3f380fd3",
+  "w": 768,
+  "h": 640,
+  "sprites": 5
+ },
+ "models": [
+  {
+   "id": "wave10-3d-pirate-harbor/harbor-smuggler-crate-stack",
+   "name": "Harbor smuggler crate stack",
+   "url": "https://openvfx.ai/assets/files/wave10-3d-pirate-harbor/harbor-smuggler-crate-stack.glb",
+   "page": "https://openvfx.ai/assets/low-poly-3d-pirate-ship-and-harbor-props/#harbor-smuggler-crate-stack",
+   "bytes": 8920,
+   "sha256": "9b1921a3123797874250ab21be35d96922bf7fbd4cb5217993982b53477ee94d",
+   "triangles": 68,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  },
+  {
+   "id": "wave16-3d-vehicles-cars-trucks/vehicle-cargo-box-truck",
+   "name": "Vehicle cargo box truck",
+   "url": "https://openvfx.ai/assets/files/wave16-3d-vehicles-cars-trucks/vehicle-cargo-box-truck.glb",
+   "page": "https://openvfx.ai/assets/3d-modern-vehicles-emergency-trucks-and-heavy/#vehicle-cargo-box-truck",
+   "bytes": 181600,
+   "sha256": "2a7d9b04ce5f6ecb80a500c52738584822fd917fc197e00e1e78f2030cb0aa59",
+   "triangles": 1292,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  },
+  {
+   "id": "wave18-3d-industrial-factory-machinery/factory-loading-dock-leveler",
+   "name": "Loading Dock Leveler",
+   "url": "https://openvfx.ai/assets/files/wave18-3d-industrial-factory-machinery/factory-loading-dock-leveler.glb",
+   "page": "https://openvfx.ai/assets/3d-industrial-factory-machinery-automation/#factory-loading-dock-leveler",
+   "bytes": 50644,
+   "sha256": "a296f75c850d3e0ebbae094f142ad834774e588f8e8107857ef159062646e39d",
+   "triangles": 336,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  },
+  {
+   "id": "wave24-3d-hospital-asylum-corridor-props/wardhall-janitor-mop-bucket-cart",
+   "name": "Wardhall Janitor Mop Bucket Cart",
+   "url": "https://openvfx.ai/assets/files/wave24-3d-hospital-asylum-corridor-props/wardhall-janitor-mop-bucket-cart.glb",
+   "page": "https://openvfx.ai/assets/3d-haunted-hospital-asylum-corridors-medical/#wardhall-janitor-mop-bucket-cart",
+   "bytes": 31896,
+   "sha256": "13db86f8831bce9029c058f04b943eca9952908346829100cf1be4fabad0dd07",
+   "triangles": 200,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  },
+  {
+   "id": "wave24-3d-modern-airport-runway-equipment/tarmacops-hangar-tool-chest-cabinet",
+   "name": "Tarmacops Hangar Tool Chest Cabinet",
+   "url": "https://openvfx.ai/assets/files/wave24-3d-modern-airport-runway-equipment/tarmacops-hangar-tool-chest-cabinet.glb",
+   "page": "https://openvfx.ai/assets/3d-modern-airport-runway-vehicles-jetbridges/#tarmacops-hangar-tool-chest-cabinet",
+   "bytes": 29920,
+   "sha256": "0b26bccb7b3a9df05eec6c0ebee15a0c0ffb226a45671d0345881f15e15bc2cc",
+   "triangles": 200,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  }
+ ]
+}

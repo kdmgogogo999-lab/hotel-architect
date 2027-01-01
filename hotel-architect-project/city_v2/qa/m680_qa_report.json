@@ -1,0 +1,190 @@
+{
+ "S0": {
+  "dist_exists": true,
+  "size_ok": true,
+  "build_tag": true,
+  "zones": true,
+  "zones_short_name": true,
+  "facs": true,
+  "costs": true,
+  "hires": true,
+  "unlock_costs": true,
+  "save_ns": true,
+  "no_hotel_keys": true,
+  "atlas_placeholder_replaced": true,
+  "atlas_sprites": true,
+  "build_script": true,
+  "hotel_index_untouched": true,
+  "bytes": 595328,
+  "hotel_index_md5": "2f1083e98f9529cf3c8472df52d02612",
+  "hotel_index_md5_at_m680": "004ee311cca3013897b428d2179f6445"
+ },
+ "S1": {
+  "shot": "/workspace/hotel-architect-project/screenshots/m680_city_corridor_and_factory.png",
+  "first_ship_sec": 22.5,
+  "stats_after": {
+   "cash": 101800,
+   "cur": 0,
+   "rooms": 1,
+   "corridor": 9,
+   "staff": 2,
+   "tokens": 1,
+   "shipped": 4,
+   "earned": 1800,
+   "unlocked": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "maxQueue": 0,
+   "whN": 2,
+   "whVal": 900,
+   "whCap": 20,
+   "whLv": 1,
+   "belt": 1.045
+  },
+  "counters": {
+   "sprDrawn": 16612,
+   "aliveDrawn": 4053,
+   "atlasReady": true,
+   "aliveReady": true,
+   "atlasErr": 0,
+   "aliveErr": 0,
+   "overlayReady": true,
+   "overlayErr": 0,
+   "overlayDrawn": 1351,
+   "liveReady": true,
+   "liveErr": 0,
+   "liveDrawn": 5804
+  },
+  "errs": []
+ },
+ "S2": {
+  "shot": "/workspace/hotel-architect-project/screenshots/m680_city_5zones_and_hire.png",
+  "maxQueue": 3,
+  "queue_after_hire": 1,
+  "stats_after": {
+   "cash": 240000,
+   "cur": 0,
+   "rooms": 3,
+   "corridor": 10,
+   "staff": 6,
+   "tokens": 6,
+   "shipped": 3,
+   "earned": 5850,
+   "unlocked": [
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "maxQueue": 1,
+   "whN": 6,
+   "whVal": 11700,
+   "whCap": 20,
+   "whLv": 1,
+   "belt": 1.16
+  },
+  "rail": [
+   {
+    "zone": 1,
+    "cur": 1,
+    "lock": true
+   },
+   {
+    "zone": 2,
+    "cur": 2,
+    "lock": true
+   },
+   {
+    "zone": 3,
+    "cur": 3,
+    "lock": true
+   },
+   {
+    "zone": 4,
+    "cur": 4,
+    "lock": true
+   }
+  ],
+  "errs": []
+ },
+ "S3": {
+  "reload_before": {
+   "cash": 51700,
+   "cur": 0,
+   "rooms": 2,
+   "corridor": 10,
+   "staff": 3,
+   "tokens": 2,
+   "shipped": 0,
+   "earned": 0,
+   "unlocked": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "maxQueue": 0,
+   "whN": 0,
+   "whVal": 0,
+   "whCap": 20,
+   "whLv": 1,
+   "belt": 1.0599999999999998
+  },
+  "reload_after": {
+   "cash": 51700,
+   "cur": 0,
+   "rooms": 2,
+   "corridor": 10,
+   "staff": 3,
+   "tokens": 2,
+   "shipped": 0,
+   "earned": 0,
+   "unlocked": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "maxQueue": 0,
+   "whN": 0,
+   "whVal": 0,
+   "whCap": 20,
+   "whLv": 1,
+   "belt": 1.0599999999999998
+  },
+  "hotel_reject": {
+   "rejected": true,
+   "reason": "gameId=hotel-tycoon"
+  },
+  "version_reject": {
+   "rejected": true,
+   "reason": "saveVersion=2"
+  },
+  "hotel_keys_untouched": true
+ },
+ "S4": {
+  "overlaps": [],
+  "scrollW": 384,
+  "innerW": 384,
+  "sheet": {
+   "bad": [],
+   "cardCount": 5,
+   "sheet": {
+    "l": 0,
+    "t": 224,
+    "r": 384,
+    "b": 824
+   },
+   "scrollable": true
+  }
+ },
+ "pass": true,
+ "at": "2027-01-01 11:06:32"
+}

@@ -1,0 +1,728 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>M6.8.6 city soft company office asset bake</title>
+<style>html,body{margin:0;padding:0;background:transparent;}</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* M6.8.6 — m671/m682/m684 와 100% 동일한 직교 2:1 아이소 카메라(AZ 45° · EL 30°) · 셀 192×320 · 앵커(96,256)
+ * 소프트회사(2구역) 3D 오피스 설비 + 개발자 타이핑 4프레임. 절차적 3D 파츠(+ CC0 GLB 랙) + 화면/키보드/머리 앵커 투영. */
+const CW = 192, CH = 320, AX = 96, AY = 256;
+const AZ = Math.PI / 4, EL = 30 * Math.PI / 180;
+const CAZ = Math.cos(AZ), SAZ = Math.sin(AZ), CEL = Math.cos(EL), SEL = Math.sin(EL);
+const RIGHT = new THREE.Vector3(CAZ, 0, -SAZ);
+const UP = new THREE.Vector3(-SAZ * SEL, CEL, -CAZ * SEL);
+const DIR = new THREE.Vector3(SAZ * CEL, SEL, CAZ * CEL);
+
+const loader = new GLTFLoader();
+const cache = {};
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(CW, CH, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.setClearColor(0x000000, 0);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const hemi = new THREE.HemisphereLight(0xfff9f0, 0xa9b3d4, 2.35);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff5e6, 2.9);
+key.position.set(-3.2, 8, 4.2);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xc7d8ff, 0.75);
+fill.position.set(4.5, 5, -3.5);
+scene.add(fill);
+scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 200);
+
+async function loadModel(id) {
+  if (!cache[id]) {
+    const gltf = await loader.loadAsync('./glb/' + id.replace(/\//g, '__') + '.glb');
+    cache[id] = gltf.scene;
+  }
+  return cache[id];
+}
+function makeInstance(root) { return root.clone(true); }
+
+/* GLB part: normalized to max(dx,dz)=1 footprint, minY=0, centered, then scaled by s and placed at dx,dy,dz */
+async function placePart(wrap, part) {
+  const root = await loadModel(part.model);
+  const inst = makeInstance(root);
+  inst.updateMatrixWorld(true);
+  let b = new THREE.Box3().setFromObject(inst);
+  const center = new THREE.Vector3(); b.getCenter(center);
+  inst.position.x -= center.x; inst.position.z -= center.z; inst.position.y -= b.min.y;
+  const holder = new THREE.Group();
+  holder.add(inst);
+  holder.updateMatrixWorld(true);
+  b = new THREE.Box3().setFromObject(holder);
+  const s2 = new THREE.Vector3(); b.getSize(s2);
+  const foot = Math.max(s2.x, s2.z) || 1;
+  const s = (part.s || 1) / foot;
+  holder.scale.setScalar(s);
+  holder.position.set(part.dx || 0, part.dy || 0, part.dz || 0);
+  if (part.rotY) holder.rotation.y = part.rotY * Math.PI / 180;
+  wrap.add(holder);
+  return holder;
+}
+
+/* =====================================================================
+ * 재료 · 기본 도형
+ * ===================================================================== */
+function P(c, r, m, em, ei) {
+  return new THREE.MeshStandardMaterial({
+    color: c, roughness: r === undefined ? 0.55 : r, metalness: m === undefined ? 0.3 : m,
+    emissive: em || 0x000000, emissiveIntensity: ei === undefined ? 1.0 : ei
+  });
+}
+function PT(c, opacity, depthWrite) {
+  return new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: opacity === undefined ? 0.3 : opacity,
+    side: THREE.DoubleSide, depthWrite: !!depthWrite });
+}
+const SM = {
+  navy: P('#1d2740', 0.62, 0.32), navy2: P('#2a3858', 0.58, 0.3), slate: P('#3d4e74', 0.5, 0.35),
+  steelD: P('#252c3c', 0.65, 0.5), steel: P('#5b6678', 0.55, 0.5), steelL: P('#9aa7bc', 0.45, 0.6),
+  black: P('#0d1220', 0.75, 0.25), white: P('#eef3fb', 0.45, 0.15),
+  deskTop: P('#cdd9ee', 0.42, 0.14), deskEdge: P('#7d90b4', 0.45, 0.3),
+  cabinet: P('#1a2236', 0.55, 0.35), cabinetL: P('#2c3a5a', 0.5, 0.3),
+  skin: P('#f6cda8', 0.72, 0.0), skinD: P('#e2b088', 0.72, 0.0), hair: P('#232a3c', 0.55, 0.12),
+  hoodie: P('#2f7df0', 0.6, 0.05), hoodieD: P('#1e58b8', 0.6, 0.05),
+  lab: P('#f1f6ff', 0.5, 0.05), labD: P('#c6d6ef', 0.5, 0.08),
+  ops: P('#2fa88a', 0.6, 0.05), opsD: P('#1d7460', 0.6, 0.05),
+  pants: P('#2e3852', 0.7, 0.1), shoe: P('#1a2030', 0.7, 0.15),
+  eye: P('#161b28', 0.5, 0.0), rim: P('#dfe9ff', 0.4, 0.2), lens: P('#7fb8ff', 0.25, 0.1, '#3a7dff', 0.35),
+  headset: P('#1b2333', 0.5, 0.3), cyan: P('#0a5a68', 0.4, 0.1, '#22e4ff', 1.4),
+  cyanSoft: P('#0a4a58', 0.5, 0.1, '#22e4ff', 0.85), blue: P('#12305e', 0.4, 0.1, '#3f8cff', 1.25),
+  magenta: P('#5a0f49', 0.4, 0.1, '#ff4fd0', 1.4), magentaSoft: P('#4a0e3e', 0.5, 0.1, '#ff4fd0', 0.8),
+  green: P('#0b4a24', 0.4, 0.1, '#39ff8a', 1.25), amber: P('#5a3a00', 0.4, 0.1, '#ffb020', 1.1),
+  red: P('#5a0b0b', 0.4, 0.1, '#ff4040', 1.2), orange: P('#ff7d1f', 0.5, 0.25),
+  yellow: P('#ffc21a', 0.5, 0.25), lamp: P('#fff3cf', 0.35, 0.0, '#fff0b8', 1.4),
+  leaf: P('#3fbf6a', 0.65, 0.05), pot: P('#e8edf6', 0.5, 0.0), mug: P('#ff8a4c', 0.45, 0.05),
+  screen: P('#0a1a33', 0.35, 0.05, '#14376a', 0.55),
+  screenGlow: P('#0c2140', 0.3, 0.02, '#1d5a9a', 0.75),
+  screenOff: P('#070a12', 0.5, 0.35),
+  screenOffWall: P('#070c18', 0.45, 0.3),
+  mesh: P('#2a3550', 0.75, 0.15), wire: P('#1b2438', 0.5, 0.3)
+};
+const LED = {
+  cyan: () => P('#0a4a58', 0.4, 0.1, '#22e4ff', 2.2), green: () => P('#0b4a24', 0.4, 0.1, '#39ff8a', 2.0),
+  amber: () => P('#5a3a00', 0.4, 0.1, '#ffb020', 1.9), red: () => P('#5a0b0b', 0.4, 0.1, '#ff4040', 2.0),
+  off: () => P('#141a28', 0.6, 0.25), white: () => P('#3a4358', 0.4, 0.1, '#e8f4ff', 1.8),
+  magenta: () => P('#5a0f49', 0.4, 0.1, '#ff4fd0', 2.2), blue: () => P('#12305e', 0.4, 0.1, '#4f9dff', 2.0),
+  violet: () => P('#2a1458', 0.4, 0.1, '#9a6bff', 2.0)
+};
+
+function box(w, h, d, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x || 0, y || 0, z || 0); return m;
+}
+function cyl(rt, rb, h, seg, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 16), mat);
+  m.position.set(x || 0, y || 0, z || 0); return m;
+}
+function sphere(r, mat, x, y, z, seg) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, seg || 14, seg || 10), mat);
+  m.position.set(x || 0, y || 0, z || 0); return m;
+}
+function tube(a, b, r, mat) {
+  // cylinder between two points
+  const va = new THREE.Vector3(a[0], a[1], a[2]), vb = new THREE.Vector3(b[0], b[1], b[2]);
+  const dir = new THREE.Vector3().subVectors(vb, va); const len = dir.length();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 7), mat);
+  m.position.copy(va).add(vb).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  return m;
+}
+function anchorObj(id, pts, x, y, z) {
+  const o = new THREE.Object3D(); o.position.set(x || 0, y || 0, z || 0);
+  o.userData.anchor = { id: id, pts: pts };
+  return o;
+}
+/* deterministic pseudo random */
+function hsh(a, b, c) { let h = (a * 374761393 + b * 668265263 + (c || 0) * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+
+/* =====================================================================
+ * 소프트회사 전용 절차적 3D 파츠
+ *   로컬 프레임: x = 화면 오른쪽, y = 위, z = 카메라 쪽(정면). rotY=45 stage 안에서 카메라를 정면으로 본다.
+ * ===================================================================== */
+
+/* 테크 오피스 바닥 매트 (어두운 카펫 타일 + 시안/마젠타 엣지 발광 + 타일 그리드) */
+function sFloor(o) {
+  const g = new THREE.Group();
+  const w = o.w || 1.08, d = o.d || 0.84, t = 0.055;
+  g.add(box(w, t, d, o.baseMat || SM.navy, 0, t / 2, 0));
+  g.add(box(w * 0.94, 0.012, d * 0.88, o.topMat || SM.navy2, 0, t + 0.004, 0));
+  /* 타일 그리드 라인 */
+  const nx = o.nx || 5, nz = o.nz || 4;
+  for (let i = 1; i < nx; i++) g.add(box(0.01, 0.004, d * 0.86, SM.steelD, -w * 0.47 + w * 0.94 * i / nx, t + 0.011, 0));
+  for (let i = 1; i < nz; i++) g.add(box(w * 0.93, 0.004, 0.01, SM.steelD, 0, t + 0.011, -d * 0.44 + d * 0.88 * i / nz));
+  /* 앞·옆 엣지 발광 스트립 */
+  const em = o.accentMat || SM.cyan;
+  g.add(box(w * 0.98, 0.016, 0.022, em, 0, t + 0.01, d / 2 - 0.014));
+  g.add(box(0.022, 0.016, d * 0.98, em, -w / 2 + 0.014, t + 0.01, 0));
+  g.add(box(0.022, 0.016, d * 0.98, o.accent2Mat || em, w / 2 - 0.014, t + 0.01, 0));
+  g.add(box(w * 0.98, 0.014, 0.02, o.accent2Mat || em, 0, t + 0.01, -d / 2 + 0.014));
+  return g;
+}
+
+/* 사무용 데스크 (흰 상판 · 스틸 다리 · 언더 RGB 스트립) — 원점 바닥 중앙 */
+function sDesk(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.84, d = o.d || 0.26, h = o.h || 0.40;
+  g.add(box(w, 0.035, d, o.topMat || SM.deskTop, 0, h - 0.0175, 0));
+  g.add(box(w + 0.012, 0.022, d + 0.012, SM.deskEdge, 0, h - 0.048, 0));
+  /* 다리 4개 + 크로스바 */
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(0.032, h - 0.045, 0.032, SM.steelL, sx * (w / 2 - 0.05), (h - 0.045) / 2, sz * (d / 2 - 0.04)));
+  g.add(box(w - 0.10, 0.022, 0.022, SM.steel, 0, h * 0.42, d / 2 - 0.04));
+  /* 언더 RGB 스트립 */
+  if (o.rgb !== false) g.add(box(w * 0.7, 0.018, 0.012, o.rgbMat || SM.cyan, 0, h - 0.062, d / 2 - 0.01));
+  return g;
+}
+
+/* 모니터 (베젤 + 다크 스크린 + 은은한 코드 라인 베이크 + 스탠드) · 앵커 등록
+ *   M6.8.8: o.dark = 꺼진 모니터(어두운 화면 · 코드 라인 없음 · 전원 LED OFF) — 빈자리용 */
+function sMonitor(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.36, h = o.h || 0.16, bz = o.bezel === undefined ? 0.016 : o.bezel;
+  const yc = o.y || 0;   /* 스크린 중심 y (모니터 그룹 로컬) */
+  const zf = 0.016;
+  const dark = !!o.dark;
+  g.add(box(w + bz * 2, h + bz * 2, 0.026, dark ? SM.steelD : SM.black, 0, yc, 0));
+  /* 스크린 면 — 켜짐: 살짝 발광하는 다크 네이비 + 베이크된 코드 라인 / 꺼짐: 어두운 무광 */
+  const sc = box(w, h, 0.004, dark ? SM.screenOff : (o.glowMat || SM.screenGlow), 0, yc, 0.0155);
+  g.add(sc);
+  if (!dark) {
+    const acc = o.lineMat || SM.cyan;
+    const acc2 = o.lineMat2 || SM.green;
+    const acc3 = o.lineMat3 || SM.amber;
+    const rows = o.rows || 5;
+    for (let r = 0; r < rows; r++) {
+      const ly = yc + h * 0.34 - r * (h * 0.66 / Math.max(1, rows - 1));
+      const indent = hsh(r, o.seed || 1, 7) * w * 0.18;
+      const len = w * (0.28 + hsh(r, o.seed || 1, 13) * 0.5);
+      const mat = r === 0 ? acc : (r % 3 === 1 ? acc2 : (r % 3 === 2 ? acc : acc3));
+      g.add(box(len, Math.max(0.008, h * 0.055), 0.002, mat, -w / 2 + w * 0.06 + indent + len / 2, ly, 0.0185));
+    }
+    /* 상단 타이틀 바 */
+    g.add(box(w * 0.94, Math.max(0.01, h * 0.10), 0.002, SM.cyanSoft, 0, yc + h * 0.42, 0.0185));
+  } else {
+    /* 꺼진 화면의 옅은 반사 띠 + 전원 LED OFF */
+    g.add(box(w * 0.72, Math.max(0.006, h * 0.045), 0.002, SM.slate, 0, yc + h * 0.26, 0.0185));
+    g.add(box(0.012, 0.007, 0.006, LED.off(), w / 2 - 0.02, yc - h / 2 - bz * 0.45, 0.017));
+  }
+  /* 스탠드 넥 + 받침 */
+  const sy = o.standH === undefined ? 0.055 : o.standH;
+  g.add(box(0.035, sy + h * 0.25, 0.03, SM.steel, 0, yc - h / 2 - sy / 2 + 0.01, -0.014));
+  g.add(box(w * 0.34, 0.018, 0.10, SM.steelD, 0, yc - h / 2 - sy - 0.005, -0.005));
+  /* 앵커: 스크린 정면 4모서리 (TL, TR, BR, BL) — 화면 오버레이가 정확히 이 사각형에 그려진다 */
+  g.add(anchorObj(o.anchor || 'main', [
+    [-w / 2, yc + h / 2, zf], [w / 2, yc + h / 2, zf], [w / 2, yc - h / 2, zf], [-w / 2, yc - h / 2, zf]
+  ], 0, 0, 0));
+  if (o.tilt) g.rotation.x = o.tilt;
+  return g;
+}
+
+/* 유리 화이트보드 (벽면 아키텍처 다이어그램 앵커) */
+function sBoard(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.46, h = o.h || 0.24;
+  g.add(box(w + 0.03, h + 0.03, 0.022, SM.steelL, 0, 0, 0));
+  g.add(box(w, h, 0.006, P('#0e2340', 0.3, 0.05, '#1d4d86', 0.6), 0, 0, 0.014));
+  /* 베이크된 다이어그램 박스 3개 + 연결선 */
+  const boxes = [[-0.30, 0.16, 0.15, 0.10], [0.0, 0.05, 0.16, 0.11], [0.30, 0.16, 0.14, 0.09]];
+  for (const [bx, by, bw, bh] of boxes) {
+    g.add(box(bw * w, bh * h * 1.6, 0.003, SM.cyanSoft, bx * w, by * h, 0.0185));
+    g.add(box(bw * w * 0.8, 0.008, 0.003, SM.cyan, bx * w, by * h + bh * h * 0.5, 0.02));
+  }
+  g.add(box(w * 0.2, 0.006, 0.002, SM.green, -0.15 * w, 0.12 * h, 0.019));
+  g.add(box(w * 0.2, 0.006, 0.002, SM.green, 0.15 * w, 0.12 * h, 0.019));
+  /* 스탠드 기둥 */
+  for (const sx of [-1, 1]) g.add(box(0.024, o.legH || 0.5, 0.024, SM.steel, sx * (w / 2 - 0.04), -(o.legH || 0.5) / 2 - h / 2, -0.01));
+  g.add(anchorObj(o.anchor || 'board', [
+    [-w / 2, h / 2, 0.02], [w / 2, h / 2, 0.02], [w / 2, -h / 2, 0.02], [-w / 2, -h / 2, 0.02]
+  ], 0, 0, 0));
+  return g;
+}
+
+/* 인체공학 게이밍/메쉬 의자 (정면 +z) — 원점 바닥 중앙 */
+function sChair(o) {
+  const g = new THREE.Group();
+  const acc = o.accentMat || SM.cyan;
+  /* 5-star base + 캐스터 */
+  for (let i = 0; i < 5; i++) {
+    const a = i * Math.PI * 2 / 5 + 0.31;
+    const x = Math.cos(a) * 0.105, z = Math.sin(a) * 0.105;
+    const leg = box(0.03, 0.02, 0.115, SM.steelD, x * 0.55, 0.045, z * 0.55);
+    leg.rotation.y = -a + Math.PI / 2; g.add(leg);
+    g.add(cyl(0.02, 0.02, 0.03, 8, SM.black, x, 0.025, z));
+  }
+  g.add(cyl(0.024, 0.028, 0.24, 10, SM.steelL, 0, 0.16, 0));
+  g.add(cyl(0.05, 0.06, 0.03, 12, SM.steelD, 0, 0.29, 0));
+  /* 좌판 */
+  g.add(box(0.21, 0.045, 0.20, SM.mesh, 0, 0.325, 0.01));
+  g.add(box(0.215, 0.02, 0.205, acc, 0, 0.318, 0.01));
+  /* 등받이 (뒤쪽 z=-0.10) + 헤드레스트 — M6.8.7: o.backScale 로 등받이 높이를 사람 키에 맞춰 낮춘다 */
+  const back = new THREE.Group(); back.position.set(0, 0.36, -0.095); back.rotation.x = 0.10; g.add(back);
+  if (o.backScale) back.scale.y = o.backScale;
+  back.add(box(0.205, 0.30, 0.05, SM.mesh, 0, 0.14, 0));
+  if (o.backAccent !== false) back.add(box(0.215, 0.035, 0.056, acc, 0, 0.28, 0));
+  back.add(box(0.06, 0.035, 0.02, SM.steelD, 0, 0.305, -0.012));
+  if (!o.noHeadrest) {
+    back.add(box(0.135, 0.075, 0.05, SM.mesh, 0, 0.355, 0.005));
+    back.add(box(0.14, 0.02, 0.056, acc, 0, 0.39, 0.005));
+  }
+  /* 팔걸이 */
+  for (const sx of [-1, 1]) {
+    g.add(box(0.032, 0.13, 0.032, SM.steelD, sx * 0.125, 0.38, 0.0));
+    g.add(box(0.045, 0.028, 0.16, SM.mesh, sx * 0.125, 0.452, 0.02));
+  }
+  return g;
+}
+
+/* 캐릭터 (정면 +z) — seated: 원점 = 좌판(엉덩이) 중심 / standing: 원점 = 발바닥.
+ *   o.pose: { lSh, rSh, lEl, rEl, headYaw, headTilt, headNod } (라디안) — 타이핑 프레임별 손·고개 모션 */
+function sPerson(o) {
+  const g = new THREE.Group();
+  const pose = o.pose || {};
+  if (o.scale) g.scale.setScalar(o.scale);
+  const shirt = o.shirtMat || SM.hoodie, shirtD = o.shirtDMat || SM.hoodieD;
+  const standing = !!o.stand;
+  const hipY = standing ? 0.33 : 0.0;
+  if (standing) {
+    g.add(box(0.066, 0.30, 0.078, SM.pants, -0.05, 0.165, 0));
+    g.add(box(0.066, 0.30, 0.078, SM.pants, 0.05, 0.165, 0));
+    g.add(box(0.075, 0.04, 0.115, SM.shoe, -0.05, 0.02, 0.018));
+    g.add(box(0.075, 0.04, 0.115, SM.shoe, 0.05, 0.02, 0.018));
+  } else {
+    /* 앉은 허벅지 (무릎 앞쪽) */
+    g.add(box(0.072, 0.062, 0.15, SM.pants, -0.047, 0.0, 0.075));
+    g.add(box(0.072, 0.062, 0.15, SM.pants, 0.047, 0.0, 0.075));
+  }
+  const torso = new THREE.Group(); torso.position.set(0, hipY, 0); g.add(torso);
+  torso.add(box(0.195, 0.235, 0.11, shirt, 0, 0.118, 0));
+  torso.add(box(0.205, 0.055, 0.115, shirtD, 0, 0.022, 0));
+  torso.add(box(0.05, 0.018, 0.012, shirtD, 0, 0.155, 0.058));
+  torso.add(box(0.125, 0.055, 0.118, shirtD, 0, 0.228, -0.004));
+  /* 후드 줄/가슴 포인트 */
+  torso.add(box(0.024, 0.075, 0.012, o.trimMat || SM.white, -0.04, 0.185, 0.059));
+  torso.add(box(0.024, 0.075, 0.012, o.trimMat || SM.white, 0.04, 0.185, 0.059));
+  torso.add(cyl(0.03, 0.034, 0.036, 10, SM.skinD, 0, 0.262, 0));
+  /* 머리 */
+  const head = new THREE.Group(); head.position.set(0, 0.278 + (pose.headNod || 0), 0); torso.add(head);
+  head.rotation.y = pose.headYaw || 0; head.rotation.z = pose.headTilt || 0;
+  const hy = 0.086;
+  head.add(box(0.158, 0.150, 0.140, SM.skin, 0, hy, 0));
+  head.add(box(0.168, 0.062, 0.150, SM.hair, 0, hy + 0.070, -0.004));
+  head.add(box(0.168, 0.112, 0.038, SM.hair, 0, hy + 0.016, -0.066));
+  head.add(box(0.032, 0.088, 0.148, SM.hair, -0.081, hy + 0.032, -0.004));
+  head.add(box(0.032, 0.088, 0.148, SM.hair, 0.081, hy + 0.032, -0.004));
+  head.add(box(0.126, 0.032, 0.014, SM.hair, 0.012, hy + 0.052, 0.071));
+  head.add(box(0.028, 0.034, 0.012, SM.eye, -0.035, hy - 0.004, 0.072));
+  head.add(box(0.028, 0.034, 0.012, SM.eye, 0.035, hy - 0.004, 0.072));
+  if (o.glasses) {
+    head.add(box(0.060, 0.044, 0.008, SM.rim, -0.036, hy + 0.000, 0.079));
+    head.add(box(0.060, 0.044, 0.008, SM.rim, 0.036, hy + 0.000, 0.079));
+    head.add(box(0.018, 0.008, 0.008, SM.rim, 0, hy + 0.008, 0.080));
+    head.add(box(0.046, 0.030, 0.004, SM.lens, -0.036, hy + 0.000, 0.084));
+    head.add(box(0.046, 0.030, 0.004, SM.lens, 0.036, hy + 0.000, 0.084));
+  }
+  if (o.headset) {
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(0.094, 0.012, 8, 18, Math.PI), SM.headset);
+    arc.position.set(0, hy + 0.038, 0); head.add(arc);
+    head.add(box(0.024, 0.054, 0.050, SM.headset, -0.093, hy, 0));
+    head.add(box(0.024, 0.054, 0.050, SM.headset, 0.093, hy, 0));
+    head.add(box(0.014, 0.014, 0.014, SM.cyan, 0.105, hy, 0.012));
+    /* 마이크 붐 */
+    head.add(box(0.006, 0.006, 0.068, SM.headset, 0.068, hy - 0.048, 0.052));
+  }
+  if (o.labCoat) {
+    /* 연구원 흰 가운 라펠 */
+    torso.add(box(0.05, 0.16, 0.012, SM.labD, -0.05, 0.13, 0.058));
+    torso.add(box(0.05, 0.16, 0.012, SM.labD, 0.05, 0.13, 0.058));
+  }
+  /* 팔: 어깨 피벗 → 위팔 → 팔꿈치 피벗 → 아래팔 + 손 */
+  function makeArm(side) {
+    const sh = new THREE.Group(); sh.position.set(side * 0.114, 0.212, 0.0); torso.add(sh);
+    sh.add(box(0.064, 0.12, 0.07, shirt, side * 0.006, -0.05, 0));
+    const el = new THREE.Group(); el.position.set(side * 0.006, -0.11, 0); sh.add(el);
+    el.add(box(0.056, 0.11, 0.06, shirt, 0, -0.045, 0));
+    el.add(box(0.052, 0.048, 0.052, SM.skin, 0, -0.115, 0.008));
+    return { sh, el };
+  }
+  const armL = makeArm(-1), armR = makeArm(1);
+  const bSh = pose.bSh === undefined ? -1.12 : pose.bSh;
+  const bEl = pose.bEl === undefined ? -0.58 : pose.bEl;
+  armL.sh.rotation.x = bSh + (pose.lSh || 0); armL.el.rotation.x = bEl + (pose.lEl || 0);
+  armR.sh.rotation.x = bSh + (pose.rSh || 0); armR.el.rotation.x = bEl + (pose.rEl || 0);
+  armL.sh.rotation.z = 0.12; armR.sh.rotation.z = -0.12;
+  if (o.headAnchor) torso.add(anchorObj(o.headAnchor, [[0, hy + 0.085, 0]], 0, 0.278, 0));
+  return g;
+}
+
+/* 키보드 (RGB 언더글로우 + 키캡) — kbd 포인트 앵커 등록. 원점 = 상판 위 중심 */
+function sKeyboard(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.20, d = o.d || 0.075;
+  g.add(box(w, 0.014, d, SM.black, 0, 0.007, 0));
+  g.add(box(w * 0.98, 0.008, 0.012, o.rgbMat || SM.cyan, 0, 0.004, d / 2));
+  const cols = 6, rows = 3;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const col = (c === 0 || c === cols - 1) && r === 1 ? SM.steel : (hsh(c, r, o.seed || 3) > 0.82 ? SM.magentaSoft : SM.white);
+    g.add(box(w / cols * 0.72, 0.012, d / rows * 0.62, col, -w / 2 + w / cols * (c + 0.5), 0.019, -d / 2 + d / rows * (r + 0.5)));
+  }
+  g.add(anchorObj('kbd', [[0, 0.024, 0]], 0, 0, 0));
+  return g;
+}
+function sMouse(o) {
+  const g = new THREE.Group();
+  g.add(box(0.11, 0.008, 0.09, SM.slate, 0, 0.004, 0));  /* 패드 */
+  g.add(box(0.045, 0.022, 0.07, SM.white, 0.01, 0.02, 0));
+  g.add(box(0.012, 0.006, 0.02, SM.cyan, 0.01, 0.033, 0.01));
+  return g;
+}
+function sMug(o) {
+  const g = new THREE.Group();
+  g.add(cyl(0.028, 0.024, 0.058, 12, o.mat || SM.mug, 0, 0.029, 0));
+  g.add(cyl(0.022, 0.022, 0.006, 12, SM.black, 0, 0.059, 0));
+  const h = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.006, 6, 10, Math.PI), SM.mug);
+  h.position.set(0.028, 0.03, 0); h.rotation.z = -Math.PI / 2; g.add(h);
+  return g;
+}
+function sPlant(o) {
+  const g = new THREE.Group();
+  g.add(cyl(0.036, 0.028, 0.06, 12, SM.pot, 0, 0.03, 0));
+  g.add(cyl(0.034, 0.034, 0.006, 12, SM.pot, 0, 0.062, 0));
+  g.add(sphere(0.05, SM.leaf, 0, 0.115, 0));
+  g.add(sphere(0.036, SM.leaf, -0.04, 0.095, 0.01));
+  g.add(sphere(0.032, SM.leaf, 0.038, 0.10, -0.012));
+  return g;
+}
+function sPendant(o) {
+  const g = new THREE.Group();
+  const drop = o.drop || 0.16, w = o.w || 0.34;
+  for (const sx of [-1, 1]) g.add(box(0.008, drop, 0.008, SM.steelD, sx * w * 0.36, -drop / 2, 0));
+  g.add(box(w, 0.03, 0.08, SM.steelD, 0, -drop - 0.015, 0));
+  g.add(box(w * 0.9, 0.012, 0.055, SM.lamp, 0, -drop - 0.034, 0));
+  return g;
+}
+function sPcTower(o) {
+  const g = new THREE.Group();
+  g.add(box(0.11, 0.26, 0.20, SM.cabinet, 0, 0.13, 0));
+  /* 전면 RGB 팬 링 */
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.009, 8, 20), o.ringMat || SM.cyan);
+  ring.position.set(0, 0.20, 0.102); g.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.009, 8, 20), o.ringMat2 || SM.magenta);
+  ring2.position.set(0, 0.10, 0.102); g.add(ring2);
+  g.add(box(0.014, 0.02, 0.012, SM.green, 0.03, 0.152, 0.103));
+  return g;
+}
+function sSticky(o) {
+  /* 모니터 베젤 위 포스트잇 */
+  const g = new THREE.Group();
+  g.add(box(0.036, 0.036, 0.005, P('#ffe066', 0.7, 0.0, '#ffd84a', 0.25), 0, 0, 0));
+  g.add(box(0.036, 0.008, 0.006, P('#7fe3ff', 0.6, 0.0, '#22e4ff', 0.4), 0.042, 0.006, 0));
+  return g;
+}
+
+/* 서버 랙 (서버 블레이드 다수 + 프레임별 LED 점멸 + 상태 패널 앵커) — 원점 바닥 중앙, 정면 +z */
+function sRack(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.30, h = o.h || 0.74, d = o.d || 0.24, fi = o.fi || 0, seed = o.seed || 1;
+  const acc = o.accentMat || SM.cyan;
+  g.add(box(w + 0.03, 0.045, d + 0.02, SM.steelD, 0, 0.0225, 0));          /* 베이스 */
+  g.add(box(w, h, d, SM.cabinet, 0, 0.045 + h / 2, -0.01));               /* 캐비닛 */
+  g.add(box(w + 0.024, 0.035, d + 0.024, SM.steel, 0, 0.045 + h + 0.012, -0.01)); /* 상단 캡 */
+  g.add(box(0.02, h * 0.96, d, SM.steelD, -w / 2 + 0.01, 0.045 + h / 2, 0));
+  g.add(box(0.02, h * 0.96, d, SM.steelD, w / 2 - 0.01, 0.045 + h / 2, 0));
+  /* 서버 블레이드 유닛 (상단 패널 자리는 비워 둔다) */
+  const topReserve = o.panel ? ((o.panel.h || 0.115) + 0.055) : 0;
+  const n = o.units || 9, u0 = 0.09, uH = (h - 0.10 - topReserve) / n;
+  const zf = d / 2 - 0.01 + 0.005;
+  for (let i = 0; i < n; i++) {
+    const cy = u0 + uH * (i + 0.5);
+    g.add(box(w - 0.055, uH * 0.84, 0.02, SM.slate, 0, cy, zf - 0.012));
+    /* 블레이드 슬롯 그릴 3줄 */
+    g.add(box((w - 0.08) * 0.55, 0.006, 0.004, SM.black, -0.02, cy + uH * 0.18, zf + 0.001));
+    /* LED 2~3개 — 프레임별 점멸 (fi) */
+    for (let j = 0; j < 3; j++) {
+      const lx = w * 0.5 - 0.055 - j * 0.026;
+      const v = hsh(i, j, seed) + fi * 0.37 + i * 0.11;
+      const on = (v % 1) > 0.38;
+      let mat;
+      if (on) {
+        const t = hsh(i, j + 7, seed + fi) ;
+        mat = t > 0.86 ? LED.amber() : (t > 0.68 ? LED.green() : (t > 0.12 ? LED.cyan() : LED.blue()));
+      } else mat = LED.off();
+      g.add(box(0.014, 0.014, 0.006, mat, lx, cy, zf + 0.004));
+    }
+    /* 유닛 전원 스트립 */
+    if (i % 3 === 0) g.add(box(0.03, 0.008, 0.005, acc, -w * 0.5 + 0.05, cy, zf + 0.002));
+  }
+  /* 상단 상태등 (프레임별 색 점멸) */
+  const stOn = [1, 0, 1, 1][fi % 4];
+  g.add(box(0.05, 0.018, 0.03, stOn ? LED.green() : LED.amber(), w * 0.28, 0.045 + h + 0.038, 0.02));
+  g.add(box(0.022, 0.022, 0.022, LED.cyan(), -w * 0.30, 0.045 + h + 0.038, 0.02));
+  /* 케이블 (옆면 -> 위 트레이) */
+  const cMat = [SM.cyan, SM.amber, SM.magenta, SM.blue];
+  for (let k = 0; k < 3; k++) g.add(tube([w / 2 - 0.01, 0.05 + h * (0.25 + 0.2 * k), -0.04], [w / 2 + 0.05, 0.05 + h + 0.10, -0.06], 0.014, cMat[(k + seed) % 4]));
+  /* 상태 패널 스크린 앵커 (o.screen) */
+  if (o.panel) {
+    const pw = o.panel.w || 0.19, ph = o.panel.h || 0.115, py = o.panel.y || (0.045 + h * 0.80);
+    g.add(box(pw + 0.018, ph + 0.018, 0.02, SM.black, o.panel.x || 0, py, d / 2 + 0.012));
+    g.add(box(pw, ph, 0.004, SM.screenGlow, o.panel.x || 0, py, d / 2 + 0.0235));
+    g.add(box(pw * 0.8, 0.008, 0.003, SM.green, (o.panel.x || 0) - pw * 0.05, py + ph * 0.28, d / 2 + 0.026));
+    g.add(box(pw * 0.55, 0.008, 0.003, SM.cyan, (o.panel.x || 0) - pw * 0.18, py + ph * 0.06, d / 2 + 0.026));
+    g.add(box(pw * 0.65, 0.008, 0.003, SM.amber, (o.panel.x || 0) - pw * 0.12, py - ph * 0.16, d / 2 + 0.026));
+    const zz = d / 2 + 0.027;
+    g.add(anchorObj(o.panel.anchor || 'main', [
+      [(o.panel.x || 0) - pw / 2, py + ph / 2, zz], [(o.panel.x || 0) + pw / 2, py + ph / 2, zz],
+      [(o.panel.x || 0) + pw / 2, py - ph / 2, zz], [(o.panel.x || 0) - pw / 2, py - ph / 2, zz]
+    ], 0, 0, 0));
+  }
+  return g;
+}
+
+/* 천장 케이블 트레이 (가로 빔 + 케이블 다발) */
+function sTray(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.82, y = o.y || 0;
+  g.add(box(w, 0.03, 0.09, SM.steelD, 0, y, 0));
+  g.add(box(w, 0.012, 0.012, SM.steel, 0, y + 0.022, 0.04));
+  g.add(box(w, 0.012, 0.012, SM.steel, 0, y + 0.022, -0.04));
+  const cols = [SM.cyan, SM.amber, SM.magenta, SM.blue, SM.green];
+  for (let i = 0; i < 5; i++) {
+    const zz = -0.032 + i * 0.016;
+    g.add(box(w * 0.94, 0.012, 0.012, cols[i % cols.length], 0, y + 0.018, zz));
+  }
+  for (const sx of [-1, 1]) g.add(box(0.016, o.hang || 0.28, 0.016, SM.steel, sx * (w / 2 - 0.05), y + (o.hang || 0.28) / 2, 0));
+  return g;
+}
+
+/* 바닥형 냉각 유닛 (팬 그릴 + 시안 LED 링) */
+function sCooler(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.20, h = o.h || 0.34, d = o.d || 0.18, fi = o.fi || 0;
+  g.add(box(w, 0.03, d, SM.steelD, 0, 0.015, 0));
+  g.add(box(w, h, d, SM.cabinetL, 0, 0.03 + h / 2, 0));
+  g.add(box(w * 0.86, h * 0.74, 0.02, SM.navy, 0, 0.03 + h * 0.55, d / 2 + 0.002));
+  /* 팬 2개 (프레임마다 회전 느낌으로 블레이드 각도 변화) */
+  for (let i = 0; i < 2; i++) {
+    const cy = 0.03 + h * (0.34 + 0.42 * i);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(w * 0.30, 0.008, 6, 18), SM.cyanSoft);
+    ring.position.set(0, cy, d / 2 + 0.015); g.add(ring);
+    const blade = new THREE.Group(); blade.position.set(0, cy, d / 2 + 0.013); blade.rotation.z = (fi * Math.PI / 4) + i * 0.7;
+    for (let b = 0; b < 3; b++) { const bb = box(w * 0.48, 0.018, 0.006, SM.steelL, 0, 0, 0); bb.rotation.z = b * Math.PI / 3; blade.add(bb); }
+    g.add(blade);
+  }
+  g.add(box(w * 0.7, 0.016, 0.01, SM.cyan, 0, 0.03 + h * 0.95, d / 2 + 0.012));
+  return g;
+}
+
+/* AI GPU 컴퓨트 타워 (마젠타/시안 링 발광 + 액체 냉각 파이프) */
+function sGpuPod(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.16, h = o.h || 0.58, d = o.d || 0.18, fi = o.fi || 0, seed = o.seed || 1;
+  const acc = o.accentMat || SM.magenta;
+  g.add(box(w + 0.025, 0.035, d + 0.02, SM.steelD, 0, 0.0175, 0));
+  g.add(box(w, h, d, SM.cabinet, 0, 0.035 + h / 2, 0));
+  g.add(box(w + 0.018, 0.03, d + 0.018, SM.steel, 0, 0.035 + h + 0.01, 0));
+  /* 전면 수평 발광 링 스택 5단 (프레임별 밝기 교차) */
+  const n = 5;
+  for (let i = 0; i < n; i++) {
+    const cy = 0.035 + h * (0.12 + 0.72 * i / (n - 1));
+    const on = ((i + fi + seed) % 3) !== 0;
+    g.add(box(w * 0.84, 0.016, 0.01, on ? acc : SM.magentaSoft, 0, cy, d / 2 + 0.004));
+    g.add(box(w * 0.10, 0.028, 0.008, LED.cyan(), -w * 0.34, cy + 0.022, d / 2 + 0.004));
+    g.add(box(w * 0.62, 0.004, 0.004, SM.black, 0, cy + 0.024, d / 2 + 0.002));
+  }
+  /* 측면 액체 냉각 파이프 (시안/마젠타) */
+  g.add(tube([w / 2 + 0.018, 0.06, -0.03], [w / 2 + 0.018, 0.035 + h + 0.05, -0.03], 0.014, SM.cyan));
+  g.add(tube([w / 2 + 0.018, 0.035 + h + 0.05, -0.03], [w / 2 + 0.018, 0.035 + h + 0.05, 0.06], 0.014, SM.cyan));
+  g.add(tube([-w / 2 - 0.016, 0.06, -0.05], [-w / 2 - 0.016, 0.035 + h + 0.02, -0.05], 0.012, SM.magenta));
+  /* 상단 비컨 */
+  g.add(cyl(0.016, 0.016, 0.026, 10, fi % 2 ? LED.magenta() : LED.cyan(), 0, 0.035 + h + 0.04, 0));
+  return g;
+}
+
+/* 홀로그램 대형 디스플레이 (반투명 발광 패널 + 프레임) · 앵커 */
+function sHoloScreen(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.42, h = o.h || 0.24;
+  g.add(box(w + 0.03, h + 0.03, 0.02, SM.steelL, 0, 0, 0));
+  g.add(box(w, h, 0.006, P('#0c1b3c', 0.3, 0.02, '#2a1d6e', 0.7), 0, 0, 0.013));
+  /* 프레임 발광 라인 */
+  g.add(box(w, 0.012, 0.012, SM.magenta, 0, h / 2, 0.018));
+  g.add(box(w, 0.012, 0.012, SM.cyan, 0, -h / 2, 0.018));
+  /* 베이크된 그래프(오른쪽 아래) + 코드 라인 */
+  for (let r = 0; r < 3; r++) g.add(box(w * (0.2 + 0.1 * r), 0.008, 0.003, r % 2 ? SM.cyan : SM.magenta, -w * 0.32 + w * (0.1 + 0.05 * r), h * 0.28 - r * h * 0.13, 0.019));
+  for (let i = 0; i < 4; i++) g.add(box(w * 0.05, h * (0.12 + 0.1 * i), 0.003, i % 2 ? SM.magentaSoft : SM.cyanSoft, w * (0.05 + i * 0.10), -h * 0.26 + h * (0.06 + 0.05 * i), 0.019));
+  /* 지지대 2개 */
+  for (const sx of [-1, 1]) g.add(box(0.026, o.legH || 0.42, 0.026, SM.steel, sx * (w / 2 - 0.04), -(o.legH || 0.42) / 2 - h / 2, -0.01));
+  g.add(anchorObj(o.anchor || 'main', [
+    [-w / 2, h / 2, 0.02], [w / 2, h / 2, 0.02], [w / 2, -h / 2, 0.02], [-w / 2, -h / 2, 0.02]
+  ], 0, 0, 0));
+  return g;
+}
+
+/* 홀로그램 프로젝터 페데스탈 + 부유 칩 (프레임별 회전) + 광선 콘 */
+function sHoloBase(o) {
+  const g = new THREE.Group();
+  const fi = o.fi || 0;
+  g.add(cyl(0.085, 0.10, 0.045, 18, SM.steelD, 0, 0.0225, 0));
+  g.add(cyl(0.062, 0.07, 0.02, 18, SM.cyan, 0, 0.052, 0));
+  /* 광선 콘 (반투명) */
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.20, 20, 1, true),
+    new THREE.MeshBasicMaterial({ color: o.cone || 0x35d8ff, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }));
+  cone.position.set(0, 0.165, 0); g.add(cone);
+  /* 부유 칩 (프레임별 회전) */
+  const chip = new THREE.Group(); chip.position.set(0, 0.215, 0); chip.rotation.y = fi * Math.PI / 4 + 0.35; chip.rotation.x = 0.35; g.add(chip);
+  chip.add(box(0.075, 0.024, 0.075, SM.steelD, 0, 0, 0));
+  chip.add(box(0.05, 0.03, 0.05, o.chipMat || SM.cyan, 0, 0, 0));
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2;
+    chip.add(box(0.018, 0.008, 0.012, SM.magenta, Math.cos(a) * 0.046, 0, Math.sin(a) * 0.046));
+  }
+  return g;
+}
+
+/* 카펫/벽 장식 별도: 작은 서버랙 물리 버튼 패널 등은 sRack 내장 */
+
+const PROC = {
+  s_floor: sFloor, s_desk: sDesk, s_monitor: sMonitor, s_board: sBoard, s_chair: sChair, s_person: sPerson,
+  s_keyboard: sKeyboard, s_mouse: sMouse, s_mug: sMug, s_plant: sPlant, s_pendant: sPendant, s_pctower: sPcTower,
+  s_sticky: sSticky, s_rack: sRack, s_tray: sTray, s_cooler: sCooler, s_gpupod: sGpuPod,
+  s_holo: sHoloScreen, s_holobase: sHoloBase
+};
+
+/* '@SM.key' 문자열 → SM 재질 객체 */
+function resolveMats(v) {
+  if (!v || typeof v !== 'object') {
+    if (typeof v === 'string' && v.indexOf('@SM.') === 0) { const k = v.slice(4); if (!SM[k]) throw new Error('unknown SM ' + k); return SM[k]; }
+    return v;
+  }
+  if (v.isMaterial || v.isObject3D || v.isBufferGeometry) return v;
+  if (Array.isArray(v)) return v.map(resolveMats);
+  const o = {}; for (const k in v) o[k] = resolveMats(v[k]); return o;
+}
+
+/* stage: rotY 그룹 안에 자식 proc 들을 로컬 좌표로 배치 */
+function placeProcAt(parent, part) {
+  part = resolveMats(part);
+  if (part.proc === 'stage') {
+    const g = new THREE.Group();
+    g.position.set(part.dx || 0, part.dy || 0, part.dz || 0);
+    if (part.rotY) g.rotation.y = part.rotY * Math.PI / 180;
+    parent.add(g);
+    for (const c of (part.children || [])) placeProcAt(g, c);
+    return g;
+  }
+  const fn = PROC[part.proc];
+  if (!fn) throw new Error('unknown proc ' + part.proc);
+  const g = fn(part);
+  g.position.set(part.dx || 0, part.dy || 0, part.dz || 0);
+  if (part.scale) g.scale.setScalar(part.scale);
+  if (part.rotY) g.rotation.y = part.rotY * Math.PI / 180;
+  if (part.rotX) g.rotation.x = part.rotX * Math.PI / 180;
+  if (part.rotZ) g.rotation.z = part.rotZ * Math.PI / 180;
+  parent.add(g);
+  return g;
+}
+
+async function renderOne(spec) {
+  const wrap = new THREE.Group();
+  if (spec.parts && spec.parts.length) {
+    for (const p of spec.parts) {
+      if (p.proc) placeProcAt(wrap, p);
+      else await placePart(wrap, p);
+    }
+  }
+  scene.add(wrap);
+  wrap.updateMatrixWorld(true);
+  const box3 = new THREE.Box3().setFromObject(wrap);
+  const size = new THREE.Vector3(); box3.getSize(size);
+  const center = new THREE.Vector3(); box3.getCenter(center);
+  const nb = spec.normBox || null;
+  const ncx = nb ? nb[0] : center.x, ncz = nb ? nb[1] : center.z, ny0 = nb ? nb[2] : box3.min.y;
+  if (!spec.worldPos) {
+    wrap.position.x -= ncx; wrap.position.z -= ncz;
+    wrap.position.y -= ny0;
+  }
+  wrap.updateMatrixWorld(true);
+  const s2 = nb ? new THREE.Vector3(nb[3], nb[4], nb[5]) : size.clone();
+  const bboxOut = nb || [center.x, center.z, box3.min.y, size.x, size.y, size.z];
+
+  const C = spec.cell || { CW, CH, AX, AY };
+  renderer.setSize(C.CW, C.CH, false);
+  /* 실제 지오메트리 꼭짓점을 카메라 기저(RIGHT·UP)로 투영해 정확한 화면 경계를 구한다 (회전 stage 의 빈 AABB 모서리 과대평가 제거) */
+  let minU = 1e9, maxU = -1e9, minV = 1e9, maxV = -1e9;
+  const vv = new THREE.Vector3();
+  wrap.traverse(o => {
+    if (!o.isMesh || !o.geometry) return;
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    const bb = o.geometry.boundingBox; if (!bb) return;
+    for (let xi = 0; xi < 2; xi++) for (let yi = 0; yi < 2; yi++) for (let zi = 0; zi < 2; zi++) {
+      vv.set(xi ? bb.max.x : bb.min.x, yi ? bb.max.y : bb.min.y, zi ? bb.max.z : bb.min.z);
+      o.localToWorld(vv);
+      const u = vv.dot(RIGHT), v = vv.dot(UP);
+      if (u < minU) minU = u; if (u > maxU) maxU = u;
+      if (v < minV) minV = v; if (v > maxV) maxV = v;
+    }
+  });
+  const unitW = Math.max(1e-4, maxU - minU), unitTop = Math.max(1e-4, maxV), unitBot = Math.max(1e-4, -minV);
+  const uc = (minU + maxU) / 2;
+  const targetW = spec.targetW || 150;
+  const px = spec.frame ? spec.frame.px
+    : Math.min(targetW / unitW, (C.AY - 8) / unitTop, (C.CW / 2 - 6) / Math.max(1e-4, Math.max(Math.abs(maxU - uc), Math.abs(uc - minU))), (C.CH - C.AY - 6) / unitBot);
+  const uC = spec.frame ? spec.frame.uc : uc;
+  const T = RIGHT.clone().multiplyScalar(uC).add(UP.clone().multiplyScalar((C.AY - C.CH / 2) / px));
+  camera.left = -C.CW / (2 * px); camera.right = C.CW / (2 * px);
+  camera.top = C.CH / (2 * px); camera.bottom = -C.CH / (2 * px);
+  camera.position.copy(T).add(DIR.clone().multiplyScalar(12));
+  camera.lookAt(T);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld(true);
+  renderer.render(scene, camera);
+
+  /* 앵커 투영 (월드 → 셀 픽셀 좌표) */
+  const anchors = {};
+  wrap.updateMatrixWorld(true);
+  wrap.traverse(obj => {
+    if (obj.userData && obj.userData.anchor) {
+      const a = obj.userData.anchor;
+      anchors[a.id] = a.pts.map(p => {
+        const v = new THREE.Vector3(p[0], p[1], p[2]);
+        obj.localToWorld(v);
+        v.project(camera);
+        return [Math.round((v.x * 0.5 + 0.5) * C.CW * 100) / 100, Math.round((1 - (v.y * 0.5 + 0.5)) * C.CH * 100) / 100];
+      });
+    }
+  });
+  const url = renderer.domElement.toDataURL('image/png');
+  scene.remove(wrap);
+  return { key: spec.key, url, px, uc, w: s2.x, h: s2.y, d: s2.z, projW: unitW * px, projTop: unitTop * px, projBot: unitBot * px, bbox: bboxOut, anchors };
+}
+
+window.__M686_BAKE__ = async function (specs) {
+  const out = [];
+  for (const sp of specs) {
+    try { out.push(await renderOne(sp)); }
+    catch (e) { out.push({ key: sp.key, error: String((e && e.stack) || e) }); }
+  }
+  return out;
+};
+window.__M686_META__ = { CW, CH, AX, AY };
+window.__M686_READY__ = true;
+document.title = 'ready';
+</script>
+</body>
+</html>

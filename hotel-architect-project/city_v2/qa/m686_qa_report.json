@@ -1,0 +1,464 @@
+{
+ "S0": {
+  "dist_exists": true,
+  "size_ok": true,
+  "build_tag": true,
+  "placeholders_replaced": true,
+  "soft_meta": true,
+  "soft_keys_12": true,
+  "soft_overrides": true,
+  "soft_models_cc0": true,
+  "soft_sources_hash": true,
+  "soft_atlas_size": true,
+  "soft_cells_nonempty": true,
+  "soft_frame_diff": true,
+  "soft_anchors": true,
+  "zone_soft_uses_soft_keys": true,
+  "soft_tokens": true,
+  "soft_wall_palette": true,
+  "no_realtime_webgl": true,
+  "save_ns_unchanged": true,
+  "no_new_storage_key": true,
+  "no_hotel_keys": true,
+  "m685_tokens_kept": true,
+  "build_rc0": true,
+  "hotel_files_untouched_by_build": true,
+  "build_deterministic": true,
+  "dist_no_hotel_refs": true,
+  "bytes": 798359,
+  "cov": {
+   "soft_pc_0": 0.313,
+   "soft_pc_1": 0.313,
+   "soft_pc_2": 0.313,
+   "soft_pc_3": 0.314,
+   "soft_rack_0": 0.347,
+   "soft_rack_1": 0.347,
+   "soft_rack_2": 0.347,
+   "soft_rack_3": 0.347,
+   "soft_tower_0": 0.332,
+   "soft_tower_1": 0.332,
+   "soft_tower_2": 0.332,
+   "soft_tower_3": 0.332
+  },
+  "frame_diff": {
+   "soft_pc": [
+    280,
+    256,
+    346
+   ],
+   "soft_rack": [
+    808,
+    589,
+    548
+   ],
+   "soft_tower": [
+    888,
+    566,
+    553
+   ]
+  },
+  "anchors": {
+   "soft_pc": {
+    "board": 4,
+    "main": 4,
+    "sub": 4,
+    "kbd": 1,
+    "head": 1,
+    "mainArea": 1064.8
+   },
+   "soft_rack": {
+    "main": 4,
+    "sub": 4,
+    "kbd": 1,
+    "head": 1,
+    "mainArea": 418.7
+   },
+   "soft_tower": {
+    "main": 4,
+    "sub": 4,
+    "kbd": 1,
+    "head": 1,
+    "mainArea": 1731.3
+   }
+  },
+  "atlas_bytes": 54794,
+  "atlas_md5": "122b6bad1a41b2fa0a17d49c9837cd79"
+ },
+ "S1": {
+  "t0": 40.13,
+  "frameA": "soft8_app_on_2",
+  "frameB": "soft8_app_on_3",
+  "changedInScreens": 3191,
+  "changedOutside": 56399,
+  "frames": {
+   "soft8_app_on": 317,
+   "soft8_app_on_1": 157,
+   "soft8_app_on_2": 154,
+   "soft8_app_on_3": 72
+  },
+  "typing": 618,
+  "pause": 82,
+  "fxSamples": 279,
+  "softSeen": {
+   "soft8_app_base": 979,
+   "soft8_app_on": 1263,
+   "soft8_srv_base": 979,
+   "soft8_srv_on": 1035,
+   "soft8_srv_on_1": 961,
+   "soft8_srv_on_3": 316,
+   "soft8_ai_base": 979,
+   "soft8_ai_on_3": 310,
+   "soft8_ai_on": 977,
+   "soft8_ai_on_1": 1004,
+   "soft8_app_on_1": 671,
+   "soft8_app_on_2": 679,
+   "soft8_ai_on_2": 646,
+   "soft8_srv_on_2": 625,
+   "soft8_app_on_3": 324
+  },
+  "counters": {
+   "sprDrawn": 21538,
+   "aliveDrawn": 1958,
+   "atlasReady": true,
+   "aliveReady": true,
+   "atlasErr": 0,
+   "aliveErr": 0,
+   "overlayReady": true,
+   "overlayErr": 0,
+   "overlayDrawn": 0,
+   "liveReady": true,
+   "liveErr": 0,
+   "liveDrawn": 3916,
+   "softReady": true,
+   "softErr": 0,
+   "softDrawn": 11748,
+   "soft8Ready": true,
+   "soft8Err": 0,
+   "soft8Drawn": 11748,
+   "softFxScreens": 20559,
+   "softFxType": 7869,
+   "softFxBubble": 559,
+   "softFxBoost": 0
+  }
+ },
+ "S2": {
+  "phases": {
+   "app": 0.7352,
+   "server": 0.5466,
+   "ailab": 0.7884
+  },
+  "scenes": {
+   "app": [
+    "ui",
+    "build",
+    "code"
+   ],
+   "server": [
+    "build",
+    "net",
+    "term"
+   ],
+   "ailab": [
+    "neural",
+    "matrix",
+    "train"
+   ]
+  },
+  "subScenes": {
+   "app": [
+    "term",
+    "build",
+    "net"
+   ],
+   "server": [
+    "term",
+    "code",
+    "matrix"
+   ],
+   "ailab": [
+    "code",
+    "build",
+    "matrix"
+   ]
+  },
+  "multiSceneSamples": 501,
+  "samples": 501,
+  "maxBubbles": 1,
+  "bubblesPerDef": {
+   "server": 95,
+   "ailab": 92,
+   "app": 92
+  },
+  "bubbleIcons": [
+   "⚡",
+   "💡",
+   "🚀"
+  ],
+  "iconChangesInWindow": 0,
+  "frames": {
+   "app": [
+    "soft8_app_on",
+    "soft8_app_on_2",
+    "soft8_app_on_3",
+    "soft8_app_on_1"
+   ],
+   "server": [
+    "soft8_srv_on_1",
+    "soft8_srv_on_3",
+    "soft8_srv_on_2",
+    "soft8_srv_on"
+   ],
+   "ailab": [
+    "soft8_ai_on",
+    "soft8_ai_on_1",
+    "soft8_ai_on_2",
+    "soft8_ai_on_3"
+   ]
+  },
+  "pauseSeen": 135,
+  "typingSeen": 1368,
+  "deterministic": true,
+  "counters": {
+   "sprDrawn": 11066,
+   "aliveDrawn": 1006,
+   "atlasReady": true,
+   "aliveReady": true,
+   "atlasErr": 0,
+   "aliveErr": 0,
+   "overlayReady": true,
+   "overlayErr": 0,
+   "overlayDrawn": 0,
+   "liveReady": true,
+   "liveErr": 0,
+   "liveDrawn": 2012,
+   "softReady": true,
+   "softErr": 0,
+   "softDrawn": 6036,
+   "soft8Ready": true,
+   "soft8Err": 0,
+   "soft8Drawn": 6036,
+   "softFxScreens": 10563,
+   "softFxType": 4122,
+   "softFxBubble": 281,
+   "softFxBoost": 0
+  }
+ },
+ "S3": {
+  "pick": {
+   "sc": 16,
+   "t": 128.94,
+   "app": "soft8_app_on_1",
+   "bubble": "🚀",
+   "scenes": [
+    "code",
+    "term",
+    "train"
+   ]
+  },
+  "layout": {
+   "screens": 21,
+   "clipped": 0,
+   "railOv": 0,
+   "toolsOv": 0,
+   "canvas": {
+    "w": 384,
+    "h": 596.3125
+   },
+   "detail": [
+    {
+     "def": "app",
+     "id": "seat0_main",
+     "scene": "code",
+     "w": 14.4,
+     "h": 14.8
+    },
+    {
+     "def": "app",
+     "id": "seat0_sub",
+     "scene": "net",
+     "w": 5.6,
+     "h": 10.2
+    },
+    {
+     "def": "app",
+     "id": "seat1_main",
+     "scene": "code",
+     "w": 14.4,
+     "h": 14.8
+    },
+    {
+     "def": "app",
+     "id": "seat1_sub",
+     "scene": "net",
+     "w": 5.6,
+     "h": 10.2
+    },
+    {
+     "def": "app",
+     "id": "seat2_main",
+     "scene": "ui",
+     "w": 14.4,
+     "h": 14.8
+    },
+    {
+     "def": "app",
+     "id": "seat2_sub",
+     "scene": "build",
+     "w": 5.6,
+     "h": 10.2
+    },
+    {
+     "def": "app",
+     "id": "wall",
+     "scene": "build",
+     "w": 50.6,
+     "h": 20.6
+    },
+    {
+     "def": "server",
+     "id": "seat0_main",
+     "scene": "term",
+     "w": 12.2,
+     "h": 14
+    },
+    {
+     "def": "server",
+     "id": "seat0_sub",
+     "scene": "code",
+     "w": 4.8,
+     "h": 8.9
+    },
+    {
+     "def": "server",
+     "id": "seat1_main",
+     "scene": "build",
+     "w": 12.2,
+     "h": 14
+    },
+    {
+     "def": "server",
+     "id": "seat1_sub",
+     "scene": "matrix",
+     "w": 4.9,
+     "h": 8.9
+    },
+    {
+     "def": "server",
+     "id": "seat2_main",
+     "scene": "net",
+     "w": 12.2,
+     "h": 14
+    },
+    {
+     "def": "server",
+     "id": "seat2_sub",
+     "scene": "term",
+     "w": 4.9,
+     "h": 8.9
+    },
+    {
+     "def": "server",
+     "id": "wall",
+     "scene": "code",
+     "w": 19.5,
+     "h": 9.8
+    },
+    {
+     "def": "ailab",
+     "id": "seat0_main",
+     "scene": "train",
+     "w": 13.8,
+     "h": 13.8
+    },
+    {
+     "def": "ailab",
+     "id": "seat0_sub",
+     "scene": "code",
+     "w": 4.8,
+     "h": 9.4
+    },
+    {
+     "def": "ailab",
+     "id": "seat1_main",
+     "scene": "train",
+     "w": 13.8,
+     "h": 13.8
+    },
+    {
+     "def": "ailab",
+     "id": "seat1_sub",
+     "scene": "code",
+     "w": 4.8,
+     "h": 9.4
+    },
+    {
+     "def": "ailab",
+     "id": "seat2_main",
+     "scene": "neural",
+     "w": 13.7,
+     "h": 13.8
+    },
+    {
+     "def": "ailab",
+     "id": "seat2_sub",
+     "scene": "code",
+     "w": 4.9,
+     "h": 9.4
+    },
+    {
+     "def": "ailab",
+     "id": "wall",
+     "scene": "build",
+     "w": 47.1,
+     "h": 20.8
+    }
+   ],
+   "t": 128.94,
+   "bubble": [
+    "🚀"
+   ],
+   "scenes": [
+    "app:code",
+    "server:term",
+    "ailab:train"
+   ]
+  },
+  "overview": {
+   "truck": "load",
+   "scenes": [
+    "app:build",
+    "server:term",
+    "ailab:train"
+   ]
+  },
+  "overlaps": [],
+  "vh": 597,
+  "shots": [
+   "/workspace/hotel-architect-project/screenshots/m686_soft_company_typing.png",
+   "/workspace/hotel-architect-project/screenshots/m686_soft_and_city_overview.png"
+  ],
+  "shot_sizes": [
+   [
+    768,
+    1648
+   ],
+   [
+    768,
+    1648
+   ]
+  ]
+ },
+ "regression": {
+  "qa_m685": {
+   "rc": 0,
+   "sec": 14.8,
+   "tail": "[QA] S0~S3 ALL PASS",
+   "s3_qa_m684": {
+    "rc": 0,
+    "tail": "[QA] S0~S4 ALL PASS"
+   }
+  }
+ },
+ "pass": true,
+ "at": "2027-01-01 21:47:00"
+}

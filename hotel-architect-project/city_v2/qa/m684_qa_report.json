@@ -1,0 +1,234 @@
+{
+ "S0": {
+  "dist_exists": true,
+  "size_ok": true,
+  "build_tag": true,
+  "live_placeholder_replaced": true,
+  "live_meta": true,
+  "live_keys_in_html": true,
+  "live_models_cc0": true,
+  "live_sources_hash": true,
+  "live_models_expected": true,
+  "live_no_firefighter": true,
+  "live_cells_nonempty": true,
+  "auto_truck_tokens": true,
+  "crew_tokens": true,
+  "fx_tokens": true,
+  "guide_tokens": true,
+  "save_ns_unchanged": true,
+  "no_new_storage_key": true,
+  "no_hotel_keys": true,
+  "build_rc0": true,
+  "hotel_files_untouched_by_build": true,
+  "build_deterministic": true,
+  "dist_no_hotel_refs": true,
+  "bytes": 798359,
+  "cov": {
+   "truck": 0.254,
+   "dock_leveler": 0.131,
+   "crate_stack": 0.171,
+   "tool_chest": 0.273,
+   "mop_cart": 0.12
+  }
+ },
+ "S1": {
+  "cards": [
+   "worker",
+   "robot",
+   "engineer",
+   "courier",
+   "cleaner"
+  ],
+  "worker_moved": 6,
+  "saw_tap": true,
+  "saw_patrol": false,
+  "courier_carried": {
+   "x": 2.85,
+   "y": 6.92
+  },
+  "lane_span": {
+   "minX": 2.1,
+   "maxX": 2.85,
+   "minY": 6.92,
+   "maxY": 7.2
+  },
+  "truck_after_load": {
+   "st": "load",
+   "t": 0.8000000000000002,
+   "id": 2,
+   "shipmentId": 2,
+   "ld": 2,
+   "val": 900,
+   "cap": 4,
+   "combo": 1,
+   "comboAt": 0,
+   "loadT": 0.8000000000000002,
+   "waitT": 0,
+   "lastId": 1,
+   "lastPay": 1800,
+   "lastN": 4,
+   "settledId": 1,
+   "lastSettle": {
+    "id": 1,
+    "pay": 1800,
+    "n": 4,
+    "at": 2096.699999999255,
+    "zi": 0
+   },
+   "autoT": 13.699999999999967,
+   "pos": {
+    "x": 1.5,
+    "y": 7.3
+   }
+  },
+  "clean": 90,
+  "cleaner_moved": 29.67,
+  "errs": []
+ },
+ "S2": {
+  "seq": [
+   "arrive",
+   "load"
+  ],
+  "pay": 1800,
+  "truck_after_depart": {
+   "st": "depart",
+   "t": 0.1,
+   "id": 1,
+   "shipmentId": 1,
+   "ld": 4,
+   "val": 1800,
+   "cap": 4,
+   "combo": 1,
+   "comboAt": 0,
+   "loadT": 3.8999999999999946,
+   "waitT": 0.05,
+   "lastId": 1,
+   "lastPay": 1800,
+   "lastN": 4,
+   "settledId": 1,
+   "lastSettle": {
+    "id": 1,
+    "pay": 1800,
+    "n": 4,
+    "at": 1005.5999999996275,
+    "zi": 0
+   },
+   "autoT": 15.899999999999999,
+   "pos": {
+    "x": 1.5,
+    "y": 7.31786271296863
+   }
+  },
+  "hud_mid": "💰 100,002원",
+  "hud_final": "💰 101,800원",
+  "reload_no_double": {
+   "snap": {
+    "cash": 101800,
+    "shipped": 4,
+    "earned": 1800,
+    "truck": {
+     "st": "depart",
+     "t": 0,
+     "id": 1,
+     "ld": 4,
+     "val": 1800,
+     "combo": 1,
+     "lastId": 1,
+     "lastPay": 1800,
+     "lastN": 4,
+     "settledId": 1
+    }
+   },
+   "after": {
+    "cash": 101800,
+    "cur": 0,
+    "rooms": 1,
+    "corridor": 9,
+    "staff": 2,
+    "tokens": 1,
+    "shipped": 4,
+    "earned": 1800,
+    "unlocked": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    "maxQueue": 0,
+    "whN": 5,
+    "whVal": 2250,
+    "whCap": 20,
+    "whLv": 1,
+    "belt": 1.045
+   }
+  },
+  "combo": 2,
+  "partial": {
+   "n": 2,
+   "pay": 900,
+   "wait": 3.15
+  },
+  "manual_pay": 1800,
+  "truck_bn": "🚚 상차가 밀려요 (짐칸 0/4) → 운송직원을 더 고용하면 2배 빠르게!",
+  "shots": [
+   "/workspace/hotel-architect-project/screenshots/m684_living_factory_truck_loading.png",
+   "/workspace/hotel-architect-project/screenshots/m684_truck_depart_payout.png"
+  ],
+  "errs": []
+ },
+ "S3": {
+  "avg_dist": {
+   "sc": 1.096686786814182,
+   "sl": 4.403635323605521,
+   "cl": 5.935618513420939
+  },
+  "min_dist": {
+   "sc": 0.773886296557834,
+   "sl": 2.0506096654409887,
+   "cl": 1.4935759103574222
+  },
+  "total_move": {
+   "worker": 2151.3799999999983,
+   "robot": 3564.82,
+   "engineer": 45.99999999999988,
+   "courier": 74.48608442476294,
+   "cleaner": 155.79900000000035
+  },
+  "truck_id": 4,
+  "shipped": 16,
+  "reload_crew": 2,
+  "overlaps": [],
+  "vh": 597,
+  "errs": []
+ },
+ "S4": {
+  "qa_m680.py": {
+   "rc": 0,
+   "sec": 84.5,
+   "tail": "[QA] S0~S4 ALL PASS",
+   "err": ""
+  },
+  "qa_m681.py": {
+   "rc": 0,
+   "sec": 90.5,
+   "tail": "[QA] S0~S4 ALL PASS",
+   "err": ""
+  },
+  "qa_m682.py": {
+   "rc": 0,
+   "sec": 13.0,
+   "tail": "[QA] S0~S4 ALL PASS",
+   "err": ""
+  },
+  "qa_m683.py": {
+   "rc": 0,
+   "sec": 26.1,
+   "tail": "[QA] S0~S4 ALL PASS",
+   "err": ""
+  }
+ },
+ "pass": true,
+ "at": "2027-01-01 21:47:00"
+}

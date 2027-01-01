@@ -1,0 +1,393 @@
+{
+ "S0": {
+  "dist_exists": true,
+  "size_ok": true,
+  "build_tag": true,
+  "tier_names_all_zones": true,
+  "tier_muls": true,
+  "tier_costs": true,
+  "tier_switch_ui": true,
+  "warehouse": true,
+  "warehouse_ui": true,
+  "wh_css": true,
+  "save_ns": true,
+  "no_hotel_keys": true,
+  "atlas_placeholder_replaced": true,
+  "build_rc0": true,
+  "hotel_files_untouched_by_build": true,
+  "build_deterministic": true,
+  "dist_no_hotel_refs": true,
+  "bytes": 798359,
+  "hotel_md5_now": "f48fc0131fad8ac79eeb2c586ecf77e1",
+  "hotel_md5_at_m680": "004ee311cca3013897b428d2179f6445",
+  "note": "호텔 배포본이 M6.8.0 기준 md5(004ee311)에서 바뀜 → 동시 진행 중인 M6.7.2 호텔 작업의 재배포로 판단(빌드 격리로 city_v2 무관 확인)"
+ },
+ "S1": {
+  "moved": {
+   "id": "tk1",
+   "from": {
+    "id": "tk1",
+    "state": "move",
+    "tier": 0,
+    "x": 5.1,
+    "y": 6.5,
+    "roomUid": null,
+    "dest": "dock",
+    "paid": 450
+   },
+   "to": {
+    "id": "tk1",
+    "state": "move",
+    "tier": 0,
+    "x": 3.98,
+    "y": 6.5,
+    "roomUid": null,
+    "dest": "dock",
+    "paid": 450
+   },
+   "d": 1.12
+  },
+  "loaded": {
+   "cash": 100000,
+   "cur": 0,
+   "rooms": 1,
+   "corridor": 9,
+   "staff": 2,
+   "tokens": 1,
+   "shipped": 0,
+   "earned": 0,
+   "unlocked": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "maxQueue": 0,
+   "whN": 2,
+   "whVal": 900,
+   "whCap": 20,
+   "whLv": 1,
+   "belt": 1.045
+  },
+  "auto_ship": {
+   "cash": 101350,
+   "cur": 0,
+   "rooms": 1,
+   "corridor": 9,
+   "staff": 2,
+   "tokens": 1,
+   "shipped": 3,
+   "earned": 1350,
+   "unlocked": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "maxQueue": 0,
+   "whN": 1,
+   "whVal": 450,
+   "whCap": 20,
+   "whLv": 1,
+   "belt": 1.045
+  },
+  "counters": {
+   "sprDrawn": 11097,
+   "aliveDrawn": 2679,
+   "atlasReady": true,
+   "aliveReady": true,
+   "atlasErr": 0,
+   "aliveErr": 0,
+   "overlayReady": true,
+   "overlayErr": 0,
+   "overlayDrawn": 893,
+   "liveReady": true,
+   "liveErr": 0,
+   "liveDrawn": 3953,
+   "softReady": true,
+   "softErr": 0,
+   "softDrawn": 0,
+   "soft8Ready": true,
+   "soft8Err": 0,
+   "soft8Drawn": 0,
+   "softFxScreens": 0,
+   "softFxType": 0,
+   "softFxBubble": 0,
+   "softFxBoost": 0
+  },
+  "errs": []
+ },
+ "S2": {
+  "shot": "/workspace/hotel-architect-project/screenshots/m681_product_tier_switch_modal.png",
+  "switch_sec": 0.125,
+  "room_before": {
+   "uid": "r1",
+   "lv": 1,
+   "tier": 0,
+   "tierName": "장난감 모듈",
+   "tierMul": 1,
+   "tierColor": "#9fb0c8",
+   "per": 450,
+   "rate": 0.4166666666666667,
+   "defId": "line"
+  },
+  "room_after": {
+   "uid": "r1",
+   "lv": 1,
+   "tier": 1,
+   "tierName": "센서 키트",
+   "tierMul": 1.8,
+   "tierColor": "#4fc3e8",
+   "per": 810,
+   "rate": 0.4166666666666667,
+   "defId": "line"
+  },
+  "permin_before": 11250,
+  "permin_after": 20250,
+  "cash_after": 485000,
+  "cards": [
+   {
+    "tier": "0",
+    "on": false,
+    "disabled": false,
+    "text": "🔩 장난감 모듈 ×1.0 기본 조립 모듈 · 약 +11,250원/분 ▼ -9,000원/분 무료"
+   },
+   {
+    "tier": "1",
+    "on": true,
+    "disabled": true,
+    "text": "📡 센서 키트 ×1.8 정밀 센서 묶음 · 약 +20,250원/분 ✅ 생산 중"
+   },
+   {
+    "tier": "2",
+    "on": false,
+    "disabled": false,
+    "text": "🤖 가정용 미니봇 ×3.0 인기 가정용 로봇 · 약 +33,750원/분 ▲ 현재보다 +13,500원/분 💰 50,000"
+   },
+   {
+    "tier": "3",
+    "on": false,
+    "disabled": false,
+    "text": "🦾 프리미엄 AI 로봇 ×5.0 최상위 AI 로봇 · 약 +56,250원/분 ▲ 현재보다 +36,000원/분 💰 150,000"
+   }
+  ],
+  "errs": []
+ },
+ "S3": {
+  "shot": "/workspace/hotel-architect-project/screenshots/m681_factory_conveyor_and_warehouse.png",
+  "shot_state": {
+   "whN": 16,
+   "whVal": 105600,
+   "whBar": "wh-bar warn st-idle",
+   "moving": 2
+  },
+  "belt": [
+   1.045,
+   1.25,
+   1.4
+  ],
+  "rooms": {
+   "r1": {
+    "uid": "r1",
+    "lv": 1,
+    "tier": 2,
+    "tierName": "가정용 미니봇",
+    "tierMul": 3,
+    "tierColor": "#ffd35c",
+    "per": 1350,
+    "rate": 0.46666666666666673,
+    "defId": "line"
+   },
+   "r2": {
+    "uid": "r5",
+    "lv": 1,
+    "tier": 3,
+    "tierName": "프리미엄 AI 로봇",
+    "tierMul": 5,
+    "tierColor": "#ff6bd6",
+    "per": 5250,
+    "rate": 0.04307692307692308,
+    "defId": "arm"
+   }
+  },
+  "ship": {
+   "preWh": 20,
+   "tripN": 4,
+   "pay": 26400,
+   "cash_before": 680000,
+   "cash_after": 706400
+  },
+  "full_badge_class": "wh-bar warn bad st-idle",
+  "hold_at_full": 1,
+  "wh_after_up": {
+   "lv": 2,
+   "n": 21,
+   "val": 138600,
+   "cap": 30,
+   "autoT": 12.166699999999974,
+   "upCost": 54000
+  },
+  "errs": []
+ },
+ "S4": {
+  "reload_before": {
+   "stats": {
+    "cash": 255000,
+    "cur": 0,
+    "rooms": 1,
+    "corridor": 9,
+    "staff": 2,
+    "tokens": 1,
+    "shipped": 0,
+    "earned": 0,
+    "unlocked": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    "maxQueue": 0,
+    "whN": 4,
+    "whVal": 3240,
+    "whCap": 30,
+    "whLv": 2,
+    "belt": 1.105
+   },
+   "room": {
+    "uid": "r1",
+    "lv": 1,
+    "tier": 1,
+    "tierName": "센서 키트",
+    "tierMul": 1.8,
+    "tierColor": "#4fc3e8",
+    "per": 810,
+    "rate": 0.04166666666666667,
+    "defId": "line"
+   },
+   "wh": {
+    "lv": 2,
+    "n": 4,
+    "val": 3240,
+    "cap": 30,
+    "autoT": 15.083999999999989,
+    "upCost": 54000
+   }
+  },
+  "reload_after": {
+   "stats": {
+    "cash": 255000,
+    "cur": 0,
+    "rooms": 1,
+    "corridor": 9,
+    "staff": 2,
+    "tokens": 1,
+    "shipped": 0,
+    "earned": 0,
+    "unlocked": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    "maxQueue": 0,
+    "whN": 4,
+    "whVal": 3240,
+    "whCap": 30,
+    "whLv": 2,
+    "belt": 1.105
+   },
+   "room": {
+    "uid": "r1",
+    "lv": 1,
+    "tier": 1,
+    "tierName": "센서 키트",
+    "tierMul": 1.8,
+    "tierColor": "#4fc3e8",
+    "per": 810,
+    "rate": 0.04166666666666667,
+    "defId": "line"
+   },
+   "wh": {
+    "lv": 2,
+    "n": 4,
+    "val": 3240,
+    "cap": 30,
+    "autoT": 14.568099999999982,
+    "upCost": 54000
+   },
+   "rejected": false
+  },
+  "old_save": {
+   "room": {
+    "uid": "r1",
+    "lv": 2,
+    "tier": 0,
+    "tierName": "장난감 모듈",
+    "tierMul": 1,
+    "tierColor": "#9fb0c8",
+    "per": 495,
+    "rate": 0.5083333333333333,
+    "defId": "line"
+   },
+   "wh": {
+    "lv": 1,
+    "n": 0,
+    "val": 0,
+    "cap": 20,
+    "autoT": 15.13409999999999,
+    "upCost": 30000
+   },
+   "stats": {
+    "cash": 123450,
+    "cur": 0,
+    "rooms": 1,
+    "corridor": 9,
+    "staff": 2,
+    "tokens": 1,
+    "shipped": 12,
+    "earned": 5400,
+    "unlocked": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    "maxQueue": 0,
+    "whN": 0,
+    "whVal": 0,
+    "whCap": 20,
+    "whLv": 1,
+    "belt": 1.075
+   }
+  },
+  "overlaps": [],
+  "vh": 597,
+  "scrollW": 384,
+  "tier_cards": {
+   "bad": [],
+   "count": 4,
+   "scrollW": 360,
+   "clientW": 360,
+   "sheet": {
+    "l": 0,
+    "t": 230,
+    "r": 384,
+    "b": 824
+   }
+  },
+  "wh_modal": {
+   "bad": [],
+   "btnCount": 2,
+   "scrollW": 360,
+   "clientW": 360
+  },
+  "errs": []
+ },
+ "pass": true,
+ "at": "2027-01-01 21:33:18"
+}

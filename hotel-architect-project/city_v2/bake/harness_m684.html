@@ -1,0 +1,423 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>M6.8.4 city living factory asset bake</title>
+<style>html,body{margin:0;padding:0;background:transparent;}</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* M6.8.2 — m671_city_atlas 와 100% 동일한 직교 2:1 아이소 카메라(AZ 45° · EL 30°) · 셀 192×320 · 앵커(96,256) */
+const CW = 192, CH = 320, AX = 96, AY = 256;
+const AZ = Math.PI / 4, EL = 30 * Math.PI / 180;
+const CAZ = Math.cos(AZ), SAZ = Math.sin(AZ), CEL = Math.cos(EL), SEL = Math.sin(EL);
+const RIGHT = new THREE.Vector3(CAZ, 0, -SAZ);
+const UP = new THREE.Vector3(-SAZ * SEL, CEL, -CAZ * SEL);
+const DIR = new THREE.Vector3(SAZ * CEL, SEL, CAZ * CEL);
+
+const loader = new GLTFLoader();
+const cache = {};
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(CW, CH, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.setClearColor(0x000000, 0);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const hemi = new THREE.HemisphereLight(0xfff9f0, 0xa9b3d4, 2.35);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff5e6, 2.9);
+key.position.set(-3.2, 8, 4.2);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xc7d8ff, 0.75);
+fill.position.set(4.5, 5, -3.5);
+scene.add(fill);
+scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 200);
+
+async function loadModel(id) {
+  if (!cache[id]) {
+    const gltf = await loader.loadAsync('./glb/' + id.replace(/\//g, '__') + '.glb');
+    cache[id] = gltf.scene;
+  }
+  return cache[id];
+}
+
+function makeInstance(root) {
+  return root.clone(true);
+}
+
+/* GLB part: normalized to max(dx,dz)=1 footprint, minY=0, centered, then scaled by s and placed at dx,dy,dz */
+async function placePart(wrap, part) {
+  const root = await loadModel(part.model);
+  const inst = makeInstance(root);
+  inst.updateMatrixWorld(true);
+  let b = new THREE.Box3().setFromObject(inst);
+  const center = new THREE.Vector3(); b.getCenter(center);
+  inst.position.x -= center.x; inst.position.z -= center.z; inst.position.y -= b.min.y;
+  const holder = new THREE.Group();
+  holder.add(inst);
+  holder.updateMatrixWorld(true);
+  b = new THREE.Box3().setFromObject(holder);
+  const s2 = new THREE.Vector3(); b.getSize(s2);
+  const foot = Math.max(s2.x, s2.z) || 1;
+  const s = (part.s || 1) / foot;
+  holder.scale.setScalar(s);
+  holder.position.set(part.dx || 0, part.dy || 0, part.dz || 0);
+  if (part.rotY) holder.rotation.y = part.rotY * Math.PI / 180;
+  wrap.add(holder);
+  return holder;
+}
+
+/* =====================================================================
+ * M6.8.2 산업용 절차적 3D 파츠 (Steel frame · Hazard stripe · Scanner arch · Stack light · Robot arm)
+ *  - 단위: GLB 파츠와 같은 정규화 단위(발자국 1.0 = max(dx,dz)). 원점 = 발자국 중심 · 바닥 y=0
+ * ===================================================================== */
+function P(c, r, m, em, ei) {
+  return new THREE.MeshStandardMaterial({
+    color: c, roughness: r === undefined ? 0.55 : r, metalness: m === undefined ? 0.3 : m,
+    emissive: em || 0x000000, emissiveIntensity: ei === undefined ? 1.0 : ei
+  });
+}
+const COL = {
+  steelD: '#2c323e', steel: '#596270', steelL: '#9ba5b6', deck: '#48505f',
+  yellow: '#ffc21a', orange: '#ff7d1f', black: '#15171d', white: '#dfe6f0',
+  cyan: '#22e4ff', red: '#ff3a3a', amber: '#ffab1a', green: '#2fe070',
+  lamp: '#fff0b8', glass: '#9fe9ff'
+};
+const MATS = {
+  steelD: P(COL.steelD, 0.7, 0.5), steel: P(COL.steel, 0.6, 0.55), steelL: P(COL.steelL, 0.45, 0.65),
+  deck: P(COL.deck, 0.7, 0.45), yellow: P(COL.yellow, 0.5, 0.25), orange: P(COL.orange, 0.5, 0.25),
+  black: P(COL.black, 0.8, 0.2), white: P(COL.white, 0.5, 0.3),
+  cyan: P('#0a5a66', 0.4, 0.1, COL.cyan, 1.35), cyanSoft: P('#0a4a55', 0.5, 0.1, COL.cyan, 0.8),
+  red: P('#5a0b0b', 0.4, 0.1, COL.red, 1.25), amber: P('#5a3a00', 0.4, 0.1, COL.amber, 1.1),
+  green: P('#0b4a24', 0.4, 0.1, COL.green, 1.2), lamp: P('#fff3cf', 0.4, 0.0, COL.lamp, 1.25)
+};
+function box(w, h, d, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x || 0, y || 0, z || 0); return m;
+}
+function cyl(rt, rb, h, seg, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 16), mat);
+  m.position.set(x || 0, y || 0, z || 0); return m;
+}
+
+/* 강철 바닥 판 + 앞/옆 노란-검정 안전 띠 */
+function procSteelPlate(o) {
+  const g = new THREE.Group();
+  const w = o.w || 1.0, d = o.d || 1.0, t = o.t || 0.075;
+  g.add(box(w, t, d, MATS.steelD, 0, t / 2, 0));
+  g.add(box(w * 0.93, 0.016, d * 0.93, MATS.deck, 0, t + 0.008, 0));
+  if (o.stripe !== false) {
+    const bandW = 0.062;
+    /* 남쪽(+z) 앞면 */
+    const n1 = Math.max(4, Math.round(w / 0.085)); const s1 = w / n1;
+    for (let i = 0; i < n1; i++) g.add(box(s1, 0.03, bandW, i % 2 ? MATS.black : MATS.yellow, -w / 2 + s1 * (i + 0.5), t + 0.006, d / 2 - bandW / 2));
+    /* 동쪽(+x) 앞면 */
+    const n2 = Math.max(4, Math.round(d / 0.085)); const s2 = d / n2;
+    for (let i = 0; i < n2; i++) g.add(box(bandW, 0.03, s2, i % 2 ? MATS.black : MATS.yellow, w / 2 - bandW / 2, t + 0.006, -d / 2 + s2 * (i + 0.5)));
+    /* 북/서쪽 (뒤쪽)도 얇게 */
+    for (let i = 0; i < n1; i++) g.add(box(s1, 0.026, bandW, i % 2 ? MATS.black : MATS.yellow, -w / 2 + s1 * (i + 0.5), t + 0.005, -d / 2 + bandW / 2));
+    for (let i = 0; i < n2; i++) g.add(box(bandW, 0.026, s2, i % 2 ? MATS.black : MATS.yellow, -w / 2 + bandW / 2, t + 0.005, -d / 2 + s2 * (i + 0.5)));
+  }
+  if (o.grid) {
+    const nGrid = o.grid;
+    for (let i = 1; i < nGrid; i++) {
+      g.add(box(w * 0.9, 0.004, 0.012, MATS.black, 0, t + 0.018, -d * 0.45 + d * 0.9 * i / nGrid));
+    }
+  }
+  return g;
+}
+
+/* 강철 프레임 (기둥 4 + 상단 빔 + 기둥 안전 띠) */
+function procSteelFrame(o) {
+  const g = new THREE.Group();
+  const w = o.w || 1.0, d = o.d || 1.0, h = o.h || 0.9, p = o.post || 0.075;
+  const postM = o.postMat || MATS.steelL, beamM = o.beamMat || MATS.yellow;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const x = sx * (w / 2 - p / 2), z = sz * (d / 2 - p / 2);
+    g.add(box(p, h, p, postM, x, h / 2, z));
+    if (o.bands !== false) {
+      const rings = 5, seg = 0.075, y0 = 0.10;
+      for (let i = 0; i < rings; i++) g.add(box(p + 0.02, seg * 0.96, p + 0.02, i % 2 ? MATS.black : MATS.yellow, x, y0 + i * seg, z));
+    }
+  }
+  const bp = o.beam || p;
+  for (const sz of [-1, 1]) g.add(box(w, bp, bp, beamM, 0, h - bp / 2, sz * (d / 2 - bp / 2)));
+  for (const sx of [-1, 1]) g.add(box(bp, bp, d - bp * 2, beamM, sx * (w / 2 - bp / 2), h - bp / 2, 0));
+  if (o.midBeam) {
+    g.add(box(w - bp * 2, bp * 0.7, bp * 0.7, beamM, 0, h * o.midBeam, 0));
+  }
+  return g;
+}
+
+/* 스캐너 아치 (시안 LED + 스캔 평면 + 카메라 센서) — AI 검수실 */
+function procScannerArch(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.86, d = o.d || 0.30, h = o.h || 1.02, pil = o.pil || 0.12;
+  for (const sx of [-1, 1]) {
+    const x = sx * (w / 2 - pil / 2);
+    g.add(box(pil, h, d, MATS.steelD, x, h / 2, 0));
+    g.add(box(pil + 0.035, 0.05, d + 0.035, MATS.steelL, x, h - 0.03, 0));    // 상단 캡
+    g.add(box(pil + 0.03, 0.06, d + 0.03, MATS.steelL, x, 0.03, 0));            // 하단 풋
+    /* 안쪽 시안 LED 스트립 */
+    g.add(box(0.028, h * 0.70, 0.07, MATS.cyan, sx * (w / 2 - pil - 0.012), h * 0.47, 0));
+    /* 바깥 모서리 안전 띠 2줄 */
+    g.add(box(pil + 0.022, 0.05, d + 0.022, MATS.yellow, x, h * 0.30, 0));
+    g.add(box(pil + 0.022, 0.05, d + 0.022, MATS.black, x, h * 0.30 + 0.05, 0));
+  }
+  /* 상단 크로스 빔 + 시안 LED 바 */
+  g.add(box(w + 0.05, 0.15, d + 0.05, MATS.steel, 0, h, 0));
+  g.add(box(w * 0.62, 0.055, 0.03, MATS.cyan, 0, h, d / 2 + 0.028));
+  g.add(box(w * 0.62, 0.055, 0.03, MATS.cyan, 0, h, -d / 2 - 0.028));
+  /* 카메라 센서 2기 (빔 위에서 안쪽으로 렌즈) */
+  for (const sx of [-1, 1]) {
+    const cx = sx * w * 0.27, cy = h + 0.105;
+    g.add(box(0.15, 0.085, 0.11, MATS.white, cx, cy, 0));
+    g.add(box(0.09, 0.03, 0.12, MATS.steelD, cx, cy + 0.055, 0));
+    g.add(cyl(0.036, 0.036, 0.045, 14, MATS.steelD, cx, cy - 0.055, 0.02));
+    g.add(cyl(0.024, 0.024, 0.02, 14, MATS.cyan, cx, cy - 0.082, 0.02));
+  }
+  /* 스캔 광선 평면 (반투명 시안) */
+  if (o.scan !== false) {
+    const sw = w - pil * 2 + 0.02, sh = h - 0.16;
+    const pm = new THREE.MeshBasicMaterial({ color: 0x35f0ff, transparent: true, opacity: o.scanOp === undefined ? 0.30 : o.scanOp, side: THREE.DoubleSide, depthWrite: false });
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), pm);
+    pl.position.set(0, 0.09 + sh / 2, 0); g.add(pl);
+    /* 스캔 라인 (밝은 수평선) */
+    const lm = new THREE.MeshBasicMaterial({ color: 0xd8ffff, transparent: true, opacity: 0.92, depthWrite: false });
+    const ln = new THREE.Mesh(new THREE.PlaneGeometry(sw, 0.055), lm);
+    ln.position.set(0, 0.09 + sh * (o.scanY === undefined ? 0.55 : o.scanY), 0.002); g.add(ln);
+  }
+  return g;
+}
+
+/* 상태등 타워 (적/황/녹 3색 스택 라이트) */
+function procStackLight(o) {
+  const g = new THREE.Group();
+  const h = o.h || 0.62, r = o.r || 0.048;
+  let y0;
+  if (o.noPole) { y0 = 0; }
+  else {
+    g.add(box(0.14, 0.06, 0.14, MATS.steelD, 0, 0.03, 0));
+    g.add(cyl(0.022, 0.022, h, 10, MATS.steelD, 0, 0.06 + h / 2, 0));
+    y0 = 0.06 + h;
+  }
+  g.add(cyl(r, r, 0.11, 16, MATS.green, 0, y0 + 0.055, 0));
+  g.add(cyl(r, r, 0.11, 16, MATS.amber, 0, y0 + 0.175, 0));
+  g.add(cyl(r, r, 0.11, 16, MATS.red, 0, y0 + 0.295, 0));
+  g.add(cyl(r + 0.012, r + 0.012, 0.03, 16, MATS.steelD, 0, y0 + 0.365, 0));
+  g.add(cyl(r + 0.012, r + 0.012, 0.025, 16, MATS.steelD, 0, y0 + 0.012, 0));
+  return g;
+}
+
+/* CCTV 카메라 폴 (검수 카메라) */
+function procCamPole(o) {
+  const g = new THREE.Group();
+  const h = o.h || 0.55, yaw = (o.yaw || 0) * Math.PI / 180;
+  g.add(cyl(0.07, 0.09, 0.045, 14, MATS.steelD, 0, 0.022, 0));
+  g.add(cyl(0.022, 0.022, h, 10, MATS.steelL, 0, 0.045 + h / 2, 0));
+  const head = new THREE.Group(); head.position.set(0, 0.045 + h, 0); head.rotation.y = yaw;
+  head.add(box(0.20, 0.085, 0.10, MATS.white, 0.03, 0.0, 0));
+  head.add(box(0.13, 0.035, 0.12, MATS.steelD, 0.02, 0.06, 0));
+  head.add(cyl(0.042, 0.042, 0.06, 14, MATS.steelD, 0.13, 0, 0));
+  head.add(cyl(0.028, 0.028, 0.02, 14, MATS.cyan, 0.165, 0, 0));
+  head.children[2].rotation.z = Math.PI / 2; head.children[3].rotation.z = Math.PI / 2;
+  head.rotation.z = -0.28;
+  g.add(head);
+  return g;
+}
+
+/* 매달린 작업등 (프레임 상단에 걸침) */
+function procWorkLamp(o) {
+  const g = new THREE.Group();
+  const drop = o.drop || 0.22;
+  g.add(cyl(0.008, 0.008, drop, 8, MATS.steelD, 0, -drop / 2, 0));
+  const sr = o.shade || 0.10;
+  g.add(cyl(sr * 0.3, sr, 0.085, 16, MATS.yellow, 0, -drop - 0.0425, 0));
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(sr * 0.5, 12, 8), MATS.lamp);
+  bulb.position.set(0, -drop - 0.075, 0); g.add(bulb);
+  return g;
+}
+
+/* 절차적 다관절 로봇팔 — yaw(턴테이블) · shoulder/elbow/wrist(관절) 로 프레임별 스윙 애니메이션 */
+function procRobotArm(o) {
+  const g = new THREE.Group();
+  const body = o.body ? (MATS[o.body] || MATS.orange) : (o.bodyMat || MATS.orange), dark = MATS.steelD, joint = MATS.steel;
+  const baseR = o.baseR || 0.17, baseH = o.baseH || 0.11;
+  g.add(cyl(baseR, baseR * 1.18, baseH, 20, dark, 0, baseH / 2, 0));
+  g.add(cyl(baseR * 0.86, baseR * 0.86, 0.035, 20, MATS.yellow, 0, baseH + 0.018, 0));
+  const tur = new THREE.Group(); tur.position.y = baseH + 0.035; tur.rotation.y = (o.yaw || 0) * Math.PI / 180;
+  g.add(tur);
+  tur.add(cyl(baseR * 0.62, baseR * 0.72, 0.13, 18, body, 0, 0.065, 0));
+  const sy = 0.16;
+  const sj = cyl(0.075, 0.075, 0.21, 16, joint, 0, sy, 0); sj.rotation.z = Math.PI / 2; tur.add(sj);
+  const sh = new THREE.Group(); sh.position.set(0, sy, 0); sh.rotation.x = (o.shoulder || 0) * Math.PI / 180; tur.add(sh);
+  const upper = o.upper || 0.30;
+  sh.add(box(0.115, upper, 0.14, body, 0, upper / 2, 0));
+  sh.add(box(0.12, 0.05, 0.145, dark, 0, upper * 0.55, 0));
+  sh.add(box(0.135, upper * 0.9, 0.032, body, 0.072, upper / 2, 0));
+  sh.add(box(0.135, upper * 0.9, 0.032, body, -0.072, upper / 2, 0));
+  const el = new THREE.Group(); el.position.set(0, upper, 0); el.rotation.x = (o.elbow || 0) * Math.PI / 180; sh.add(el);
+  const ej = cyl(0.062, 0.062, 0.165, 16, joint, 0, 0, 0); ej.rotation.z = Math.PI / 2; el.add(ej);
+  const fore = o.fore || 0.26;
+  el.add(box(0.09, fore, 0.105, body, 0, fore / 2, 0));
+  el.add(box(0.095, 0.04, 0.11, dark, 0, fore * 0.5, 0));
+  const wr = new THREE.Group(); wr.position.set(0, fore, 0); wr.rotation.x = (o.wrist || 0) * Math.PI / 180; el.add(wr);
+  const wj = cyl(0.048, 0.048, 0.12, 14, joint, 0, 0, 0); wj.rotation.z = Math.PI / 2; wr.add(wj);
+  if (o.torch) {
+    wr.add(cyl(0.036, 0.026, 0.11, 12, dark, 0, 0.055, 0));
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(o.torchR || 0.05, 12, 10), P('#7ff6ff', 0.3, 0, '#5af0ff', 2.2));
+    tip.position.set(0, 0.125, 0); wr.add(tip);
+    const glow = new THREE.Mesh(new THREE.SphereGeometry((o.torchR || 0.05) * 1.7, 10, 8), new THREE.MeshBasicMaterial({ color: 0x8ff8ff, transparent: true, opacity: 0.28, depthWrite: false }));
+    glow.position.set(0, 0.125, 0); wr.add(glow);
+  } else if (o.grip) {
+    wr.add(box(0.055, 0.06, 0.075, dark, 0, 0.045, 0));
+    wr.add(box(0.022, 0.10, 0.03, MATS.yellow, -0.03, 0.115, 0));
+    wr.add(box(0.022, 0.10, 0.03, MATS.yellow, 0.03, 0.115, 0));
+  } else {
+    wr.add(box(0.07, 0.05, 0.07, dark, 0, 0.04, 0));
+  }
+  return g;
+}
+
+/* 유리 클린룸 캡슐 (유리 원통 + 금속 링 + 시안 바닥 조명) — 풀오토 라인 */
+function procGlassCapsule(o) {
+  const g = new THREE.Group();
+  const r = o.r || 0.20, h = o.h || 0.52;
+  g.add(cyl(r * 1.22, r * 1.32, 0.07, 24, MATS.steelD, 0, 0.035, 0));
+  g.add(cyl(r * 1.05, r * 1.05, 0.02, 24, MATS.cyan, 0, 0.078, 0));
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 24, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xbfefff, roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.36, side: THREE.DoubleSide, depthWrite: false }));
+  glass.position.y = 0.07 + h / 2; g.add(glass);
+  g.add(cyl(r * 1.06, r * 1.06, 0.06, 24, MATS.steelL, 0, 0.07 + h + 0.03, 0));
+  g.add(cyl(r * 0.72, r * 0.86, 0.07, 24, MATS.steelD, 0, 0.07 + h + 0.095, 0));
+  g.add(cyl(r * 0.9, r * 0.9, 0.028, 24, MATS.cyan, 0, 0.07 + h - 0.02, 0));
+  /* 수직 금속 지주 4개 */
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2 + Math.PI / 4;
+    g.add(box(0.03, h, 0.03, MATS.steelL, Math.cos(a) * r * 1.03, 0.07 + h / 2, Math.sin(a) * r * 1.03));
+  }
+  return g;
+}
+
+/* 작업대/부품 상자 더미 (작은 강철 상자 + 노란 띠) */
+function procCrate(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.16, h = o.h || 0.14, d = o.d || 0.16;
+  g.add(box(w, h, d, o.mat || MATS.steel, 0, h / 2, 0));
+  g.add(box(w + 0.008, 0.022, d + 0.008, o.band || MATS.yellow, 0, h * 0.68, 0));
+  g.add(box(w * 0.6, h * 0.14, d + 0.012, MATS.steelD, 0, h * 0.94, 0));
+  return g;
+}
+
+
+/* 반열림 갠트리 (뒤쪽 기둥 2 + 노란 상단 크레인 빔 + 기둥 안전 띠) — 앞쪽은 열어 설비가 보이게 */
+function procGantry(o) {
+  const g = new THREE.Group();
+  const w = o.w || 0.95, d = o.d || 0.42, h = o.h || 0.92, p = o.post || 0.07;
+  const z = -d / 2 + p / 2;
+  for (const sx of [-1, 1]) {
+    const x = sx * (w / 2 - p / 2);
+    g.add(box(p, h, p, MATS.steelL, x, h / 2, z));
+    g.add(box(p + 0.08, 0.05, p + 0.08, MATS.steelD, x, 0.025, z));
+    g.add(box(p + 0.06, 0.035, p + 0.06, MATS.steelD, x, h - 0.02, z));
+    const rings = 5, seg = 0.075, y0 = 0.12;
+    for (let i = 0; i < rings; i++) g.add(box(p + 0.022, seg * 0.96, p + 0.022, i % 2 ? MATS.black : MATS.yellow, x, y0 + i * seg, z));
+  }
+  /* 상단 크레인 빔 (노랑) + 검정 안전 세그먼트 */
+  const bh = o.beam || 0.09;
+  g.add(box(w + 0.04, bh, bh, MATS.yellow, 0, h - bh / 2, z));
+  const nb = Math.max(4, Math.round(w / 0.13));
+  for (let i = 0; i < nb; i += 2) g.add(box(w / nb * 0.5, bh + 0.012, bh + 0.012, MATS.black, -w / 2 + (i + 0.5) * w / nb, h - bh / 2, z));
+  return g;
+}
+
+const PROC = {
+  gantry: procGantry,
+  steel_plate: procSteelPlate, steel_frame: procSteelFrame, scanner_arch: procScannerArch,
+  stack_light: procStackLight, cam_pole: procCamPole, work_lamp: procWorkLamp,
+  robot_arm: procRobotArm, glass_capsule: procGlassCapsule, crate: procCrate
+};
+function placeProc(wrap, part) {
+  const fn = PROC[part.proc];
+  if (!fn) throw new Error('unknown proc ' + part.proc);
+  const g = fn(part);
+  g.position.set(part.dx || 0, part.dy || 0, part.dz || 0);
+  if (part.rotY) g.rotation.y = part.rotY * Math.PI / 180;
+  wrap.add(g);
+  return g;
+}
+
+async function renderOne(spec) {
+  const wrap = new THREE.Group();
+  if (spec.parts && spec.parts.length) {
+    for (const p of spec.parts) {
+      if (p.proc) placeProc(wrap, p);
+      else await placePart(wrap, p);
+    }
+  } else if (spec.procs && spec.procs.length) {
+    for (const p of spec.procs) placeProc(wrap, p);
+  } else if (spec.model) {
+    await placePart(wrap, { model: spec.model, s: 1, dx: 0, dz: 0 });
+  }
+  if (spec.rotY && !(spec.parts || spec.procs)) wrap.rotation.y = spec.rotY * Math.PI / 180;
+  scene.add(wrap);
+  wrap.updateMatrixWorld(true);
+  const box3 = new THREE.Box3().setFromObject(wrap);
+  const size = new THREE.Vector3(); box3.getSize(size);
+  const center = new THREE.Vector3(); box3.getCenter(center);
+  const nb = spec.normBox || null;
+  const ncx = nb ? nb[0] : center.x, ncz = nb ? nb[1] : center.z, ny0 = nb ? nb[2] : box3.min.y;
+  wrap.position.x -= ncx; wrap.position.z -= ncz;
+  wrap.position.y -= ny0;
+  wrap.updateMatrixWorld(true);
+  const s2 = nb ? new THREE.Vector3(nb[3], nb[4], nb[5]) : size.clone();
+  const bboxOut = nb || [center.x, center.z, box3.min.y, size.x, size.y, size.z];
+
+  const C = spec.cell || { CW, CH, AX, AY };
+  renderer.setSize(C.CW, C.CH, false);
+  const unitW = 0.7071 * (s2.x + s2.z);
+  const unitTop = 0.866 * s2.y + 0.3536 * (s2.x + s2.z) / 2;
+  const unitBot = 0.3536 * (s2.x + s2.z) / 2;
+  let px;
+  if (spec.fitH) px = Math.min(spec.fitH / Math.max(1e-4, unitTop), (C.AY - 4) / Math.max(1e-4, unitTop), (C.CW / 2 - 4) / Math.max(1e-4, unitW / 2), (C.CH - C.AY - 3) / Math.max(1e-4, unitBot));
+  else {
+    const targetW = spec.targetW || 140;
+    px = Math.min(targetW / Math.max(1e-4, unitW), (C.AY - 8) / Math.max(1e-4, unitTop), (C.CH - C.AY - 6) / Math.max(1e-4, unitBot));
+  }
+  const T = UP.clone().multiplyScalar((C.AY - C.CH / 2) / px);
+  camera.left = -C.CW / (2 * px); camera.right = C.CW / (2 * px);
+  camera.top = C.CH / (2 * px); camera.bottom = -C.CH / (2 * px);
+  camera.position.copy(T).add(DIR.clone().multiplyScalar(12));
+  camera.lookAt(T);
+  camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  scene.remove(wrap);
+  const url = renderer.domElement.toDataURL('image/png');
+  return { key: spec.key, url, px, w: s2.x, h: s2.y, d: s2.z, projW: unitW * px, projTop: unitTop * px, projBot: unitBot * px, bbox: bboxOut };
+}
+
+window.__M684_BAKE__ = async function (specs) {
+  const out = [];
+  for (const sp of specs) {
+    try { out.push(await renderOne(sp)); }
+    catch (e) { out.push({ key: sp.key, error: String((e && e.stack) || e) }); }
+  }
+  return out;
+};
+window.__M684_META__ = { CW, CH, AX, AY };
+window.__M684_READY__ = true;
+document.title = 'ready';
+</script>
+</body>
+</html>

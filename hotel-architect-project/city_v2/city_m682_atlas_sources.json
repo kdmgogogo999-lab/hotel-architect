@@ -1,0 +1,74 @@
+{
+ "generated_by": "city_v2/bake_m682_city.py",
+ "catalog": "openvfx.ai OpenAssets (live index)",
+ "license": "CC0 1.0 Universal",
+ "note": "CC0 1.0 — 상업 이용·수정·재배포 가능, 출처 표기 의무 없음. 원본 GLB 는 저장소에 넣지 않고 베이크 산출물(WebP 아틀라스)만 포함.",
+ "atlas": {
+  "file": "city_v2/src/city_m682_atlas.webp",
+  "bytes": 83736,
+  "sha256": "6ac090b82b89a9d6c33b98fc0399189ce149793b5958ff676f0936ade216b57e",
+  "w": 768,
+  "h": 1280,
+  "sprites": 16
+ },
+ "excluded": {
+  "casual-models/workshop": "동화풍 과자집 — M6.8.2 에서 로봇공장 스프라이트로 사용 금지(0건)"
+ },
+ "models": [
+  {
+   "id": "wave16-3d-mechs-robots/robot-factory-welding-arm",
+   "name": "Robot factory welding arm",
+   "url": "https://openvfx.ai/assets/files/wave16-3d-mechs-robots/robot-factory-welding-arm.glb",
+   "page": "https://openvfx.ai/assets/3d-bipedal-mechs-utility-walkers-and-sci-fi/#robot-factory-welding-arm",
+   "bytes": 42844,
+   "sha256": "630b21c573e66886fd158cf25160dc106abdb979afa1d98ebb3bd6986bf9fc74",
+   "triangles": 272,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  },
+  {
+   "id": "wave18-3d-industrial-factory-machinery/factory-control-room-console",
+   "name": "Control Room Console",
+   "url": "https://openvfx.ai/assets/files/wave18-3d-industrial-factory-machinery/factory-control-room-console.glb",
+   "page": "https://openvfx.ai/assets/3d-industrial-factory-machinery-automation/#factory-control-room-console",
+   "bytes": 24632,
+   "sha256": "ff31d69c8a4fa4c9ec3313fecc72bd27ca43a23ec64126aec1dc655505da3d32",
+   "triangles": 132,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  },
+  {
+   "id": "wave18-3d-industrial-factory-machinery/factory-pallet-racking-bay",
+   "name": "Pallet Racking Bay",
+   "url": "https://openvfx.ai/assets/files/wave18-3d-industrial-factory-machinery/factory-pallet-racking-bay.glb",
+   "page": "https://openvfx.ai/assets/3d-industrial-factory-machinery-automation/#factory-pallet-racking-bay",
+   "bytes": 93404,
+   "sha256": "f9aab263e458f946f3ee2af6836f40e10b8b49fd9ea73ec9b94cd77441f771c7",
+   "triangles": 660,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  },
+  {
+   "id": "wave18-3d-industrial-factory-machinery/factory-roller-conveyor-belt",
+   "name": "Roller Conveyor Belt",
+   "url": "https://openvfx.ai/assets/files/wave18-3d-industrial-factory-machinery/factory-roller-conveyor-belt.glb",
+   "page": "https://openvfx.ai/assets/3d-industrial-factory-machinery-automation/#factory-roller-conveyor-belt",
+   "bytes": 69560,
+   "sha256": "9f04ccaf92382e2b4cb8f1da8c60ac42e4fad472a030c1ce4b1c3338f94d368c",
+   "triangles": 480,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  },
+  {
+   "id": "wave18-3d-industrial-factory-machinery/factory-welding-cell-booth",
+   "name": "Welding Cell Booth",
+   "url": "https://openvfx.ai/assets/files/wave18-3d-industrial-factory-machinery/factory-welding-cell-booth.glb",
+   "page": "https://openvfx.ai/assets/3d-industrial-factory-machinery-automation/#factory-welding-cell-booth",
+   "bytes": 30264,
+   "sha256": "cc7210a59aea3557c3d08533a70724534f74cadad062b57e4ec3469627f4fc29",
+   "triangles": 188,
+   "licenseId": "cc0-1.0",
+   "licenseName": "CC0 1.0 Universal"
+  }
+ ]
+}
