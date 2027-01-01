@@ -54,5 +54,6 @@
 - 저장값 **171/171키** 이름·크기 전부 동일 보존(`data/m677_state_before_keys.json` ↔ `data/m677_state_after_keys.json` · missing 0 · new 0 · changed 0 · 3,104KB 동일). 계획 시점 170키에서 +1(`ha_m674_att` — 동명님이 출석 도장을 찍어 생긴 키 · `ha_v4_slot_8dbe7257-66f6-ed82_A/B` 용량 증가 = 실제 플레이분) → 배포 전후 171/171 그대로.
 - 배포 결과 안내: 열려 있던 스토어 초안은 이 변경을 담지 않아 제출이 거부된 상태 → 메인 에이전트가 스크린샷 검수 후 `mini-app store-draft start e087ab6f-…` + `mini-app store-draft update … --promo-screens-file hotel-architect-project/data/m677_store_promo_screens.json` 를 실행해야 함(`store-draft start`/`update` 는 이번 작업에서 실행하지 않음).
 - 수정 작업 중 회귀 메모: `tests/m674_ranking_attendance_qa.py` 는 이 환경에서 S2(캔버스 `toBlob` blob 링크 준비 ≈1.2~2초 vs 검사 대기 400ms+400ms) · S5(슬롯 릴 회전 중 스크린샷 타이밍)가 간헐 실패 — M6.7.7 변경과의 인과는 확인되지 않음(같은 조건에서 M6.7.6 기준 빌드 재실행 시 통과/실패가 갈리는 타이밍 민감 구간 · 원인 미상). m674 S0·S1·S3·S4 는 PASS.
-- GitHub `main` 커밋·푸시 · tag `v6.7.7` · Release `v6.7.7` — 결과는 아래 「Release」 줄과 완료 보고 참고.
+- GitHub `main` 커밋 **1832ec2** 푸시(M6.7.7 관련만 스테이징 — `city_v2/`·`assets/openassets_factory_m684/` 등 다른 작업분 제외) · tag **v6.7.7** → 커밋 1832ec2.
+- Release **v6.7.7** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.7 (id 506079929) — asset `hotel-architect-m677-runnable.zip` 4,403,890B · 23파일 · sha256 `c05498323f3557f61dc187c1f89c50c03521b26af6e68751ad2b4025db24e0a8`(asset id 981566204, digest 일치) · 재다운로드 **HTTP 200**·sha256 일치·zip 무결·zip 내 `data-build-end="M6.7.7"`.
 - QA 보고서 `data/m677_report.json` · 클린 스캔 `data/m677_store_clean_scan.json`(23파일 0건) · 적용용 홍보 화면 `data/m677_store_promo_screens.json`.
