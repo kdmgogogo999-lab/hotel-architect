@@ -1,5 +1,5 @@
 {
- "build": "M6.7.7",
+ "build": "M6.7.8",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -52,11 +52,11 @@
    "hit_count": 0,
    "pass": true
   },
-  "index_bytes": 3643325
+  "index_bytes": 3674997
  },
  "S1": {
   "title": {
-   "build": "M6.7.7",
+   "build": "M6.7.8",
    "btn": {
     "rect": [
      -9999,
@@ -147,8 +147,8 @@
      }
     },
     "file": "/workspace/hotel-architect-project/screenshots/m677_promo_1.png",
-    "md5": "2f55fcdd6137c44a14b27091aee638e4",
-    "size": 585451
+    "md5": "d1f0054bc029a5f1c44fb497ef8bc230",
+    "size": 584676
    },
    {
     "tap": [
@@ -250,7 +250,7 @@
    }
   ],
   "md5": [
-   "2f55fcdd6137c44a14b27091aee638e4",
+   "d1f0054bc029a5f1c44fb497ef8bc230",
    "797a66dd945bd791f93acb9140202813",
    "0bafcb9212da5fab7f28bcadcbcae6f6"
   ],
@@ -262,7 +262,7 @@
  },
  "S3": {
   "open": {
-   "dt": 1,
+   "dt": 2.1000000000931323,
    "open": true,
    "hidden": false,
    "display": "flex",

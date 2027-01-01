@@ -1,5 +1,5 @@
 {
- "build": "M6.7.6",
+ "build": "M6.7.8",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -26,7 +26,7 @@
    "hit_count": 0,
    "pass": true
   },
-  "index_bytes": 3642045
+  "index_bytes": 3674997
  },
  "S1": {
   "info": {
@@ -77,7 +77,12 @@
    "idea": null,
    "gift": null,
    "branch": null,
-   "prev": null,
+   "prev": [
+    -9999,
+    0,
+    -9998,
+    1
+   ],
    "note": [
     64.8,
     712.8,
@@ -131,6 +136,7 @@
     742
    ],
    "vers": [
+    "v6.7.8",
     "v6.7.6",
     "v6.7.5",
     "v6.7.4",
@@ -139,7 +145,7 @@
     "v6.7.1",
     "v6.6.5"
    ],
-   "listScroll": 707,
+   "listScroll": 871,
    "listClient": 515,
    "z": "10100",
    "stats": {
@@ -234,7 +240,7 @@
    351,
    333
   ],
-  "listScroll": 707,
+  "listScroll": 871,
   "listClient": 191,
   "shot_title": "/workspace/hotel-architect-project/screenshots/_m673_tmp/m673_short_title.png",
   "shot_modal": "/workspace/hotel-architect-project/screenshots/_m673_tmp/m673_short_modal.png"
@@ -263,7 +269,7 @@
    "centerEl": "m49OpenCard"
   },
   "other_btn": {
-   "btnGone": true,
+   "btnHidden": true,
    "m664": true,
    "m673": false,
    "m673Display": "none"

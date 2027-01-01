@@ -1,0 +1,359 @@
+{
+ "build": "M6.7.8",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "part_build": true,
+   "m678_part_exists": true,
+   "m678_ids": true,
+   "m678_copy": true,
+   "m678_vote_toast_tpl": true,
+   "m678_single_key": true,
+   "m678_no_state_fn": true,
+   "m678_no_alert": true,
+   "m678_no_transition": true,
+   "m678_no_title_entry": true,
+   "m678_no_spoiler": true,
+   "m678_injected_verbatim": true,
+   "rank_cta": true,
+   "rank_copy_done": true,
+   "rank_vote_btn": true,
+   "rank_sentence_kept": true,
+   "notes_v678": true,
+   "m664_capture_kept": true,
+   "title_tokens_kept": true,
+   "flag_false": true,
+   "promo_untouched": true,
+   "index_under_3_8m": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  },
+  "index_bytes": 3674997
+ },
+ "S1": {
+  "A_2f": {
+   "open": true,
+   "kind": "f1",
+   "title": "🎉 2층 오픈 축하해요!",
+   "body": "재밌게 키우고 계시면 피클 스토어 댓글에 응원 한 줄만 남겨 주세요. 다음 업데이트에 큰 힘이 돼요!",
+   "rect": [
+    10,
+    644,
+    374,
+    736
+   ],
+   "h": 92,
+   "w": 364,
+   "z": "46",
+   "role": "status",
+   "centerHit": false,
+   "childCount": 4,
+   "dimLike": 0,
+   "topbar": [
+    0,
+    0,
+    384,
+    81
+   ],
+   "dock": [
+    0,
+    741.7,
+    384,
+    824
+   ],
+   "rail": [
+    332,
+    404,
+    378,
+    640
+   ]
+  },
+  "A_auto": {
+   "after_s": 7.43,
+   "by": "auto"
+  },
+  "B_modal": {
+   "while_modal": {
+    "open": false,
+    "kind": null,
+    "hidden": null,
+    "title": "",
+    "body": "",
+    "rect": null,
+    "autoMs": 7000,
+    "pending": "f1",
+    "lastCloseBy": null
+   },
+   "after_close": {
+    "open": true,
+    "kind": "f1",
+    "hidden": false,
+    "title": "🎉 2층 오픈 축하해요!",
+    "body": "재밌게 키우고 계시면 피클 스토어 댓글에 응원 한 줄만 남겨 주세요. 다음 업데이트에 큰 힘이 돼요!",
+    "rect": [
+     10,
+     644,
+     374,
+     736
+    ],
+    "autoMs": 7000,
+    "pending": null,
+    "lastCloseBy": null
+   },
+   "x_close": {
+    "open": false,
+    "kind": "f1",
+    "hidden": true,
+    "title": "🎉 2층 오픈 축하해요!",
+    "body": "재밌게 키우고 계시면 피클 스토어 댓글에 응원 한 줄만 남겨 주세요. 다음 업데이트에 큰 힘이 돼요!",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "autoMs": 7000,
+    "pending": null,
+    "lastCloseBy": "x"
+   }
+  },
+  "C_never": {
+   "state": {
+    "shown": 1,
+    "shownKind": "f1",
+    "shownAt": 1798790810508,
+    "v": 1,
+    "never": 1,
+    "neverAt": 1798790812199
+   },
+   "after_reload": {
+    "open": false,
+    "kind": null,
+    "hidden": null,
+    "title": "",
+    "body": "",
+    "rect": null,
+    "autoMs": 7000,
+    "pending": null,
+    "lastCloseBy": null
+   },
+   "stats": {
+    "pendingSet": 0,
+    "shows": 0,
+    "closes": 0,
+    "autos": 0,
+    "xs": 0,
+    "nevers": 0,
+    "votesOpen": 0,
+    "voteClicks": 0,
+    "voteCopyOk": 0,
+    "voteCopyFail": 0,
+    "errors": 0
+   }
+  },
+  "D_5f": {
+   "open": true,
+   "kind": "f4",
+   "title": "🎉 5층 완공 축하해요!",
+   "body": "재밌게 키우고 계시면 피클 스토어 댓글에 응원 한 줄만 남겨 주세요. 다음 업데이트에 큰 힘이 돼요!",
+   "rect": [
+    10,
+    644,
+    374,
+    736
+   ],
+   "h": 92
+  },
+  "shots": {
+   "card_2f": "/workspace/hotel-architect-project/screenshots/_m678_tmp/m678_card_2f.png",
+   "card_5f": "/workspace/hotel-architect-project/screenshots/_m678_tmp/m678_card_5f.png"
+  }
+ },
+ "S2": {
+  "open": {
+   "open": true,
+   "display": "flex",
+   "z": "10130",
+   "rect": [
+    0,
+    0,
+    384,
+    824
+   ],
+   "cardRect": [
+    21,
+    237.9,
+    363,
+    586.1
+   ],
+   "q": "다음 업데이트, 어떤 걸 먼저 볼까요?",
+   "voteFrom": "card"
+  },
+  "opts": [
+   "1. 🧖 카피바라 온천",
+   "2. 🐧 펭귄 젤라또",
+   "3. 🐱 고양이 북카페"
+  ],
+  "copies": {
+   "1": {
+    "clip": "1번 카피바라 온천",
+    "toast": "1번 카피바라 온천 투표! 피클 스토어 댓글에 '1'만 톡 남겨 주세요!"
+   },
+   "2": {
+    "clip": "2번 펭귄 젤라또",
+    "toast": "2번 펭귄 젤라또 투표! 피클 스토어 댓글에 '2'만 톡 남겨 주세요!"
+   },
+   "3": {
+    "clip": "3번 고양이 북카페",
+    "toast": "3번 고양이 북카페 투표! 피클 스토어 댓글에 '3'만 톡 남겨 주세요!"
+   }
+  },
+  "stats": {
+   "pendingSet": 1,
+   "shows": 1,
+   "closes": 1,
+   "autos": 0,
+   "xs": 0,
+   "nevers": 0,
+   "votesOpen": 1,
+   "voteClicks": 3,
+   "voteCopyOk": 3,
+   "voteCopyFail": 0,
+   "errors": 0
+  },
+  "close": {
+   "button": false,
+   "backdrop": {
+    "open": false,
+    "by": "backdrop"
+   },
+   "escape": {
+    "open": false,
+    "by": "escape"
+   }
+  },
+  "reopen_highlight": [
+   false,
+   true,
+   false
+  ],
+  "shots": {
+   "vote1": "/workspace/hotel-architect-project/screenshots/_m678_tmp/m678_vote_1.png",
+   "vote3": "/workspace/hotel-architect-project/screenshots/_m678_tmp/m678_vote_3.png"
+  }
+ },
+ "S3": {
+  "cta": {
+   "text": "💬 스토어 댓글에 그대로 붙여넣어 자랑해 보세요!",
+   "rect": [
+    43,
+    618,
+    341,
+    632.2
+   ],
+   "btns": [
+    43,
+    573,
+    341,
+    615
+   ],
+   "copy": [
+    188,
+    573,
+    341,
+    615
+   ],
+   "fs": "10.5px"
+  },
+  "copy": {
+   "status": "복사 완료! 스토어 댓글에 붙여넣어 보세요",
+   "clip": "🏆 [나홀로 호텔 키우기] '나의 첫 호텔' 동 등급! 자산 3,000원 · 일 매출 0원 · ★3.0 (1일차) #EE8E",
+   "sentence": "🏆 [나홀로 호텔 키우기] '나의 첫 호텔' 동 등급! 자산 3,000원 · 일 매출 0원 · ★3.0 (1일차) #EE8E"
+  },
+  "voteBtn": {
+   "txt": "🗳️ 다음 업데이트 투표하기",
+   "rect": [
+    31,
+    673,
+    353,
+    711
+   ],
+   "hidden": false,
+   "h": 38
+  },
+  "from_rank": {
+   "voteOpen": true,
+   "q": "다음 업데이트, 어떤 걸 먼저 볼까요?",
+   "opts": [
+    "1. 🧖 카피바라 온천",
+    "2. 🐧 펭귄 젤라또",
+    "3. 🐱 고양이 북카페"
+   ],
+   "voteFrom": "rank",
+   "rankClosed": {
+    "rankOpen": false,
+    "rankHidden": true,
+    "by": "voteOpen"
+   }
+  },
+  "vote_copy": {
+   "clip": "1번 카피바라 온천",
+   "status": "1번 카피바라 온천 투표! 피클 스토어 댓글에 '1'만 톡 남겨 주세요!"
+  },
+  "shots": {
+   "cert": "/workspace/hotel-architect-project/screenshots/_m678_tmp/m678_rank_cta_toast.png",
+   "rank_vote": "/workspace/hotel-architect-project/screenshots/_m678_tmp/m678_vote_from_rank.png"
+  }
+ },
+ "S4": {
+  "title": {
+   "build": "M6.7.8",
+   "cardScroll": [
+    726,
+    726
+   ],
+   "bannerTxt": "🎉 EVENT 오늘 가능 출석 도장 찍고 매일 +1,000원! 7일 완주하면 🎰 랜덤 직원!",
+   "headTxt": "🎁 주간 출석 도장",
+   "weekTxt": "1주차 · 0/7일",
+   "cells": 8,
+   "noteTxt": "💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요",
+   "rankText": "🏆 랭킹/인증",
+   "notesText": "🆕 업데이트 소식",
+   "prevVisible": 0,
+   "voteBtns": 0,
+   "m678Visible": 0,
+   "cityPublic": false
+  },
+  "short": {
+   "card": [
+    10,
+    197,
+    374,
+    289
+   ],
+   "voteCard": [
+    21,
+    31.4,
+    363,
+    337.6
+   ]
+  },
+  "screenshots": {
+   "review_and_vote_modal": "/workspace/hotel-architect-project/screenshots/m678_review_and_vote_modal.png",
+   "ranking_comment_cta": "/workspace/hotel-architect-project/screenshots/m678_ranking_comment_cta.png"
+  },
+  "siz": {
+   "m678_review_and_vote_modal.png": 437240,
+   "m678_ranking_comment_cta.png": 275541
+  }
+ }
+}

@@ -18,7 +18,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.7';
+  var B = 'M6.7.8';
   var BTN_ID = 'm664PreviewBtn';
   var MODAL_ID = 'm664PreviewModal';
   var IMG_ID = 'm664PreviewImg';

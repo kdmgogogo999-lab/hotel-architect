@@ -18,7 +18,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.7';
+  var B = 'M6.7.8';
   var MODAL_ID = 'm674RankModal';
   var STYLE_ID = 'm674RankStyle';
   var TITLE_BTN_ID = 'm674TitleBtn';
@@ -405,12 +405,18 @@
         '#m674RankModal .m674-copy-fallback{width:100%;box-sizing:border-box;min-height:54px;resize:none;border-radius:10px;border:1.5px solid #e3c193;' +
         'background:#fffdf8;color:#5a3a1c;font-family:inherit;font-size:10px;font-weight:700;line-height:1.4;padding:6px 8px;}' +
         '#m674RankModal .m674-copy-fallback[hidden]{display:none!important;}' +
+        /* M6.7.8 — 인증 카드 [문구 복사] 바로 아래 스토어 댓글 자랑 한 줄 안내 + 모달 하단 다음 업데이트 투표 진입 */
+        '#m674RankModal .m674-store-cta{flex:0 0 auto;margin-top:-3px;text-align:center;font-size:10.5px;font-weight:800;color:#7a5a3a;line-height:1.35;word-break:keep-all;}' +
+        '#m674RankModal .m674-vote-btn{flex:0 0 auto;width:100%;min-height:38px;border-radius:14px;border:1.5px solid #e7c48f;cursor:pointer;' +
+        'background:linear-gradient(180deg,#fffaf0,#fdeed4);color:#6b4a22;font-family:Jua,Pretendard,sans-serif;font-size:13.5px;letter-spacing:.2px;' +
+        'box-shadow:0 2px 0 rgba(214,178,120,.55),inset 0 1px 0 rgba(255,255,255,.85);-webkit-tap-highlight-color:transparent;}' +
+        '#m674RankModal .m674-vote-btn:active{transform:translateY(1px);}' +
         '#m674RankModal .m674-close{flex:0 0 auto;width:100%;min-height:42px;border-radius:14px;border:none;cursor:pointer;' +
         'background:linear-gradient(180deg,#e2704f,#c9583f);color:#fff;font-family:Jua,Pretendard,sans-serif;font-size:15px;letter-spacing:.3px;' +
         'box-shadow:0 3px 0 #a03f2b;-webkit-tap-highlight-color:transparent;}' +
         '#m674RankModal .m674-close:active{transform:translateY(2px);box-shadow:0 1px 0 #a03f2b;}' +
         '@media (max-height:520px){#m674RankModal .m674-card{max-height:94vh;padding:10px 10px 8px;gap:6px;border-radius:20px;}' +
-        '#m674RankModal .m674-ttl{font-size:16px;}#m674RankModal .m674-close{min-height:38px;font-size:13px;}}';
+        '#m674RankModal .m674-ttl{font-size:16px;}#m674RankModal .m674-close{min-height:38px;font-size:13px;}#m674RankModal .m674-vote-btn{min-height:34px;font-size:12px;}}';
       (document.head || document.documentElement).appendChild(st);
     } catch (e) { M674.stats.errors++; M674.lastError = String(e && e.message || e); }
   }
@@ -506,10 +512,12 @@
                 '<a id="m674SaveLink" class="m674-btn m674-btn-save" download="hotel-record.png" href="#" role="button">📸 이미지 저장</a>' +
                 '<button id="m674CopyBtn" class="m674-btn m674-btn-copy" type="button">📋 문구 복사</button>' +
               '</div>' +
+              '<div id="m674StoreCta" class="m674-store-cta"><span aria-hidden="true">💬</span> 스토어 댓글에 그대로 붙여넣어 자랑해 보세요!</div>' +
               '<div id="m674CopyStatus" class="m674-copy-status" aria-live="polite"></div>' +
               '<textarea id="m674CopyFallback" class="m674-copy-fallback" readonly hidden></textarea>' +
             '</section>' +
           '</div>' +
+          '<button type="button" class="m674-vote-btn" id="m674VoteBtn">🗳️ 다음 업데이트 투표하기</button>' +
           '<button type="button" class="m674-close" id="m674RankClose">닫기</button>' +
         '</div>';
       document.body.appendChild(el);
@@ -533,6 +541,14 @@
       });
       var copyBtn = document.getElementById('m674CopyBtn');
       if (copyBtn) copyBtn.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e6) {} doCopy(); });
+      var voteBtn = document.getElementById('m674VoteBtn');
+      if (voteBtn) voteBtn.addEventListener('click', function (ev) {
+        try { ev.preventDefault(); ev.stopPropagation(); } catch (e8) {}
+        M674.stats.voteClicks = (M674.stats.voteClicks || 0) + 1;
+        try {
+          if (window.__HA_M678__ && window.__HA_M678__.openVote) { closeRank('voteOpen'); window.__HA_M678__.openVote('rank'); }
+        } catch (e9) {}
+      });
       var saveLink = document.getElementById('m674SaveLink');
       if (saveLink) saveLink.addEventListener('click', function (ev) {
         try { ev.stopPropagation(); M674.stats.saveClicks++; if (!M674.lastSaveHref || M674.lastSaveHref === '#') { ev.preventDefault(); setCopyStatus('이미지를 다시 준비하고 있어요. 잠시 후 다시 눌러 주세요.', true); renderRank(); } } catch (e7) {}
@@ -791,7 +807,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(function () {
           M674.stats.copyOk++;
-          setCopyStatus('📋 문구를 복사했어요! 친구에게 자랑해 보세요.', false);
+          setCopyStatus('복사 완료! 스토어 댓글에 붙여넣어 보세요', false);
         }, function () {
           /* execCommand 재시도 → 실패 시 fallback textarea */
           var ok = false;
@@ -803,7 +819,7 @@
             ok = document.execCommand && document.execCommand('copy');
             document.body.removeChild(ta);
           } catch (eT) { ok = false; }
-          if (ok) { M674.stats.copyOk++; setCopyStatus('📋 문구를 복사했어요! 친구에게 자랑해 보세요.', false); }
+          if (ok) { M674.stats.copyOk++; setCopyStatus('복사 완료! 스토어 댓글에 붙여넣어 보세요', false); }
           else { M674.stats.copyFail++; showCopyFallback(txt, '복사가 안 되면 아래 문구를 길게 눌러 선택해 복사해 주세요.'); }
         });
         return true;
@@ -818,7 +834,7 @@
       ok2 = document.execCommand && document.execCommand('copy');
       document.body.removeChild(ta2);
     } catch (e1) { ok2 = false; }
-    if (ok2) { M674.stats.copyOk++; setCopyStatus('📋 문구를 복사했어요! 친구에게 자랑해 보세요.', false); }
+    if (ok2) { M674.stats.copyOk++; setCopyStatus('복사 완료! 스토어 댓글에 붙여넣어 보세요', false); }
     else { M674.stats.copyFail++; showCopyFallback(txt, '복사가 안 되면 아래 문구를 길게 눌러 선택해 복사해 주세요.'); }
     return false;
   }

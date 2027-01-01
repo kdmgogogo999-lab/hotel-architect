@@ -6,11 +6,17 @@
 
 ---
 
-## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.7`)
+## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.8`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.7.7 「나홀로 호텔 키우기」 🖼️ 스토어 홍보 사진 3장 원래대로 복구**
+- 현재 빌드: **M6.7.8 「나홀로 호텔 키우기」 💬 댓글·한줄평 유도 3종 세트**
+  - [M6.7.8 · 동명님 #18739·#18744·#18756] *"1호점 댓글유도 어떻게할까?"* · *"그럼 3가지 다해서 업데이트해줘"* · *"근데 너무 방해되지 않게 해야돼"* — 가운데 덮는 큰 모달 대신 **하단 여백 슬림 미니 카드**, 타이틀·메인 화면에 새 버튼/배너 0
+  - [M6.7.8 · ① 슬림 미니 카드] `m2_parts/m678_review_prompt.js`(신규) — 2층 해금(`f=1`)·5층 완공(`f=4`) 순간 → 층 해금 축하 모달이 닫힌 **게임 화면 하단 여백(독 바로 위 · 좌우 10px · 높이 ~92px · z 46 < 모달 80 · `role="status"` · 딤/블러 0)** 에 슬림 카드 · `🎉 2층 오픈 축하해요!` / `🎉 5층 완공 축하해요!` + `재밌게 키우고 계시면 피클 스토어 댓글에 응원 한 줄만 남겨 주세요. 다음 업데이트에 큰 힘이 돼요!` · 별 5점 요구·보상 조건 0 · 자동 닫힘 7초 · ✕ · `다시 안 보기` · `🗳️ 투표하기` · 한 번 보거나 닫으면 반복 0 · 다른 모달 위에 안 띄움(모달이 닫힌 뒤에만 · 3분 지나면 접음) · 새 키 `ha_m678_review` 1개만
+  - [M6.7.8 · ② 랭킹/인증 댓글 자랑 CTA] `m2_parts/m674_ranking.js` — 인증 카드 `[📋 문구 복사]` 바로 아래 한 줄 `💬 스토어 댓글에 그대로 붙여넣어 자랑해 보세요!` · 복사 성공 문구 `복사 완료! 스토어 댓글에 붙여넣어 보세요` · 문구는 그대로(한 줄 기록 + 체크섬 `#XXXX` · 링크 0 · 개인정보 0)
+  - [M6.7.8 · ③ 다음 업데이트 투표] 여는 곳은 `🏆 랭킹/인증` 모달 하단 `[🗳️ 다음 업데이트 투표하기]` 와 슬림 카드 `🗳️ 투표하기` 뿐 — `다음 업데이트, 어떤 걸 먼저 볼까요?` · `1. 🧖 카피바라 온천` / `2. 🐧 펭귄 젤라또` / `3. 🐱 고양이 북카페` → 탭 → 클립보드 원터치 복사(`1번 카피바라 온천`) + 토스트 `1번 카피바라 온천 투표! 피클 스토어 댓글에 '1'만 톡 남겨 주세요!` + 선택 하이라이트 · 저장 유지
+  - [M6.7.8] `m673_patch_notes.js` 최신 `v6.7.8`(💬/🗳️/🏆) · `build_m3.py`/`m3_ui_extra.js`/`m3_view.js`/`m664_preview_gallery.js`/`m674_ranking.js`/`m674_attendance.js`/`m678_review_prompt.js` BUILD=M6.7.8 · 검증 `tests/m678_review_prompt_qa.py`(S0~S4) · 스크린샷 `screenshots/m678_review_and_vote_modal.png`·`screenshots/m678_ranking_comment_cta.png` · 회귀 `tests/verify_m1.py`(18/18)·`tests/m677_promo_capture_qa.py` · 노트 `M6_7_8_NOTES.md`
+- 이전 빌드: **M6.7.7 「나홀로 호텔 키우기」 🖼️ 스토어 홍보 사진 3장 원래대로 복구**
   - [M6.7.7 · 동명님 #18399·#18411·#18474] 원인: M6.7.4(`#18037`) 타이틀 `[👀 게임 미리보기]` 버튼 제거 → 스토어 `promo_screens` 2·3번 `show.tap`(`#m664PreviewBtn`·`#m664TabSky`)이 조용히 스킵되어 3장이 전부 똑같은 타이틀 화면으로 찍힘
   - [M6.7.7 · 캡처 전용 숨김 버튼] `m2_parts/m664_preview_gallery.js` — `M664_TITLE_BTN_ENABLED = false` → `M664_CAPTURE_BTN_ENABLED = true` · `#m664PreviewBtn`(`class="m664-capture-btn"` · `position:fixed;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;font-size:0` · `tabindex="-1"` · `aria-hidden="true"` · 부모 `#m34Intro .m34-intro-card`) 으로 DOM 에 렌더(화면·레이아웃 0px) · `.click()` → 순수 click 즉시 `#m664PreviewModal` 전체 화면(z-index 10000) 이 타이틀(z-index 60) 위에 열림 · `#m664TabSky` → `preview/p2_sky.jpg`
   - [M6.7.7 · 타이틀 무손상] `🎉 EVENT` 배너 · 인라인 7일 출석판(`1주차 · 0/7일` · 요약 칸 `1주차 7일 완주`) · `💾 원활한 게임 저장을 위해…` · `🏆 랭킹/인증` · `🆕 업데이트 소식` 그대로 · 보이는 `게임 미리보기` 버튼 0개 · `CITY_PUBLIC_ENABLED=false` · 새 저장 키 0
