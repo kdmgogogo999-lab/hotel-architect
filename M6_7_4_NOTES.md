@@ -51,4 +51,19 @@
 - 회귀: `tests/m673_patch_notes_qa.py` S0~S4 **ALL PASS**(v6.7.4 추가·타이틀 미리보기 버튼 제거 반영) · `tests/m671_city_3d_assets_qa.py s0 s1` **PASS** · `tests/verify_m1.py` **18/18** · 클린 스캔 0건.
 
 ## 배포·Release
-(아래 "최종 결과" 참조 — 배포 후 갱신)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` update 완료(page + 22 files) → `mini-app pull` md5 **8b95b6cd25c71a37d6b519d1c2c76261** 일치 · 배포 페이지 `data-build-end="M6.7.4"` · `index.html` 3,627,954B.
+- 저장값 **170/170키** 이름·크기 전부 동일 보존(`data/m674_state_before_keys.json` ↔ `data/m674_state_after_keys.json` 대조, 차이 0) — 새 키 `ha_m674_att` 는 페이지가 첫 도장 시점에만 생성.
+- 배포 경고 1건(`clipboard_blocked`): 실기기(Android WebView·iPhone)에서 `navigator.clipboard` 미동작 → 문구 복사는 `execCommand` 재시도 후 실패 시 선택 가능한 fallback textarea(`#m674CopyFallback`)로 길게 눌러 복사하도록 이미 구현됨.
+- GitHub `main` 커밋 **09b8e59** 푸시(M6.7.4 관련만 스테이징 — `city_v2/`·`assets/openassets_factory_m684/` 등 다른 작업분 제외) · tag **v6.7.4** → 커밋 09b8e59.
+- Release **v6.7.4** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.4 (id 505996811) — asset `hotel-architect-m674-runnable.zip` 4,399,713B · 23파일 · sha256 `2349f4332cc6f6b6adf84288756e3659bbef5df68b0062f8fac3360449d16346`(asset id 981086780, digest 일치) · 재다운로드 **HTTP 200**·sha256 일치·zip 무결. (`gh release create` 사전 체크가 403 → `gh api -X POST` 로 생성·`gh api --method POST uploads.github.com` 으로 업로드.)
+- QA 보고서 `data/m674_report.json` · 클린 스캔 `data/m674_store_clean_scan.json`(23파일 0건).
+
+## 스크린샷
+| 파일 | 내용 |
+|---|---|
+| `screenshots/m674_title_inline_attendance.png` | 타이틀 384×824 — 보조 버튼 4종 제거 · 좌상단 `🏆 랭킹/인증` · 우상단 `🆕 업데이트 소식` · 인라인 7일 출석 도장판(1일 · 오늘 👆 +1,000 / 7일차 🎰 직원 뽑기) · 저장 안내 유지 |
+| `screenshots/m674_ranking_modal.png` | 🏆 명예의 전당 모달 2패널 — 등급 배지·진행 막대·TOP 10 정렬(상단) / 인증 카드·이미지 저장·문구 복사(하단) |
+| `screenshots/m674_record_card.png` | 실제 생성·다운로드된 1080×1080 인증 카드 PNG(별빛 스위트 · 다이아 등급 · 234,000원 · 8,100원 · ★3.3 · 12일차 · 2027.01.01 · 인증 코드 #6CAE) |
+| `screenshots/m674_attendance_slot.png` | 2패널 — 7일 완주 도장판 + 🎰 슬롯 릴 회전 중(좌) / 당첨 결과 카드 ★ 수리공 시온 · 명단 합류(우) |
+| `screenshots/m674_attendance_popup.png` | 게임 진입 자동 출석판 + 1일차 도장 완료 상태 |
+| `screenshots/_m674_tmp/m674_confirm.png` · `m674_confirm_day7.png` | 확인 모달 `지금 선택한 호텔('나의 첫 호텔')에 적용할까요?` — 1일차(현금 +1,000원) / 7일차(🎰 랜덤 직원 1명 뽑기) |
