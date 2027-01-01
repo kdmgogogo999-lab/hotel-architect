@@ -27,7 +27,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m673_tmp'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.6'  # M6.7.6에서 최신 빌드 태그 동기화
+BUILD = 'M6.7.7'  # M6.7.7에서 최신 빌드 태그 동기화
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 
@@ -361,10 +361,11 @@ def scenario_s4_isolation(b, URL, report):
     lsA = pg.evaluate("() => JSON.stringify(localStorage)")
     pg.click('#m673NotesBtn')
     pg.click('#m673NotesClose')
-    # M6.7.4 (#18037): 타이틀 [👀 게임 미리보기] 버튼은 제거(인라인 출석판으로 대체) — 갤러리 모달 API 는 유지
-    ok = pg.evaluate("() => ({ btnGone: !document.getElementById('m664PreviewBtn'), m664: __HA_M664__.open('play'), m673: __HA_M673__.isOpen(), m673Display: getComputedStyle(document.getElementById('m673NotesModal')).display })")
+    # M6.7.4 (#18037): 타이틀 [👀 게임 미리보기] 버튼은 화면에서 제거(인라인 출석판으로 대체) — 갤러리 모달 API 는 유지
+    # M6.7.7 (#18399·#18411·#18474): 스토어 캡처용 클릭 대상 #m664PreviewBtn 만 오프스크린 숨김 버튼으로 DOM 에 복구(화면 0px)
+    ok = pg.evaluate("() => { const b = document.getElementById('m664PreviewBtn'); const cs = b ? getComputedStyle(b) : null; const r = b ? b.getBoundingClientRect() : null; return { btnHidden: !b ? true : (cs.opacity === '0' && cs.pointerEvents === 'none' && (r.right <= 0 || r.left >= innerWidth || r.bottom <= 0 || r.top >= innerHeight) && b.getAttribute('tabindex') === '-1' && b.getAttribute('aria-hidden') === 'true'), m664: __HA_M664__.open('play'), m673: __HA_M673__.isOpen(), m673Display: getComputedStyle(document.getElementById('m673NotesModal')).display }; }")
     print('[S4 other btn]', json.dumps(ok, ensure_ascii=False))
-    assert_true(ok['btnGone'] is True and ok['m664'] is True and ok['m673'] is False and ok['m673Display'] == 'none', ('S4: 타이틀 미리보기 버튼 제거 + 갤러리 모달 API 유지', ok))
+    assert_true(ok['btnHidden'] is True and ok['m664'] is True and ok['m673'] is False and ok['m673Display'] == 'none', ('S4: 타이틀 미리보기 버튼 숨김(화면 0px) + 갤러리 모달 API 유지', ok))
     pg.click('#m664CloseBtn')
     pg.wait_for_timeout(300)
     lsB = pg.evaluate("() => JSON.stringify(localStorage)")

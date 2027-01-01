@@ -33,7 +33,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m674_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.6'
+BUILD = 'M6.7.7'
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 
@@ -128,7 +128,7 @@ def scenario_s0_static(report):
         'm3_boot_build': f"h3DiagSet('build', '{BUILD}')" in ui and f"build: '{BUILD}'" in ui and f"build: '{BUILD}'" in view,
         'm674_parts': 'm674_ranking' in bld and 'm674_attendance' in bld and 'window.__HA_M674__ = {' in html and 'window.__HA_M674_ATT__ = {' in html,
         'm674_ids': all(t in html for t in ['m674TitleBtn', 'm674RankModal', 'm674CardCanvas', 'm674SaveLink', 'm674CopyBtn', 'm674AttInline', 'm674AttModal', 'm674AttConfirm', 'm674ReelCanvas']),
-        'title_buttons_removed': all(f'id="{x}"' not in html for x in ['m34GiftBtn', 'm38IntroBranchBtn', 'm34IdeaBtn']) and '.m34-sub-actions">' not in html and 'var M664_TITLE_BTN_ENABLED = false' in m664_p,
+        'title_buttons_removed': all(f'id="{x}"' not in html for x in ['m34GiftBtn', 'm38IntroBranchBtn', 'm34IdeaBtn']) and '.m34-sub-actions">' not in html and 'var M664_CAPTURE_BTN_ENABLED = true' in m664_p and 'btn.className = \'m664-capture-btn\'' in m664_p,
         'notes_v674': all(t in m673_p for t in ["v: 'v6.7.4'", '주간 출석 도장', '랜덤 직원 뽑기', '명예의 전당']) and m673_p.index("v: 'v6.7.4'") < m673_p.index("v: 'v6.7.3'"),
         'no_dialog_apis': all(t not in rank_p and t not in att_p for t in ['alert(', 'confirm(', 'prompt(']),
         'no_personal_new_parts': all(not rx.search(rank_p) and not rx.search(att_p) for rx in personal),
@@ -164,7 +164,7 @@ TITLE_JS = """() => {
     note: R(q('#m671SaveNote')), cr: R(q('.m34-copyright')), notesBtn: R(q('#m673NotesBtn')), rankBtn: R(q('#m674TitleBtn')),
     inline: R(q('#m674AttInline')), grid: R(q('#m674InGrid')),
     cells: cells.map(c => ({ id: c.id, tag: c.tagName, rect: R(c), text: c.innerText.replace(/\\s+/g, ' ').trim(), sh: c.scrollHeight, ch: c.clientHeight })),
-    removed: { gift: !!q('#m34GiftBtn'), branch: !!q('#m38IntroBranchBtn'), idea: !!q('#m34IdeaBtn'), prev: !!q('#m664PreviewBtn'), sub: !!q('.m34-sub-actions') },
+    removed: { gift: !!q('#m34GiftBtn'), branch: !!q('#m38IntroBranchBtn'), idea: !!q('#m34IdeaBtn'), prev: (() => { const e = q('#m664PreviewBtn'); if (!e) return false; const cs = getComputedStyle(e), r = e.getBoundingClientRect(); return !(cs.opacity === '0' && cs.pointerEvents === 'none' && (r.right <= 0 || r.left >= innerWidth || r.bottom <= 0 || r.top >= innerHeight)); })(), sub: !!q('.m34-sub-actions') },
     rankText: (q('#m674TitleBtn') || {}).textContent || '', notesText: (q('#m673NotesBtn') || {}).textContent || '',
     noteTxt: (q('#m671SaveNote') || {}).textContent || '', crText: (q('.m34-copyright') || {}).textContent || '',
     rankSize: q('#m674TitleBtn') ? [q('#m674TitleBtn').scrollWidth, q('#m674TitleBtn').clientWidth, q('#m674TitleBtn').scrollHeight, q('#m674TitleBtn').clientHeight] : null,

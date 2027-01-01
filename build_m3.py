@@ -23,10 +23,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M6.7.6', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M6.7.7', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M6.7.6 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M6.7.7 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -57,7 +57,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M6.7.6 · 3D ISO';
+      if (line) line.textContent = 'M6.7.7 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -479,9 +479,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M6.7.6 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M6.7.7 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.7.6 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.7.7 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -494,7 +494,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M6.7.6" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M6.7.7" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------

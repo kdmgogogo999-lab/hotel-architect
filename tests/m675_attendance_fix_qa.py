@@ -36,7 +36,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m675_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.6'
+BUILD = 'M6.7.7'
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 
@@ -129,7 +129,7 @@ def scenario_s0_static(report):
         'diag_build': f"build: '{BUILD}'" in bld and f"build: '{BUILD}'" in html,
         'm3_boot_build': f"h3DiagSet('build', '{BUILD}')" in ui and f"build: '{BUILD}'" in ui and f"build: '{BUILD}'" in view,
         'm674_parts': 'm674_ranking' in bld and 'm674_attendance' in bld and 'window.__HA_M674__ = {' in html and 'window.__HA_M674_ATT__ = {' in html,
-        'part_build': "var B = 'M6.7.6';" in att_p and "var B = 'M6.7.6';" in rank_p and "var B = 'M6.7.6';" in m673_p,
+        'part_build': "var B = 'M6.7.7';" in att_p and "var B = 'M6.7.7';" in rank_p and "var B = 'M6.7.7';" in m673_p,
         'banner_tokens': all(t in att_p for t in ['m674EventBanner', '🎉 EVENT', '출석 도장 찍고 매일 +1,000원!', '7일 완주하면 🎰 랜덤 직원!',
                                                  '오늘 가능', '오늘 완료 · 내일 또 와요!', 'm674e-banner', 'm674EventStatus']),
         'banner_in_html': 'm674EventBanner' in html and 'm674e-banner' in html and '7일 완주하면 🎰 랜덤 직원!' in html,
@@ -182,7 +182,7 @@ TITLE_JS = """() => {
     bannerZ: ban ? getComputedStyle(ban).zIndex : null,
     bannerBg: ban ? getComputedStyle(ban).backgroundImage : null,
     cells: cells.map(c => ({ id: c.id, tag: c.tagName, rect: R(c) })),
-    removed: { gift: !!q('#m34GiftBtn'), branch: !!q('#m38IntroBranchBtn'), idea: !!q('#m34IdeaBtn'), prev: !!q('#m664PreviewBtn'), sub: !!q('.m34-sub-actions') },
+    removed: { gift: !!q('#m34GiftBtn'), branch: !!q('#m38IntroBranchBtn'), idea: !!q('#m34IdeaBtn'), prev: (() => { const e = q('#m664PreviewBtn'); if (!e) return false; const cs = getComputedStyle(e), r = e.getBoundingClientRect(); return !(cs.opacity === '0' && cs.pointerEvents === 'none' && (r.right <= 0 || r.left >= innerWidth || r.bottom <= 0 || r.top >= innerHeight)); })(), sub: !!q('.m34-sub-actions') },
     rankText: (q('#m674TitleBtn') || {}).textContent || '', notesText: (q('#m673NotesBtn') || {}).textContent || '',
     noteTxt: (q('#m671SaveNote') || {}).textContent || '', inlineTxt: (q('#m674AttInline') || {}).innerText || '',
     vw: innerWidth, vh: innerHeight, cityPublic: __HA_M67__ ? __HA_M67__.cityPublic() : null

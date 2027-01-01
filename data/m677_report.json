@@ -1,0 +1,324 @@
+{
+ "build": "M6.7.7",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "part_build": true,
+   "m664_injected": true,
+   "capture_btn_tokens": true,
+   "old_visible_btn_flag_gone": true,
+   "gallery_ids_kept": true,
+   "gallery_srcs": true,
+   "m664_no_state": true,
+   "m664_no_transition": true,
+   "preview_files": true,
+   "promo_file_exists": true,
+   "promo_text_verbatim": true,
+   "promo_taps": true,
+   "promo_limits": true,
+   "promo_no_private": true,
+   "promo_same_as_store_json": true,
+   "save_note_kept": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "no_spoiler_promo": true,
+   "no_personal_m664": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "clean_scan_pass": true
+  },
+  "promo_detail": [
+   {
+    "kicker": true,
+    "title": true,
+    "body": true
+   },
+   {
+    "kicker": true,
+    "title": true,
+    "body": true
+   },
+   {
+    "kicker": true,
+    "title": true,
+    "body": true
+   }
+  ],
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  },
+  "index_bytes": 3643325
+ },
+ "S1": {
+  "title": {
+   "build": "M6.7.7",
+   "btn": {
+    "rect": [
+     -9999,
+     0,
+     -9998,
+     1
+    ],
+    "inVp": false,
+    "w": 1,
+    "h": 1,
+    "opacity": "0",
+    "pe": "none",
+    "visibility": "visible",
+    "display": "block",
+    "fontSize": "0px",
+    "tabindex": "-1",
+    "ariaHidden": "true",
+    "parent": "m34-intro-card",
+    "cls": "m664-capture-btn",
+    "text": "👀 게임 미리보기"
+   },
+   "prevVisible": 0,
+   "card": [
+    14,
+    48.2,
+    370,
+    775.8
+   ],
+   "cardScroll": [
+    726,
+    726
+   ],
+   "banner": [
+    29,
+    423.5,
+    355,
+    496.4
+   ],
+   "bannerState": "can",
+   "headTxt": "🎁 주간 출석 도장",
+   "weekTxt": "1주차 · 0/7일",
+   "cell8Txt": "1주차 7일 완주",
+   "noteTxt": "💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요",
+   "rankText": "🏆 랭킹/인증",
+   "notesText": "🆕 업데이트 소식",
+   "cityPublic": false
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/_m677_tmp/m677_title_with_hidden_btn.png"
+ },
+ "S2": {
+  "screens": [
+   {
+    "tap": [],
+    "state": {
+     "introOpen": true,
+     "m664Open": false,
+     "modalHidden": true,
+     "modalDisplay": "none",
+     "modalZ": "10000",
+     "modalRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "modalTab": "",
+     "imgSrc": "preview/p1_play.jpg",
+     "imgNatural": [
+      296,
+      639
+     ],
+     "imgComplete": true,
+     "imgFit": "contain",
+     "tabPlayActive": true,
+     "tabSkyActive": false,
+     "btnInVp": false,
+     "stats": {
+      "opens": 0,
+      "closes": 0,
+      "tabSwitches": 0,
+      "clicks": 0,
+      "backdropCloses": 0,
+      "escCloses": 0,
+      "imgLoads": 1,
+      "imgErrors": 0,
+      "autoCloses": 0,
+      "errors": 0
+     }
+    },
+    "file": "/workspace/hotel-architect-project/screenshots/m677_promo_1.png",
+    "md5": "2f55fcdd6137c44a14b27091aee638e4",
+    "size": 585451
+   },
+   {
+    "tap": [
+     {
+      "sel": "#m664PreviewBtn",
+      "found": true
+     }
+    ],
+    "state": {
+     "introOpen": true,
+     "m664Open": true,
+     "modalHidden": false,
+     "modalDisplay": "flex",
+     "modalZ": "10000",
+     "modalRect": [
+      0,
+      0,
+      384,
+      824
+     ],
+     "modalTab": "play",
+     "imgSrc": "preview/p1_play.jpg",
+     "imgNatural": [
+      296,
+      639
+     ],
+     "imgComplete": true,
+     "imgFit": "contain",
+     "tabPlayActive": true,
+     "tabSkyActive": false,
+     "btnInVp": false,
+     "stats": {
+      "opens": 1,
+      "closes": 0,
+      "tabSwitches": 0,
+      "clicks": 1,
+      "backdropCloses": 0,
+      "escCloses": 0,
+      "imgLoads": 1,
+      "imgErrors": 0,
+      "autoCloses": 0,
+      "errors": 0
+     }
+    },
+    "file": "/workspace/hotel-architect-project/screenshots/m677_promo_2.png",
+    "md5": "797a66dd945bd791f93acb9140202813",
+    "size": 1236656
+   },
+   {
+    "tap": [
+     {
+      "sel": "#m664PreviewBtn",
+      "found": true
+     },
+     {
+      "sel": "#m664TabSky",
+      "found": true
+     }
+    ],
+    "state": {
+     "introOpen": true,
+     "m664Open": true,
+     "modalHidden": false,
+     "modalDisplay": "flex",
+     "modalZ": "10000",
+     "modalRect": [
+      0,
+      0,
+      384,
+      824
+     ],
+     "modalTab": "sky",
+     "imgSrc": "preview/p2_sky.jpg",
+     "imgNatural": [
+      326,
+      634
+     ],
+     "imgComplete": true,
+     "imgFit": "contain",
+     "tabPlayActive": false,
+     "tabSkyActive": true,
+     "btnInVp": false,
+     "stats": {
+      "opens": 1,
+      "closes": 0,
+      "tabSwitches": 1,
+      "clicks": 1,
+      "backdropCloses": 0,
+      "escCloses": 0,
+      "imgLoads": 2,
+      "imgErrors": 0,
+      "autoCloses": 0,
+      "errors": 0
+     }
+    },
+    "file": "/workspace/hotel-architect-project/screenshots/m677_promo_3.png",
+    "md5": "0bafcb9212da5fab7f28bcadcbcae6f6",
+    "size": 1080665
+   }
+  ],
+  "md5": [
+   "2f55fcdd6137c44a14b27091aee638e4",
+   "797a66dd945bd791f93acb9140202813",
+   "0bafcb9212da5fab7f28bcadcbcae6f6"
+  ],
+  "diffs_pct": {
+   "1v2": 90.1,
+   "1v3": 92.14,
+   "2v3": 90.07
+  }
+ },
+ "S3": {
+  "open": {
+   "dt": 1,
+   "open": true,
+   "hidden": false,
+   "display": "flex",
+   "tab": "play",
+   "introOpen": true,
+   "introHidden": false,
+   "active": "BODY",
+   "stats": {
+    "opens": 1,
+    "closes": 0,
+    "tabSwitches": 0,
+    "clicks": 1,
+    "backdropCloses": 0,
+    "escCloses": 0,
+    "imgLoads": 1,
+    "imgErrors": 0,
+    "autoCloses": 0,
+    "errors": 0
+   }
+  },
+  "sky": {
+   "src": "preview/p2_sky.jpg",
+   "tab": "sky",
+   "nat": [
+    326,
+    634
+   ],
+   "bg": "url(\"preview/p2_sky.jpg\")"
+  },
+  "play": {
+   "src": "preview/p1_play.jpg",
+   "tab": "play"
+  },
+  "close_button": {
+   "open": false,
+   "hidden": true,
+   "by": "button"
+  },
+  "close_backdrop": {
+   "open": false,
+   "hidden": true,
+   "by": "backdrop"
+  },
+  "close_escape": {
+   "open": false,
+   "hidden": true,
+   "by": "escape"
+  },
+  "still_open_700ms": {
+   "open": true,
+   "hidden": false
+  },
+  "auto_close": {
+   "open": false,
+   "hidden": true,
+   "by": "introHidden"
+  }
+ }
+}

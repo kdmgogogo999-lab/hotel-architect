@@ -1,5 +1,5 @@
 {
- "build": "M6.7.6",
+ "build": "M6.7.7",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -32,7 +32,7 @@
    "hit_count": 0,
    "pass": true
   },
-  "index_bytes": 3642045
+  "index_bytes": 3643325
  },
  "S1": {
   "title": {
@@ -105,7 +105,7 @@
      "draws": 0
     },
     "lastDraw": null,
-    "createdAt": "2027-01-01T02:32:55.027Z"
+    "createdAt": "2027-01-01T02:53:27.320Z"
    },
    "banner": "can",
    "status": "오늘 가능",
@@ -238,7 +238,7 @@
      "draws": 0
     },
     "lastDraw": null,
-    "createdAt": "2027-01-01T02:32:52.304Z"
+    "createdAt": "2027-01-01T02:53:24.650Z"
    }
   },
   "dup_banner": {
@@ -265,7 +265,7 @@
      "draws": 0
     },
     "lastDraw": null,
-    "createdAt": "2027-01-01T02:32:52.304Z"
+    "createdAt": "2027-01-01T02:53:24.650Z"
    },
    "banner": "done",
    "status": "오늘 완료 · 내일 또 와요!",

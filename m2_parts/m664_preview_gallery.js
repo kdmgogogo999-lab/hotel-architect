@@ -6,12 +6,19 @@
  *                 #m664TabSky  (5F 스카이라운지 · preview/p2_sky.jpg)
  *       - 닫기: #m664CloseBtn · 배경(#m664Bg/#m664Stage) 클릭 · Escape
  *   · 게임 본 화면·저장값·로직·m42 겹침 0px — hidden 일 때 display:none 으로 완전 격리
+ *
+ * M6.7.7 — 스토어 홍보 화면(promo_screens) 캡처 전용 숨김 버튼 복구
+ *   · M6.7.4 에서 타이틀의 [👀 게임 미리보기] 버튼을 없앤 뒤, 스토어 캡처가 누르던
+ *     #m664PreviewBtn 이 사라져 2·3번 홍보 화면이 1번(타이틀)과 똑같이 찍히던 문제.
+ *   · 버튼은 DOM 에 렌더된 채(오프스크린 1px · opacity 0 · pointer-events none ·
+ *     tabindex -1 · aria-hidden) 남아 화면에는 0px, document.querySelector('#m664PreviewBtn').click()
+ *     으로 갤러리 모달이 타이틀 위 전체 화면으로 열린다.
  * ========================================================================= */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.6.5';
+  var B = 'M6.7.7';
   var BTN_ID = 'm664PreviewBtn';
   var MODAL_ID = 'm664PreviewModal';
   var IMG_ID = 'm664PreviewImg';
@@ -49,10 +56,13 @@
       if (document.getElementById(STYLE_ID)) return;
       var st = document.createElement('style'); st.id = STYLE_ID;
       st.textContent = '' +
-        '.m664-preview-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;' +
-        'border-color:#e7c48f;background:linear-gradient(180deg,#fffaf0,#fdeed4);color:#6b4a22;letter-spacing:.1px;' +
-        'box-shadow:0 2px 0 rgba(214,178,120,.55), inset 0 1px 0 rgba(255,255,255,.85);}' +
-        '.m664-preview-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(214,178,120,.55);}' +
+        /* M6.7.7 — 캡처 전용 숨김 버튼: DOM 에는 렌더되지만 화면·레이아웃에 0px (오프스크린 1px · opacity 0 · 클릭 불가) */
+        '#m664PreviewBtn,.m664-capture-btn{position:fixed!important;left:-9999px!important;top:0!important;' +
+        'width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;' +
+        'max-width:1px!important;max-height:1px!important;padding:0!important;margin:0!important;' +
+        'border:0!important;border-radius:0!important;overflow:hidden!important;opacity:0!important;' +
+        'pointer-events:none!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;' +
+        'color:transparent!important;background:none!important;box-shadow:none!important;transform:none!important;}' +
         '#m664PreviewModal{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;' +
         'background:#1c120b;overflow:hidden;touch-action:none;overscroll-behavior:none;' +
         'font-family:Pretendard,"Noto Sans KR",sans-serif;}' +
@@ -87,32 +97,35 @@
 
   /* ---------- 타이틀 버튼 ---------- */
   /* M6.7.4 (#18037) — 타이틀 화면 [👀 게임 미리보기] 버튼 제거(인라인 주간 출석판으로 대체).
-     갤러리 모달·API(__HA_M664__.open)는 그대로 유지한다. */
-  var M664_TITLE_BTN_ENABLED = false;
+     갤러리 모달·API(__HA_M664__.open)는 그대로 유지한다.
+     M6.7.7 (#18399·#18411·#18474) — 스토어 홍보 화면 캡처가 #m664PreviewBtn · #m664TabSky 를
+     click() 로 눌러 2번(preview/p1_play.jpg)·3번(preview/p2_sky.jpg)을 찍는다.
+     버튼은 화면에 보이지 않는 '캡처 전용 숨김 버튼'(오프스크린 1px · opacity 0 · pointer-events none ·
+     tabindex -1 · aria-hidden)으로만 DOM 에 렌더된다. */
+  var M664_CAPTURE_BTN_ENABLED = true;
   function ensureButton() {
     try {
-      if (!M664_TITLE_BTN_ENABLED) return null;
-      if (document.getElementById(BTN_ID)) return document.getElementById(BTN_ID);
-      var host = document.querySelector('#m34Intro .m34-sub-actions');
-      if (!host) {
-        var card = document.querySelector('#m34Intro .m34-intro-card');
-        if (!card) return null;
-        host = card;
-      }
+      if (!M664_CAPTURE_BTN_ENABLED) return null;
+      var ex = document.getElementById(BTN_ID);
+      if (ex) return ex;
+      var host = document.querySelector('#m34Intro .m34-intro-card') || document.getElementById('m34Intro') || document.body;
+      if (!host) return null;
       var btn = document.createElement('button');
       btn.id = BTN_ID;
       btn.type = 'button';
-      btn.className = 'm34-pill-btn m34-pill-wide m664-preview-btn';
+      btn.className = 'm664-capture-btn';
       btn.textContent = '👀 게임 미리보기';
+      btn.setAttribute('tabindex', '-1');
+      btn.setAttribute('aria-hidden', 'true');
       btn.setAttribute('aria-haspopup', 'dialog');
       btn.setAttribute('aria-controls', MODAL_ID);
+      btn.setAttribute('data-m664-capture', '1');
       btn.addEventListener('click', function (ev) {
         try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
         M664.stats.clicks++;
         openGallery('play');
       });
-      var cr = host.querySelector ? host.querySelector('.m34-copyright') : null;
-      if (cr && cr.parentNode === host) host.insertBefore(btn, cr); else host.appendChild(btn);
+      host.appendChild(btn);
       return btn;
     } catch (e) { M664.stats.errors++; return null; }
   }

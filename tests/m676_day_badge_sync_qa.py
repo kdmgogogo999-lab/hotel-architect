@@ -38,7 +38,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m676_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.6'
+BUILD = 'M6.7.7'
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 CAL = '📅'
@@ -174,7 +174,7 @@ def scenario_s0_static(report):
         'build_tag': f'BUILD={BUILD}' in html and f'data-build-end="{BUILD}"' in html,
         'diag_build': f"build: '{BUILD}'" in bld and f"build: '{BUILD}'" in html,
         'm3_boot_build': f"h3DiagSet('build', '{BUILD}')" in ui and f"build: '{BUILD}'" in ui and f"build: '{BUILD}'" in view,
-        'part_build': "var B = 'M6.7.6';" in att_p and "var B = 'M6.7.6';" in rank_p and "var B = 'M6.7.6';" in m673_p,
+        'part_build': f"var B = '{BUILD}';" in att_p and f"var B = '{BUILD}';" in rank_p and f"var B = '{BUILD}';" in m673_p,
         'no_calendar_emoji_in_attendance': CAL not in att_p,
         'day_badge_tokens': all(t in att_p for t in ['m674a-cf-badge', 'm674a-cf-ico', 'm674a-cf-day', 'm674a-cf-en', 'confirmBadgeHtml',
                                                       "'DAY ' + d", '완주 · DAY 7', 'm674AttConfirmDay', 'STAMP_SVG']),

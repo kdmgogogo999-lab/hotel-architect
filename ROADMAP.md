@@ -6,11 +6,17 @@
 
 ---
 
-## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.6`)
+## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.7`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.7.6 「나홀로 호텔 키우기」 ✨ 1호점 '1일차' 배지 교체 + 💰 출석 보상 즉시 잔액 동기화**
+- 현재 빌드: **M6.7.7 「나홀로 호텔 키우기」 🖼️ 스토어 홍보 사진 3장 원래대로 복구**
+  - [M6.7.7 · 동명님 #18399·#18411·#18474] 원인: M6.7.4(`#18037`) 타이틀 `[👀 게임 미리보기]` 버튼 제거 → 스토어 `promo_screens` 2·3번 `show.tap`(`#m664PreviewBtn`·`#m664TabSky`)이 조용히 스킵되어 3장이 전부 똑같은 타이틀 화면으로 찍힘
+  - [M6.7.7 · 캡처 전용 숨김 버튼] `m2_parts/m664_preview_gallery.js` — `M664_TITLE_BTN_ENABLED = false` → `M664_CAPTURE_BTN_ENABLED = true` · `#m664PreviewBtn`(`class="m664-capture-btn"` · `position:fixed;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;font-size:0` · `tabindex="-1"` · `aria-hidden="true"` · 부모 `#m34Intro .m34-intro-card`) 으로 DOM 에 렌더(화면·레이아웃 0px) · `.click()` → 순수 click 즉시 `#m664PreviewModal` 전체 화면(z-index 10000) 이 타이틀(z-index 60) 위에 열림 · `#m664TabSky` → `preview/p2_sky.jpg`
+  - [M6.7.7 · 타이틀 무손상] `🎉 EVENT` 배너 · 인라인 7일 출석판(`1주차 · 0/7일` · 요약 칸 `1주차 7일 완주`) · `💾 원활한 게임 저장을 위해…` · `🏆 랭킹/인증` · `🆕 업데이트 소식` 그대로 · 보이는 `게임 미리보기` 버튼 0개 · `CITY_PUBLIC_ENABLED=false` · 새 저장 키 0
+  - [M6.7.7 · 홍보 화면 3장] 문구는 원문 그대로(업데이트 내용 아님) — `data/m677_store_promo_screens.json`(=`data/store_promo_screens.json`) · 1번 타이틀 / 2번 `#m664PreviewBtn` = 1x & 확장 알림(`preview/p1_play.jpg`) / 3번 `#m664PreviewBtn`→`#m664TabSky` = 5F 스카이라운지(`preview/p2_sky.jpg`) · 적용은 메인 에이전트가 스크린샷 검수 후 `mini-app store-draft update … --promo-screens-file hotel-architect-project/data/m677_store_promo_screens.json`
+  - [M6.7.7] `build_m3.py`/`m3_ui_extra.js`/`m3_view.js`/`m673_patch_notes.js`/`m674_ranking.js`/`m674_attendance.js`/`m664_preview_gallery.js` BUILD=M6.7.7 (인게임 `🆕 업데이트 소식` 최신은 `v6.7.6` 그대로) · 검증 `tests/m677_promo_capture_qa.py`(S0~S3) · 실제 캡처 `screenshots/m677_promo_1.png`·`m677_promo_2.png`·`m677_promo_3.png` · 회귀 `tests/verify_m1.py`(18/18)·`tests/m676_day_badge_sync_qa.py`·`tests/m675_attendance_fix_qa.py`·`tests/m674_ranking_attendance_qa.py`·`tests/m673_patch_notes_qa.py` · 노트 `M6_7_7_NOTES.md`
+- 이전 빌드: **M6.7.6 「나홀로 호텔 키우기」 ✨ 1호점 '1일차' 배지 교체 + 💰 출석 보상 즉시 잔액 동기화**
   - [M6.7.6 · 동명님 #18348] `m2_parts/m674_attendance.js` — 달력 이모지(📅) 제거: 출석판 헤더 `🎁 주간 출석 도장` · 모달 헤더 `🎁 출석 도장` · 8번째 요약 칸 크림/코랄 커스텀 텍스트 배지 `1주차` / `7일 완주`(완주 시 `7일 완주` / `뽑기 열림`) · 확인 모달 상단 `1일차` ~ `7일차` + `DAY 1` ~ `DAY 7` 커스텀 둥근 배지 + 도장(체크) SVG 아이콘(`confirmBadgeHtml` · `STAMP_SVG`) · `m674_attendance.js` 내 `📅` 0건
   - [M6.7.6 · 셋톡 P2 #621·#622] 출석 보상 적용·저장 직후 `refreshBalanceUi()` 한 함수로 HUD(`#moneyPill`) + 타이틀 호텔 슬롯 카드 잔액을 reload 없이 즉시 동기화 — `__HA_M34__.refreshIntro()`(m34RenderIntro 동적 호출 · `m34_extras.js`) · 7일 완주 후 주차/일차 표시도 즉시 갱신 · 새 저장 키 0
   - [M6.7.6 · 동명님 #18366] 7일차 🎰 랜덤 직원 뽑기 종료 → 정확히 다음 주차 `1일차`로 리셋(week+1 · day 0 · dates [] · drawReady false · 같은 날 중복 차단 · 다음 날 1일차 `+1,000원` · reload 유지) — `tests/m676_day_badge_sync_qa.py` S3
