@@ -45,7 +45,20 @@ if (A.confirmOpen && !A.rolling && introVisible()) closeConfirm('introHidden');
 - **S1 타이틀 384×824**: 이벤트 배너 노출(🎉 EVENT + 문구 + `오늘 가능` + 그라데이션) · 출석판 바로 위 정렬 · 기존 요소/저장 안내 겹침 0px·잘림 0px·카드 스크롤 없음·카드 화면 안 · 스크린샷 `screenshots/m675_title_event_banner.png`.
 - **S2 핵심 회귀**: 실제 포인터(pointerdown→pointerup→click)로 인라인 1일차 칸 탭 → 확인 모달 `지금 선택한 호텔('나의 첫 호텔')에 적용할까요?` · 열림 직후 350ms 내 배경 탭 무시 · **3초 대기 후에도 그대로 유지** · 스크린샷 `screenshots/m675_confirm_persists.png` · `[취소]` 지급 0 · 재탭 → `[적용하기]` → **+1,000원**·`쾅!` 도장·파티클·`ha_m674_att` 저장 · 배너 `오늘 완료 · 내일 또 와요!` 전환 · 완료 후 배너 탭 차단 · reload 유지.
 - **S3 배너 탭·소식·짧은 화면**: 배너 자체 탭 → 확인 모달 · 3초 유지 · Escape 닫기 · 350ms 이후 배경 탭 닫기 · `🆕 업데이트 소식` 최신 `v6.7.5`(+`v6.7.4` 유지) · 384×369 배너/출석판 겹침 0·잘림 0.
-- 회귀: `tests/verify_m1.py` **18/18** · `tests/m674_ranking_attendance_qa.py`(S1~S5 주요 시나리오) 통과.
+- 회귀: `tests/verify_m1.py` **18/18** · `tests/m674_ranking_attendance_qa.py` **ALL PASS**(S1 랭킹·등급·TOP10 / S2 인증 카드 PNG·문구 복사 / S3 384×369·소식 / S4 자동 출석판·1일차 / S5 7일 완주 슬롯·직원 +1·reload) · `tests/m673_patch_notes_qa.py` **ALL PASS**(S0~S4 · v6.7.5 최신 소식) · 클린 스캔 23파일 0건.
+
+## 스크린샷
+| 파일 | 내용 |
+|---|---|
+| `screenshots/m675_title_event_banner.png` | 타이틀 384×824 — 인라인 출석판 바로 위 코랄/골드 `🎉 EVENT` 배너(오늘 가능 배지) + 7일 출석판 + 저장 안내(겹침 0px·잘림 0px) |
+| `screenshots/m675_confirm_persists.png` | 도장 칸 탭 후 **3초 지나도 그대로 유지**되는 `지금 선택한 호텔('나의 첫 호텔')에 적용할까요?` 확인 모달(현금 +1,000원 · [취소]/[적용하기]) |
+| `screenshots/_m675_tmp/m675_short_369.png` | 384×369 짧은 화면 배너·출석판 겹침 0 확인 |
 
 ## 배포·Release
-- (아래 '배포 결과' 참조)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` update 완료(page + 22 files) → `mini-app pull` md5 **2f1083e98f9529cf3c8472df52d02612** 일치 · 배포 페이지 `data-build-end="M6.7.5"` · `index.html` 3,637,160B.
+- 저장값 **170/170키** 이름·크기 전부 동일 보존(`data/m675_state_before_keys.json` ↔ `data/m675_state_after_keys.json` 대조, 차이 0) — 새 저장 키 0개(배너는 파생 표시만).
+- 배포 경고 1건(`clipboard_blocked`): M6.7.4 와 동일한 기존 문구 복사 경로(실패 시 `#m674CopyFallback` textarea) 안내, 이번 변경과 무관.
+- GitHub `main` 커밋 **35f33df** 푸시(M6.7.5 관련만 스테이징 — `city_v2/`·`assets/openassets_factory_m684/` 등 다른 작업분 제외) · tag **v6.7.5** → 커밋 35f33df.
+- Release **v6.7.5** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.5 (id 506030856) — asset `hotel-architect-m675-runnable.zip` 4,396,515B · 23파일 · sha256 `9c910a3c451e7b2016a83001ee57c43ebb035fb5a48ce145a3ec9b0eca1ba471`(asset id 981275860, digest 일치) · 재다운로드 **HTTP 200**·sha256 일치·zip 무결.
+- QA 보고서 `data/m675_report.json` · 클린 스캔 `data/m675_store_clean_scan.json`(23파일 0건).
+- `mini-app store-draft start` 미실행(메인 에이전트 스크린샷 검수 후 오픈).
