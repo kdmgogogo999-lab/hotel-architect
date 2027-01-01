@@ -1,0 +1,619 @@
+{
+ "build": "M6.7.4",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m674_parts": true,
+   "m674_ids": true,
+   "title_buttons_removed": true,
+   "notes_v674": true,
+   "no_dialog_apis": true,
+   "no_personal_new_parts": true,
+   "no_spoiler_new_parts": true,
+   "confirm_copy": true,
+   "save_note_kept": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  },
+  "index_bytes": 3627954
+ },
+ "S1": {
+  "title": {
+   "card": [
+    14,
+    88.7,
+    370,
+    735.3
+   ],
+   "cardScroll": [
+    645,
+    645
+   ],
+   "rankBtn": [
+    29,
+    103.7,
+    106.9,
+    127.7
+   ],
+   "studio": [
+    148.9,
+    103.7,
+    235.1,
+    126.7
+   ],
+   "notesBtn": [
+    257.6,
+    103.7,
+    355,
+    127.7
+   ],
+   "inline": [
+    29,
+    463.9,
+    355,
+    627.3
+   ],
+   "removed": {
+    "gift": false,
+    "branch": false,
+    "idea": false,
+    "prev": false,
+    "sub": false
+   }
+  },
+  "tier": {
+   "key": "bronze",
+   "name": "동",
+   "emoji": "🥉",
+   "min": 0,
+   "idx": 0,
+   "next": {
+    "key": "silver",
+    "name": "은",
+    "emoji": "🥈",
+    "min": 10000
+   },
+   "pct": 30,
+   "remain": 7000
+  },
+  "tiers": [
+   "동:0",
+   "은:10000",
+   "금:50000",
+   "다이아:200000",
+   "재벌:500000"
+  ],
+  "modal": {
+   "rect": [
+    0,
+    0,
+    384,
+    824
+   ],
+   "cardRect": [
+    18,
+    52,
+    366,
+    772
+   ],
+   "fillW": "30%",
+   "rows": [
+    "🥇 나의 첫 호텔 사용 중 새 호텔 🥉 시작 전 · 1일차 · ★3.0 3,000원 최고 자산"
+   ],
+   "hint": "🏨 새 호텔을 만들어 기록을 겨뤄 보세요",
+   "sorts": [
+    "최고 자산",
+    "보유 자산",
+    "일 매출"
+   ],
+   "z": "10120"
+  },
+  "multi": {
+   "rows": [
+    "🥇 은빛 별관 사용 중 🥇 금 등급 · 1일차 · ★3.0 65,000원 최고 자산",
+    "🥈 나의 첫 호텔 새 호텔 🥉 시작 전 · 1일차 · ★3.0 3,000원 최고 자산"
+   ],
+   "rowsRev": [
+    "🥇 은빛 별관 사용 중 🥇 금 등급 · 1일차 · ★3.0 0원 일 매출",
+    "🥈 나의 첫 호텔 새 호텔 🥉 시작 전 · 1일차 · ★3.0 0원 일 매출"
+   ],
+   "rowsCash": [
+    "🥇 은빛 별관 사용 중 🥇 금 등급 · 1일차 · ★3.0 65,000원 보유 자산",
+    "🥈 나의 첫 호텔 새 호텔 🥉 시작 전 · 1일차 · ★3.0 3,000원 보유 자산"
+   ],
+   "stats": {
+    "opens": 2,
+    "closes": 1,
+    "clicks": 2,
+    "backdropCloses": 0,
+    "escCloses": 1,
+    "xCloses": 0,
+    "introCloses": 0,
+    "copyOk": 0,
+    "copyFail": 0,
+    "saveClicks": 0,
+    "sortChanges": 0,
+    "draws": 5,
+    "errors": 0
+   },
+   "rec": {
+    "name": "은빛 별관",
+    "asset": 65000,
+    "best": 65000,
+    "day": 1,
+    "stars": 3,
+    "rev": 0,
+    "revLabel": "today",
+    "tier": {
+     "key": "gold",
+     "name": "금",
+     "emoji": "🥇",
+     "min": 50000,
+     "color": "#dda02a",
+     "color2": "#b47a0e",
+     "soft": "#fdeccb"
+    },
+    "tierIdx": 2,
+    "next": {
+     "key": "diamond",
+     "name": "다이아",
+     "emoji": "💎",
+     "min": 200000,
+     "color": "#45b0dd",
+     "color2": "#2a7fa8",
+     "soft": "#dcf2fb"
+    },
+    "remain": 135000,
+    "pct": 10,
+    "code": "1292",
+    "date": "2027.01.01"
+   }
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m674_title_inline_attendance.png"
+ },
+ "S2": {
+  "rec": {
+   "name": "별빛 스위트",
+   "asset": 234000,
+   "best": 234000,
+   "day": 12,
+   "stars": 3.3,
+   "rev": 8100,
+   "revLabel": "today",
+   "tier": {
+    "key": "diamond",
+    "name": "다이아",
+    "emoji": "💎",
+    "min": 200000,
+    "color": "#45b0dd",
+    "color2": "#2a7fa8",
+    "soft": "#dcf2fb"
+   },
+   "tierIdx": 3,
+   "next": {
+    "key": "tycoon",
+    "name": "재벌",
+    "emoji": "👑",
+    "min": 500000,
+    "color": "#d0553f",
+    "color2": "#a23a29",
+    "soft": "#fbe2db"
+   },
+   "remain": 266000,
+   "pct": 11.333333333333332,
+   "code": "6CAE",
+   "date": "2027.01.01"
+  },
+  "canvas": {
+   "w": 1080,
+   "h": 1080,
+   "len": 333018,
+   "nw": 1080,
+   "nh": 1080,
+   "prefix": "data:image/png;base64,"
+  },
+  "link": {
+   "dl": "hotel-record.png",
+   "text": "📸 이미지 저장"
+  },
+  "download": {
+   "name": "hotel-record.png",
+   "w": 1080,
+   "h": 1080,
+   "bytes": 249747
+  },
+  "copy": {
+   "status": "📋 문구를 복사했어요! 친구에게 자랑해 보세요.",
+   "ok": 1,
+   "sentence": "🏆 [나홀로 호텔 키우기] '별빛 스위트' 다이아 등급! 자산 234,000원 · 일 매출 8,100원 · ★3.3 (12일차) #6CAE"
+  },
+  "checksum": {
+   "a": "E128",
+   "b": "A85C",
+   "c": "5B6B"
+  },
+  "shots": {
+   "card": "/workspace/hotel-architect-project/screenshots/m674_record_card.png",
+   "modal": "/workspace/hotel-architect-project/screenshots/m674_ranking_modal.png"
+  }
+ },
+ "S3": {
+  "title": {
+   "rankBtn": [
+    23,
+    22.1,
+    93.6,
+    44.1
+   ],
+   "studio": [
+    148.9,
+    22.1,
+    235.1,
+    45.1
+   ],
+   "notesBtn": [
+    272.9,
+    22.1,
+    361,
+    44.1
+   ],
+   "card": [
+    12,
+    11.1,
+    372,
+    357.9
+   ],
+   "rankSize": [
+    69,
+    69,
+    20,
+    20
+   ]
+  },
+  "notes": {
+   "vers": [
+    "v6.7.4",
+    "v6.7.3",
+    "v6.7.2",
+    "v6.7.1",
+    "v6.6.5"
+   ],
+   "firstTxt": "v6.7.4 최신 📅 주간 출석 도장 이벤트 · 7일 완주하면 🎰 랜덤 직원 뽑기! 🏆 명예의 전당 랭킹 · 📸 내 기록 인증 카드",
+   "latest": true
+  },
+  "modal": {
+   "open": true,
+   "card": [
+    18,
+    11,
+    366,
+    358
+   ],
+   "close": [
+    29,
+    311,
+    355,
+    349
+   ],
+   "bodyScroll": 663,
+   "bodyClient": 243,
+   "vh": 369
+  }
+ },
+ "S4": {
+  "auto": {
+   "open": true,
+   "stats": {
+    "opens": 1,
+    "autoOpens": 1,
+    "confirms": 0,
+    "cancels": 0,
+    "stamps": 0,
+    "blocked": 0,
+    "draws": 0,
+    "drawBlocked": 0,
+    "finished": 0,
+    "closes": 0,
+    "errors": 0,
+    "consecutive": 0
+   },
+   "cells": 8,
+   "cell1Tag": "BUTTON"
+  },
+  "topbtn": {
+   "btn": [
+    330,
+    42,
+    376,
+    74
+   ],
+   "disp": "flex",
+   "txt": "🏆",
+   "speed": [
+    8,
+    42,
+    91,
+    74
+   ],
+   "season": [
+    97,
+    47.5,
+    132.1,
+    68.5
+   ],
+   "goal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toprow2": [
+    8,
+    42,
+    376,
+    74
+   ],
+   "vw": 384,
+   "vh": 824
+  },
+  "confirm": {
+   "open": true,
+   "hidden": false,
+   "msg": "지금 선택한 호텔('나의 첫 호텔')에 적용할까요?",
+   "rew": "현금 +1,000원",
+   "title": "1일차 출석 도장",
+   "cancel": "취소",
+   "ok": "적용하기",
+   "z": "10160"
+  },
+  "cancel": {
+   "open": false,
+   "cash": 3000,
+   "day": 0,
+   "cancels": 1,
+   "ls": null
+  },
+  "stamped": {
+   "cash": 4000,
+   "day": 1,
+   "cOpen": false,
+   "bang": true,
+   "just": true,
+   "stamp": true,
+   "particles": 8,
+   "ls": "{\"v\":1,\"week\":1,\"day\":1,\"dates\":[\"2027-01-01\"],\"lastStampDate\":\"2027-01-01\",\"drawReady\":false,\"totals\":{\"stamps\":1,\"weeks\":0,\"draws\":0},\"lastDraw\":null,\"createdAt\":\"2027-01-01T01:00:58.001Z\"}"
+  },
+  "dup": {
+   "r1": {
+    "ok": false,
+    "reason": "already"
+   },
+   "r2": {
+    "ok": false,
+    "reason": "already"
+   },
+   "cash": 4000,
+   "day": 1,
+   "blocked": 2
+  },
+  "reenter": {
+   "open": false,
+   "auto": 1,
+   "hidden": true
+  },
+  "title_after": {
+   "msg": "✅ 오늘 1일차 도장 완료! 내일 또 찍어요",
+   "cell1Done": true,
+   "cell2Tag": "DIV"
+  },
+  "shots": {
+   "popup": "/workspace/hotel-architect-project/screenshots/m674_attendance_popup.png",
+   "confirm": "/workspace/hotel-architect-project/screenshots/_m674_tmp/m674_confirm.png"
+  }
+ },
+ "S5": {
+  "days": [
+   {
+    "d": 1,
+    "cash": 4000,
+    "diff": 1000
+   },
+   {
+    "d": 2,
+    "cash": 5000,
+    "diff": 1000
+   },
+   {
+    "d": 3,
+    "cash": 6000,
+    "diff": 1000
+   },
+   {
+    "d": 4,
+    "cash": 7000,
+    "diff": 1000
+   },
+   {
+    "d": 5,
+    "cash": 8000,
+    "diff": 1000
+   },
+   {
+    "d": 6,
+    "cash": 9000,
+    "diff": 1000
+   }
+  ],
+  "state6": {
+   "v": 1,
+   "week": 1,
+   "day": 6,
+   "dates": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06"
+   ],
+   "lastStampDate": "2027-01-06",
+   "drawReady": false,
+   "totals": {
+    "stamps": 6,
+    "weeks": 0,
+    "draws": 0
+   },
+   "lastDraw": null,
+   "createdAt": "2027-01-01T01:01:14.087Z"
+  },
+  "confirm7": {
+   "open": true,
+   "msg": "지금 선택한 호텔('나의 첫 호텔')에 적용할까요?",
+   "rew": "🎰 랜덤 직원 1명 뽑기",
+   "title": "7일차 완주 출석 도장"
+  },
+  "stamp7": {
+   "cash": 9000,
+   "action": "🎰 랜덤 직원 뽑기",
+   "mode": "draw"
+  },
+  "roll": {
+   "rolling": true,
+   "dur": 2003,
+   "draws": 1
+  },
+  "dup_draw": {
+   "r": {
+    "ok": false,
+    "reason": "rolling"
+   },
+   "blocked": 1,
+   "draws": 1,
+   "btnDis": true
+  },
+  "finish": {
+   "staffBefore": 2,
+   "staffAfter": 3,
+   "newStaff": {
+    "id": "s_5",
+    "name": "시온",
+    "role": "repair",
+    "skill": 1,
+    "wage": 22,
+    "stats": {
+     "cook": 3,
+     "kind": 14,
+     "clean": 10,
+     "repair": 58,
+     "manage": 14
+    },
+    "x": 7,
+    "y": 20
+   },
+   "state": {
+    "v": 1,
+    "week": 2,
+    "day": 0,
+    "dates": [],
+    "lastStampDate": "2027-01-07",
+    "drawReady": false,
+    "totals": {
+     "stamps": 7,
+     "weeks": 1,
+     "draws": 1
+    },
+    "lastDraw": {
+     "id": "s_5",
+     "name": "시온",
+     "role": "repair",
+     "roleLabel": "수리공",
+     "emoji": "🔧",
+     "star": 1,
+     "skill": 1,
+     "stats": {
+      "cook": 3,
+      "kind": 14,
+      "clean": 10,
+      "repair": 58,
+      "manage": 14
+     },
+     "wagePerDay": 22,
+     "date": "2027-01-07",
+     "at": 1798765303301
+    },
+    "createdAt": "2027-01-01T01:01:14.087Z"
+   },
+   "resultTxt": "🎉 당첨! 시온 ★☆☆☆☆ 시온 🔧 수리공 ★☆☆☆☆ · 숙련 1 · 일당 22원 🍳 요리 3 😊 친절 14 🧹 청소 10 🔧 수리 58 📊 경영 14 ✅ 내 호텔 직원 명단에 합류! 저장했어요. 다음 주가 시작됩니다!"
+  },
+  "reload": {
+   "staffN": 3,
+   "last": {
+    "id": "s_5",
+    "name": "시온",
+    "role": "repair",
+    "skill": 1
+   },
+   "week": 2,
+   "day": 0
+  },
+  "week2": {
+   "auto": {
+    "open": true,
+    "auto": 1,
+    "action": "📅 오늘 1일차 도장 찍기",
+    "mode": "stamp"
+   },
+   "state": {
+    "v": 1,
+    "week": 2,
+    "day": 1,
+    "dates": [
+     "2027-01-08"
+    ],
+    "lastStampDate": "2027-01-08",
+    "drawReady": false,
+    "totals": {
+     "stamps": 8,
+     "weeks": 1,
+     "draws": 1
+    },
+    "lastDraw": {
+     "id": "s_5",
+     "name": "시온",
+     "role": "repair",
+     "roleLabel": "수리공",
+     "emoji": "🔧",
+     "star": 1,
+     "skill": 1,
+     "stats": {
+      "cook": 3,
+      "kind": 14,
+      "clean": 10,
+      "repair": 58,
+      "manage": 14
+     },
+     "wagePerDay": 22,
+     "date": "2027-01-07",
+     "at": 1798765303301
+    },
+    "createdAt": "2027-01-01T01:01:14.087Z"
+   }
+  },
+  "shots": {
+   "slot": "/workspace/hotel-architect-project/screenshots/m674_attendance_slot.png",
+   "ready": "/workspace/hotel-architect-project/screenshots/_m674_tmp/m674_day7_ready.png",
+   "confirm7": "/workspace/hotel-architect-project/screenshots/_m674_tmp/m674_confirm_day7.png"
+  }
+ }
+}

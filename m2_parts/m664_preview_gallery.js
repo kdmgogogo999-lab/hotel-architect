@@ -86,8 +86,12 @@
   }
 
   /* ---------- 타이틀 버튼 ---------- */
+  /* M6.7.4 (#18037) — 타이틀 화면 [👀 게임 미리보기] 버튼 제거(인라인 주간 출석판으로 대체).
+     갤러리 모달·API(__HA_M664__.open)는 그대로 유지한다. */
+  var M664_TITLE_BTN_ENABLED = false;
   function ensureButton() {
     try {
+      if (!M664_TITLE_BTN_ENABLED) return null;
       if (document.getElementById(BTN_ID)) return document.getElementById(BTN_ID);
       var host = document.querySelector('#m34Intro .m34-sub-actions');
       if (!host) {

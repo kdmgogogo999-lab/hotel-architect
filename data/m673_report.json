@@ -1,5 +1,5 @@
 {
- "build": "M6.7.3",
+ "build": "M6.7.4",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -26,7 +26,7 @@
    "hit_count": 0,
    "pass": true
   },
-  "index_bytes": 3517217
+  "index_bytes": 3627954
  },
  "S1": {
   "info": {
@@ -39,87 +39,62 @@
    "aria": "m673NotesModal",
    "rect": [
     257.6,
-    116.4,
+    103.7,
     355,
-    140.4
+    127.7
    ],
    "studio": [
     148.9,
-    116.4,
+    103.7,
     235.1,
-    139.4
+    126.7
    ],
    "title": [
     29,
-    147.4,
+    134.7,
     355,
-    179.9
+    167.2
    ],
    "copy": [
     29,
-    187.9,
+    175.2,
     355,
-    226.6
+    213.9
    ],
    "slotbox": [
     29,
-    236.6,
+    223.9,
     355,
-    410.6
+    397.9
    ],
    "start": [
     29,
-    418.6,
+    405.9,
     355,
-    468.6
+    455.9
    ],
-   "sub": [
-    29,
-    507.6,
-    355,
-    645.6
-   ],
-   "idea": [
-    29,
-    555.6,
-    355,
-    597.6
-   ],
-   "gift": [
-    29,
-    507.6,
-    189,
-    549.6
-   ],
-   "branch": [
-    195,
-    507.6,
-    355,
-    549.6
-   ],
-   "prev": [
-    29,
-    603.6,
-    355,
-    645.6
-   ],
+   "sub": null,
+   "idea": null,
+   "gift": null,
+   "branch": null,
+   "prev": null,
    "note": [
     64.8,
-    659.6,
+    672.3,
     319.3,
-    684.6
+    697.3
    ],
    "cr": [
     29,
-    696.6,
+    709.3,
     355,
-    711.6
+    724.3
    ],
    "card": [
     14,
-    101.4,
+    88.7,
     370,
-    722.6
+    735.3
    ],
    "vw": 384,
    "vh": 824,
@@ -136,8 +111,8 @@
    "introOpen": true,
    "cityPublic": false,
    "noteTxt": "💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요",
-   "cardScrollH": 619,
-   "cardClientH": 619
+   "cardScrollH": 645,
+   "cardClientH": 645
   },
   "shot": "/workspace/hotel-architect-project/screenshots/_m673_tmp/m673_title_btn.png"
  },
@@ -151,18 +126,19 @@
    ],
    "cardRect": [
     22,
-    169,
+    114,
     362,
-    655
+    710
    ],
    "vers": [
+    "v6.7.4",
     "v6.7.3",
     "v6.7.2",
     "v6.7.1",
     "v6.6.5"
    ],
-   "listScroll": 342,
-   "listClient": 342,
+   "listScroll": 451,
+   "listClient": 451,
    "z": "10100",
    "stats": {
     "opens": 1,
@@ -256,7 +232,7 @@
    351,
    333
   ],
-  "listScroll": 342,
+  "listScroll": 451,
   "listClient": 191,
   "shot_title": "/workspace/hotel-architect-project/screenshots/_m673_tmp/m673_short_title.png",
   "shot_modal": "/workspace/hotel-architect-project/screenshots/_m673_tmp/m673_short_modal.png"
@@ -285,6 +261,7 @@
    "centerEl": "m49OpenCard"
   },
   "other_btn": {
+   "btnGone": true,
    "m664": true,
    "m673": false,
    "m673Display": "none"

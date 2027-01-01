@@ -12,7 +12,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.3';
+  var B = 'M6.7.4';
   var BTN_ID = 'm673NotesBtn';
   var MODAL_ID = 'm673NotesModal';
   var LIST_ID = 'm673NotesList';
@@ -20,7 +20,11 @@
 
   /* 최신 버전이 맨 위 — 짧고 쉬운 핵심만 */
   var NOTES = [
-    { v: 'v6.7.3', latest: true, items: [
+    { v: 'v6.7.4', latest: true, items: [
+      '📅 주간 출석 도장 이벤트 · 7일 완주하면 🎰 랜덤 직원 뽑기!',
+      '🏆 명예의 전당 랭킹 · 📸 내 기록 인증 카드'
+    ] },
+    { v: 'v6.7.3', latest: false, items: [
       '🆕 업데이트 소식 창 추가'
     ] },
     { v: 'v6.7.2', latest: false, items: [
