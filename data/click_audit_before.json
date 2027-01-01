@@ -1,0 +1,932 @@
+{
+ "build_before": "M6.7.9",
+ "audited_at": "2027-01-01 (KST)",
+ "state_fixture": "data/m672_mid_state.json (8일차·1F 객실4·직원5·손님8) — 수정 전 빌드",
+ "note": "수정 전(v6.7.9) 실측 클릭 감사 로그. NO-REACTION = DOM/오버레이/토스트/점검패널 변화 0. (muteBtn·spd-btn·zoom·center 처럼 아이콘·카메라만 바뀌는 것은 diff 에 안 잡혀 별도 개별 재확인 결과 '정상 반응'으로 분류)",
+ "dom_game": [
+  {
+   "id": "dayPill",
+   "cls": "pill day",
+   "txt": "📅 8일차 15:10",
+   "xy": [
+    51,
+    22
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "moneyPill",
+   "cls": "pill money",
+   "txt": "💰 1,062",
+   "xy": [
+    122,
+    22
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "starPill",
+   "cls": "pill star",
+   "txt": "⭐ 3.6 (113)",
+   "xy": [
+    181,
+    22
+   ],
+   "reaction": "OK",
+   "diff": {
+    "modalShow": [
+     false,
+     true
+    ],
+    "modalTitle": [
+     "🌙 오프라인 방치 수익",
+     "⭐ 평점 올리기"
+    ],
+    "ov": [
+     {
+      "id": "modalBg",
+      "cls": "modal-bg show",
+      "z": 80,
+      "t": "⭐ 평점 올리기 ✕ 지금 3.63★ → 목표 4.5★ 가장 급한 곳: 시설등급 🧹 청결 방이 깨끗하면 올라가요 74점 직원 🛎️ 대기시간 체크인이 빠르면 올라"
+     }
+    ],
+    "txtlen": [
+     345,
+     478
+    ]
+   }
+  },
+  {
+   "id": "guestPill",
+   "cls": "pill guest",
+   "txt": "🏨3/7·👥3명",
+   "xy": [
+    243,
+    22
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "expandBtn",
+   "cls": "icon-btn",
+   "txt": "🗺️",
+   "xy": [
+    323,
+    22
+   ],
+   "reaction": "OK",
+   "diff": {
+    "modalShow": [
+     false,
+     true
+    ],
+    "modalTitle": [
+     "🌙 오프라인 방치 수익",
+     "🗺️ 부지 확장"
+    ],
+    "ov": [
+     {
+      "id": "modalBg",
+      "cls": "modal-bg show",
+      "z": 80,
+      "t": "🗺️ 부지 확장 ✕ 현재 부지 36 × 22 · 누적 확장 0회 · 다음 확장 +6칸 = 500원 ➡️ 동쪽 (+6칸) 서·북 확장 시 가구·구역·입구가 함께 "
+     }
+    ],
+    "txtlen": [
+     345,
+     463
+    ]
+   }
+  },
+  {
+   "id": "muteBtn",
+   "cls": "icon-btn",
+   "txt": "🔊",
+   "xy": [
+    360,
+    22
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "",
+   "cls": "spd-btn",
+   "txt": "⏸",
+   "xy": [
+    30,
+    58
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "",
+   "cls": "spd-btn active",
+   "txt": "1x",
+   "xy": [
+    69,
+    58
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "seasonPill",
+   "cls": "pill season",
+   "txt": "☀️ 여름",
+   "xy": [
+    119,
+    58
+   ],
+   "reaction": "OK",
+   "diff": {
+    "modalShow": [
+     false,
+     true
+    ],
+    "modalTitle": [
+     "🌙 오프라인 방치 수익",
+     "🌸 4계절 운영"
+    ],
+    "ov": [
+     {
+      "id": "modalBg",
+      "cls": "modal-bg show",
+      "z": 80,
+      "t": "🌸 4계절 운영 ✕ ☀️ 여름 · 8일차 (계절 1/7) 6일 뒤 🍁 가을 · 7일마다 계절이 바뀌어요 이번 계절 수익·지출 배수 손님 수요 ×1.10 성공 "
+     }
+    ],
+    "txtlen": [
+     345,
+     777
+    ]
+   }
+  },
+  {
+   "id": "m674RankBtn",
+   "cls": "m674-rank-btn",
+   "txt": "🏆",
+   "xy": [
+    353,
+    58
+   ],
+   "reaction": "OK",
+   "diff": {
+    "ov": [
+     {
+      "id": "m674RankModal",
+      "cls": "m674-modal",
+      "z": 10120,
+      "t": "🏆 명예의 전당 ✕ ① 내 호텔 등급 누적 최고 자산 기준 🥉 동 등급 「나의 첫 호텔」 누적 최고 자산 기준 보유 자산 1,063원 · 최고 자산 1,063"
+     }
+    ],
+    "txtlen": [
+     345,
+     700
+    ]
+   }
+  },
+  {
+   "id": "m50AlertPill",
+   "cls": "alert-badge warn m50-alert-pill",
+   "txt": "⚠ 1",
+   "xy": [
+    25,
+    96
+   ],
+   "reaction": "OK",
+   "diff": {
+    "txtlen": [
+     345,
+     370
+    ]
+   }
+  },
+  {
+   "id": "zoomInBtn",
+   "cls": "icon-btn cam",
+   "txt": "＋",
+   "xy": [
+    353,
+    107
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "zoomOutBtn",
+   "cls": "icon-btn cam",
+   "txt": "－",
+   "xy": [
+    353,
+    146
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "centerBtn",
+   "cls": "icon-btn cam",
+   "txt": "⌖",
+   "xy": [
+    353,
+    185
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "m34HomeBtn",
+   "cls": "icon-btn cam m601-extra",
+   "txt": "🎬",
+   "xy": [
+    353,
+    224
+   ],
+   "reaction": "OK",
+   "diff": {
+    "ov": [
+     {
+      "id": "m34Intro",
+      "cls": "m34-intro show",
+      "z": 60,
+      "t": "DM소프트 나홀로 호텔 키우기 나홀로 호텔에 오신 걸 환영해요 작은 호텔이 반짝이는 이야기로 자라나요 🏨 내 호텔 이름 저장 🏨 나의 첫 호텔 8일차 · 1,"
+     }
+    ],
+    "txtlen": [
+     345,
+     709
+    ]
+   }
+  },
+  {
+   "id": "m53ExpandBtn",
+   "cls": "icon-btn cam m53-expand m601-extra",
+   "txt": "🗺️",
+   "xy": [
+    353,
+    263
+   ],
+   "reaction": "OK",
+   "diff": {
+    "modalShow": [
+     false,
+     true
+    ],
+    "modalTitle": [
+     "🌙 오프라인 방치 수익",
+     "🗺️ 부지 확장"
+    ],
+    "ov": [
+     {
+      "id": "modalBg",
+      "cls": "modal-bg show",
+      "z": 80,
+      "t": "🗺️ 부지 확장 ✕ 현재 부지 36 × 22 · 누적 확장 0회 · 다음 확장 +6칸 = 500원 ➡️ 동쪽 (+6칸) 서·북 확장 시 가구·구역·입구가 함께 "
+     }
+    ],
+    "txtlen": [
+     345,
+     463
+    ]
+   }
+  },
+  {
+   "id": "inspectToggle",
+   "cls": "icon-btn cam",
+   "txt": "📋",
+   "xy": [
+    353,
+    302
+   ],
+   "reaction": "OK",
+   "diff": {
+    "ips": [
+     "",
+     "점검 · 선택 ✕ 🔍 정확 진단 · 원클릭 복구 🧹 청소 대기 3개 🧹 청소 부르기 점검 🧹 청소 대기 3개"
+    ]
+   }
+  },
+  {
+   "id": "m50LabelBtn",
+   "cls": "icon-btn cam m50-lbl-btn m601-extra",
+   "txt": "🏷️",
+   "xy": [
+    353,
+    341
+   ],
+   "reaction": "OK",
+   "diff": {
+    "toast": [
+     "🏨 나홀로 호텔에 오신 걸 환영해요!",
+     "🏨 나홀로 호텔에 오신 걸 환영해요! 🏷️ 이름표 라벨 ON"
+    ],
+    "txtlen": [
+     345,
+     359
+    ]
+   }
+  },
+  {
+   "id": "m601MoreBtn",
+   "cls": "icon-btn cam m601-more-btn active",
+   "txt": "⋯",
+   "xy": [
+    353,
+    380
+   ],
+   "reaction": "OK",
+   "diff": {
+    "txtlen": [
+     345,
+     423
+    ]
+   }
+  },
+  {
+   "id": "",
+   "cls": "m61-rail-btn on",
+   "txt": "1F 보는 중",
+   "xy": [
+    355,
+    426
+   ],
+   "reaction": "OK",
+   "diff": {
+    "ov": [
+     {
+      "id": "m61FloorModal",
+      "cls": "m61-fmodal",
+      "z": 95,
+      "t": "🏢 층 선택 5F 🔒 해금 12,000원 4F 🔒 해금 8,000원 3F 이동 2F 이동 1F 보는 중 닫기"
+     }
+    ],
+    "txtlen": [
+     345,
+     409
+    ]
+   }
+  },
+  {
+   "id": "m62FeverChip",
+   "cls": "m62-chip",
+   "txt": "✨ 몽글 1/5",
+   "xy": [
+    50,
+    124
+   ],
+   "reaction": "OK",
+   "diff": {
+    "toast": [
+     "🏨 나홀로 호텔에 오신 걸 환영해요!",
+     "🏨 나홀로 호텔에 오신 걸 환영해요! ✨ 몽글타임 1/5 — 만족 체크아웃·식사 5연속이면 발동!"
+    ],
+    "txtlen": [
+     345,
+     379
+    ]
+   }
+  },
+  {
+   "id": "m62AlbumBtn",
+   "cls": "m62-chip",
+   "txt": "📸 앨범 4/6",
+   "xy": [
+    129,
+    124
+   ],
+   "reaction": "OK",
+   "diff": {
+    "modalShow": [
+     false,
+     true
+    ],
+    "modalTitle": [
+     "🌙 오프라인 방치 수익",
+     "📸 몽글 폴라로이드 앨범"
+    ],
+    "ov": [
+     {
+      "id": "modalBg",
+      "cls": "modal-bg show",
+      "z": 80,
+      "t": "📸 몽글 폴라로이드 앨범 ✕ 📸 몽글 폴라로이드 앨범 4/6 — 특별한 순간을 한 장씩 모아요! 🏨 첫 손님 체크인 📅 1일차 획득 ❔ ??? 퀸·트윈 침"
+     }
+    ],
+    "txtlen": [
+     345,
+     488
+    ]
+   }
+  },
+  {
+   "id": "m62RegChip",
+   "cls": "m62-chip",
+   "txt": "👑 단골 8 명",
+   "xy": [
+    193,
+    124
+   ],
+   "reaction": "OK",
+   "diff": {
+    "toast": [
+     "🏨 나홀로 호텔에 오신 걸 환영해요!",
+     "👑 단골 8/8명 · 👑 #111 하늘 (다람쥐) · 👑 #023 지민 (고양이) · 👑 #114 민재 (다람쥐)"
+    ],
+    "txtlen": [
+     345,
+     391
+    ]
+   }
+  },
+  {
+   "id": "",
+   "cls": "m66-coach-x",
+   "txt": "✕",
+   "xy": [
+    253,
+    158
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "",
+   "cls": "m66-coach-btn go",
+   "txt": "청소 직원 고용 · 240원",
+   "xy": [
+    75,
+    196
+   ],
+   "reaction": "OK",
+   "diff": {
+    "toast": [
+     "🏨 나홀로 호텔에 오신 걸 환영해요!",
+     "🧹 청소 직원 채린 고용 완료! 🧹 청소 직원이 합류했어요!"
+    ]
+   }
+  },
+  {
+   "id": "m66MissionChip",
+   "cls": "m66-mchip m66-att-wait",
+   "txt": "🎁 미션 3/3",
+   "xy": [
+    295,
+    100
+   ],
+   "reaction": "OK",
+   "diff": {
+    "modalShow": [
+     false,
+     true
+    ],
+    "modalTitle": [
+     "🌙 오프라인 방치 수익",
+     "🎁 오늘의 미션"
+    ],
+    "ov": [
+     {
+      "id": "modalBg",
+      "cls": "modal-bg show",
+      "z": 80,
+      "t": "🎁 오늘의 미션 ✕ 🔥 연속 출석 0일 최고 0일 · 누적 0일 출석 +10원 출석 체크 ✅ 손님 3명 맞이하기 ✅ 완료 3/3 ✅ 리뷰 2개 받기 ✅ 완료 "
+     }
+    ],
+    "txtlen": [
+     345,
+     464
+    ]
+   }
+  },
+  {
+   "id": "m601RoadmapPill",
+   "cls": "m601-roadmap",
+   "txt": "⭐3.6→4.5 · 🏨 1F→5F 예정",
+   "xy": [
+    162,
+    571
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "m601DockToggle",
+   "cls": "m601-dock-toggle",
+   "txt": "▼ 접기",
+   "xy": [
+    343,
+    571
+   ],
+   "reaction": "NO-REACTION",
+   "diff": {}
+  },
+  {
+   "id": "",
+   "cls": "m63-btn m63-b-room",
+   "txt": "🛏️ ＋ 방 400원~ · 2탭",
+   "xy": [
+    71,
+    607
+   ],
+   "reaction": "OK",
+   "diff": {
+    "modalShow": [
+     false,
+     true
+    ],
+    "modalTitle": [
+     "🌙 오프라인 방치 수익",
+     "🛏️ 방 만들기 — 테마 3종"
+    ],
+    "ov": [
+     {
+      "id": "modalBg",
+      "cls": "modal-bg show",
+      "z": 80,
+      "t": "🛏️ 방 만들기 — 테마 3종 ✕ 🌿 테마 하나만 고르면 바닥·벽·가구가 한 번에 완성! (2탭) 🌿 포근 내추럴 · 400원 추천 기본·가성비 · 추천 보"
+     }
+    ],
+    "txtlen": [
+     345,
+     547
+    ]
+   }
+  },
+  {
+   "id": "",
+   "cls": "m63-btn m63-b-fac",
+   "txt": "🍽️ 시설 식당·바",
+   "xy": [
+    192,
+    607
+   ],
+   "reaction": "OK",
+   "diff": {
+    "modalShow": [
+     false,
+     true
+    ],
+    "modalTitle": [
+     "🌙 오프라인 방치 수익",
+     "✨ 새 시설 — 단계별 해금"
+    ],
+    "ov": [
+     {
+      "id": "modalBg",
+      "cls": "modal-bg show",
+      "z": 80,
+      "t": "✨ 새 시설 — 단계별 해금 ✕ 단계가 오르면 새 시설이 열려요 · 지금 3단계 · ⛳ 3F 헬스장 열림 🍽️ 레스토랑 테이블+조리 설비 필수 🛠️ 짓기 🍸"
+     }
+    ],
+    "txtlen": [
+     345,
+     512
+    ]
+   }
+  },
+  {
+   "id": "",
+   "cls": "m63-btn m63-b-staff",
+   "txt": "👷 직원 5명 근무 중",
+   "xy": [
+    313,
+    607
+   ],
+   "reaction": "OK",
+   "diff": {
+    "modalShow": [
+     false,
+     true
+    ],
+    "modalTitle": [
+     "🌙 오프라인 방치 수익",
+     "👷 직원 빠른 고용"
+    ],
+    "ov": [
+     {
+      "id": "modalBg",
+      "cls": "modal-bg show",
+      "z": 80,
+      "t": "👷 직원 빠른 고용 ✕ 빠른 고용 🤝 인재 시장 누르면 바로 출근해요 · 지금 5명 근무 중 🛎️ 프런트 1명 · 체크인 처리 · 체크인 대기 시간 ↓ 28"
+     }
+    ],
+    "txtlen": [
+     345,
+     698
+    ]
+   }
+  }
+ ],
+ "canvas": [
+  {
+   "kind": "zone:lobby",
+   "label": "로비 1[6,10,9,12]",
+   "xy": [
+    56,
+    293
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "zone:corridor",
+   "label": "복도 1[4,7,19,8]",
+   "xy": [
+    173,
+    298
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "zone:room",
+   "label": "객실 1[4,2,7,5]",
+   "xy": [
+    141,
+    194
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "zone:room",
+   "label": "객실 2[9,2,12,5]",
+   "xy": [
+    219,
+    246
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "zone:room",
+   "label": "객실 3[14,2,17,5]",
+   "xy": [
+    297,
+    298
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "staff:reception",
+   "label": "도현(reception)",
+   "xy": [
+    79,
+    283
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "staff:cleaner",
+   "label": "아린(cleaner)",
+   "xy": [
+    137,
+    244
+   ],
+   "reaction": "NO-REACTION"
+  },
+  {
+   "kind": "staff:repair",
+   "label": "현수(repair)",
+   "xy": [
+    141,
+    179
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "staff:chef",
+   "label": "유리(chef)",
+   "xy": [
+    24,
+    267
+   ],
+   "reaction": "NO-REACTION"
+  },
+  {
+   "kind": "staff:server",
+   "label": "소민(server)",
+   "xy": [
+    17,
+    262
+   ],
+   "reaction": "NO-REACTION"
+  },
+  {
+   "kind": "guest",
+   "label": "g_431:toExit",
+   "xy": [
+    154,
+    292
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "guest",
+   "label": "g_452:toExit",
+   "xy": [
+    71,
+    278
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "guest",
+   "label": "g_453:inRoom",
+   "xy": [
+    275,
+    270
+   ],
+   "reaction": "OK"
+  },
+  {
+   "kind": "guest",
+   "label": "g_469:toRoom",
+   "xy": [
+    127,
+    274
+   ],
+   "reaction": "OK"
+  }
+ ],
+ "title": [
+  {
+   "id": "",
+   "cls": "m34-studio",
+   "tag": "DIV",
+   "txt": "DM소프트",
+   "xy": [
+    192,
+    69
+   ],
+   "reaction": "NO-REACTION"
+  },
+  {
+   "id": "",
+   "cls": "m34-title",
+   "tag": "H1",
+   "txt": "나홀로 호텔 키우기",
+   "xy": [
+    192,
+    95
+   ],
+   "reaction": "NO-REACTION"
+  },
+  {
+   "id": "m34HotelName",
+   "cls": "m34-name-input",
+   "tag": "INPUT",
+   "txt": "나의 첫 호텔",
+   "xy": [
+    156,
+    188
+   ],
+   "reaction": "NO-REACTION"
+  },
+  {
+   "id": "m34SaveName",
+   "cls": "m34-mini-btn",
+   "tag": "BUTTON",
+   "txt": "이름 저장",
+   "xy": [
+    317,
+    188
+   ],
+   "reaction": "OK"
+  },
+  {
+   "id": "",
+   "cls": "m34-slot active",
+   "tag": "DIV",
+   "txt": "🏨 나의 첫 호텔 1일차 · 3,000원 사용 중 시",
+   "xy": [
+    192,
+    228
+   ],
+   "reaction": "NO-REACTION"
+  },
+  {
+   "id": "",
+   "cls": "m34-slot-go fresh",
+   "tag": "BUTTON",
+   "txt": "시작하기",
+   "xy": [
+    285,
+    228
+   ],
+   "reaction": "OK"
+  },
+  {
+   "id": "",
+   "cls": "m34-slot-del",
+   "tag": "BUTTON",
+   "txt": "🗑",
+   "xy": [
+    332,
+    228
+   ],
+   "reaction": "NO-REACTION"
+  },
+  {
+   "id": "m35TrashToggle",
+   "cls": "m35-trash-toggle empty",
+   "tag": "BUTTON",
+   "txt": "🗑️ 삭제된 호텔",
+   "xy": [
+    192,
+    266
+   ],
+   "reaction": "NO-REACTION"
+  },
+  {
+   "id": "m34StartBtn",
+   "cls": "m34-start-btn",
+   "tag": "BUTTON",
+   "txt": "+ 새 호텔 시작하기",
+   "xy": [
+    192,
+    313
+   ],
+   "reaction": "OK"
+  },
+  {
+   "id": "m674EventBanner",
+   "cls": "m674e-banner can",
+   "tag": "BUTTON",
+   "txt": "🎉 EVENT 오늘 가능 출석 도장 찍고 매일 +1,",
+   "xy": [
+    192,
+    367
+   ],
+   "reaction": "OK"
+  },
+  {
+   "id": "m674InCell1",
+   "cls": "m674a-cell next",
+   "tag": "BUTTON",
+   "txt": "1일 · 오늘 👆 +1,000",
+   "xy": [
+    71,
+    447
+   ],
+   "reaction": "OK"
+  },
+  {
+   "id": "m673NotesBtn",
+   "cls": "m673-notes-btn",
+   "tag": "BUTTON",
+   "txt": "🆕 업데이트 소식",
+   "xy": [
+    315,
+    70
+   ],
+   "reaction": "OK"
+  },
+  {
+   "id": "m674TitleBtn",
+   "cls": "m674-title-btn",
+   "tag": "BUTTON",
+   "txt": "🏆 랭킹/인증",
+   "xy": [
+    60,
+    70
+   ],
+   "reaction": "OK"
+  }
+ ],
+ "summary": {
+  "dom_game_targets": 31,
+  "dom_game_no_reaction": [
+   "dayPill (📅 8일차 15:10)",
+   "moneyPill (💰 1,062)",
+   "guestPill (🏨3/7·👥3명)",
+   "muteBtn (🔊)",
+   "spd-btn (⏸)",
+   "spd-btn active (1x)",
+   "zoomInBtn (＋)",
+   "zoomOutBtn (－)",
+   "centerBtn (⌖)",
+   "m66-coach-x (✕)",
+   "m601RoadmapPill (⭐3.6→4.5 · 🏨 1F→5F 예정)",
+   "m601DockToggle (▼ 접기)"
+  ],
+  "title_no_reaction": [
+   "m34-studio (DM소프트)",
+   "m34-title (나홀로 호텔 키우기)",
+   "m34HotelName (나의 첫 호텔)",
+   "m34-slot active (🏨 나의 첫 호텔 1일차 · 3,000원 사용 중 시)",
+   "m34-slot-del (🗑)",
+   "m35TrashToggle (🗑️ 삭제된 호텔)"
+  ],
+  "canvas_note": "캔버스 명중은 무빙 캐릭터 좌표 드리프트로 일부 NONE 이 나와, 별도 라이브 좌표 재확인(구역·가구·직원·손님·입구 아치 탭 → 점검 패널/직원 카드/손님 정보 정상). 무반응은 '빈 잔디'(아무 안내 없음)·'무효 구역 ⚠'(이유만 나열) 이었음",
+  "fixed_in_m6710": [
+   "#dayPill (📅 날짜 칩) → 정보 카드: 게임 시계·하루 120초·다음 정산까지 남은 초·시간대",
+   "#moneyPill (💰 코인 칩) → 정보 카드: 보유 코인·오늘 매출(객실/식당/바/스파/헬스)·지출·어제 정산 순이익",
+   "#guestPill (🏨 투숙객 칩) → 정보 카드: 객실 사용·투숙/이동/시설/대기 인원·누적 체크인·리뷰",
+   "출석판 지난/다음 날 칸(div) → 보상 안내 카드 (오늘 칸은 기존 확인 모달 유지)",
+   "⚠ 경고(무효) 구역 탭 → '왜 경고가 떴나요?' 카드 + 고치는 법 + [🚪 문 자동 달기]/[📋 점검 패널]",
+   "빈 잔디 탭 → 다음 행동 안내 카드([🛏️ ＋ 방]/[🍽️ 시설])",
+   "타이틀 로고(DM소프트) → 버전/저작권 카드 · 호텔 슬롯 카드 본문 → 호텔 요약 카드"
+  ]
+ }
+}

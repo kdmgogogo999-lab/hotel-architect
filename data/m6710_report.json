@@ -1,0 +1,418 @@
+{
+ "build": "M6.7.10",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m6710_part_injected": true,
+   "m6710_no_storage": true,
+   "m6710_expand_override": true,
+   "m64_no_shrink": true,
+   "notes_v6710": true,
+   "notes_old_latest_false": true,
+   "notes_order": true,
+   "notes_no_spoiler": true,
+   "m664_capture_kept": true,
+   "promo_untouched": true,
+   "flag_false": true,
+   "no_new_save_key": true,
+   "index_under_3_8m": true,
+   "notes_file": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  },
+  "index_bytes": 3709599
+ },
+ "S1": {
+  "day": {
+   "title": "8일차 · 15:12",
+   "lines": [
+    "게임 시계는 <b>15시 12분</b> — 하루는 <b>120초</b>(1배속 2분)예요.",
+    "자정이 지나면 오늘 매출·지출 정산이 열려요. <b>다음 정산까지 87초</b>.",
+    "밤에는 손님이 줄어요. 지금은 낮 시간대예요."
+   ],
+   "rect": [
+    10,
+    430,
+    374,
+    552
+   ]
+  },
+  "money": {
+   "title": "보유 코인 1,063원",
+   "lines": [
+    "지금 <b>1,063원</b> — 오늘 매출 <b>855원</b> (객실 600 · 식당 72 · 바 0 · 스파 0 · 헬스 0).",
+    "오늘 공사·확장 지출 <b>5,400원</b>.",
+    "어제(7일차) 정산: 매출 2,823원 − 인건비·유지비 151원 = <b>순이익 2,672원</b>."
+   ],
+   "rect": [
+    10,
+    396,
+    374,
+    552
+   ]
+  },
+  "guest": {
+   "title": "이 층 객실 4개 중 3개 사용 중",
+   "lines": [
+    "투숙 2명 · 방으로 가는 중 1명 · 시설 이용 0명 · 프런트 대기 0명.",
+    "오늘까지 총 체크인 <b>93명</b> · 누적 리뷰 113개.",
+    "빈 방이 없으면 손님이 그냥 돌아가요 — 방을 하나 더 지어 보세요."
+   ],
+   "rect": [
+    10,
+    430,
+    374,
+    552
+   ]
+  },
+  "warn": {
+   "title": "「객실 1」 — 왜 경고가 떴나요?",
+   "lines": [
+    "복도와 이어지는 <b>문</b>이 없어요.",
+    "고치면: [🚪 문 자동 달기]를 누르면 복도와 이어지는 문을 바로 연결해요."
+   ],
+   "acts": [
+    "🚪 문 자동 달기",
+    "📋 점검 패널"
+   ]
+  },
+  "warn_repaired": {
+   "status": "valid",
+   "rc": []
+  },
+  "grass": {
+   "title": "빈 잔디 (10, 0)",
+   "lines": [
+    "복도 옆 빈 자리에 [＋ 방]을 누르면 2탭 만에 방이 완성돼요.",
+    "빈 잔디 칸이에요 — 🗺️ [확장]으로 더 넓힐 수도 있어요."
+   ],
+   "acts": [
+    "🛏️ ＋ 방",
+    "🍽️ 시설"
+   ]
+  },
+  "stats": {
+   "expands": 0,
+   "shiftAll": 0,
+   "normFix": 0,
+   "cards": 7,
+   "closedX": 4,
+   "closedDim": 1,
+   "closedAuto": 1,
+   "taps": {
+    "day": 1,
+    "money": 2,
+    "guest": 1,
+    "att": 0,
+    "warn": 1,
+    "grass": 1,
+    "slot": 0,
+    "logo": 0
+   },
+   "errors": 0
+  },
+  "att3": {
+   "title": "3일차 · 아직이에요",
+   "lines": [
+    "하루에 한 칸씩 열려요 — 지금은 0/7일. 3일 뒤에 열려요.",
+    "보상: +1,000원 · 매일 자정 갱신."
+   ]
+  },
+  "logo": "나홀로 호텔 키우기 · v6.7.10",
+  "slot": {
+   "title": "나의 첫 호텔",
+   "lines": [
+    "1일차 · 3,000원",
+    "이 카드를 탭하면 그 호텔을 선택해요 · [시작하기]로 바로 들어가요."
+   ]
+  },
+  "viewports": {
+   "384x640": [
+    10,
+    396,
+    374,
+    552
+   ],
+   "360x640": [
+    10,
+    396,
+    350,
+    552
+   ],
+   "384x824": [
+    10,
+    580,
+    374,
+    736
+   ]
+  }
+ },
+ "S2": [
+  {
+   "case": "1F·west",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "1F·north",
+   "cols": [
+    36,
+    36
+   ],
+   "rows": [
+    22,
+    28
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "1F·east",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "2F·west",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "2F·north",
+   "cols": [
+    36,
+    36
+   ],
+   "rows": [
+    22,
+    28
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "2F·east",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "3F·west",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "3F·north",
+   "cols": [
+    36,
+    36
+   ],
+   "rows": [
+    22,
+    28
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "3F·east",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "4F·west",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "4F·north",
+   "cols": [
+    36,
+    36
+   ],
+   "rows": [
+    22,
+    28
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "4F·east",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "5F·west",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "5F·north",
+   "cols": [
+    36,
+    36
+   ],
+   "rows": [
+    22,
+    28
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  },
+  {
+   "case": "5F·east",
+   "cols": [
+    36,
+    42
+   ],
+   "rows": [
+    22,
+    22
+   ],
+   "corridor": 1,
+   "invalid": 0,
+   "orphan": 0
+  }
+ ],
+ "S2b": {
+  "pre": {
+   "cols": 42,
+   "rows": 22,
+   "zones": [
+    6,
+    4,
+    2,
+    3,
+    1
+   ]
+  },
+  "post": {
+   "cols": 42,
+   "rows": 22,
+   "zones": [
+    6,
+    4,
+    2,
+    3,
+    1
+   ]
+  },
+  "audit": {
+   "corrupt": false,
+   "ok": true
+  }
+ },
+ "S3": {
+  "shots": {
+   "m6710_click_audit_info_card.png": {
+    "md5": "a3f0cefd8421acbb8c703d35f8f24e15",
+    "bytes": 792550
+   },
+   "m6710_warn_card.png": {
+    "md5": "b65547af520413e00e731cadb1ca9bf0",
+    "bytes": 828053
+   },
+   "m6710_expand_corridor_fixed.png": {
+    "md5": "b89b6921ee6699d105c9870120c982d4",
+    "bytes": 662515
+   },
+   "m6710_title_att_card.png": {
+    "md5": "0d5eefc737b15dc2022f20385595ed64",
+    "bytes": 458646
+   }
+  }
+ }
+}

@@ -12,7 +12,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.9';
+  var B = 'M6.7.10';
   var BTN_ID = 'm673NotesBtn';
   var MODAL_ID = 'm673NotesModal';
   var LIST_ID = 'm673NotesList';
@@ -20,7 +20,13 @@
 
   /* 최신 버전이 맨 위 — 짧고 쉬운 핵심만 */
   var NOTES = [
-    { v: 'v6.7.9', latest: true, items: [
+    { v: 'v6.7.10', latest: true, items: [
+      '💬 유저 제보 반영 감사! "댓글로 클릭이 안 되는 곳을 알려 주신 분 덕분에 전체 화면을 꼼꼼히 점검해 고쳤습니다. 함께 게임을 만들어 주셔서 진심으로 감사합니다!"',
+      '🗺️ 땅 확장 시 복도가 이상하게 붙던 버그 수정 — 1F~5F 모든 층에서 땅만 깔끔하게 넓어져요',
+      '🖱️ 눌러도 반응이 없던 곳 수리 — 날짜·코인·투숙객 칩, 출석 지난/다음 날 칸을 누르면 지금 정보를 한 줄로 보여줘요',
+      '⚠️ 경고 표시를 누르면 왜 경고인지와 고치는 방법을 바로 알려줘요'
+    ] },
+    { v: 'v6.7.9', latest: false, items: [
       '📱 작은 화면에서도 타이틀 아래 출석 도장 5~7일차와 저장 안내까지 잘리지 않고 다 보여요!',
       '✨ 타이틀 카드 여백을 정리해 한 화면에 더 깔끔하게 담았어요'
     ] },

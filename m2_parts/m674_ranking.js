@@ -18,7 +18,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.9';
+  var B = 'M6.7.10';
   var MODAL_ID = 'm674RankModal';
   var STYLE_ID = 'm674RankStyle';
   var TITLE_BTN_ID = 'm674TitleBtn';

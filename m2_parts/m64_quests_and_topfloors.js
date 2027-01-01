@@ -899,20 +899,27 @@
         if (t.wall && (t.pw || !corZ || !corZ.m62landing)) return false;
         return true;
       }
-      var baseL = corZ ? Math.max(M64_COR.x1, corZ.x1) : 12;
-      var baseR = corZ ? Math.min(M64_COR.x2, corZ.x2) : 12;
-      /* 기존 corridor 가 목표 범위 밖으로 커져 있으면 그대로 포함 */
-      var L = Math.min(M64_COR.x1, baseL), R = Math.max(M64_COR.x2, baseR);
-      var nl = baseL, nr = baseR;
-      for (var x = baseL - 1; x >= L; x--) { if (freeCell(x, 7) && freeCell(x, 8)) nl = x; else break; }
-      for (var x2 = baseR + 1; x2 <= R; x2++) { if (freeCell(x2, 7) && freeCell(x2, 8)) nr = x2; else break; }
-      if (nl === baseL && nr === baseR && corZ && corZ.y1 <= 7 && corZ.y2 >= 8) return { already: true, f: f };
-      if (nl === baseL && nr === baseR && !corZ) return null;
+      /* M6.7.10 [동명님 #19590 P0] — 자동 복도는 '이미 있는 복도의 같은 줄(y=7..8) 일직선 연장'만 한다.
+         · 기존 복도를 다른 자리로 옮기거나 줄이지 않는다 (서·북 땅 확장으로 좌표가 밀려도 그대로 둔다 → 복도가 방 위로 되돌아가던 문제 차단)
+         · 복도가 없는 층에는 새 복도를 자동으로 만들지 않는다 (랜딩 복도 · 사용자가 [복도 연장]을 직접 탭할 때만 생긴다) */
+      var nl, nr;
+      if (corZ) {
+        if (corZ.y1 !== 7 || corZ.y2 !== 8) return { already: true, f: f };   /* 다른 줄에 있는 구 세이브 복도는 건드리지 않는다 */
+        nl = corZ.x1; nr = corZ.x2;
+        for (var x = corZ.x1 - 1; x >= M64_COR.x1; x--) { if (freeCell(x, 7) && freeCell(x, 8)) nl = x; else break; }
+        for (var x2 = corZ.x2 + 1; x2 <= M64_COR.x2; x2++) { if (freeCell(x2, 7) && freeCell(x2, 8)) nr = x2; else break; }
+        if (nl === corZ.x1 && nr === corZ.x2) return { already: true, f: f };
+      } else {
+        /* 복도가 없는 빈 층: 중앙 4..19 자리가 통째로 비어 있을 때만 만든다 (구역·가구가 있는 층은 자동 생성 금지) */
+        if (fl.zones && fl.zones.length) return null;
+        for (var cxk = M64_COR.x1; cxk <= M64_COR.x2; cxk++) { if (!freeCell(cxk, 7) || !freeCell(cxk, 8)) return null; }
+        nl = M64_COR.x1; nr = M64_COR.x2;
+      }
       var prevCtx = (typeof M.activeFloor === 'function') ? M.activeFloor() : 0;
       try { if (M.useFloor) M.useFloor(f); } catch (eUF) {}
       var zmod = null;
       if (corZ) {
-        corZ.x1 = nl; corZ.y1 = 7; corZ.x2 = nr; corZ.y2 = 8;
+        corZ.x1 = nl; corZ.x2 = nr;   /* y 줄(7..8)은 그대로 · 절대 줄이거나 옮기지 않는다 */
         corZ.cells = ffRectCells64(nl, 7, nr, 8); corZ.area = corZ.cells.length; corZ.m64cor = true;
         zmod = corZ;
       } else {

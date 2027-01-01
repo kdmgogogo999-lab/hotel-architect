@@ -27,7 +27,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.9';
+  var B = 'M6.7.10';
   var KEY = 'ha_m674_att';
   var STYLE_ID = 'm674AttStyle';
   var INLINE_ID = 'm674AttInline';
@@ -203,7 +203,7 @@
         '.m674a-cell.ready{border-style:solid;border-color:#e98a3c;background:linear-gradient(180deg,#fff7e8,#ffe2b8);' +
         'box-shadow:0 0 0 2px rgba(246,165,58,.35);animation:m674Pulse 1.4s ease-in-out infinite;cursor:pointer;}' +
         '.m674a-cell-info{border-style:solid;background:#fff6e4;border-color:#efd9b4;}' +
-        /* M6.7.9 — 타이틀 인라인 출석판만 전체 압축(칸 44px 이상 유지 · 모달은 기존 크기 그대로): 4×2 그리드가 짧은 화면 안에 다 들어온다 */
+        /* M6.7.10 — 타이틀 인라인 출석판만 전체 압축(칸 44px 이상 유지 · 모달은 기존 크기 그대로): 4×2 그리드가 짧은 화면 안에 다 들어온다 */
         '#m674AttInline .m674a-cell{min-height:45px;padding:2px 1px;gap:0;border-radius:10px;}' +
         '#m674AttInline .m674a-cell .m674a-cday{font-size:8px;}' +
         '#m674AttInline .m674a-cell .m674a-cico{font-size:15px;line-height:1.05;}' +

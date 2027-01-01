@@ -38,7 +38,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m676_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.9'  # M6.7.9에서 최신 빌드 태그 동기화
+BUILD = 'M6.7.10'  # M6.7.9에서 최신 빌드 태그 동기화
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 CAL = '📅'
@@ -185,7 +185,7 @@ def scenario_s0_static(report):
                    and '__HA_M34__.refreshIntro' in att_p and 'refreshIntro:' in m34_p and 'function () { try { return m34RenderIntro(); }' in m34_p,
         'banner_kept': all(t in att_p for t in ['m674EventBanner', '🎉 EVENT', '출석 도장 찍고 매일 +1,000원!', '7일 완주하면 🎰 랜덤 직원!', '오늘 가능']),
         'rank_kept': 'window.__HA_M674__ = {' in html and 'm674TitleBtn' in html and '🏆 랭킹/인증' in html,
-        'notes_676': all(t in v676_block for t in ['v6.7.6', '1일차', '잔액']) and ('v6.7.6' in html) and ("v: 'v6.7.6', latest: false" in m673_p) and ("v: 'v6.7.9', latest: true" in m673_p),
+        'notes_676': all(t in v676_block for t in ['v6.7.6', '1일차', '잔액']) and ('v6.7.6' in html) and ("v: 'v6.7.6', latest: false" in m673_p) and ("v: 'v6.7.10', latest: true" in m673_p),
         'notes_676_no_cal': CAL not in v676_block,
         'notes_order': m673_p.index("v: 'v6.7.6'") < m673_p.index("v: 'v6.7.5'") < m673_p.index("v: 'v6.7.4'") < m673_p.index("v: 'v6.7.3'"),
         'notes_675_not_latest': "v: 'v6.7.5', latest: false" in m673_p,
@@ -376,7 +376,7 @@ def scenario_s2_confirm_badge_and_sync(b, URL, report):
     assert_true(rls['state']['day'] == 1 and rls['cell1Done'] is True, ('S2: reload 후 1일차 유지', rls['state']['day'], rls['cell1Done']))
 
     # ⑤ 다음 날 2일차: 이미 요약이 있는(진행 중) 호텔에서도 카드가 옛 금액으로 남지 않는다
-    pg.evaluate("() => __HA_M674_ATT__.setTodayForQA('2027-01-02')")
+    pg.evaluate("() => { const s = __HA_M674_ATT__.state(); const d = new Date((s.lastStampDate || '2027-01-01') + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); __HA_M674_ATT__.setTodayForQA(d.toISOString().slice(0, 10)); }")   # 실제 오늘 기준 '다음 날'(날짜 하드코딩 제거)
     pg.wait_for_timeout(200)
     tap_real(pg, '#m674InCell2')
     pg.wait_for_timeout(60)

@@ -36,7 +36,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m679_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.9'
+BUILD = 'M6.7.10'
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 VP_MAIN = [(384, 640), (360, 640), (384, 720), (384, 824)]
@@ -190,9 +190,9 @@ def scenario_s0_static(report):
         'diag_build': f"build: '{BUILD}'" in bld and f"build: '{BUILD}'" in html and f'BUILD={BUILD}' in bld,
         'm3_boot_build': f"h3DiagSet('build', '{BUILD}')" in ui and f"build: '{BUILD}'" in ui and f"build: '{BUILD}'" in view,
         'part_build': all(f"var B = '{BUILD}';" in x for x in (m664_p, rank_p, att_p, m673_p, p678)),
-        'notes_v679': all(t in v679 for t in ["v: 'v6.7.9', latest: true", '작은 화면에서도', '타이틀 카드 여백', '잘리지 않고']),
+        'notes_v679': all(t in v679 for t in ["v: 'v6.7.9', latest: false", '작은 화면에서도', '타이틀 카드 여백', '잘리지 않고']),
         'notes_old_latest_false': ("v: 'v6.7.8', latest: false" in m673_p) and ("v: 'v6.7.6', latest: false" in m673_p) and ('카피바라 온천' in m673_p),
-        'notes_order': m673_p.index("v: 'v6.7.9'") < m673_p.index("v: 'v6.7.8'") < m673_p.index("v: 'v6.7.6'") < m673_p.index("v: 'v6.7.5'"),
+        'notes_order': m673_p.index("v: 'v6.7.10'") < m673_p.index("v: 'v6.7.9'") < m673_p.index("v: 'v6.7.8'") < m673_p.index("v: 'v6.7.6'") < m673_p.index("v: 'v6.7.5'"),
         'notes_no_spoiler': all(s not in v679 for s in SPOILER),
         # --- 타이틀 압축 토큰 (m3_style_extra.css) ---
         'css_card_compact': all(t in css3 for t in ['gap: 5px;\n  padding: 10px 12px 8px; border-radius: 24px;', 'max-height: 94vh; overflow-y: auto; overflow-x: hidden;', '-webkit-overflow-scrolling: touch; scrollbar-width: none;', 'font-size: 24px; line-height: 1.08;', 'font-size: 11.5px; line-height: 1.32;', 'max-height: 88px;', 'min-height: 42px; border-radius: 14px;', 'font-size: 9px; letter-spacing: 1.2px;']),
@@ -425,7 +425,7 @@ def scenario_s2_day_taps(b, URL, report):
     assert_true(r['day'] == 1 and r['cell1Done'] is True and r['week'] == '1주차 · 1/7일', ('S2: reload 후 1일차 유지', r))
 
     # 2) 다음 날 → 2일차 칸 버튼 → 확인 모달 → [취소] → 변화 0
-    pg.evaluate("() => __HA_M674_ATT__.setTodayForQA('2027-01-02')")
+    pg.evaluate("() => { const s=__HA_M674_ATT__.state(); const d=new Date((s.lastStampDate||'2027-01-01')+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+1); __HA_M674_ATT__.setTodayForQA(d.toISOString().slice(0,10)); }")
     pg.wait_for_timeout(400)
     t2 = pg.evaluate(TITLE_JS)
     assert_true(t2['cells'][1]['tag'] == 'BUTTON' and '2일' in t2['cells'][1]['txt'] and t2['bannerState'] == 'can', ('S2: 다음 날 2일차 칸 버튼 · 오늘 가능', t2['cells'][1], t2['bannerState']))
@@ -439,12 +439,12 @@ def scenario_s2_day_taps(b, URL, report):
     assert_true(cn['confirm'] is False and cn['day'] == 1 and cn['cash'] == 4000 and cn['cancels'] >= 1, ('S2: [취소] → 변화 0', cn))
 
     # 3) 3~6일차 진행 후 7일차(완주) 칸 → 확인 모달 → [취소] → 변화 0
-    seq = ['2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06']
+    seq = pg.evaluate("() => { const s=__HA_M674_ATT__.state(); const b=new Date((s.lastStampDate||'2027-01-01')+'T00:00:00Z'); return [1,2,3,4,5].map(n=>{ const d=new Date(b.getTime()+n*86400000); return d.toISOString().slice(0,10); }); }")
     for i, d in enumerate(seq):
         res = pg.evaluate("""(a) => { __HA_M674_ATT__.setTodayForQA(a.d); return __HA_M674_ATT__.applyStamp(a.day); }""", {"d": d, "day": i + 2})
         assert_true(res.get('ok') is True and res.get('day') == i + 2, ('S2: QA 진행 ' + str(i + 2) + '일차', res))
         pg.wait_for_timeout(120)
-    pg.evaluate("() => __HA_M674_ATT__.setTodayForQA('2027-01-07')")
+    pg.evaluate("() => { const s=__HA_M674_ATT__.state(); const d=new Date((s.lastStampDate||'2027-01-01')+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+1); __HA_M674_ATT__.setTodayForQA(d.toISOString().slice(0,10)); }")
     pg.wait_for_timeout(450)
     t7 = pg.evaluate(TITLE_JS)
     assert_true(t7['weekTxt'] == '1주차 · 6/7일' and t7['cells'][6]['tag'] == 'BUTTON' and '7일차' in t7['cells'][6]['txt'], ('S2: 6/7일 · 7일차 칸 버튼', t7['weekTxt'], t7['cells'][6]))

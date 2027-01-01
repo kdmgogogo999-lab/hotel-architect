@@ -27,7 +27,7 @@ SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m673_tmp'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.9'  # M6.7.9에서 최신 빌드 태그 동기화
+BUILD = 'M6.7.10'  # M6.7.9에서 최신 빌드 태그 동기화
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 
@@ -94,12 +94,12 @@ def scenario_s0_static(report):
         'm3_boot_build': f"h3DiagSet('build', '{BUILD}')" in ui and f"build: '{BUILD}'" in ui,
         'm673_part': (PARTS / 'm673_patch_notes.js').exists() and 'm673_patch_notes' in bld and 'window.__HA_M673__ = {' in html,
         'm673_ids': all(t in html for t in ['m673NotesBtn', 'm673NotesModal', 'm673NotesList', 'm673NotesClose', 'm673NotesX']),
-        'm673_copy': all(t in part for t in ['🆕 업데이트 소식', 'v6.7.9', '작은 화면에서도', 'v6.7.8', '응원 한 줄', '다음 업데이트 투표', '카피바라 온천', '펭귄 젤라또', '고양이 북카페', 'v6.7.6', '배지로 변경', '잔액', 'v6.7.5', '확인창', '이벤트 배너', 'v6.7.4', '주간 출석 도장', '랜덤 직원 뽑기', '명예의 전당', 'v6.7.3', 'v6.7.2', 'v6.7.1', 'v6.6.5', '투숙객 북적북적 2.39배', '스카이라운지 9배', '소모품·시설 유지비 균형 반영', '댄스홀·스카이라운지 정산 복구', '원활한 저장을 위한 앱 다운로드 안내', '5단계 목표 조건 개선', '무료 직원 지급 오류 수정']),
+        'm673_copy': all(t in part for t in ['🆕 업데이트 소식', 'v6.7.10', '유저 제보 반영 감사', '땅 확장 시 복도', 'v6.7.9', '작은 화면에서도', 'v6.7.8', '응원 한 줄', '다음 업데이트 투표', '카피바라 온천', '펭귄 젤라또', '고양이 북카페', 'v6.7.6', '배지로 변경', '잔액', 'v6.7.5', '확인창', '이벤트 배너', 'v6.7.4', '주간 출석 도장', '랜덤 직원 뽑기', '명예의 전당', 'v6.7.3', 'v6.7.2', 'v6.7.1', 'v6.6.5', '투숙객 북적북적 2.39배', '스카이라운지 9배', '소모품·시설 유지비 균형 반영', '댄스홀·스카이라운지 정산 복구', '원활한 저장을 위한 앱 다운로드 안내', '5단계 목표 조건 개선', '무료 직원 지급 오류 수정']),
         'm673_no_spoiler_part': all(s not in part for s in SPOILER),
         'm673_injected_verbatim': part.split('window.__HA_M673__ = {')[0][:2000] in html,
         'm673_no_state': all(t not in part for t in ['localStorage', 'sessionStorage', 'saveState', 'newGame', 'restoreSnap', 'snapshot']),
         'm673_no_transition': ('transition' not in part) and ('animation' not in part.split('st.textContent')[1].split('(document.head')[0]),
-        'm673_latest_first': part.index("v: 'v6.7.9'") < part.index("v: 'v6.7.8'") < part.index("v: 'v6.7.6'") < part.index("v: 'v6.7.5'") < part.index("v: 'v6.7.4'") < part.index("v: 'v6.7.3'") < part.index("v: 'v6.7.2'") < part.index("v: 'v6.7.1'") < part.index("v: 'v6.6.5'"),
+        'm673_latest_first': part.index("v: 'v6.7.10'") < part.index("v: 'v6.7.9'") < part.index("v: 'v6.7.8'") < part.index("v: 'v6.7.6'") < part.index("v: 'v6.7.5'") < part.index("v: 'v6.7.4'") < part.index("v: 'v6.7.3'") < part.index("v: 'v6.7.2'") < part.index("v: 'v6.7.1'") < part.index("v: 'v6.6.5'"),
         'save_note_kept': NOTE_TXT in html,
         'flag_false': 'CITY_PUBLIC_ENABLED = false' in html,
         'index_under_3_8m': idx_bytes < 3_800_000,
@@ -214,9 +214,9 @@ def scenario_s2_modal(b, URL, report):
     assert_true(st['open'] is True and st['hidden'] is False and st['display'] == 'flex', ('S2: 클릭 즉시 모달 열림', st))
     assert_true(st['position'] == 'fixed' and st['rect'] == [0, 0, 384, 824], ('S2: fixed inset 0', st['rect']))
     assert_true(int(st['z']) >= 10000, ('S2: z-index ≥ 10000', st['z']))
-    assert_true(st['vers'] == ['v6.7.9', 'v6.7.8', 'v6.7.6', 'v6.7.5', 'v6.7.4', 'v6.7.3', 'v6.7.2', 'v6.7.1', 'v6.6.5'], ('S2: 최신 v6.7.9 → v6.7.8 → v6.7.6 → v6.7.5 → v6.7.4 → v6.7.3 → v6.7.2 → v6.7.1 → v6.6.5 순서', st['vers']))
+    assert_true(st['vers'] == ['v6.7.10', 'v6.7.9', 'v6.7.8', 'v6.7.6', 'v6.7.5', 'v6.7.4', 'v6.7.3', 'v6.7.2', 'v6.7.1', 'v6.6.5'], ('S2: 최신 v6.7.9 → v6.7.8 → v6.7.6 → v6.7.5 → v6.7.4 → v6.7.3 → v6.7.2 → v6.7.1 → v6.6.5 순서', st['vers']))
     txt = st['text']
-    for tok in ['🆕 업데이트 소식', 'v6.7.9', '작은 화면에서도', '타이틀 카드 여백', 'v6.7.8', '응원 한 줄', '다음 업데이트 투표', '카피바라 온천', '펭귄 젤라또', '고양이 북카페', 'v6.7.6', '배지로 변경', '잔액', 'v6.7.5', '확인창', '이벤트 배너', 'v6.7.4', '주간 출석 도장', '랜덤 직원 뽑기', '명예의 전당', '최신', 'v6.7.3', '업데이트 소식 창 추가', 'v6.7.2', '투숙객 북적북적 2.39배', '스카이라운지 9배',
+    for tok in ['🆕 업데이트 소식', 'v6.7.10', '유저 제보 반영 감사', '땅 확장 시 복도', '경고 표시를 누르면', 'v6.7.9', '작은 화면에서도', '타이틀 카드 여백', 'v6.7.8', '응원 한 줄', '다음 업데이트 투표', '카피바라 온천', '펭귄 젤라또', '고양이 북카페', 'v6.7.6', '배지로 변경', '잔액', 'v6.7.5', '확인창', '이벤트 배너', 'v6.7.4', '주간 출석 도장', '랜덤 직원 뽑기', '명예의 전당', '최신', 'v6.7.3', '업데이트 소식 창 추가', 'v6.7.2', '투숙객 북적북적 2.39배', '스카이라운지 9배',
                 '소모품·시설 유지비 균형 반영', '댄스홀·스카이라운지 정산 복구', 'v6.7.1', '앱 다운로드 안내 추가',
                 'v6.6.5', '5단계 목표 조건 개선', '무료 직원 지급 오류 수정', '닫기']:
         assert_true(tok in txt, ('S2: 모달 문구', tok, txt[:400]))
@@ -288,7 +288,7 @@ def scenario_s3_short(b, URL, report):
     assert_true(cr[0] >= 0 and cr[1] >= 0 and cr[2] <= st['vw'] and cr[3] <= st['vh'], ('S3: 모달 카드 384×369 화면 안', cr, st['vh']))
     cb = st['closeBtn']
     assert_true(cb[1] >= cr[1] and cb[3] <= cr[3] and cb[3] <= st['vh'], ('S3: 닫기 버튼 항상 보임', cb, st['vh']))
-    assert_true(st['vers'][0] == 'v6.7.9' and st['vers'][1] == 'v6.7.8', ('S3: 최신 소식 먼저', st['vers']))
+    assert_true(st['vers'][0] == 'v6.7.10' and st['vers'][1] == 'v6.7.9', ('S3: 최신 소식 먼저', st['vers']))
     assert_true(st['listScroll'] > st['listClient'], ('S3: 목록 스크롤 가능(전체 4개)', st['listScroll'], st['listClient']))
     # 첫 화면에 v6.7.3·v6.7.2 투숙객/유지비 문구 보임
     vis = pg.evaluate("""() => {
@@ -299,8 +299,8 @@ def scenario_s3_short(b, URL, report):
       return { lr: [Math.round(lr.top), Math.round(lr.bottom)], out, txt: list.innerText };
     }""")
     print('[S3 short visible]', json.dumps(vis['out'], ensure_ascii=False))
-    assert_true(vis['out']['v6.7.9']['vis'] and vis['out']['v6.7.8']['vis'], ('S3: 첫 화면에 v6.7.9·v6.7.8 보임', vis))
-    assert_true('작은 화면에서도' in vis['txt'] and '타이틀 카드 여백' in vis['txt'], ('S3: v6.7.9 문구', vis['txt'][:200]))
+    assert_true(vis['out']['v6.7.10']['vis'] and 'v6.7.9' in vis['txt'], ('S3: 첫 화면에 최신 v6.7.10 보임 + v6.7.9 는 스크롤 목록에 있음', list(vis['out'].items())[:3]))
+    assert_true('유저 제보 반영 감사' in vis['txt'] and '작은 화면에서도' in vis['txt'], ('S3: v6.7.10·v6.7.9 문구', vis['txt'][:300]))
     shot_modal = str(TMP / 'm673_short_modal.png')
     pg.screenshot(path=shot_modal)
     # 스크롤 끝까지 → v6.6.5 확인
