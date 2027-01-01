@@ -58,6 +58,8 @@
 - 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update` → `ok: updated`(page + 22 files · **170 saved values kept**) · 새 page seen `p4IerbzxtRaSaJRCLhanBBVx0M0vYh0zYiS7jkEvtjpA` → `mini-app pull` md5 **4e7e8427107d2f39e38d58882c30d178** 로컬과 일치 · 배포 페이지 `data-build-end="M6.7.6"` · `index.html` 3,642,045B · 출석 파트 `📅` 0건.
 - 저장값 **170/170키** 이름·크기 전부 동일 보존(`data/m676_state_before_keys.json` ↔ `data/m676_state_after_keys.json` · missing 0 · new 0 · changed 0 · 3,031KB 동일) — 새 저장 키 0개.
 - 배포 결과 안내: 열려 있던 스토어 초안은 이 변경을 담지 않아 제출이 거부된 상태 → 메인 에이전트가 스크린샷 검수 후 `mini-app store-draft start e087ab6f-…` 로 최신 초안을 열어야 함(`store-draft start` 는 이번 작업에서 실행하지 않음).
-- GitHub `main` 커밋·푸시(M6.7.6 관련 파일만 스테이징 — `city_v2/`·`assets/openassets_factory_m684/` 등 다른 작업분 제외) · tag `v6.7.6` · Release **v6.7.6** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.6.
+- GitHub `main` 커밋 **164f56a** 푸시(M6.7.6 관련만 스테이징 — `city_v2/`·`assets/openassets_factory_m684/` 등 다른 작업분 제외) · tag **v6.7.6** → 커밋 164f56a.
+- Release **v6.7.6** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.6 (id 506056390) — asset `hotel-architect-m676-runnable.zip` 4,403,552B · 23파일 · sha256 `0c0cfd75be20b47bb19967e35a808f6f0262a2aaae542dd9e210b1bf5005fbab`(asset id 981426545, digest 일치) · 재다운로드 **HTTP 200**·sha256 일치·zip 무결·zip 내 `data-build-end="M6.7.6"`.
+- (배포 절차 메모) `gh release create` 가 기존 릴리스 조회 단계에서 HTTP 403 을 내 `gh api -X POST …/releases` 로 생성 → `gh release edit --notes-file` · `gh release upload` 로 본문·asset 채움. `gh release upload` 는 출력 없이 성공(위 `gh release view` 로 확인).
 - QA 보고서 `data/m676_report.json` · 클린 스캔 `data/m676_store_clean_scan.json`(23파일 0건).
 - `mini-app store-draft start` 미실행(메인 에이전트 스크린샷 검수 후 오픈).
