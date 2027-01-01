@@ -342,3 +342,23 @@ button { font-family: inherit; cursor: pointer; }
 /* 프로젝트/서버 모달 공통 */
 .pj-modal-note { font-size: 10.5px; color: #93a4cc; line-height: 1.4; padding: 0 2px 2px; }
 .pj-statline { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+/* M6.9.2 story, real income breakdown and optional close-up observation */
+.hud-news{position:relative;background:#202c3f;border:1px solid rgba(180,206,233,.4);border-radius:8px;color:#eef2f7;font-size:13px;min-width:29px;min-height:25px}
+.hud-news.fresh::after{content:"";width:6px;height:6px;position:absolute;top:1px;right:1px;background:#ffd35c;border-radius:50%}
+.watch-btn{font-size:10px;letter-spacing:-.5px;font-weight:900}.watch-btn.active{background:#dce4db;color:#1a393b}
+.viewport.watching .zone-rail,.viewport.watching .bn-chip{display:none}
+.news-hero{padding:14px 12px;background:linear-gradient(135deg,#e9e8df,#b9c6c4);color:#283d40;border-radius:12px;margin:0 0 10px}
+.news-hero small{font-size:10px;letter-spacing:.14em}.news-hero b{font-size:20px;display:block;margin:4px 0}.news-hero p,.news-entry p{font-size:12px;margin:4px 0;line-height:1.5}
+.news-entry{padding:11px 12px;border-bottom:1px solid #9baac450}.news-entry b{font-size:14px;color:#f6dc95}
+.profit-card{border:1px solid #a0c6b755;background:#19313d;border-radius:10px;padding:12px;margin:8px 0;display:grid;gap:6px;font-size:12px}
+.profit-card strong{color:#8fe1ac;border-top:1px solid #88aaab55;padding-top:5px}
+
+/* M6.9.5: compact horizontal navigation leaves the actual workplace unobscured. */
+.zone-rail{left:6px;right:6px;top:5px;width:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.zone-btn{min-width:0;min-height:45px;padding:4px 2px;border-radius:9px;gap:2px}
+.zone-btn .zb-emoji{font-size:15px}.zone-btn .zb-name{font-size:9px}
+.zone-lock{top:53px;right:0;left:0}
+.viewport.watching .zone-rail{display:none}
+
+.server-quick{width:100%;height:25px;border:1px solid rgba(123,204,219,.4);border-radius:8px;background:#132737;color:#c9edf4;text-align:center;font-size:11px;font-weight:850;margin:0 0 3px}.server-quick[hidden]{display:none}

@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent                    # hotel-architect-project
 SRC = HERE / 'src'
 DIST = HERE / 'dist'
-BUILD = 'M6.9.0'
+BUILD = 'M6.9.15'
 
 HTML_TMPL = r'''<!doctype html>
 <html lang="ko">
@@ -34,7 +34,7 @@ HTML_TMPL = r'''<!doctype html>
 <body data-build="__BUILD__">
 <div class="app" id="app">
   <header class="hud" id="hud">
-    <div class="hud-title">🏙️ <b>나홀로 도시 키우기</b><span class="hud-build">__BUILD__</span></div>
+    <div class="hud-title">🏙️ <b>나홀로 도시 키우기</b><span class="hud-build">__BUILD__</span><button id="newsBtn" class="hud-news" type="button" aria-label="도시 일지">📰</button></div>
     <div class="hud-row">
       <div class="hud-cash" id="hudCash">💰 100,000원</div>
       <div class="hud-stat" id="hudStat">🚚 출고 0건</div>
@@ -46,7 +46,7 @@ HTML_TMPL = r'''<!doctype html>
     <div class="cam-tools">
       <button class="cam-btn" id="zoomInBtn" type="button" aria-label="확대">＋</button>
       <button class="cam-btn" id="zoomOutBtn" type="button" aria-label="축소">－</button>
-      <button class="cam-btn" id="centerBtn" type="button" aria-label="중앙으로">⌖</button>
+      <button class="cam-btn" id="centerBtn" type="button" aria-label="중앙으로">⌖</button><button class="cam-btn watch-btn" id="watchBtn" type="button" aria-label="작업 관찰 모드">관찰</button>
     </div>
     <div class="zone-lock" id="zoneLock" hidden></div>
     <div class="toast" id="toast" hidden></div>
@@ -67,6 +67,7 @@ HTML_TMPL = r'''<!doctype html>
           <span class="pj-chip idea" id="pjChipIdea">💡 <b>0</b></span>
         </span>
       </button>
+      <button id="serverQuick" class="server-quick" type="button">🖥️ 서버 관리</button>
       <div class="pj-phase plan" id="pjPhase" role="status" aria-live="polite" aria-label="프로젝트 실시간 단계">
         <span class="pj-phase-ico" id="pjPhaseIco">📝</span>
         <div class="pj-phase-main">
@@ -92,7 +93,7 @@ HTML_TMPL = r'''<!doctype html>
     <div class="dock-hint" id="dockHint">🟦 ＋ 자리 = 복도 연장(300원) · 🟨 ＋ 자리 = 공정실 짓기</div>
     <div class="dock-btns">
       <button class="dock-btn" id="hireBtn" type="button"><span id="hireLbl">👷 직원 고용</span><small id="hireSub">작업자 1 · 로봇 1</small></button>
-      <button class="dock-btn" id="buildBtn" type="button">🏗️ 공정실 짓기<small>＋ 자리 탭</small></button>
+      <button class="dock-btn" id="buildBtn" type="button">🏗️ 시설 추가<small id="buildSub">노란 ＋와 동일</small></button>
     </div>
   </footer>
 </div>
@@ -165,6 +166,13 @@ def main():
         raise SystemExit('[build_city] soft8 atlas placeholder missing')
     js = js.replace('/*__M688_ATLAS__*/null', json.dumps(xmeta, ensure_ascii=False, separators=(',', ':')))
 
+    imeta = json.loads((SRC/'city_m691_meta.json').read_text(encoding='utf-8'))
+    imeta['uri'] = 'data:image/webp;base64,'+base64.b64encode((SRC/'city_m691_atlas.webp').read_bytes()).decode('ascii')
+    js = js.replace('/*__M691_ATLAS__*/null',json.dumps(imeta,ensure_ascii=False,separators=(',',':')))
+    materials = {'uri':'data:image/webp;base64,'+base64.b64encode((SRC/'city_m695_materials.webp').read_bytes()).decode('ascii')}
+    js = js.replace('/*__M695_MATERIALS__*/null',json.dumps(materials,separators=(',',':')))
+    humans=json.loads((SRC/'city_m6915_workers.json').read_text());humans['uri']='data:image/webp;base64,'+base64.b64encode((SRC/'city_m6915_workers.webp').read_bytes()).decode('ascii')
+    js=js.replace('/*__M698_HUMANS__*/null',json.dumps(humans,separators=(',',':')))
     html = (HTML_TMPL.replace('/*__CSS__*/', css)
                       .replace('/*__JS__*/', js)
                       .replace('__BUILD__', BUILD))

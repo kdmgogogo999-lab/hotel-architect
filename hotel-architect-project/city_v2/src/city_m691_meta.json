@@ -1,0 +1,255 @@
+{
+ "v": "M6.9.1",
+ "file": "city_m691_atlas.webp",
+ "w": 1344,
+ "h": 2240,
+ "cw": 192,
+ "ch": 320,
+ "ax": 96,
+ "ay": 256,
+ "designW": 144,
+ "cols": 7,
+ "rows": 7,
+ "sprites": {
+  "z345_cargo_plane": [
+   0,
+   0
+  ],
+  "z345_tugboat": [
+   1,
+   0
+  ],
+  "z345_barge": [
+   2,
+   0
+  ],
+  "z345_cargo_van": [
+   3,
+   0
+  ],
+  "z345_harbor_crane": [
+   4,
+   0
+  ],
+  "z345_cargo_pallet": [
+   5,
+   0
+  ],
+  "z345_wharf": [
+   6,
+   0
+  ],
+  "z345_lighthouse": [
+   0,
+   1
+  ],
+  "z345_port_office": [
+   1,
+   1
+  ],
+  "z345_bollard": [
+   2,
+   1
+  ],
+  "z345_loader": [
+   3,
+   1
+  ],
+  "z345_cargo_dolly": [
+   4,
+   1
+  ],
+  "z345_radar": [
+   5,
+   1
+  ],
+  "z345_guidance": [
+   6,
+   1
+  ],
+  "z345_runway_lights": [
+   0,
+   2
+  ],
+  "z345_jetbridge": [
+   1,
+   2
+  ],
+  "z345_esports_rig": [
+   2,
+   2
+  ],
+  "z345_arcade_portal": [
+   3,
+   2
+  ],
+  "z345_arcade_halo": [
+   4,
+   2
+  ],
+  "z345_arcade_case": [
+   5,
+   2
+  ],
+  "z345_arcade_crt": [
+   6,
+   2
+  ],
+  "z345_arcade_prize": [
+   0,
+   3
+  ],
+  "z345_arcade_vr": [
+   1,
+   3
+  ],
+  "z345_arcade_drums": [
+   2,
+   3
+  ],
+  "z345_arcade_pad": [
+   3,
+   3
+  ],
+  "z345_arcade_drink": [
+   4,
+   3
+  ],
+  "z345_arcade_racer": [
+   5,
+   3
+  ],
+  "z345_arcade_token": [
+   6,
+   3
+  ],
+  "z345_arcade_joystick": [
+   0,
+   4
+  ],
+  "z345_arcade_pinball": [
+   1,
+   4
+  ],
+  "z345_arcade_jukebox": [
+   2,
+   4
+  ],
+  "z345_arcade_trophy": [
+   3,
+   4
+  ],
+  "z345_bank_exterior": [
+   4,
+   4
+  ],
+  "z345_bank_tower": [
+   5,
+   4
+  ],
+  "z345_bank_car": [
+   6,
+   4
+  ],
+  "z345_bank_gold": [
+   0,
+   5
+  ],
+  "z345_bank_scale": [
+   1,
+   5
+  ],
+  "z345_bank_gate": [
+   2,
+   5
+  ],
+  "z345_bank_kiosk": [
+   3,
+   5
+  ],
+  "z345_bank_cctv": [
+   4,
+   5
+  ],
+  "trade_cargo": [
+   5,
+   5
+  ],
+  "trade_container_red": [
+   6,
+   5
+  ],
+  "trade_gantry": [
+   0,
+   6
+  ],
+  "game_cabinet": [
+   1,
+   6
+  ],
+  "game_arch": [
+   2,
+   6
+  ],
+  "game_trophy": [
+   3,
+   6
+  ],
+  "bank_hall": [
+   4,
+   6
+  ],
+  "bank_vault": [
+   5,
+   6
+  ],
+  "bank_exchange": [
+   6,
+   6
+  ]
+ },
+ "count": 49,
+ "license": "CC0 1.0 Universal and original procedural bank meshes",
+ "models": [
+  "wave18-3d-vehicles-aircraft-boats/veh-cargo-turboprop-plane",
+  "wave18-3d-vehicles-aircraft-boats/veh-harbor-tugboat-vessel",
+  "wave18-3d-vehicles-aircraft-boats/veh-container-river-barge",
+  "wave18-3d-vehicles-aircraft-boats/veh-box-cargo-delivery-van",
+  "wave15-3d-harbor-nautical/harbor-gantry-crane",
+  "wave15-3d-harbor-nautical/harbor-cargo-pallet-stack",
+  "wave15-3d-harbor-nautical/harbor-timber-wharf-pier",
+  "wave15-3d-harbor-nautical/harbor-striped-lighthouse",
+  "wave15-3d-harbor-nautical/harbor-master-watchhouse",
+  "wave15-3d-harbor-nautical/harbor-castiron-bollard",
+  "wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-high-loader-deck",
+  "wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-uld-container-dolly",
+  "wave24-3d-modern-airport-runway-equipment/tarmacops-atc-radar-dome-tower",
+  "wave24-3d-modern-airport-runway-equipment/tarmacops-apron-docking-guidance-post",
+  "wave24-3d-modern-airport-runway-equipment/tarmacops-runway-approach-light-bar",
+  "wave24-3d-modern-airport-runway-equipment/tarmacops-jetbridge-docking-tunnel",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-esports-streamer-arena-desk",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-arcade-entrance-arch",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-ceiling-halo-chandelier",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-arcade-trophy-showcase-case",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-retro-crt-cabinet-trio",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-prize-redemption-counter",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-vr-motion-pod-platform",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-drum-mania-electronic-kit",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-modular-neon-floor-tile-pad",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-snack-drink-vending",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-twin-sitdown-racer-cabinet",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-token-change-dispenser-kiosk",
+  "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-giant-joystick-photo-prop",
+  "hr6-3d-retro-arcade-bowling-diner/arc38-retro-pinball-table",
+  "hr6-3d-retro-arcade-bowling-diner/arc38-neon-wurlitzer-jukebox",
+  "wave10-3d-sports-arcade-music/sport-trophy-championship",
+  "wave16-3d-modern-city-buildings/city-downtown-bank-hall",
+  "wave16-3d-modern-city-buildings/city-glass-skyscraper-tower",
+  "wave18-3d-vehicles-aircraft-boats/veh-armored-utility-suv",
+  "wave10-3d-loot-alchemy-food/loot-gold-bullion-stack",
+  "wave10-3d-loot-alchemy-food/alch-balance-scales-brass",
+  "wave20-3d-cyberpunk-neon-props/cyberstreet-security-scanner-gate",
+  "wave20-3d-cyberpunk-neon-props/cyberstreet-data-terminal-kiosk",
+  "wave20-3d-cyberpunk-neon-props/cyberstreet-surveillance-camera-mast"
+ ]
+}

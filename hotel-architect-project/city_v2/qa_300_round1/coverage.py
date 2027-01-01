@@ -29,6 +29,8 @@ def main():
         el = pg.query_selector(sel)
         if not el:
             return False
+        # Scroll the actual visible control into the sheet viewport before coordinate input.
+        el.scroll_into_view_if_needed(timeout=3000)
         box = el.bounding_box()
         if not box:
             return False
@@ -52,10 +54,11 @@ def main():
         pg.evaluate("(sec) => { const C = __CITY680__; const n = Math.round(sec/0.05); for (let i=0;i<n;i++) C.tick(0.05); C.debugTick(0.001,1); }", sec)
 
     with sync_playwright() as p:
-        b = p.chromium.launch(args=WEBGL_OFF)
+        b = p.chromium.launch(executable_path=os.environ.get("CITY_QA_CHROMIUM") or None,args=WEBGL_OFF)
         ctx = new_ctx(b, 424242)
         pg = ctx.new_page()
         errs = boot(pg, URL, settle=300)
+        pg.evaluate("() => __CITY680__.debugTick(0.001,1)")
         report['build'] = pg.evaluate("() => __CITY680__.build")
         report['atlas'] = pg.evaluate("() => __CITY680__.atlasInfo()")
         report['atlasCounters'] = pg.evaluate("() => __CITY680__.counters()")
@@ -119,7 +122,7 @@ def main():
         if rs:
             pg.mouse.click(rs['x'], rs['y']); pg.wait_for_timeout(120)
         ttl = sheet_title(pg)
-        ctl('canvas_tap_room_slot_opens_build_modal', ttl is not None and '공정실 짓기' in ttl, ttl or 'none')
+        ctl('canvas_tap_room_slot_opens_build_modal', ttl is not None and '시설 추가' in ttl, ttl or 'none')
         close_sheet(pg)
 
         # 1구역 설비 4종 전부 짓기 (buildBtn 경로 + 카드 클릭)
@@ -356,7 +359,8 @@ def main():
         ctl('draft_all_5_roles_hired', all(r in hired_roles for r in ['prog', 'design', 'sound', 'plan', 'qa']), f'hired={hired_roles} tries={tries}')
         if sheet_title(pg) is not None:
             close_sheet(pg)
-        pg.wait_for_timeout(1800)  # 착석 대기
+        advance(pg, 1.8)  # deterministic QA-only time advancement; RAF frozen at load
+        pg.wait_for_timeout(100)
         # 착석한 자리 캔버스 탭 → 좌석 모달(해고 버튼)
         seats = pg.evaluate("() => __CITY680__.seatList(1)")
         seated_pos = None

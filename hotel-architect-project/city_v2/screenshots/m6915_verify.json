@@ -1,0 +1,111 @@
+{
+ "build": "M6.9.15",
+ "consoleErrors": [],
+ "pageErrors": [],
+ "qaSpeedBtnInOrdinaryBuild": false,
+ "title": "나홀로 도시 키우기",
+ "simSecondsAdvanced": 200,
+ "conditions": {
+  "serverCap": null,
+  "gameTotalUnits": 5,
+  "gameNet": 7855,
+  "serviceNet": 26730,
+  "bankDeposit": 82500,
+  "bankInterestNet": 224,
+  "bankLoans": 41250,
+  "netFulfilled": 3,
+  "netBalanced": true,
+  "earned": [
+   48300,
+   45455,
+   17160,
+   34585,
+   36104
+  ]
+ },
+ "final": {
+  "cash": 1919604,
+  "earned": [
+   48300,
+   45455,
+   17160,
+   34585,
+   36104
+  ],
+  "rooms": [
+   2,
+   2,
+   2,
+   2,
+   3
+  ],
+  "staff": [
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "unlocked": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "net": {
+   "issued": 35,
+   "pending": 15,
+   "moving": 16,
+   "stock": 1,
+   "loaded": 0,
+   "fulfilled": 3,
+   "feeNet": 6435,
+   "localOnly": 0,
+   "balanced": true
+  },
+  "projServer": null,
+  "game": {
+   "dev": 8,
+   "tests": 8,
+   "promo": 0,
+   "releaseSeq": 1,
+   "quality": 54,
+   "remaining": 19,
+   "totalUnits": 5,
+   "gameNet": 7855,
+   "serviceNet": 26730,
+   "carry": 13,
+   "lastUnits": 2,
+   "lastGross": 3696,
+   "lastCost": 554,
+   "lastNet": 3142,
+   "price": 1848
+  },
+  "bank": {
+   "policy": 50,
+   "deposit": 82500,
+   "loans": 41250,
+   "reserve": 41250,
+   "feeNet": 35880,
+   "interestNet": 224,
+   "lastGross": 248,
+   "lastFunding": 124,
+   "lastRisk": 12,
+   "lastNet": 112,
+   "settlements": 3
+  },
+  "phase": null,
+  "sale": null,
+  "ship": [
+   35,
+   5,
+   8,
+   9,
+   3
+  ]
+ },
+ "gameSheetText": "🎮 신작 개발 · 디지털 판매\n다음 신작 8/8 · 시연 8 · 홍보 0\n신작 #1 · 품질 54점 · 캠페인 남은 고객 18/24명\n최근 판매 1개 · 매출 1,848원 · 플랫폼비 −277원\n게임 판매 누적 +9,426원\n이용료 누적 35,640원 · 판매가 1,848원\n이용권 대기량\n1 / 20칸\n확정 전 수익\n+3,300원\n진행 상태\n이용 정산 13초\n수용 레벨\nLv.1 / 5\n청결도\n97% ✨ 반짝 +15%\n운송·청소\n🚚 1명 · 🧹 1명\n최근 정산내역\n매출 11,748원\n업무·운영비 −1,267원\n순수익 +10,481원\n개발실에서 신작을 만들고 시연·대회로 품질과 홍보를 높입니다. 이용 종료 시 서비스와 게임 판매를 분리 정산합니다.\n⬆️ 용량 +10칸 (30,000원)\n🎮 운영직원 · 10,000원",
+ "bankSheetText": "🏦 고객 자금 · 금융 수익 (게임)\n예금 원금 110,000원 / 2,200,000원\n대출 55,000원 · 준비금 55,000원\n최근 순이자 +148원 · 이자 330 − 예금비 165 − 충당금 17\n순이자 누적 +372원\n서비스 수수료 순수익 47,840원 · 원금은 회사 잔액과 별개\n30%\n50% ✓\n70%\n대출 목표 비중 (다음 정산부터) · 높이면 준비금 감소 및 충당금 증가\n거래 대기량\n0 / 20칸\n확정 전 수익\n+0원\n진행 상태\n처리할 거래 대기 중\n수용 레벨\nLv.1 / 5\n청결도\n97% ✨ 반짝 +15%\n운송·청소\n🚚 1명 · 🧹 1명\n최근 정산내역\n매출 13,330원\n업무·운영비 −1,222원\n순수익 +12,108원\n창구·금고 업무 수수료 및 가상 순이자를 정산합니다. 고객 예금 원금은 회사 현금과 별개입니다.\n⬆️ 용량 +10칸 (30,000원)\n🏦 정산직원 · 10,000원",
+ "diagErrors": []
+}

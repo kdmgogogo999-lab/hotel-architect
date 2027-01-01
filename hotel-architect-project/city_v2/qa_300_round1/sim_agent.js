@@ -601,6 +601,65 @@
     advance(env, Math.max(5, plan.budget - log.simSeconds), null);
   }
 
+  /* M6.9.1 strict user-requested exhaustive phase. It follows a persona's natural path;
+     QA-only funds deliberately separate from the opening experience. All visible buttons use original actions. */
+  function sweepAll(env) {
+    var C=env.C, log=env.log, required=[], upgraded=[], built=[], startEarn=env.st().zones.map(function(z){return z.earned||0;});
+    C.debugSetCash(Math.max(C.state().cash,25000000));
+    for(var zi=0;zi<5;zi++){
+      zoneRailClick(env,zi);
+      if(!env.st().zones[zi].unlocked)unlockZoneByUI(env,zi);
+      if(!env.st().zones[zi].unlocked)continue;
+      for(var di=0;di<ZONE_DEFS[zi].length;di++){
+        var d=ZONE_DEFS[zi][di], k=zi+':'+d[0];required.push(k);
+        if(log.buildDefs.indexOf(k)<0){
+          var ok=false;
+          for(var j=0;j<5&&!ok;j++){
+            if(C.slotList().room.length===0 && !extendCorridor(env,zi))break;
+            ok=buildDef(env,zi,d[0],d[1]);
+            if(!ok && !extendCorridor(env,zi))break;
+          }
+        }
+        if(log.buildDefs.indexOf(k)>=0)built.push(k);
+      }
+      var room=env.st().zones[zi].rooms.find(function(r){return r.lv<5;});
+      if(room&&upgradeRoom(env,zi,room.uid))upgraded.push(zi);
+      if(zi!==1){
+        // Each zone needs a visible staffing and capacity action.
+        if(!env.st().zones[zi].staff.some(function(q){return q.kind==='worker'}))hireKind(env,zi,'worker',HIRE_COST.worker);
+        else hireKind(env,zi,'worker',HIRE_COST.worker);
+        if(env.st().zones[zi].wh.lv<5)whUp(env,zi);
+        var tiers=C.tiers(zi), r=env.st().zones[zi].rooms[0];
+        if(r&&tiers.length>1&&r.tier!==tiers.length-1)switchTier(env,zi,r.uid,tiers.length-1);
+      }
+      advance(env,12);
+    }
+    zoneRailClick(env,1);
+    if(openDraft(env)){
+      var d0=draftInfo(env);if(d0&&!d0.full){draftReroll(env);draftReroll(env);var ix=draftPickIndex(env,'balance',[]);if(ix>=0)draftHire(env,ix);else closeSheet(env);}else closeSheet(env);
+    }
+    for(var rs=0;rs<3;rs++){
+      if(!openDraft(env))break;var ds=draftInfo(env);
+      if(!ds||ds.full){closeSheet(env);break;}var jx=draftPickIndex(env,'balance',[]);if(jx<0||!draftHire(env,jx)){closeSheet(env);break;}
+    }
+    if(C.state().zones[1].proj.tier!==2)projectTier(env,2);
+    // Let all five zones finish transactions, then solve a real bottleneck if one appears.
+    for(var step=0;step<100;step++){
+      advance(env,3);
+      zoneRailClick(env,1);if(C.projInfo().phase==='bug')tapBugs(env,5);
+      if(!log.bnOpened){for(var zq=0;zq<5;zq++){zoneRailClick(env,zq);if(tryBottleneck(env))break;}}
+      var now=env.st();if(now.zones.every(function(z,index){return z.unlocked&&(index===1?z.proj&&z.proj.done>=1:z.shipped>0);})&&log.bnOpened>0&&step>12&&(!C.networkInfo||C.networkInfo().fulfilled>0))break;
+    }
+    var ss=env.st();log.strict={required:required,built:built,upgraded:upgraded,unlocked:ss.zones.map(function(z){return !!z.unlocked;}),
+      settled:ss.zones.map(function(z,i){return i===1?(z.proj?z.proj.done:0):(z.shipped||0);}),
+      earned:ss.zones.map(function(z){return z.earned||0;}),startedEarn:startEarn, draft:log.drafts.length,rerolls:log.rerolls,bn:log.bnOpened,bnActs:log.bnActs,
+      news:(ss.news||[]).map(function(n){return n.id;}),
+      gradeRoles:ss.zones[1].staff.map(function(st){return st.role||'';}),
+      economic:ss.zones.map(function(z,i){var t=z.truck||{};return {zi:i,gross:t.lastGross||t.lastPay||0,cost:t.lastCost||0,net:t.lastPay||0,mode:t.mode||null};})};
+    if(C.networkInfo)log.strict.network=C.networkInfo();
+    log.strict.ok=log.strict.unlocked.every(Boolean)&&required.length===16&&built.length===16&&upgraded.length===5&&log.strict.settled.every(function(n){return n>0;})&&log.strict.draft>0&&log.strict.rerolls>0&&log.strict.bn>0&&(!log.strict.network||(log.strict.network.balanced&&log.strict.network.fulfilled>0&&log.strict.network.feeNet<=log.strict.earned[2]));
+  }
+
   /* ---------- 전체 세션(스토리·평론가·콜드스타트) ---------- */
   window.__QA300__ = {
     full: function (params) {
@@ -635,6 +694,8 @@
           // 만석 해고 테스트 등은 qA/qB 경로에서 수행
         }
       }
+      log.personaPhase={cash:C.state().cash, cold:JSON.parse(JSON.stringify(log.cold)), unlocked:C.state().zones.map(function(z){return !!z.unlocked;}), simSeconds:log.simSeconds, boost:params.boost||0};
+      sweepAll(env);
       // 마무리: HUD 갱신 + 아틀라스/시각 정보
       try { C.debugTick(0.001, 1); } catch (e) {}
       log.final = {
@@ -787,7 +848,7 @@
       rl.detail.expectedSalesTotal = expected;
       rl.detail.paidTicksMaxSeen = paidSeen; rl.detail.paidReset = paidReset; rl.detail.paidExceed = paidExceed;
       rl.detail.maxTicks = lastProj ? lastProj.maxTicks : null;
-      rl.ok = rl.cashEqual && rl.salesEqual && rl.staffEqual && rl.roomsEqual && rl.unlockedEqual && !rl.duplicatePayout;
+      rl.ok = rl.cashEqual && rl.salesEqual && rl.staffEqual && rl.roomsEqual && rl.unlockedEqual && !rl.duplicatePayout && rl.candsSame===true && !rl.freeRerollReset && !rl.paidRerollLost;
       log.reloadCheck = rl;
 
       // ---- 나머지 전수 플레이 (품질형) ----
@@ -863,6 +924,7 @@
         if (pj.soft && pj.phase === 'plan' && pj.done >= 2) break;
         if (env.rnd() < 0.08) tryBottleneck(env);
       }
+      sweepAll(env);
       // 최종 저장 후 재로드 없음
       log.final = {
         cash: C.state().cash, unlocked: C.state().zones.map(function (z) { return !!z.unlocked; }),

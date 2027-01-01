@@ -38,7 +38,8 @@ def run_one(b, URL, typ, i, seed):
     rec = {'index': i, 'seed': seed, 'params': p, 'consoleErrors': errs, 'failed': False}
     t0 = time.time()
     try:
-        boot(pg, URL)
+        errs = boot(pg, URL)
+        rec["consoleErrors"] = errs
         if typ == 'quality':
             a = pg.evaluate("(p) => window.__QA300__.qA(p)", p)
             pg.reload(wait_until='load')
@@ -92,7 +93,7 @@ def main():
     srv, port = server()
     URL = f'http://127.0.0.1:{port}/index.html'
     with sync_playwright() as pw:
-        b = pw.chromium.launch(args=WEBGL_OFF)
+        b = pw.chromium.launch(executable_path=os.environ.get("CITY_QA_CHROMIUM") or None,args=WEBGL_OFF)
         for typ in types:
             t_start = time.time()
             out = HERE / f'sessions_{typ}.json'

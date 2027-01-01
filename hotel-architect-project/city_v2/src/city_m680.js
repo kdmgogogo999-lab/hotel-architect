@@ -66,7 +66,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var BUILD = 'M6.9.0';
+  var BUILD = 'M6.9.15';
   var GAME_ID = 'solo-city';
   var SAVE_VERSION = 1;
   var SAVE_KEY = 'city.v1.state';
@@ -91,6 +91,10 @@
   /* M6.8.8 소프트회사 3석 책상 아틀라스 (city_m688_atlas.webp · 18셀: 베이스 3 · 빈자리 3 · 착석 4프레임×3) */
   var SOFT8 = /*__M688_ATLAS__*/null;
   var soft8Img = null, soft8Ready = false, soft8Err = 0;
+  var INDUSTRY = /*__M691_ATLAS__*/null;
+  var industryImg = null, industryReady = false, industryErr = 0, industryDrawn = 0;
+  var MATERIALS=/*__M695_MATERIALS__*/null,materialImg=null,materialReady=false,materialDrawn=0;
+  var HUMANS=/*__M698_HUMANS__*/null,humanImg=null,humanReady=false,humanDrawn=0;
 
   /* 호텔 m3_view.js 와 동일한 아이소 각도 상수 (el = 0.733038 rad = 42°) */
   var EL = 0.7330382858376184, SQ = 0.70710678;
@@ -156,24 +160,40 @@
       facs: [
         { id: 'cargo',   name: '화물 창고',     cost: 35000,  proc: 2.6, per: 850,  spr: 'trade_cargo', desc: '부두 화물 집하' },
         { id: 'yard',    name: '컨테이너 야적장', cost: 70000,  proc: 3.2, per: 1900, spr: 'trade_container_red', desc: '컨테이너 선적 대기' },
-        { id: 'customs', name: '수출 통관실',   cost: 140000, proc: 3.8, per: 4200, spr: 'trade_gantry', anim: 'trade_gantry', desc: '대형 수출 통관' }
+        { id: 'customs', name: '수출 통관실',   cost: 140000, proc: 3.8, per: 4200, spr: 'trade_gantry', anim: 'trade_gantry', desc: '통관·서류 검수 후 확정 운송료' }
       ] },
     { key: 'game', no: 4, name: '두근 게임회사', rail: '게임', emoji: '🎮', color: '#c08cff',
       sky: ['#190a2c', '#2b144d', '#150926'], floor: '#3c2c5a', unlock: 120000,
       facs: [
-        { id: 'studio',  name: '스튜디오',      cost: 40000,  proc: 2.4, per: 1000, spr: 'game_cabinet', desc: '신작 게임 개발' },
-        { id: 'arcade',  name: '아케이드 룸',   cost: 80000,  proc: 3.2, per: 2300, spr: 'game_arch', desc: '인기 아케이드 오픈' },
-        { id: 'esports', name: 'e스포츠 아레나', cost: 160000, proc: 4.0, per: 5200, spr: 'game_trophy', anim: 'game_trophy', desc: '대회 중계 수익' }
+        { id: 'studio',  name: '게임 개발실',    cost: 40000,  proc: 2.4, per: 1000, spr: 'game_cabinet', desc: '실제 개발 작업→신작 출시→디지털 판매' },
+        { id: 'arcade',  name: '아케이드 룸',   cost: 80000,  proc: 3.2, per: 2300, spr: 'game_arch', desc: '플레이테스트로 신작 품질 향상 및 이용료' },
+        { id: 'esports', name: 'e스포츠 아레나', cost: 160000, proc: 4.0, per: 5200, spr: 'game_trophy', anim: 'game_trophy', desc: '대회 이용료 및 신작 홍보' }
       ] },
     { key: 'bank', no: 5, name: '통통 은행', rail: '은행', emoji: '🏦', color: '#ffd35c',
       sky: ['#0b1226', '#1b2442', '#0a0f1e'], floor: '#4a4426', unlock: 200000,
       facs: [
-        { id: 'window', name: '입출금 창구', cost: 50000,  proc: 2.6, per: 1500, spr: 'bank_hall', desc: '도시민 입출금 처리' },
-        { id: 'vault',  name: '철제 금고실', cost: 120000, proc: 3.2, per: 3500, spr: 'bank_vault', desc: '금괴 보관·운송' },
-        { id: 'invest', name: '투자 본부',   cost: 250000, proc: 4.0, per: 8000, spr: 'bank_exchange', desc: '도시 투자 수익 극대화' }
+        { id: 'window', name: '입출금 창구', cost: 50000,  proc: 2.6, per: 1500, spr: 'bank_hall', desc: '도시민 금융 업무·서비스 수수료' },
+        { id: 'vault',  name: '철제 금고실', cost: 120000, proc: 3.2, per: 3500, spr: 'bank_vault', desc: '보관·금고 관리 서비스 수수료' },
+        { id: 'invest', name: '대출·투자 본부', cost: 250000, proc: 4.0, per: 8000, spr: 'bank_exchange', desc: '가상 고객 예금 일부 운용 · 순이자 수익' }
       ] }
   ];
 
+  /* 도시별 실제 작업 경로·표시. 기존 저장·원장 경로는 동일한 1회 정산으로 유지한다. */
+  var WORKFLOW = {
+    0: { queue:'출고 창고', unit:'박스', done:'출고', symbol:'🚚', courier:'운송직원', detail:'품질 검수한 제품을 창고로 보내고 차량 상차·납품 후 대금을 받아요.' },
+    2: { queue:'화물 집하장', unit:'화물', done:'수출', symbol:'🚢', courier:'하역직원', detail:'검수·통관한 화물을 집하하고 항공 또는 선박에 싣습니다. 선적이 완료될 때 확정 운송료만 정산합니다.' },
+    3: { queue:'플레이 대기실', unit:'이용권', done:'이용', symbol:'🎮', courier:'운영직원', detail:'개발실에서 신작을 만들고 시연·대회로 품질과 홍보를 높입니다. 이용 종료 시 서비스와 게임 판매를 분리 정산합니다.' },
+    4: { queue:'금융 업무 접수대', unit:'거래', done:'업무', symbol:'🏦', courier:'정산직원', detail:'창구·금고 업무 수수료 및 가상 순이자를 정산합니다. 고객 예금 원금은 회사 현금과 별개입니다.' }
+  };
+  function workflow(zi) { return WORKFLOW[zi] || WORKFLOW[0]; }
+  function tradeMode(z) { var max = 0; for (var i=0;i<z.rooms.length;i++) max=Math.max(max,z.rooms[i].tier||0); return max>=1?'sea':'air'; }
+  function shippingMode(zi,z) { return zi===2 ? ((z.truck&&z.truck.mode)||tradeMode(z)) : (zi===3?'service':zi===4?'finance':'road'); }
+  function settlementParts(zi,z,gross){
+    var rate=zi===2?(shippingMode(zi,z)==='air'?.22:.12):zi===3?.10:zi===4?.08:0;
+    var g=Math.max(0,Math.round(gross||0)), cost=Math.min(g,Math.round(g*rate));
+    return {gross:g,cost:cost,net:g-cost};
+  }
+  function serviceTime(zi,z,base) { return zi===2 ? base*(shippingMode(zi,z)==='air'?0.82:1.25) : base; }
   var STAFF_KINDS = {
     worker:   { id: 'worker',   name: '안전모 작업자', cost: 8000,  power: 1.0, frame: 'wy', role: 'work', desc: '통로를 걸어 공정실을 돕고, 한가하면 공정실을 순회 정비합니다' },
     robot:    { id: 'robot',    name: '미니로봇',      cost: 15000, power: 1.0, spr: 'robot_bot', role: 'work', desc: '빠르게 대기열을 처리합니다' },
@@ -216,7 +236,7 @@
   function tiersOf(zi) { var zc = ZONES[zi]; return (zc && TIERS[zc.key]) ? TIERS[zc.key] : TIERS.robot; }
   function tierOf(zi, r) { var T = tiersOf(zi); return T[clamp(Math.round(Number(r && r.tier) || 0), 0, T.length - 1)]; }
   function tierIndex(zi, r) { var T = tiersOf(zi); return clamp(Math.round(Number(r && r.tier) || 0), 0, T.length - 1); }
-  function defaultWh() { return { lv: 1, n: 0, val: 0, autoT: AUTO_TRUCK_EVERY }; }
+  function defaultWh() { return { lv: 1, n: 0, val: 0, autoT: AUTO_TRUCK_EVERY, contractN:0 }; }
   function whCapOf(z) { var lv = (z && z.wh) ? clamp(Math.round(Number(z.wh.lv) || 1), 1, WH_MAX_LV) : 1; return WH_BASE_CAP + (lv - 1) * WH_CAP_STEP; }
   function whUpCost(z) { var lv = (z && z.wh) ? clamp(Math.round(Number(z.wh.lv) || 1), 1, WH_MAX_LV) : 1; return Math.round(WH_UP_COST * Math.pow(1.8, lv - 1)); }
 
@@ -272,11 +292,98 @@
   var holdSave = false;     /* 거부된 외부 세이브 원본 보호: 사용자 액션 전까지 city.v1.state 덮어쓰기 금지 */
   var slotsDirty = true;
   var slotsCache = null;
+  var watching=false, watchCamera=null, saveWarnAt=0,storageUncertain=false;
+  function saveFaultMsg(){return storageUncertain?'저장 상태를 확인할 수 없어요. 게임을 다시 열어 주세요.':'저장 실패 · 비용/입금은 반영하지 않았습니다';}
+  function warnSave(){var now=nowMs();if(now-saveWarnAt>2000){saveWarnAt=now;toast(saveFaultMsg());}}
+  function newsList(o){if(!o.news||!Array.isArray(o.news))o.news=[];if(!o.newsSeen||typeof o.newsSeen!=='object')o.newsSeen={};return o.news;}
+  function headline(id,title,detail){
+    if(!state)return false;var news=newsList(state);
+    if(state.newsSeen[id])return false;
+    state.newsSeen[id]=true;news.unshift({id:id,title:String(title).slice(0,70),detail:String(detail).slice(0,140),at:Date.now()});if(news.length>24)news.length=24;
+    var b=$('newsBtn');if(b)b.classList.add('fresh');return true;
+  }
+  function restoreNewsSnapshot(o){state.news=o.news;state.newsSeen=o.seen;}
+  function newsSnapshot(){newsList(state);return {news:state.news.slice(),seen:Object.assign({},state.newsSeen)};}
+  // Actual factory customer logistics orders. They replace ordinary trade jobs rather than minting a bonus.
+  function newNetwork(){return {issued:0,pending:0,fulfilled:0,feeNet:0,localOnly:0};}
+  function cleanNetwork(v){var n=newNetwork();if(!v||typeof v!=='object')return n;Object.keys(n).forEach(function(k){var q=Number(v[k]);n[k]=isFinite(q)?Math.max(0,Math.min(1e12,Math.floor(q))):0;});return n;}
+  var GAME_DEV_TARGET=8,GAME_TITLE_STOCK=24;
+  function newIndustry(g,b){return {game:{dev:0,tests:0,promo:0,releaseSeq:0,quality:0,remaining:0,totalUnits:0,gameNet:0,serviceNet:g||0,carry:0,lastUnits:0,lastGross:0,lastCost:0,lastNet:0,price:0},bank:{policy:50,deposit:0,loans:0,reserve:0,feeNet:b||0,interestNet:0,lastGross:0,lastFunding:0,lastRisk:0,lastNet:0,settlements:0}};}
+  function industryLevels(z,id){return z.rooms.reduce(function(n,r){return n+(r.defId===id?(r.lv||1):0);},0);}
+  function bankCapacity(z){return 1200000+industryLevels(z,'vault')*1000000;}
+  function cleanIndustry(v,o){
+    var ge=Math.max(0,Math.round(Number(o.zones[3].earned)||0)),be=Math.max(0,Math.round(Number(o.zones[4].earned)||0)),a=newIndustry(ge,be);
+    if(!v||typeof v!=='object')return a;
+    ['game','bank'].forEach(function(k){var x=v[k];if(!x||typeof x!=='object')return;Object.keys(a[k]).forEach(function(f){var n=Number(x[f]);if(isFinite(n))a[k][f]=Math.max(0,Math.min(1e12,Math.floor(n)));});});
+    var g=a.game,b=a.bank;g.dev=Math.min(8,g.dev);g.tests=Math.min(8,g.tests);g.promo=Math.min(8,g.promo);g.quality=Math.min(100,g.quality);g.remaining=Math.min(24,g.remaining);g.carry=Math.min(99,g.carry);g.price=Math.min(4000,g.price);g.gameNet=Math.min(ge,g.gameNet);g.serviceNet=ge-g.gameNet;
+    b.policy=[30,50,70].indexOf(b.policy)>=0?b.policy:50;b.deposit=Math.min(bankCapacity(o.zones[4]),b.deposit);b.loans=Math.min(b.deposit,b.loans);b.reserve=b.deposit-b.loans;b.interestNet=Math.min(be,b.interestNet);b.feeNet=be-b.interestNet;return a;
+  }
+  function industryOf(o){if(!o.industry)o.industry=newIndustry(o.zones[3].earned,o.zones[4].earned);return o.industry;}
+  function gameWork(r){var g=industryOf(state).game;if(r.defId==='studio')g.dev=Math.min(8,g.dev+Math.max(1,r.lv||1));if(r.defId==='arcade')g.tests=Math.min(8,g.tests+1);if(r.defId==='esports')g.promo=Math.min(8,g.promo+1);}
+  function businessSettlement(zi,z,n,part){
+    if(n<=0||(zi!==3&&zi!==4))return part;var a=industryOf(state),g=a.game,b=a.bank;
+    if(zi===3){g.serviceNet+=part.net;if(g.remaining===0&&g.dev>=8&&industryLevels(z,'studio')){
+      g.releaseSeq++;g.quality=Math.min(100,48+Math.min(24,industryLevels(z,'studio')*4)+g.tests*2+g.promo);g.price=1200+g.quality*12;g.remaining=24;g.carry=0;g.dev=0;g.tests=0;g.promo=0;
+      headline('game-release-'+g.releaseSeq,'신작 게임 #'+g.releaseSeq+' 출시','개발·시연 완료 · 품질 '+g.quality+'점');
+    }
+    var demand=Math.min(85,25+Math.floor(g.quality*.6)+g.promo),credits=g.carry+n*demand,units=g.remaining?Math.min(g.remaining,n,Math.floor(credits/100)):0;
+    g.carry=g.remaining?credits%100:0;g.remaining-=units;g.totalUnits+=units;g.lastUnits=units;g.lastGross=units*g.price;g.lastCost=Math.round(g.lastGross*.15);g.lastNet=g.lastGross-g.lastCost;g.gameNet+=g.lastNet;
+    part.gross+=g.lastGross;part.cost+=g.lastCost;if(units)headline('game-first-sale','첫 디지털 게임 판매','이용객 구매 '+units+'건 · 플랫폼비 차감 후 '+fmt(g.lastNet)+'원.');
+    }else{b.feeNet+=part.net;var w=industryLevels(z,'window'),i=industryLevels(z,'invest');if(w)b.deposit=Math.min(bankCapacity(z),b.deposit+n*(25000+w*2500));
+      b.loans=i?Math.min(i*2000000,Math.floor(b.deposit*b.policy/100)):0;b.reserve=b.deposit-b.loans;
+      b.lastGross=i?Math.round(b.loans*.006):0;b.lastFunding=i?Math.min(Math.round(b.lastGross*.65),Math.round(b.deposit*.0015)):0;b.lastRisk=i?Math.round(b.loans*(.0001+(b.policy-30)*.00001)):0;b.lastNet=b.lastGross-b.lastFunding-b.lastRisk;b.interestNet+=b.lastNet;b.settlements++;
+      part.gross+=b.lastGross;part.cost+=b.lastFunding+b.lastRisk;if(b.lastNet)headline('bank-first-interest','첫 금융 순이자','고객 원금은 별도 · 운용 순이자 '+fmt(b.lastNet)+'원.');
+    }part.net=part.gross-part.cost;return part;
+  }
+  function businessCard(zi){var a=industryOf(state),z=state.zones[zi];if(zi===3){var g=a.game;
+    return '<div class="profit-card"><b>🎮 신작 개발 · 디지털 판매</b><span>다음 신작 '+g.dev+'/8 · 시연 '+g.tests+' · 홍보 '+g.promo+'</span><span>'+(g.releaseSeq?'신작 #'+g.releaseSeq+' · 품질 '+g.quality+'점 · 캠페인 남은 고객 '+g.remaining+'/24명':'개발실의 작업 완료로 신작을 출시해요.')+'</span><span>최근 판매 '+g.lastUnits+'개 · 매출 '+fmt(g.lastGross)+'원 · 플랫폼비 −'+fmt(g.lastCost)+'원</span><strong>게임 판매 누적 +'+fmt(g.gameNet)+'원</strong><span>이용료 누적 '+fmt(g.serviceNet)+'원 · 판매가 '+fmt(g.price)+'원</span></div>';
+    }if(zi===4){var b=a.bank,has=industryLevels(z,'invest')>0;return '<div class="profit-card"><b>🏦 고객 자금 · 금융 수익 (게임)</b><span>예금 원금 '+fmt(b.deposit)+'원 / '+fmt(bankCapacity(z))+'원</span><span>대출 '+fmt(b.loans)+'원 · 준비금 '+fmt(b.reserve)+'원</span><span>최근 순이자 +'+fmt(b.lastNet)+'원 · 이자 '+fmt(b.lastGross)+' − 예금비 '+fmt(b.lastFunding)+' − 충당금 '+fmt(b.lastRisk)+'</span><strong>순이자 누적 +'+fmt(b.interestNet)+'원</strong><span>서비스 수수료 순수익 '+fmt(b.feeNet)+'원 · 원금은 회사 잔액과 별개</span>'+(has?'<div class="btn-row">'+[30,50,70].map(function(p){return '<button class="btn-sub" data-act="bankPolicy" data-policy="'+p+'" '+(p===b.policy?'disabled':'')+'>'+p+'% '+(p===b.policy?'✓':'')+'</button>';}).join('')+'</div><span>대출 목표 비중 (다음 정산부터) · 높이면 준비금 감소 및 충당금 증가</span>':'<span>대출·투자 본부를 지으면 가상 순이자가 발생합니다.</span>')+'</div>';}return '';
+  }
+  function setBankPolicy(p){if(state.cur!==4||[30,50,70].indexOf(p)<0||!industryLevels(activeZone(),'invest'))return;var snap=beginAction();industryOf(state).bank.policy=p;if(commitAction(snap)){openWhModal();renderHUD();}}
+  function networkOf(o){if(!o.network)o.network=newNetwork();return o.network;}
+  function networkProgress(o){
+    var n=networkOf(o),z=o.zones[2],moving=z.tokens.reduce(function(a,t){return a+(t.contract?1:0);},0),stock=z.wh.contractN||0,tr=z.truck;
+    var loaded=tr&&tr.settledId!==tr.id?tr.contractN||0:0;
+    return {issued:n.issued,pending:n.pending,moving:moving,stock:stock,loaded:loaded,fulfilled:n.fulfilled,feeNet:n.feeNet,localOnly:n.localOnly,balanced:n.issued===n.pending+moving+stock+loaded+n.fulfilled};
+  }
+  function networkIssue(q){
+    var net=networkOf(state),z=state.zones[2];if(!z.unlocked||!z.rooms.length||!q)return;
+    var n=Math.min(q,Math.max(0,120-net.pending));net.pending+=n;net.issued+=n;net.localOnly+=q-n;
+    if(n)headline('contract-first-issued','공장 고객의 첫 수출 계약','납품한 제품의 운송 주문 '+n+'건을 무역 구역에 연결했어요.');
+  }
+  function networkSettle(tr,n,pay){
+    var net=networkOf(state),q=clamp(Math.floor(tr.contractN||0),0,n);
+    if(!q)return;net.fulfilled+=q;net.feeNet+=Math.round(pay*q/Math.max(1,n));
+    headline('contract-first-fulfilled','첫 공장–무역 연계 운송 완료','공장 제품 '+q+'건 수출 완료 · 제조대금과 별도 운송료 정산.');
+  }
+  function networkCard(){
+    var n=networkProgress(state),z=state.zones[2];
+    if(!z.unlocked||!z.rooms.length)return '<div class="sheet-note">공장–무역 공급 계약: 무역 구역을 열고 첫 시설을 지으면 시작돼요.</div>';
+    return '<div class="profit-card"><b>공장 → 무역 운송 계약</b><span>접수 '+fmt(n.issued)+'건 · 대기 '+fmt(n.pending)+'건</span><span>검수 '+n.moving+' · 집하 '+n.stock+' · 선적 '+n.loaded+'</span><strong>운송 완료 '+fmt(n.fulfilled)+'건</strong><span>운송료 순수익 배분 '+fmt(n.feeNet)+'원 (기존 무역 수익 포함)</span>'+(n.localOnly?'<span>대기 상한 120건 초과, 국내 납품으로 유지 '+fmt(n.localOnly)+'건</span>':'')+(n.pending>=80?'<span>물류 시설·인력을 늘리면 수출 대기를 줄일 수 있어요.</span>':'')+'</div>';
+  }
+  function cityStoryLinks(){
+    var z=state.zones;
+    if(z[0].shipped>0&&z[2].shipped>0)headline('network-trade','생산과 수출, 도시의 첫 공급망','로봇공장의 납품과 무역 구역의 첫 수출이 모두 시작됐어요.');
+    if(z[1].proj&&z[1].proj.done>0&&z[3].shipped>0)headline('network-game','소프트와 게임, 디지털 도시','소프트 프로젝트 출시와 게임 이용료 정산을 모두 달성했어요.');
+    if(z.every(function(q,i){return q.unlocked&&(i===1?q.proj&&q.proj.done>0:q.shipped>0);}))headline('network-all','5개 산업이 살아 움직이는 도시','모든 구역이 수익을 만든 첫 순간을 기록합니다.');
+  }
+  function openNews(){
+    var b=$('newsBtn');if(b)b.classList.remove('fresh');var ns=newsList(state),html='<div class="news-hero"><small>CITY JOURNAL</small><b>우리 도시의 기록</b><p>실제 플레이로 달성한 순간들이 남아요.</p></div>';
+    if(!ns.length)html+='<div class="sheet-note">첫 납품·고용·구역 해금부터 기록이 쌓입니다.</div>';
+    for(var i=0;i<ns.length;i++){var item=ns[i];html+='<article class="news-entry"><b>'+esc(String(item.title||''))+'</b><p>'+esc(String(item.detail||''))+'</p></article>';}
+    openSheet('📰 도시 일지',html);
+  }
+  function setWatch(on){
+    if(!state||!activeZone().unlocked)return;
+    var b=$('watchBtn'),v=$('viewport');
+    if(on&&!watching){watchCamera={gx:cam.gx,gz:cam.gz,ppu:cam.ppuT};var z=activeZone(),r=z.rooms.find(function(q){return !!q.active;})||z.rooms[0];if(r){cam.gx=r.bx+1;cam.gz=r.by+1;cam.ppuT=clamp(Math.max(65,cam.ppuT*1.65),PPU_MIN,PPU_MAX);}watching=true;v.classList.add('watching');if(b){b.classList.add('active');b.textContent='종료';b.setAttribute('aria-label','작업 관찰 종료');}}
+    else if(!on&&watching){watching=false;v.classList.remove('watching');if(watchCamera){cam.gx=watchCamera.gx;cam.gz=watchCamera.gz;cam.ppuT=watchCamera.ppu;}if(b){b.classList.remove('active');b.textContent='관찰';b.setAttribute('aria-label','작업 관찰 모드');}}
+  }
   var saveTimer = 0;
 
   function defaultTruck() {
     return { st: 'idle', t: 0, id: 0, ld: 0, val: 0, cap: TRUCK_CAP, combo: 0, comboAt: 0,
-             loadT: 0, waitT: 0, lastId: 0, lastPay: 0, lastN: 0, settledId: 0 };
+             loadT: 0, waitT: 0, lastId: 0, lastPay: 0, lastN: 0, settledId: 0, contractN:0 };
   }
   var crewSeq = 0;
   function newCrew(zi, z, kind, idx) {
@@ -300,7 +407,7 @@
   }
   function newGame() {
     state = { gameId: GAME_ID, saveVersion: SAVE_VERSION, cash: START_CASH, cur: 0, seq: 0,
-              zones: [newZoneState(0), newZoneState(1), newZoneState(2), newZoneState(3), newZoneState(4)] };
+              zones: [newZoneState(0), newZoneState(1), newZoneState(2), newZoneState(3), newZoneState(4)], news:[], newsSeen:{}, network:newNetwork(),industry:newIndustry(0,0) };
     initZone(0, true);
     slotsDirty = true;
   }
@@ -367,6 +474,11 @@
       return null;
     }
     /* 정규화 */
+    obj.news = Array.isArray(obj.news)?obj.news.filter(function(n){return n&&typeof n.id==='string'&&typeof n.title==='string'&&typeof n.detail==='string';}).slice(0,24):[];
+    obj.newsSeen = obj.newsSeen&&typeof obj.newsSeen==='object'&&!Array.isArray(obj.newsSeen)?obj.newsSeen:{};
+    obj.network=cleanNetwork(obj.network);
+    // Allocate new token IDs above all restored IDs; fix old duplicate IDs without changing goods.
+    var usedTokenIds={};for(var ti0=0;ti0<5;ti0++){var tks=obj.zones[ti0].tokens;for(var tj0=0;tj0<tks.length;tj0++){var m=String((tks[tj0]&&tks[tj0].id)||'').match(/^tk(\d+)$/);if(m)tokenId=Math.max(tokenId,Number(m[1]));}}
     for (var i = 0; i < 5; i++) {
       var z = obj.zones[i];
       z.unlocked = !!z.unlocked;
@@ -388,6 +500,7 @@
       z.wh.lv = clamp(Math.round(Number(z.wh.lv) || 1), 1, WH_MAX_LV);
       z.wh.n = clamp(Math.floor(Number(z.wh.n) || 0), 0, whCapOf(z));
       z.wh.val = Math.max(0, Number(z.wh.val) || 0);
+      z.wh.contractN=i===2?clamp(Math.floor(Number(z.wh.contractN)||0),0,z.wh.n):0;
       z.wh.autoT = (typeof z.wh.autoT === 'number' && z.wh.autoT > 0.05 && z.wh.autoT <= AUTO_TRUCK_EVERY) ? z.wh.autoT : AUTO_TRUCK_EVERY;
       /* M6.8.4 살아있는 공장 — 트럭 사이클·청결도·운송/청소 직원(구 세이브는 기본값으로 보정) */
       if (!z.truck || typeof z.truck !== 'object') z.truck = defaultTruck();
@@ -397,12 +510,15 @@
       tr0.id = Math.max(0, Math.floor(Number(tr0.id) || 0));
       tr0.ld = clamp(Math.floor(Number(tr0.ld) || 0), 0, TRUCK_CAP);
       tr0.val = Math.max(0, Number(tr0.val) || 0);
+      tr0.contractN=i===2?clamp(Math.floor(Number(tr0.contractN)||0),0,tr0.ld):0;
       tr0.cap = TRUCK_CAP;
       tr0.combo = Math.max(0, Math.floor(Number(tr0.combo) || 0));
       tr0.comboAt = 0; tr0.loadT = 0; tr0.waitT = 0;
       tr0.lastId = Math.max(0, Math.floor(Number(tr0.lastId) || 0));
       tr0.lastPay = Math.max(0, Number(tr0.lastPay) || 0);
+      tr0.lastGross=Math.max(tr0.lastPay,Number(tr0.lastGross)||0);tr0.lastCost=tr0.lastGross-tr0.lastPay;
       tr0.lastN = Math.max(0, Math.floor(Number(tr0.lastN) || 0));
+      tr0.mode = i===2 && (tr0.mode==='air'||tr0.mode==='sea') ? tr0.mode : (i===2 ? tradeMode(z) : null);
       tr0.settledId = Math.max(0, Math.floor(Number(tr0.settledId) || 0));   /* shipmentId/shipment 단위 단일 커밋 — 완료 ID 재정산 금지 */
       if (tr0.st === 'idle' || tr0.st === 'depart') tr0.settledId = Math.max(tr0.settledId, tr0.lastId || 0, tr0.id || 0);
       else if (tr0.settledId >= tr0.id) tr0.settledId = tr0.id - 1;   /* 아직 정산 전인 voyage */
@@ -450,16 +566,19 @@
       }
       autoSeatSoft(i, z);
       if (i === SOFT_ZONE) normalizeSoftZone(i, z, obj);
+      z.tokens=z.tokens.filter(function(t){return t&&typeof t==='object';});
       for (var t2 = 0; t2 < z.tokens.length; t2++) {
         var tk = z.tokens[t2];
+        if(!tk.id||usedTokenIds[tk.id])tk.id='tk'+(++tokenId);usedTokenIds[tk.id]=1;
+        tk.contract=i===2&&tk.contract===true;
         tk.path = []; tk.pi = 0;
         tk.tier = clamp(Math.round(Number(tk.tier) || 0), 0, tiersOf(i).length - 1);
         if (tk.state === 'hold') { tk.state = 'move'; tk.dest = 'dock'; tk.roomUid = null; tk.x = (z.dock ? z.dock.nx : 0) + 0.5; tk.y = (z.dock ? z.dock.ny : 0) + 0.5; tk.path = []; tk.pi = 0; }
         if (!tk.uid) tk.uid = 't' + (++obj.seq);
         if (tk.state === 'process') {
           var tr = z.rooms.filter(function (rr) { return rr.uid === tk.roomUid; })[0];
-          if (!tr) { z.tokens.splice(t2, 1); t2--; continue; }
-          tr.active = tk.id;
+          if (!tr) { if(tk.contract)obj.network.pending++;z.tokens.splice(t2, 1); t2--; continue; }
+          if(tr.active){tk.state='queue';tk.prog=0;}else tr.active = tk.id;
         } else if (tk.state === 'move') {
           var dest = null;
           if (tk.dest === 'dock' && z.dock) dest = [z.dock.nx, z.dock.ny];
@@ -468,15 +587,19 @@
         }
       }
     }
+    // Reconcile malformed legacy counts fail-safe, never add cash or grant completed orders.
+    var np=networkProgress(obj),known=np.moving+np.stock+np.loaded+np.fulfilled;
+    obj.network.issued=Math.max(known,np.issued);obj.network.pending=obj.network.issued-known;
+    obj.industry=cleanIndustry(obj.industry,obj);
     return obj;
   }
 
   function saveNow(force) {
-    if (!state) return false;
+    if (!state||storageUncertain) return false;
     if (holdSave && !force) return false;
     try {
       var out = { gameId: GAME_ID, saveVersion: SAVE_VERSION, cash: state.cash, cur: state.cur, seq: state.seq,
-                  savedAt: Date.now(), zones: state.zones.map(function (z) {
+                  savedAt: Date.now(), news:newsList(state).slice(0,24), newsSeen:state.newsSeen,network:networkOf(state),industry:industryOf(state), zones: state.zones.map(function (z) {
         return { unlocked: z.unlocked, corridor: z.corridor, dock: z.dock,
                  rooms: z.rooms.map(function (r) { var o = { uid: r.uid, defId: r.defId, bx: r.bx, by: r.by, doorSide: r.doorSide, lv: r.lv, order: r.order, done: r.done, tag: r.tag, tier: r.tier || 0 };
                    if (r.seats) o.seats = r.seats.map(function (s) { return { st: s.st, uid: s.uid || null, kind: s.kind || null, role: s.role || null }; });
@@ -488,18 +611,26 @@
                    if (s.cname) so.cname = s.cname;
                    if (s.cemoji) so.cemoji = s.cemoji;
                    return so; }),
-                 tokens: z.tokens.map(function (t) { return { id: t.id, uid: t.uid, roomUid: t.roomUid, state: t.state, prog: t.prog, paid: t.paid, x: t.x, y: t.y, dest: t.dest, tier: t.tier || 0 }; }),
+                 tokens: z.tokens.map(function (t) { return { id: t.id, uid: t.uid, roomUid: t.roomUid, state: t.state, prog: t.prog, paid: t.paid, x: t.x, y: t.y, dest: t.dest, tier: t.tier || 0,contract:!!t.contract }; }),
                  shipped: z.shipped, earned: z.earned, spawnT: z.spawnT,
-                 wh: { lv: z.wh.lv, n: z.wh.n, val: z.wh.val, autoT: z.wh.autoT },
+                 wh: { lv: z.wh.lv, n: z.wh.n, val: z.wh.val, autoT: z.wh.autoT,contractN:z.wh.contractN||0 },
                  truck: { st: z.truck.st, t: z.truck.t, id: z.truck.id, ld: z.truck.ld, val: z.truck.val,
-                          combo: z.truck.combo, lastId: z.truck.lastId, lastPay: z.truck.lastPay, lastN: z.truck.lastN,
-                          settledId: z.truck.settledId || 0 },
+                          combo: z.truck.combo, lastId: z.truck.lastId, lastPay: z.truck.lastPay, lastGross:z.truck.lastGross||z.truck.lastPay||0,lastCost:z.truck.lastCost||0,lastN: z.truck.lastN,
+                          settledId: z.truck.settledId || 0, mode: z.truck.mode || null,contractN:z.truck.contractN||0 },
                  clean: z.clean,
                  crew: (z.crew || []).map(function (c) { return { uid: c.uid, kind: c.kind, x: c.x, y: c.y }; }),
-                 proj: serializeProj(z) };
+                 proj: serializeProj(z), draft: serializeDraft(z) };
       }) };
-      localStorage.setItem(SAVE_KEY, JSON.stringify(out));
-      return true;
+      var encoded=JSON.stringify(out),previous=localStorage.getItem(SAVE_KEY),back,known=false;
+      try{localStorage.setItem(SAVE_KEY,encoded);}catch(writeError){}
+      try{back=localStorage.getItem(SAVE_KEY);known=true;}catch(readError){}
+      if(known&&back===encoded)return true;
+      if(known&&back===previous)return false;
+      // If a store implementation silently corrupts/loses a write, restore exactly the previous value.
+      try{if(previous===null)localStorage.removeItem(SAVE_KEY);else localStorage.setItem(SAVE_KEY,previous);
+        if(localStorage.getItem(SAVE_KEY)===previous)return false;
+      }catch(restoreError){}
+      storageUncertain=true;return false;
     } catch (e) { return false; }
   }
   function queueSave() {
@@ -508,6 +639,16 @@
     saveTimer = setTimeout(function () { saveNow(); }, 600);
   }
   function userActed() { holdSave = false; }
+  function beginAction(){
+    var snap={state:JSON.parse(JSON.stringify(state)),hold:holdSave,crew:crewSeq,token:tokenId};userActed();return snap;
+  }
+  function rollbackAction(snap){
+    state=snap.state;holdSave=snap.hold;crewSeq=snap.crew;tokenId=snap.token;slotsDirty=true;
+    renderHUD();renderDock();renderRail();if(!activeZone().unlocked)showLock(state.cur);if($('newsBtn')&&!state.news.length)$('newsBtn').classList.remove('fresh');
+    toast(saveFaultMsg());return false;
+  }
+  function commitAction(snap){return saveNow()?true:rollbackAction(snap);}
+
 
   /* ======================================================================
    * 4) 구역 지오메트리 · 슬롯 (호텔 m63_simple_ux 슬롯 탭 건설 계승)
@@ -682,7 +823,7 @@
    * 5) 시뮬레이션 — 작업 토큰(생성→대기→공정→다음 공정→출고) + 작업자/로봇 AI
    * ====================================================================== */
   var tokenId = 0;
-  var floatList = [];
+  var floatList=[],incomeFloats={},receiptDiag={sumIn:0,sumShown:0,events:0,merged:0};
   var truckFx = [];
 
   function addStaff(zi, kind, tx, ty) {
@@ -700,6 +841,7 @@
     if (path === null) return;
     var t = { id: 'tk' + (++tokenId), uid: 't' + (++state.seq), roomUid: firstRoom.uid, state: 'move', dest: 'room',
               prog: 0, paid: 0, x: z.dock.nx + 0.5, y: z.dock.ny + 0.5, path: path, pi: 0, tier: tierIndex(zi, firstRoom) };
+    if(zi===2&&networkOf(state).pending>0){t.contract=true;state.network.pending--;}
     z.tokens.push(t);
   }
 
@@ -719,8 +861,10 @@
   }
 
   function addFloatAt(wx, wz, txt, color, zi, ttl) {
-    floatList.push({ x: wx, z: wz, txt: txt, color: color || '#ffe08a', t0: nowMs(), ttl: ttl || 1300, zi: (zi === undefined ? state.cur : zi) });
-    if (floatList.length > 22) floatList.shift();
+    zi=zi===undefined?state.cur:zi;var now=nowMs(),m=String(txt).match(/(?:^|\s)\+([\d,]+)원$/);
+    if(m){var amt=Number(m[1].replace(/,/g,''));if(amt>0){var q=incomeFloats[zi];receiptDiag.sumIn+=amt;receiptDiag.events++;if(q&&now-q.start<850){q.amount+=amt;q.t0=now;receiptDiag.merged++;}else incomeFloats[zi]={amount:amt,start:now,t0:now};receiptDiag.sumShown+=amt;return;}}
+    floatList=floatList.filter(function(f){return f.zi!==zi;});
+    floatList.push({x:wx,z:wz,txt:txt,color:color||'#ffe08a',t0:now,ttl:ttl||1300,zi:zi});
   }
 
   /* M6.8.1 출고 창고(버퍼) — 완성 박스가 적재되고, 자동 트럭이 도착해 운송직원이 싣고 출발하면 정산된다 */
@@ -728,8 +872,8 @@
     var wh = z.wh; if (!wh) return true;
     if (wh.n >= whCapOf(z)) return false;            /* 창고 만적 → 도크 앞 대기(hold) */
     var pay = Math.round(t.paid || 0);
-    wh.n += 1; wh.val += pay;
-    if (z.dock && wh.n % 2 === 1) addFloatAt(z.dock.nx + 0.5, z.dock.ny + 0.35, '📦 +' + fmt(pay), '#9fe8ff', zi, 900);
+    wh.n += 1; wh.val += pay;if(zi===2&&t.contract)wh.contractN=(wh.contractN||0)+1;
+    // Pending receipts displayed only in warehouse information.
     return true;
   }
 
@@ -743,36 +887,38 @@
     var tr = z.truck; if (!z.wh || z.wh.n <= 0) return false;
     if (tr.st !== 'idle') return false;
     tr.id = (tr.id || 0) + 1;
-    tr.st = 'arrive'; tr.t = 0; tr.ld = 0; tr.val = 0; tr.loadT = 0; tr.waitT = 0;
+    tr.st = 'arrive'; tr.mode=zi===2?tradeMode(z):null; tr.t = 0; tr.ld = 0; tr.val = 0;tr.contractN=0; tr.loadT = 0; tr.waitT = 0;
     tr.settledId = tr.id - 1;
     sfx('tap');
     return true;
   }
   function settleTruck(zi, z) {
-    var tr = z.truck; if (!tr) return 0;
-    if (tr.settledId === tr.id) return 0;
-    var pay = Math.round(tr.val || 0), n = tr.ld || 0;
-    tr.settledId = tr.id;
-    if (pay <= 0 && n <= 0) return 0;
-    state.cash += pay; z.shipped += n; z.earned += pay;
-    tr.lastId = tr.id; tr.lastPay = pay; tr.lastN = n;
-    tr.combo = (n >= TRUCK_CAP) ? ((tr.combo || 0) + 1) : 0;
-    if (tr.combo >= 2) tr.comboAt = nowMs();
-    lastSettle = { id: tr.id, pay: pay, n: n, at: nowMs(), zi: zi };
-    if (z.dock) addFloatAt(z.dock.x + 0.95, z.dock.y + 1.35, '🚚 +' + fmt(pay) + '원', '#ffe066', zi, 1900);
-    truckFx.push({ zi: zi, t0: nowMs(), dur: 1500, pay: pay, n: n, voyage: tr.id, arc: true });
-    if (truckFx.length > 8) truckFx.shift();
-    cashPulse = { from: state.cash - pay, to: state.cash, t0: nowMs(), dur: 800 };
-    sfx('coin');
-    z.wh.autoT = AUTO_TRUCK_EVERY;
-    saveNow();   /* 출고 정산과 같은 순간에 저장 — reload 이중 입금 0건 */
-    return pay;
+    var tr = z.truck; if (!tr || tr.settledId===tr.id) return 0;
+    var part=settlementParts(zi,z,tr.val),n=tr.ld||0;
+    var snapshot={cash:state.cash,shipped:z.shipped,earned:z.earned,truck:Object.assign({},tr),autoT:z.wh.autoT,news:newsSnapshot(),network:Object.assign({},networkOf(state)),industry:JSON.parse(JSON.stringify(industryOf(state)))};
+    part=businessSettlement(zi,z,n,part);var pay=part.net;
+    tr.settledId=tr.id;
+    if(pay<=0&&n<=0)return 0;
+    state.cash+=pay;z.shipped+=n;z.earned+=pay;tr.lastId=tr.id;tr.lastPay=pay;tr.lastGross=part.gross;tr.lastCost=part.cost;tr.lastN=n;
+    tr.combo=n>=TRUCK_CAP?((tr.combo||0)+1):0;if(tr.combo>=2)tr.comboAt=nowMs();
+    z.wh.autoT=AUTO_TRUCK_EVERY;
+    headline('first-settle-'+zi,ZONES[zi].name+' 첫 '+workflow(zi).done,workflow(zi).unit+' '+n+'건 완료 · 순수익 '+fmt(pay)+'원');
+    if(zi===0)networkIssue(n);if(zi===2)networkSettle(tr,n,pay);
+    cityStoryLinks();
+    if(!saveNow()){
+      state.cash=snapshot.cash;z.shipped=snapshot.shipped;z.earned=snapshot.earned;Object.assign(tr,snapshot.truck);
+      z.wh.autoT=snapshot.autoT;state.network=snapshot.network;state.industry=snapshot.industry;restoreNewsSnapshot(snapshot.news);tr.st='ready';tr.t=Math.max(0,TRUCK_READY_T-.25);warnSave();return 0;
+    }
+    lastSettle={id:tr.id,pay:pay,n:n,at:nowMs(),zi:zi,gross:part.gross,cost:part.cost};
+    if(z.dock)addFloatAt(z.dock.x+.95,z.dock.y+1.35,workflow(zi).symbol+' +'+fmt(pay)+'원','#ffe066',zi,1900);
+    truckFx.push({zi:zi,t0:nowMs(),dur:1500,pay:pay,n:n,voyage:tr.id,arc:true});if(truckFx.length>8)truckFx.shift();
+    cashPulse={from:state.cash-pay,to:state.cash,t0:nowMs(),dur:800};sfx('coin');return pay;
   }
   function tickTruck(zi, z, dt) {
     var tr = z.truck; if (!tr || tr.st === 'idle') return;
     tr.t += dt;
     if (tr.st === 'arrive') {
-      if (tr.t >= TRUCK_ARRIVE_T) { tr.st = 'load'; tr.t = 0; tr.loadT = 0; tr.waitT = 0; }
+      if (tr.t >= serviceTime(zi,z,TRUCK_ARRIVE_T)) { tr.st = 'load'; tr.t = 0; tr.loadT = 0; tr.waitT = 0; }
     } else if (tr.st === 'load') {
       tr.loadT += dt; tr.waitT += dt;
       var cap = tr.cap || TRUCK_CAP;
@@ -783,7 +929,7 @@
     } else if (tr.st === 'ready') {
       if (tr.t >= TRUCK_READY_T) { tr.st = 'depart'; tr.t = 0; settleTruck(zi, z); }   /* 먼저 depart 로 전이한 뒤 정산·저장(저장본이 ready 면 재정산 위험) */
     } else if (tr.st === 'depart') {
-      if (tr.t >= TRUCK_DEPART_T) { tr.st = 'idle'; tr.t = 0; tr.ld = 0; tr.val = 0; }
+      if (tr.t >= serviceTime(zi,z,TRUCK_DEPART_T)) { tr.st = 'idle'; tr.t = 0; tr.ld = 0; tr.val = 0;tr.contractN=0; }
     }
   }
 
@@ -877,6 +1023,7 @@
           var v = Math.min(c.boxVal || 0, Math.round(z.wh.val));
           z.wh.n -= 1; z.wh.val = Math.max(0, Math.round(z.wh.val) - v);
           tr.ld = (tr.ld || 0) + 1; tr.val = Math.round(tr.val || 0) + v; tr.waitT = 0;
+          if(zi===2&&(z.wh.contractN||0)>0){z.wh.contractN--;tr.contractN=(tr.contractN||0)+1;}
           addFloatAt(truckPt.x, truckPt.y - 0.2, '📦 ' + tr.ld + '/' + (tr.cap || TRUCK_CAP), '#9fe8ff', zi, 800);
           sfx('tap');
         }
@@ -1006,6 +1153,7 @@
         at.paid += roomPer(zi, rm, def); at.prog = 0;
         at.tier = tierIndex(zi, rm);
         rm.active = null; rm.done = (rm.done || 0) + 1;
+        if(zi===3)gameWork(rm);
         var idx = route.indexOf(rm); var nxt = (idx >= 0) ? route[idx + 1] : null;
         if (nxt) {
           var nd = roomDoor(nxt);
@@ -1209,7 +1357,7 @@
   }
 
   function tick(dt) {
-    if (!state) return;
+    if (!state||storageUncertain) return;
     for (var zi = 0; zi < 5; zi++) tickZone(zi, state.zones[zi], dt);
     var now = nowMs();
     for (var i = floatList.length - 1; i >= 0; i--) if (now - floatList[i].t0 > floatList[i].ttl) floatList.splice(i, 1);
@@ -1228,13 +1376,14 @@
     for (var i = 0; i < sl.length; i++) if (sl[i].x === x && sl[i].y === y) { ok = true; break; }
     if (!ok) return false;
     if (state.cash < CORRIDOR_COST) { toast('💰 잔액이 부족해요 (' + fmt(CORRIDOR_COST) + '원 필요)'); return false; }
-    userActed();
+    var actionSnap=beginAction();
     state.cash -= CORRIDOR_COST;
     z.corridor.push([x, y]);
     slotsDirty = true;
+    if(!commitAction(actionSnap))return false;
     addFloatAt(x + 0.5, y + 0.5, '-' + fmt(CORRIDOR_COST) + '원', '#ff9a9a');
     toast('🛣️ 작업 통로 +1칸 (-' + fmt(CORRIDOR_COST) + '원)');
-    sfx('tap'); renderHUD(); renderDock(); saveNow();
+    sfx('tap'); renderHUD(); renderDock();
     return true;
   }
 
@@ -1245,15 +1394,16 @@
     if (!slot) { toast('지금은 지을 수 없는 자리예요'); return false; }
     var def = facDef(zi, defId); if (!def) return false;
     if (state.cash < def.cost) { toast('💰 잔액 부족 — ' + fmt(def.cost) + '원 필요'); return false; }
-    userActed();
+    var actionSnap=beginAction();
     state.cash -= def.cost;
     var order = 1; for (var r = 0; r < z.rooms.length; r++) if ((z.rooms[r].order || 0) >= order) order = z.rooms[r].order + 1;
     z.rooms.push({ uid: 'r' + (++state.seq), defId: defId, bx: slot.bx, by: slot.by, doorSide: slot.side, lv: 1, order: order, active: null, done: 0 });
     if (isSoftDef(def)) ensureSeats(z.rooms[z.rooms.length - 1]);
     slotsDirty = true;
+    if(!commitAction(actionSnap))return false;
     addFloatAt(slot.wx, slot.wz, '-' + fmt(def.cost) + '원', '#ff9a9a');
     toast('🏗️ ' + def.name + ' 완공! (-' + fmt(def.cost) + '원)');
-    sfx('build'); renderHUD(); renderDock(); saveNow();
+    sfx('build'); renderHUD(); renderDock();
     return true;
   }
 
@@ -1264,12 +1414,13 @@
     if (r.lv >= MAX_LV) { toast('이미 최고 레벨이에요'); return false; }
     var cost = upgradeCost(r, def);
     if (state.cash < cost) { toast('💰 잔액 부족 — ' + fmt(cost) + '원 필요'); return false; }
-    userActed();
+    var actionSnap=beginAction();
     state.cash -= cost; r.lv++;
+    if(!commitAction(actionSnap))return false;
     r._fxAt = nowMs(); r._fxLabel = '⬆️ Lv.' + r.lv + ' 업그레이드!'; r._fxColor = '#9fe8ff';
     addFloatAt(r.bx + 1, r.by + 1, 'Lv.' + r.lv + '!', '#9fe8ff');
     toast('⬆️ ' + def.name + ' Lv.' + r.lv + ' (-' + fmt(cost) + '원)');
-    sfx('upgrade'); renderHUD(); if (!noSheet) openRoomModal(uid); saveNow();
+    sfx('upgrade'); renderHUD(); if (!noSheet) openRoomModal(uid);
     return true;
   }
 
@@ -1277,7 +1428,7 @@
     var zi = state.cur, z = activeZone(); if (!z.unlocked) return false;
     var k = STAFF_KINDS[kind]; if (!k) return false;
     if (state.cash < k.cost) { toast('💰 잔액 부족 — ' + fmt(k.cost) + '원 필요'); return false; }
-    userActed();
+    var actionSnap=beginAction();
     state.cash -= k.cost;
     var d = z.dock || { nx: z.corridor[0] ? z.corridor[0][0] : 0, ny: z.corridor[0] ? z.corridor[0][1] : 0 };
     var tx = d.nx, ty = d.ny;
@@ -1291,9 +1442,11 @@
       var s = addStaff(zi, kind, tx, ty);
       if (s) { s.x = tx + 0.5; s.y = ty + 0.5; }
     }
-    addFloatAt(tx + 0.5, ty + 0.5, '-' + fmt(k.cost) + '원', '#ff9a9a');
+    headline('hire-'+zi,ZONES[zi].name+' 첫 직원','첫 출근! '+k.name+'이(가) 업무를 시작했어요.');
+    if(!commitAction(actionSnap))return false;
+    addFloatAt(tx+.5,ty+.5,'-'+fmt(k.cost)+'원','#ff9a9a');
     toast('👷 ' + k.name + ' 고용! (-' + fmt(k.cost) + '원)');
-    sfx('hire'); renderHUD(); renderDock(); saveNow();
+    sfx('hire'); renderHUD(); renderDock();
     return true;
   }
 
@@ -1310,21 +1463,22 @@
     var kd = kind || SEAT_HIRE_KIND; var k = STAFF_KINDS[kd];
     if (!k || !isSeatStaffKind(kd)) return false;
     if (state.cash < k.cost) { toast('💰 잔액 부족 — ' + fmt(k.cost) + '원 필요'); return false; }
-    userActed();
+    var actionSnap=beginAction();
     /* 단일 저장 커밋: 채용비 차감 + 자리 예약(reserved) + 직원 생성 → saveNow() 한 번 */
     state.cash -= k.cost;
     var dd = roomDoor(r);
     var s = addStaff(zi, kd, dd.cx, dd.cy);
-    if (!s) { state.cash += k.cost; return false; }
+    if(!s)return rollbackAction(actionSnap);
     s.x = dd.cx + 0.5; s.y = dd.cy + 0.5; s.vx = 0; s.vy = 0;
     s.state = 'seatwalk'; s.roomUid = null; s.patrolRoom = null; s.seatT = 0;
     /* M6.9.0: 직접 훅 채용에도 역할·스탯 자동 부여(worker→💻 프로그래머 · engineer→💡 기획자, 일반 등급) */
     s.role = defaultRoleForKind(kd); s.grade = 'normal'; s.stats = softBaseStats(s.role, 'normal');
     seat.st = 'reserved'; seat.uid = s.uid; seat.kind = kd; seat.role = s.role; seat.t = 0; seat.flash = 0;
-    var gainTx = SEAT_GAIN_TXT[clamp(softSeatedCount(r), 0, SOFT_SEATS - 1)].replace('지금 ', '');
+    var gainTx = SEAT_GAIN_TXT[clamp(Math.max(0,softSeatedCount(r)+softReservedCount(r)-1), 0, SOFT_SEATS - 1)].replace('지금 ', '');
+    if(!commitAction(actionSnap))return false;
     addFloatAt(dd.cx + 0.5, dd.cy + 0.5, '-' + fmt(k.cost) + '원', '#ff9a9a', zi, 1300);
     toast('🪑 ' + def.name + ' ' + (idx + 1) + '번 자리 채용! 처리 속도 ' + gainTx + ' (-' + fmt(k.cost) + '원)');
-    sfx('hire'); renderHUD(); renderDock(); saveNow();
+    sfx('hire'); renderHUD(); renderDock();
     return true;
   }
   function seatFire(roomUid, idx) {
@@ -1333,13 +1487,14 @@
     var def = roomDef(zi, r); if (!isSoftDef(def)) return false;
     var sts = ensureSeats(r); idx = Number(idx);
     var seat = sts[idx]; if (!seat || seat.st === 'empty') return false;
-    var uid = seat.uid;
+    var actionSnap=beginAction();var uid = seat.uid;
     for (var i = z.staff.length - 1; i >= 0; i--) if (z.staff[i].uid === uid) z.staff.splice(i, 1);
     softSeatClear(seat);
+    if(!commitAction(actionSnap))return false;
     var pw = softSeatWorldPos(r, idx);
     addFloatAt(pw.x, pw.y - 0.1, '모니터 OFF', '#b9c6e6', zi, 1500);
     toast('🧹 해고 완료 — ' + def.name + ' ' + (idx + 1) + '번 자리 비움 (모니터 OFF)');
-    sfx('tap'); renderHUD(); renderDock(); saveNow();
+    sfx('tap'); renderHUD(); renderDock();
     return true;
   }
   function openSeatModal(roomUid, idx) {
@@ -1374,7 +1529,7 @@
     }
     var n = softSeatedCount(r), res = softReservedCount(r), full = softSeatFull(r);
     var kind = SEAT_HIRE_KIND, k = STAFF_KINDS[kind];
-    var gain = SEAT_GAIN_TXT[clamp(n, 0, SOFT_SEATS - 1)];
+    var gain = SEAT_GAIN_TXT[clamp(n+res, 0, SOFT_SEATS - 1)];
     var gainShort = gain.replace('지금 ', '');
     var poor = state.cash < k.cost, shortAmt = poor ? Math.ceil(k.cost - state.cash) : 0;
     var pctNow = Math.round(SEAT_MUL[clamp(n, 0, SOFT_SEATS)] * 100);
@@ -1418,16 +1573,20 @@
     var z = state.zones[zi]; if (!z || z.unlocked) return false;
     var cost = ZONES[zi].unlock || 0;
     if (state.cash < cost) { toast('💰 해금비 부족 — ' + fmt(cost) + '원 필요'); return false; }
-    userActed();
+    var actionSnap=beginAction();
     state.cash -= cost; z.unlocked = true; initZone(zi, false);
     slotsDirty = true;
+    headline('unlock-'+zi,ZONES[zi].name+' 오픈','새 산업이 열렸어요. 첫 시설과 직원을 배치해 보세요.');
+    if(!commitAction(actionSnap))return false;
     toast('🔓 ' + (ZONES[zi].no) + '구역 ' + ZONES[zi].name + ' 해금!');
-    sfx('unlock'); renderHUD(); renderRail(); renderDock(); hideLock(); centerCamera(); saveNow();
+    sfx('unlock'); renderHUD(); renderRail(); renderDock(); hideLock(); centerCamera();
     return true;
   }
 
   function switchZone(i) {
     if (i < 0 || i > 4) return;
+    if(watching)setWatch(false);
+    if(state.cur!==i&&!storageUncertain){var el=$('toast');if(el)el.hidden=true;clearTimeout(toastTimer);}
     state.cur = i;
     slotsDirty = true;
     try { closeBnGuide(); } catch (e) {}
@@ -1446,17 +1605,18 @@
     var cur = tierIndex(zi, r);
     if (cur === ti) { toast('이미 생산 중인 제품이에요'); return false; }
     if (t.cost > 0 && state.cash < t.cost) { toast('💰 잔액 부족 — ' + fmt(t.cost) + '원 필요'); return false; }
-    userActed();
+    var actionSnap=beginAction();
     if (t.cost > 0) state.cash -= t.cost;
     r.tier = ti;
     r._fxAt = nowMs(); r._fxLabel = '✨ NEW ' + t.name + ' ×' + t.mul.toFixed(1); r._fxColor = t.color;
     /* 대기 중·작업 중인 상자도 새 티어 색·모양으로 바로 바뀌어 컨베이어 위에서 즉시 보인다 */
     for (var i = 0; i < z.tokens.length; i++) { var tk = z.tokens[i]; if (tk.roomUid === r.uid) tk.tier = ti; }
+    if(!commitAction(actionSnap))return false;
     addFloatAt(r.bx + 1, r.by + 1, '✨ ' + t.name + ' ×' + t.mul.toFixed(1), '#9fe8ff', zi, 2000);
     if (t.cost > 0) addFloatAt(r.bx + 1, r.by + 1, '-' + fmt(t.cost) + '원', '#ff9a9a', zi, 1500);
     toast('🔄 ' + (def ? def.name : '공정실') + ' → ' + t.name + ' (×' + t.mul.toFixed(1) + ') 즉시 교체!');
     sfx('upgrade');
-    renderHUD(); openRoomModal(uid); saveNow();
+    renderHUD(); openRoomModal(uid);
     return true;
   }
 
@@ -1466,17 +1626,18 @@
     if (wh.lv >= WH_MAX_LV) { toast('🗃️ 창고가 이미 최고 레벨이에요'); return false; }
     var cost = whUpCost(z);
     if (state.cash < cost) { toast('💰 잔액 부족 — ' + fmt(cost) + '원 필요'); return false; }
-    userActed();
+    var actionSnap=beginAction();
     state.cash -= cost; wh.lv += 1;
+    if(!commitAction(actionSnap))return false;
     if (zi === SOFT_ZONE) {
       if (z.dock) addFloatAt(z.dock.nx + 0.5, z.dock.ny + 0.5, '🖥️ 서버 Lv.' + wh.lv + ' (' + whCapOf(z) + '칸)', '#9fe8ff', zi, 1700);
-      toast('🖥️ 서버 용량 확장! ' + whCapOf(z) + '칸 · 틱당 ' + fmt(whCapOf(z) * SOFT_SERVER_CAP_UNIT) + '원 (-' + fmt(cost) + '원)');
-      sfx('upgrade'); renderHUD(); if (!noSheet) openServerModal(); saveNow();
+      toast('🖥️ 서버 용량 확장! ' + whCapOf(z) + '칸 · 틱당 ' + fmt(softServerCap(z) * SOFT_SERVER_CAP_UNIT) + '원 (-' + fmt(cost) + '원)');
+      sfx('upgrade'); renderHUD(); if (!noSheet) openServerModal();
       return true;
     }
     if (z.dock) addFloatAt(z.dock.nx + 0.5, z.dock.ny + 0.5, '🏭 창고 Lv.' + wh.lv + ' (' + whCapOf(z) + '칸)', '#9fe8ff', zi, 1700);
     toast('🏭 출고 창고 확장! 적재 ' + whCapOf(z) + '칸 (-' + fmt(cost) + '원)');
-    sfx('upgrade'); renderHUD(); if (!noSheet) openWhModal(); saveNow();
+    sfx('upgrade'); renderHUD(); if (!noSheet) openWhModal();
     return true;
   }
 
@@ -1564,8 +1725,10 @@
       var tcap = topRoom ? capacityWeight(topRoom) : 0;
       out.push({ key: 'conv', kind: 'conveyor', level: 'warn', sev: 450 + Math.min(20, topQ),
         roomUid: topRoom ? topRoom.uid : null, qc: topQ, w: tw, capW: tcap, auto: !!(td && td.auto), defId: topRoom ? topRoom.defId : null, tokens: z.tokens.length,
-        cause: 'conveyor_jam', causeLabel: '🛤️ 컨베이어 정체',
-        name: '컨베이어', icon: '🛤️', guide: '🛤️ 컨베이어 정체 · 투입 ' + z.tokens.length + '/' + MAX_TOKENS + '건 꽉 참 → 막힌 공정실부터 풀기', short: '컨베이어 정체' });
+        cause: zi===0?'conveyor_jam':'queue_jam',causeLabel:zi===0?'🛤️ 컨베이어 정체':zi===2?'🚚 하역 대기':'👥 고객 대기',
+        name:zi===0?'컨베이어':zi===2?'하역 동선':'고객 대기열',icon:zi===0?'🛤️':zi===2?'🚚':'👥',
+        guide:(zi===0?'🛤️ 컨베이어 정체':zi===2?'🚚 하역 대기':'👥 고객 대기')+' · '+z.tokens.length+'/'+MAX_TOKENS+'건 → 처리 시설의 병목부터 풀기',
+        short:zi===0?'컨베이어 정체':zi===2?'하역 대기':'고객 대기' });
     }
     out.sort(function (a, b) { return (b.sev - a.sev) || (a.key < b.key ? -1 : (a.key > b.key ? 1 : 0)); });
     return out;
@@ -1604,7 +1767,7 @@
     if (isSoftDef(def)) {
       /* M6.8.8 소프트 공정실 — 빈 책상 채용(원터치) + 업그레이드 */
       var sOpen = softSeatOpen(r);
-      if (sOpen >= 0) add({ act: 'seatHire', uid: r.uid, kind: SEAT_HIRE_KIND, icon: '🧑‍💻', label: '개발자 채용', eff: '처리 속도 ' + SEAT_GAIN_TXT[clamp(softSeatedCount(r), 0, SOFT_SEATS - 1)].replace('지금 ', ''), cost: STAFF_KINDS[SEAT_HIRE_KIND].cost, primary: true });
+      if (sOpen >= 0) add({ act: 'seatHire', uid: r.uid, kind: SEAT_HIRE_KIND, icon: '🧑‍💻', label: '개발자 채용', eff: '예약 포함 착석 시 ' + SEAT_GAIN_TXT[clamp(softSeatedCount(r)+softReservedCount(r), 0, SOFT_SEATS - 1)].replace('지금 ', ''), cost: STAFF_KINDS[SEAT_HIRE_KIND].cost, primary: true });
       if (!maxed) add({ act: 'upgrade', uid: r.uid, icon: '⬆️', label: '업그레이드', eff: '처리 +22%', cost: upCost, primary: sOpen < 0 });
       return acts;
     }
@@ -1888,7 +2051,8 @@
   function thumbStyle(key, boxW, boxH) {
     /* M6.8.2: 오버레이 아틀라스(산업용 설비) 우선 → 없으면 기존 m671 아틀라스 */
     var A = null, rc = null;
-    if (OVERLAY && OVERLAY.sprites) { rc = sprRecOf(OVERLAY, key); if (rc) A = OVERLAY; }
+    if (INDUSTRY && INDUSTRY.sprites) { rc = sprRecOf(INDUSTRY,key); if(rc) A=INDUSTRY; }
+    if (!rc && OVERLAY && OVERLAY.sprites) { rc = sprRecOf(OVERLAY, key); if (rc) A = OVERLAY; }
     if (!rc && ATLAS && ATLAS.sprites) { rc = sprRecOf(ATLAS, key); if (rc) A = ATLAS; }
     if (!rc) return '';
     var c = { x: rc[0] * A.cw, y: rc[1] * A.ch };
@@ -1896,6 +2060,7 @@
     var bw = A.w * k, bh = A.h * k;
     var offY = -(c.y * k) - (A.ch * k - boxH) / 2;
     var st = 'background-size:' + bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px;background-position:' + (-c.x * k).toFixed(1) + 'px ' + offY.toFixed(1) + 'px;';
+    if (A===INDUSTRY && INDUSTRY.uri) st='background-image:url('+INDUSTRY.uri+');'+st;
     if (A === OVERLAY && OVERLAY.uri) st = 'background-image:url(' + OVERLAY.uri + ');' + st;
     return st;
   }
@@ -1906,17 +2071,17 @@
     curSlotKey = slotKey;
     ensureThumbCss();
     var sc = ZONES[zi];
-    var html = '<div class="sheet-note">빈 자리 ✨ 원터치로 붙이는 ' + esc(sc.name) + ' 공정실 · 결제 후 잔액 ' + fmt(state.cash) + '원</div>';
+    var html = '<div class="sheet-note">빈 자리 ✨ 원터치로 붙이는 ' + esc(sc.name) + ' 공정실 · 현재 잔액 ' + fmt(state.cash) + '원</div>';
     for (var i = 0; i < sc.facs.length; i++) {
       var f = sc.facs[i]; var poor = state.cash < f.cost;
       html += '<button class="card' + (poor ? ' poor' : '') + '" type="button" data-act="build" data-def="' + f.id + '">' +
         '<span class="thumb" style="' + thumbStyle(f.spr, 54, 74) + '"></span>' +
         '<span class="c-main"><span class="c-name">' + esc(f.name) + '</span>' +
         '<span class="c-meta">💰 ' + fmt(f.cost) + '원 · ⏱ ' + f.proc.toFixed(1) + '초 · +' + fmt(f.per) + '원/건' + (f.auto ? ' · 🤖 무인' : '') + '</span>' +
-        '<span class="c-desc">' + esc(f.desc) + ' · 대기열이 쌓이면 작업자를 붙이세요</span></span>' +
+        '<span class="c-desc">' + esc(f.desc) + (zi===SOFT_ZONE&&f.id==='server'?' · 서버 +10칸 · 판매 상한 +600원/틱':' · 대기열이 쌓이면 작업자를 붙이세요') + '</span></span>' +
         '<span class="c-cta">짓기</span></button>';
     }
-    openSheet('🏗️ 공정실 짓기 — ' + esc(sc.name), html);
+    openSheet('🏗️ 시설 추가 — ' + esc(sc.name), html);
   }
 
   function openRoomModal(uid) {
@@ -1994,22 +2159,24 @@
     var wh = z.wh, cap = whCapOf(z), lv = wh.lv;
     var tr0 = z.truck || defaultTruck();
     var frac = cap > 0 ? wh.n / cap : 0;
-    var maxed = lv >= WH_MAX_LV, cost = whUpCost(z);
-    var html = '<div class="stat-grid">' +
-      '<div class="stat-box"><b>적재량</b><span>' + wh.n + ' / ' + cap + '칸' + (frac >= 1 ? ' 🔴 만적' : (frac >= WH_WARN_FRAC ? ' 🟡 출고!' : '')) + '</span></div>' +
-      '<div class="stat-box"><b>적재 가치</b><span>+' + fmt(wh.val) + '원</span></div>' +
-      '<div class="stat-box"><b>다음 트럭</b><span>' + (tr0.st === 'load' ? ('상차 ' + (tr0.ld || 0) + '/' + (tr0.cap || TRUCK_CAP)) : (tr0.st === 'ready' ? '출발 준비' : (tr0.st === 'depart' ? '출발 중' : (tr0.st === 'arrive' ? '도착!' : Math.max(0, wh.autoT).toFixed(1) + '초 후 도착')))) + '</span></div>' +
-      '<div class="stat-box"><b>창고 레벨</b><span>Lv.' + lv + ' / ' + WH_MAX_LV + '</span></div>' +
+    var maxed = lv >= WH_MAX_LV, cost = whUpCost(z), wf=workflow(zi), phase=whTruckState(z);
+    var html = (zi===3||zi===4?businessCard(zi):'')+'<div class="stat-grid">' +
+      '<div class="stat-box"><b>'+wf.unit+' 대기량</b><span>' + wh.n + ' / ' + cap + '칸' + (frac >= 1 ? ' 🔴 만적' : (frac >= WH_WARN_FRAC ? ' 🟡 출고!' : '')) + '</span></div>' +
+      '<div class="stat-box"><b>확정 전 수익</b><span>+' + fmt(wh.val) + '원</span></div>' +
+      '<div class="stat-box"><b>진행 상태</b><span>' + esc(phase.txt) + '</span></div>' +
+      '<div class="stat-box"><b>수용 레벨</b><span>Lv.' + lv + ' / ' + WH_MAX_LV + '</span></div>' +
       '<div class="stat-box"><b>청결도</b><span>' + Math.round(z.clean === undefined ? CLEAN_MAX : z.clean) + '% ' + (cleanBuffOn(z) ? '✨ 반짝 +15%' : '🧹') + '</span></div>' +
       '<div class="stat-box"><b>운송·청소</b><span>🚚 ' + courierCount(z) + '명 · 🧹 ' + cleanerCount(z) + '명</span></div>' +
       '</div>' +
       '<div class="wh-gauge big"><i style="width:' + Math.round(Math.min(1, frac) * 100) + '%;background:' + (frac >= WH_FULL_FRAC ? '#ff6a6a' : (frac >= WH_WARN_FRAC ? '#ffd35c' : '#63e08a')) + '"></i></div>' +
-      '<div class="sheet-note">공정실에서 완성된 박스가 컨베이어를 타고 창고에 쌓입니다. ' + Math.round(AUTO_TRUCK_EVERY) + '초마다 출고 트럭이 자동으로 도착해 운송직원이 박스를 싣고, 가득 차거나 상차가 끝나면 출발하며 돈이 입금돼요.</div>' +
+      (zi>=2?'<div class="profit-card"><b>최근 정산내역</b><span>매출 '+fmt(tr0.lastGross||0)+'원</span><span>업무·운영비 −'+fmt(tr0.lastCost||0)+'원</span><strong>순수익 +'+fmt(tr0.lastPay||0)+'원</strong></div>':'')+
+      (zi===0||zi===2?networkCard():'')+
+      '<div class="sheet-note">'+esc(wf.detail)+'</div>' +
       '<div class="btn-row">' +
       '<button class="btn-main" type="button" data-act="whUp"' + (maxed ? ' disabled' : '') + '>' + (maxed ? '🏆 최대 용량' : '⬆️ 용량 +' + WH_CAP_STEP + '칸 (' + fmt(cost) + '원)') + '</button>' +
-      '<button class="btn-sub" type="button" data-act="whHireCourier">🚚 운송직원 · ' + fmt(STAFF_KINDS.courier.cost) + '원</button>' +
+      '<button class="btn-sub" type="button" data-act="whHireCourier">'+wf.symbol+' '+esc(wf.courier)+' · ' + fmt(STAFF_KINDS.courier.cost) + '원</button>' +
       '</div>';
-    openSheet('🏭 출고 창고 — ' + esc(ZONES[zi].name), html);
+    openSheet(wf.symbol+' '+(zi===3?'신작 개발·판매':zi===4?'예금·대출·순이자':wf.queue)+' — ' + esc(ZONES[zi].name), html);
   }
 
   function hireCounts(z) {
@@ -2023,18 +2190,19 @@
     if (zi === SOFT_ZONE) { openDraftModal(null); return; }   /* M6.9.0: 소프트회사는 🎯 직원 드래프트 */
     ensureThumbCss();
     var c = hireCounts(z);
-    var html = '<div class="sheet-note">고용한 작업자는 작업 통로를 실제로 걸어 다니며 대기열 병목을 해소해요 · 결제 후 잔액 ' + fmt(state.cash) + '원</div>';
+    var html = '<div class="sheet-note">고용한 작업자는 작업 통로를 실제로 걸어 다니며 대기열 병목을 해소해요 · 현재 잔액 ' + fmt(state.cash) + '원</div>';
     for (var i = 0; i < STAFF_ORDER.length; i++) {
       var k = STAFF_KINDS[STAFF_ORDER[i]];
       var poor = state.cash < k.cost;
       var aliveKey = k.id === 'worker' ? 'wy_4_0' : (k.id === 'engineer' || k.id === 'courier' ? 'wo_4_0' : (k.id === 'cleaner' ? 'wy_4_0' : null));
       var th = aliveKey ? aliveThumbStyle(aliveKey, 54, 74) : thumbStyle(k.spr || 'robot_bot', 54, 74);
       var ico = k.id === 'worker' ? '👷 ' : k.id === 'robot' ? '🤖 ' : (k.id === 'engineer' ? '🧑‍🔧 ' : (k.id === 'courier' ? '🚚 ' : '🧹 '));
-      var meta = k.id === 'courier' ? ('💰 ' + fmt(k.cost) + '원 · 상차 전담 · 기본 1명')
+      var wf=workflow(zi), roleName=(zi>=2&&k.id==='courier')?wf.courier:(zi>=2&&k.id==='worker'?(zi===2?'물류작업자':zi===3?'게임 운영자':'은행원'):k.name);
+      var meta = k.id === 'courier' ? ('💰 ' + fmt(k.cost) + '원 · '+(zi>=2?'정산 전담':'상차 전담')+' · 기본 1명')
         : (k.id === 'cleaner' ? ('💰 ' + fmt(k.cost) + '원 · ✨ 반짝 공장 버프') : ('💰 ' + fmt(k.cost) + '원 · 작업력 ×' + k.power.toFixed(1)));
       html += '<button class="card' + (poor ? ' poor' : '') + '" type="button" data-act="hire" data-kind="' + k.id + '">' +
         '<span class="thumb' + (aliveKey ? ' alive' : '') + '" style="' + th + '"></span>' +
-        '<span class="c-main"><span class="c-name">' + ico + esc(k.name) + ' <small style="color:#9db0d8;font-weight:700">· 보유 ' + c[k.id] + '명</small></span>' +
+        '<span class="c-main"><span class="c-name">' + ico + esc(roleName) + ' <small style="color:#9db0d8;font-weight:700">· 보유 ' + c[k.id] + '명</small></span>' +
         '<span class="c-meta">' + meta + '</span>' +
         '<span class="c-desc">' + esc(k.desc) + '</span></span>' +
         '<span class="c-cta">고용</span></button>';
@@ -2045,7 +2213,9 @@
   function openNearestBuild() {
     var z = activeZone(); if (!z.unlocked) return;
     var slots = getSlots().roomSlots;
-    if (!slots.length) { toast('빈 자리가 없어요 — 먼저 🛣️ 복도를 연장하세요'); return; }
+    if(!slots.length){var a=getSlots().corridorSlots;if(!a.length){openSheet('🏗️ 부지 가득 참','<div class="sheet-note">기존 시설을 업그레이드해 보세요.</div>');return;}
+      var q=a[0],best=-1;for(var i=0;i<a.length;i++){var c=a[i];z.corridor.push([c.x,c.y]);var n=computeSlots(z).roomSlots.length;z.corridor.pop();if(n>best){best=n;q=c;}}
+      openSheet('🏗️ 시설 자리가 필요해요','<div class="sheet-note">파란 ＋는 통로, 노란 ＋는 시설입니다. 추천 통로를 확장하면 빈 자리가 생겨요.</div><button class="btn-main" data-act="extendNearest" data-x="'+q.x+'" data-y="'+q.y+'">통로 확장 '+fmt(CORRIDOR_COST)+'원</button>');return;}
     openBuildModal(slots[0].key);
   }
 
@@ -2075,9 +2245,11 @@
         var pj0 = z.proj ? z.proj : ensureProj(state.cur, z);
         var curP = pj0 && pj0.cur ? pj0.cur : null;
         var ph0 = curP ? ({ plan: '기획', dev: '개발', bug: '버그', review: '리뷰', sales: '판매' }[curP.phase] || curP.phase) : '-';
-        statEl.innerHTML = '🚀 완료 ' + (pj0.done || 0) + ' · 🏆 히트 ' + (pj0.hits || 0) + ' · ' + ph0 + '<br>⭐ 최고 ★' + (pj0.best || 0).toFixed(1) + (curP && curP.phase === 'sales' && curP.hit ? ' 🏆' : '');
+        statEl.innerHTML = '🚀 완료 ' + (pj0.done || 0) + ' · 🏆 히트 ' + (pj0.hits || 0) + ' · ' + (softProjectHold(z)?'준비 대기':ph0) + '<br>⭐ 최고 ★' + (pj0.best || 0).toFixed(1) + (curP && curP.phase === 'sales' && curP.hit ? ' 🏆' : '');
       } else {
-        statEl.innerHTML = '🚚 출고 ' + z.shipped + '건 · ⏳ ' + qn + ' · 🏭 ' + whn + '/' + whc + '<br>📈 약 +' + fmt(perSec * 60) + '원/분';
+        var wf=workflow(state.cur); statEl.innerHTML = wf.symbol+' '+wf.done+' ' + z.shipped + '건 · ⏳ ' + qn + ' · ' + whn + '/' + whc + '<br>💰 누적 수익 ' + fmt(z.earned) + '원'+(state.cur===2&&networkOf(state).issued?' · 연계 '+fmt(networkOf(state).fulfilled)+'건':'');
+        if(state.cur===3){var g=industryOf(state).game;statEl.innerHTML='🎮 신작 '+g.releaseSeq+' · 판매 '+g.totalUnits+'개<br>💰 누적 수익 '+fmt(z.earned)+'원';}
+        if(state.cur===4){var b=industryOf(state).bank;statEl.innerHTML='🏦 거래 '+z.shipped+'건 · 순이자 '+fmt(b.interestNet)+'원<br>💰 누적 수익 '+fmt(z.earned)+'원';}
       }
     }
     renderWH();
@@ -2088,6 +2260,17 @@
     var wh = z.wh || defaultWh(); var cap = whCapOf(z);
     var tr = z.truck || defaultTruck(); var tcap = tr.cap || TRUCK_CAP, ld = tr.ld || 0;
     var st = tr.st || 'idle';
+    var zi=state.cur,wf=workflow(zi);
+    if(zi>=2){
+      var mode=shippingMode(zi,z), transport=zi===2?(mode==='air'?'화물기':'화물선'):(zi===3?'이용 정산':'금융 정산'), ico=zi===2?(mode==='air'?'✈️':'🚢'):wf.symbol;
+      var pre=zi===2?'선적':zi===3?'이용 처리':'업무 처리';
+      if(!z.unlocked)return {st:'locked',cls:'locked',ico:ico,txt:'구역 잠금',amt:'',pct:0};
+      if(st==='arrive')return {st:st,cls:st,ico:ico,txt:transport+' 준비 중',amt:'',pct:Math.round(clamp(tr.t/serviceTime(zi,z,TRUCK_ARRIVE_T),0,1)*100)};
+      if(st==='load')return {st:st,cls:st,ico:ico,txt:pre+' '+ld+'/'+tcap+' · 대기 '+wh.n,amt:'',pct:Math.round(clamp(ld/tcap,0,1)*100)};
+      if(st==='ready')return {st:st,cls:st,ico:ico,txt:zi===2?'선적 완료 · 출발 준비':'처리 완료 · 정산 준비',amt:'+'+fmt(settlementParts(zi,z,tr.val).net)+'원'+(zi>=3?' 기본':''),pct:100};
+      if(st==='depart')return {st:st,cls:st,ico:'💸',txt:zi===2?(mode==='air'?'이륙!':'출항!'):(zi===3?'게임·이용료 정산!':'금융 수익 정산!'),amt:'+'+fmt(tr.lastPay||0)+'원 입금',pct:Math.round((1-clamp(tr.t/serviceTime(zi,z,TRUCK_DEPART_T),0,1))*100)};
+      return {st:'idle',cls:wh.n?'idle waiting':'idle',ico:ico,txt:wh.n?transport+' '+Math.ceil(Math.max(0,wh.autoT))+'초':'처리할 '+wf.unit+' 대기 중',amt:'',pct:Math.round(clamp(1-wh.autoT/AUTO_TRUCK_EVERY,0,1)*100)};
+    }
     if (!z.unlocked) return { st: 'locked', cls: 'locked', ico: '🚚', txt: '구역 잠금 — 해금하면 트럭이 자동으로 출고해요', amt: '', pct: 0 };
     if (st === 'arrive') {
       var ua = clamp((tr.t || 0) / TRUCK_ARRIVE_T, 0, 1);
@@ -2128,9 +2311,10 @@
       fill.style.background = bad ? '#ff6a6a' : (warn ? '#ffd35c' : '#63e08a');
     }
     if (nEl) nEl.textContent = wh.n + '/' + cap;
-    if (lbl) lbl.textContent = '출고 창고';
+    if(lbl)lbl.textContent=state.cur===3?'신작 '+industryOf(state).game.dev+'/8 · 판매 내역':state.cur===4?'예금 · 대출 · 순이자':workflow(state.cur).queue;
     if (truckEl) truckEl.className = 'wh-truck ' + ts.cls;
     if (tIco) tIco.textContent = ts.ico;
+    var whIcon=bar.querySelector('.wh-ico');if(whIcon)whIcon.textContent=workflow(state.cur).symbol;
     if (tTxt) tTxt.textContent = ts.txt;
     if (tAmt) tAmt.textContent = ts.amt;
     if (tBar) tBar.style.width = ts.pct + '%';
@@ -2150,7 +2334,7 @@
   function renderDock() {
     if (!state) return;
     var zi = state.cur, z = activeZone(); var c = hireCounts(z);
-    var hs = $('hireSub'), hl = $('hireLbl'); var hint = $('dockHint');
+    var hs=$('hireSub'),hl=$('hireLbl'),hint=$('dockHint'),bs=$('buildSub');if(bs)bs.textContent=zi===SOFT_ZONE?'서버실·개발룸·AI 연구실':'노란 ＋와 동일';
     if (zi === SOFT_ZONE) {
       var rc = softRoleCounts(z);
       if (hs) hs.textContent = '💻' + rc.prog + ' 🎨' + rc.design + ' 🎵' + rc.sound + ' 💡' + rc.plan + ' 🛡️' + rc.qa;
@@ -2158,7 +2342,7 @@
       if (hint) {
         if (!z.unlocked) hint.textContent = '🔒 이 구역은 아직 잠겨 있어요 — 해금하면 프로젝트가 시작돼요';
         else if (!z.rooms.length) hint.textContent = '🟡 통로 옆 ＋ 자리를 탭해 첫 공정실을 지어보세요';
-        else if (softOpenSeatList(z).length > 0 && softSeatedStaff(z).length === 0) hint.textContent = '🎯 빈 책상·직원 드래프트로 직원을 영입하세요';
+        else if (softOpenSeatList(z).length > 0 && softSeatedStaff(z).length === 0) hint.textContent = '🎯 첫 직원이 착석하면 프로젝트 시작 · 천천히 영입하세요';
         else if (z.proj && z.proj.cur && z.proj.cur.phase === 'bug') hint.textContent = '🐛 빨간 버그를 직접 탭하면 즉시 제거 + 보너스!';
         else if (z.proj && z.proj.cur && z.proj.cur.phase === 'sales') hint.textContent = '📈 판매 중 — 연속 입금! 🖥️ 서버로 판매 상한을 올려요';
         else hint.textContent = '🚀 기획→개발→버그→출시 리뷰→판매 루프 가동 중';
@@ -2166,12 +2350,12 @@
       return;
     }
     if (hl) hl.textContent = '👷 직원 고용';
-    if (hs) hs.textContent = '작업 ' + c.worker + '·로봇 ' + c.robot + '·엔지 ' + c.engineer + '·운송 ' + c.courier + '·청소 ' + c.cleaner;
+    if (hs) hs.textContent = (zi>=2?(zi===2?'물류 ':zi===3?'운영 ':'은행 '):'작업 ') + c.worker + '·로봇 ' + c.robot + '·엔지 ' + c.engineer + '·'+workflow(zi).courier.slice(0,2)+' ' + c.courier + '·청소 ' + c.cleaner;
     if (hint) {
       if (!z.unlocked) hint.textContent = '🔒 이 구역은 아직 잠겨 있어요 — 해금하면 지을 수 있어요';
       else if (!z.rooms.length) hint.textContent = '🟡 통로 옆 ＋ 자리를 탭해 첫 공정실을 지어보세요';
       else if (queueTotal(z) >= Q_WARN) hint.textContent = '🔴 대기열 병목! 작업자·로봇을 고용하면 바로 풀려요';
-      else hint.textContent = '🟦 ＋ 자리 = 복도 연장(300원) · 🟨 ＋ 자리 = 공정실 짓기';
+      else hint.textContent = zi>=2 ? (zi===2?'화물 검수→집하→선적→운송료':zi===3?'이용객 접수→플레이→이용료':'고객 업무→확정→수수료') : '🟦 ＋ 자리 = 복도 연장(300원) · 🟨 ＋ 자리 = 공정실 짓기';
     }
   }
   function queueTotal(z) {
@@ -2223,6 +2407,7 @@
   }
   function clampCam() { cam.gx = clamp(cam.gx, -2, COLS + 2); cam.gz = clamp(cam.gz, -2, ROWS + 2); }
   function centerCamera() {
+    if(cvs){VW=cvs.clientWidth||VW;VH=cvs.clientHeight||VH;}
     var z = activeZone();
     var x1 = COLS, y1 = ROWS, x2 = -1, y2 = -1;
     if (z.corridor.length) {
@@ -2286,6 +2471,15 @@
       im5.src = SOFT.uri; softImg = im5;
       if (im5.complete && im5.naturalWidth > 0) softReady = true;
     }
+    if(!humanImg&&HUMANS&&HUMANS.uri){var hi=new Image();humanImg=hi;hi.onload=function(){humanReady=true;diag.humanSprites=HUMANS.count;};hi.src=HUMANS.uri;if(hi.complete&&hi.naturalWidth>0)humanReady=true;}
+    if(!materialImg&&MATERIALS&&MATERIALS.uri){
+      var mi=new Image();materialImg=mi;mi.onload=function(){materialReady=true;floorTiles={};groundCache={};groundCacheOrder=[];};mi.src=MATERIALS.uri;
+      if(mi.complete&&mi.naturalWidth>0){materialReady=true;floorTiles={};groundCache={};groundCacheOrder=[];}
+    }
+    if (!industryImg && INDUSTRY && INDUSTRY.uri) {
+      var im7=new Image();im7.onload=function(){industryReady=true;diag.industrySprites=INDUSTRY.count||0};im7.onerror=function(){industryErr=1};im7.src=INDUSTRY.uri;industryImg=im7;
+      if(im7.complete&&im7.naturalWidth>0)industryReady=true;
+    }
     if (!soft8Img && SOFT8 && SOFT8.uri) {
       var im6 = new Image();
       im6.onload = function () { soft8Ready = true; diag.soft8Sprites = SOFT8.count || 0; };
@@ -2315,6 +2509,9 @@
     return true;
   }
   function drawSpr(key, cx, cy, tileW, alpha) {
+    if(INDUSTRY&&industryReady&&industryImg&&sprRecOf(INDUSTRY,key)) {
+      if(drawSprFrom(INDUSTRY,industryImg,key,cx,cy,tileW,alpha)){industryDrawn++;sprDrawn++;sprSeen[key]=(sprSeen[key]||0)+1;return true;}
+    }
     /* M6.8.4: 살아있는 공장(트럭·도크·상자·공구함·대걸레 카트) 아틀라스 최우선 */
     if (LIVE && LIVE.sprites && sprRecOf(LIVE, key)) {
       if (liveReady && liveImg) {
@@ -2345,6 +2542,11 @@
     if (!ALIVE || !ALIVE.sprites) return null;
     var rc = ALIVE.sprites[key]; if (!rc) return null;
     return { x: rc[0] * ALIVE.cw, y: rc[1] * ALIVE.ch, w: ALIVE.cw, h: ALIVE.ch };
+  }
+  function drawHuman(kind,dir,frame,cx,cy,hCss){
+    if(!humanReady||!HUMANS)return false;var rc=HUMANS.sprites[kind+'_'+dir+'_'+frame];if(!rc)return false;
+    var k=hCss/HUMANS.fitH;ctx.drawImage(humanImg,rc[0]*HUMANS.cw,rc[1]*HUMANS.ch,HUMANS.cw,HUMANS.ch,cx-HUMANS.ax*k,cy-HUMANS.ay*k,HUMANS.cw*k,HUMANS.ch*k);
+    humanDrawn++;aliveDrawn++;return true;
   }
   function drawAlive(key, cx, cy, hCss) {
     if (!aliveReady || !aliveImg || !ALIVE) return false;
@@ -2659,23 +2861,7 @@
             ctx.globalAlpha = 1;
           }
         }
-        if (u < 0.72) {
-          var pu2 = u / 0.72;
-          var sp3 = project(z.dock.x + 0.9, z.dock.y + 1.3, 0.55);
-          ctx.globalAlpha = 1 - pu2 * pu2;
-          ctx.font = '900 ' + Math.round(13 + 6 * (1 - pu2)) + 'px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(20,12,0,.85)';
-          var ptxt = '+' + fmt(tr.pay) + '원';
-          ctx.strokeText(ptxt, sp3.x, sp3.y - pu2 * 26 * sc);
-          ctx.fillStyle = '#ffe066'; ctx.fillText(ptxt, sp3.x, sp3.y - pu2 * 26 * sc);
-          ctx.globalAlpha = 1;
-        }
       }
-      ctx.globalAlpha = u > 0.8 ? Math.max(0, 1 - (u - 0.8) / 0.2) : 1;
-      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 3 * sc, 11 * sc, 5 * sc, 0, 0, 6.283); ctx.fill();
-      ctx.font = '900 ' + Math.round(22 * sc) + 'px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('🚚', p.x, p.y - 6 * sc);
-      ctx.globalAlpha = 1;
     }
   }
   /* M6.8.2 산업용 설비 애니메이션 — 4프레임(스윙·스캔)을 레벨에 따라 가속 */
@@ -2721,40 +2907,84 @@
     ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.closePath();
   }
 
+  /* Real sector workspaces: no fantasy moon/stars. Soft vignette expresses materials and task lighting. */
   function drawBackground(sc, tSec, H, W) {
-    var grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, sc.sky[0]); grad.addColorStop(0.58, sc.sky[1]); grad.addColorStop(1, sc.sky[2]);
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-    var st = getStars();
-    for (var i = 0; i < st.length; i++) {
-      var s = st[i]; var tw = 0.55 + 0.45 * Math.sin(tSec * 1.6 + s.tw);
-      ctx.globalAlpha = s.a * tw; ctx.fillStyle = '#dfeaff';
-      ctx.beginPath(); ctx.arc(s.x * W, s.y * H * 0.7, s.r, 0, 6.283); ctx.fill();
+    var zi=state.cur, pal=[['#1d2932','#3b4651','#17212b'],['#102638','#28475b','#101e2c'],['#0e2d40','#244d60','#102b3a'],['#1f2537','#353548','#1c2431'],['#353b41','#515a61','#28353c']][zi];
+    var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,pal[0]);g.addColorStop(.48,pal[1]);g.addColorStop(1,pal[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    var r=ctx.createRadialGradient(W*.43,H*.44,0,W*.48,H*.45,Math.max(W,H)*.77);r.addColorStop(0,'rgba(224,239,247,.10)');r.addColorStop(1,'rgba(0,0,0,.38)');ctx.fillStyle=r;ctx.fillRect(0,0,W,H);
+  }
+  // Deterministic original material textures, cached once; no added network or per-frame random work.
+  var floorTiles={};
+  function floorMaterial(zi,variant){
+    var key=zi+':'+variant;if(floorTiles[key])return floorTiles[key];
+    var c=document.createElement('canvas'),sz=96;c.width=c.height=sz;var g=c.getContext('2d');
+    if(materialReady&&materialImg){
+      g.save();g.translate(sz/2,sz/2);if(variant===2&&zi!==1)g.rotate(Math.PI);
+      g.drawImage(materialImg,zi*192,0,192,192,-sz/2,-sz/2,sz,sz);g.restore();
+      if(variant!==1){g.fillStyle=variant===0?'rgba(15,20,25,.05)':'rgba(235,235,230,.035)';g.fillRect(0,0,sz,sz);}
+      floorTiles[key]=c;return c;
     }
-    ctx.globalAlpha = 1;
-    var mx = W - 66, my = 30;
-    var mg = ctx.createRadialGradient(mx, my, 2, mx, my, 38);
-    mg.addColorStop(0, 'rgba(255,240,190,.5)'); mg.addColorStop(1, 'rgba(255,240,190,0)');
-    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 38, 0, 6.283); ctx.fill();
-    ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(mx, my, 12, 0, 6.283); ctx.fill();
-    ctx.fillStyle = sc.sky[0]; ctx.beginPath(); ctx.arc(mx + 6, my - 4, 10, 0, 6.283); ctx.fill();
-    var sky = [0.22, 0.34, 0.18, 0.42, 0.28, 0.5, 0.24, 0.38, 0.2, 0.46, 0.3, 0.2, 0.4, 0.26];
-    var bw = W / sky.length;
-    for (var b1 = 0; b1 < sky.length; b1++) {
-      var bh = sky[b1] * H * 0.36; var bx = b1 * bw; var by = H * 0.52 - bh;
-      ctx.fillStyle = hexA(sc.sky[1], 0.55);
-      ctx.fillRect(bx, by, bw * 0.86, bh);
-      ctx.fillStyle = 'rgba(255,211,92,.42)';
-      for (var wy = 0; wy < Math.floor(bh / 12); wy++) for (var wx = 0; wx < 3; wx++) {
-        if (((b1 * 7 + wy * 3 + wx * 5) % 4) === 0) ctx.fillRect(bx + 4 + wx * (bw * 0.86 - 8) / 3, by + 4 + wy * 12, 4, 5);
-      }
+    var im=g.createImageData(sz,sz);
+    var base=[[78,86,92],[91,99,103],[110,117,119],[56,55,66],[152,155,148],[49,52,54]][zi],seed=9817+zi*557+variant*83;
+    function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+    for(var y=0;y<sz;y++)for(var x=0;x<sz;x++){
+      var k=(y*sz+x)*4,n=(rnd()-.5)*(zi===3?13:18),wave=Math.sin(x*.21+y*.16)*1.9+Math.sin(x*.05-y*.07)*2.8;
+      if(zi===1)wave+=Math.sin(x*.7)*4;
+      if(zi===4)wave+=Math.sin(x*.09+Math.sin(y*.065)*1.4)*4;
+      var fleck=rnd()<.022?(zi===4?-18:9):0;
+      for(var j=0;j<3;j++)im.data[k+j]=base[j]+n+wave+fleck+(variant-1)*2;im.data[k+3]=255;
     }
+    g.putImageData(im,0,0);
+    // Floorboard seams in the software workspace; subtle industrial slab joints elsewhere.
+    if(zi===1){g.strokeStyle='rgba(18,30,36,.18)';g.lineWidth=1;for(var i=0;i<3;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32,96);g.stroke();}}
+    else if(zi===4){g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1;g.strokeRect(.5,.5,95,95);}
+    floorTiles[key]=c;return c;
+  }
+  // Cache the static projected floor as a single bitmap. Runtime draws 1 image, not 192 tiles.
+  // Keep only the two most recently viewed sectors; the texture atlas remains the source.
+  var groundCache={},groundCacheOrder=[],groundBuilds=0;
+  function groundFor(zi){
+    if(groundCache[zi]){groundCacheOrder=groundCacheOrder.filter(function(q){return q!==zi;});groundCacheOrder.push(zi);return groundCache[zi];}
+    var res=70,ax=ROWS*SQ*res+50,ay=50,c=document.createElement('canvas');
+    c.width=Math.ceil((COLS+ROWS)*SQ*res+100);c.height=Math.ceil((COLS+ROWS)*SQ*SEL*res+108);
+    var g=c.getContext('2d');
+    function pp(x,y,h){return{x:ax+(x-y)*SQ*res,y:ay+((x+y)*SQ*SEL-(h||0)*CEL)*res};}
+    function poly(x,y,x2,y2,h){var a=pp(x,y,h),b=pp(x2,y,h),d=pp(x2,y2,h),e=pp(x,y2,h);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(d.x,d.y);g.lineTo(e.x,e.y);g.closePath();}
+    poly(-.36,-.36,COLS+.36,ROWS+.36,-.19);g.fillStyle='#1b2730';g.fill();
+    poly(-.42,-.42,COLS+.42,ROWS+.42,-.02);g.fillStyle=zi===2?'#4d6a73':'#515c60';g.fill();
+    for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){
+      var a=pp(x,y,0),b=pp(x+1,y,0),d=pp(x,y+1,0),im=floorMaterial(zi,(x*7+y*11)%3);
+      g.save();g.transform((b.x-a.x)/96,(b.y-a.y)/96,(d.x-a.x)/96,(d.y-a.y)/96,a.x,a.y);g.drawImage(im,0,0,96,96);g.restore();
+      poly(x,y,x+1,y+1,0);g.strokeStyle=zi===4?'rgba(40,55,56,.28)':'rgba(14,24,29,.24)';g.lineWidth=.85;g.stroke();
+    }
+    var out={im:c,ax:ax,ay:ay,res:res};groundCache[zi]=out;groundCacheOrder.push(zi);groundBuilds++;
+    while(groundCacheOrder.length>2){var old=groundCacheOrder.shift();if(groundCache[old]){groundCache[old].im.width=1;groundCache[old].im.height=1;delete groundCache[old];}}
+    return out;
+  }
+  function drawGround(zi){
+    var gr=groundFor(zi),p=project(0,0,0),k=cam.ppu/gr.res;
+    ctx.drawImage(gr.im,p.x-gr.ax*k,p.y-gr.ay*k,gr.im.width*k,gr.im.height*k);
+    if(materialReady)materialDrawn++;
+  }
+  function drawBusinessPerson(p,height,color,tSec,moving,seed){
+    var h=height,bb=moving?-Math.abs(Math.sin(tSec*8+seed))*h*.045:0,xx=p.x,yy=p.y+bb;
+    ctx.fillStyle='rgba(0,0,0,.23)';ctx.beginPath();ctx.ellipse(xx,yy+1,h*.21,h*.09,0,0,6.283);ctx.fill();
+    var swing=moving?Math.sin(tSec*8+seed)*h*.07:0;
+    ctx.fillStyle='#222b34';roundRect(xx-h*.14,yy-h*.31+swing,h*.11,h*.29,1.5);ctx.fill();roundRect(xx+h*.025,yy-h*.31-swing,h*.11,h*.29,1.5);ctx.fill();
+    var coat=ctx.createLinearGradient(xx-h*.2,0,xx+h*.2,0);coat.addColorStop(0,'#26333e');coat.addColorStop(.5,color);coat.addColorStop(1,'#34434e');
+    ctx.fillStyle=coat;roundRect(xx-h*.19,yy-h*.68,h*.38,h*.39,2.5);ctx.fill();
+    ctx.fillStyle='#e4e3dc';ctx.beginPath();ctx.moveTo(xx-h*.065,yy-h*.64);ctx.lineTo(xx+h*.07,yy-h*.64);ctx.lineTo(xx,yy-h*.47);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#ab8c73';ctx.beginPath();ctx.arc(xx,yy-h*.8,h*.14,0,6.283);ctx.fill();ctx.fillStyle='#3b342e';ctx.beginPath();ctx.arc(xx,yy-h*.84,h*.135,Math.PI,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(235,227,211,.6)';ctx.fillRect(xx-h*.10,yy-h*.59,h*.04,h*.07);
   }
 
   function drawScene(now) {
     if (!ctx || !state) return;
-    var W = cvs.clientWidth || 384, H = cvs.clientHeight || 520;
-    VW = W; VH = H;
+    var W=cvs.clientWidth||384,H=cvs.clientHeight||520,dpr=Math.min(2,window.devicePixelRatio||1);
+    // Correct canvas physical buffer after dock/viewport changes, not only browser window resize.
+    var bw=Math.max(1,Math.floor(W*dpr)),bh=Math.max(1,Math.floor(H*dpr));
+    if(cvs.width!==bw||cvs.height!==bh){cvs.width=bw;cvs.height=bh;ctx.setTransform(dpr,0,0,dpr,0,0);}
+    VW=W;VH=H;
     /* 카메라 보간 (m3_view 동일: tx/tz/ppu → target lerp) */
     cam.tx += (cam.gx - cam.tx) * 0.18; cam.tz += (cam.gz - cam.tz) * 0.18; cam.ppu += (cam.ppuT - cam.ppu) * 0.18;
     var tSec = now / 1000;
@@ -2767,15 +2997,11 @@
     var tileW = 2 * SQ * cam.ppu;              /* 아이소 타일 한 변(화면) */
     var tileH = 2 * SQ * SEL * cam.ppu;
 
-    /* --- 바닥 격자 --- */
-    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
-      diamond(x, y, x + 1, y + 1, 0);
-      ctx.fillStyle = 'rgba(16,22,38,.55)'; ctx.fill();
-      ctx.strokeStyle = hexA(sc.color, 0.08); ctx.lineWidth = 1; ctx.stroke();
-    }
+    drawGround(zi);
     /* --- M6.8.5 출고 전용 도로 — 도크 서쪽 열의 1차선 아스팔트 (공장·복도·공정실 타일 밖). M6.9.0: 소프트회사(project)는 도로 없음 --- */
-    if (z.unlocked && z.dock && zi !== SOFT_ZONE) drawRoad(z, tSec, tileW);
+    if(z.unlocked&&z.dock){if(zi===2)drawHarborLane(z,tSec,tileW);else if(zi===0||zi===4)drawRoad(z,tSec,tileW);}
     /* --- 통로 타일 = 컨베이어 벨트 (M6.8.1: 도크 방향으로 롤러가 흐르고, 로봇·엔지니어가 늘수록 빨라진다) --- */
+    diag.corridorRender={zone:zi,rollers:0,roomBelts:0,vehicleLane:0,pedestrian:0,carts:0};
     var cdist = z.dock ? corridorDistToDock(z) : {};
     var beltSpd = z.unlocked ? zoneBeltSpeed(z) : 1;
     for (var c = 0; c < z.corridor.length; c++) {
@@ -2792,12 +3018,28 @@
           }
         }
       }
-      diamond(ct[0], ct[1], ct[0] + 1, ct[1] + 1, 0);
-      ctx.fillStyle = '#3b4864'; ctx.fill();
-      ctx.strokeStyle = 'rgba(160,185,235,.45)'; ctx.lineWidth = 1.2; ctx.stroke();
-      diamond(ct[0] + 0.1, ct[1] + 0.1, ct[0] + 0.9, ct[1] + 0.9, 0.01);
-      ctx.fillStyle = 'rgba(20,27,44,.78)'; ctx.fill();
-      if ((dirx || dirz) && zi !== SOFT_ZONE) {
+      // Factory alone uses belt equipment. Other pathways are actual floor/marked transportation surfaces.
+      diamond(ct[0],ct[1],ct[0]+1,ct[1]+1,0);
+      if(zi===0){
+        ctx.fillStyle='#3b4864';ctx.fill();ctx.strokeStyle='rgba(160,185,235,.45)';ctx.lineWidth=1.2;ctx.stroke();
+        diamond(ct[0]+.1,ct[1]+.1,ct[0]+.9,ct[1]+.9,.01);ctx.fillStyle='rgba(20,27,44,.78)';ctx.fill();
+      }else if(zi===2){
+        ctx.fillStyle='rgba(56,67,69,.78)';ctx.fill();ctx.strokeStyle='rgba(211,185,101,.65)';ctx.lineWidth=.8;ctx.stroke();
+        diag.corridorRender.vehicleLane++;
+        if(dirx||dirz){
+          var ux=-dirz,uz=dirx,cx=ct[0]+.5,cz=ct[1]+.5;
+          for(var side of [-1,1]){
+            laneLine(cx+ux*.39*side-dirx*.35,cz+uz*.39*side-dirz*.35,cx+ux*.39*side+dirx*.35,cz+uz*.39*side+dirz*.35,'rgba(232,199,91,.82)',Math.max(1,1.3*cam.ppu/46));
+          }
+        }
+      }else{
+        // Clear normal walkways: wood in office, commercial carpet in arcade, polished stone in bank.
+        ctx.fillStyle=zi===1?'rgba(187,159,119,.18)':zi===3?'rgba(40,45,66,.36)':'rgba(234,231,213,.34)';
+        ctx.fill();ctx.strokeStyle=zi===4?'rgba(104,120,119,.22)':'rgba(155,165,167,.20)';ctx.lineWidth=.55;ctx.stroke();
+        diag.corridorRender.pedestrian++;
+      }
+      if((dirx||dirz)&&zi===0){
+        diag.corridorRender.rollers++;
         var pxr = -dirz, pzr = dirx;
         var phase = (tSec * 1.35 * beltSpd) % 0.22;
         for (var jr = 0; jr < 4; jr++) {
@@ -2814,26 +3056,31 @@
     /* --- 출고 창고 (도크) + M6.8.4 도크 레벨러·상자 더미·공구함 / M6.9.0 소프트회사는 프로젝트 출시 보드 허브 --- */
     if (z.dock) {
       if (zi === SOFT_ZONE) drawSoftHub(z, tSec, tileW, tileH);
+      else if(zi>=2)drawIndustryHub(zi,z,tSec,tileW,tileH);
       else { drawWarehouse(z, tSec, tileW, tileH); drawDockProps(z, tSec, tileW); }
     }
 
     /* --- 도심 데코 (m67 city 데코 계승): 격자 밖 벚꽃나무·가로등 --- */
-    var decor = [[-1.3, 3.2, 'city_tree', 1.12], [COLS + 1.1, 3.6, 'city_tree', 1.22], [COLS - 2.2, ROWS + 1.1, 'city_tree', 1.05],
-                 [1.2, ROWS + 1.25, 'city_lantern', 0.85], [COLS - 5.6, -1.15, 'city_lantern', 0.8], [-1.0, 8.4, 'city_lantern', 0.8]];
+    var decor = zi===2?[[0.2,3.2,'z345_lighthouse',.8],[COLS-.45,3.6,'z345_port_office',.8],[COLS-5.6,.25,'z345_radar',.62]]:
+      zi===3?[[0.2,3.2,'z345_arcade_portal',.68],[COLS-.45,3.6,'z345_arcade_racer',.67],[COLS-2.2,ROWS-.30,'z345_arcade_drink',.45]]:
+      zi===4?[[-.32,3.2,'z345_bank_exterior',.78],[COLS-.15,3.6,'z345_bank_tower',.75],[COLS-2.2,ROWS-.2,'z345_bank_cctv',.47]]:
+      [[.18,3.2,'city_lantern',.58],[COLS-.18,3.6,'city_lantern',.58],[COLS-2.2,ROWS-.18,'city_lantern',.58]];
     for (var di = 0; di < decor.length; di++) {
-      var dc = decor[di]; var dpp = project(dc[0], dc[1], 0);
+      var dc=decor[di],txd=Math.floor(dc[0]),tyd=Math.floor(dc[1]);
+      if(isCorridorTile(z,txd,tyd)||z.rooms.some(function(q){return txd>=q.bx&&txd<q.bx+2&&tyd>=q.by&&tyd<q.by+2;}))continue;
+      var dpp=project(dc[0],dc[1],0);
       drawSpr(dc[2], dpp.x, dpp.y, tileW * dc[3], 0.92);
     }
     /* --- 슬롯 마커 (＋) : 바닥 점선·복도 연장 슬롯은 방/캐릭터 아래, 골드 배지는 방 위 --- */
-    if (z.unlocked) drawSlotsUnder(z, tSec);
+    if (z.unlocked&&!watching) drawSlotsUnder(z,tSec);
 
     /* --- 방(공정실) — 뒤에서 앞으로 (bx+by 정렬) --- */
     var rooms = z.rooms.slice().sort(function (a, b) { return (a.bx + a.by) - (b.bx + b.by); });
     for (var ri = 0; ri < rooms.length; ri++) drawRoom(zi, z, rooms[ri], sc, tSec, tileW, tileH);
-    if (z.unlocked) drawSlotsBadges(z, tSec);
+    if (z.unlocked&&!watching) drawSlotsBadges(z,tSec);
 
     /* --- M6.8.4: 바닥 먼지 뭉치 · 거품/반짝이 궤적 (액터 아래) --- */
-    if (z.unlocked) drawDustFloor(z, tSec, zi);
+    if (z.unlocked && zi<3) drawDustFloor(z, tSec, zi);
 
     /* --- 직원 + 작업 토큰 --- */
     var actors = [];
@@ -2852,13 +3099,17 @@
     }
     var trAct = z.truck;
     if (zi !== SOFT_ZONE && z.unlocked && trAct && trAct.st !== 'idle' && z.dock) { var trRp = truckRenderPos(z, trAct); if (trRp) actors.push({ kind: 'truck', depth: trRp.cx + trRp.cz - 0.02 }); }
-    for (var ti = 0; zi !== SOFT_ZONE && ti < z.tokens.length; ti++) {
-      var tk = z.tokens[ti];
-      if (tk.state === 'process') continue;
-      var qidx = 0;
-      if (tk.state === 'queue') { for (var qj = 0; qj < ti; qj++) if (z.tokens[qj].state === 'queue' && z.tokens[qj].roomUid === tk.roomUid && z.tokens[qj].x === tk.x && z.tokens[qj].y === tk.y) qidx++; }
-      else if (tk.state === 'hold') { for (var hj = 0; hj < ti; hj++) if (z.tokens[hj].state === 'hold') qidx++; }
-      actors.push({ kind: 'token', o: tk, depth: tk.x + tk.y + 0.01, qidx: qidx });
+    var queuedGroups={},queuedBadges=[];
+    for(var ti=0;zi!==SOFT_ZONE&&ti<z.tokens.length;ti++){
+      var tk=z.tokens[ti];if(tk.state==='process')continue;
+      var qidx=0,stationary=tk.state==='queue'||tk.state==='hold';
+      if(stationary){
+        var qkey=tk.state+':'+(tk.roomUid||'')+':'+tk.x+':'+tk.y;
+        var grp=queuedGroups[qkey];if(!grp){grp={n:0,x:tk.x,y:tk.y};queuedGroups[qkey]=grp;queuedBadges.push(grp);}
+        qidx=grp.n++;if(qidx>=6)continue; // render six physical items max; all queue & settlement state retained
+      }
+      var qpos=stationary?queuePosition(tk,qidx):{x:tk.x,y:tk.y};
+      actors.push({kind:'token',o:tk,depth:qpos.x+qpos.y+.01,qidx:qidx});
     }
     actors.sort(function (a, b) { return a.depth - b.depth; });
     for (var ai = 0; ai < actors.length; ai++) {
@@ -2868,18 +3119,20 @@
       else if (a.kind === 'truck') drawTruck(z, tSec, tileW, zi);
       else drawToken(a.o, a.qidx, sc, tSec);
     }
+    for(var qb=0;qb<queuedBadges.length;qb++){var qg=queuedBadges[qb];if(qg.n<=6)continue;var qp=project(qg.x,qg.y,.07);var qt='+'+(qg.n-6);ctx.font='800 9px Pretendard,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';var qw=ctx.measureText(qt).width+9;ctx.fillStyle='rgba(15,25,37,.92)';roundRect(qp.x-qw/2,qp.y+4,qw,13,5);ctx.fill();ctx.fillStyle='#f1dd9b';ctx.fillText(qt,qp.x,qp.y+10.5);}
     /* --- M6.8.4: 출고 도크 신호등 + 상차 게이지/도장/콤보 (트럭 위 오버레이) · M6.9.0 소프트회사는 프로젝트 FX --- */
-    if (zi !== SOFT_ZONE && z.unlocked && z.dock) drawTruckOverlay(z, tSec, zi);
+    if (zi===0&&z.unlocked&&z.dock) drawTruckOverlay(z,tSec,zi);
+    else if(zi>=2&&z.unlocked&&z.dock)drawIndustryOverlay(zi,z,tSec,tileW);
 
     /* --- 말풍선 · 이름표 --- */
-    for (var r2 = 0; r2 < z.rooms.length; r2++) drawRoomLabel(zi, z, z.rooms[r2], tSec);
+    if(!watching)for (var r2 = 0; r2 < z.rooms.length; r2++) drawRoomLabel(zi,z,z.rooms[r2],tSec);
 
     /* --- M6.8.1: 출고 트럭 이펙트 + 창고 적재 게이지 배지 / M6.9.0 소프트회사는 개발 구슬·버그·출시 리뷰·판매 그래프 --- */
     if (zi === SOFT_ZONE) {
       drawSoftProjectFx(zi, z, tSec);
     } else {
-      drawTruckFx(z, tSec);
-      if (z.unlocked) drawWarehouseBadge(z, tSec);
+      if(zi===0)drawTruckFx(z,tSec);
+      if(z.unlocked&&zi===0)drawWarehouseBadge(z,tSec);
     }
 
     /* --- 떠오르는 +원 --- */
@@ -2888,17 +3141,21 @@
       var p = project(fl.x, fl.z, 0.75);
       var al = Math.max(0, 1 - age / (fl.ttl / 1000));
       ctx.globalAlpha = al; ctx.font = '900 13px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,12,24,.85)'; ctx.strokeText(fl.txt, p.x, p.y - age * 26);
-      ctx.fillStyle = fl.color; ctx.fillText(fl.txt, p.x, p.y - age * 26);
+      var line=String(fl.txt),maxW=Math.max(100,VW-30);while(line.length>3&&ctx.measureText(line).width>maxW)line=line.slice(0,-2)+'…';
+      var fw=Math.min(maxW,ctx.measureText(line).width+16),fy=watching?48:91;
+      ctx.fillStyle='rgba(12,20,33,.90)';roundRect((VW-fw)/2,fy-10,fw,20,9);ctx.fill();ctx.fillStyle=fl.color;ctx.fillText(line,VW/2,fy+.5);
       ctx.globalAlpha = 1;
     }
 
+    var receipt=incomeFloats[zi];if(receipt&&now-receipt.t0<1350){var msg='+'+fmt(receipt.amount)+'원';ctx.font='900 13px Pretendard,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      var rw=ctx.measureText(msg).width+24,rx=VW-rw/2-8,ry=watching?19:67;ctx.globalAlpha=clamp((1350-(now-receipt.t0))/350,0,1);ctx.fillStyle='rgba(11,23,30,.96)';roundRect(rx-rw/2,ry-11,rw,22,10);ctx.fill();ctx.strokeStyle='#f7d66b';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#ffdc78';ctx.fillText(msg,rx,ry+.5);ctx.globalAlpha=1;}
     /* 구역 배지 */
     ctx.font = '900 11px Pretendard, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(10,16,32,.78)'; roundRect(8, 8, Math.min(W - 78, 150), 22, 11); ctx.fill();
-    ctx.strokeStyle = hexA(sc.color, 0.55); ctx.lineWidth = 1; roundRect(8.5, 8.5, Math.min(W - 78, 150) - 1, 21, 11); ctx.stroke();
-    ctx.fillStyle = sc.color; ctx.fillText(sc.no + '구역 · ' + sc.name, 16, 20);
-    if (z.unlocked && zi !== SOFT_ZONE) drawCleanChip(z, tSec);
+    var zy=watching?8:56;
+    ctx.fillStyle = 'rgba(10,16,32,.78)'; roundRect(8,zy,Math.min(W-20,150),22,11);ctx.fill();
+    ctx.strokeStyle=hexA(sc.color,.55);ctx.lineWidth=1;roundRect(8.5,zy+.5,Math.min(W-20,150)-1,21,11);ctx.stroke();
+    ctx.fillStyle=sc.color;ctx.fillText(sc.no+'구역 · '+sc.name,16,zy+12);
+    if (z.unlocked && zi === 0) drawCleanChip(z, tSec);
   }
 
   function drawRoom(zi, z, r, sc, tSec, tileW, tileH) {
@@ -2908,7 +3165,7 @@
     /* 바닥 2×2 */
     for (var dy = 0; dy < 2; dy++) for (var dx = 0; dx < 2; dx++) {
       diamond(bx + dx, by + dy, bx + dx + 1, by + dy + 1, 0);
-      ctx.fillStyle = sc.floor; ctx.fill();
+      ctx.fillStyle = zi===0?'rgba(193,201,197,.24)':zi===1?'rgba(94,109,119,.14)':zi===2?'rgba(126,151,160,.19)':zi===3?'rgba(62,64,96,.28)':'rgba(222,224,209,.16)'; ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.stroke();
     }
     /* 뒤쪽 벽 (북쪽·서쪽) — 호텔 컷어웨이 방처럼 앞벽은 낮은 턱만 */
@@ -2921,8 +3178,8 @@
     }
     /* M6.8.6 소프트회사는 벽도 테크 오피스 톤(네이비 슬레이트 + 시안 엣지) */
     var isSoft = (zi === SOFT_ZONE);
-    var wN1 = isSoft ? '#33476f' : '#e6dfd0', wN2 = isSoft ? '#2a3c61' : '#d9d2c2';
-    var wW1 = isSoft ? '#243657' : '#cfc8b8', wW2 = isSoft ? '#1e2d4b' : '#c2bbab';
+    var wN1 = isSoft ? '#33476f' : zi===2?'#6f8690':zi===3?'#413e56':zi===4?'#e2e3e0':'#e6dfd0', wN2 = isSoft ? '#2a3c61' : zi===2?'#556f7a':zi===3?'#322d43':zi===4?'#ccd0cd':'#d9d2c2';
+    var wW1 = isSoft ? '#243657' : zi===2?'#526671':zi===3?'#33273f':zi===4?'#bcc6c5':'#cfc8b8', wW2 = isSoft ? '#1e2d4b' : zi===2?'#42535f':zi===3?'#29243b':zi===4?'#a8b6b4':'#c2bbab';
     var wStroke = isSoft ? 'rgba(14,22,42,.65)' : 'rgba(40,44,60,.5)';
     /* 북쪽 벽: (bx,by)-(bx+1,by), (bx+1,by)-(bx+2,by) */
     wallQuad(bx, by, bx + 1, by, wallTop, wN1, wStroke);
@@ -2938,16 +3195,16 @@
     /* M6.8.1 공정실 문 ↔ 복도 컨베이어 롤러 라인 (티어 색 롤러가 밖으로 흐른다) — M6.9.0 소프트회사는 프로젝트 루프라 컨베이어·박스 없음 */
     var tiR = tierIndex(zi, r), tierR = tierOf(zi, r);
     var bsR = z.unlocked ? zoneBeltSpeed(z) : 1;
-    if (!isSoft) drawConveyorLink(bx + 1, by + 1, dd.cx + 0.5, dd.cy + 0.5, tSec, bsR * (0.8 + tiR * 0.25), tierR.color);
+    if(zi===0){drawConveyorLink(bx+1,by+1,dd.cx+.5,dd.cy+.5,tSec,bsR*(.8+tiR*.25),tierR.color);diag.corridorRender.roomBelts++;}
     /* 생산 중 박스가 문 쪽으로 흘러나오는 연출 */
     var at = null;
     if (!isSoft && r.active) { for (var ati = 0; ati < z.tokens.length; ati++) if (z.tokens[ati].id === r.active) { at = z.tokens[ati]; break; } }
-    if (!isSoft && at && at.prog > 0.08) {
+    if (zi===0 && at && at.prog > 0.08) {
       var pr = Math.min(1, at.prog), ee = pr * pr * (3 - 2 * pr);
       var qx = (bx + 1) + (dd.cx + 0.5 - (bx + 1)) * (0.15 + 0.8 * ee);
       var qz = (by + 1) + (dd.cy + 0.5 - (by + 1)) * (0.15 + 0.8 * ee);
       var bp = project(qx, qz, 0.12); var scb = cam.ppu / 46;
-      drawTierBox(bp.x, bp.y, (5.0 + tiR * 0.8) * scb, tiR, tierR, tiR >= 2 ? 0.6 : 0.25, tSec);
+      if(zi<3)drawTierBox(bp.x, bp.y, (5.0 + tiR * 0.8) * scb, tiR, tierR, tiR >= 2 ? 0.6 : 0.25, tSec);else {ctx.fillStyle=zi===3?'#a5b1e3':'#e9eddd';ctx.fillRect(bp.x-3*scb,bp.y-5*scb,7*scb,5*scb);}
     }
 
     /* 설비 3D 스프라이트 — 방 중심에 앵커 */
@@ -2973,6 +3230,7 @@
       /* M6.8.6 소프트회사 — 화면(코드·터미널·빌드·그래프) + 타이핑 톡톡 + 생각 말풍선 오버레이 */
       if (isSoft) drawSoftRoom(zi, z, r, def, center.x, sprY, sw, tSec, tileW, tileH);
     }
+    if(zi>=2&&z.unlocked)drawIndustryRoomWork(zi,z,r,center,tSec,tileW,tileH);
     /* 앞쪽 낮은 턱 (남쪽·동쪽) — 문 자리는 골드 도어로 */
     var lowFill = isSoft ? 'rgba(58,80,124,.95)' : 'rgba(180,172,156,.92)';
     var isDoorS = (r.doorSide === 'S'), isDoorE = (r.doorSide === 'E');
@@ -2980,13 +3238,13 @@
     for (var sx = 0; sx < 2; sx++) {
       var dx0 = bx + sx, dx1 = bx + sx + 1, dyy = by + 2;
       var doorHere = isDoorS && Math.floor(dd.dx) === dx0;
-      wallQuad(dx0, dyy, dx1, dyy, doorHere ? 0.42 : wallLow, doorHere ? '#ffd35c' : lowFill, 'rgba(20,24,40,.6)');
+      if(doorHere){wallQuad(dx0,dyy,dx0+.10,dyy,.32,lowFill,'rgba(20,24,40,.6)');wallQuad(dx1-.10,dyy,dx1,dyy,.32,lowFill,'rgba(20,24,40,.6)');laneLine(dx0+.10,dyy,dx1-.10,dyy,'#ddbc59',1.7);}else wallQuad(dx0,dyy,dx1,dyy,wallLow,lowFill,'rgba(20,24,40,.6)');
     }
     /* 동쪽: (bx+2,by)-(bx+2,by+1), (bx+2,by+1)-(bx+2,by+2) */
     for (var sy = 0; sy < 2; sy++) {
       var dy0 = by + sy, dy1 = by + sy + 1, dxx = bx + 2;
       var doorHere2 = isDoorE && Math.floor(dd.dy) === dy0;
-      wallQuad(dxx, dy0, dxx, dy1, doorHere2 ? 0.42 : wallLow, doorHere2 ? '#ffd35c' : lowFill, 'rgba(20,24,40,.6)');
+      if(doorHere2){wallQuad(dxx,dy0,dxx,dy0+.10,.32,lowFill,'rgba(20,24,40,.6)');wallQuad(dxx,dy1-.10,dxx,dy1,.32,lowFill,'rgba(20,24,40,.6)');laneLine(dxx,dy0+.10,dxx,dy1-.10,'#ddbc59',1.7);}else wallQuad(dxx,dy0,dxx,dy1,wallLow,lowFill,'rgba(20,24,40,.6)');
     }
     /* 문 표시 (문틀 포인트) */
     var dpx = project(dd.dx + 0.5, dd.dy + 0.5, 0.05);
@@ -3024,10 +3282,6 @@
         ctx.globalAlpha = 1 - uFx;
         ctx.strokeStyle = fxc; ctx.lineWidth = 3 * (1 - uFx) + 1;
         ctx.beginPath(); ctx.ellipse(cp.x, cp.y, (0.5 + 1.7 * uFx) * 2 * SQ * cam.ppu, (0.5 + 1.7 * uFx) * SQ * SEL * cam.ppu, 0, 0, 6.283); ctx.stroke();
-        ctx.font = '900 ' + Math.round(14 + 6 * (1 - uFx)) + 'px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        var fxTxt = r._fxLabel || ('✨ NEW ' + tierR.name + ' ×' + tierR.mul.toFixed(1));
-        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,14,28,.85)'; ctx.strokeText(fxTxt, cp.x, cp.y - 58 - uFx * 16);
-        ctx.fillStyle = '#fff6c4'; ctx.fillText(fxTxt, cp.x, cp.y - 58 - uFx * 16);
         ctx.globalAlpha = 1;
       } else { r._fxAt = 0; }
     }
@@ -3098,6 +3352,7 @@
   var SOFT_SALES_BASE_T = 18.0;      /* 판매 기간(초) — QA/마케팅 있으면 ×1.2 */
   var SOFT_SALES_TICK = 0.7;         /* 판매 입금 틱(초) — QA 있으면 조금 빨라짐 */
   var SOFT_BUG_TAP_BONUS = 300;      /* 플레이어가 직접 버그 탭 → 즉시 제거 + 소액 보너스(등급 배수) */
+  function softServerCap(z){return whCapOf(z)+z.rooms.reduce(function(a,r){return a+(r.defId==='server'?10+4*((r.lv||1)-1):0);},0);}
   var SOFT_SERVER_CAP_UNIT = 60;     /* 서버 용량 1칸당 판매 틱당 수익 상한(원) */
   var SOFT_PROJ_BASE_TICK = 320;     /* 프로젝트 판매 틱 기본 수요 */
   var SOFT_REROLL_COST = 1000;       /* 드래프트 새로고침 소액(첫 1회 무료) */
@@ -3261,6 +3516,7 @@
     z.truck.st = 'idle'; z.truck.t = 0; z.truck.ld = 0; z.truck.val = 0;
     z.dust = null; z.dirtT = 0;
     ensureProj(zi, z);
+    if (z.draft) z.draft = serializeDraft(z) || null;
     /* 구 착석 직원(worker/engineer) → 기본 역할·스탯 자동 부여(유실 0) */
     for (var i = 0; i < z.staff.length; i++) ensureStaffRole(z.staff[i]);
     for (var r = 0; r < z.rooms.length; r++) {
@@ -3310,10 +3566,25 @@
     z.draftGen = (z.draftGen || 0) + 1;
     return { free: true, gen: 0, cands: softDraftGenCands() };
   }
+  /* M6.9.1 — 후보 세 명/무료 사용 여부/리롤 회차를 기존 city.v1.state에 저장.
+     원가·스탯은 정해진 카탈로그에서 재구성해 잘못된 저장 형태를 받아들이지 않는다. */
+  function serializeDraft(z) {
+    var d = z && z.draft;
+    if (!d || !Array.isArray(d.cands) || d.cands.length !== 3 || typeof d.free !== 'boolean') return undefined;
+    var used = {}, names = {}, list = [];
+    for (var i = 0; i < d.cands.length; i++) {
+      var c = d.cands[i]; if (!c || !SOFT_ROLES[c.role] || !SOFT_GRADES[c.grade] || used[c.role] || names[c.name]) return undefined;
+      var nm = SOFT_DRAFT_NAMES.filter(function (n) { return n[1] === c.name && n[0] === c.emoji; })[0];
+      if (!nm) return undefined;
+      used[c.role] = 1; names[c.name] = 1;
+      list.push({ name: nm[1], emoji: nm[0], role: c.role, grade: c.grade, stats: softBaseStats(c.role, c.grade), cost: SOFT_GRADES[c.grade].cost });
+    }
+    return { free: d.free, gen: Math.max(0, Math.floor(Number(d.gen) || 0)), cands: list };
+  }
   function ensureDraft(z) {
-    if (!z.draft || !Array.isArray(z.draft.cands) || z.draft.cands.length !== 3) z.draft = newDraftState(z);
-    if (z.draft.free === undefined) z.draft.free = true;
-    if (!z.draft.gen) z.draft.gen = 0;
+    var normalized = serializeDraft(z);
+    if (!normalized) z.draft = newDraftState(z);
+    else z.draft = normalized;
     return z.draft;
   }
   function softTeamEstimate(z) {
@@ -3347,7 +3618,7 @@
     }
     if (!tgt && opens.length) tgt = opens[0];
     var before = 0, gain = '', roomName = '';
-    if (tgt) { before = softSeatedCount(tgt.room); gain = SEAT_GAIN_TXT[clamp(before, 0, SOFT_SEATS - 1)]; roomName = tgt.def.name; }
+    if (tgt) { before = softSeatedCount(tgt.room)+softReservedCount(tgt.room); gain = SEAT_GAIN_TXT[clamp(before, 0, SOFT_SEATS - 1)]; roomName = tgt.def.name; }
     var cands = d.cands.map(function (c) {
       var rd = SOFT_ROLES[c.role], gd = SOFT_GRADES[c.grade];
       return { name: c.name, emoji: c.emoji, role: c.role, roleName: rd.name, roleIcon: rd.icon, roleColor: rd.color,
@@ -3363,15 +3634,17 @@
   function openDraftModal(pref) {
     var zi = state.cur, z = activeZone(); if (!z || !z.unlocked || zi !== SOFT_ZONE) return false;
     if (pref) softDraftPref = { roomUid: pref.roomUid, idx: pref.idx };
+    var hadDraft = !!serializeDraft(z);
     var v = softDraftView(z, softDraftPref);
+    if (!hadDraft && !holdSave && !saveNow()) { toast('저장 공간 오류 — 후보를 유지하려면 다시 시도해 주세요'); }
     var html = '<div class="draft-hero"><b>후보 3명 중 1명을 골라 영입하세요!</b>' +
-      '<span>역할(💻🎨🎵💡🛡️)·등급·스탯 기여치를 보고 선택 · 결제 후 잔액 ' + fmt(state.cash) + '원</span></div>';
+      '<span>역할·등급·스탯을 비교하세요 · 선택 중 개발 타이머 일시정지 · 현재 잔액 ' + fmt(state.cash) + '원</span></div>';
     if (v.full) {
       html += '<div class="draft-full">🪑 자리 없음 — 사무실을 더 지어 주세요</div>' +
         '<div class="draft-short" style="text-align:center">이유: 자리 없음 — 사무실을 더 지어 주세요 (빈 책상 0개 · 새 공정실을 지으면 자리가 늘어나요)</div>';
     } else {
       html += '<div class="draft-target">🪑 빈 자리: <b>' + esc(v.target.roomName) + ' ' + (v.target.idx + 1) + '번 책상</b>' +
-        ' · 착석 시 처리 속도 <b>' + esc(v.target.gain) + '</b>' + (v.target.before === SOFT_SEATS - 1 ? ' · 🤝 만석 팀워크 +10%' : '') + '</div>';
+        ' · 예약 인원 포함, 전원 착석 시 <b>' + esc(v.target.gain) + '</b>' + (v.target.before === SOFT_SEATS - 1 ? ' · 🤝 만석 팀워크 +10%' : '') + '</div>';
     }
     html += '<div class="draft-list">';
     for (var i = 0; i < v.cands.length; i++) {
@@ -3402,7 +3675,7 @@
   function draftReroll() {
     var zi = state.cur, z = activeZone(); if (!z || !z.unlocked || zi !== SOFT_ZONE) return false;
     if (softOpenSeatList(z).length === 0) { toast('🪑 자리 없음 — 사무실을 더 지어 주세요'); return false; }
-    var d = ensureDraft(z);
+    var d = ensureDraft(z), beforeDraft = serializeDraft(z), beforeCash = state.cash,beforeHold=holdSave;
     if (d.free) { d.free = false; }
     else {
       if (state.cash < SOFT_REROLL_COST) { toast('💰 잔액 부족 — ' + fmt(SOFT_REROLL_COST) + '원 필요'); return false; }
@@ -3410,7 +3683,8 @@
     }
     userActed();
     d.cands = softDraftGenCands(); d.gen = (d.gen || 0) + 1;
-    sfx('tap'); renderHUD(); saveNow();
+    if (!saveNow()) { z.draft=beforeDraft;state.cash=beforeCash;holdSave=beforeHold;renderHUD();toast(saveFaultMsg()); return false; }
+    sfx('tap'); renderHUD();
     openDraftModal(softDraftPref);
     return true;
   }
@@ -3422,8 +3696,10 @@
     var tgt = opens[0];
     if (softDraftPref) for (var k = 0; k < opens.length; k++) if (opens[k].roomUid === softDraftPref.roomUid && opens[k].idx === softDraftPref.idx) { tgt = opens[k]; break; }
     if (state.cash < c.cost) { toast('💰 잔액 부족 — ' + fmt(Math.ceil(c.cost - state.cash)) + '원 부족 (보유 ' + fmt(state.cash) + '원 · 필요 ' + fmt(c.cost) + '원)'); return false; }
-    userActed();
-    /* 단일 저장 커밋: 차감 + 자리 예약(reserved) + 직원 생성(역할·스탯) → saveNow() 1회 */
+    var beforeHold=holdSave;userActed();
+    /* 단일 저장 커밋: 차감 + 자리 예약 + 직원 생성 + 새 후보 → saveNow() 1회. 실패 시 전부 롤백. */
+    var beforeCash = state.cash, beforeSeq = state.seq, beforeDraft = serializeDraft(z);
+    var beforeDraftGen = z.draftGen, beforeSeat = Object.assign({}, tgt.room.seats[tgt.idx]), beforeNews=newsSnapshot();
     state.cash -= c.cost;
     var dd = roomDoor(tgt.room);
     var s = addStaff(zi, 'worker', dd.cx, dd.cy);
@@ -3434,15 +3710,21 @@
     s.cname = c.name; s.cemoji = c.emoji;
     var seat = tgt.room.seats[tgt.idx];
     seat.st = 'reserved'; seat.uid = s.uid; seat.kind = 'worker'; seat.role = c.role; seat.t = 0; seat.flash = 0;
-    var before = softSeatedCount(tgt.room);
+    var before = Math.max(0,softSeatedCount(tgt.room)+softReservedCount(tgt.room)-1);
     var gainTx = SEAT_GAIN_TXT[clamp(before, 0, SOFT_SEATS - 1)];
     var rd = SOFT_ROLES[c.role];
+    z.draft = newDraftState(z);headline('hire-1',c.name+'의 첫 출근',SOFT_ROLES[c.role].name+' · 특기: '+SOFT_ROLES[c.role].desc);
+    if (!saveNow()) {
+      state.cash=beforeCash;state.seq=beforeSeq;holdSave=beforeHold;z.draft=beforeDraft; z.draftGen = beforeDraftGen;
+      z.staff = z.staff.filter(function (q) { return q.uid !== s.uid; }); Object.assign(seat, beforeSeat);restoreNewsSnapshot(beforeNews);
+      renderHUD();renderDock();toast(saveFaultMsg()); return false;
+    }
     addFloatAt(dd.cx + 0.5, dd.cy + 0.5, '-' + fmt(c.cost) + '원', '#ff9a9a', zi, 1300);
     toast('🎯 ' + c.emoji + ' ' + c.name + ' ' + rd.icon + ' ' + rd.name + ' 영입! ' + tgt.def.name + ' ' + (tgt.idx + 1) + '번 자리 · 처리 속도 ' + gainTx.replace('지금 ', '') + ' (-' + fmt(c.cost) + '원)');
     sfx('hire');
-    z.draft = newDraftState(z); softDraftPref = null;
+    softDraftPref = null;
     closeSheet();
-    renderHUD(); renderDock(); saveNow();
+    renderHUD(); renderDock();
     return true;
   }
 
@@ -3545,7 +3827,7 @@
     cur.phase = 'review'; cur.t = 0;
     computeSoftReview(z, cur);
     var p = z.proj;
-    if (cur.hit) p.hits++;
+    if (cur.hit){p.hits++;headline('soft-first-hit','첫 히트작 출시!', '역할을 조합한 팀이 ★'+cur.stars.toFixed(1)+' 리뷰를 받았어요.');}
     if (cur.stars > p.best) p.best = cur.stars;
     softReviewPopSeen++; if (cur.hit) softHitSeen++;
     var hub = softHubWorld(z);
@@ -3570,40 +3852,44 @@
     s.dur = SOFT_SALES_BASE_T * (qa > 0 ? 1.2 : 1);
     s.maxTicks = Math.max(1, Math.ceil(s.dur / s.interval));
     s.demand = softSalesDemand(z, cur);
-    s.cap = whCapOf(z) * SOFT_SERVER_CAP_UNIT;
+    s.cap = softServerCap(z) * SOFT_SERVER_CAP_UNIT;
     cur.sales = s; cur.phase = 'sales'; cur.t = 0;
-    toast('⭐ 출시 리뷰 ★' + cur.stars.toFixed(1) + (cur.hit ? ' 🏆 히트작!' : '') + ' — 판매 시작!');
+    if(state.cur===zi)toast('⭐ 출시 리뷰 ★' + cur.stars.toFixed(1) + (cur.hit ? ' 🏆 히트작!' : '') + ' — 판매 시작!');
     sfx('upgrade');
     saveNow(); softHudNow();
   }
-  function softSalesTick(zi, z, cur) {
-    var s = cur.sales; var idx = s.paidTicks;
-    if (idx >= s.maxTicks) return;
-    var curve = 0.65 + 0.55 * (idx / Math.max(1, s.maxTicks - 1));
-    var amt = Math.min(s.cap > 0 ? s.cap : 1e9, Math.max(1, Math.round(s.demand * curve)));
-    state.cash += amt; z.earned += amt; s.earned += amt; s.lastTick = amt; s.paidTicks++;
-    s.hist.push(Math.round(s.earned)); if (s.hist.length > 24) s.hist.shift();
-    softSalesTicksSeen++;
-    var hub = softHubWorld(z);
-    addFloatAt(hub.x + ((idx % 3) - 1) * 0.22, hub.z + 0.1, '+' + fmt(amt) + '원', '#ffe066', zi, 1200);
-    cashPulse = { from: state.cash - amt, to: state.cash, t0: nowMs(), dur: 500 };
-    sfx('coin');
-    saveNow();   /* 판매 틱마다 단일 커밋 저장 — reload 이중 입금 0건 */
+  function softSalesTick(zi,z,cur){
+    var s=cur.sales,idx=s.paidTicks;if(idx>=s.maxTicks)return true;s.cap=softServerCap(z)*SOFT_SERVER_CAP_UNIT;
+    var curve=.65+.55*(idx/Math.max(1,s.maxTicks-1)),amt=Math.min(s.cap>0?s.cap:1e9,Math.max(1,Math.round(s.demand*curve)));
+    var snap={cash:state.cash,earned:z.earned,se:s.earned,last:s.lastTick,paid:s.paidTicks,hist:s.hist.slice()};
+    state.cash+=amt;z.earned+=amt;s.earned+=amt;s.lastTick=amt;s.paidTicks++;s.hist.push(Math.round(s.earned));if(s.hist.length>24)s.hist.shift();
+    if(!saveNow()){state.cash=snap.cash;z.earned=snap.earned;s.earned=snap.se;s.lastTick=snap.last;s.paidTicks=snap.paid;s.hist=snap.hist;warnSave();return false;}
+    softSalesTicksSeen++;var hub=softHubWorld(z);addFloatAt(hub.x+((idx%3)-1)*.22,hub.z+.1,'+'+fmt(amt)+'원','#ffe066',zi,1200);
+    cashPulse={from:state.cash-amt,to:state.cash,t0:nowMs(),dur:500};sfx('coin');return true;
   }
   function finishSalesPhase(zi, z, cur) {
     var p = z.proj; var earn = cur.sales.earned || 0, stars = cur.stars, hit = cur.hit;
     p.done++; p.total += earn; if (stars > p.best) p.best = stars;
-    z.shipped += 1;
+    z.shipped += 1;headline('soft-first-release','첫 소프트 프로젝트 출시','리뷰 ★'+stars.toFixed(1)+' · 판매 수익 '+fmt(earn)+'원');cityStoryLinks();
     p.seq = (p.seq || 1) + 1;
     p.cur = newSoftProjectCur(p.seq, p.tier);
     var hub = softHubWorld(z);
-    addFloatAt(hub.x, hub.z, '🚀 프로젝트 완성! +' + fmt(earn) + '원', '#ffe066', zi, 2000);
-    toast('🚀 프로젝트 완성! +' + fmt(earn) + '원' + (hit ? ' 🏆 히트작!' : ''));
+    addFloatAt(hub.x, hub.z, '🚀 프로젝트 완성! 누적 ' + fmt(earn) + '원', '#ffe066', zi, 2000);
+    if(state.cur===zi)toast('🚀 프로젝트 완성! 누적 ' + fmt(earn) + '원' + (hit ? ' 🏆 히트작!' : ''));
     sfx('upgrade');
     saveNow(); softHudNow();
   }
+  function softProjectHold(z){
+    var p=z.proj,cur=p&&p.cur;
+    if(!cur||(cur.phase!=='plan'&&cur.phase!=='dev'))return '';
+    if(p.done===0&&softSeatedStaff(z).length===0)return '첫 팀원 착석 대기';
+    var bg=$('sheetBg'),body=$('sheetBody');
+    if(state.cur===SOFT_ZONE&&bg&&!bg.hidden&&body&&body.querySelector('.draft-hero'))return '인재 선택 중 · 개발 잠시 대기';
+    return '';
+  }
   function tickProject(zi, z, dt) {
     var p = ensureProj(zi, z); var cur = p.cur;
+    if(softProjectHold(z))return;
     cur.t += dt;
     if (cur.phase === 'plan') {
       if (cur.t >= SOFT_PLAN_T) { cur.phase = 'dev'; cur.t = 0; softHudNow(); }
@@ -3627,7 +3913,7 @@
       var s = cur.sales; s.t += dt; s.tickT += dt;
       var safety = 0;
       while (cur.phase === 'sales' && s.tickT >= s.interval && s.paidTicks < s.maxTicks && safety < 4) {
-        s.tickT -= s.interval; safety++; softSalesTick(zi, z, cur);
+        s.tickT -= s.interval; safety++; if(!softSalesTick(zi,z,cur)){s.tickT+=s.interval;s.t=Math.max(0,s.t-dt);return;}
       }
       if (cur.phase === 'sales' && (s.t >= s.dur || s.paidTicks >= s.maxTicks)) finishSalesPhase(zi, z, cur);
     }
@@ -3653,15 +3939,14 @@
   function tapBug(i) {
     var zi = state.cur, z = activeZone(); if (zi !== SOFT_ZONE || !z || !z.proj) return false;
     var cur = z.proj.cur; if (cur.phase !== 'bug' || !cur.bugs[i]) return false;
-    var bug = cur.bugs.splice(i, 1)[0];
-    cur.bugTaps = (cur.bugTaps || 0) + 1; softBugTapped++;
+    var actionSnap=beginAction();cur.bugs.splice(i,1);
+    cur.bugTaps = (cur.bugTaps || 0) + 1;
     var bonus = SOFT_BUG_TAP_BONUS * (1 + (Number(cur.tier) || 0));
-    state.cash += bonus; cashPulse = { from: state.cash - bonus, to: state.cash, t0: nowMs(), dur: 450 };
+    state.cash += bonus;if(!commitAction(actionSnap))return false;softBugTapped++;cashPulse = { from: state.cash - bonus, to: state.cash, t0: nowMs(), dur: 450 };
     var hub = softHubWorld(z);
     addFloatAt(hub.x, hub.z, '🐛→✅ +' + fmt(bonus) + '원', '#8ff0a8', zi, 1400);
     sfx('coin');
     if (!cur.bugs.length) startReviewPhase(zi, z, cur);
-    else saveNow();
     renderHUD();
     return true;
   }
@@ -3677,13 +3962,14 @@
     var p = ensureProj(zi, z);
     if (p.tier === ti && p.cur.tier === ti) { toast('이미 이 등급이에요'); return false; }
     if (t.cost > 0 && state.cash < t.cost) { toast('💰 잔액 부족 — ' + fmt(t.cost) + '원 필요'); return false; }
-    userActed();
+    var actionSnap=beginAction();
     if (t.cost > 0) state.cash -= t.cost;
     p.tier = ti;
     if (p.cur.phase === 'plan') p.cur.tier = ti;
+    if(!commitAction(actionSnap))return false;
     addFloatAt(z.dock.x + 0.5, z.dock.y + 0.5, '✨ ' + t.name + ' ×' + t.mul.toFixed(1), '#9fe8ff', zi, 1700);
     toast('🔄 프로젝트 등급 → ' + t.glyph + ' ' + t.name + ' (×' + t.mul.toFixed(1) + ') ' + (p.cur.phase === 'plan' ? '적용!' : '다음 프로젝트부터 적용'));
-    sfx('upgrade'); renderHUD(); openProjectModal(); saveNow();
+    sfx('upgrade'); renderHUD(); openProjectModal();
     return true;
   }
   function openProjectModal() {
@@ -3696,7 +3982,7 @@
       '<div class="stat-box"><b>완료 프로젝트</b><span>' + p.done + '개 · 🏆 히트 ' + p.hits + '</span></div>' +
       '<div class="stat-box"><b>최고 별점</b><span>★ ' + (p.best || 0).toFixed(1) + '</span></div>' +
       '<div class="stat-box"><b>누적 판매</b><span>+' + fmt(p.total) + '원</span></div>' +
-      '<div class="stat-box"><b>🖥️ 서버 용량</b><span>Lv.' + z.wh.lv + ' / ' + WH_MAX_LV + ' · 틱당 ' + fmt(whCapOf(z) * SOFT_SERVER_CAP_UNIT) + '원</span></div>' +
+      '<div class="stat-box"><b>🖥️ 서버 용량</b><span>Lv.' + z.wh.lv + ' / ' + WH_MAX_LV + ' · 틱당 ' + fmt(softServerCap(z) * SOFT_SERVER_CAP_UNIT) + '원</span></div>' +
       '</div>' +
       '<div class="pj-statline">' +
         '<div class="stat-box"><b>💻 코드</b><span>' + Math.floor(cur.stats.code) + '</span></div>' +
@@ -3723,17 +4009,17 @@
   }
   function openServerModal() {
     var zi = state.cur, z = activeZone(); if (!z || !z.unlocked || !z.wh) return;
-    var wh = z.wh, cap = whCapOf(z), lv = wh.lv; var p = ensureProj(zi, z), cur = p.cur;
+    var wh = z.wh, cap = softServerCap(z), lv = wh.lv; var p = ensureProj(zi, z), cur = p.cur;
     var maxed = lv >= WH_MAX_LV, cost = whUpCost(z);
     var html = '<div class="stat-grid">' +
-      '<div class="stat-box"><b>🖥️ 서버 용량</b><span>' + cap + '칸 (Lv.' + lv + ' / ' + WH_MAX_LV + ')</span></div>' +
+      '<div class="stat-box"><b>총 서버 용량</b><span>' + cap + '칸 · 중앙 '+whCapOf(z)+' + 시설 '+(cap-whCapOf(z))+'</span></div>' +
       '<div class="stat-box"><b>틱당 판매 상한</b><span>+' + fmt(cap * SOFT_SERVER_CAP_UNIT) + '원</span></div>' +
       '<div class="stat-box"><b>최근 입금 틱</b><span>+' + fmt(cur.sales.lastTick || 0) + '원</span></div>' +
       '<div class="stat-box"><b>프로젝트 판매 누적</b><span>+' + fmt(cur.sales.earned || 0) + '원</span></div>' +
       '</div>' +
       '<div class="sheet-note">소프트회사는 트럭 대신 판매 기간 동안 연속 입금 틱으로 수익이 들어와요. 🖥️ 서버 용량이 클수록 동시에 처리하는 판매(틱당 수익 상한)가 커져 고득점·히트작 프로젝트의 수익이 그대로 들어옵니다.</div>' +
       '<div class="btn-row"><button class="btn-main" type="button" data-act="whUp"' + (maxed ? ' disabled' : '') + '>' +
-        (maxed ? '🏆 서버 최대 용량' : '🖥️ 서버 용량 확장 +' + WH_CAP_STEP + '칸 (' + fmt(cost) + '원)') + '</button></div>';
+        (maxed ? '🏆 서버 최대 용량' : '🖥️ 중앙 서버 +' + WH_CAP_STEP + '칸 (' + fmt(cost) + '원)') + '</button><button class="btn-sub" data-act="openBuild">서버실 추가</button></div>';
     openSheet('🖥️ 서버 용량 — 반짝 소프트', html);
   }
 
@@ -3767,6 +4053,8 @@
     var p = z.proj; if (!p || !p.cur) return { ico: '📝', txt: '기획 중', amt: '', pct: 0, cls: 'plan' };
     var cur = p.cur; var st = cur.stats;
     if (!z.unlocked) return { ico: '🔒', txt: '구역 잠금 — 해금하면 프로젝트가 시작돼요', amt: '', pct: 0, cls: 'locked' };
+    var held=softProjectHold(z);
+    if(held)return {ico:'⏸',txt:held,amt:cur.phase==='dev'?Math.floor(cur.dev)+'%':'준비 중',pct:cur.phase==='dev'?Math.round(clamp(cur.dev,0,100)):0,cls:cur.phase};
     if (cur.phase === 'plan') {
       return { ico: '📝', txt: '기획 중', amt: '다음: 개발', pct: Math.round(clamp(cur.t / SOFT_PLAN_T, 0, 1) * 100), cls: 'plan' };
     }
@@ -3793,6 +4081,7 @@
     var soft = (zi === SOFT_ZONE);
     pj.hidden = !soft; var whb = $('whBar'); if (whb) whb.hidden = soft;
     if (!soft) return;
+    var sq=$('serverQuick');if(sq){sq.hidden=!z.unlocked;sq.textContent='🖥️ 서버 관리 · '+fmt(softServerCap(z)*SOFT_SERVER_CAP_UNIT)+'원/틱 상한';}
     var p = ensureProj(zi, z), cur = p.cur;
     var T = tiersOf(SOFT_ZONE), t = T[clamp(cur.tier, 0, T.length - 1)];
     var nameEl = $('pjName'), fill = $('pjFill'), pctEl = $('pjPct');
@@ -3972,42 +4261,6 @@
         }
         ctx.restore();
       }
-      /* 판매 중 — 출시 리뷰 요약 리본(별점·4점수 · 🏆 히트작) + 실시간 판매 그래프(캔버스) */
-      if (cur.phase === 'sales' && cur.scores) {
-        var sx = clamp(hub.x, 130 * sc, VW - 76);
-        var sy = clamp(hub.y - 96 * sc, 74, VH - 130);
-        var ribbon = '★' + cur.stars.toFixed(1) + ' 기획' + cur.scores.plan.toFixed(1) + ' 그래픽' + cur.scores.gfx.toFixed(1) + ' 사운드' + cur.scores.sound.toFixed(1) + ' 완성도' + cur.scores.polish.toFixed(1);
-        var small = Math.max(8, sc * 8.4);
-        ctx.font = '900 ' + Math.round(small) + 'px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        var rw = Math.min(VW - 16, ctx.measureText(ribbon).width + 14);
-        var rx = clamp(VW / 2, rw / 2 + 4, VW - rw / 2 - 4);
-        ctx.fillStyle = 'rgba(8,14,28,.9)'; roundRect(rx - rw / 2, sy - 10, rw, 20, 10); ctx.fill();
-        ctx.strokeStyle = cur.hit ? '#ffd35c' : 'rgba(140,230,255,.75)'; ctx.lineWidth = 1.1; roundRect(rx - rw / 2 + 0.5, sy - 9.5, rw - 1, 19, 10); ctx.stroke();
-        ctx.fillStyle = cur.hit ? '#ffe066' : '#bff4ff'; ctx.fillText(ribbon, rx, sy + 0.5);
-        if (cur.hit) {
-          var htx = '🏆 히트작!'; ctx.font = '900 ' + Math.round(13 * sc) + 'px Pretendard, sans-serif';
-          var hw2 = ctx.measureText(htx).width + 16 * sc;
-          var hy = sy - 32;
-          var hp2 = 0.8 + 0.2 * Math.sin(tSec * 5);
-          ctx.globalAlpha = hp2; ctx.fillStyle = 'rgba(255,196,54,.96)'; roundRect(rx - hw2 / 2, hy - 11, hw2, 22, 11); ctx.fill();
-          ctx.strokeStyle = '#7a3f00'; ctx.lineWidth = 1.4; roundRect(rx - hw2 / 2, hy - 11, hw2, 22, 11); ctx.stroke();
-          ctx.fillStyle = '#3a1c00'; ctx.fillText(htx, rx, hy + 1); ctx.globalAlpha = 1;
-        }
-        /* 실시간 판매 그래프 — 허브 위 미니 막대(누적 입금 상승) */
-        var hist = cur.sales.hist || [];
-        if (hist.length) {
-          var gw = 86 * sc, gh = 30 * sc, gx = clamp(hub.x - gw / 2, 6, VW - gw - 6), gy = clamp(hub.y - 58 * sc, 58, VH - 90);
-          ctx.fillStyle = 'rgba(8,14,28,.78)'; roundRect(gx, gy, gw, gh, 6 * sc); ctx.fill();
-          ctx.strokeStyle = 'rgba(150,180,235,.4)'; ctx.lineWidth = 1; roundRect(gx, gy, gw, gh, 6 * sc); ctx.stroke();
-          var arr = hist.slice(-14), mx = 1; for (var q = 0; q < arr.length; q++) if (arr[q] > mx) mx = arr[q];
-          var swid = (gw - 8) / 14;
-          for (var q2 = 0; q2 < arr.length; q2++) {
-            var bh = Math.max(2, (gh - 8) * arr[q2] / mx);
-            ctx.fillStyle = cur.hit ? '#ffd35c' : '#63e08a';
-            ctx.fillRect(gx + 4 + (14 - arr.length + q2) * swid, gy + gh - 4 - bh, Math.max(2, swid - 1.5), bh);
-          }
-        }
-      }
     } catch (e) {
       if (diag.errors.length < 12) diag.errors.push('projfx:' + String(e && e.message || e).slice(0, 120));
     }
@@ -4039,7 +4292,7 @@
   function softSeatOpen(r) { var st = softRoomSeats(r); for (var i = 0; i < st.length; i++) if (st[i].st === 'empty') return i; return -1; }
   function softSeatFull(r) { var st = softRoomSeats(r); for (var i = 0; i < st.length; i++) if (st[i].st === 'empty') return false; return true; }
   function softSeatMul(r) { return SEAT_MUL[clamp(softSeatedCount(r), 0, SOFT_SEATS)]; }
-  function softSeatGainTxt(r) { var n = clamp(softSeatedCount(r), 0, SOFT_SEATS - 1); return SEAT_GAIN_TXT[n]; }
+  function softSeatGainTxt(r) { var n = clamp(softSeatedCount(r)+softReservedCount(r), 0, SOFT_SEATS - 1); return SEAT_GAIN_TXT[n]; }
   function seatGainShort(n) { return SEAT_GAIN_TXT[clamp(n, 0, SOFT_SEATS - 1)].replace('지금 ', ''); }
   function softStaffByUid(z, uid) {
     if (!uid) return null;
@@ -4057,7 +4310,7 @@
     var lx = rm.seats[idx][0], lz = rm.seats[idx][1];
     return { x: cx + A * lx + B * lz, y: cz - A * lx + B * lz };
   }
-  function softSeatClear(seat) { seat.st = 'empty'; seat.uid = null; seat.kind = null; seat.t = 0; seat.flash = 0; }
+  function softSeatClear(seat) { seat.st = 'empty'; seat.uid = null; seat.kind = null; seat.role = null; seat.t = 0; seat.flash = 0; }
   /* 기존 고용 직원(작업자·엔지니어)을 빈 자리에 순서대로 자동 배정 — 세이브 호환/일반 고용 통합. 최대 슬롯 초과분은 유실 없이 대기. */
   function autoSeatSoft(zi, z) {
     if (zi !== SOFT_ZONE || !z || !z.rooms || !z.unlocked) return 0;
@@ -4836,14 +5089,14 @@
       }
 
       /* 5) 자리 상태 표시 — 착석 '개발 중' · 출근 중 ⏳ · 빈자리 은은한 ＋ */
-      for (var li2 = 0; li2 < SOFT_SEATS; li2++) {
+      for (var li2 = 0; !watching && li2 < SOFT_SEATS; li2++) {
         var seat2 = sts[li2]; var dx2 = soft8ShiftPx(rm, li2);
         if (!onA.head) continue;
         var hx2 = T.left + (onA.head[0][0] + dx2) * k, hy2 = T.top + onA.head[0][1] * k;
         if (seat2.st === 'seated') {
           var stfC = softStaffByUid(z, seat2.uid); var ricoC = '';
           if (stfC) { ensureStaffRole(stfC); var rdC = softRoleOf(stfC); if (rdC) ricoC = rdC.icon + ' '; }
-          soft8SeatChip(hx2, hy2 - 10 * sc, ricoC + '개발 중', rdcCol(stfC), 0.84 + 0.16 * Math.sin(tSec * 3 + li2));
+          soft8SeatChip(hx2, hy2 - 10 * sc, ricoC.trim() || '•', rdcCol(stfC), 0.86);
         } else if (seat2.st === 'reserved') {
           soft8SeatChip(hx2, hy2 - 10 * sc, '⏳', '#ffd35c', 0.72 + 0.28 * Math.sin(tSec * 8));
         } else {
@@ -4888,26 +5141,13 @@
     var ctr = project(r.bx + 1, r.by + 1, 0);
     var sw = 2 * SQ * cam.ppu * 1.7;
     var lp = { x: ctr.x, y: ctr.y - sw * 0.98 };
-    ctx.font = '900 ' + Math.max(9, 10.5 * cam.ppu / 46) + 'px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var label = def.name + (r.tag ? ' ' + r.tag : '') + ' Lv.' + r.lv + (isSoftDef(def) && r.seats ? ' · 🪑' + softSeatedCount(r) + '/3' : '');
+    ctx.font = '900 ' + clamp(9.0*cam.ppu/46,8.5,10.5) + 'px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var label = def.name + (r.tag ? ' ' + r.tag : '') + ' Lv.' + r.lv + (isSoftDef(def) && r.seats ? ' · '+softSeatedCount(r)+'/3'+(softSeatedCount(r)===3?' +10%':'') : '');
     var tw = ctx.measureText(label).width + 12;
     var ly = lp.y;
     ctx.fillStyle = 'rgba(10,16,32,.82)'; roundRect(lp.x - tw / 2, ly - 8, tw, 16, 8); ctx.fill();
     ctx.strokeStyle = hexA(ZONES[zi].color, 0.55); ctx.lineWidth = 1; roundRect(lp.x - tw / 2 + 0.5, ly - 7.5, tw - 1, 15, 8); ctx.stroke();
     ctx.fillStyle = '#e9efff'; ctx.fillText(label, lp.x, ly + 0.5);
-    /* M6.8.8 소프트 공정실 만석 팀워크 배지 */
-    if (zi === SOFT_ZONE && isSoftDef(def) && r.seats && softSeatedCount(r) >= SOFT_SEATS) {
-      var tmTxt = '🤝 팀워크 +10%';
-      ctx.font = '900 ' + Math.max(8, 9.5 * cam.ppu / 46) + 'px Pretendard, sans-serif';
-      var tmw = ctx.measureText(tmTxt).width + 12;
-      var tmy = ly + 19;
-      var tmp = 0.82 + 0.18 * Math.sin(tSec * 3.4);
-      ctx.globalAlpha = tmp;
-      ctx.fillStyle = 'rgba(64,46,10,.94)'; roundRect(lp.x - tmw / 2, tmy - 7.5, tmw, 15, 7.5); ctx.fill();
-      ctx.strokeStyle = '#ffd35c'; ctx.lineWidth = 1; roundRect(lp.x - tmw / 2 + 0.5, tmy - 7, tmw - 1, 14, 7); ctx.stroke();
-      ctx.fillStyle = '#ffe9a8'; ctx.fillText(tmTxt, lp.x, tmy + 0.5);
-      ctx.globalAlpha = 1;
-    }
     /* 대기열 병목 말풍선 (노랑 → 빨강) */
     if (qc > 0) {
       var bad = qc >= Q_BAD, warn = qc >= Q_WARN;
@@ -4936,12 +5176,12 @@
     var cx = rd.cx, cz = TRUCK_PARK_Z, hop = 0, alpha = 1;
     if (tr.st === 'arrive') {
       /* 북단(TRUCK_ENTER_Z) → 정차 지점: +z 직진, 끝에서 감속 */
-      var u = clamp(tr.t / TRUCK_ARRIVE_T, 0, 1), e = 1 - Math.pow(1 - u, 2.4);
+      var u = clamp(tr.t / serviceTime(state.cur,z,TRUCK_ARRIVE_T), 0, 1), e = 1 - Math.pow(1 - u, 2.4);
       cz = TRUCK_ENTER_Z + (TRUCK_PARK_Z - TRUCK_ENTER_Z) * e;
       if (u > 0.84) hop = Math.sin((u - 0.84) / 0.16 * Math.PI);
     } else if (tr.st === 'depart') {
       /* 정차 지점 → 남단(TRUCK_EXIT_Z): 같은 +z 직진 가감속, 화면 왼쪽 가장자리에서 페이드아웃 */
-      var u2 = clamp(tr.t / TRUCK_DEPART_T, 0, 1);
+      var u2 = clamp(tr.t / serviceTime(state.cur,z,TRUCK_DEPART_T), 0, 1);
       cz = TRUCK_PARK_Z + (TRUCK_EXIT_Z - TRUCK_PARK_Z) * (u2 * u2 * (1.6 - 0.6 * u2));
     }
     var rp = { cx: cx, cz: cz, hop: hop, alpha: alpha };
@@ -4954,7 +5194,63 @@
   }
   /* 트럭 스프라이트 앵커(지면 피벗) — 몸체 중심에서 스프라이트 실측 오프셋만큼 보정 */
   function truckAnchor(rp) { return { x: rp.cx + TRUCK_AX * TRUCK_SCALE, z: rp.cz + TRUCK_AZ * TRUCK_SCALE }; }
+  function laneLine(x1,y1,x2,y2,color,width){
+    var a=project(x1,y1,.012),b=project(x2,y2,.012);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  }
+  function drawHarborLane(z,tSec,tileW){
+    var d=z.dock,rd=roadOf(z);if(!rd)return;var x=rd.cx,air=shippingMode(2,z)==='air';
+    diamond(x-.55,0,x+.55,ROWS,0);
+    ctx.fillStyle=air?'#373d43':'#17475d';ctx.fill();ctx.strokeStyle=air?'#b8bcb7':'rgba(105,206,246,.27)';ctx.lineWidth=1;ctx.stroke();
+    if(air){
+      if(materialReady){for(var ai=0;ai<ROWS;ai++){var aa=project(x-.53,ai,0),ab=project(x+.53,ai,0),ac=project(x-.53,ai+1,0),mat=floorMaterial(5,ai%3);ctx.save();ctx.transform((ab.x-aa.x)/96,(ab.y-aa.y)/96,(ac.x-aa.x)/96,(ac.y-aa.y)/96,aa.x,aa.y);ctx.drawImage(mat,0,0,96,96);ctx.restore();}}
+      laneLine(x-.47,.05,x-.47,ROWS-.05,'#c7c9bc',1.4);
+      laneLine(x+.47,.05,x+.47,ROWS-.05,'#c7c9bc',1.4);
+      for(var i=0;i<ROWS;i++){laneLine(x,i+.12,x,i+.62,'#dedfd5',1.8);if(i%2===0){var a=project(x-.49,i+.1,0),b=project(x+.49,i+.1,0);ctx.fillStyle='#aedef3';ctx.fillRect(a.x-1,a.y-1,2,2);ctx.fillRect(b.x-1,b.y-1,2,2);}}
+      var q=project(d.x-.08,d.y+.1,0);drawSpr('z345_cargo_dolly',q.x,q.y,tileW*.24);
+    }else{
+      for(var j=0;j<ROWS*3;j++){var yy=j/3;var w=.14+(.13*Math.sin(j*1.7+tSec*.65)),cx=x+.26*Math.sin(j*2.13);laneLine(cx-w,yy+.03,cx+w,yy+.09,'rgba(123,216,238,.17)',.8);}
+      // Quay wall and mooring points.
+      laneLine(x+.54,0,x+.54,ROWS,'#a8aaa1',2.6);
+      var p=project(d.x-.12,d.y+.65,.04);drawSpr('z345_wharf',p.x,p.y,tileW*.85,.95);
+      var r=project(d.x-.08,d.y+.1,0);drawSpr('z345_bollard',r.x,r.y,tileW*.18);
+    }
+  }
+  function drawIndustryHub(zi,z,tSec,tileW,tileH){
+    var d=z.dock,p=project(d.x+.5,d.y+.5,0);diamond(d.x,d.y,d.x+1,d.y+1,0);
+    ctx.fillStyle=zi===2?'#4c6068':zi===3?'#31283f':'#6b7270';ctx.fill();ctx.strokeStyle=hexA(ZONES[zi].color,.7);ctx.stroke();
+    var key=zi===2?'z345_cargo_dolly':zi===3?'z345_arcade_token':'bank_hall';
+    drawSpr(key,p.x,p.y+tileH*.06,tileW*(zi===4?.87:.78));
+    var side=project(d.x+.8,d.y+.05,0);
+    drawSpr(zi===2?'z345_radar':zi===3?'z345_arcade_prize':'z345_bank_cctv',side.x,side.y,tileW*.29);
+  }
+  function drawIndustryActor(zi,z,tSec,tileW){
+    var tr=z.truck,rp=truckRenderPos(z,tr);if(!tr||tr.st==='idle'||!rp)return;
+    if(zi===3){var p=project(z.dock.x+.45,z.dock.y+.5,0);var u=clamp(tr.ld/(tr.cap||4),0,1);ctx.globalAlpha=.4+.5*u;ctx.fillStyle='#c1acff';ctx.shadowColor='#b690ff';ctx.shadowBlur=10;roundRect(p.x-7,p.y-20,14,5,2);ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1;return;}
+    var mode=shippingMode(zi,z),ap=truckAnchor(rp),p2=project(ap.x,ap.z,0);var sz=zi===4?tileW*.86:tileW*(mode==='air'?1.2:1.02);
+    var rise=zi===2&&mode==='air'&&tr.st==='depart'?clamp(tr.t/serviceTime(zi,z,TRUCK_DEPART_T),0,1)*cam.ppu*.9:0;
+    ctx.fillStyle='rgba(0,0,0,.26)';ctx.beginPath();ctx.ellipse(p2.x,p2.y,sz*.35,sz*.12,0,0,6.283);ctx.fill();
+    drawSpr(zi===4?'z345_bank_car':mode==='air'?'z345_cargo_plane':'z345_barge',p2.x,p2.y-rise,sz,rp.alpha);
+  }
+  function drawIndustryOverlay(zi,z,tSec,tileW){
+    var d=z.dock,tr=z.truck||defaultTruck(),wf=workflow(zi),p=project(d.x+.5,d.y+.5,0.9);
+    var st=tr.st,txt=wf.unit+' '+z.wh.n+'/'+whCapOf(z),c='#b8d7d9';if(st==='load'){txt=(zi===2?'선적 ':zi===3?'이용 ':'정산 ')+(tr.ld||0)+'/'+(tr.cap||4);c='#7df0a8';}else if(st==='depart'&&tr.lastPay){txt='+'+fmt(tr.lastPay)+'원';c='#ffe099';}
+    ctx.font='800 10px Pretendard,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';var w=ctx.measureText(txt).width+14,x=clamp(p.x-w/2,4,VW-w-4),y=clamp(p.y-17,36,VH-50);
+    ctx.fillStyle='rgba(11,21,34,.88)';roundRect(x,y,w,17,7);ctx.fill();ctx.fillStyle=c;ctx.fillText(txt,x+w/2,y+8.5);
+  }
+  function drawIndustryRoomWork(zi,z,r,p,tSec,tileW,tileH){
+    var inUse=!!r.active,fac=roomDef(zi,r);if(!fac)return;
+    var color=zi===2?'#55e0c7':zi===3?'#decaff':'#f4d690',sc=cam.ppu/46;
+    if(inUse){
+      // Actual active work only: crane hook/load track, game screens, bank transaction light.
+      var ph=(tSec*1.6+(r.order||0)*.2)%1;
+      ctx.fillStyle=color;ctx.globalAlpha=.38+.5*Math.sin(ph*Math.PI);
+      if(zi===2){var x=p.x+(ph-.5)*tileW*.45,y=p.y-tileH*.5;ctx.strokeStyle='#f0be4a';ctx.lineWidth=1.6*sc;ctx.beginPath();ctx.moveTo(x,y-10*sc);ctx.lineTo(x,y+6*sc);ctx.stroke();drawSpr('z345_cargo_dolly',x,y+tileH*.20,tileW*.27);}
+      else {var w=tileW*.30;ctx.fillRect(p.x-w/2,p.y-tileH*.65,w,2*sc);ctx.fillStyle='rgba(222,243,255,.55)';ctx.fillRect(p.x-w/2,p.y-tileH*.60,w*ph,2*sc);var visit=project(r.bx+.74,r.by+1.38,0);ctx.globalAlpha=1;if(!drawHuman('office',5,8,visit.x,visit.y,27*sc))drawBusinessPerson(visit,23*sc,zi===3?'#a5b5d3':'#9a8c72',tSec,false,r.order||0);}
+      ctx.globalAlpha=1;
+    }
+  }
   function drawTruck(z, tSec, tileW, zi) {
+    if(zi>=2){drawIndustryActor(zi,z,tSec,tileW);return;}
     try {
       var tr = z.truck; if (!tr || tr.st === 'idle' || !z.dock) return;
       var rp = truckRenderPos(z, tr); if (!rp) return;
@@ -5118,7 +5414,7 @@
   }
   function drawCrew(c, z, tSec, zi) {
     try {
-      var p = project(c.x, c.y, 0.12);
+      var p = project(c.x,c.y,.025);
       var sc = cam.ppu / 46;
       var isCourier = c.kind === 'courier';
       var moving = Math.hypot(c.vx || 0, c.vy || 0) > 0.05 && (c.state !== 'wait' || true);
@@ -5141,22 +5437,23 @@
         fr = Math.floor((c.animT * 7.5) % 4); bob = -Math.abs(Math.sin(c.animT * 8)) * 1.2 * sc;
       }
       var key = (isCourier ? 'wo' : 'wy') + '_' + dir + '_' + fr;
-      if (!drawAlive(key, p.x, p.y + bob, 29 * sc)) {
+      var humanKind=isCourier?(zi>=3?(zi===4?'banker':'office'):'courier'):'cleaner';
+      var hfr=isCourier&&zi<3&&c.carry?9+Math.floor(c.animT*9)%8:(moving?Math.floor(c.animT*8)%8:8),newHuman=drawHuman(humanKind,dir,hfr,p.x,p.y,34*sc);
+      if(!newHuman&&zi>=3)drawBusinessPerson({x:p.x,y:p.y+bob},29*sc,isCourier?'#617f8a':'#668d83',tSec,moving,c.animT);
+      else if(!newHuman&&!drawAlive(key,p.x,p.y+bob,29*sc)){
         ctx.fillStyle = isCourier ? '#4fc3e8' : '#63e08a';
         ctx.beginPath(); ctx.arc(p.x, p.y - 12 * sc, 5 * sc, 0, 6.283); ctx.fill();
       }
       /* 역할 색 표시 — 운송=시안 조끼 · 청소=민트 앞치마 */
-      ctx.fillStyle = isCourier ? 'rgba(79,195,232,.62)' : 'rgba(99,224,138,.55)';
-      ctx.beginPath(); ctx.ellipse(p.x, p.y - 8 * sc + bob, 4.2 * sc, 3.4 * sc, 0, 0, 6.283); ctx.fill();
+      if(!newHuman){ctx.fillStyle=isCourier?'rgba(79,195,232,.62)':'rgba(99,224,138,.55)';ctx.beginPath();ctx.ellipse(p.x,p.y-8*sc+bob,4.2*sc,3.4*sc,0,0,6.283);ctx.fill();}
       if (isCourier) {
-        ctx.fillStyle = 'rgba(79,195,232,.95)';
-        ctx.beginPath(); ctx.ellipse(p.x, p.y - 20 * sc + bob, 4.6 * sc, 2.2 * sc, 0, 0, 6.283); ctx.fill();   /* 시안 캡 */
+        if(!newHuman){ctx.fillStyle='rgba(79,195,232,.95)';ctx.beginPath();ctx.ellipse(p.x,p.y-20*sc+bob,4.6*sc,2.2*sc,0,0,6.283);ctx.fill();}   /* 시안 캡 */
         if (c.carry) {
           /* 들고 가는 박스 — 종종걸음에 맞춰 살짝 통통 */
           var dx = (c.vx || 0), dy = (c.vy || 0); var dl = Math.hypot(dx, dy) || 1;
           var fpos = project(c.x + dx / dl * 0.16, c.y + dy / dl * 0.16, 0.26);
           var bb = Math.abs(Math.sin(c.animT * 11)) * 1.6 * sc;
-          drawBoxIso(fpos.x, fpos.y - bb, 5.2 * sc, '#f0c070', '#c98a3e', '#9c6a2c');
+          if(zi<3)drawBoxIso(fpos.x, fpos.y - bb, 5.2 * sc, '#f0c070', '#c98a3e', '#9c6a2c');else{ctx.fillStyle='#e6eae5';ctx.fillRect(fpos.x-4*sc,fpos.y-bb-5*sc,8*sc,5*sc);ctx.fillStyle='#718994';ctx.fillRect(fpos.x-3*sc,fpos.y-bb-4*sc,5*sc,1*sc);}
           ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(fpos.x - 3.4 * sc, fpos.y - 6.4 * sc - bb, 6.8 * sc, 1.2 * sc);
         }
       } else {
@@ -5192,7 +5489,7 @@
   function drawStaff(s, z, tSec) {
     var k = STAFF_KINDS[s.kind]; if (!k) return;
     if (s.state === 'seated') return;   /* M6.8.8 착석 직원은 자리 스프라이트(타이핑)로 그려진다 */
-    var p = project(s.x + (s._ox || 0), s.y, 0.12);
+    var p=project(s.x+(s._ox||0),s.y,.025);
     var sc = cam.ppu / 46;
     /* 그림자 */
     ctx.fillStyle = 'rgba(0,0,0,.35)';
@@ -5210,6 +5507,10 @@
       var blink = (Math.floor(tSec * 5 + s.animT * 3) % 2) === 0;
       ctx.fillStyle = blink ? '#ffe066' : '#ff6a6a';
       ctx.beginPath(); ctx.arc(p.x + 6 * sc, p.y - 13 * sc + bob, 2.1 * sc, 0, 6.283); ctx.fill();
+    } else if(drawHuman(state.cur===4?'banker':(state.cur===1||state.cur===3?'office':(s.kind==='engineer'?'engineer':'factory')),dir,moving?Math.floor(s.animT*8)%8:8,p.x,p.y,35*sc)){
+      // Same human proportions + fabric/role-specific uniform, rendered in world direction.
+    } else if(state.cur>=3){
+      drawBusinessPerson({x:p.x,y:p.y+bob},30*sc,state.cur===3?'#596e9d':'#657b82',tSec,moving,s.animT);
     } else {
       var key = (s.kind === 'engineer' ? 'wo' : k.frame) + '_' + dir + '_' + fr;
       if (!drawAlive(key, p.x, p.y + bob, 30 * sc)) {
@@ -5268,8 +5569,23 @@
     }
   }
 
+  function queuePosition(t,i){
+    var col=i%3,row=Math.floor(i/3);return {x:t.x+(col-1)*.22,y:t.y+(row-.5)*.32};
+  }
   function drawToken(t, qidx, sc, tSec) {
-    var p = project(t.x, t.y, 0.1);
+    var waiting=t.state==='queue'||t.state==='hold',q=waiting?queuePosition(t,qidx||0):t;
+    var p=project(q.x,q.y,0.025);
+    if(state.cur>=3){
+      var k=cam.ppu/46,ox=0,oy=0;
+      var next=t.path&&t.path[t.pi],walk=t.state==='move',di=next?aliveDirIndex(next[0]+.5-t.x,next[1]+.5-t.y):1;
+      if(drawHuman('office',di,walk?Math.floor((tSec*8+(t.x+t.y))%8):8,p.x,p.y,26*k))return;
+      var bob=t.state==='move'?-Math.abs(Math.sin(tSec*7+(t.x+t.y)*3))*1.4*k:0, color=state.cur===3?'#b6b2e4':'#829eb9';
+      ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(p.x+ox,p.y+oy,5*k,2.4*k,0,0,6.283);ctx.fill();
+      // Real customer token, not a cargo box: head, jacket, swinging legs, ticket/transaction in hand.
+      ctx.fillStyle='#2d3947';ctx.fillRect(p.x+ox-2.5*k,p.y+oy-7*k+bob,2*k,6*k);ctx.fillRect(p.x+ox+.5*k,p.y+oy-7*k-bob,2*k,6*k);
+      ctx.fillStyle=color;roundRect(p.x+ox-4*k,p.y+oy-17*k+bob,8*k,10*k,2*k);ctx.fill();ctx.fillStyle='#e1bc99';ctx.beginPath();ctx.arc(p.x+ox,p.y+oy-20*k+bob,3.5*k,0,6.283);ctx.fill();
+      ctx.fillStyle='#edf3f4';ctx.fillRect(p.x+ox+3*k,p.y+oy-13*k+bob,3.5*k,4*k);return;
+    }
     var sc2 = cam.ppu / 46;
     var T = tiersOf(state.cur);
     var ti = clamp(Math.round(Number(t.tier) || 0), 0, T.length - 1);
@@ -5278,8 +5594,7 @@
     var glow = ti >= 2 ? 0.55 : (ti === 1 ? 0.25 : 0);
     if (t.state === 'queue' || t.state === 'hold') {
       /* 문 앞·도크 앞에 쌓이는 대기 상자 — 병목이 보인다 */
-      var ox = ((qidx % 2) - 0.5) * 0.20 * cam.ppu;
-      var oy = -Math.floor(qidx / 2) * 0.14 * cam.ppu;
+      var ox=0,oy=0;
       ctx.fillStyle = 'rgba(0,0,0,.3)';
       ctx.beginPath(); ctx.ellipse(p.x + ox, p.y + oy + 2, 6 * sc2, 3 * sc2, 0, 0, 6.283); ctx.fill();
       drawTierBox(p.x + ox, p.y + oy, size, ti, tier, glow, tSec);
@@ -5288,7 +5603,23 @@
     ctx.fillStyle = 'rgba(0,0,0,.3)';
     ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 6 * sc2, 3 * sc2, 0, 0, 6.283); ctx.fill();
     var bob = Math.abs(Math.sin(tSec * 9 + t.x * 3)) * 1.2 * sc2;
+    if(state.cur===2){
+      var nxt=t.path&&t.path[t.pi],dx=nxt?nxt[0]+.5-t.x:1,dz=nxt?nxt[1]+.5-t.y:0,ll=Math.hypot(dx,dz)||1;
+      dx/=ll;dz/=ll;var sx=-dz,sz=dx;
+      // Flat deck + 4 grounded rubber wheels; travel direction follows the actual path.
+      var corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+      for(var wi=0;wi<corners.length;wi++){
+        var c=corners[wi],wp=project(t.x+dx*c[0]*.14+sx*c[1]*.12,t.y+dz*c[0]*.14+sz*c[1]*.12,.015);
+        ctx.fillStyle='#202829';ctx.beginPath();ctx.ellipse(wp.x,wp.y+.7*sc2,2.4*sc2,1.55*sc2,0,0,6.283);ctx.fill();
+      }
+      var ap=project(t.x,t.y,.075);ctx.beginPath();
+      for(var ci=0;ci<corners.length;ci++){var co=corners[ci],v=project(t.x+dx*co[0]*.19+sx*co[1]*.15,t.y+dz*co[0]*.19+sz*co[1]*.15,.075);if(ci===0)ctx.moveTo(v.x,v.y);else ctx.lineTo(v.x,v.y);}
+      ctx.closePath();ctx.fillStyle='#d9b74f';ctx.fill();ctx.strokeStyle='#5e624b';ctx.lineWidth=.75;ctx.stroke();
+      drawTierBox(ap.x,ap.y,size,ti,tier,glow,tSec);if(t.contract){ctx.fillStyle='#d7e9bb';ctx.fillRect(ap.x-size*.42,ap.y-size*.8,size*.84,1.5*sc2);}
+      diag.corridorRender.carts++;return;
+    }
     drawTierBox(p.x, p.y - bob, size, ti, tier, glow, tSec);
+    if(t.contract){ctx.fillStyle='#d7e9bb';ctx.fillRect(p.x-size*.42,p.y-bob-size*.80,size*.84,1.5*sc2);}
   }
 
   function drawSlotsUnder(z, tSec) {
@@ -5393,6 +5724,7 @@
     return best;
   }
   function tapAt(sx, sy) {
+    if(watching)return;
     if (!state) return;
     /* M6.9.0: 소프트회사 버그 직접 탭 → 즉시 제거 + 소액 보너스 */
     if (state.cur === SOFT_ZONE) { var hb = hitBug(sx, sy); if (hb >= 0) { tapBug(hb); return; } }
@@ -5580,6 +5912,8 @@
     viewport.addEventListener('pointercancel', pointerCancel);
     viewport.addEventListener('wheel', wheel, { passive: false });
     $('zoomInBtn').addEventListener('click', function () { zoomStep(1.22); });
+    $('watchBtn').addEventListener('click',function(){setWatch(!watching);});
+    $('newsBtn').addEventListener('click',openNews);
     $('zoomOutBtn').addEventListener('click', function () { zoomStep(1 / 1.22); });
     $('centerBtn').addEventListener('click', function () { centerCamera(); });
     $('zoneRail').addEventListener('click', function (e) {
@@ -5623,11 +5957,15 @@
         switchTier(b.getAttribute('data-uid'), Number(b.getAttribute('data-tier')));
       } else if (act === 'whUp') {
         upgradeWh();
-      } else if (act === 'whHireCourier') {
+      } else if(act==='bankPolicy'){setBankPolicy(Number(b.getAttribute('data-policy')));}
+      else if(act==='openBuild'){openNearestBuild();}
+      else if(act==='extendNearest'){if(extendCorridor(Number(b.getAttribute('data-x')),Number(b.getAttribute('data-y'))))openNearestBuild();}
+      else if (act === 'whHireCourier') {
         if (hire('courier')) openWhModal();
       }
     });
     $('hireBtn').addEventListener('click', function () { sfx('tap'); if (state.cur === SOFT_ZONE) openDraftModal(null); else openHireModal(); });
+    $('serverQuick').addEventListener('click',openServerModal);
     $('buildBtn').addEventListener('click', function () { sfx('tap'); openNearestBuild(); });
     var whInfoEl = $('whInfo'); if (whInfoEl) whInfoEl.addEventListener('click', function () { sfx('tap'); openWhModal(); });
     var pjCardEl = $('pjCard'); if (pjCardEl) pjCardEl.addEventListener('click', function () { sfx('tap'); if (state.cur === SOFT_ZONE) openProjectModal(); });
@@ -5657,6 +5995,7 @@
         var dd = roomDoor(rm); var r = viewport.getBoundingClientRect(); var p = project(dd.dx + 0.5, dd.dy + 0.5, 0);
         return { x: r.left + p.x, y: r.top + p.y };
       },
+      networkInfo:function(){return networkProgress(state);},receiptInfo:function(){return Object.assign({active:Object.keys(incomeFloats).length},receiptDiag);},
       switchZone: switchZone, unlockZone: unlockZone, extendCorridor: extendCorridor, buildRoom: buildRoom,
       upgradeRoom: upgradeRoom, hire: hire, saveNow: saveNow,
       debugSetCash: function (v) { state.cash = v; renderHUD(); },
@@ -5696,7 +6035,7 @@
                  softCount: (SOFT && SOFT.count) || 0, softModels: (SOFT && SOFT.models) || [], softKeys: (SOFT && SOFT.sprites) ? Object.keys(SOFT.sprites) : [],
                  softAnchors: (SOFT && SOFT.anchors) ? Object.keys(SOFT.anchors) : [], softReady: softReady, softErr: softErr,
                  soft8Count: (SOFT8 && SOFT8.count) || 0, soft8Keys: (SOFT8 && SOFT8.sprites) ? Object.keys(SOFT8.sprites) : [],
-                 soft8Rooms: (SOFT8 && SOFT8.rooms) ? Object.keys(SOFT8.rooms) : [], soft8Ready: soft8Ready, soft8Err: soft8Err };
+                 soft8Rooms: (SOFT8 && SOFT8.rooms) ? Object.keys(SOFT8.rooms) : [], soft8Ready: soft8Ready, soft8Err: soft8Err, industryCount:(INDUSTRY&&INDUSTRY.count)||0, industryModels:(INDUSTRY&&INDUSTRY.models)||[], industryReady:industryReady,industryErr:industryErr,industryDrawn:industryDrawn,materialReady:materialReady,materialDrawn:materialDrawn,groundBuilds:groundBuilds,groundCached:Object.keys(groundCache).length,humanReady:humanReady,humanDrawn:humanDrawn,humanCount:(HUMANS&&HUMANS.count)||0 };
       },
       stats: function () {
         var z = activeZone();
@@ -5937,7 +6276,7 @@
           marbleRoleSeen: (function () { var o = {}; for (var k in SOFT_MARBLE_ROLE_SEEN) o[k] = SOFT_MARBLE_ROLE_SEEN[k]; return o; })(),
           reviewPopSeen: softReviewPopSeen, hitSeen: softHitSeen, bugTappedSeen: softBugTapped, salesTicksSeen: softSalesTicksSeen,
           qa: softQaCount(z), roles: softRoleCounts(z),
-          server: { lv: z.wh.lv, cap: whCapOf(z), tickCap: whCapOf(z) * SOFT_SERVER_CAP_UNIT, upCost: whUpCost(z) },
+          server: { lv: z.wh.lv, cap: softServerCap(z), tickCap: softServerCap(z) * SOFT_SERVER_CAP_UNIT, upCost: whUpCost(z) },
           legacyTruck: { tokens: z.tokens.length, crew: (z.crew || []).length, whN: z.wh.n, truckSt: z.truck ? z.truck.st : null } };
       },
       draftInfo: function () {

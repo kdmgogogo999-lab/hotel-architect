@@ -1,0 +1,72 @@
+{
+  "license": "Poly Haven CC0 1.0 (official asset pages and verified source checksums)",
+  "bake": {
+    "bytes": 63732,
+    "sha256": "51ecdb2c28eaf8aaecf9a824e2647fd7bbe71438e3045e0651a2d9984fd9e479",
+    "tileSize": 192,
+    "order": [
+      "smooth_concrete_floor",
+      "wood_floor",
+      "concrete_floor_01",
+      "dirty_carpet",
+      "terrazzo_tiles",
+      "asphalt_floor"
+    ]
+  },
+  "sources": [
+    {
+      "id": "smooth_concrete_floor",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/smooth_concrete_floor/smooth_concrete_floor_diff_1k.jpg",
+      "page": "https://polyhaven.com/a/smooth_concrete_floor",
+      "license": "CC0 1.0",
+      "bytes": 861674,
+      "sha256": "079587ae48fb3e2bfb0d0f9209eb75dc26ee30e213403d96377a30f6f6955092",
+      "md5": "321efe0af2d0809ab958b78a008fa116"
+    },
+    {
+      "id": "wood_floor",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg",
+      "page": "https://polyhaven.com/a/wood_floor",
+      "license": "CC0 1.0",
+      "bytes": 734493,
+      "sha256": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+      "md5": "b7e927d2bf2f8f103820ff3890c8407c"
+    },
+    {
+      "id": "concrete_floor_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_01/concrete_floor_01_diff_1k.jpg",
+      "page": "https://polyhaven.com/a/concrete_floor_01",
+      "license": "CC0 1.0",
+      "bytes": 755740,
+      "sha256": "db7c800f1464359b5f359fc743e82ac51b34e014fdfd53844f4af34bb1949229",
+      "md5": "187065cfc20a35eb421eac6d4f38c58f"
+    },
+    {
+      "id": "dirty_carpet",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirty_carpet/dirty_carpet_diff_1k.jpg",
+      "page": "https://polyhaven.com/a/dirty_carpet",
+      "license": "CC0 1.0",
+      "bytes": 978020,
+      "sha256": "b0ef2b248cb7dfa1d33f1b2215fb3b83e815527d4091a2c3a423bdcd63bef60a",
+      "md5": "97c0a4b94e5660c117cc511b240aa3b3"
+    },
+    {
+      "id": "terrazzo_tiles",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/terrazzo_tiles/terrazzo_tiles_diff_1k.jpg",
+      "page": "https://polyhaven.com/a/terrazzo_tiles",
+      "license": "CC0 1.0",
+      "bytes": 1166107,
+      "sha256": "462e3e719cda0472a33152523cf5ca2fc660e1c5869348be1609ba3dca12a2ef",
+      "md5": "12c27a579c2ed49de854b8a86e33647b"
+    },
+    {
+      "id": "asphalt_floor",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_floor/asphalt_floor_diff_1k.jpg",
+      "page": "https://polyhaven.com/a/asphalt_floor",
+      "license": "CC0 1.0",
+      "bytes": 1152035,
+      "sha256": "3c4b3ff069a45e3af920f179ab8446a24c9c5cba32c563c235301e638e0ffb55",
+      "md5": "e627d264c9ca56c458730c36d1a66a62"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source": "Quaternius Universal Animation Library 1 and 2 Standard (CC0 1.0), bundled in SpriteCast",
+  "commit": "61a1a79ccd6b946ad5f812721c919d43fe72e7d1",
+  "sha256": {
+    "UAL1_Standard.glb": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "UAL2_Standard.glb": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8"
+  },
+  "license": "CC0 1.0",
+  "source_url": "https://github.com/Sunghwan0112/spritecast/tree/61a1a79ccd6b946ad5f812721c919d43fe72e7d1/skills/spritecast/motions/quaternius",
+  "count": 496,
+  "atlas_sha256": "d01ca1f9d66bae9efd948909395c7c1e21c588e3932c758b9bf58173b99f2c09",
+  "allAlphaBounds": true,
+  "body": "existing city human uniform, MakeHuman CC0 head"
+}

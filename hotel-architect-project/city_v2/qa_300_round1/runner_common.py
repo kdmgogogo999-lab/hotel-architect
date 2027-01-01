@@ -50,6 +50,7 @@ def seed_init_script(seed):
 def new_ctx(b, seed):
     ctx = b.new_context(viewport={'width': 384, 'height': 824}, device_scale_factor=2, locale='ko-KR')
     ctx.add_init_script(seed_init_script(seed))
+    ctx.add_init_script("""(()=>{let h;Object.defineProperty(window,'__CITY680__',{configurable:true,get(){return h},set(v){h=v;if(v&&v.debugFreeze)v.debugFreeze(true)}})})()""")
     return ctx
 
 

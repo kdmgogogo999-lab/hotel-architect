@@ -1,0 +1,1338 @@
+{
+  "license": "CC0 1.0 Universal + original procedural bank geometry",
+  "atlas_sha256": "fb4fe2542952cfdfe36a5c8bec6c0787de8c7771fe2992662171c94932d0ff80",
+  "atlas_bytes": 126910,
+  "models": [
+    {
+      "key": "cargo_plane",
+      "id": "wave18-3d-vehicles-aircraft-boats/veh-cargo-turboprop-plane",
+      "name": "Cargo Turboprop Plane",
+      "url": "https://openvfx.ai/assets/files/wave18-3d-vehicles-aircraft-boats/veh-cargo-turboprop-plane.glb",
+      "bytes": 54508,
+      "sha256": "bac355681e1c1fea6827deb9a4db5ce937d191ec0227cb7fbbfe22d2acd5d589",
+      "triangles": 364,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-civilian-vehicles-aircraft-helicopters/#veh-cargo-turboprop-plane"
+    },
+    {
+      "key": "tugboat",
+      "id": "wave18-3d-vehicles-aircraft-boats/veh-harbor-tugboat-vessel",
+      "name": "Harbor Tugboat Vessel",
+      "url": "https://openvfx.ai/assets/files/wave18-3d-vehicles-aircraft-boats/veh-harbor-tugboat-vessel.glb",
+      "bytes": 127940,
+      "sha256": "441fd334c45c4bc748c548689c6f8fb543af92fae2c1a20e4e3a47bc35a0a036",
+      "triangles": 896,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-civilian-vehicles-aircraft-helicopters/#veh-harbor-tugboat-vessel"
+    },
+    {
+      "key": "barge",
+      "id": "wave18-3d-vehicles-aircraft-boats/veh-container-river-barge",
+      "name": "Container River Barge",
+      "url": "https://openvfx.ai/assets/files/wave18-3d-vehicles-aircraft-boats/veh-container-river-barge.glb",
+      "bytes": 19812,
+      "sha256": "8df5ed72c7068f0e86e7384bf2b34dd015b0ac008fe9be03ce6bbd4d961305b2",
+      "triangles": 120,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-civilian-vehicles-aircraft-helicopters/#veh-container-river-barge"
+    },
+    {
+      "key": "cargo_van",
+      "id": "wave18-3d-vehicles-aircraft-boats/veh-box-cargo-delivery-van",
+      "name": "Box Cargo Delivery Van",
+      "url": "https://openvfx.ai/assets/files/wave18-3d-vehicles-aircraft-boats/veh-box-cargo-delivery-van.glb",
+      "bytes": 63808,
+      "sha256": "336b6d3495873ee17204ff220a3422965c2847ac3a9d80b2834edf87000907bf",
+      "triangles": 424,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-civilian-vehicles-aircraft-helicopters/#veh-box-cargo-delivery-van"
+    },
+    {
+      "key": "harbor_crane",
+      "id": "wave15-3d-harbor-nautical/harbor-gantry-crane",
+      "name": "Harbor gantry crane",
+      "url": "https://openvfx.ai/assets/files/wave15-3d-harbor-nautical/harbor-gantry-crane.glb",
+      "bytes": 22140,
+      "sha256": "006a2c25a5f004e80a311a75492334f5fc0d2f46be8d71b6b9da91303a7ff2bc",
+      "triangles": 144,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-harbor-docks-ships-and-nautical-maritime/#harbor-gantry-crane"
+    },
+    {
+      "key": "cargo_pallet",
+      "id": "wave15-3d-harbor-nautical/harbor-cargo-pallet-stack",
+      "name": "Harbor cargo pallet stack",
+      "url": "https://openvfx.ai/assets/files/wave15-3d-harbor-nautical/harbor-cargo-pallet-stack.glb",
+      "bytes": 56956,
+      "sha256": "1655aab9f0dadf392436a4c12d0f1bf134e533ea208a5763686f506838eafe32",
+      "triangles": 396,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-harbor-docks-ships-and-nautical-maritime/#harbor-cargo-pallet-stack"
+    },
+    {
+      "key": "wharf",
+      "id": "wave15-3d-harbor-nautical/harbor-timber-wharf-pier",
+      "name": "Harbor timber wharf pier",
+      "url": "https://openvfx.ai/assets/files/wave15-3d-harbor-nautical/harbor-timber-wharf-pier.glb",
+      "bytes": 44368,
+      "sha256": "97b3d163f11ab48befd2fdc80ee934afbc684abe5e3451d40faa16a7e41e5258",
+      "triangles": 312,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-harbor-docks-ships-and-nautical-maritime/#harbor-timber-wharf-pier"
+    },
+    {
+      "key": "lighthouse",
+      "id": "wave15-3d-harbor-nautical/harbor-striped-lighthouse",
+      "name": "Harbor striped lighthouse",
+      "url": "https://openvfx.ai/assets/files/wave15-3d-harbor-nautical/harbor-striped-lighthouse.glb",
+      "bytes": 55604,
+      "sha256": "a1ed152fb0213bba7e35ba8b934f0e124e180cd16d01f5d9ff1da799abc61133",
+      "triangles": 372,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-harbor-docks-ships-and-nautical-maritime/#harbor-striped-lighthouse"
+    },
+    {
+      "key": "port_office",
+      "id": "wave15-3d-harbor-nautical/harbor-master-watchhouse",
+      "name": "Harbor master watchhouse",
+      "url": "https://openvfx.ai/assets/files/wave15-3d-harbor-nautical/harbor-master-watchhouse.glb",
+      "bytes": 28072,
+      "sha256": "36f714f4d932ba372a911eb018a32ca419fad9ff80916b37a557ba51d6153232",
+      "triangles": 172,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-harbor-docks-ships-and-nautical-maritime/#harbor-master-watchhouse"
+    },
+    {
+      "key": "bollard",
+      "id": "wave15-3d-harbor-nautical/harbor-castiron-bollard",
+      "name": "Harbor castiron bollard",
+      "url": "https://openvfx.ai/assets/files/wave15-3d-harbor-nautical/harbor-castiron-bollard.glb",
+      "bytes": 37080,
+      "sha256": "36bf3d09f2f30ae4fb85cbf2e236b0250853977ce49194adec8ab2dfae2fe810",
+      "triangles": 252,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-harbor-docks-ships-and-nautical-maritime/#harbor-castiron-bollard"
+    },
+    {
+      "key": "loader",
+      "id": "wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-high-loader-deck",
+      "name": "Tarmacops Cargo High Loader Deck",
+      "url": "https://openvfx.ai/assets/files/wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-high-loader-deck.glb",
+      "bytes": 61836,
+      "sha256": "2dcf5eb7c05714dd614e4dacbe13a2d54ab32eb5236d37c4023dabd10bfd4b05",
+      "triangles": 424,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-modern-airport-runway-vehicles-jetbridges/#tarmacops-cargo-high-loader-deck"
+    },
+    {
+      "key": "cargo_dolly",
+      "id": "wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-uld-container-dolly",
+      "name": "Tarmacops Cargo Uld Container Dolly",
+      "url": "https://openvfx.ai/assets/files/wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-uld-container-dolly.glb",
+      "bytes": 31328,
+      "sha256": "7e3076cfc31710d6668b0ca19dfa100a35aed9992ceef2c663e22058f08125da",
+      "triangles": 196,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-modern-airport-runway-vehicles-jetbridges/#tarmacops-cargo-uld-container-dolly"
+    },
+    {
+      "key": "radar",
+      "id": "wave24-3d-modern-airport-runway-equipment/tarmacops-atc-radar-dome-tower",
+      "name": "Tarmacops Atc Radar Dome Tower",
+      "url": "https://openvfx.ai/assets/files/wave24-3d-modern-airport-runway-equipment/tarmacops-atc-radar-dome-tower.glb",
+      "bytes": 71092,
+      "sha256": "8aeec7f710bb8af3bbb4ee2e33c95f3486f587337d1000d1185c96cfe14aef0a",
+      "triangles": 484,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-modern-airport-runway-vehicles-jetbridges/#tarmacops-atc-radar-dome-tower"
+    },
+    {
+      "key": "guidance",
+      "id": "wave24-3d-modern-airport-runway-equipment/tarmacops-apron-docking-guidance-post",
+      "name": "Tarmacops Apron Docking Guidance Post",
+      "url": "https://openvfx.ai/assets/files/wave24-3d-modern-airport-runway-equipment/tarmacops-apron-docking-guidance-post.glb",
+      "bytes": 17532,
+      "sha256": "2e92cd3760ef3e8e89e56f673c5ce3abf35b505978e9797d8d6f4381d6affedd",
+      "triangles": 88,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-modern-airport-runway-vehicles-jetbridges/#tarmacops-apron-docking-guidance-post"
+    },
+    {
+      "key": "runway_lights",
+      "id": "wave24-3d-modern-airport-runway-equipment/tarmacops-runway-approach-light-bar",
+      "name": "Tarmacops Runway Approach Light Bar",
+      "url": "https://openvfx.ai/assets/files/wave24-3d-modern-airport-runway-equipment/tarmacops-runway-approach-light-bar.glb",
+      "bytes": 72376,
+      "sha256": "942de9aadb171532df5182845926e24d69db781e925e122ee7ef3450632e49ff",
+      "triangles": 500,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-modern-airport-runway-vehicles-jetbridges/#tarmacops-runway-approach-light-bar"
+    },
+    {
+      "key": "jetbridge",
+      "id": "wave24-3d-modern-airport-runway-equipment/tarmacops-jetbridge-docking-tunnel",
+      "name": "Tarmacops Jetbridge Docking Tunnel",
+      "url": "https://openvfx.ai/assets/files/wave24-3d-modern-airport-runway-equipment/tarmacops-jetbridge-docking-tunnel.glb",
+      "bytes": 35216,
+      "sha256": "22f1884b820ef9f68efeeacb48f9fee1106129681a80c5f04e81a0a79e15570f",
+      "triangles": 224,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-modern-airport-runway-vehicles-jetbridges/#tarmacops-jetbridge-docking-tunnel"
+    },
+    {
+      "key": "esports_rig",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-esports-streamer-arena-desk",
+      "name": "Illuminated Dual-Monitor Esports Arena Rig",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-esports-streamer-arena-desk.glb",
+      "bytes": 11628,
+      "sha256": "dd58fd42a516a0b53b8a3b9f9387e7fd469ccb301e9482f86625715ee81edcc7",
+      "triangles": 60,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-esports-streamer-arena-desk"
+    },
+    {
+      "key": "arcade_portal",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-arcade-entrance-arch",
+      "name": "Illuminated 'GAME ZONE' Neon Portal Arch",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-arcade-entrance-arch.glb",
+      "bytes": 81272,
+      "sha256": "89eacb94f2ddb0275757900823b0ba1cd7a52162ad102217fb0d18b52daf007f",
+      "triangles": 564,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-neon-arcade-entrance-arch"
+    },
+    {
+      "key": "arcade_halo",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-ceiling-halo-chandelier",
+      "name": "Suspended Concentric Neon Tube Halo",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-ceiling-halo-chandelier.glb",
+      "bytes": 126616,
+      "sha256": "6300c1373452c5bd187d1c42a79e5140c7d5e200f151801aec53d44fd8de8301",
+      "triangles": 900,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-neon-ceiling-halo-chandelier"
+    },
+    {
+      "key": "arcade_case",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-arcade-trophy-showcase-case",
+      "name": "Illuminated High-Score Championship Case",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-arcade-trophy-showcase-case.glb",
+      "bytes": 76200,
+      "sha256": "3a092e1ae6415a37313730f1206e64d49903c648661d9759293d3db7318e3298",
+      "triangles": 528,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-arcade-trophy-showcase-case"
+    },
+    {
+      "key": "arcade_crt",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-retro-crt-cabinet-trio",
+      "name": "Row Of Three Classic Upright CRT Arcades",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-retro-crt-cabinet-trio.glb",
+      "bytes": 19960,
+      "sha256": "6bf069d1aeb41a2f8822afe353bac5f6b096c00d8f9cae9b500cf615f8addae3",
+      "triangles": 120,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-retro-crt-cabinet-trio"
+    },
+    {
+      "key": "arcade_prize",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-prize-redemption-counter",
+      "name": "Illuminated Arcade Prize Redemption Bar",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-prize-redemption-counter.glb",
+      "bytes": 288232,
+      "sha256": "862ac58dad823abb577fdd7096d6bdb5ae81684a6baeb76feaf89f5bcd5bb51b",
+      "triangles": 2064,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-neon-prize-redemption-counter"
+    },
+    {
+      "key": "arcade_vr",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-vr-motion-pod-platform",
+      "name": "360-Degree VR Arcade Motion Platform",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-vr-motion-pod-platform.glb",
+      "bytes": 66960,
+      "sha256": "63b7448c1a033f245fcf971622e99e4f4ed489e187d701e2d38ca9a587284b51",
+      "triangles": 468,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-vr-motion-pod-platform"
+    },
+    {
+      "key": "arcade_drums",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-drum-mania-electronic-kit",
+      "name": "Neon-Rimmed Electronic Arcade Drum Kit",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-drum-mania-electronic-kit.glb",
+      "bytes": 211472,
+      "sha256": "5d54a0522e57822d0b3836e269f9b50c811de3bc0b90018855445a805cb6197c",
+      "triangles": 1500,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-drum-mania-electronic-kit"
+    },
+    {
+      "key": "arcade_pad",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-modular-neon-floor-tile-pad",
+      "name": "Interactive LED Disco Arcade Floor Pad",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-modular-neon-floor-tile-pad.glb",
+      "bytes": 20596,
+      "sha256": "6d2a351201b4ce33d5c9e23cb29c0306e0a385babaeb490b45782aed5627d400",
+      "triangles": 132,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-modular-neon-floor-tile-pad"
+    },
+    {
+      "key": "arcade_drink",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-snack-drink-vending",
+      "name": "Cyber-Arcade Glow Energy Drink Vendor",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-snack-drink-vending.glb",
+      "bytes": 67340,
+      "sha256": "422b7eda2f3e1936b4db6528d090c5efb1eb2cde2e300ba9080e4bb439915ce1",
+      "triangles": 456,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-neon-snack-drink-vending"
+    },
+    {
+      "key": "arcade_racer",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-twin-sitdown-racer-cabinet",
+      "name": "Dual Sit-Down Cockpit Arcade Racer",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-twin-sitdown-racer-cabinet.glb",
+      "bytes": 103236,
+      "sha256": "aedd85d65304f36d4eff01eb0e834df228f058057ec7833d7e652032a305f968",
+      "triangles": 716,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-twin-sitdown-racer-cabinet"
+    },
+    {
+      "key": "arcade_token",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-token-change-dispenser-kiosk",
+      "name": "Armored Arcade Token & Card Kiosk",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-token-change-dispenser-kiosk.glb",
+      "bytes": 36600,
+      "sha256": "4ee78c45f4ab11fdd13865ad9281512dfd56e72e1d74461f2c24ed1f31347934",
+      "triangles": 248,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-token-change-dispenser-kiosk"
+    },
+    {
+      "key": "arcade_joystick",
+      "id": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-giant-joystick-photo-prop",
+      "name": "Oversized Retro Arcade Joystick Sculpture",
+      "url": "https://openvfx.ai/assets/files/h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-giant-joystick-photo-prop.glb",
+      "bytes": 74092,
+      "sha256": "c757912a9c5c654dda67e88fef00e6f3d0162aa8a9a9019e4a7dd1fc2f8429dc",
+      "triangles": 512,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/neon-claw-cranes-pachinko-towers-and-cyberpunk/#glb3d-h8-arc-giant-joystick-photo-prop"
+    },
+    {
+      "key": "arcade_pinball",
+      "id": "hr6-3d-retro-arcade-bowling-diner/arc38-retro-pinball-table",
+      "name": "Illuminated Chrome-Rail Pinball Machine",
+      "url": "https://openvfx.ai/assets/files/hr6-3d-retro-arcade-bowling-diner/arc38-retro-pinball-table.glb",
+      "bytes": 39224,
+      "sha256": "5ef0296249c430391b4e2b22c08ce7d692eb987304aa28125fb72c62319ec48b",
+      "triangles": 260,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/retro-arcade-parlor-neon-bowling-alley/#arc38-retro-pinball-table"
+    },
+    {
+      "key": "arcade_jukebox",
+      "id": "hr6-3d-retro-arcade-bowling-diner/arc38-neon-wurlitzer-jukebox",
+      "name": "Arched Rainbow-Tube Retro Jukebox",
+      "url": "https://openvfx.ai/assets/files/hr6-3d-retro-arcade-bowling-diner/arc38-neon-wurlitzer-jukebox.glb",
+      "bytes": 59680,
+      "sha256": "8b06c13474a780578dc34d953ae8bdb730e9e61a97f0dce9c053da1f1df0b911",
+      "triangles": 408,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/retro-arcade-parlor-neon-bowling-alley/#arc38-neon-wurlitzer-jukebox"
+    },
+    {
+      "key": "arcade_trophy",
+      "id": "wave10-3d-sports-arcade-music/sport-trophy-championship",
+      "name": "Sport trophy championship",
+      "url": "https://openvfx.ai/assets/files/wave10-3d-sports-arcade-music/sport-trophy-championship.glb",
+      "bytes": 43972,
+      "sha256": "88e65bf6793a40b38d0ce37bc479ae9306ceea4be1111cd4487ebd33144e97ff",
+      "triangles": 368,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/low-poly-3d-sports-arcade-and-musical-props/#sport-trophy-championship"
+    },
+    {
+      "key": "bank_exterior",
+      "id": "wave16-3d-modern-city-buildings/city-downtown-bank-hall",
+      "name": "City downtown bank hall",
+      "url": "https://openvfx.ai/assets/files/wave16-3d-modern-city-buildings/city-downtown-bank-hall.glb",
+      "bytes": 115460,
+      "sha256": "10319bda5da5a6cc86d1f51197bfd5930da318b83ca2853efb9067b09417c576",
+      "triangles": 820,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-modern-city-buildings-civic-halls-and-urban/#city-downtown-bank-hall"
+    },
+    {
+      "key": "bank_tower",
+      "id": "wave16-3d-modern-city-buildings/city-glass-skyscraper-tower",
+      "name": "City glass skyscraper tower",
+      "url": "https://openvfx.ai/assets/files/wave16-3d-modern-city-buildings/city-glass-skyscraper-tower.glb",
+      "bytes": 44592,
+      "sha256": "c56658141caea3ff6d985e56b7053c8500256d002b5f17801c69a08940f87576",
+      "triangles": 292,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-modern-city-buildings-civic-halls-and-urban/#city-glass-skyscraper-tower"
+    },
+    {
+      "key": "bank_car",
+      "id": "wave18-3d-vehicles-aircraft-boats/veh-armored-utility-suv",
+      "name": "Armored Utility Suv",
+      "url": "https://openvfx.ai/assets/files/wave18-3d-vehicles-aircraft-boats/veh-armored-utility-suv.glb",
+      "bytes": 67752,
+      "sha256": "30907dd58bc5de445138f9fab3b46c48ffc1d57481d580a0fc3c8a8bdd6d8675",
+      "triangles": 460,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-civilian-vehicles-aircraft-helicopters/#veh-armored-utility-suv"
+    },
+    {
+      "key": "bank_gold",
+      "id": "wave10-3d-loot-alchemy-food/loot-gold-bullion-stack",
+      "name": "Gold bullion stack",
+      "url": "https://openvfx.ai/assets/files/wave10-3d-loot-alchemy-food/loot-gold-bullion-stack.glb",
+      "bytes": 9376,
+      "sha256": "94e6576d52e4e1bc3c2d454dc215df6787de6db2d201ea5ebdadea430e0692a5",
+      "triangles": 72,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/low-poly-3d-treasure-alchemy-and-food-props/#loot-gold-bullion-stack"
+    },
+    {
+      "key": "bank_scale",
+      "id": "wave10-3d-loot-alchemy-food/alch-balance-scales-brass",
+      "name": "Alch balance scales brass",
+      "url": "https://openvfx.ai/assets/files/wave10-3d-loot-alchemy-food/alch-balance-scales-brass.glb",
+      "bytes": 26192,
+      "sha256": "9289371bc1cab06bd2e1f7996a2c19da0c12967f2982e811b18a3eb3a6dce597",
+      "triangles": 212,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/low-poly-3d-treasure-alchemy-and-food-props/#alch-balance-scales-brass"
+    },
+    {
+      "key": "bank_gate",
+      "id": "wave20-3d-cyberpunk-neon-props/cyberstreet-security-scanner-gate",
+      "name": "Security Scanner Gate",
+      "url": "https://openvfx.ai/assets/files/wave20-3d-cyberpunk-neon-props/cyberstreet-security-scanner-gate.glb",
+      "bytes": 36948,
+      "sha256": "2ec29ee2ce509a9f604ac3a22fc2ae3ac14399cb738b5ef07e31769021e95088",
+      "triangles": 236,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-cyberpunk-neon-street-props-kiosks/#cyberstreet-security-scanner-gate"
+    },
+    {
+      "key": "bank_kiosk",
+      "id": "wave20-3d-cyberpunk-neon-props/cyberstreet-data-terminal-kiosk",
+      "name": "Data Terminal Kiosk",
+      "url": "https://openvfx.ai/assets/files/wave20-3d-cyberpunk-neon-props/cyberstreet-data-terminal-kiosk.glb",
+      "bytes": 16636,
+      "sha256": "309d2f32ea88d70ab457ab3b0e423cd67b24ac241357799c7eedd0fd0c427366",
+      "triangles": 96,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-cyberpunk-neon-street-props-kiosks/#cyberstreet-data-terminal-kiosk"
+    },
+    {
+      "key": "bank_cctv",
+      "id": "wave20-3d-cyberpunk-neon-props/cyberstreet-surveillance-camera-mast",
+      "name": "Surveillance Camera Mast",
+      "url": "https://openvfx.ai/assets/files/wave20-3d-cyberpunk-neon-props/cyberstreet-surveillance-camera-mast.glb",
+      "bytes": 58584,
+      "sha256": "997ceaf2b2d7330e8c21e9459c97bbf2b5078e284eba0588c9c0e0fd9f51a54e",
+      "triangles": 400,
+      "licenseId": "cc0-1.0",
+      "licenseName": "CC0 1.0 Universal",
+      "page": "https://openvfx.ai/assets/3d-cyberpunk-neon-street-props-kiosks/#cyberstreet-surveillance-camera-mast"
+    }
+  ],
+  "used_composites": [
+    {
+      "key": "z345_cargo_plane",
+      "targetW": 162,
+      "parts": [
+        {
+          "model": "wave18-3d-vehicles-aircraft-boats/veh-cargo-turboprop-plane",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_tugboat",
+      "targetW": 162,
+      "parts": [
+        {
+          "model": "wave18-3d-vehicles-aircraft-boats/veh-harbor-tugboat-vessel",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_barge",
+      "targetW": 162,
+      "parts": [
+        {
+          "model": "wave18-3d-vehicles-aircraft-boats/veh-container-river-barge",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_cargo_van",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave18-3d-vehicles-aircraft-boats/veh-box-cargo-delivery-van",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_harbor_crane",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave15-3d-harbor-nautical/harbor-gantry-crane",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_cargo_pallet",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave15-3d-harbor-nautical/harbor-cargo-pallet-stack",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_wharf",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave15-3d-harbor-nautical/harbor-timber-wharf-pier",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_lighthouse",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave15-3d-harbor-nautical/harbor-striped-lighthouse",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_port_office",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave15-3d-harbor-nautical/harbor-master-watchhouse",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_bollard",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave15-3d-harbor-nautical/harbor-castiron-bollard",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_loader",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-high-loader-deck",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_cargo_dolly",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-uld-container-dolly",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_radar",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-atc-radar-dome-tower",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_guidance",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-apron-docking-guidance-post",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_runway_lights",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-runway-approach-light-bar",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_jetbridge",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-jetbridge-docking-tunnel",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_esports_rig",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-esports-streamer-arena-desk",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_portal",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-arcade-entrance-arch",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_halo",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-ceiling-halo-chandelier",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_case",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-arcade-trophy-showcase-case",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_crt",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-retro-crt-cabinet-trio",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_prize",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-prize-redemption-counter",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_vr",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-vr-motion-pod-platform",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_drums",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-drum-mania-electronic-kit",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_pad",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-modular-neon-floor-tile-pad",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_drink",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-snack-drink-vending",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_racer",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-twin-sitdown-racer-cabinet",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_token",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-token-change-dispenser-kiosk",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_joystick",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-giant-joystick-photo-prop",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_pinball",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "hr6-3d-retro-arcade-bowling-diner/arc38-retro-pinball-table",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_jukebox",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "hr6-3d-retro-arcade-bowling-diner/arc38-neon-wurlitzer-jukebox",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_arcade_trophy",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave10-3d-sports-arcade-music/sport-trophy-championship",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_bank_exterior",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave16-3d-modern-city-buildings/city-downtown-bank-hall",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_bank_tower",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave16-3d-modern-city-buildings/city-glass-skyscraper-tower",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_bank_car",
+      "targetW": 162,
+      "parts": [
+        {
+          "model": "wave18-3d-vehicles-aircraft-boats/veh-armored-utility-suv",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_bank_gold",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave10-3d-loot-alchemy-food/loot-gold-bullion-stack",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_bank_scale",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave10-3d-loot-alchemy-food/alch-balance-scales-brass",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_bank_gate",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave20-3d-cyberpunk-neon-props/cyberstreet-security-scanner-gate",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_bank_kiosk",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave20-3d-cyberpunk-neon-props/cyberstreet-data-terminal-kiosk",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "z345_bank_cctv",
+      "targetW": 144,
+      "parts": [
+        {
+          "model": "wave20-3d-cyberpunk-neon-props/cyberstreet-surveillance-camera-mast",
+          "s": 1,
+          "dx": 0,
+          "dz": 0,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "trade_cargo",
+      "targetW": 155,
+      "parts": [
+        {
+          "model": "wave15-3d-harbor-nautical/harbor-cargo-pallet-stack",
+          "s": 0.54,
+          "dx": -0.33,
+          "dz": -0.12,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "wave15-3d-harbor-nautical/harbor-cargo-pallet-stack",
+          "s": 0.4,
+          "dx": 0.3,
+          "dz": -0.15,
+          "rotY": 90,
+          "dy": 0
+        },
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-uld-container-dolly",
+          "s": 0.48,
+          "dx": 0.16,
+          "dz": 0.32,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "proc": "stack_light",
+          "dx": -0.4,
+          "dz": -0.36
+        }
+      ]
+    },
+    {
+      "key": "trade_container_red",
+      "targetW": 158,
+      "parts": [
+        {
+          "proc": "cargo_container",
+          "dx": -0.33,
+          "dz": -0.12,
+          "color": "#a55842"
+        },
+        {
+          "proc": "cargo_container",
+          "dx": 0.29,
+          "dz": -0.12,
+          "color": "#306978"
+        },
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-uld-container-dolly",
+          "s": 0.35,
+          "dx": 0.1,
+          "dz": 0.42,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "proc": "gantry",
+          "dx": 0,
+          "dz": -0.25,
+          "w": 0.95,
+          "h": 0.78,
+          "d": 0.45
+        }
+      ]
+    },
+    {
+      "key": "trade_gantry",
+      "targetW": 160,
+      "parts": [
+        {
+          "proc": "gantry",
+          "dx": 0,
+          "dz": -0.16,
+          "w": 1.05,
+          "h": 0.94,
+          "d": 0.5
+        },
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-cargo-uld-container-dolly",
+          "s": 0.53,
+          "dx": 0.18,
+          "dz": 0.22,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "wave24-3d-modern-airport-runway-equipment/tarmacops-apron-docking-guidance-post",
+          "s": 0.26,
+          "dx": -0.38,
+          "dz": 0.3,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "proc": "stack_light",
+          "dx": 0.4,
+          "dz": -0.28
+        }
+      ]
+    },
+    {
+      "key": "game_cabinet",
+      "targetW": 153,
+      "parts": [
+        {
+          "proc": "game_desk",
+          "dx": 0,
+          "dz": -0.06
+        },
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-modular-neon-floor-tile-pad",
+          "s": 0.38,
+          "dx": 0.35,
+          "dz": 0.35,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-arcade-trophy-showcase-case",
+          "s": 0.26,
+          "dx": -0.4,
+          "dz": 0.29,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "game_arch",
+      "targetW": 158,
+      "parts": [
+        {
+          "proc": "game_cabinet",
+          "dx": -0.29,
+          "dz": -0.15,
+          "color": "#386887"
+        },
+        {
+          "proc": "game_cabinet",
+          "dx": 0.25,
+          "dz": -0.15,
+          "color": "#6f497c"
+        },
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-token-change-dispenser-kiosk",
+          "s": 0.3,
+          "dx": 0.32,
+          "dz": 0.32,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-modular-neon-floor-tile-pad",
+          "s": 0.33,
+          "dx": -0.28,
+          "dz": 0.34,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "game_trophy",
+      "targetW": 152,
+      "parts": [
+        {
+          "proc": "game_desk",
+          "dx": 0,
+          "dz": -0.15
+        },
+        {
+          "model": "wave10-3d-sports-arcade-music/sport-trophy-championship",
+          "s": 0.27,
+          "dx": 0.33,
+          "dz": 0.34,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-arcade-trophy-showcase-case",
+          "s": 0.36,
+          "dx": -0.35,
+          "dz": 0.33,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "h8-3d-cyber-neon-pachinko-arcade/glb3d-h8-arc-neon-ceiling-halo-chandelier",
+          "s": 0.62,
+          "dx": 0,
+          "dz": -0.14,
+          "rotY": 0,
+          "dy": 0.62
+        }
+      ]
+    },
+    {
+      "key": "bank_hall",
+      "targetW": 155,
+      "parts": [
+        {
+          "proc": "bank_counter",
+          "dx": 0,
+          "dz": -0.13
+        },
+        {
+          "model": "wave20-3d-cyberpunk-neon-props/cyberstreet-data-terminal-kiosk",
+          "s": 0.38,
+          "dx": -0.38,
+          "dz": 0.28,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "wave20-3d-cyberpunk-neon-props/cyberstreet-security-scanner-gate",
+          "s": 0.43,
+          "dx": 0.4,
+          "dz": 0.32,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "bank_vault",
+      "targetW": 153,
+      "parts": [
+        {
+          "proc": "bank_safe",
+          "dx": 0,
+          "dz": -0.1
+        },
+        {
+          "model": "wave10-3d-loot-alchemy-food/loot-gold-bullion-stack",
+          "s": 0.4,
+          "dx": 0.34,
+          "dz": 0.25,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "wave10-3d-loot-alchemy-food/alch-balance-scales-brass",
+          "s": 0.3,
+          "dx": -0.3,
+          "dz": 0.26,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "key": "bank_exchange",
+      "targetW": 158,
+      "parts": [
+        {
+          "proc": "bank_counter",
+          "dx": 0,
+          "dz": -0.17
+        },
+        {
+          "model": "wave10-3d-loot-alchemy-food/alch-balance-scales-brass",
+          "s": 0.26,
+          "dx": -0.31,
+          "dz": 0.24,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "wave10-3d-loot-alchemy-food/loot-gold-bullion-stack",
+          "s": 0.32,
+          "dx": 0.25,
+          "dz": 0.25,
+          "rotY": 0,
+          "dy": 0
+        },
+        {
+          "model": "wave20-3d-cyberpunk-neon-props/cyberstreet-data-terminal-kiosk",
+          "s": 0.35,
+          "dx": 0.4,
+          "dz": -0.1,
+          "rotY": 0,
+          "dy": 0
+        }
+      ]
+    }
+  ]
+}
