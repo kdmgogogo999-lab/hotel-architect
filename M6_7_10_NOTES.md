@@ -84,5 +84,7 @@
 - 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update --file mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBenigioknESGrNkaWGuOsig` → `ok: updated` (page + 22 files · **171 saved values kept**) · 새 page seen `p4IerbzxtRaSaJRCLhanBBaUDUD6fNE15rEZ6dPw7H8g`
 - `mini-app pull ... --out data/m6710_pull_index.html` md5 **2befce7d90ce38d5e3c1b0399e0dce7d** = 로컬 `mini-apps/hotel-tycoon/index.html` · `index.html` **3,709,599B**
 - 저장값 **171/171키** 이름·크기 전부 동일 보존 (`data/m6710_state_before_keys.json` ↔ `data/m6710_state_after_keys.json` · missing 0 · new 0 · changed 0)
-- GitHub `main` 푸시 + tag `v6.7.10` + Release **v6.7.10** `hotel-architect-m6710-runnable.zip`(23파일 · sha256 별도 첨부)
-- 산출물: `data/m6710_report.json` · `data/m6710_store_clean_scan.json` · `data/m6710_deploy_result.json` · `data/m6710_pull_result.txt` · `data/m6710_pull_index.html` · `data/click_audit_before.json`
+- GitHub `main` 커밋 **63a4f75** 푸시(M6.7.10 관련만 스테이징 — `city_v2/`·`assets/openassets_*` 등 다른 작업분 제외) · tag **v6.7.10** → 63a4f75.
+- Release **v6.7.10** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.10 (id 506608141) — asset `hotel-architect-m6710-runnable.zip` 4,421,685B · 23파일 · sha256 `b518022dbb6106c33663f5132f0821d38bc677f4aba766791d41dddeba834928`(asset digest 일치) · 재다운로드 HTTP 200·sha256 일치·zip 무결·zip 내 `data-build-end="M6.7.10"`.
+  - 참고: `gh api repos/…/releases -X POST --input` (target_commitish 생략 — 태그가 이미 있으면 422) → `gh release upload v6.7.10 hotel-architect-m6710-runnable.zip`.
+- 산출물: `data/m6710_report.json` · `data/m6710_store_clean_scan.json` · `data/m6710_deploy_result.json` · `data/m6710_pull_result.txt` · `data/m6710_pull_index.html` · `data/click_audit_before.json` · `data/m6710_release_body.md`
