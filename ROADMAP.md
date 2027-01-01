@@ -6,11 +6,15 @@
 
 ---
 
-## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.4`)
+## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.5`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.7.4 「나홀로 호텔 키우기」 🏆 명예의 전당(자산 등급제 · 슬롯 TOP 10) & 📸 기록 인증 카드 + 📅 주간 출석 도장 & 7일 완주 🎰 랜덤 직원 뽑기**
+- 현재 빌드: **M6.7.5 「나홀로 호텔 키우기」 🐞 1호점 도장 확인창 즉시 사라짐 수정 + 🎉 타이틀 이벤트 배너**
+  - [M6.7.5 · 동명님 #18214] `m2_parts/m674_attendance.js` — 원인: `tick()` 이 `introVisible()` 인 동안 매 tick(300ms) `closeConfirm('introHidden')` → 타이틀 인라인 출석판에서 연 확인 모달이 즉시 닫힘 · 수정: 타이틀 false→true 전환에만 자동 닫힘(`introPrev`) · 열림 직후 350ms 배경 탭 무시(`confirmOpenedAt`) · 확인 모달 내부/배경 pointer·touch·click 전파 차단 · 도장 칸 pointer/touch 전파 차단 · `[취소]`/`[적용하기]`/`Escape` 로만 닫힘
+  - [M6.7.5 · 이벤트 배너] `#m674EventBanner` — 인라인 출석판 바로 위 코랄/골드 배너 · `🎉 EVENT` 칩 + `출석 도장 찍고 매일 +1,000원!` + `7일 완주하면 🎰 랜덤 직원!` · 상태 배지 `오늘 가능`(빛남) / `오늘 완료 · 내일 또 와요!` / `🎰 뽑기 가능` · 배너 탭 → 오늘 도장 확인 모달 · 384×824 겹침 0px·잘림 0px·스크롤 없음
+  - [M6.7.5] `m673_patch_notes.js` v6.7.5 추가 · `build_m3.py`/`m3_ui_extra.js`/`m3_view.js` BUILD=M6.7.5 · 검증 `tests/m675_attendance_fix_qa.py`(S0~S3) · 회귀 `tests/verify_m1.py`(18/18)·`tests/m674_ranking_attendance_qa.py` · 스크린샷 `screenshots/m675_title_event_banner.png`·`m675_confirm_persists.png` · 노트 `M6_7_5_NOTES.md`
+- 이전 빌드: **M6.7.4 「나홀로 호텔 키우기」 🏆 명예의 전당(자산 등급제 · 슬롯 TOP 10) & 📸 기록 인증 카드 + 📅 주간 출석 도장 & 7일 완주 🎰 랜덤 직원 뽑기**
   - [M6.7.4 · 명예의 전당/인증 카드] `m2_parts/m674_ranking.js`(신규) — 타이틀 칩 `#m674TitleBtn`(🏆 랭킹/인증) + 게임 안 `#m674RankBtn`(🏆) → `#m674RankModal`(z 10120) · 자산 등급 5단계(동/은/금/다이아/재벌 · 0/1만/5만/20만/50만) · 슬롯 TOP 10(최고 자산·보유 자산·일 매출 정렬) · 1080×1080 Canvas 인증 카드 PNG + `📸 이미지 저장` + `📋 문구 복사` · 체크섬 `#XXXX` · `s.m674.best` 고수위 저장 · `window.__HA_M674__`
   - [M6.7.4 · 주간 출석 도장] `m2_parts/m674_attendance.js`(신규) — 타이틀 보조 버튼 4종(이달의 선물·지점 이적·아이디어 보내기·게임 미리보기) 제거 후 인라인 7일 출석판 · 확인 모달 `지금 선택한 호텔('○○○')에 적용할까요?` · 1~6일차 +1,000원·쾅! 도장·파티클 · 7일차 🎰 슬롯 릴(1.8~2.2초) → 실제 직원 +1명(`createStaff`) → 결과 카드 → 다음 주 리셋 · 진입 시 미출석 자동 팝업 · `ha_m674_att` 키 · `window.__HA_M674_ATT__`
   - [M6.7.4] `m673_patch_notes.js` v6.7.4 항목 · `m664_preview_gallery.js` 타이틀 버튼 비활성 · `build_m3.py`(m674 주입 · BUILD=M6.7.4) · 검증 `tests/m674_ranking_attendance_qa.py`(S0~S5) · 회귀 `tests/m673_patch_notes_qa.py`·`tests/m671_city_3d_assets_qa.py`(s0·s1)·`tests/verify_m1.py`(18/18) · 스크린샷 `screenshots/m674_title_inline_attendance.png`·`m674_attendance_slot.png`·`m674_ranking_modal.png`·`m674_record_card.png` · 노트 `M6_7_4_NOTES.md`

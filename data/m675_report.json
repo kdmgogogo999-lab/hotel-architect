@@ -1,0 +1,350 @@
+{
+ "build": "M6.7.5",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m674_parts": true,
+   "part_build": true,
+   "banner_tokens": true,
+   "banner_in_html": true,
+   "confirm_350ms_guard": true,
+   "confirm_propagation_guard": true,
+   "tick_transition_only": true,
+   "intro_prev_boot": true,
+   "banner_above_inline": true,
+   "notes_v675": true,
+   "no_dialog_apis": true,
+   "no_personal_new_parts": true,
+   "no_spoiler_new_parts": true,
+   "confirm_copy": true,
+   "save_note_kept": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "docs_notes": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  },
+  "index_bytes": 3637160
+ },
+ "S1": {
+  "title": {
+   "card": [
+    14,
+    48.2,
+    370,
+    775.8
+   ],
+   "cardScroll": [
+    726,
+    726
+   ],
+   "banner": [
+    29,
+    423.5,
+    355,
+    496.4
+   ],
+   "bannerCls": "m674e-banner can",
+   "bannerState": "can",
+   "bannerStatus": "오늘 가능",
+   "bannerTxt": "🎉 EVENT 오늘 가능 출석 도장 찍고 매일 +1,000원! 7일 완주하면 🎰 랜덤 직원!",
+   "inline": [
+    29,
+    504.4,
+    355,
+    667.8
+   ],
+   "note": [
+    64.8,
+    712.8,
+    319.3,
+    737.8
+   ],
+   "cr": [
+    29,
+    749.8,
+    355,
+    764.8
+   ],
+   "rankBtn": [
+    29,
+    63.2,
+    106.9,
+    87.2
+   ],
+   "notesBtn": [
+    257.6,
+    63.2,
+    355,
+    87.2
+   ]
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m675_title_event_banner.png"
+ },
+ "S2": {
+  "pre": {
+   "cellTag": "BUTTON",
+   "state": {
+    "v": 1,
+    "week": 1,
+    "day": 0,
+    "dates": [],
+    "lastStampDate": null,
+    "drawReady": false,
+    "totals": {
+     "stamps": 0,
+     "weeks": 0,
+     "draws": 0
+    },
+    "lastDraw": null,
+    "createdAt": "2027-01-01T01:50:13.400Z"
+   },
+   "banner": "can",
+   "status": "오늘 가능",
+   "ls": null,
+   "cash": 3000
+  },
+  "events": [
+   {
+    "n": "pointerdown",
+    "id": "",
+    "cls": "m674a-cico",
+    "tag": "SPAN",
+    "inCell": true,
+    "inBanner": false
+   },
+   {
+    "n": "pointerup",
+    "id": "",
+    "cls": "m674a-cico",
+    "tag": "SPAN",
+    "inCell": true,
+    "inBanner": false
+   },
+   {
+    "n": "click",
+    "id": "",
+    "cls": "m674a-cico",
+    "tag": "SPAN",
+    "inCell": true,
+    "inBanner": false
+   }
+  ],
+  "confirm": {
+   "open": true,
+   "hidden": false,
+   "msg": "지금 선택한 호텔('나의 첫 호텔')에 적용할까요?",
+   "title": "1일차 출석 도장",
+   "rew": "현금 +1,000원",
+   "cancel": "취소",
+   "ok": "적용하기",
+   "rect": [
+    0,
+    0,
+    384,
+    824
+   ],
+   "z": "10160",
+   "stats": {
+    "opens": 0,
+    "autoOpens": 0,
+    "confirms": 1,
+    "cancels": 0,
+    "stamps": 0,
+    "blocked": 0,
+    "draws": 0,
+    "drawBlocked": 0,
+    "finished": 0,
+    "closes": 0,
+    "errors": 0,
+    "consecutive": 0
+   }
+  },
+  "early_backdrop": {
+   "open": true,
+   "hidden": false,
+   "stats": {
+    "opens": 0,
+    "autoOpens": 0,
+    "confirms": 1,
+    "cancels": 0,
+    "stamps": 0,
+    "blocked": 0,
+    "draws": 0,
+    "drawBlocked": 0,
+    "finished": 0,
+    "closes": 0,
+    "errors": 0,
+    "consecutive": 0
+   }
+  },
+  "after_3s": {
+   "open": true,
+   "hidden": false,
+   "msg": "지금 선택한 호텔('나의 첫 호텔')에 적용할까요?",
+   "stats": {
+    "opens": 0,
+    "autoOpens": 0,
+    "confirms": 1,
+    "cancels": 0,
+    "stamps": 0,
+    "blocked": 0,
+    "draws": 0,
+    "drawBlocked": 0,
+    "finished": 0,
+    "closes": 0,
+    "errors": 0,
+    "consecutive": 0
+   },
+   "visible": true
+  },
+  "cancel": {
+   "open": false,
+   "cash": 3000,
+   "day": 0,
+   "cancels": 1,
+   "ls": null
+  },
+  "applied": {
+   "open": false,
+   "cash": 4000,
+   "bang": true,
+   "just": true,
+   "stamp": true,
+   "particles": 8,
+   "bannerState": "done",
+   "bannerStatus": "오늘 완료 · 내일 또 와요!",
+   "inlineMsg": "✅ 오늘 1일차 도장 완료! 내일 또 찍어요",
+   "state": {
+    "v": 1,
+    "week": 1,
+    "day": 1,
+    "dates": [
+     "2027-01-01"
+    ],
+    "lastStampDate": "2027-01-01",
+    "drawReady": false,
+    "totals": {
+     "stamps": 1,
+     "weeks": 0,
+     "draws": 0
+    },
+    "lastDraw": null,
+    "createdAt": "2027-01-01T01:50:10.565Z"
+   }
+  },
+  "dup_banner": {
+   "open": false,
+   "day": 1,
+   "cash": 4000,
+   "blocked": 1,
+   "taps": 1,
+   "msg": "🌙 오늘은 이미 도장을 찍었어요! 내일 또 만나요"
+  },
+  "reload": {
+   "state": {
+    "v": 1,
+    "week": 1,
+    "day": 1,
+    "dates": [
+     "2027-01-01"
+    ],
+    "lastStampDate": "2027-01-01",
+    "drawReady": false,
+    "totals": {
+     "stamps": 1,
+     "weeks": 0,
+     "draws": 0
+    },
+    "lastDraw": null,
+    "createdAt": "2027-01-01T01:50:10.565Z"
+   },
+   "banner": "done",
+   "status": "오늘 완료 · 내일 또 와요!",
+   "cash": 4000,
+   "cell1Done": true
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m675_confirm_persists.png"
+ },
+ "S3": {
+  "banner_tap": {
+   "open": true,
+   "hidden": false,
+   "msg": "지금 선택한 호텔('나의 첫 호텔')에 적용할까요?",
+   "rew": "현금 +1,000원",
+   "taps": 1,
+   "stats": {
+    "opens": 0,
+    "autoOpens": 0,
+    "confirms": 1,
+    "cancels": 0,
+    "stamps": 0,
+    "blocked": 0,
+    "draws": 0,
+    "drawBlocked": 0,
+    "finished": 0,
+    "closes": 0,
+    "errors": 0,
+    "consecutive": 0
+   }
+  },
+  "after_3s": {
+   "open": true,
+   "hidden": false,
+   "cancels": 0
+  },
+  "escape": {
+   "open": false,
+   "hidden": true,
+   "day": 0
+  },
+  "backdrop": {
+   "open": false,
+   "cancels": 1,
+   "openNow": false
+  },
+  "notes": {
+   "open": true,
+   "vers": [
+    "v6.7.5",
+    "v6.7.4",
+    "v6.7.3",
+    "v6.7.2",
+    "v6.7.1",
+    "v6.6.5"
+   ],
+   "firstTxt": "v6.7.5 최신 📅 타이틀 출석 도장 확인창이 바로 사라지던 문제를 고쳤어요 🎉 첫 화면에 출석 이벤트 배너 추가 — 매일 +1,000원 · 7일 완주하면 🎰 랜덤 직원!",
+   "latest": true,
+   "has674": true
+  },
+  "short": {
+   "banner": [
+    23,
+    329.5,
+    361,
+    402.4
+   ],
+   "inline": [
+    23,
+    407.4,
+    361,
+    570.8
+   ],
+   "size": [
+    336,
+    336,
+    71,
+    71
+   ],
+   "shot": "/workspace/hotel-architect-project/screenshots/_m675_tmp/m675_short_369.png"
+  }
+ }
+}

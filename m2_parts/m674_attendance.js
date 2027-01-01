@@ -1,5 +1,12 @@
 /* =========================================================================
  * M6.7.4 — 📅 주간 출석 도장(1~7일) & 7일 완주 🎰 랜덤 직원 뽑기
+ * M6.7.5 — 🐞 타이틀 인라인 도장 칸 탭 시 확인 모달이 즉시 사라지던 버그 수정
+ *   · 원인: 300ms tick() 이 타이틀이 열려 있으면(introVisible) 확인 모달을 무조건 closeConfirm('introHidden') →
+ *           타이틀 위에서 띄운 확인 모달이 다음 tick(≤300ms)에 바로 닫혔음
+ *   · 수정: 타이틀이 '새로 나타나는 순간'(false→true 전환)에만 자동 닫힘 · 열림 직후 350ms 배경 탭 무시 ·
+ *           확인 모달 내부/배경 pointer·touch·click 전파 차단 · [취소]/[적용하기]/Escape 로만 닫힘
+ *   · 🎉 타이틀 출석판 바로 위 코랄/골드 EVENT 배너(`#m674EventBanner`) — 탭하면 오늘 도장 확인 모달로 연결
+ *           (오늘 가능 / 오늘 완료 · 내일 또 와요! / 🎰 뽑기 가능 상태 배지)
  *   · 타이틀 카드 안(기존 보조 버튼 4개 자리)에 7칸(1~6일 +1,000원 · 7일 🎰 직원 뽑기) 인라인 출석판
  *   · 오늘 차례 칸 탭 → 확인 모달 "지금 선택한 호텔('○○○')에 적용할까요?" [취소]/[적용하기]
  *       1~6일차: 반짝 파티클 + 쾅! 도장 탄성 애니메이션 + 현금 +1,000원 즉시 지급·저장 + 토스트
@@ -12,12 +19,13 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.4';
+  var B = 'M6.7.5';
   var KEY = 'ha_m674_att';
   var STYLE_ID = 'm674AttStyle';
   var INLINE_ID = 'm674AttInline';
   var MODAL_ID = 'm674AttModal';
   var CONFIRM_ID = 'm674AttConfirm';
+  var EVENT_ID = 'm674EventBanner';
   var CANVAS_ID = 'm674ReelCanvas';
   var DAY_CASH = 1000;
   var ROLE_POOL = ['reception', 'cleaner', 'builder', 'repair', 'server', 'chef'];
@@ -48,6 +56,9 @@
     lastSig: '',
     wasIntro: false,
     bootAt: 0,
+    confirmOpenedAt: 0,
+    introPrev: null,
+    bannerTaps: 0,
     bootChecked: false,
     pendingAuto: false,
     enterAt: 0,
@@ -194,6 +205,36 @@
         '@keyframes m674Slam{0%{transform:scale(2.6) rotate(-26deg);opacity:0;}55%{transform:scale(.84) rotate(-10deg);opacity:1;}75%{transform:scale(1.08) rotate(-10deg);opacity:1;}100%{transform:scale(1) rotate(-10deg);opacity:1;}}' +
         '@keyframes m674Bang{0%{transform:scale(.4) rotate(-12deg);opacity:0;}35%{transform:scale(1.25) rotate(-6deg);opacity:1;}100%{transform:scale(1) rotate(-6deg);opacity:0;}}' +
         '@keyframes m674Spark{0%{opacity:1;transform:translate(-50%,-50%) scale(.4);}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(1.1);}}' +
+        /* M6.7.5 — 타이틀 이벤트 안내 배너 */
+        '.m674e-banner{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;flex:0 0 auto;' +
+        'padding:8px 10px 8px;box-sizing:border-box;border-radius:16px;border:1.5px solid #f2a04c;' +
+        'background:linear-gradient(135deg,#e8674a 0%,#d8563c 46%,#e8862a 100%);color:#fff;' +
+        'font-family:Pretendard,"Noto Sans KR",sans-serif;text-align:left;cursor:pointer;overflow:hidden;' +
+        'box-shadow:0 4px 12px rgba(200,84,36,.30),inset 0 1px 0 rgba(255,255,255,.35);' +
+        '-webkit-tap-highlight-color:transparent;touch-action:manipulation;}' +
+        '.m674e-banner:active{transform:translateY(1px);}' +
+        '.m674e-banner.can{animation:m674eGlow 1.8s ease-in-out infinite;}' +
+        '.m674e-banner.done{background:linear-gradient(135deg,#f6d9b4 0%,#f5e6cf 55%,#f3cf9a 100%);border-color:#e7c48f;' +
+        'box-shadow:0 2px 8px rgba(160,120,60,.16),inset 0 1px 0 #fff;animation:none;}' +
+        '.m674e-banner.draw{animation:m674eGlow 1.5s ease-in-out infinite;}' +
+        '.m674e-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}' +
+        '.m674e-chip{display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:999px;' +
+        'background:#fff;color:#c9583f;font-family:Jua,Pretendard,sans-serif;font-size:11px;font-weight:800;' +
+        'line-height:1.2;letter-spacing:.2px;white-space:nowrap;box-shadow:0 1px 2px rgba(120,40,10,.22);}' +
+        '.m674e-banner.done .m674e-chip{color:#9a5a24;}' +
+        '.m674e-status{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;' +
+        'background:#fff;color:#c9583f;font-size:10px;font-weight:900;line-height:1.3;white-space:nowrap;' +
+        'box-shadow:0 1px 3px rgba(120,40,10,.22);}' +
+        '.m674e-banner.can .m674e-status{animation:m674eBadge 1.1s ease-in-out infinite;}' +
+        '.m674e-banner.done .m674e-status{background:rgba(255,255,255,.82);color:#7a6a58;box-shadow:none;}' +
+        '.m674e-main{font-family:Jua,Pretendard,sans-serif;font-size:14.5px;line-height:1.2;color:#fff;' +
+        'text-shadow:0 1px 2px rgba(130,40,10,.35);letter-spacing:-.1px;white-space:nowrap;}' +
+        '.m674e-banner.done .m674e-main{color:#7a4a22;text-shadow:none;}' +
+        '.m674e-sub{font-size:11.5px;font-weight:800;line-height:1.25;color:#fff6e4;' +
+        'text-shadow:0 1px 1px rgba(130,40,10,.28);white-space:nowrap;letter-spacing:-.1px;}' +
+        '.m674e-banner.done .m674e-sub{color:#8a6238;text-shadow:none;}' +
+        '@keyframes m674eGlow{0%,100%{box-shadow:0 4px 12px rgba(200,84,36,.28),inset 0 1px 0 rgba(255,255,255,.35);}50%{box-shadow:0 4px 18px rgba(246,160,60,.62),inset 0 1px 0 rgba(255,255,255,.5);}}' +
+        '@keyframes m674eBadge{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}' +
         /* 확인 모달 */
         '#m674AttConfirm{position:fixed;inset:0;z-index:10160;display:flex;align-items:center;justify-content:center;' +
         'padding:16px;box-sizing:border-box;font-family:Pretendard,"Noto Sans KR",sans-serif;}' +
@@ -355,7 +396,7 @@
   function ensureInline() {
     try {
       var ex = document.getElementById(INLINE_ID);
-      if (ex) return ex;
+      if (ex) { ensureBanner(); return ex; }
       var card = document.querySelector('#m34Intro .m34-intro-card');
       if (!card) return null;
       var box = document.createElement('div');
@@ -374,9 +415,62 @@
           if (dr) { ev.preventDefault(); ev.stopPropagation(); openAtt('manual-draw'); return; }
         } catch (e) {}
       });
+      /* 도장 칸 pointer/touch 가 타이틀 핸들러로 새지 않게 (M6.7.5) */
+      ['pointerdown', 'pointerup', 'touchstart', 'touchend'].forEach(function (n) {
+        box.addEventListener(n, function (ev) { try { ev.stopPropagation(); } catch (e) {} }, { passive: true });
+      });
+      ensureBanner();
       return box;
     } catch (e) { A.stats.errors++; A.lastError = String(e && e.message || e); return null; }
   }
+
+  /* ---------- M6.7.5 — 타이틀 이벤트 안내 배너 ---------- */
+  function ensureBanner() {
+    try {
+      var ex = document.getElementById(EVENT_ID);
+      if (ex) return ex;
+      var inline = document.getElementById(INLINE_ID);
+      if (!inline || !inline.parentNode) return null;
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.id = EVENT_ID; btn.className = 'm674e-banner';
+      btn.setAttribute('aria-label', '출석 도장 이벤트 — 탭하면 오늘 도장 확인');
+      btn.innerHTML = '<span class="m674e-top"><span class="m674e-chip">🎉 EVENT</span><span class="m674e-status" id="m674EventStatus"></span></span>' +
+        '<span class="m674e-main">출석 도장 찍고 매일 +1,000원!</span>' +
+        '<span class="m674e-sub">7일 완주하면 🎰 랜덤 직원!</span>';
+      inline.parentNode.insertBefore(btn, inline);
+      btn.addEventListener('click', function (ev) {
+        try { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation && ev.stopImmediatePropagation(); } catch (e0) {}
+        A.bannerTaps++;
+        try {
+          var st = A.state || (A.state = loadAtt());
+          A.state = st;
+          onCellClick((st.drawReady || st.day >= 7) ? 7 : (st.day + 1), 'banner');
+        } catch (e1) { A.stats.errors++; A.lastError = String(e1 && e1.message || e1); }
+      });
+      ['pointerdown', 'pointerup', 'touchstart', 'touchend'].forEach(function (n) {
+        btn.addEventListener(n, function (ev) { try { ev.stopPropagation(); } catch (e) {} }, { passive: true });
+      });
+      return btn;
+    } catch (e) { A.stats.errors++; A.lastError = String(e && e.message || e); return null; }
+  }
+  function renderBanner(st, today) {
+    try {
+      var b = ensureBanner(); if (!b) return;
+      var statusEl = document.getElementById('m674EventStatus');
+      var drawReady = !!(st.drawReady || st.day >= 7);
+      var stampedToday = (st.lastStampDate === today);
+      var canToday = (!drawReady && !stampedToday);
+      var done = (stampedToday && !drawReady);
+      if (b.classList) {
+        b.classList.toggle('can', canToday);
+        b.classList.toggle('done', done);
+        b.classList.toggle('draw', drawReady);
+      }
+      if (statusEl) statusEl.textContent = drawReady ? '🎰 뽑기 가능' : (stampedToday ? '오늘 완료 · 내일 또 와요!' : '오늘 가능');
+      b.setAttribute('data-state', drawReady ? 'draw' : (stampedToday ? 'done' : 'can'));
+    } catch (e) { A.stats.errors++; }
+  }
+
   function renderInline(st, today, animDay) {
     try {
       var box = ensureInline(); if (!box) return;
@@ -384,6 +478,7 @@
       var grid = document.getElementById('m674InGrid'); if (grid) grid.innerHTML = cellsHtml('m674In', st, today, animDay);
       var msg = document.getElementById('m674InMsg');
       if (msg) { msg.textContent = (A.lastMsg && (nowMs() - A.lastMsgAt < 2200)) ? A.lastMsg : inlineMsg(st, today); msg.style.color = (A.lastMsg && (nowMs() - A.lastMsgAt < 2200)) ? '#c9583f' : ''; }
+      renderBanner(st, today);
       if (animDay) spawnAnim('m674InCell' + animDay, animDay);
     } catch (e) { A.stats.errors++; }
   }
@@ -412,6 +507,17 @@
           '</div>' +
         '</div>';
       document.body.appendChild(el);
+      /* M6.7.5 — 확인 모달 내부/배경 전파 차단 + 열림 직후 350ms 배경 탭 무시 */
+      var cfCard = el.querySelector('.m674a-cf-card');
+      if (cfCard) {
+        cfCard.addEventListener('click', function (ev) { try { ev.stopPropagation(); } catch (eC) {} });
+        ['pointerdown', 'pointerup', 'touchstart', 'touchend'].forEach(function (n) {
+          cfCard.addEventListener(n, function (ev) { try { ev.stopPropagation(); } catch (eC) {} }, { passive: true });
+        });
+      }
+      ['pointerdown', 'pointerup', 'touchstart', 'touchend'].forEach(function (n) {
+        el.addEventListener(n, function (ev) { try { ev.stopPropagation(); } catch (eC) {} }, { passive: true });
+      });
       var cancel = document.getElementById('m674AttConfirmCancel');
       if (cancel) cancel.addEventListener('click', function (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {} closeConfirm('cancel'); });
       var ok = document.getElementById('m674AttConfirmOk');
@@ -422,7 +528,13 @@
         applyStamp(d, { from: 'confirm' });
       });
       el.addEventListener('click', function (ev) {
-        try { var t = ev.target; if (t === el || (t && t.id === 'm674AttConfirmDim')) closeConfirm('backdrop'); } catch (e2) {}
+        try {
+          var t = ev.target;
+          if (t === el || (t && t.id === 'm674AttConfirmDim')) {
+            if (nowMs() - A.confirmOpenedAt < 350) return; /* 열기를 유발한 같은 탭/합성 클릭 무시 */
+            closeConfirm('backdrop');
+          }
+        } catch (e2) {}
       });
       return el;
     } catch (e) { A.stats.errors++; A.lastError = String(e && e.message || e); return null; }
@@ -444,6 +556,8 @@
       document.getElementById('m674AttConfirmRew').textContent = (day === 7) ? '🎰 랜덤 직원 1명 뽑기' : '현금 +1,000원';
       el.hidden = false;
       A.confirmOpen = true;
+      A.confirmOpenedAt = nowMs();
+      A.openedFrom = introVisible() ? 'title' : 'game';
       A.stats.confirms++;
       return true;
     } catch (e) { A.stats.errors++; A.lastError = String(e && e.message || e); return false; }
@@ -924,12 +1038,24 @@
   function tick() {
     try {
       if (!document.getElementById(INLINE_ID)) ensureInline();
+      else if (!document.getElementById(EVENT_ID)) ensureBanner();
       var st = A.state || (A.state = loadAtt());
       A.state = st;
       var sig = sigOf(st);
       if (sig !== A.lastSig) { A.lastSig = sig; renderAll(); }
-      if (A.isOpen && !A.rolling && introVisible()) closeAtt('introShown');
-      if (A.confirmOpen && !A.rolling && introVisible()) closeConfirm('introHidden');
+      /* M6.7.5 — 타이틀이 '새로 나타나는 순간'(false→true)에만 자동 닫힘.
+       * 이전에는 타이틀이 열려 있으면(introVisible) 매 tick 마다 확인 모달을 닫아
+       * 타이틀 인라인 출석판에서 띄운 "지금 선택한 호텔('○○○')에 적용할까요?" 가 즉시 사라졌다. */
+      var iv = introVisible();
+      if (A.introPrev === null || A.introPrev === undefined) {
+        A.introPrev = iv;
+      } else if (iv && !A.introPrev) {
+        if (A.isOpen && !A.rolling) closeAtt('introShown');
+        if (A.confirmOpen && !A.rolling) closeConfirm('introHidden');
+        A.introPrev = iv;
+      } else {
+        A.introPrev = iv;
+      }
       maybeAuto();
     } catch (e) { A.stats.errors++; }
   }
@@ -941,6 +1067,7 @@
     try { ensureAttModal(); } catch (e2) {}
     try { ensureConfirm(); } catch (e3) {}
     try { renderAll(); } catch (e4) {}
+    try { A.introPrev = introVisible(); } catch (e4b) {}
     try { setInterval(tick, 300); } catch (e5) {}
   }
   try {
@@ -974,6 +1101,11 @@
     lastResult: function () { return A.lastResult ? JSON.parse(JSON.stringify(A.lastResult)) : null; },
     lastAction: function () { return A.lastAction ? JSON.parse(JSON.stringify(A.lastAction)) : null; },
     pendingDay: function () { return A.pendingDay; },
+    isBannerVisible: function () { var b = document.getElementById(EVENT_ID); if (!b) return false; var r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0; },
+    bannerText: function () { var b = document.getElementById(EVENT_ID); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    bannerState: function () { var b = document.getElementById(EVENT_ID); return b ? (b.getAttribute('data-state') || '') : ''; },
+    confirmOpenedAt: function () { return A.confirmOpenedAt; },
+    bannerTaps: function () { return A.bannerTaps; },
     stats: function () { return JSON.parse(JSON.stringify(A.stats)); },
     resetStats: function () { for (var k in A.stats) A.stats[k] = 0; A.lastError = null; return true; },
     lastError: function () { return A.lastError; },

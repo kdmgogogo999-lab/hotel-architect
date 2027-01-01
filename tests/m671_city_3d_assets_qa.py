@@ -25,7 +25,7 @@ ROOT = Path('/workspace/mini-apps/hotel-tycoon')
 DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
-BUILD = 'M6.7.4'  # M6.7.4에서 최신 빌드 태그 동기화
+BUILD = 'M6.7.5'  # M6.7.5에서 최신 빌드 태그 동기화
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 

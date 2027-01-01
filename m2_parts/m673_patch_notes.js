@@ -12,7 +12,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.4';
+  var B = 'M6.7.5';
   var BTN_ID = 'm673NotesBtn';
   var MODAL_ID = 'm673NotesModal';
   var LIST_ID = 'm673NotesList';
@@ -20,7 +20,11 @@
 
   /* 최신 버전이 맨 위 — 짧고 쉬운 핵심만 */
   var NOTES = [
-    { v: 'v6.7.4', latest: true, items: [
+    { v: 'v6.7.5', latest: true, items: [
+      '📅 타이틀 출석 도장 확인창이 바로 사라지던 문제를 고쳤어요',
+      '🎉 첫 화면에 출석 이벤트 배너 추가 — 매일 +1,000원 · 7일 완주하면 🎰 랜덤 직원!'
+    ] },
+    { v: 'v6.7.4', latest: false, items: [
       '📅 주간 출석 도장 이벤트 · 7일 완주하면 🎰 랜덤 직원 뽑기!',
       '🏆 명예의 전당 랭킹 · 📸 내 기록 인증 카드'
     ] },
