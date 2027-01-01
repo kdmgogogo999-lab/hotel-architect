@@ -18,7 +18,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.8';
+  var B = 'M6.7.9';
   var MODAL_ID = 'm674RankModal';
   var STYLE_ID = 'm674RankStyle';
   var TITLE_BTN_ID = 'm674TitleBtn';
@@ -308,14 +308,14 @@
       st.textContent = '' +
         '#m34Intro .m34-intro-card{position:relative;}' +
         /* 타이틀 좌측 상단 칩 (DM소프트 왼쪽 · 기존 배치 무변화) */
-        '#m674TitleBtn{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;justify-content:center;' +
-        'height:24px;padding:0 9px;box-sizing:border-box;border-radius:999px;border:1px solid #e7c48f;' +
+        '#m674TitleBtn{position:absolute;top:9px;left:12px;z-index:3;display:inline-flex;align-items:center;justify-content:center;' +
+        'height:22px;padding:0 8px;box-sizing:border-box;border-radius:999px;border:1px solid #e7c48f;' +
         'background:linear-gradient(180deg,#fffaf0,#fdeed4);color:#6b4a22;font-family:Pretendard,"Noto Sans KR",sans-serif;' +
-        'font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.1px;white-space:nowrap;cursor:pointer;' +
+        'font-size:10px;font-weight:800;line-height:1;letter-spacing:-.1px;white-space:nowrap;cursor:pointer;' +
         'box-shadow:0 1px 0 rgba(214,178,120,.55),inset 0 1px 0 rgba(255,255,255,.85);' +
         '-webkit-tap-highlight-color:transparent;touch-action:manipulation;}' +
         '#m674TitleBtn:active{transform:translateY(1px);}' +
-        '@media (max-height:520px){#m674TitleBtn{top:10px;left:10px;height:22px;font-size:10px;padding:0 8px;}}' +
+        '@media (max-height:520px){#m674TitleBtn{top:6px;left:8px;height:22px;font-size:9.5px;padding:0 7px;}}' +
         /* 게임 안 상단 🏆 버튼 (타이틀에서는 숨김) */
         '#m674RankBtn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;' +
         'height:32px;min-width:46px;padding:0 8px;box-sizing:border-box;border-radius:999px;border:1px solid #e7c48f;' +

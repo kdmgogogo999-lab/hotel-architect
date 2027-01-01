@@ -1,5 +1,5 @@
 {
- "build": "M6.7.8",
+ "build": "M6.7.9",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -37,7 +37,7 @@
    "hit_count": 0,
    "pass": true
   },
-  "index_bytes": 3674997
+  "index_bytes": 3677282
  },
  "S1": {
   "A_2f": {
@@ -78,7 +78,7 @@
    ]
   },
   "A_auto": {
-   "after_s": 7.43,
+   "after_s": 7.33,
    "by": "auto"
   },
   "B_modal": {
@@ -130,10 +130,10 @@
    "state": {
     "shown": 1,
     "shownKind": "f1",
-    "shownAt": 1798790810508,
+    "shownAt": 1798802047367,
     "v": 1,
     "never": 1,
-    "neverAt": 1798790812199
+    "neverAt": 1798802049040
    },
    "after_reload": {
     "open": false,
@@ -316,10 +316,10 @@
  },
  "S4": {
   "title": {
-   "build": "M6.7.8",
+   "build": "M6.7.9",
    "cardScroll": [
-    726,
-    726
+    563,
+    563
    ],
    "bannerTxt": "🎉 EVENT 오늘 가능 출석 도장 찍고 매일 +1,000원! 7일 완주하면 🎰 랜덤 직원!",
    "headTxt": "🎁 주간 출석 도장",
@@ -352,8 +352,8 @@
    "ranking_comment_cta": "/workspace/hotel-architect-project/screenshots/m678_ranking_comment_cta.png"
   },
   "siz": {
-   "m678_review_and_vote_modal.png": 437240,
-   "m678_ranking_comment_cta.png": 275541
+   "m678_review_and_vote_modal.png": 437133,
+   "m678_ranking_comment_cta.png": 281569
   }
  }
 }

@@ -1,0 +1,474 @@
+{
+ "build": "M6.7.9",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "part_build": true,
+   "notes_v679": true,
+   "notes_old_latest_false": true,
+   "notes_order": true,
+   "notes_no_spoiler": true,
+   "css_card_compact": true,
+   "css_card_scroll_touch": true,
+   "css_hint_short_hidden": true,
+   "css_trash_slim": true,
+   "css_slotbox_slim": true,
+   "att_inline_compact": true,
+   "att_banner_compact": true,
+   "att_copy_kept": true,
+   "att_modal_size_kept": true,
+   "att_cell_touch_44": true,
+   "rank_chip_compact": true,
+   "notes_chip_compact": true,
+   "save_note_compact": true,
+   "touch_guard_allow": true,
+   "touch_guard_keeps_block": true,
+   "m664_capture_kept": true,
+   "promo_untouched": true,
+   "flag_false": true,
+   "no_new_save_key": true,
+   "index_under_3_8m": true,
+   "notes_file": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "clean_scan_pass": true
+  },
+  "scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  },
+  "index_bytes": 3677282
+ },
+ "S1": {
+  "384x640": {
+   "viewport": [
+    384,
+    640
+   ],
+   "card": [
+    12,
+    49.1,
+    372,
+    590.9
+   ],
+   "card_h": 541.8,
+   "card_scroll": [
+    540,
+    540
+   ],
+   "scroll_needed": false,
+   "margin_bottom_of_7day_cell": 72.1,
+   "margin_bottom_of_note": 25.2,
+   "margin_bottom_of_copyright": 9.0,
+   "note": [
+    65.2,
+    545.8,
+    318.8,
+    565.7
+   ],
+   "copyright": [
+    25,
+    570.7,
+    359,
+    581.9
+   ],
+   "cell5": [
+    32,
+    473.8,
+    109,
+    518.8
+   ],
+   "cell6": [
+    113,
+    473.8,
+    190,
+    518.8
+   ],
+   "cell7": [
+    194,
+    473.8,
+    271,
+    518.8
+   ],
+   "banner_h": 56.3,
+   "inline_h": 139.7,
+   "cell_h": 45.0,
+   "hint_display": "none"
+  },
+  "360x640": {
+   "viewport": [
+    360,
+    640
+   ],
+   "card": [
+    12,
+    49.1,
+    348,
+    590.9
+   ],
+   "card_h": 541.8,
+   "card_scroll": [
+    540,
+    540
+   ],
+   "scroll_needed": false,
+   "margin_bottom_of_7day_cell": 72.1,
+   "margin_bottom_of_note": 25.2,
+   "margin_bottom_of_copyright": 9.0,
+   "note": [
+    53.2,
+    545.8,
+    306.8,
+    565.7
+   ],
+   "copyright": [
+    25,
+    570.7,
+    335,
+    581.9
+   ],
+   "cell5": [
+    32,
+    473.8,
+    103,
+    518.8
+   ],
+   "cell6": [
+    107,
+    473.8,
+    178,
+    518.8
+   ],
+   "cell7": [
+    182,
+    473.8,
+    253,
+    518.8
+   ],
+   "banner_h": 56.3,
+   "inline_h": 139.7,
+   "cell_h": 45.0,
+   "hint_display": "none"
+  },
+  "384x720": {
+   "viewport": [
+    384,
+    720
+   ],
+   "card": [
+    12,
+    77.3,
+    372,
+    642.7
+   ],
+   "card_h": 565.4,
+   "card_scroll": [
+    563,
+    563
+   ],
+   "scroll_needed": false,
+   "margin_bottom_of_7day_cell": 95.7,
+   "margin_bottom_of_note": 25.2,
+   "margin_bottom_of_copyright": 9.0,
+   "note": [
+    65.2,
+    597.6,
+    318.8,
+    617.5
+   ],
+   "copyright": [
+    25,
+    622.5,
+    359,
+    633.7
+   ],
+   "cell5": [
+    32,
+    502,
+    109,
+    547
+   ],
+   "cell6": [
+    113,
+    502,
+    190,
+    547
+   ],
+   "cell7": [
+    194,
+    502,
+    271,
+    547
+   ],
+   "banner_h": 56.3,
+   "inline_h": 139.7,
+   "cell_h": 45,
+   "hint_display": "block"
+  },
+  "384x824": {
+   "viewport": [
+    384,
+    824
+   ],
+   "card": [
+    12,
+    129.3,
+    372,
+    694.7
+   ],
+   "card_h": 565.4,
+   "card_scroll": [
+    563,
+    563
+   ],
+   "scroll_needed": false,
+   "margin_bottom_of_7day_cell": 95.7,
+   "margin_bottom_of_note": 25.2,
+   "margin_bottom_of_copyright": 9.0,
+   "note": [
+    65.2,
+    649.6,
+    318.8,
+    669.5
+   ],
+   "copyright": [
+    25,
+    674.5,
+    359,
+    685.7
+   ],
+   "cell5": [
+    32,
+    554,
+    109,
+    599
+   ],
+   "cell6": [
+    113,
+    554,
+    190,
+    599
+   ],
+   "cell7": [
+    194,
+    554,
+    271,
+    599
+   ],
+   "banner_h": 56.3,
+   "inline_h": 139.7,
+   "cell_h": 45,
+   "hint_display": "block"
+  },
+  "384x613": {
+   "viewport": [
+    384,
+    613
+   ],
+   "card": [
+    12,
+    35.6,
+    372,
+    577.4
+   ],
+   "card_h": 541.8,
+   "card_scroll": [
+    540,
+    540
+   ],
+   "scroll_needed": false,
+   "margin_bottom_of_7day_cell": 72.1,
+   "margin_bottom_of_note": 25.2,
+   "margin_bottom_of_copyright": 9.0,
+   "note": [
+    65.2,
+    532.3,
+    318.8,
+    552.2
+   ],
+   "copyright": [
+    25,
+    557.2,
+    359,
+    568.4
+   ],
+   "cell5": [
+    32,
+    460.3,
+    109,
+    505.3
+   ],
+   "cell6": [
+    113,
+    460.3,
+    190,
+    505.3
+   ],
+   "cell7": [
+    194,
+    460.3,
+    271,
+    505.3
+   ],
+   "banner_h": 56.3,
+   "inline_h": 139.7,
+   "cell_h": 45.0,
+   "hint_display": "none"
+  },
+  "shots": {
+   "384x640": "/workspace/hotel-architect-project/screenshots/m679_title_384x640.png",
+   "384x824": "/workspace/hotel-architect-project/screenshots/m679_title_384x824.png"
+  },
+  "shots_md5": {
+   "384x640": "24d363d5fa2255d21c572c6f0fc038e9",
+   "384x824": "f78e08a4f5de3255e0b70055863c6f5e"
+  },
+  "shots_distinct": true
+ },
+ "S2": {
+  "confirm_day1": {
+   "open": true,
+   "day": "1일차",
+   "dayEn": "DAY 1",
+   "title": "1일차 출석 도장",
+   "msg": "지금 선택한 호텔('나의 첫 호텔')에 적용할까요?",
+   "rew": "현금 +1,000원",
+   "card": [
+    36,
+    210.4,
+    348,
+    429.6
+   ]
+  },
+  "day1": {
+   "confirm": false,
+   "day": 1,
+   "last": "2027-01-01",
+   "cash": 4000,
+   "cell1Done": true,
+   "cell1Txt": "1일\n출석\n완료\n쾅!",
+   "week": "1주차 · 1/7일",
+   "banner": "done",
+   "status": "오늘 완료 · 내일 또 와요!"
+  },
+  "day7_confirm": {
+   "open": true,
+   "day": "7일차",
+   "dayEn": "완주 · DAY 7",
+   "title": "7일차 완주 출석 도장",
+   "rew": "🎰 랜덤 직원 1명 뽑기"
+  },
+  "cancel": {
+   "confirm": false,
+   "day": 1,
+   "cash": 4000,
+   "cancels": 1
+  }
+ },
+ "S3": {
+  "tiny_369": {
+   "swipe": [
+    164,
+    164
+   ],
+   "bottom": {
+    "scrollTop": 164,
+    "max": 164,
+    "card": [
+     12,
+     11.1,
+     372,
+     357.9
+    ],
+    "note": [
+     65.2,
+     316.1,
+     318.8,
+     336
+    ],
+    "cr": [
+     23,
+     340,
+     361,
+     351.2
+    ],
+    "cell7": [
+     194,
+     245.1,
+     272,
+     290.1
+    ],
+    "noteIn": true,
+    "crIn": true,
+    "cell7In": true
+   }
+  },
+  "multi_640": {
+   "slots": 4,
+   "card": [
+    12,
+    25.1,
+    372,
+    614.9
+   ],
+   "card_scroll": [
+    588,
+    588
+   ],
+   "scroll_needed": false,
+   "slotlist": {
+    "sh": 172,
+    "ch": 88,
+    "rect": [
+     34,
+     184,
+     350,
+     272
+    ],
+    "ta": "pan-y"
+   },
+   "list_swipe_scrollTop": 49
+  },
+  "multi_520": {
+   "card_scroll": [
+    553,
+    487
+   ],
+   "card_swipe_scrollTop": 66,
+   "bottom": {
+    "scrollTop": 66,
+    "max": 66,
+    "card": [
+     12,
+     15.6,
+     372,
+     504.4
+    ],
+    "note": [
+     65.2,
+     462.6,
+     318.8,
+     482.5
+    ],
+    "cr": [
+     23,
+     486.5,
+     361,
+     497.8
+    ],
+    "cell7": [
+     194,
+     391.6,
+     272,
+     436.6
+    ],
+    "noteIn": true,
+    "crIn": true,
+    "cell7In": true
+   }
+  }
+ }
+}

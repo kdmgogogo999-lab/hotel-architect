@@ -12,7 +12,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.8';
+  var B = 'M6.7.9';
   var BTN_ID = 'm673NotesBtn';
   var MODAL_ID = 'm673NotesModal';
   var LIST_ID = 'm673NotesList';
@@ -20,7 +20,11 @@
 
   /* 최신 버전이 맨 위 — 짧고 쉬운 핵심만 */
   var NOTES = [
-    { v: 'v6.7.8', latest: true, items: [
+    { v: 'v6.7.9', latest: true, items: [
+      '📱 작은 화면에서도 타이틀 아래 출석 도장 5~7일차와 저장 안내까지 잘리지 않고 다 보여요!',
+      '✨ 타이틀 카드 여백을 정리해 한 화면에 더 깔끔하게 담았어요'
+    ] },
+    { v: 'v6.7.8', latest: false, items: [
       '💬 2층 오픈 · 5층 완공 순간, 응원 한 줄만 살짝 부탁드려요!',
       '🗳️ 다음 업데이트 투표 — 카피바라 온천 · 펭귄 젤라또 · 고양이 북카페',
       '🏆 랭킹/인증 문구를 스토어 댓글에 붙여넣어 자랑해 보세요!'
@@ -74,15 +78,15 @@
       st.textContent = '' +
         /* 칩 버튼: 카드 우측 상단 모서리 (flex 흐름 밖 → 기존 배치 무변화) */
         '#m34Intro .m34-intro-card{position:relative;}' +
-        '#m673NotesBtn{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;' +
-        'justify-content:center;gap:3px;height:24px;padding:0 9px;box-sizing:border-box;border-radius:999px;' +
+        '#m673NotesBtn{position:absolute;top:9px;right:12px;z-index:3;display:inline-flex;align-items:center;' +
+        'justify-content:center;gap:3px;height:22px;padding:0 8px;box-sizing:border-box;border-radius:999px;' +
         'border:1px solid #e7c48f;background:linear-gradient(180deg,#fffaf0,#fdeed4);color:#6b4a22;' +
-        'font-family:Pretendard,"Noto Sans KR",sans-serif;font-size:10.5px;font-weight:800;line-height:1;' +
+        'font-family:Pretendard,"Noto Sans KR",sans-serif;font-size:10px;font-weight:800;line-height:1;' +
         'letter-spacing:-.1px;white-space:nowrap;cursor:pointer;' +
         'box-shadow:0 1px 0 rgba(214,178,120,.55),inset 0 1px 0 rgba(255,255,255,.85);' +
         '-webkit-tap-highlight-color:transparent;touch-action:manipulation;}' +
         '#m673NotesBtn:active{transform:translateY(1px);box-shadow:0 0 0 rgba(214,178,120,.55);}' +
-        '@media (max-height:520px){#m673NotesBtn{top:10px;right:10px;height:22px;font-size:10px;padding:0 8px;}}' +
+        '@media (max-height:520px){#m673NotesBtn{top:6px;right:8px;height:22px;font-size:9.5px;padding:0 7px;}}' +
         /* 모달 */
         '#m673NotesModal{position:fixed;inset:0;z-index:10100;display:flex;align-items:center;justify-content:center;' +
         'padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));' +

@@ -27,7 +27,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.8';
+  var B = 'M6.7.9';
   var KEY = 'ha_m674_att';
   var STYLE_ID = 'm674AttStyle';
   var INLINE_ID = 'm674AttInline';
@@ -178,14 +178,14 @@
       var st = document.createElement('style'); st.id = STYLE_ID;
       st.textContent = '' +
         /* 타이틀 인라인 출석판 */
-        '.m674a-inline{display:flex;flex-direction:column;gap:5px;padding:8px 8px 7px;border-radius:16px;' +
+        '.m674a-inline{display:flex;flex-direction:column;gap:3px;padding:5px 6px 5px;border-radius:14px;' +
         'background:rgba(255,255,255,.68);border:1.5px solid #e7c48f;box-sizing:border-box;' +
         'box-shadow:0 2px 8px rgba(160,120,60,.10),inset 0 1px 0 #fff;}' +
         '.m674a-inline-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 1px;}' +
-        '.m674a-inline-ttl{font-family:Jua,Pretendard,sans-serif;font-size:14px;color:#5a3a1c;line-height:1.1;letter-spacing:-.1px;}' +
-        '.m674a-inline-week{font-size:9.5px;font-weight:800;color:#8a6a44;background:#fff7e6;border:1px solid #ecd3a8;border-radius:999px;padding:2px 7px;white-space:nowrap;line-height:1.3;}' +
-        '.m674a-inline-msg{font-size:9.5px;font-weight:800;color:#8a6a44;text-align:center;line-height:1.35;word-break:keep-all;min-height:13px;}' +
-        '.m674a-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}' +
+        '.m674a-inline-ttl{font-family:Jua,Pretendard,sans-serif;font-size:12.5px;color:#5a3a1c;line-height:1.05;letter-spacing:-.1px;}' +
+        '.m674a-inline-week{font-size:9px;font-weight:800;color:#8a6a44;background:#fff7e6;border:1px solid #ecd3a8;border-radius:999px;padding:1px 6px;white-space:nowrap;line-height:1.3;}' +
+        '.m674a-inline-msg{font-size:9px;font-weight:800;color:#8a6a44;text-align:center;line-height:1.3;word-break:keep-all;min-height:12px;}' +
+        '.m674a-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}' +
         '.m674a-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;' +
         'min-height:50px;padding:3px 1px;box-sizing:border-box;border-radius:11px;border:1.5px dashed #e0c093;background:#fffdf8;' +
         'color:#7a5a3a;font-family:Pretendard,"Noto Sans KR",sans-serif;overflow:visible;}' +
@@ -203,6 +203,15 @@
         '.m674a-cell.ready{border-style:solid;border-color:#e98a3c;background:linear-gradient(180deg,#fff7e8,#ffe2b8);' +
         'box-shadow:0 0 0 2px rgba(246,165,58,.35);animation:m674Pulse 1.4s ease-in-out infinite;cursor:pointer;}' +
         '.m674a-cell-info{border-style:solid;background:#fff6e4;border-color:#efd9b4;}' +
+        /* M6.7.9 — 타이틀 인라인 출석판만 전체 압축(칸 44px 이상 유지 · 모달은 기존 크기 그대로): 4×2 그리드가 짧은 화면 안에 다 들어온다 */
+        '#m674AttInline .m674a-cell{min-height:45px;padding:2px 1px;gap:0;border-radius:10px;}' +
+        '#m674AttInline .m674a-cell .m674a-cday{font-size:8px;}' +
+        '#m674AttInline .m674a-cell .m674a-cico{font-size:15px;line-height:1.05;}' +
+        '#m674AttInline .m674a-cell .m674a-crew{font-size:8px;line-height:1.1;}' +
+        '#m674AttInline .m674a-stamp{width:21px;height:21px;font-size:7.5px;border-width:1.8px;}' +
+        '#m674AttInline .m674a-wkbadge{padding:2px 6px;gap:1px;border-radius:9px;}' +
+        '#m674AttInline .m674a-wkbadge .m674a-wk-t{font-size:12px;}' +
+        '#m674AttInline .m674a-wkbadge .m674a-wk-s{font-size:7.5px;}' +
         /* M6.7.6 — 8번째 요약 칸: 달력 이모지 대신 크림/코랄 커스텀 텍스트 배지 */
         '.m674a-wkbadge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 7px;' +
         'border-radius:10px;border:1.5px solid #f2a04c;background:linear-gradient(180deg,#fff9ef,#ffe7cb);' +
@@ -227,8 +236,8 @@
         '@keyframes m674Bang{0%{transform:scale(.4) rotate(-12deg);opacity:0;}35%{transform:scale(1.25) rotate(-6deg);opacity:1;}100%{transform:scale(1) rotate(-6deg);opacity:0;}}' +
         '@keyframes m674Spark{0%{opacity:1;transform:translate(-50%,-50%) scale(.4);}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(1.1);}}' +
         /* M6.7.5 — 타이틀 이벤트 안내 배너 */
-        '.m674e-banner{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;flex:0 0 auto;' +
-        'padding:8px 10px 8px;box-sizing:border-box;border-radius:16px;border:1.5px solid #f2a04c;' +
+        '.m674e-banner{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:1px;width:100%;flex:0 0 auto;' +
+        'padding:5px 10px 6px;box-sizing:border-box;border-radius:14px;border:1.5px solid #f2a04c;' +
         'background:linear-gradient(135deg,#e8674a 0%,#d8563c 46%,#e8862a 100%);color:#fff;' +
         'font-family:Pretendard,"Noto Sans KR",sans-serif;text-align:left;cursor:pointer;overflow:hidden;' +
         'box-shadow:0 4px 12px rgba(200,84,36,.30),inset 0 1px 0 rgba(255,255,255,.35);' +
@@ -239,19 +248,19 @@
         'box-shadow:0 2px 8px rgba(160,120,60,.16),inset 0 1px 0 #fff;animation:none;}' +
         '.m674e-banner.draw{animation:m674eGlow 1.5s ease-in-out infinite;}' +
         '.m674e-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}' +
-        '.m674e-chip{display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:999px;' +
-        'background:#fff;color:#c9583f;font-family:Jua,Pretendard,sans-serif;font-size:11px;font-weight:800;' +
+        '.m674e-chip{display:inline-flex;align-items:center;gap:2px;padding:1px 7px;border-radius:999px;' +
+        'background:#fff;color:#c9583f;font-family:Jua,Pretendard,sans-serif;font-size:10px;font-weight:800;' +
         'line-height:1.2;letter-spacing:.2px;white-space:nowrap;box-shadow:0 1px 2px rgba(120,40,10,.22);}' +
         '.m674e-banner.done .m674e-chip{color:#9a5a24;}' +
-        '.m674e-status{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;' +
-        'background:#fff;color:#c9583f;font-size:10px;font-weight:900;line-height:1.3;white-space:nowrap;' +
+        '.m674e-status{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;' +
+        'background:#fff;color:#c9583f;font-size:9.5px;font-weight:900;line-height:1.3;white-space:nowrap;' +
         'box-shadow:0 1px 3px rgba(120,40,10,.22);}' +
         '.m674e-banner.can .m674e-status{animation:m674eBadge 1.1s ease-in-out infinite;}' +
         '.m674e-banner.done .m674e-status{background:rgba(255,255,255,.82);color:#7a6a58;box-shadow:none;}' +
-        '.m674e-main{font-family:Jua,Pretendard,sans-serif;font-size:14.5px;line-height:1.2;color:#fff;' +
+        '.m674e-main{font-family:Jua,Pretendard,sans-serif;font-size:12.5px;line-height:1.2;color:#fff;' +
         'text-shadow:0 1px 2px rgba(130,40,10,.35);letter-spacing:-.1px;white-space:nowrap;}' +
         '.m674e-banner.done .m674e-main{color:#7a4a22;text-shadow:none;}' +
-        '.m674e-sub{font-size:11.5px;font-weight:800;line-height:1.25;color:#fff6e4;' +
+        '.m674e-sub{font-size:10px;font-weight:800;line-height:1.2;color:#fff6e4;' +
         'text-shadow:0 1px 1px rgba(130,40,10,.28);white-space:nowrap;letter-spacing:-.1px;}' +
         '.m674e-banner.done .m674e-sub{color:#8a6238;text-shadow:none;}' +
         '@keyframes m674eGlow{0%,100%{box-shadow:0 4px 12px rgba(200,84,36,.28),inset 0 1px 0 rgba(255,255,255,.35);}50%{box-shadow:0 4px 18px rgba(246,160,60,.62),inset 0 1px 0 rgba(255,255,255,.5);}}' +
@@ -340,7 +349,8 @@
         '#m674AttModal .m674a-close:active{transform:translateY(2px);box-shadow:0 1px 0 #a03f2b;}' +
         '@media (max-height:520px){#m674AttModal .m674a-card{max-height:94vh;padding:10px 10px 8px;gap:6px;border-radius:20px;}' +
         '#m674AttModal .m674a-ttl{font-size:16px;}#m674AttModal .m674a-close{min-height:38px;font-size:13px;}' +
-        '#m674AttModal .m674a-body .m674a-cell{min-height:48px;}}';
+        '#m674AttModal .m674a-body .m674a-cell{min-height:48px;}}' +
+        '@media (max-height:700px){#m674AttInline .m674a-cell{min-height:45px;}}';
       (document.head || document.documentElement).appendChild(st);
     } catch (e) { A.stats.errors++; A.lastError = String(e && e.message || e); }
   }

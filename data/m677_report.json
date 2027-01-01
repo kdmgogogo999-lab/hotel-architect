@@ -1,5 +1,5 @@
 {
- "build": "M6.7.8",
+ "build": "M6.7.9",
  "S0": {
   "chk": {
    "build_tag": true,
@@ -52,11 +52,11 @@
    "hit_count": 0,
    "pass": true
   },
-  "index_bytes": 3674997
+  "index_bytes": 3677282
  },
  "S1": {
   "title": {
-   "build": "M6.7.8",
+   "build": "M6.7.9",
    "btn": {
     "rect": [
      -9999,
@@ -80,20 +80,20 @@
    },
    "prevVisible": 0,
    "card": [
-    14,
-    48.2,
-    370,
-    775.8
+    12,
+    129.3,
+    372,
+    694.7
    ],
    "cardScroll": [
-    726,
-    726
+    563,
+    563
    ],
    "banner": [
-    29,
-    423.5,
-    355,
-    496.4
+    25,
+    419,
+    359,
+    475.3
    ],
    "bannerState": "can",
    "headTxt": "🎁 주간 출석 도장",
@@ -147,8 +147,8 @@
      }
     },
     "file": "/workspace/hotel-architect-project/screenshots/m677_promo_1.png",
-    "md5": "d1f0054bc029a5f1c44fb497ef8bc230",
-    "size": 584676
+    "md5": "25c962190781d9fbad67a33f54208691",
+    "size": 657415
    },
    {
     "tap": [
@@ -250,19 +250,19 @@
    }
   ],
   "md5": [
-   "d1f0054bc029a5f1c44fb497ef8bc230",
+   "25c962190781d9fbad67a33f54208691",
    "797a66dd945bd791f93acb9140202813",
    "0bafcb9212da5fab7f28bcadcbcae6f6"
   ],
   "diffs_pct": {
-   "1v2": 90.1,
-   "1v3": 92.14,
+   "1v2": 85.85,
+   "1v3": 91.96,
    "2v3": 90.07
   }
  },
  "S3": {
   "open": {
-   "dt": 2.1000000000931323,
+   "dt": 0.8999999994412065,
    "open": true,
    "hidden": false,
    "display": "flex",

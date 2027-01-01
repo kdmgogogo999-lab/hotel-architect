@@ -6,11 +6,17 @@
 
 ---
 
-## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.8`)
+## 0. 현재 상태 (2027-01-01 · `BUILD=M6.7.9`)
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`
 - 렌더링: `MODE=3d-iso` — 사전 렌더 3D 스프라이트 아틀라스(기존 7장 + 콩이 전용 `m60_kong_atlas.webp` 1장 = 8장)를 **Canvas 2D 아이소메트릭**으로 그림 (WebGL 미사용)
-- 현재 빌드: **M6.7.8 「나홀로 호텔 키우기」 💬 댓글·한줄평 유도 3종 세트**
+- 현재 빌드: **M6.7.9 「나홀로 호텔 키우기」 📱 타이틀 하단 잘림 수정 — 짧은 인앱 화면에서도 출석 도장 5~7일차·저장 안내까지 100% 보이게**
+  - [M6.7.9 · 동명님 #18935] *"밑에가 좀짤렸어"* (실기기 스크린샷: `attachments/2027-01-01/1000063248-...jpg`) — 원인 ① 타이틀 카드 내용이 호텔 1개 기준 약 729px → 실기기 인앱 뷰포트(약 384×613)의 카드 `max-height:94vh`(약 576px) 밖으로 출석 도장 5~7일차·`💾 저장 안내`가 잘림 ② `m3_33_toolbar.js` M3.3 터치 가드가 document `touchmove`에서 허용 목록 밖 세로 스크롤을 `preventDefault` → 카드 스크롤 자체가 막혀 있었음
+  - [M6.7.9 · 타이틀 압축] `m2_parts/m3_style_extra.css` — 카드 padding 14/14/10→10/12/8 · gap 8→5 · `.m34-title` 29→24px · `.m34-copy` 12.5→11.5px · `.m34-studio` 10.5→9.5px · `.m34-slotbox` padding 9→6 · 이름 입력/저장 40→32px · `.m34-slot` 46→40px · `.m34-slot-go` 34→30px · `.m35-trash-toggle` 36→28px · `.m34-start-btn` 50→42px · `.m34-copyright` 9.5→9px · `m2_parts/m674_attendance.js` — 인라인 출석판 gap 5→3 · padding 8→5/6 · `#m674AttInline .m674a-cell` 44px(터치 44 유지 · 도장 21 · 아이콘 15) · 헤더 12.5px · 메시지 9px · `🎉 EVENT` 배너 73→56px(padding 5/6 · main 12.5 · sub 10) · `m674_ranking.js`·`m673_patch_notes.js` 칩 22px·top 9/12px · `m67_city_branch.js` 저장 안내 25→20px · `.m46-intro-hint` 는 `@media (max-height:700px)` 숨김
+  - [M6.7.9 · 안전 스크롤] `m2_parts/m3_33_toolbar.js` 터치 가드 허용 목록에 `.m34-intro-card, .m34-slot-list, .m34-monthly-body, .m673-list, .m674a-body, .m674-body` 추가 · `.m34-intro` `touch-action: manipulation`(카드 `pan-y` · `-webkit-overflow-scrolling: touch`) → 호텔 여러 개·384×369 초소형 화면에서도 잘림 없이 세로 스크롤
+  - [M6.7.9 · 실측] 384×640 카드 540px(94vh 601.6 안 · 스크롤 0 · 7일차 카드 하단·저장 안내 잘림 0) · 360×640 540px · 384×720 563px · 384×824 563px · 384×613 540px(576.2 안) · 384×369 카드 내부 스크롤(터치 스와이프 scrollTop 162)로 저장 안내·저작권 도달 · 1~7일차 칸 탭 → 확인 모달 정상
+  - [M6.7.9] `m673_patch_notes.js` 최신 `v6.7.9`(📱 작은 화면에서도… / ✨ 타이틀 카드 여백 정리 · v6.7.8 `latest:false`) · `build_m3.py`/`m3_ui_extra.js`/`m3_view.js`/`m664_preview_gallery.js`/`m674_ranking.js`/`m674_attendance.js`/`m678_review_prompt.js` BUILD=M6.7.9 · 검증 `tests/qa_m679.py`(S0~S4) · 스크린샷 `screenshots/m679_title_384x640.png`·`screenshots/m679_title_384x824.png` · 회귀 `tests/verify_m1.py`(18/18)·`tests/m678_review_prompt_qa.py`·`tests/m677_promo_capture_qa.py`·`tests/m676_day_badge_sync_qa.py`·`tests/m675_attendance_fix_qa.py`·`tests/m674_ranking_attendance_qa.py`·`tests/m673_patch_notes_qa.py` · 노트 `M6_7_9_NOTES.md`
+- 이전 빌드: **M6.7.8 「나홀로 호텔 키우기」 💬 댓글·한줄평 유도 3종 세트**
   - [M6.7.8 · 동명님 #18739·#18744·#18756] *"1호점 댓글유도 어떻게할까?"* · *"그럼 3가지 다해서 업데이트해줘"* · *"근데 너무 방해되지 않게 해야돼"* — 가운데 덮는 큰 모달 대신 **하단 여백 슬림 미니 카드**, 타이틀·메인 화면에 새 버튼/배너 0
   - [M6.7.8 · ① 슬림 미니 카드] `m2_parts/m678_review_prompt.js`(신규) — 2층 해금(`f=1`)·5층 완공(`f=4`) 순간 → 층 해금 축하 모달이 닫힌 **게임 화면 하단 여백(독 바로 위 · 좌우 10px · 높이 ~92px · z 46 < 모달 80 · `role="status"` · 딤/블러 0)** 에 슬림 카드 · `🎉 2층 오픈 축하해요!` / `🎉 5층 완공 축하해요!` + `재밌게 키우고 계시면 피클 스토어 댓글에 응원 한 줄만 남겨 주세요. 다음 업데이트에 큰 힘이 돼요!` · 별 5점 요구·보상 조건 0 · 자동 닫힘 7초 · ✕ · `다시 안 보기` · `🗳️ 투표하기` · 한 번 보거나 닫으면 반복 0 · 다른 모달 위에 안 띄움(모달이 닫힌 뒤에만 · 3분 지나면 접음) · 새 키 `ha_m678_review` 1개만
   - [M6.7.8 · ② 랭킹/인증 댓글 자랑 CTA] `m2_parts/m674_ranking.js` — 인증 카드 `[📋 문구 복사]` 바로 아래 한 줄 `💬 스토어 댓글에 그대로 붙여넣어 자랑해 보세요!` · 복사 성공 문구 `복사 완료! 스토어 댓글에 붙여넣어 보세요` · 문구는 그대로(한 줄 기록 + 체크섬 `#XXXX` · 링크 0 · 개인정보 0)

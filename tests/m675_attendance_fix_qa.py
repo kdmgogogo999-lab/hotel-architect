@@ -36,7 +36,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m675_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.8'  # M6.7.8에서 최신 빌드 태그 동기화
+BUILD = 'M6.7.9'  # M6.7.9에서 최신 빌드 태그 동기화
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 
@@ -378,13 +378,13 @@ def scenario_s3_banner_tap_and_notes(b, URL, report):
     pg.click('#m673NotesBtn')
     pg.wait_for_timeout(200)
     nt = pg.evaluate("""() => { const m = document.getElementById('m673NotesModal'); const list = document.getElementById('m673NotesList');
-      const first = list.querySelector('[data-m673ver="v6.7.8"]'); const v675 = list.querySelector('[data-m673ver="v6.7.6"]');
+      const first = list.querySelector('[data-m673ver="v6.7.9"]'); const v675 = list.querySelector('[data-m673ver="v6.7.6"]');
       return { open: __HA_M673__.isOpen(), vers: [...m.querySelectorAll('[data-m673ver]')].map(e => e.getAttribute('data-m673ver')),
         firstTxt: first ? first.innerText.replace(/\\s+/g, ' ').trim() : '', latest: first ? !!first.querySelector('.m673-badge') : false,
         has675: !!v675, txt: list.innerText, ls: JSON.stringify(localStorage) }; }""")
     print('[S3 notes]', json.dumps({k: nt[k] for k in ('open', 'vers', 'firstTxt', 'latest', 'has675')}, ensure_ascii=False)[:800])
-    assert_true(nt['open'] is True and nt['vers'][0] == 'v6.7.8' and nt['latest'] is True and nt['has675'] is True, ('S3: 최신 소식 v6.7.8 · v6.7.6 유지', nt['vers']))
-    assert_true('응원 한 줄' in nt['firstTxt'] and '다음 업데이트 투표' in nt['firstTxt'], ('S3: v6.7.8 항목 내용', nt['firstTxt']))
+    assert_true(nt['open'] is True and nt['vers'][0] == 'v6.7.9' and nt['latest'] is True and nt['has675'] is True, ('S3: 최신 소식 v6.7.9 · v6.7.6 유지', nt['vers']))
+    assert_true('작은 화면에서도' in nt['firstTxt'] and '타이틀 카드 여백' in nt['firstTxt'], ('S3: v6.7.9 항목 내용', nt['firstTxt']))
     assert_true('도시' not in nt['txt'], ('S3: 미공개 모드 스포일러 0', nt['txt'][:200]))
     pg.click('#m673NotesClose')
     pg.wait_for_timeout(120)

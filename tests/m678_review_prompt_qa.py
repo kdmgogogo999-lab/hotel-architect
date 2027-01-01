@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M6.7.8 QA — 「나홀로 호텔 키우기」 💬 댓글·한줄평 유도 3종 세트 (BUILD=M6.7.8)
+"""M6.7.8 QA — 「나홀로 호텔 키우기」 💬 댓글·한줄평 유도 3종 세트 (BUILD=M6.7.9)
 
   동명님 #18739 "1호점 댓글유도 어떻게할까?" · #18744 "그럼 3가지 다해서 업데이트해줘"
          #18756 "근데 너무 방해되지 않게 해야돼"
 
-  S0  정적: BUILD=M6.7.8 · m678 파트 주입 · 문구(2층/5층 축하·응원 한 줄·투표 질문·선택지 3개) ·
+  S0  정적: BUILD=M6.7.9 · m678 파트 주입 · 문구(2층/5층 축하·응원 한 줄·투표 질문·선택지 3개) ·
       저장 키 ha_m678_review 1개뿐 · m674 댓글 자랑 CTA·복사 완료 문구·투표 진입 · m673 v6.7.8 최신 ·
       M6.7.7 숨김 캡처 버튼·홍보 화면 JSON 무손상 · CITY_PUBLIC_ENABLED=false · 클린 스캔 0건 · 3.8MB 이하 · 문서
   S1  슬림 미니 카드(가운데 덮는 모달 아님 · 딤/블러 0 · 하단 여백(독 바로 위)):
@@ -43,7 +43,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m678_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.8'
+BUILD = 'M6.7.9'
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 KEY = 'ha_m678_review'
@@ -218,7 +218,7 @@ def scenario_s0_static(report):
         'diag_build': f"build: '{BUILD}'" in bld and f"build: '{BUILD}'" in html,
         'm3_boot_build': f"h3DiagSet('build', '{BUILD}')" in ui and f"build: '{BUILD}'" in ui and f"build: '{BUILD}'" in view,
         'part_build': all(f"var B = '{BUILD}';" in x for x in (m664_p, rank_p, att_p, m673_p, p678_t)),
-        'm678_part_exists': p678.exists() and 'm678_review_prompt' in bld and 'window.__HA_M678__ = {' in html and 'M6.7.8' in html,
+        'm678_part_exists': p678.exists() and 'm678_review_prompt' in bld and 'window.__HA_M678__ = {' in html and 'M6.7.9' in html,
         'm678_ids': all(t in html for t in ['m678ReviewCard', 'm678ReviewTitle', 'm678ReviewBody', 'm678ReviewX', 'm678ReviewVote', 'm678ReviewNever',
                                             'm678VoteModal', 'm678VoteOpts', 'm678VoteQ', 'm678VoteStatus', 'm678VoteClose', 'm678Toast']),
         'm678_copy': all(t in p678_t for t in [T2, T5, BODY, Q, OPTS[0], OPTS[1], OPTS[2], "KEY = 'ha_m678_review'", 'AUTO_MS = 7000', '다시 안 보기', '🗳️ 투표하기']),
@@ -234,7 +234,7 @@ def scenario_s0_static(report):
         'rank_copy_done': (COPY_DONE in rank_p) and ('📋 문구를 복사했어요' not in rank_p) and (COPY_DONE in html),
         'rank_vote_btn': ('m674VoteBtn' in rank_p and '다음 업데이트 투표하기' in rank_p and '__HA_M678__.openVote' in rank_p and 'm674VoteBtn' in html),
         'rank_sentence_kept': ("'🏆 [나홀로 호텔 키우기] \\''" in rank_p and "#' + rec.code" in rank_p),
-        'notes_v678': ("v: 'v6.7.8', latest: true" in m673_p) and ("v: 'v6.7.6', latest: false" in m673_p) and ('카피바라 온천' in m673_p),
+        'notes_v678': ("v: 'v6.7.8', latest: false" in m673_p) and ("v: 'v6.7.6', latest: false" in m673_p) and ('카피바라 온천' in m673_p) and ("v: 'v6.7.9', latest: true" in m673_p),
         'm664_capture_kept': all(t in m664_p for t in ['var M664_CAPTURE_BTN_ENABLED = true;', 'm664-capture-btn', "btn.setAttribute('tabindex', '-1')", "btn.setAttribute('aria-hidden', 'true')"]) and 'M664_CAPTURE_BTN_ENABLED' in html,
         'title_tokens_kept': all(t in html for t in ['m674EventBanner', 'm674AttInline', 'm671SaveNote', 'm674TitleBtn', 'm673NotesBtn', NOTE_TXT, 'm664PreviewBtn']),
         'flag_false': 'CITY_PUBLIC_ENABLED = false' in html,
@@ -781,7 +781,7 @@ def main():
     except Exception as e:
         ok = False
         print('[FATAL]', str(e)[:1500])
-    print('=== M6.7.8 QA', 'ALL PASS' if ok else 'FAILED', '===')
+    print('=== M6.7.9 QA', 'ALL PASS' if ok else 'FAILED', '===')
     sys.exit(0 if ok else 1)
 
 

@@ -110,7 +110,8 @@
           if (!e) return;
           if (e.touches && e.touches.length > 1) { if (e.cancelable) e.preventDefault(); return; }
           const tg = e.target;
-          const scrollable = (tg && tg.closest) ? tg.closest('.sheet-grid, .modal-body, .inspect-panel, .ha-diag-card, #haDiagText') : null;
+          /* M6.7.9 — 타이틀 카드(.m34-intro-card) · 호텔 목록(.m34-slot-list) · 월간 선물 · 업데이트 소식 · 출석/랭킹 모달 본문도 세로 스크롤 허용 */
+          const scrollable = (tg && tg.closest) ? tg.closest('.sheet-grid, .modal-body, .inspect-panel, .ha-diag-card, #haDiagText, .m34-intro-card, .m34-slot-list, .m34-monthly-body, .m673-list, .m674a-body, .m674-body') : null;
           if (!scrollable) { if (e.cancelable) e.preventDefault(); return; }
           if (t0 && e.touches && e.touches.length === 1) {
             const dx = Math.abs(e.touches[0].clientX - t0.x);
