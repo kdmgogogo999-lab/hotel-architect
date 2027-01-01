@@ -384,7 +384,7 @@ def scenario_s3_banner_tap_and_notes(b, URL, report):
         has675: !!v675, txt: list.innerText, ls: JSON.stringify(localStorage) }; }""")
     print('[S3 notes]', json.dumps({k: nt[k] for k in ('open', 'vers', 'firstTxt', 'latest', 'has675')}, ensure_ascii=False)[:800])
     assert_true(nt['open'] is True and nt['vers'][0] == 'v6.7.10' and nt['latest'] is True and nt['has675'] is True, ('S3: 최신 소식 v6.7.9 · v6.7.6 유지', nt['vers']))
-    assert_true('유저 제보 반영 감사' in nt['firstTxt'] and '땅 확장 시 복도' in nt['firstTxt'], ('S3: v6.7.10 항목 내용', nt['firstTxt']))
+    assert_true('한또니 님 제보 반영 감사' in nt['firstTxt'] and '땅 확장 시 복도' in nt['firstTxt'], ('S3: v6.7.10 항목 내용', nt['firstTxt']))
     assert_true('도시' not in nt['txt'], ('S3: 미공개 모드 스포일러 0', nt['txt'][:200]))
     pg.click('#m673NotesClose')
     pg.wait_for_timeout(120)

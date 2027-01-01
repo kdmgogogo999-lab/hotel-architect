@@ -392,7 +392,7 @@ def scenario_s3_short_and_notes(b, URL, report):
         has675: !!v675, has678: !!v678b, txt: list.innerText }; }""")
     print('[S3 notes]', json.dumps({k: nt[k] for k in ('open', 'vers', 'firstTxt', 'latest')}, ensure_ascii=False)[:600])
     assert_true(nt['open'] is True and nt['vers'][0] == 'v6.7.10' and nt['latest'] is True and nt.get('has675') is True and nt.get('has678') is True, ('S3: 🆕 업데이트 소식 최신 v6.7.9 (v6.7.8·v6.7.6·v6.7.5 유지)', nt['vers']))
-    assert_true('유저 제보 반영 감사' in nt['firstTxt'] and '땅 확장 시 복도' in nt['firstTxt'], ('S3: v6.7.10 항목 내용', nt['firstTxt']))
+    assert_true('한또니 님 제보 반영 감사' in nt['firstTxt'] and '땅 확장 시 복도' in nt['firstTxt'], ('S3: v6.7.10 항목 내용', nt['firstTxt']))
     pg.click('#m673NotesClose')
     pg.wait_for_timeout(150)
     # 🏆 모달 384×369

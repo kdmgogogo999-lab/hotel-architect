@@ -12,7 +12,7 @@
   - [M6.7.10 · 동명님 #19590·#19602 P0] *"땅을 확장했더니 지멋대로 복도가 저렇게 붙었어"* — 원인: `expandLand`(M1) 가 보고 있는 층 타일 1개만 바꾸고 `G.cols/G.rows` 전역을 바꿔 층간 타일 크기 불일치 → 저장 실패·층 유실 + `m64_quests_and_topfloors.js` `ensureTopCorridor64` 가 320ms 마다 2~5F 복도를 고정 4..19 로 되돌려 밀린 방 위로 복도가 되돌아감(ㄷ/ㄹ 모양 · 고아 카펫 · ⚠ 5개)
   - [M6.7.10 · 수정] `m2_parts/m6710_fixes.js`(신규) `expandLand` 층 인식 교체(5층 동시 확장 · 서·북 전 층 동시 이동 · 구버전 불일치 자동 정리) · `ensureTopCorridor64` 기존 복도 비파괴(같은 줄 일직선 연장만 · 자동 생성 금지)
   - [M6.7.10 · 클릭 감사 #19563] HUD 칩(📅·💰·🏨) 정보 카드 · 출석 지난/다음 날 칸 보상 카드 · ⚠ 경고 구역 "왜+고치는 법" 카드+원클릭 복구 · 빈 잔디 안내 · 타이틀 로고/호텔 카드 요약 카드 (`#m6710InfoWrap` · ✕/바깥 탭/자동 닫힘)
-  - [M6.7.10] `m673_patch_notes.js` 최신 `v6.7.10`(💬 유저 제보 반영 감사 + 땅 확장 복도 버그 수정 + 클릭/정보 카드 + ⚠ 경고 안내 · v6.7.9 `latest:false`) · 검증 `tests/qa_m6710.py`(S0~S3) · 스크린샷 `screenshots/m6710_click_audit_info_card.png` · `m6710_warn_card.png` · `m6710_expand_corridor_fixed.png` · `m6710_title_att_card.png` · 노트 `M6_7_10_NOTES.md`
+  - [M6.7.10] `m673_patch_notes.js` 최신 `v6.7.10`(💬 한또니 님 제보 반영 감사 + 땅 확장 복도 버그 수정 + 클릭/정보 카드 + ⚠ 경고 안내 · v6.7.9 `latest:false`) · 검증 `tests/qa_m6710.py`(S0~S3) · 스크린샷 `screenshots/m6710_click_audit_info_card.png` · `m6710_warn_card.png` · `m6710_expand_corridor_fixed.png` · `m6710_title_att_card.png` · 노트 `M6_7_10_NOTES.md`
 - 이전 빌드: **M6.7.9 「나홀로 호텔 키우기」 📱 타이틀 하단 잘림 수정 — 짧은 인앱 화면에서도 출석 도장 5~7일차·저장 안내까지 100% 보이게**
 
 - 미니앱: `e087ab6f-3c6d-45a4-9a25-108b85a9c105` (`나홀로 호텔 키우기`) · 소스 `build_m3.py` → `mini-apps/hotel-tycoon/index.html`

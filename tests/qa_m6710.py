@@ -5,7 +5,7 @@
   동명님 #19563 "1호점 클릭안되는곳있다고한다 / 클릭안되는곳 다찾아서 확인하고 클릭했을때 정보안나오는거 정보나오게 해줘"
   동명님 #19590 "땅을 확장했더니 지멋대로 복도가 저렇게 붙었어" (4F 실기기 스크린샷) · #19602 "모든층 다같이 하는거지?"
 
-  S0  정적: BUILD=M6.7.10 · m6710 파트 주입 · m64 자동 복도 비파괴 토큰 · m673 v6.7.10(유저 제보 반영 감사 · 땅 확장 시 복도 버그 수정 ·
+  S0  정적: BUILD=M6.7.10 · m6710 파트 주입 · m64 자동 복도 비파괴 토큰 · m673 v6.7.10(한또니 님 제보 반영 감사 · 땅 확장 시 복도 버그 수정 ·
       경고 안내) · v6.7.9 latest:false · CITY_PUBLIC_ENABLED=false · #m664PreviewBtn 유지 · 홍보 JSON 무변경 · 새 저장 키 0 · 3.8MB 이하 · 클린 스캔 0
   S1  클릭 감사(수정 후): 상단 HUD 칩 📅 날짜 · 💰 코인 · 🏨 투숙객 탭 → 정보 카드(수치+출처) · ✕/바깥 탭/자동 닫힘 ·
       출석판 지난/다음 날 칸 탭 → 보상 안내 카드(오늘 칸은 기존 확인 모달 그대로) · ⚠ 경고 구역 탭 → "왜 경고인지 + 어떻게 고치는지" 카드 +
@@ -146,7 +146,7 @@ def scenario_s0_static(report):
         'm6710_no_storage': all(t not in m6710 for t in ['localStorage', 'sessionStorage']),
         'm6710_expand_override': 'expandLand = function (dir)' in m6710 and 'm6710ShiftAll' in m6710 and 'm6710NormalizeFloors' in m6710,
         'm64_no_shrink': ('corZ.x1 = nl; corZ.x2 = nr;' in m64) and ('corZ.x1 = nl; corZ.y1 = 7; corZ.x2 = nr; corZ.y2 = 8;' not in m64) and ('복도가 없는 빈 층' in m64),
-        'notes_v6710': all(t in v6710 for t in ["v: 'v6.7.10', latest: true", '유저 제보 반영 감사', '땅 확장 시 복도', '경고 표시를 누르면', '날짜·코인·투숙객']),
+        'notes_v6710': all(t in v6710 for t in ["v: 'v6.7.10', latest: true", '한또니 님 제보 반영 감사', '땅 확장 시 복도', '경고 표시를 누르면', '날짜·코인·투숙객']),
         'notes_old_latest_false': ("v: 'v6.7.9', latest: false" in m673) and ("v: 'v6.7.8', latest: false" in m673) and ('카피바라 온천' in m673),
         'notes_order': m673.index("v: 'v6.7.10'") < m673.index("v: 'v6.7.9'") < m673.index("v: 'v6.7.8'") < m673.index("v: 'v6.7.6'"),
         'notes_no_spoiler': all(s not in v6710 for s in SPOILER),
