@@ -69,4 +69,9 @@
 - **기존 QA 동기화(빌드 태그·최신 소식)**: m673/m674/m675/m676/m677/m678 `BUILD='M6.7.9'` · m673 S2/S3 목록 `v6.7.9` 최신(+`v6.7.8`) · m674/m675 S3 최신 소식 `v6.7.9` · m676 `v6.7.9 latest:true` · m678 `v6.7.8 latest:false` + `v6.7.9 latest:true`
 
 ## 배포·Release
-(배포 후 실측값으로 갱신)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update --file mini-apps/hotel-tycoon/index.html --seen p4IerbzxtRaSaJRCLhanBBX2pBGYX0UyfiYn6LffCUks` → `ok: updated` (page + 22 files · **171 saved values kept**) · 새 page seen `p4IerbzxtRaSaJRCLhanBBenigioknESGrNkaWGuOsig` → `mini-app pull` md5 **f48fc0131fad8ac79eeb2c586ecf77e1** = 로컬 `mini-apps/hotel-tycoon/index.html` · 배포 페이지 `data-build-end="M6.7.9"` · `index.html` **3,677,282B**.
+- 저장값 **171/171키** 이름·크기 전부 동일 보존 (`data/m679_state_before_keys.json` ↔ `data/m679_state_after_keys.json` · missing 0 · new 0 · changed 0 · 3,143KB 동일).
+- GitHub `main` 커밋 **6382261** 푸시(M6.7.9 관련만 스테이징 — `city_v2/`·`assets/openassets_factory_m684/` 등 다른 작업분 제외) · tag **v6.7.9** → 6382261.
+- Release **v6.7.9** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.9 (id 506400185) — asset `hotel-architect-m679-runnable.zip` 4,412,510B · 23파일 · sha256 `712e11e5a8293990d68e11963915517018ba52c8fbb59a929c07e6981b3da3ce`(asset digest 일치) · 재다운로드 **HTTP 200**·sha256 일치·zip 무결 · zip 내 `data-build-end="M6.7.9"`.
+  - 참고: `gh release create` 가 기존 릴리스 확인 단계에서 HTTP 403 을 반환해 → `gh api repos/…/releases -X POST --input` 으로 릴리스 생성 후 `gh release upload v6.7.9 hotel-architect-m679-runnable.zip` 로 자산 업로드.
+- QA 보고서 `data/m679_report.json` · 클린 스캔 `data/m679_store_clean_scan.json`(23파일 0건) · 배포 결과 `data/m679_deploy_result.json` · pull 결과 `data/m679_pull_result.txt` · 배포 페이지 `data/m679_pull_index.html`.
