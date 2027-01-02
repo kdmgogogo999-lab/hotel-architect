@@ -269,6 +269,8 @@
   /* ===================== 2) 5F 구름 위 스카이라운지 스카이 비주얼 ===================== */
   function m661SkyOn() {
     try {
+      /* M6.7.12 — 4성급 호텔(지점 이적 업그레이드)은 2F~5F 가 스카이라운지 분위기 */
+      if (typeof window !== 'undefined' && typeof window.__HA_M6712_SKY_FLOOR__ === 'function' && window.__HA_M6712_SKY_FLOOR__()) return true;
       if (typeof window === 'undefined' || !window.__HA_M61__) return false;
       var f = (typeof __HA_M61__.active === 'function') ? (__HA_M61__.active() | 0) : -1;
       if (f !== 4) return false;
@@ -932,6 +934,9 @@
     skyWeather: m661SkyWeather,
     floorDecor: m661FloorDecor,
     drawWall: m661DrawWall,
+    glassWall: m661DrawGlassWall, glassRail: m661DrawGlassRail, zoneAt: m661ZoneAt,
+    isoQuad: m661IsoQuad, isoRect: m661IsoRect, plant: m661Plant, standLamp: m661StandLamp, pouf: m661Pouf,
+    paletteAt: function (h) { var p = m661Palette(h === undefined ? m661Hour() : h); return p; },
     noteGrassSkip: m661NoteGrassSkip,
     noteDecorSkip: m661NoteDecorSkip,
     stats: function () { return JSON.parse(JSON.stringify(M661.stats)); },

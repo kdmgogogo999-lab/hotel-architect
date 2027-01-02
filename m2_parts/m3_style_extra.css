@@ -652,6 +652,38 @@ html, body {
   .m38-btn { min-height: 30px; font-size: 9px; }
   .m38-scout-btn { min-height: 30px; }
 }
+/* ===== M6.7.12 · 지점 이적(4성급 호텔 업그레이드) · 1~6단계 미션 로드맵 ===== */
+.m38-chip-star4 { background: #fff3c9 !important; border-color: #e6b93e !important; color: #7a5200 !important; font-weight: 800; }
+.m38-target.star4 { background: #fffaea; border-color: #e6c25a; }
+.m38-star4-badge { font-size: 9px; font-weight: 800; color: #7a5200; background: #ffe89a; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+.m38-star4-open { font-size: 9px; font-weight: 800; color: #8a6a3a; background: #f3ead8; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+.m38-cost { margin-top: 3px; font-size: 9.5px; font-weight: 700; line-height: 1.3; color: #6a5948; }
+.m38-cost.ok { color: #2c7a52; }
+.m38-cost.short { color: #b2482e; }
+.m38-cost b { font-weight: 800; }
+.m38-slot-star4 { display: inline-block; font-size: 8.5px; font-weight: 800; color: #7a5200; background: #ffe89a; border-radius: 999px; padding: 0 5px; margin-left: 4px; vertical-align: middle; }
+.m6712-rm { display: flex; flex-direction: column; gap: 6px; }
+.m6712-rm-lead { margin: 0 0 2px; font-size: 11px; color: #6a5948; font-weight: 700; }
+.m6712-rm-row { display: flex; align-items: flex-start; gap: 7px; padding: 8px 9px; border-radius: 12px; border: 1.5px solid #eadcc4; background: #fffdf8; }
+.m6712-rm-row.done { background: #f1faf3; border-color: #bfe0c8; }
+.m6712-rm-row.now { background: #fff6e0; border-color: #e9b45c; box-shadow: 0 0 0 2px rgba(233, 180, 92, 0.18); }
+.m6712-rm-row.locked { opacity: 0.72; }
+.m6712-rm-n { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; background: #f1e6d2; color: #7a5a2a; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.m6712-rm-row.done .m6712-rm-n { background: #bfe6c9; color: #1d6a44; }
+.m6712-rm-row.now .m6712-rm-n { background: #e9a13c; color: #fff; }
+.m6712-rm-main { flex: 1; min-width: 0; }
+.m6712-rm-title { font-size: 12px; font-weight: 800; color: #3a2a20; line-height: 1.3; }
+.m6712-rm-cond { font-size: 10px; color: #6a5948; line-height: 1.35; margin-top: 1px; }
+.m6712-rm-prog { font-size: 9.5px; color: #7a5a2a; line-height: 1.35; margin-top: 2px; }
+.m6712-rm-badge { flex: 0 0 auto; font-size: 9px; font-weight: 800; border-radius: 999px; padding: 2px 6px; white-space: nowrap; background: #f1ece2; color: #7a6a5a; }
+.m6712-rm-badge.done { background: #dff3e6; color: #1d6a44; }
+.m6712-rm-badge.now { background: #ffe0a8; color: #7a4500; }
+.m6712-rm-star4 { font-size: 10px; color: #7a5200; font-weight: 800; margin-top: 2px; }
+.m6712-rm-btn { width: 100%; min-height: 38px; margin-top: 4px; border-radius: 12px; border: none; background: linear-gradient(180deg, #e9a13c, #d2841f); color: #fff; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 0 #a86813; }
+.m6712-rm-btn:disabled { opacity: 0.5; box-shadow: none; }
+.m6712-rm-short { font-size: 9.5px; color: #b2482e; font-weight: 700; text-align: center; margin-top: 2px; }
+.m6712-goal-chip-hit { cursor: pointer; }
+@media (max-height: 560px) { .m6712-rm-row { padding: 6px 7px; } .m6712-rm-cond { font-size: 9.5px; } }
 
 /* ===== M3.9 · 복도 시스템 · 원터치 복도/방 확장 ===== */
 .m39-quick { display: flex; gap: 5px; margin-bottom: 5px; }

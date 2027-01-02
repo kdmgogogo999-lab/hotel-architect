@@ -23,10 +23,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M6.7.11', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M6.7.12', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M6.7.11 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M6.7.12 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -57,7 +57,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M6.7.11 · 3D ISO';
+      if (line) line.textContent = 'M6.7.12 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -479,9 +479,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M6.7.11 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M6.7.12 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.7.11 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.7.12 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -494,7 +494,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M6.7.11" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M6.7.12" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -623,6 +623,7 @@ def main():
     m678review = read(PARTS / 'm678_review_prompt.js')
     m6710fixes = read(PARTS / 'm6710_fixes.js')
     m6711fixes = read(PARTS / 'm6711_fixes.js')
+    m6712fixes = read(PARTS / 'm6712_fixes.js')
     # M6.7.2 — OpenAssets CC0 3D 스프라이트 아틀라스(WebP)를 data URI 로 주입 (런타임 GLB 로드 0 · WebGL 미사용)
     __m67_atlas_meta = json.loads((PROJ / 'm671_city_meta.json').read_text(encoding='utf-8'))
     __m67_atlas_b64 = base64.b64encode((PROJ / 'm671_city_atlas.webp').read_bytes()).decode('ascii')
@@ -640,7 +641,7 @@ def main():
     marker = '  // ---------- 입력 ----------\n'
     if src.count(marker) != 1:
         raise SystemExit('[build] input marker count ' + str(src.count(marker)))
-    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + m59extras + '\n' + m60extras + '\n' + m601extras + '\n' + m602extras + '\n' + m61extras + '\n' + m611extras + '\n' + m612extras + '\n' + m613extras + '\n' + m62extras + '\n' + m63extras + '\n' + m632extras + '\n' + m633extras + '\n' + m64extras + '\n' + m65extras + '\n' + m651extras + '\n' + m66extras + '\n' + m661extras + '\n' + m662fixes + '\n' + m663extras + '\n' + m664extras + '\n' + m665fixes + '\n' + m67extras + '\n' + m672extras + '\n' + m673notes + '\n' + m674ranking + '\n' + m674attendance + '\n' + m678review + '\n' + m6710fixes + '\n' + m6711fixes + '\n' + marker)
+    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + m59extras + '\n' + m60extras + '\n' + m601extras + '\n' + m602extras + '\n' + m61extras + '\n' + m611extras + '\n' + m612extras + '\n' + m613extras + '\n' + m62extras + '\n' + m63extras + '\n' + m632extras + '\n' + m633extras + '\n' + m64extras + '\n' + m65extras + '\n' + m651extras + '\n' + m66extras + '\n' + m661extras + '\n' + m662fixes + '\n' + m663extras + '\n' + m664extras + '\n' + m665fixes + '\n' + m67extras + '\n' + m672extras + '\n' + m673notes + '\n' + m674ranking + '\n' + m674attendance + '\n' + m678review + '\n' + m6710fixes + '\n' + m6711fixes + '\n' + m6712fixes + '\n' + marker)
 
     # ---------- 4e. rename 2D render and add dispatcher ----------
     src = must_replace(src, '\n  function render() {\n    const w = viewport.clientWidth, h = viewport.clientHeight;\n    ctx.clearRect(0, 0, w, h);',
@@ -651,6 +652,11 @@ def main():
         '  function render(dt) {\n    if (view3d) { view3d.render(dt); }\n    else { render2D(); }\n  }\n\n  // ---------- 메인 루프 & 부트 ----------',
         label='render dispatcher')
     src = must_replace(src, '    render();\n    if (ts - hudAt > 250)', '    render(rawDt);\n    if (ts - hudAt > 250)', label='loop render(dt)')
+    # M6.7.12 — 저장 쓰기 폭주 수리: 루프가 4초에 한 번만 saveState(false) 를 시도하도록 lastSaveAt 동기화 (m34Save 스로틀과 어긋나 매 프레임 호출되던 문제)
+    src = must_replace(src,
+        '    if (saveDirty && ts - lastSaveAt > 4000) saveState(false);\n    requestAnimationFrame(loop);',
+        '    if (saveDirty && ts - lastSaveAt > 4000) { lastSaveAt = ts; saveState(false); }\n    requestAnimationFrame(loop);',
+        label='M6.7.12 autosave storm guard')
     # ---------- 4e-2. M5.8: 타이틀/시작 화면이 열려 있는 동안 시뮬레이션 일시정지 ----------
     src = must_replace(src,
         '    if (speed > 0) {\n      acc += rawDt * speed;',

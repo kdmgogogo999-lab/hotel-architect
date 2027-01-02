@@ -795,18 +795,22 @@
     updateHud = function () { __m40PrevHud(); try { m40OnHud(); } catch (e) {} };
   } catch (eHU40) {}
 
-  /* 5-3) saveState 훅 — 저장할 때마다 lastSeenAt = Date.now() */
+  /* 5-3) saveState 훅 — 실제 저장이 성공했을 때만 lastSeenAt = Date.now() (M6.7.12: 저장 폭주 시 마지막 저장 시각 키 쓰기 폭주 방지 · 최소 5초 간격) */
+  let m40OffLastWriteAt = 0;
   try {
     const __m40PrevSave = saveState;
     saveState = function (force) {
       const r = __m40PrevSave(force);
       try {
-        const id = m40OffSlotId();
-        if (id) {
+        if (r === true) {
+          const id = m40OffSlotId();
           const now = Date.now();
-          const rec = m40OffRead(id);
-          if (rec) { rec.lastSeenAt = now; m40OffWrite(id, rec); }
-          else m40OffWrite(id, { v: 1, lastSeenAt: now, pending: 0, pendingAt: 0 });
+          if (id && (force || now - m40OffLastWriteAt >= 5000)) {
+            m40OffLastWriteAt = now;
+            const rec = m40OffRead(id);
+            if (rec) { rec.lastSeenAt = now; m40OffWrite(id, rec); }
+            else m40OffWrite(id, { v: 1, lastSeenAt: now, pending: 0, pendingAt: 0 });
+          }
         }
       } catch (e) {}
       return r;

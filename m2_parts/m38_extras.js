@@ -105,6 +105,8 @@
     if (!G.fa.ledger) G.fa.ledger = { earned: 0, spent: 0, sold: 0, bought: 0 };
     G.branch = (m.branch && typeof m.branch === 'object') ? m.branch : m38DefaultBranch();
     if (!G.branch.stage) G.branch.stage = 1;
+    /* M6.7.12 — 4성급 호텔 업그레이드 표시: 스냅샷 branch 에 없더라도 슬롯 메타에 있으면 이어받는다 */
+    try { var as12 = (typeof m34ActiveSlot === 'function') ? m34ActiveSlot() : null; if (as12 && (as12.star4Upgraded || (m.branch && m.branch.star4Upgraded))) G.branch.star4Upgraded = true; } catch (eS4) {}
     G.m38ui = (m.ui && typeof m.ui === 'object') ? m.ui : {};
     const rawStaff = (snap && snap.staff) || [];
     for (let i = 0; i < G.staff.length; i++) {
@@ -401,6 +403,11 @@
       return true;
     } catch (e) { return false; }
   }
+  /* M6.7.12 — 4성급 호텔(지점 이적 업그레이드) 상수·판정 */
+  const M38_STAR4_COST = 50000;
+  function m38Star4Snap(snap) { try { return !!(snap && snap.m38 && snap.m38.branch && snap.m38.branch.star4Upgraded); } catch (e0) { return false; } }
+  function m38Star4Slot(slot) { try { return !!(slot && slot.star4Upgraded); } catch (e0) { return false; } }
+  function m38ActiveStar4() { try { return !!(G && G.branch && G.branch.star4Upgraded) || m38Star4Slot(m34ActiveSlot()); } catch (e0) { return false; } }
   function m38BranchTargets() {
     const out = [];
     const active = m34ActiveSlot();
@@ -409,17 +416,18 @@
       const sl = alive[i];
       if (active && sl.id === active.id) continue;
       const snap = m38ReadSlotSnap(sl.id);
-      let stage = 1, theme = null, day = 0, cash = 0, staffN = 0, hasSave = false;
+      let stage = 1, theme = null, day = 0, cash = 0, staffN = 0, hasSave = false, star4 = m38Star4Slot(sl);
       if (snap) {
         hasSave = true;
         const b = (snap.m38 && snap.m38.branch) || null;
         if (b && b.stage) stage = b.stage;
         if (b && b.theme) theme = b.theme;
+        if (m38Star4Snap(snap)) star4 = true;
         day = snap.day || 1;
         cash = Math.round(snap.cash || 0);
         staffN = (snap.staff || []).length;
       }
-      out.push({ id: sl.id, name: sl.name, stage: stage, theme: theme, day: day, cash: cash, staff: staffN, hasSave: hasSave });
+      out.push({ id: sl.id, name: sl.name, stage: stage, theme: theme, day: day, cash: cash, staff: staffN, hasSave: hasSave, star4: star4 });
     }
     return out;
   }
@@ -491,6 +499,12 @@
     if (!tsnap.m38 || typeof tsnap.m38 !== 'object') tsnap.m38 = {};
     if (!tsnap.m38.branch || typeof tsnap.m38.branch !== 'object') tsnap.m38.branch = { stage: 1, theme: null, name: target.name || '', from: active.name || '', transfersOut: 0, transfersIn: 0 };
     if (!Array.isArray(tsnap.staff)) tsnap.staff = [];
+    /* M6.7.12 — 아직 4성급이 아닌 대상 호텔을 처음 4성급으로 열 때만 50,000원 (이미 4성급이면 추가 차감 0) */
+    const needUpgrade = !(m38Star4Snap(tsnap) || m38Star4Slot(target));
+    const cashNow = Math.floor(Number(G.cash) || 0);
+    if (needUpgrade && !(cashNow >= M38_STAR4_COST)) {
+      return { ok: false, reason: 'need_cash', need: M38_STAR4_COST, cash: Math.max(0, cashNow), short: Math.max(0, M38_STAR4_COST - Math.max(0, cashNow)) };
+    }
     tsnap.seq = (tsnap.seq || 0) + 1;
     let newId = 's_' + tsnap.seq;
     while (tsnap.staff.some(function (x) { return x.id === newId; })) { tsnap.seq++; newId = 's_' + tsnap.seq; }
@@ -499,7 +513,13 @@
     clone.x = entry.x; clone.y = Math.max(0, entry.y - 1);
     tsnap.staff.push(clone);
     tsnap.m38.branch.transfersIn = (tsnap.m38.branch.transfersIn || 0) + 1;
-    if (!m38WriteSlotSnap(target.id, tsnap)) return { ok: false, reason: 'write_failed' };
+    if (needUpgrade) { tsnap.m38.branch.star4Upgraded = true; tsnap.m38.branch.star4At = Date.now(); }
+    const prevStar4 = !!target.star4Upgraded, prevStar4At = target.star4At;
+    if (needUpgrade) { target.star4Upgraded = true; target.star4At = Date.now(); }
+    if (!m38WriteSlotSnap(target.id, tsnap)) {
+      if (needUpgrade) { target.star4Upgraded = prevStar4; if (prevStar4At === undefined) delete target.star4At; else target.star4At = prevStar4At; }
+      return { ok: false, reason: 'write_failed' };
+    }
     const back = m38ReadSlotSnap(target.id);
     const found = back ? back.staff.filter(function (x) { return x.id === clone.id && x.nick === clone.nick && x.xp === clone.xp && JSON.stringify(x.stats) === JSON.stringify(clone.stats) && JSON.stringify(x.awards) === JSON.stringify(clone.awards); }) : [];
     if (found.length !== 1) return { ok: false, reason: 'verify_failed' };
@@ -512,6 +532,13 @@
     G.hireCounts[s.role] = Math.max(0, (G.hireCounts[s.role] || 1) - 1);
     m38Branch().transfersOut = (m38Branch().transfersOut || 0) + 1;
     m38Fa().listed = m38Fa().listed.filter(function (L) { return L.staffId !== staffId; });
+    /* M6.7.12 — 첫 4성급 오픈 비용은 원자적 1회 차감(음수 불가 · 차감 후 출발 호텔 저장) */
+    let paid = 0;
+    if (needUpgrade) {
+      paid = Math.min(M38_STAR4_COST, Math.max(0, cashNow));
+      G.cash = Math.max(0, Math.round((G.cash - paid) * 100) / 100);
+      try { if (G.daily) G.daily.capex = (G.daily.capex || 0) + paid; } catch (eCapex) {}
+    }
     saveState(true);
     let srcGone = false;
     try {
@@ -520,9 +547,9 @@
       srcGone = !!(sr && !(sr.snap.staff || []).some(function (x) { return x.id === s.id; }));
     } catch (e0) {}
     try { updateHud(); } catch (eH) {}
-    const res = { ok: true, staffId: s.id, newId: clone.id, targetId: target.id, targetName: target.name, name: s.name, nick: s.nick || '', level: m34Level(s), awards: (clone.awards || []).length, verifiedSourceGone: srcGone, verifiedTargetHas: true };
+    const res = { ok: true, staffId: s.id, newId: clone.id, targetId: target.id, targetName: target.name, name: s.name, nick: s.nick || '', level: m34Level(s), awards: (clone.awards || []).length, verifiedSourceGone: srcGone, verifiedTargetHas: true, star4: !!(m38Star4Snap(back) || m38Star4Slot(target)), upgraded: needUpgrade, cost: paid, cashAfter: Math.floor(Number(G.cash) || 0) };
     try { window.__HA_M38_LAST_TRANSFER__ = res; } catch (e1) {}
-    try { showToast('✈️ ' + m34StaffLabel(s) + '을(를) 「' + target.name + '」로 이적! 스탯·애칭·레벨·수상 그대로'); AudioFX.play('fanfare'); } catch (eA) {}
+    try { showToast(needUpgrade ? ('✈️ ' + m34StaffLabel(s) + '을(를) 「' + target.name + '」로 이적! ★★★★ 4성급 호텔 오픈 (−' + paid.toLocaleString() + '원)') : ('✈️ ' + m34StaffLabel(s) + '을(를) 「' + target.name + '」로 이적! 스탯·애칭·레벨·수상 그대로')); AudioFX.play('fanfare'); } catch (eA) {}
     return res;
   }
 
@@ -672,12 +699,11 @@
           for (let i = 0; i < rows.length; i++) {
             const sid = rows[i].dataset ? rows[i].dataset.slot : rows[i].getAttribute('data-slot');
             const snap = m38ReadSlotSnap(sid);
-            const b = snap && snap.m38 && snap.m38.branch;
-            if (b && b.stage === 2) {
-              const th = m38ThemeOf(b);
+            const sl = m34SlotById(sid);
+            if (m38Star4Snap(snap) || m38Star4Slot(sl)) {
               const badge = document.createElement('span');
-              badge.className = 'm38-slot-stage';
-              badge.textContent = (th ? th.emoji : '🏝️') + ' 2지점';
+              badge.className = 'm38-slot-star4';
+              badge.textContent = '★★★★ 4성급';
               const main = rows[i].querySelector('.m34-slot-main');
               if (main) main.appendChild(badge);
             }
@@ -877,22 +903,28 @@
   /* ---------------- 11) UI: 지점 이적 모달 ---------------- */
   let m38BranchSelStaff = '';
   let m38BranchSelTheme = 'city';
-  function m38BranchModalHtml(selStaffId, selTheme) {
+  /* M6.7.12 — 지점 이적 모달: 다른 호텔 슬롯으로의 직원 이적만 남긴다 (새 지점 만들기·테마·스테이지 표기 제거) */
+  function m38BranchModalHtml(selStaffId) {
     const branch = m38Branch();
     const active = m34ActiveSlot();
     const unlocked = m38BranchUnlocked();
     const pr = m38BranchProgress();
+    const activeStar4 = !!(branch.star4Upgraded) || (active && active.star4Upgraded);
+    const cashNow = Math.max(0, Math.floor(Number(G.cash) || 0));
+    const short = Math.max(0, M38_STAR4_COST - cashNow);
+    const canPay = cashNow >= M38_STAR4_COST;
     let html = '';
     html += '<div class="m38-fa-top">' +
       '<span class="m38-chip">🏨 ' + esc(active ? active.name : '내 호텔') + '</span>' +
-      (branch.stage === 2 && m38ThemeOf(branch) ? '<span class="m38-chip">' + m38ThemeOf(branch).emoji + ' 2스테이지 · ' + esc(m38ThemeOf(branch).name) + '</span>' : '<span class="m38-chip">1스테이지</span>') +
+      (activeStar4 ? '<span class="m38-chip m38-chip-star4">★★★★ 4성급 호텔</span>' : '') +
       '<span class="m38-chip">👥 직원 ' + G.staff.length + '명</span>' +
+      '<span class="m38-chip">💰 ' + cashNow.toLocaleString() + '원</span>' +
       '</div>';
     if (!unlocked) {
-      html += '<div class="m38-lock">🔒 <b>지점 이적 잠김</b> — 1스테이지 호텔이 <b>목표 2단계</b>를 달성하거나 <b>누적 수익 5,000원</b>을 넘으면 열려요.<br>' +
+      html += '<div class="m38-lock">🔒 <b>지점 이적 잠김</b> — 호텔이 <b>목표 2단계</b>를 달성하거나 <b>누적 수익 5,000원</b>을 넘으면 열려요.<br>' +
         '<small>현재: 목표 ' + pr.goals + '/' + pr.goalsNeed + '단계 · 누적 수익 ' + pr.revenue.toLocaleString() + '/' + pr.revenueNeed.toLocaleString() + '원</small></div>';
     } else {
-      html += '<div class="m38-ok">✅ 지점 이적 가능! 키운 직원을 <b>제2지점(2스테이지)</b>으로 옮길 수 있어요. 스탯·애칭·레벨·수상 기록이 그대로 복사돼요.</div>';
+      html += '<div class="m38-ok">✅ 지점 이적 가능! 키운 직원을 다른 호텔로 옮길 수 있어요. 스탯·애칭·레벨·수상 기록이 그대로 이어져요.</div>';
     }
     // 1) 이적할 직원 선택
     html += '<div class="m38-sec-title">1️⃣ 이적할 직원 선택</div><div class="m38-tsel-list">';
@@ -905,39 +937,30 @@
     }
     html += '</div>';
 
-    // 2) 대상 지점
+    // 2) 대상 호텔
     const targets = m38BranchTargets();
-    html += '<div class="m38-sec-title">2️⃣ 대상 지점 <small>다른 호텔 슬롯으로 이적</small></div>';
-    if (!targets.length) html += '<p class="m38-empty">아직 다른 지점이 없어요. 아래에서 제2지점을 만들어 보세요.</p>';
+    html += '<div class="m38-sec-title">2️⃣ 대상 호텔 <small>다른 호텔 슬롯으로 이적</small></div>';
+    if (!targets.length) html += '<p class="m38-empty">아직 다른 호텔이 없어요. 타이틀의 + 새 호텔로 호텔을 먼저 만들어 주세요.</p>';
     html += '<div class="m38-target-list">';
     for (let i = 0; i < targets.length; i++) {
       const tg = targets[i];
-      const th = tg.theme ? m38ThemeOf({ theme: tg.theme }) : null;
-      html += '<div class="m38-target' + (tg.stage === 2 ? ' stage2' : '') + '">' +
-        '<div class="m38-target-main"><b>' + esc(tg.name) + '</b> ' + (tg.stage === 2 ? '<span class="m38-stage2-badge">' + (th ? th.emoji : '🏝️') + ' 2스테이지</span>' : '<span class="m38-stage1-badge">1스테이지</span>') + '<br>' +
-        '<small>' + (tg.hasSave ? (tg.day + '일차 · 💰' + tg.cash.toLocaleString() + '원 · 👥' + tg.staff + '명') : '빈 슬롯') + (th ? (' · ' + esc(th.bonus)) : '') + '</small></div>' +
-        '<button class="m38-btn go m38-tgo" type="button" data-tgo="' + esc(tg.id) + '"' + (unlocked && selStaffId ? '' : ' disabled') + '>✈️ 여기로 이적</button>' +
+      const isStar4 = !!tg.star4;
+      const afford = isStar4 || canPay;
+      const dis = (unlocked && selStaffId && afford) ? '' : ' disabled';
+      html += '<div class="m38-target' + (isStar4 ? ' star4' : '') + '">' +
+        '<div class="m38-target-main"><b>' + esc(tg.name) + '</b> ' + (isStar4 ? '<span class="m38-star4-badge">★★★★ 4성급</span>' : '<span class="m38-star4-open">★★★★ 4성급 오픈</span>') + '<br>' +
+        '<small>' + (tg.hasSave ? (tg.day + '일차 · 💰' + tg.cash.toLocaleString() + '원 · 👥' + tg.staff + '명') : '빈 슬롯') + '</small>' +
+        (isStar4 ? '<div class="m38-cost ok">✅ 이미 4성급 호텔 · 이적 추가 비용 없음</div>' : '<div class="m38-cost' + (canPay ? ' ok' : ' short') + '">💎 4성급 호텔 오픈 <b>50,000원</b> · 보유 ' + cashNow.toLocaleString() + '원' + (short > 0 ? (' · <b>' + short.toLocaleString() + '원 부족</b>') : ' · <b>준비 완료</b>') + '</div>') +
+        '</div>' +
+        '<button class="m38-btn go m38-tgo" type="button" data-tgo="' + esc(tg.id) + '" data-star4="' + (isStar4 ? '1' : '0') + '"' + dis + '>' + (isStar4 ? '✈️ 여기로 이적' : '✈️ 4성급으로 이적') + '</button>' +
         '</div>';
     }
     html += '</div>';
-
-    // 3) 새 제2지점
-    html += '<div class="m38-sec-title">➕ 새 제2지점 만들기 <small>테마 선택 → 새 호텔 슬롯 + 보너스</small></div>';
-    html += '<div class="m38-theme-list">';
-    for (let i = 0; i < M38_THEMES.length; i++) {
-      const th = M38_THEMES[i];
-      html += '<button class="m38-theme' + (th.key === selTheme ? ' on' : '') + '" type="button" data-theme="' + th.key + '">' +
-        '<span class="m38-theme-emoji">' + th.emoji + '</span><span class="m38-theme-main"><b>' + esc(th.name) + '</b><small>' + esc(th.bonus) + '</small><small>' + esc(th.desc) + '</small></span></button>';
-    }
-    html += '</div>';
-    html += '<div class="m38-newbranch-row"><input id="m38BranchName" class="m34-name-input" type="text" maxlength="24" placeholder="새 지점 이름 (비우면 테마 이름)" autocomplete="off" />' +
-      '<button class="m38-btn go" id="m38NewBranchBtn" type="button"' + (unlocked && selStaffId ? '' : ' disabled') + '>🏗️ 새 제2지점 만들고 이적</button></div>';
-    html += '<div class="m38-offer" id="m38BranchMsg"></div>';
-    html += '<p class="m38-note">💡 출발 호텔에서는 직원이 빠지고, 대상 호텔 슬롯에는 같은 스탯·애칭·레벨·수상 기록으로 한 명만 들어가요. 2스테이지 테마 보너스: 객실 +5% (시티) · 시설 이용료 +8% (리조트) · 시작 자금 +600원 & 작업 속도 +8% (한옥).</p>';
+    html += '<p class="m38-note">💡 출발 호텔에서는 직원이 빠지고, 대상 호텔에는 같은 스탯·애칭·레벨·수상 기록으로 한 명이 들어가요. 아직 4성급이 아닌 호텔은 <b>처음 4성급으로 열 때 50,000원</b>이 들고(입구 회전문 · 2배 프런트 · 2F부터 스카이라운지 분위기), 4성급이 된 뒤의 이적은 무료예요.</p>';
     return html;
   }
   let m38BranchBound = false;
-  function m38BranchRerender() { try { m38OpenBranch(m38BranchSelStaff, m38BranchSelTheme); } catch (e0) {} }
+  function m38BranchRerender() { try { m38OpenBranch(m38BranchSelStaff); } catch (e0) {} }
   function m38BranchClick(e) {
     const t = e && e.target;
     if (!t || !t.closest) return;
@@ -945,39 +968,26 @@
     if (!body || !body.querySelector || !body.querySelector('.m38-tsel-list')) return;
     const tsel = t.closest('[data-tsel]');
     if (tsel) { m38BranchSelStaff = (m38BranchSelStaff === tsel.dataset.tsel) ? '' : tsel.dataset.tsel; m38BranchRerender(); return; }
-    const theme = t.closest('[data-theme]');
-    if (theme) { m38BranchSelTheme = theme.dataset.theme; m38BranchRerender(); return; }
     const tgo = t.closest('[data-tgo]');
     if (tgo) {
       if (!m38BranchSelStaff) { try { showToast('먼저 이적할 직원을 골라 주세요'); } catch (e1) {} return; }
+      const up = (tgo.dataset.star4 !== '1');
+      if (up && Math.floor(Number(G.cash) || 0) < M38_STAR4_COST) {
+        try { showToast('💎 4성급 호텔 오픈에는 50,000원이 필요해요 (부족 ' + Math.max(0, M38_STAR4_COST - Math.floor(Number(G.cash) || 0)).toLocaleString() + '원)'); } catch (eC) {}
+        m38BranchRerender(); return;
+      }
       if (tgo.dataset.confirm === '1') {
         const r = m38TransferStaff(m38BranchSelStaff, tgo.dataset.tgo);
         if (r && r.ok) { m38BranchSelStaff = ''; m38BranchRerender(); }
-        else { try { showToast('✈️ 이적하지 못했어요 (' + (r ? r.reason : 'fail') + ')'); } catch (e2) {} m38BranchRerender(); }
-        return;
-      }
-      tgo.dataset.confirm = '1';
-      tgo.textContent = '✅ 정말 이적 확인';
-      return;
-    }
-    const nb = t.closest('#m38NewBranchBtn');
-    if (nb) {
-      if (!m38BranchSelStaff) { try { showToast('먼저 이적할 직원을 골라 주세요'); } catch (e3) {} return; }
-      if (nb.dataset.confirm === '1') {
-        const inp = body.querySelector('#m38BranchName');
-        const nm = inp ? String(inp.value || '').trim() : '';
-        const slot = m38CreateBranchSlot(m38BranchSelTheme, nm);
-        if (!slot) { m38BranchRerender(); return; }
-        const r = m38TransferStaff(m38BranchSelStaff, slot.id);
-        if (r && r.ok) { m38BranchSelStaff = ''; m38BranchRerender(); }
         else {
-          try { showToast('✈️ 제2지점은 만들었지만 이적에 실패했어요 (' + (r ? r.reason : 'fail') + ')'); } catch (e4) {}
+          const msg = (r && r.reason === 'need_cash') ? ('💎 4성급 호텔 오픈에는 50,000원이 필요해요 (부족 ' + (r.short || 0).toLocaleString() + '원)') : ('✈️ 이적하지 못했어요 (' + (r ? r.reason : 'fail') + ')');
+          try { showToast(msg); } catch (e2) {}
           m38BranchRerender();
         }
         return;
       }
-      nb.dataset.confirm = '1';
-      nb.textContent = '✅ 정말 새 지점 만들고 이적 확인';
+      tgo.dataset.confirm = '1';
+      tgo.textContent = up ? '✅ 50,000원 결제하고 이적 확인' : '✅ 정말 이적 확인';
       return;
     }
   }
@@ -988,14 +998,13 @@
     el.addEventListener('click', m38BranchClick);
     m38BranchBound = true;
   }
-  function m38OpenBranch(selStaffId, selTheme) {
+  function m38OpenBranch(selStaffId) {
     try {
       if (typeof selStaffId === 'string') m38BranchSelStaff = selStaffId;
-      if (typeof selTheme === 'string' && M38_THEME_BY_KEY[selTheme]) m38BranchSelTheme = selTheme;
       // 선택된 직원이 없어졌으면 해제
       if (m38BranchSelStaff && !G.staff.some(function (x) { return x.id === m38BranchSelStaff; })) m38BranchSelStaff = '';
-      const html = m38BranchModalHtml(m38BranchSelStaff, m38BranchSelTheme);
-      openModal('✈️ 지점 이적 · 2스테이지', html, m38BindBranch);
+      const html = m38BranchModalHtml(m38BranchSelStaff);
+      openModal('✈️ 지점 이적', html, m38BindBranch);
       try { AudioFX.play('tap'); } catch (eA) {}
     } catch (e) { try { showToast('지점 이적을 여는 중 문제가 생겼어요'); } catch (e2) {} }
   }
@@ -1010,6 +1019,7 @@
       scoutPrice: m38ScoutPrice, board: m38FaBoard, scout: m38Scout, fa: m38Fa,
       branch: m38Branch, branchUnlocked: m38BranchUnlocked, branchProgress: m38BranchProgress,
       targets: m38BranchTargets, createBranch: m38CreateBranchSlot, transfer: m38TransferStaff,
+      star4Cost: M38_STAR4_COST, activeStar4: m38ActiveStar4, isStar4Snap: m38Star4Snap, isStar4Slot: m38Star4Slot,
       readSlotSnap: m38ReadSlotSnap, writeSlotSnap: m38WriteSlotSnap,
       awards: m38AwardList, syncAwards: m38SyncAwards, praiseDone: m38PraiseDone,
       tutorialStep: function () { try { return g32TutorialStep(); } catch (e) { return null; } },

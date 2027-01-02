@@ -19,7 +19,7 @@
   (function () {
     'use strict';
     if (typeof window === 'undefined') return;
-    var B = 'M6.7.11';
+    var B = 'M6.7.12';
     var M = window.__HA_M6711__ = window.__HA_M6711__ || {};
     M.build = B;
     M.stats = M.stats || {
@@ -35,11 +35,17 @@
      * ==================================================================== */
     function m6711RecCount() { try { return (typeof staffCount === 'function') ? (staffCount('reception') | 0) : 0; } catch (e) { return 0; } }
     function m6711HasKiosk() { try { return (typeof hasKiosk === 'function') ? !!hasKiosk() : false; } catch (e) { return false; } }
+    /* M6.7.12 — 4성급 호텔(지점 이적 업그레이드)은 2배 프런트 데스크 시너지로 체크인 동시 수용 +1 */
+    function m6711Star4DeskBonus() {
+      try { return (typeof window !== 'undefined' && window.__HA_M6712__ && typeof window.__HA_M6712__.star4On === 'function' && window.__HA_M6712__.star4On()) ? 1 : 0; } catch (e0) { return 0; }
+    }
     function m6711CheckinCap() {
       var rec = m6711RecCount();
       var cap = Math.min(4, Math.max(1, rec));
       if (m6711HasKiosk()) cap += 1;
-      return Math.min(5, cap);
+      var s4 = m6711Star4DeskBonus();
+      cap += s4;
+      return Math.min(5 + s4, cap);
     }
     function m6711CheckinTime() {
       var rec = m6711RecCount();

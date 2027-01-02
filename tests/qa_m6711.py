@@ -32,7 +32,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m6711_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.11'
+BUILD = 'M6.7.12'
 SPOILER = ('도시 키우기',)
 
 sys.path.insert(0, str(PROJ / 'tests'))
@@ -194,7 +194,7 @@ def scenario_s0_static(report):
         'm66_accurate': all(t in m66 for t in ['서빙 동선이 막혀 주문이 못 나가고 있어요', '체크인을 여러 팀이 함께 받고 있어요', 'idleServers', 'blockedServe', 'frontCap', 'waitServe > serveCap']),
         'm6710_p2_money': ('기타 시설/보너스' in m6710) and ('pEtc' in m6710),
         'm6710_p2_att': ('내일 열려요' in m6710) and ('daysLeft = d - st.day - 1' in m6710),
-        'notes_v6711': all(t in v6711 for t in ["v: 'v6.7.11', latest: true", '입구 체크인 병목 수리', '서빙 병렬 응대', '복도로 자동 복구', '평판 알림이 실제 원인', '기타 시설/보너스', '내일 열려요']),
+        'notes_v6711': all(t in v6711 for t in ["v: 'v6.7.11', latest: false", '입구 체크인 병목 수리', '서빙 병렬 응대', '복도로 자동 복구', '평판 알림이 실제 원인', '기타 시설/보너스', '내일 열려요']),
         'notes_old_latest_false': ("v: 'v6.7.10', latest: false" in m673) and ("v: 'v6.7.9', latest: false" in m673),
         'notes_order': m673.index("v: 'v6.7.11'") < m673.index("v: 'v6.7.10'") < m673.index("v: 'v6.7.9'") < m673.index("v: 'v6.7.8'"),
         'notes_no_spoiler': all(s not in v6711 for s in SPOILER),

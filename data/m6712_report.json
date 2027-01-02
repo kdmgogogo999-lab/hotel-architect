@@ -1,0 +1,263 @@
+{
+ "build": "M6.7.12",
+ "at": "2027-01-02T10:38:55",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m6712_injected": true,
+   "m6712_tokens": true,
+   "m6712_no_storage_writes": true,
+   "no_new_save_key": true,
+   "m38_modal_clean": true,
+   "m40_off_guard": true,
+   "m6711_star4_bonus": true,
+   "m661_sky_hook": true,
+   "loop_storm_guard": true,
+   "notes_v6712": true,
+   "notes_v6711_latest_false": true,
+   "notes_order": true,
+   "notes_no_spoiler": true,
+   "m664_capture_kept": true,
+   "promo_untouched": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "before_index_exists": true,
+   "notes_file": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "clean_scan_pass": true
+  },
+  "index_bytes": 3765908,
+  "clean_scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "before": {
+   "writes": 321,
+   "m40": 306,
+   "slotWrites": 3,
+   "rejects": 305,
+   "seconds": 8
+  },
+  "after": {
+   "writes": 15,
+   "m40": 1,
+   "slotWrites": 1,
+   "rejects": 0,
+   "seconds": 8,
+   "diag": {
+    "at": 1798853958117,
+    "ok": true,
+    "stage": "ok",
+    "slotId": "f1f1f1f1-2222-3333-4444-555555555555",
+    "forced": false,
+    "detail": null
+   },
+   "day": {
+    "day": 20,
+    "staff": 51
+   }
+  },
+  "reload": {
+   "day": 20,
+   "cash": 4321,
+   "staff": 51,
+   "fail": {
+    "at": 1798853971608,
+    "ok": true,
+    "stage": "ok",
+    "slotId": "f1f1f1f1-2222-3333-4444-555555555555",
+    "forced": true,
+    "detail": null
+   }
+  }
+ },
+ "S2": {
+  "title": "✈️ 지점 이적",
+  "target": {
+   "label": "✈️ 4성급으로 이적",
+   "dis": true,
+   "s4": "0"
+  },
+  "afterSelectDisabled": true,
+  "shortText": true,
+  "screenshot": "/workspace/hotel-architect-project/screenshots/m6712_transfer_modal_clean.png",
+  "errors": 0
+ },
+ "S3": {
+  "A_needCash": {
+   "ok": false,
+   "reason": "need_cash",
+   "need": 50000,
+   "cash": 2697,
+   "short": 47303
+  },
+  "B_result": {
+   "ok": true,
+   "staffId": "s_3",
+   "newId": "s_5",
+   "targetId": "65598d6c-53ac-6807",
+   "targetName": "새 호텔 2",
+   "name": "도현",
+   "nick": "",
+   "level": 31,
+   "awards": 3,
+   "verifiedSourceGone": true,
+   "verifiedTargetHas": true,
+   "star4": true,
+   "upgraded": true,
+   "cost": 50000,
+   "cashAfter": 10000
+  },
+  "B_cashAfter": 10000,
+  "B_target": {
+   "star4": true,
+   "slotStar4": true,
+   "staff": 3,
+   "day": 1
+  },
+  "reload": {
+   "day": 20,
+   "cash": 10000,
+   "staff": 50,
+   "srcStar4": false,
+   "targets": [
+    {
+     "id": "65598d6c-53ac-6807",
+     "star4": true,
+     "staff": 3
+    }
+   ],
+   "tgtStar4": true
+  },
+  "C_second": {
+   "ok": true,
+   "staffId": "s_4",
+   "newId": "s_6",
+   "targetId": "65598d6c-53ac-6807",
+   "targetName": "새 호텔 2",
+   "name": "아린",
+   "nick": "",
+   "level": 36,
+   "awards": 3,
+   "verifiedSourceGone": true,
+   "verifiedTargetHas": true,
+   "star4": true,
+   "upgraded": false,
+   "cost": 0,
+   "cashAfter": 10000
+  },
+  "C_cash": 10000
+ },
+ "S4": {
+  "base": {
+   "day": 1,
+   "star4": true,
+   "cap": 3,
+   "rec": 2,
+   "invalid": 0
+  },
+  "stats1": {
+   "saveCalls": 0,
+   "saveOk": 0,
+   "saveThrottled": 0,
+   "lastOkAt": 1798853994918,
+   "rotateFrames": 65,
+   "deskFrames": 10,
+   "deskExtended": 10,
+   "loungeFrames": 0,
+   "loungeWalls": 0,
+   "roadmapOpens": 0,
+   "errorCount": 0
+  },
+  "stats2": {
+   "saveCalls": 0,
+   "saveOk": 0,
+   "saveThrottled": 0,
+   "lastOkAt": 1798854000007,
+   "rotateFrames": 0,
+   "deskFrames": 0,
+   "deskExtended": 0,
+   "loungeFrames": 63,
+   "loungeWalls": 1764,
+   "roadmapOpens": 0,
+   "errorCount": 0
+  },
+  "reload": {
+   "star4": true,
+   "sky": true,
+   "loungeFrames": 55
+  },
+  "normalHotel": {
+   "star4": false,
+   "sky": false,
+   "cap": 4,
+   "stats": {
+    "saveCalls": 0,
+    "saveOk": 0,
+    "saveThrottled": 0,
+    "lastOkAt": 1798854008380,
+    "rotateFrames": 0,
+    "deskFrames": 0,
+    "deskExtended": 0,
+    "loungeFrames": 0,
+    "loungeWalls": 0,
+    "roadmapOpens": 0,
+    "errorCount": 0
+   }
+  }
+ },
+ "S5": {
+  "goalChip": "4단계 「쉬어가는 호텔」",
+  "title": "🗺️ 1~6단계 미션 로드맵",
+  "rows": [
+   {
+    "stage": "1",
+    "cls": "m6712-rm-row done",
+    "text": "1 | 1단계 「소박한 시작」 | 객실 3실+로비 완성, 첫 투숙객 체크인 | ✅ 완료"
+   },
+   {
+    "stage": "2",
+    "cls": "m6712-rm-row done",
+    "text": "2 | 2단계 「아침이 맛있는 호텔」 | 레스토랑 해금·운영, 누적 투숙객 30명, 평판 3.0 | ✅ 완료"
+   },
+   {
+    "stage": "3",
+    "cls": "m6712-rm-row done",
+    "text": "3 | 3단계 「밤에도 빛나는 호텔」 | 바 해금·운영, 리뷰 20개, 누적 수익 목표 달성 | ✅ 완료"
+   },
+   {
+    "stage": "4",
+    "cls": "m6712-rm-row now",
+    "text": "4 | 4단계 「쉬어가는 호텔」 | 스파·헬스장 해금·운영, 평판 4.0, 재방문 손님 10명 | ▫️ 스파 운영 0/1 · ✅ 헬스장 운영 1/1 · ▫️ 평판 37/40 · ✅ 재방문 손님 158/10 | 🔥 진행 중"
+   },
+   {
+    "stage": "5",
+    "cls": "m6712-rm-row locked",
+    "text": "5 | 5단계 「도시의 랜드마크」 | 전 시설 운영, 평판 4.5, 누적 투숙객 300명, 고유 손님 20종 방문 | 🔒 예정"
+   },
+   {
+    "stage": "6",
+    "cls": "m6712-rm-row now",
+    "text": "6 | 6단계 🏨 호텔 2호점 내기 | 50,000원을 모아 [지점 이적]으로 ★★★★ 4성급 호텔 2호점 오픈 | 보유 2,697원 / 50,000원 · ▫️ 47,303원 부족 | 🔥 진행 중"
+   }
+  ],
+  "btn": "✈️ 지점 이적 열기",
+  "short": "💰 4성급 호텔 2호점까지 47,303원 더 모으면 돼요",
+  "go": {
+   "title": "✈️ 지점 이적",
+   "open": true,
+   "targets": 1
+  },
+  "done6": {
+   "ok": true,
+   "row6": "m6712-rm-row done :: 66단계 🏨 호텔 2호점 내기50,000원을 모아 [지점 이적]으로 ★★★★ 4성급 호텔 2호점 오픈★★★★ 4성급 호텔 오픈 완료 — 「새 호텔 2」✅ 완료",
+   "done6": true
+  }
+ }
+}
