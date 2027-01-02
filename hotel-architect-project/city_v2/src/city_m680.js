@@ -66,7 +66,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var BUILD = 'M6.9.15';
+  var BUILD = 'M6.9.16';
   var GAME_ID = 'solo-city';
   var SAVE_VERSION = 1;
   var SAVE_KEY = 'city.v1.state';
@@ -95,6 +95,8 @@
   var industryImg = null, industryReady = false, industryErr = 0, industryDrawn = 0;
   var MATERIALS=/*__M695_MATERIALS__*/null,materialImg=null,materialReady=false,materialDrawn=0;
   var HUMANS=/*__M698_HUMANS__*/null,humanImg=null,humanReady=false,humanDrawn=0;
+  /* M6.9.16 실내(사무실·회의실·탕비실·휴게실·은행) 셀 아틀라스 — build_city.py 가 data URI 주입 */
+  var ROOMS=/*__M6916_ROOMS__*/null,roomsImg=null,roomsReady=false,roomsErr=0,roomsDrawn=0;
 
   /* 호텔 m3_view.js 와 동일한 아이소 각도 상수 (el = 0.733038 rad = 42°) */
   var EL = 0.7330382858376184, SQ = 0.70710678;
@@ -131,6 +133,33 @@
   var COURIER_CARRY_SPD = 1.25, COURIER_EMPTY_SPD = 2.0, COURIER_PACE_SPD = 0.7;   /* 박스당 약 1.5초 상차(왕복 포함) */
   var CLEANER_SPD = 1.75;
   var CLEAN_MAX = 100, CLEAN_BUFF = 70, DIRT_EVERY = 5.0, DIRT_LOSS = 3, CLEAN_GAIN = 6, DUST_N = 6;
+  /* ======================================================================
+   * M6.9.16 — 동명님 손그림 평면도(#20166·#20177·#20196) 반영
+   *  - 소프트(2)·게임(4): 복도 없는 3×3 맞붙은 오픈 오피스 + 하단 가로 긴 유리 회의실
+   *    좌상 사무실(기본 데스크) · 중우 탕비실 · 좌하 휴게실 · 확장 6칸(같은 셀 슬롯)
+   *  - 은행(5): 왼쪽 세로 긴 창구(손님 대기 줄 + 창구 데스크) + 오른쪽 VIP·예금상담·대출/카드 상담 3칸
+   *  - 1구역 로봇공장: 기존 컨베이어 라인 + 출고 전용 도로 그대로 유지
+   *  - 구 세이브 호환: 저장 스키마(city.v1.*) 불변 · layout()가 없는 구 저장은 기본 배치로 자동 보정
+   * ====================================================================== */
+  var LAYOUT_VERSION = 2;
+  function officeLayout() {
+    /* 격자 원점 (0,0)~(7,7) 3×3(각 2×2 타일) + 하단 회의실 y=8..10 (6×2.x) */
+    return {
+      office:  { bx: 0, by: 0 }, pantry: { bx: 4, by: 0 }, lounge: { bx: 0, by: 4 },
+      meeting: { bx: 0, by: 8, w: 6, h: 2.6 },
+      grid: [[0,0],[2,0],[4,0],[0,2],[2,2],[4,2],[0,4],[2,4],[4,4]]
+    };
+  }
+  function bankLayout() {
+    return {
+      counter: { bx: 0, by: 0, w: 2, h: 8 },        /* 왼쪽 세로 긴 창구 */
+      consult: [ { id: 'vip',    bx: 4, by: 0 }, { id: 'deposit', bx: 4, by: 4 }, { id: 'loan', bx: 4, by: 6 } ],
+      bank:    { bx: 0, by: 0, w: 6, h: 8 }
+    };
+  }
+  /* 3×3+회의실을 쓰는 구역 (로봇공장 제외 · 무역은 항만 마당 유지) */
+  function isOfficeZone(zi) { return zi === SOFT_ZONE || zi === 3; }
+  function isBankZone(zi) { return zi === 4; }
   var BUFF_LOAD_MUL = 1.15;      /* ✨ 반짝 공장 — 상차 속도 +15% */
   var TIER_FX_MS = 2000;
   var WH_WARN_FRAC = 0.8;
@@ -337,9 +366,16 @@
   }
   function businessCard(zi){var a=industryOf(state),z=state.zones[zi];if(zi===3){var g=a.game;
     return '<div class="profit-card"><b>🎮 신작 개발 · 디지털 판매</b><span>다음 신작 '+g.dev+'/8 · 시연 '+g.tests+' · 홍보 '+g.promo+'</span><span>'+(g.releaseSeq?'신작 #'+g.releaseSeq+' · 품질 '+g.quality+'점 · 캠페인 남은 고객 '+g.remaining+'/24명':'개발실의 작업 완료로 신작을 출시해요.')+'</span><span>최근 판매 '+g.lastUnits+'개 · 매출 '+fmt(g.lastGross)+'원 · 플랫폼비 −'+fmt(g.lastCost)+'원</span><strong>게임 판매 누적 +'+fmt(g.gameNet)+'원</strong><span>이용료 누적 '+fmt(g.serviceNet)+'원 · 판매가 '+fmt(g.price)+'원</span></div>';
-    }if(zi===4){var b=a.bank,has=industryLevels(z,'invest')>0;return '<div class="profit-card"><b>🏦 고객 자금 · 금융 수익 (게임)</b><span>예금 원금 '+fmt(b.deposit)+'원 / '+fmt(bankCapacity(z))+'원</span><span>대출 '+fmt(b.loans)+'원 · 준비금 '+fmt(b.reserve)+'원</span><span>최근 순이자 +'+fmt(b.lastNet)+'원 · 이자 '+fmt(b.lastGross)+' − 예금비 '+fmt(b.lastFunding)+' − 충당금 '+fmt(b.lastRisk)+'</span><strong>순이자 누적 +'+fmt(b.interestNet)+'원</strong><span>서비스 수수료 순수익 '+fmt(b.feeNet)+'원 · 원금은 회사 잔액과 별개</span>'+(has?'<div class="btn-row">'+[30,50,70].map(function(p){return '<button class="btn-sub" data-act="bankPolicy" data-policy="'+p+'" '+(p===b.policy?'disabled':'')+'>'+p+'% '+(p===b.policy?'✓':'')+'</button>';}).join('')+'</div><span>대출 목표 비중 (다음 정산부터) · 높이면 준비금 감소 및 충당금 증가</span>':'<span>대출·투자 본부를 지으면 가상 순이자가 발생합니다.</span>')+'</div>';}return '';
+    }if(zi===4){var b=a.bank,has=industryLevels(z,'invest')>0;
+    var avail=Math.max(0,b.deposit-b.loans-b.reserve),loanOK=b.loans<=b.deposit+0.001;
+    return '<div class="profit-card"><b>🏦 고객 자금 · 금융 수익 (게임)</b><span>예금 원금 '+fmt(b.deposit)+'원 / '+fmt(bankCapacity(z))+'원</span><span>대출 '+fmt(b.loans)+'원 · 준비금 '+fmt(b.reserve)+'원 · <b style="color:'+(loanOK?'#2E9E6B':'#D64545')+'">'+(loanOK?'✅ 가진 돈(예금 원금) 범위 내 대출 가능':'⚠️ 예금 원금 < 대출 — 규정 위반')+'</b></span><span>대출 가능 여유 '+fmt(avail)+'원 (예금 원금 − 대출 − 준비금)</span><span>최근 순이자 +'+fmt(b.lastNet)+'원 · 이자 '+fmt(b.lastGross)+' − 예금비 '+fmt(b.lastFunding)+' − 충당금 '+fmt(b.lastRisk)+'</span><strong>순이자 누적 +'+fmt(b.interestNet)+'원</strong><span>서비스 수수료 순수익 '+fmt(b.feeNet)+'원 · 원금은 회사 잔액과 별개</span>'+(has?'<div class="btn-row">'+[30,50,70].map(function(p){return '<button class="btn-sub" data-act="bankPolicy" data-policy="'+p+'" '+(p===b.policy?'disabled':'')+'>'+p+'% '+(p===b.policy?'✓':'')+'</button>';}).join('')+'</div><span>대출 목표 비중 (다음 정산부터) · 높이면 준비금 감소 및 충당금 증가</span>':'<span>대출·투자 본부를 지으면 가상 순이자가 발생합니다.</span>')+'</div>';}return '';
   }
-  function setBankPolicy(p){if(state.cur!==4||[30,50,70].indexOf(p)<0||!industryLevels(activeZone(),'invest'))return;var snap=beginAction();industryOf(state).bank.policy=p;if(commitAction(snap)){openWhModal();renderHUD();}}
+  function setBankPolicy(p){
+    if(state.cur!==4||[30,50,70].indexOf(p)<0||!industryLevels(activeZone(),'invest'))return;
+    /* M6.9.16 손그림 메모 "은행은 돈 가진 만큼 대출 가능" — 예금 원금을 넘는 비중은 선택 불가(원자적 보존) */
+    var b=industryOf(state).bank;
+    if(Math.floor(b.deposit*p/100)>b.deposit+0.001){toast('🏦 가진 돈(예금 원금)만큼만 대출할 수 있어요');return;}
+    var snap=beginAction();industryOf(state).bank.policy=p;if(commitAction(snap)){openWhModal();renderHUD();}}
   function networkOf(o){if(!o.network)o.network=newNetwork();return o.network;}
   function networkProgress(o){
     var n=networkOf(o),z=o.zones[2],moving=z.tokens.reduce(function(a,t){return a+(t.contract?1:0);},0),stock=z.wh.contractN||0,tr=z.truck;
@@ -439,6 +475,26 @@
       else z.crew = defaultCrew(zi, z);
     }
     if (zi === SOFT_ZONE) { ensureProj(zi, z); z.crew = []; }
+    /* M6.9.16 — 사무 구역(소프트·게임·은행)은 손그림 평면도로 재구성(복도 강제 없음).
+       구 세이브의 기존 시설 좌표는 그대로 보존하고, layout 원장이 없을 때만 1회 보정 기록. */
+    ensureLayout(zi, z);
+  }
+  /* M6.9.16 구역 평면 원장 — layout 이 없으면 기본 배치를 채워 저장(시설 좌표는 유실 0) */
+  function ensureLayout(zi, z) {
+    if (!z.layout) z.layout = { v: LAYOUT_VERSION };
+    if (isOfficeZone(zi)) {
+      var L = officeLayout();
+      if (!z.layout.office) {
+        z.layout.office = true;
+        /* 기존 시설이 3×3 영역 밖에 있어도 좌표는 그대로 둔다 — 시각 평면만 손그림 구도로 새로 그린다 */
+        if (!z.rooms.some(function (r) { return r.defId === 'app' || r.defId === 'studio'; })) {
+          z.rooms.push({ uid: 'r' + (++state.seq), defId: zi === SOFT_ZONE ? 'app' : 'studio', bx: L.office.bx, by: L.office.by, doorSide: 'S', lv: 1, order: 1, active: null, done: 0, tag: '1호기', tier: 0 });
+          if (zi === SOFT_ZONE) ensureSeats(z.rooms[z.rooms.length - 1]);
+        }
+      }
+    } else if (isBankZone(zi)) {
+      if (!z.layout.bank) z.layout.bank = true;
+    }
   }
 
   function validSave(o) {
@@ -523,6 +579,9 @@
       if (tr0.st === 'idle' || tr0.st === 'depart') tr0.settledId = Math.max(tr0.settledId, tr0.lastId || 0, tr0.id || 0);
       else if (tr0.settledId >= tr0.id) tr0.settledId = tr0.id - 1;   /* 아직 정산 전인 voyage */
       z.clean = clamp((typeof z.clean === 'number' && isFinite(z.clean)) ? z.clean : CLEAN_MAX, 0, CLEAN_MAX);
+      /* M6.9.16 평면 원장 — 없으면 기록만(시설 좌표 유실 0). 회의 상태는 재현(저장 안 함). */
+      if (!z.layout || typeof z.layout !== 'object') z.layout = { v: LAYOUT_VERSION };
+      z.meeting = null;
       z.dust = null; z.dirtT = 0;
       if (!Array.isArray(z.crew)) z.crew = [];
       var seenC = {}, crew2 = [];
@@ -618,6 +677,8 @@
                           combo: z.truck.combo, lastId: z.truck.lastId, lastPay: z.truck.lastPay, lastGross:z.truck.lastGross||z.truck.lastPay||0,lastCost:z.truck.lastCost||0,lastN: z.truck.lastN,
                           settledId: z.truck.settledId || 0, mode: z.truck.mode || null,contractN:z.truck.contractN||0 },
                  clean: z.clean,
+                 layout: z.layout || undefined,
+                 meeting: z.meeting && z.meeting.active ? { active: 1 } : undefined,
                  crew: (z.crew || []).map(function (c) { return { uid: c.uid, kind: c.kind, x: c.x, y: c.y }; }),
                  proj: serializeProj(z), draft: serializeDraft(z) };
       }) };
@@ -1097,6 +1158,8 @@
       tickSeats(zi, z, dt);
       tickProject(zi, z, dt);
       tickStaff(zi, z, dt, []);
+      /* M6.9.16 회의실·탕비실·휴게실 왕복 — 착석 직원만 대상(처리량 이중 계산 0) */
+      tickMeeting(zi, z, dt);
       return;
     }
     var route = routeOf(z);
@@ -1172,6 +1235,62 @@
     if (zi === SOFT_ZONE) tickSeats(zi, z, dt);
     tickStaff(zi, z, dt, route);
     tickCrew(zi, z, dt);
+    /* M6.9.16 게임회사(4구역)도 사무실·회의실 왕복 — 일반 staff 중 이동 아닌 자 재자 대상 */
+    if (zi === 3) tickMeetingGame(zi, z, dt);
+  }
+  /* 게임회사(4구역) 직원 왕복 — 소프트와 같은 상태머신을 일반 staff(state work/idle/patrol)에 적용 */
+  function tickMeetingGame(zi, z, dt) {
+    if (!z.meetingT) z.meetingT = 10 + Math.random() * 12;
+    if (!z.meeting || !z.meeting.active) {
+      z.meetingT -= dt;
+      if (z.meetingT <= 0) {
+        var pool = z.staff.filter(function (s) { return s.state === 'work' || s.state === 'idle' || s.state === 'patrol'; });
+        if (pool.length >= 2) {
+          var n = Math.min(pool.length, MEETING_PARTICIPANTS[Math.floor(Math.random() * MEETING_PARTICIPANTS.length)]);
+          var crew = [];
+          for (var i = 0; i < n; i++) {
+            var k = Math.floor(Math.random() * pool.length);
+            var s = pool.splice(k, 1)[0];
+            s.prevState = s.state; s.prevRoomUid = s.roomUid;
+            s.roomUid = null; s.state = 'toMeeting'; s.meetT = 0;
+            var tgt = i % 2 ? { x: meetingAnchor(zi).x2, y: meetingAnchor(zi).y2 } : { x: meetingAnchor(zi).x, y: meetingAnchor(zi).y };
+            s.meetTarget = tgt;
+            crew.push(s.uid);
+          }
+          z.meeting = { active: true, kind: 'meeting', phase: 'walk', t: 0, crew: crew,
+            dur: MEETING_MIN_T + Math.random() * (MEETING_MAX_T - MEETING_MIN_T),
+            text: MEET_BUBBLES[Math.floor(Math.random() * MEET_BUBBLES.length)] };
+        } else z.meetingT = 6;
+      }
+      return;
+    }
+    var m = z.meeting; m.t += dt;
+    var arr = (m.crew || []).map(function (uid) { return z.staff.filter(function (s) { return s.uid === uid; })[0]; }).filter(function (s) { return s; });
+    var anchor = meetingAnchor(zi);
+    if (m.phase === 'walk') {
+      for (var a2 = 0; a2 < arr.length; a2++) {
+        var s2 = arr[a2], tgt = s2.meetTarget;
+        var dx = tgt.x - s2.x, dy = tgt.y - s2.y, d = Math.hypot(dx, dy);
+        if (d > 0.02) {
+          var step = STAFF_SPD * 0.8 * dt;
+          if (d <= Math.max(0.03, step)) { s2.x = tgt.x; s2.y = tgt.y; }
+          else { s2.x += dx / d * step; s2.y += dy / d * step; }
+          s2.animT += dt;
+        }
+      }
+      if (arr.length && arr.every(function (s) { var t3 = s.meetTarget; return Math.hypot(t3.x - s.x, t3.y - s.y) <= 0.06; })) { m.phase = 'sit'; m.t = 0; }
+    } else if (m.phase === 'sit') {
+      for (var a3 = 0; a3 < arr.length; a3++) { arr[a3].state = 'meeting'; arr[a3].animT += dt; }
+      if (m.t >= m.dur) { m.phase = 'return'; m.t = 0; }
+    } else if (m.phase === 'return') {
+      for (var a4 = 0; a4 < arr.length; a4++) {
+        var s3 = arr[a4];
+        s3.state = s3.prevState === 'work' && s3.prevRoomUid && roomByUid(z, s3.prevRoomUid) ? 'idle' : 'idle';
+        s3.roomUid = null; s3.idleT = 0.2; s3.meetTarget = null;
+        s3.meetBuff = { until: nowMs() + 30000, mul: 1 + MEETING_BUFF };
+      }
+      z.meeting = null; z.meetingT = MEETING_PERIOD_MIN + Math.random() * (MEETING_PERIOD_MAX - MEETING_PERIOD_MIN);
+    }
   }
 
   /* M6.8.4 순회 정비 목적지 — 다른 공정실 문 앞(여럿) 또는 옆 통로 칸(1개) */
@@ -1350,6 +1469,142 @@
     }
   }
 
+  /* ======================================================================
+   * M6.9.16 — 회의실 왕복 상태머신 (GPT #684·#689 체크 반영)
+   *  desk(착석 업무) → toMeeting(회의실로 걸어감, 이동 중 처리량 0 · 이중 계산 없음)
+   *  → meeting(긴 테이블 착석·말풍선, 소폭 버프) → toDesk(복귀) → 자리 원자적 재할당
+   *  저장 스키마 불변: 회의 상태는 저장하지 않고 reload 시 자리에서 재개(자리 유실 0).
+   * ====================================================================== */
+  var MEETING_PERIOD_MIN = 18, MEETING_PERIOD_MAX = 28;   /* 회의 시작 주기(초) */
+  var MEETING_MIN_T = 3.0, MEETING_MAX_T = 6.0;           /* 회의 시간(초) */
+  var MEETING_BUFF = 0.06;                                 /* 회의 완료 개발 속도 버프(6%) — 30초 */
+  var MEETING_PARTICIPANTS = [2, 3];                       /* 2~3명씩 */
+  var MEET_BUBBLES = ['일정 체크', '기획 OK!', '버그 회의', '밸런스 논의', '리뷰 준비', '스프린트!'];
+  var SIDE_TRIP_CHANCE = 0.35;                             /* 회의 대신 탕비실/휴게실 방문 확률 */
+  var SIDE_BUBBLES = { pantry: ['☕ 한잔!', '정수기 급水', '🥤 휴틈'], lounge: ['잠깐 쉬기', '🛋️ 눈 좀 쉬자', '🌿 상쾌'] };
+  function meetingAnchor(zi) {
+    /* 회의실(하단 가로 긴 방) 내부 좌석 — 3×3 그리드 아래 y=8.6~9.2 라인 */
+    var L = officeLayout();
+    var z0 = state.zones[zi];
+    var baseX = z0 && z0.rooms.length ? clamp(Math.round(z0.rooms.reduce(function (a, r) { return a + r.bx + 1; }, 0) / z0.rooms.length), 2, 6) : 3;
+    return {
+      x: baseX - 1.2, y: 9.1,      /* 테이블 왼쪽 */
+      x2: baseX + 1.2, y2: 9.1,    /* 테이블 오른쪽 */
+      doorX: baseX, doorY: 7.9     /* 회의실 입구(상단 중앙) */
+    };
+  }
+  function sideSpot(zi, kind) {
+    /* 탕비실(중우 5,1) / 휴게실(좌하 1,5) 앞 대기 지점 */
+    return kind === 'pantry' ? { x: 4.6, y: 2.6 } : { x: 1.4, y: 4.6 };
+  }
+  function pickMeetingCrew(zi, z) {
+    /* 착석 중인 직원 중 회의 참석자 선정 — 자리 예약(seatwalk)·이미 회의 중인 사람 제외 */
+    var seated = softSeatedStaff(z);
+    var pool = seated.filter(function (it) { return it.staff.state === 'seated'; });
+    if (pool.length < 2) return [];
+    var n = MEETING_PARTICIPANTS[Math.floor(Math.random() * MEETING_PARTICIPANTS.length)];
+    var picked = [], used = {};
+    for (var i = 0; i < n && pool.length; i++) {
+      var k = Math.floor(Math.random() * pool.length);
+      var it = pool.splice(k, 1)[0];
+      if (used[it.staff.uid]) continue;
+      used[it.staff.uid] = 1; picked.push(it);
+    }
+    return picked;
+  }
+  function startMeetingTrip(zi, z) {
+    if (z.meeting && z.meeting.active) return;
+    var picked = pickMeetingCrew(zi, z);
+    if (picked.length < 2) { z.meetingT = 4 + Math.random() * 6; return; }
+    var side = Math.random() < SIDE_TRIP_CHANCE;
+    var kind = side ? (Math.random() < 0.5 ? 'pantry' : 'lounge') : 'meeting';
+    var spot = side ? sideSpot(zi, kind) : meetingAnchor(zi);
+    var crew = picked.map(function (it, i) {
+      var s = it.staff;
+      s.state = side ? 'toSide' : 'toMeeting';
+      s.meetRole = kind;
+      s.meetT = 0;
+      s.seatBack = { roomUid: it.room.uid, idx: it.seat, seatObj: it.seatObj };
+      /* 자리를 원자적으로 해제(처리량 이중 계산 방지) — 복귀 시 autoSeatSoft가 재할당 */
+      it.seatObj.st = 'empty'; it.seatObj.uid = null; it.seatObj.kind = null; it.seatObj.role = null; it.seatObj.t = 0;
+      var tgt = side ? spot : (i % 2 ? { x: spot.x2, y: spot.y2 } : { x: spot.x, y: spot.y });
+      s.meetTarget = tgt;
+      return s;
+    });
+    z.meeting = { active: true, kind: kind, phase: 'walk', t: 0, crew: crew.map(function (s) { return s.uid; }), dur: 0 };
+    if (kind === 'meeting') {
+      z.meeting.dur = MEETING_MIN_T + Math.random() * (MEETING_MAX_T - MEETING_MIN_T);
+      z.meeting.text = MEET_BUBBLES[Math.floor(Math.random() * MEET_BUBBLES.length)];
+    } else {
+      z.meeting.dur = 4.5 + Math.random() * 2;
+      z.meeting.text = SIDE_BUBBLES[kind][Math.floor(Math.random() * SIDE_BUBBLES[kind].length)];
+    }
+  }
+  function tickMeeting(zi, z, dt) {
+    if (!z.meetingT) z.meetingT = 8 + Math.random() * 10;
+    if (!z.meeting || !z.meeting.active) {
+      z.meetingT -= dt;
+      if (z.meetingT <= 0) startMeetingTrip(zi, z);
+      return;
+    }
+    var m = z.meeting; m.t += dt;
+    var arr = (m.crew || []).map(function (uid) { return softStaffByUid(z, uid); }).filter(function (s) { return s; });
+    var anchor = m.kind === 'meeting' ? meetingAnchor(zi) : sideSpot(zi, m.kind);
+    for (var i = 0; i < arr.length; i++) {
+      var s = arr[i];
+      var tgt = s.meetTarget || { x: anchor.x, y: anchor.y };
+      var dx = tgt.x - s.x, dy = tgt.y - s.y, d = Math.hypot(dx, dy);
+      if (m.phase === 'walk') {
+        if (d > 0.02) {
+          var spd = STAFF_SPD * 0.8, step = spd * dt;
+          if (d <= Math.max(0.03, step)) { s.x = tgt.x; s.y = tgt.y; s.vx = dx; s.vy = dy; }
+          else { s.x += dx / d * step; s.y += dy / d * step; s.vx = dx; s.vy = dy; }
+          s.animT += dt;
+        }
+      }
+    }
+    var arrived = arr.length && arr.every(function (s) {
+      var t2 = s.meetTarget || { x: anchor.x, y: anchor.y };
+      return Math.hypot(t2.x - s.x, t2.y - s.y) <= 0.06;
+    });
+    if (m.phase === 'walk' && arrived) { m.phase = 'sit'; m.t = 0; }
+    else if (m.phase === 'sit') {
+      for (var j = 0; j < arr.length; j++) { arr[j].state = 'meeting'; arr[j].animT += dt; }
+      if (m.t >= m.dur) { m.phase = 'return'; m.t = 0; }
+    } else if (m.phase === 'return') {
+      for (var j2 = 0; j2 < arr.length; j2++) {
+        var s2 = arr[j2], back = s2.seatBack;
+        if (s2.state === 'meeting') {
+          s2.state = 'toDesk';
+          /* 회의 버프(소폭 · 30초) */
+          s2.meetBuff = { until: nowMs() + 30000, mul: 1 + MEETING_BUFF };
+        }
+      }
+      /* 복귀 = 자리 재할당(autoSeatSoft)에 맡기고 상태 해제 */
+      z.meeting = null; z.meetingT = MEETING_PERIOD_MIN + Math.random() * (MEETING_PERIOD_MAX - MEETING_PERIOD_MIN);
+      /* 복귀한 직원을 즉시 원자적으로 원래 자리에 재예약 */
+      for (var k2 = 0; k2 < arr.length; k2++) {
+        var s3 = arr[k2], bk = s3.seatBack;
+        if (!bk) continue;
+        var room = roomByUid(z, bk.roomUid);
+        if (room && isSoftDef(roomDef(zi, room))) {
+          var st = ensureSeats(room);
+          var seat = st[clamp(bk.idx, 0, SOFT_SEATS - 1)];
+          if (seat && seat.st === 'empty') {
+            seat.st = 'reserved'; seat.uid = s3.uid; seat.kind = s3.kind; seat.t = 0;
+            s3.state = 'seatwalk'; s3.seatT = 0;
+          }
+        } else {
+          var dd = z.dock ? { cx: z.dock.nx, cy: z.dock.ny } : { cx: 3, cy: 6 };
+          s3.x = dd.cx + 0.5; s3.y = dd.cy + 0.5; s3.state = 'idle'; s3.idleT = 1;
+        }
+        s3.seatBack = null; s3.meetTarget = null;
+      }
+    }
+  }
+  /* 회의/방문 중 직원은 자리 처리량 계산에서 제외됨(softSeatedStaff 가 'seated'만 세므로 자동) —
+     회의 참석자의 seat은 이미 empty 로 해제했으므로 이중 계산 0. (GPT #684 체크) */
+
   function dirToRoom(dd) {
     /* 통로 타일 → 방문 타일 방향 (스프라이트 8방향 인덱스용 월드 벡터) */
     var vx = dd.dx - dd.cx, vy = dd.dy - dd.cy;
@@ -1372,6 +1627,8 @@
    * ====================================================================== */
   function extendCorridor(x, y) {
     var z = activeZone(); if (!z.unlocked) return false;
+    /* M6.9.16 — 사무/은행 구역은 복도 연장 없음(오픈 플로어) — 시설은 3×3 슬롯에 바로 배치 */
+    if (isOfficeZone(state.cur) || isBankZone(state.cur)) { toast('🚫 이 구역은 복도 연장이 없어요 — 노란 ＋ 자리에 바로 지어요'); return false; }
     var ok = false, sl = getSlots().corridorSlots;
     for (var i = 0; i < sl.length; i++) if (sl[i].x === x && sl[i].y === y) { ok = true; break; }
     if (!ok) return false;
@@ -2213,6 +2470,11 @@
   function openNearestBuild() {
     var z = activeZone(); if (!z.unlocked) return;
     var slots = getSlots().roomSlots;
+    /* M6.9.16 — 사무/은행 구역: 3×3 확장 슬롯이 가득하면 안내(복도 확장 경로 없음) */
+    if ((isOfficeZone(state.cur) || isBankZone(state.cur)) && !slots.length) {
+      openSheet('🏗️ 부지 가득 참', '<div class="sheet-note">3×3 평면의 확장 자리를 모두 사용했어요. 기존 시설을 업그레이드해 보세요.</div>');
+      return;
+    }
     if(!slots.length){var a=getSlots().corridorSlots;if(!a.length){openSheet('🏗️ 부지 가득 참','<div class="sheet-note">기존 시설을 업그레이드해 보세요.</div>');return;}
       var q=a[0],best=-1;for(var i=0;i<a.length;i++){var c=a[i];z.corridor.push([c.x,c.y]);var n=computeSlots(z).roomSlots.length;z.corridor.pop();if(n>best){best=n;q=c;}}
       openSheet('🏗️ 시설 자리가 필요해요','<div class="sheet-note">파란 ＋는 통로, 노란 ＋는 시설입니다. 추천 통로를 확장하면 빈 자리가 생겨요.</div><button class="btn-main" data-act="extendNearest" data-x="'+q.x+'" data-y="'+q.y+'">통로 확장 '+fmt(CORRIDOR_COST)+'원</button>');return;}
@@ -2356,6 +2618,7 @@
       else if (!z.rooms.length) hint.textContent = '🟡 통로 옆 ＋ 자리를 탭해 첫 공정실을 지어보세요';
       else if (queueTotal(z) >= Q_WARN) hint.textContent = '🔴 대기열 병목! 작업자·로봇을 고용하면 바로 풀려요';
       else hint.textContent = zi>=2 ? (zi===2?'화물 검수→집하→선적→운송료':zi===3?'이용객 접수→플레이→이용료':'고객 업무→확정→수수료') : '🟦 ＋ 자리 = 복도 연장(300원) · 🟨 ＋ 자리 = 공정실 짓기';
+      if ((isOfficeZone(state.cur) || isBankZone(state.cur)) && z.unlocked) hint.textContent = '🟨 ＋ 자리 = 시설 추가 · 복도 없는 오픈 오피스';
     }
   }
   function queueTotal(z) {
@@ -2479,6 +2742,13 @@
     if (!industryImg && INDUSTRY && INDUSTRY.uri) {
       var im7=new Image();im7.onload=function(){industryReady=true;diag.industrySprites=INDUSTRY.count||0};im7.onerror=function(){industryErr=1};im7.src=INDUSTRY.uri;industryImg=im7;
       if(im7.complete&&im7.naturalWidth>0)industryReady=true;
+    }
+    if (!roomsImg && ROOMS && ROOMS.uri) {
+      var imr=new Image();
+      imr.onload=function(){ roomsReady=true; diag.roomsSprites=ROOMS.count||0; };
+      imr.onerror=function(){ roomsErr=1; };
+      imr.src=ROOMS.uri; roomsImg=imr;
+      if(imr.complete&&imr.naturalWidth>0)roomsReady=true;
     }
     if (!soft8Img && SOFT8 && SOFT8.uri) {
       var im6 = new Image();
@@ -2909,7 +3179,8 @@
 
   /* Real sector workspaces: no fantasy moon/stars. Soft vignette expresses materials and task lighting. */
   function drawBackground(sc, tSec, H, W) {
-    var zi=state.cur, pal=[['#1d2932','#3b4651','#17212b'],['#102638','#28475b','#101e2c'],['#0e2d40','#244d60','#102b3a'],['#1f2537','#353548','#1c2431'],['#353b41','#515a61','#28353c']][zi];
+    /* M6.9.16 현실 톤(뮤즈 #687): 중성 베이스 70 / 포인트 20 / 강조 10 — 네온 그라데이션 금지 */
+    var zi=state.cur, pal=[['#3d4249','#4a5058','#33383e'],['#4b5560','#5d6874','#414a54'],['#3f5661','#4d6773','#374b55'],['#4a4d59','#5b5f6d','#3c3f4a'],['#4d5257','#5d6268','#3f4449']][zi];
     var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,pal[0]);g.addColorStop(.48,pal[1]);g.addColorStop(1,pal[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     var r=ctx.createRadialGradient(W*.43,H*.44,0,W*.48,H*.45,Math.max(W,H)*.77);r.addColorStop(0,'rgba(224,239,247,.10)');r.addColorStop(1,'rgba(0,0,0,.38)');ctx.fillStyle=r;ctx.fillRect(0,0,W,H);
   }
@@ -2925,7 +3196,8 @@
       floorTiles[key]=c;return c;
     }
     var im=g.createImageData(sz,sz);
-    var base=[[78,86,92],[91,99,103],[110,117,119],[56,55,66],[152,155,148],[49,52,54]][zi],seed=9817+zi*557+variant*83;
+    /* M6.9.16 현실 바닥: 소프트=그레이 카펫, 게임=밝은 오크, 은행=밝은 석재 (뮤즈 #687) */
+    var base=[[78,86,92],[185,190,198],[110,117,119],[196,178,151],[165,158,148],[178,176,168]][zi],seed=9817+zi*557+variant*83;
     function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
     for(var y=0;y<sz;y++)for(var x=0;x<sz;x++){
       var k=(y*sz+x)*4,n=(rnd()-.5)*(zi===3?13:18),wave=Math.sin(x*.21+y*.16)*1.9+Math.sin(x*.05-y*.07)*2.8;
@@ -2950,8 +3222,8 @@
     var g=c.getContext('2d');
     function pp(x,y,h){return{x:ax+(x-y)*SQ*res,y:ay+((x+y)*SQ*SEL-(h||0)*CEL)*res};}
     function poly(x,y,x2,y2,h){var a=pp(x,y,h),b=pp(x2,y,h),d=pp(x2,y2,h),e=pp(x,y2,h);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(d.x,d.y);g.lineTo(e.x,e.y);g.closePath();}
-    poly(-.36,-.36,COLS+.36,ROWS+.36,-.19);g.fillStyle='#1b2730';g.fill();
-    poly(-.42,-.42,COLS+.42,ROWS+.42,-.02);g.fillStyle=zi===2?'#4d6a73':'#515c60';g.fill();
+    poly(-.36,-.36,COLS+.36,ROWS+.36,-.19);g.fillStyle='#2e3438';g.fill();
+    poly(-.42,-.42,COLS+.42,ROWS+.42,-.02);g.fillStyle=zi===2?'#6d8288':'#8b9196';g.fill();
     for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){
       var a=pp(x,y,0),b=pp(x+1,y,0),d=pp(x,y+1,0),im=floorMaterial(zi,(x*7+y*11)%3);
       g.save();g.transform((b.x-a.x)/96,(b.y-a.y)/96,(d.x-a.x)/96,(d.y-a.y)/96,a.x,a.y);g.drawImage(im,0,0,96,96);g.restore();
@@ -3000,6 +3272,10 @@
     drawGround(zi);
     /* --- M6.8.5 출고 전용 도로 — 도크 서쪽 열의 1차선 아스팔트 (공장·복도·공정실 타일 밖). M6.9.0: 소프트회사(project)는 도로 없음 --- */
     if(z.unlocked&&z.dock){if(zi===2)drawHarborLane(z,tSec,tileW);else if(zi===0||zi===4)drawRoad(z,tSec,tileW);}
+    /* M6.9.16 — 사무 구역(소프트·게임) 손그림 평면: 3×3 오픈 오피스 + 하단 회의실. 복도 강제 없음 */
+    if (z.unlocked && isOfficeZone(zi) && roomsReady && ROOMS) drawOfficePlan(zi, z, tSec, tileW, tileH);
+    /* M6.9.16 — 은행(5) 손그림 평면: 왼쪽 긴 창구(대기 줄) + 오른쪽 VIP·예금상담·대출/카드 상담 */
+    if (z.unlocked && isBankZone(zi) && roomsReady && ROOMS) drawBankPlan(zi, z, tSec, tileW, tileH);
     /* --- 통로 타일 = 컨베이어 벨트 (M6.8.1: 도크 방향으로 롤러가 흐르고, 로봇·엔지니어가 늘수록 빨라진다) --- */
     diag.corridorRender={zone:zi,rollers:0,roomBelts:0,vehicleLane:0,pedestrian:0,carts:0};
     var cdist = z.dock ? corridorDistToDock(z) : {};
@@ -3034,7 +3310,7 @@
         }
       }else{
         // Clear normal walkways: wood in office, commercial carpet in arcade, polished stone in bank.
-        ctx.fillStyle=zi===1?'rgba(187,159,119,.18)':zi===3?'rgba(40,45,66,.36)':'rgba(234,231,213,.34)';
+        ctx.fillStyle=zi===1?'rgba(255,255,255,.34)':zi===3?'rgba(255,252,244,.30)':'rgba(234,231,213,.34)';
         ctx.fill();ctx.strokeStyle=zi===4?'rgba(104,120,119,.22)':'rgba(155,165,167,.20)';ctx.lineWidth=.55;ctx.stroke();
         diag.corridorRender.pedestrian++;
       }
@@ -3158,6 +3434,92 @@
     if (z.unlocked && zi === 0) drawCleanChip(z, tSec);
   }
 
+  /* ======================================================================
+   * M6.9.16 — 손그림 평면도 렌더 (rooms 아틀라스 셀 + 구역 포인트 칩)
+   *  - 사무실: 상단 3×3(좌상 사무실·중우 탕비실·좌하 휴게실 + 확장 6칸) + 하단 가로 회의실
+   *  - 은행: 왼쪽 세로 창구(대기 줄 + 창구 데스크) + 오른쪽 VIP·예금·대출/카드 상담 3칸
+   *  - 기존 시설 좌표는 유지하고 평면 셀은 배경 레이어로 얹는다(충돌 없음).
+   * ====================================================================== */
+  function roomsCell(name, wx, wz, tilesW, tilesH, tileW) {
+    var rc = ROOMS && ROOMS.sprites && ROOMS.sprites[name]; if (!rc) return false;
+    var k = (tileW * tilesW) / (ROOMS.designW || 144);
+    var p = project(wx, wz, 0);
+    /* 아이소 대각선 폭: tilesW 타일 = (tilesW) * tileW 스크린 폭 */
+    try {
+      ctx.save();
+      ctx.globalAlpha = 0.97;
+      ctx.drawImage(roomsImg, rc[0] * ROOMS.cw, rc[1] * ROOMS.ch, ROOMS.cw, ROOMS.ch,
+        p.x - (96 * k), p.y - ((ROOMS.ay || 256) * k) * (ROOMS.ch / 320) * (320 / ROOMS.ch) - (320 * k - (ROOMS.ay || 256) * k) * 0 , ROOMS.cw * k, ROOMS.ch * k);
+      ctx.restore(); roomsDrawn++;
+      return true;
+    } catch (e) { return false; }
+  }
+  function drawOfficePlan(zi, z, tSec, tileW, tileH) {
+    var L = officeLayout();
+    var pt = zi === SOFT_ZONE ? '#7fb3d5' : '#7fc8a9';   /* 구역 포인트: 소프트 스카이 / 게임 민트 */
+    var cell = zi === SOFT_ZONE ? 'rm_office_soft' : 'rm_office_soft';  /* 사무실 셀 공용, 포인트 칩으로 구분 */
+    /* 3×3 셀 — 사무실(좌상), 탕비실(중우), 휴게실(좌하) */
+    roomsCell('rm_office_soft', L.office.bx, L.office.by + 2, 2.6, 2.6, tileW);
+    roomsCell('rm_pantry', L.pantry.bx, L.pantry.by + 2, 2.6, 2.6, tileW);
+    roomsCell('rm_lounge', L.lounge.bx, L.lounge.by + 2, 2.6, 2.6, tileW);
+    /* 회의실 (하단 가로 긴 방) — 유리 파티션 톤 */
+    roomsCell('rm_meeting', L.meeting.bx, L.meeting.by + 2.6, 6.2, 2.6, tileW);
+    /* 회의 중 말풍선(상태칩 — 색 전환 없음, 뮤즈 #687 규칙) */
+    if (z.meeting && z.meeting.active && z.meeting.kind === 'meeting' && z.meeting.phase === 'sit') {
+      var a = meetingAnchor(zi);
+      var p = project(a.x + 1.0, a.y + 0.9, 0.9);
+      ctx.font = '800 10px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var w = ctx.measureText('💬 ' + z.meeting.text).width + 14;
+      ctx.fillStyle = 'rgba(10,16,32,.9)'; roundRect(p.x - w / 2, p.y - 24, w, 18, 9); ctx.fill();
+      ctx.strokeStyle = pt; ctx.lineWidth = 1; roundRect(p.x - w / 2 + .5, p.y - 23.5, w - 1, 17, 9); ctx.stroke();
+      ctx.fillStyle = '#eaf2ff'; ctx.fillText('💬 ' + z.meeting.text, p.x, p.y - 15);
+    } else if (z.meeting && z.meeting.active && z.meeting.phase === 'sit') {
+      var a2 = meetingAnchor(zi);
+      var p2 = project(z.meeting.kind === 'pantry' ? 4.9 : 1.6, z.meeting.kind === 'pantry' ? 2.9 : 4.9, 0.9);
+      ctx.font = '800 10px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var w2 = ctx.measureText('☕ ' + z.meeting.text).width + 14;
+      ctx.fillStyle = 'rgba(10,16,32,.9)'; roundRect(p2.x - w2 / 2, p2.y - 24, w2, 18, 9); ctx.fill();
+      ctx.strokeStyle = pt; ctx.lineWidth = 1; roundRect(p2.x - w2 / 2 + .5, p2.y - 23.5, w2 - 1, 17, 9); ctx.stroke();
+      ctx.fillStyle = '#eaf2ff'; ctx.fillText('☕ ' + z.meeting.text, p2.x, p2.y - 15);
+    }
+    /* 공간 라벨 (작게 · 대비 4.5:1) */
+    var labels = [[L.office.bx + 1, L.office.by + 1, '사무실'], [L.pantry.bx + 1, L.pantry.by + 1, '탕비실'], [L.lounge.bx + 1, L.lounge.by + 1, '휴게실'], [L.meeting.bx + 3, L.meeting.by + 1.3, '회의실']];
+    for (var li = 0; li < labels.length; li++) {
+      var lb = labels[li], lp = project(lb[0], lb[1], 1.5);
+      ctx.font = '900 8.5px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(10,14,20,.75)'; ctx.strokeText(lb[2], lp.x, lp.y);
+      ctx.fillStyle = '#f2f5f9'; ctx.fillText(lb[2], lp.x, lp.y);
+    }
+    diag.corridorRender = diag.corridorRender || {}; diag.corridorRender.officePlan = 1;
+  }
+  function drawBankPlan(zi, z, tSec, tileW, tileH) {
+    var L = bankLayout();
+    /* 왼쪽 세로 창구 (2×8) */
+    roomsCell('rm_bank_counter', L.counter.bx, L.counter.h, 2.6, 8, tileW);
+    /* 오른쪽 상담 3칸 (VIP·예금상담·대출/카드) */
+    roomsCell('rm_bank_vip', 4, 2, 2.6, 2.6, tileW);
+    roomsCell('rm_bank_deposit', 4, 6, 2.6, 2.6, tileW);
+    roomsCell('rm_bank_loan', 4, 8, 2.6, 2.6, tileW);
+    var labels = [[L.counter.bx + 1, L.counter.h / 2, '은행 창구'], [5, 1, 'VIP'], [5, 5, '예금상담'], [5, 7, '대출·카드 상담']];
+    for (var li = 0; li < labels.length; li++) {
+      var lb = labels[li], lp = project(lb[0], lb[1], 1.5);
+      ctx.font = '900 8.5px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(10,14,20,.75)'; ctx.strokeText(lb[2], lp.x, lp.y);
+      ctx.fillStyle = '#f2f5f9'; ctx.fillText(lb[2], lp.x, lp.y);
+    }
+    /* "가진 돈만큼 대출" — 대출 가능/초과 배지(숫자 옆, 배경 침범 금지) */
+    var b = industryOf(state).bank;
+    var avail = Math.max(0, b.deposit - b.loans - b.reserve);
+    var ok = b.loans <= b.deposit + 0.001;
+    var txt = ok ? ('✅ 가진 돈만큼 대출 가능 ' + fmt(avail) + '원') : ('⚠️ 한도 초과');
+    var bp = project(1.2, 8.4, 1.7);
+    ctx.font = '800 9px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var w = ctx.measureText(txt).width + 12;
+    ctx.fillStyle = 'rgba(10,16,32,.9)'; roundRect(bp.x - w / 2, bp.y - 9, w, 16, 8); ctx.fill();
+    ctx.strokeStyle = ok ? '#2E9E6B' : '#D64545'; ctx.lineWidth = 1; roundRect(bp.x - w / 2 + .5, bp.y - 8.5, w - 1, 15, 8); ctx.stroke();
+    ctx.fillStyle = ok ? '#b9f2d4' : '#ffc9c9'; ctx.fillText(txt, bp.x, bp.y - .5);
+    diag.corridorRender = diag.corridorRender || {}; diag.corridorRender.bankPlan = 1;
+  }
   function drawRoom(zi, z, r, sc, tSec, tileW, tileH) {
     var def = roomDef(zi, r); if (!def) return;
     var bx = r.bx, by = r.by;
@@ -3165,7 +3527,7 @@
     /* 바닥 2×2 */
     for (var dy = 0; dy < 2; dy++) for (var dx = 0; dx < 2; dx++) {
       diamond(bx + dx, by + dy, bx + dx + 1, by + dy + 1, 0);
-      ctx.fillStyle = zi===0?'rgba(193,201,197,.24)':zi===1?'rgba(94,109,119,.14)':zi===2?'rgba(126,151,160,.19)':zi===3?'rgba(62,64,96,.28)':'rgba(222,224,209,.16)'; ctx.fill();
+      ctx.fillStyle = zi===0?'rgba(193,201,197,.24)':zi===1?'rgba(255,255,255,.30)':zi===2?'rgba(126,151,160,.19)':zi===3?'rgba(255,252,244,.30)':'rgba(238,236,226,.26)'; ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.stroke();
     }
     /* 뒤쪽 벽 (북쪽·서쪽) — 호텔 컷어웨이 방처럼 앞벽은 낮은 턱만 */
@@ -3178,9 +3540,12 @@
     }
     /* M6.8.6 소프트회사는 벽도 테크 오피스 톤(네이비 슬레이트 + 시안 엣지) */
     var isSoft = (zi === SOFT_ZONE);
-    var wN1 = isSoft ? '#33476f' : zi===2?'#6f8690':zi===3?'#413e56':zi===4?'#e2e3e0':'#e6dfd0', wN2 = isSoft ? '#2a3c61' : zi===2?'#556f7a':zi===3?'#322d43':zi===4?'#ccd0cd':'#d9d2c2';
-    var wW1 = isSoft ? '#243657' : zi===2?'#526671':zi===3?'#33273f':zi===4?'#bcc6c5':'#cfc8b8', wW2 = isSoft ? '#1e2d4b' : zi===2?'#42535f':zi===3?'#29243b':zi===4?'#a8b6b4':'#c2bbab';
-    var wStroke = isSoft ? 'rgba(14,22,42,.65)' : 'rgba(40,44,60,.5)';
+    /* M6.9.16 벽: 웜화이트 #F4F1EA / 연회색 #E8EAED (뮤즈 #687) — 포인트는 문틀·간판만 */
+    var wN1 = zi===1?'#f4f1ea':zi===2?'#e8eaed':zi===3?'#f4f1ea':zi===4?'#e8eaed':'#e6dfd0',
+        wN2 = zi===1?'#e8e4d9':zi===2?'#dfe2e6':zi===3?'#eae7dd':zi===4?'#dfe2e6':'#d9d2c2';
+    var wW1 = zi===1?'#ece8dd':zi===2?'#dfe2e6':zi===3?'#ece8dd':zi===4?'#d5d8dc':'#cfc8b8',
+        wW2 = zi===1?'#e2ded2':zi===2?'#d3d6da':zi===3?'#e2ded2':zi===4?'#c8ccd0':'#c2bbab';
+    var wStroke = 'rgba(40,44,60,.45)';
     /* 북쪽 벽: (bx,by)-(bx+1,by), (bx+1,by)-(bx+2,by) */
     wallQuad(bx, by, bx + 1, by, wallTop, wN1, wStroke);
     wallQuad(bx + 1, by, bx + 2, by, wallTop, wN2, wStroke);
@@ -3188,7 +3553,7 @@
     wallQuad(bx, by, bx, by + 1, wallTop, wW1, wStroke);
     wallQuad(bx, by + 1, bx, by + 2, wallTop, wW2, wStroke);
     /* 벽 상단 하이라이트 */
-    ctx.strokeStyle = isSoft ? 'rgba(140,215,255,.7)' : 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = zi===4 ? 'rgba(201,168,106,.55)' : 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.2;
     var t1 = project(bx, by, wallTop), t2 = project(bx + 2, by, wallTop), t3 = project(bx, by + 2, wallTop);
     ctx.beginPath(); ctx.moveTo(t3.x, t3.y); ctx.lineTo(t1.x, t1.y); ctx.lineTo(t2.x, t2.y); ctx.stroke();
 
@@ -3232,7 +3597,7 @@
     }
     if(zi>=2&&z.unlocked)drawIndustryRoomWork(zi,z,r,center,tSec,tileW,tileH);
     /* 앞쪽 낮은 턱 (남쪽·동쪽) — 문 자리는 골드 도어로 */
-    var lowFill = isSoft ? 'rgba(58,80,124,.95)' : 'rgba(180,172,156,.92)';
+    var lowFill = isSoft ? 'rgba(226,229,232,.95)' : 'rgba(180,172,156,.92)';
     var isDoorS = (r.doorSide === 'S'), isDoorE = (r.doorSide === 'E');
     /* 남쪽: (bx,by+2)-(bx+1,by+2), (bx+1,by+2)-(bx+2,by+2) */
     for (var sx = 0; sx < 2; sx++) {
@@ -4341,11 +4706,15 @@
   /* 착석 진행/유지 — reserved(걸어오는 중) → seated(착석·모니터 ON) · 유령 자리 정리 */
   function tickSeats(zi, z, dt) {
     if (zi !== SOFT_ZONE || !z || !z.rooms) return;
+    /* M6.9.16 회의/방문 중 직원은 자리 로직에서 제외(걷는 중 자리 강제 복귀 방지) */
+    var inMeeting = {};
+    if (z.meeting && z.meeting.active) for (var mi = 0; mi < (z.meeting.crew || []).length; mi++) inMeeting[z.meeting.crew[mi]] = 1;
     for (var k = 0; k < z.rooms.length; k++) {
       var r = z.rooms[k]; var def = roomDef(zi, r); if (!isSoftDef(def)) continue;
       var st = ensureSeats(r);
       for (var i = 0; i < st.length; i++) {
         var seat = st[i];
+        if (seat.st === 'reserved' && seat.uid && inMeeting[seat.uid]) { softSeatClear(seat); continue; }  /* 회의 참석 자리 해제 유지 */
         if (seat.st === 'reserved') {
           var s = softStaffByUid(z, seat.uid);
           if (!s) { softSeatClear(seat); continue; }
@@ -4378,7 +4747,36 @@
         }
       }
     }
-    autoSeatSoft(zi, z);   /* 일반 고용으로 들어온 소프트 직원도 빈 자리로 */
+    /* M6.9.16 — 회의 참석자(모임 상태)는 자동 재배정 대상에서 제외 */
+    var mblock = {};
+    if (z.meeting && z.meeting.active) for (var mj = 0; mj < (z.meeting.crew || []).length; mj++) mblock[z.meeting.crew[mj]] = 1;
+    var savedSkip = mblock;
+    var nAuto = (function () {
+      var used = {}, rooms = routeOf(z), k, i, j, st, n = 0;
+      for (k = 0; k < rooms.length; k++) {
+        if (!isSoftDef(roomDef(zi, rooms[k]))) continue;
+        st = ensureSeats(rooms[k]);
+        for (i = 0; i < st.length; i++) if (st[i].st !== 'empty' && st[i].uid) used[st[i].uid] = 1;
+      }
+      for (k = 0; k < rooms.length; k++) {
+        var r = rooms[k]; if (!isSoftDef(roomDef(zi, r))) continue;
+        st = ensureSeats(r);
+        for (i = 0; i < st.length; i++) {
+          if (st[i].st !== 'empty') continue;
+          for (j = 0; j < z.staff.length; j++) {
+            var s = z.staff[j];
+            if (!s || used[s.uid] || !isSeatStaffKind(s.kind)) continue;
+            if (savedSkip[s.uid] || s.state === 'toMeeting' || s.state === 'toDesk' || s.state === 'toSide' || s.state === 'meeting') continue;
+            st[i].st = 'reserved'; st[i].uid = s.uid; st[i].kind = s.kind; st[i].t = 0; st[i].flash = 0;
+            s.state = 'seatwalk'; s.roomUid = null; s.patrolRoom = null;
+            var dd = roomDoor(r); s.x = dd.cx + 0.5; s.y = dd.cy + 0.5; s.vx = 0; s.vy = 0;
+            used[s.uid] = 1; n++; break;
+          }
+        }
+      }
+      return n;
+    })();
+    return nAuto;
   }
   /* M6.8.7 — 출고 직전 강약 연출: 트럭이 출고 준비(ready 0.55s)·출발(depart 1.85s)인 약 2.4초 동안
      서버실 LED·AI 연구실 학습 그래프·모든 소프트 화면이 살짝 더 선명하게 반짝인다(0..1 강도). 실시간 WebGL 0. */
@@ -5153,7 +5551,8 @@
       var bad = qc >= Q_BAD, warn = qc >= Q_WARN;
       var pulse = warn ? (0.6 + 0.4 * Math.sin(tSec * 8)) : 1;
       var by2 = lp.y - 22 - (warn ? 3 * Math.sin(tSec * 8) : 0);
-      var txt = (bad ? '😱 병목 ' : '⏳ ') + qc + (bad ? '!' : '');
+      /* P2-3(#682 뮤즈): 캔버스 말풍선은 '대기 N건'으로, 하단 칩('병목 N건 · 보기')과 용어 분리 */
+      var txt = (bad ? '😱 대기 ' : '⏳ 대기 ') + qc + '건';
       ctx.font = '900 11px Pretendard, sans-serif';
       var bw2 = ctx.measureText(txt).width + 14;
       ctx.globalAlpha = pulse;
@@ -5474,7 +5873,8 @@
       var txt = on ? ('✨ 반짝 공장 · 상차 속도 +15%') : ('🧹 청결 ' + clean + '% · 청소하면 반짝!');
       ctx.font = '900 9.5px Pretendard, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       var tw = ctx.measureText(txt).width + 14;
-      var y = 34;
+      /* P2-1(#682 뮤즈): 구역 레일 탭(HTML, 상단 ~96px) 뒤에 가려지지 않게 안전 y 로 이동 */
+      var y = watching ? 8 : 118;
       ctx.fillStyle = 'rgba(10,16,32,.82)'; roundRect(8, y, tw, 18, 9); ctx.fill();
       ctx.strokeStyle = on ? 'rgba(99,224,138,.85)' : 'rgba(170,180,200,.5)'; ctx.lineWidth = 1;
       roundRect(8.5, y + 0.5, tw - 1, 17, 9); ctx.stroke();
@@ -5489,13 +5889,14 @@
   function drawStaff(s, z, tSec) {
     var k = STAFF_KINDS[s.kind]; if (!k) return;
     if (s.state === 'seated') return;   /* M6.8.8 착석 직원은 자리 스프라이트(타이핑)로 그려진다 */
+    /* M6.9.16 회의 중 직원: 앉은 대신 회의실 좌석에 서서 표시(작은 말풍선은 drawOfficePlan 이 담당) */
     var p=project(s.x+(s._ox||0),s.y,.025);
     var sc = cam.ppu / 46;
     /* 그림자 */
     ctx.fillStyle = 'rgba(0,0,0,.35)';
     ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 8 * sc, 4 * sc, 0, 0, 6.283); ctx.fill();
     var wMoving = (s.state === 'work' && (s.wMode === 'go' || s.wMode === 'back'));
-    var moving = s.state === 'move' || s.state === 'seatwalk' || wMoving;
+    var moving = s.state === 'move' || s.state === 'seatwalk' || wMoving || s.state === 'toMeeting' || s.state === 'toDesk' || s.state === 'toSide';
     var dir = 4;
     if (moving && s.vx !== undefined) dir = aliveDirIndex(s.vx, s.vy);
     else if ((s.state === 'work' || s.state === 'patrol')) dir = s.dir || 4;
@@ -5625,8 +6026,10 @@
   function drawSlotsUnder(z, tSec) {
     var slots = getSlots();
     var pulse = 0.55 + 0.45 * Math.sin(tSec * 3.4);
+    /* M6.9.16 — 사무/은행 구역은 파란 ＋ 복도 슬롯 숨김(오픈 플로어 평면) */
+    var hideCorr = isOfficeZone(state.cur) || isBankZone(state.cur);
     /* 복도 연장 슬롯 (파란 ＋) */
-    for (var i = 0; i < slots.corridorSlots.length; i++) {
+    for (var i = 0; i < (hideCorr ? 0 : slots.corridorSlots.length); i++) {
       var s = slots.corridorSlots[i];
       diamond(s.x, s.y, s.x + 1, s.y + 1, 0);
       ctx.fillStyle = 'rgba(110,190,255,' + (0.08 + 0.06 * pulse) + ')'; ctx.fill();
@@ -5672,7 +6075,8 @@
     var slots = getSlots();
     var rad = Math.max(20, cam.ppu * 0.52);
     var best = null, bd = rad;
-    for (var i = 0; i < slots.corridorSlots.length; i++) {
+    var hideCorr = isOfficeZone(state.cur) || isBankZone(state.cur);
+    for (var i = 0; i < (hideCorr ? 0 : slots.corridorSlots.length); i++) {
       var s = slots.corridorSlots[i]; var p = project(s.x + 0.5, s.y + 0.5, 0);
       var d = Math.hypot(p.x - sx, p.y - sy); if (d < bd) { bd = d; best = { kind: 'corridor', slot: s }; }
     }
@@ -5934,7 +6338,13 @@
       if (!b) return;
       var act = b.getAttribute('data-act');
       if (act === 'build') {
-        if (buildRoom(curSlotKey, b.getAttribute('data-def'))) closeSheet();
+        if (buildRoom(curSlotKey, b.getAttribute('data-def'))) {
+          /* P2-2(#682 뮤즈): 건설 후 같은 시트에서 다른 시설을 눌러도 '지을 수 없는 자리'가 뜨지 않게
+             슬롯을 즉시 갱신 — 남은 슬롯이 있으면 시트를 새로 그리고, 없으면 닫는다. */
+          var rest = getSlots().roomSlots;
+          if (rest.length) openBuildModal(rest[0].key);
+          else closeSheet();
+        }
       } else if (act === 'upgrade') {
         upgradeRoom(b.getAttribute('data-uid'));
       } else if (act === 'hire') {
@@ -6007,7 +6417,7 @@
         softReady: softReady, softErr: softErr, softDrawn: softDrawn,
         soft8Ready: soft8Ready, soft8Err: soft8Err, soft8Drawn: soft8Drawn,
         softFxScreens: softFxScreens, softFxType: softFxType, softFxBubble: softFxBubble, softFxBoost: softFxBoost }; },
-      resetCounters: function () { sprDrawn = 0; aliveDrawn = 0; overlayDrawn = 0; liveDrawn = 0; softDrawn = 0; soft8Drawn = 0;
+      resetCounters: function () { sprDrawn = 0; aliveDrawn = 0; overlayDrawn = 0; liveDrawn = 0; softDrawn = 0; soft8Drawn = 0; roomsDrawn = 0;
         softFxScreens = 0; softFxType = 0; softFxBubble = 0; softFxBoost = 0; sprSeen = {}; },
       sprSeen: function () { var o = {}; for (var k in sprSeen) o[k] = sprSeen[k]; return o; },
       /* M6.8.2 QA: 구역 공정실별 스프라이트 키·애니메이션·오버레이 적용·프레임 완비 여부 */
@@ -6035,7 +6445,7 @@
                  softCount: (SOFT && SOFT.count) || 0, softModels: (SOFT && SOFT.models) || [], softKeys: (SOFT && SOFT.sprites) ? Object.keys(SOFT.sprites) : [],
                  softAnchors: (SOFT && SOFT.anchors) ? Object.keys(SOFT.anchors) : [], softReady: softReady, softErr: softErr,
                  soft8Count: (SOFT8 && SOFT8.count) || 0, soft8Keys: (SOFT8 && SOFT8.sprites) ? Object.keys(SOFT8.sprites) : [],
-                 soft8Rooms: (SOFT8 && SOFT8.rooms) ? Object.keys(SOFT8.rooms) : [], soft8Ready: soft8Ready, soft8Err: soft8Err, industryCount:(INDUSTRY&&INDUSTRY.count)||0, industryModels:(INDUSTRY&&INDUSTRY.models)||[], industryReady:industryReady,industryErr:industryErr,industryDrawn:industryDrawn,materialReady:materialReady,materialDrawn:materialDrawn,groundBuilds:groundBuilds,groundCached:Object.keys(groundCache).length,humanReady:humanReady,humanDrawn:humanDrawn,humanCount:(HUMANS&&HUMANS.count)||0 };
+                 soft8Rooms: (SOFT8 && SOFT8.rooms) ? Object.keys(SOFT8.rooms) : [], soft8Ready: soft8Ready, soft8Err: soft8Err, industryCount:(INDUSTRY&&INDUSTRY.count)||0, industryModels:(INDUSTRY&&INDUSTRY.models)||[], industryReady:industryReady,industryErr:industryErr,industryDrawn:industryDrawn,materialReady:materialReady,materialDrawn:materialDrawn,groundBuilds:groundBuilds,groundCached:Object.keys(groundCache).length,humanReady:humanReady,humanDrawn:humanDrawn,humanCount:(HUMANS&&HUMANS.count)||0,roomsReady:roomsReady,roomsErr:roomsErr,roomsDrawn:roomsDrawn,roomsKeys:(ROOMS&&ROOMS.sprites)?Object.keys(ROOMS.sprites):[] };
       },
       stats: function () {
         var z = activeZone();

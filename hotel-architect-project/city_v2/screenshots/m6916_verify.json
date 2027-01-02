@@ -1,0 +1,208 @@
+{
+  "started": "2027-01-02 14:55:50",
+  "build": "M6.9.16",
+  "atlas": {
+    "roomsReady": true,
+    "roomsKeys": [
+      "rm_office_soft",
+      "rm_pantry",
+      "rm_lounge",
+      "rm_meeting",
+      "rm_bank_counter",
+      "rm_bank_vip",
+      "rm_bank_deposit",
+      "rm_bank_loan"
+    ],
+    "roomsErr": 0
+  },
+  "rects": {
+    "railTop": 86.28125,
+    "railBottom": 131.28125,
+    "vpTop": 81.28125,
+    "vpBottom": 669.59375,
+    "vpH": 588.3125,
+    "cvW": 384,
+    "cvH": 588.3125
+  },
+  "p2_1": {
+    "chipCanvasY": 118,
+    "railBottom_page": 131.28125,
+    "chipPageY": 199.28125,
+    "gapPx": 68.0,
+    "belowRail": true,
+    "pixels": {
+      "chip": [
+        22,
+        28,
+        42,
+        255
+      ],
+      "chip2": [
+        31,
+        40,
+        52,
+        255
+      ],
+      "above": [
+        76,
+        83,
+        89,
+        255
+      ],
+      "bg": [
+        79,
+        85,
+        91,
+        255
+      ]
+    },
+    "src_y118": true,
+    "chipText": true
+  },
+  "p2_2": {
+    "ok": true,
+    "visAfter1": true,
+    "titleAfter1": "🏗️ 시설 추가 — 반짝 소프트",
+    "roomsAfter1": 2,
+    "visAfter2": true,
+    "titleAfter2": "🏗️ 시설 추가 — 반짝 소프트",
+    "roomsAfter2": 3,
+    "toast": "🏗️ 서버실 완공! (-60,000원)"
+  },
+  "p2_3": {
+    "bubbleSrc": true,
+    "chipSrc": true,
+    "domChip": {
+      "hidden": true,
+      "txt": "⚠️ 병목 0건 · 보기"
+    }
+  },
+  "soft_meeting": {
+    "seat0": {
+      "staff": [
+        "seated",
+        "seated"
+      ],
+      "seats": [
+        {
+          "seated": 2,
+          "reserved": 0,
+          "mul": 1.7
+        },
+        {
+          "seated": 0,
+          "reserved": 0,
+          "mul": 0.7
+        },
+        {
+          "seated": 0,
+          "reserved": 0,
+          "mul": 0.7
+        }
+      ]
+    },
+    "observedToSit": {
+      "toMeeting": 34,
+      "meeting": 0,
+      "toDesk": 0,
+      "toSide": 0,
+      "seatwalk": 0,
+      "seated": 48
+    },
+    "sit": {
+      "kind": "meeting",
+      "phase": "sit",
+      "text": "리뷰 준비",
+      "crew": 2,
+      "t": 0,
+      "dur": 5.944063881179318
+    },
+    "simSecToSit": 10.25,
+    "shotState": {
+      "states": [
+        "meeting",
+        "meeting"
+      ],
+      "m": {
+        "kind": "meeting",
+        "phase": "sit",
+        "text": "리뷰 준비",
+        "t": 0.42,
+        "dur": 5.94
+      }
+    },
+    "returnObserved": {
+      "toMeeting": 0,
+      "meeting": 44,
+      "toDesk": 0,
+      "toSide": 0,
+      "seatwalk": 12,
+      "seated": 2
+    },
+    "returnEnd": {
+      "states": [
+        "seated",
+        "seated"
+      ],
+      "m": 0
+    },
+    "returnSimSec": 7.25,
+    "fullCycleOk": false
+  },
+  "game_meeting": {
+    "after4s": {
+      "staff": [
+        "idle",
+        "idle"
+      ],
+      "rooms": [
+        "studio"
+      ]
+    },
+    "sit": {
+      "kind": "meeting",
+      "phase": "sit",
+      "text": "밸런스 논의",
+      "crew": 2
+    },
+    "simSec": 16.0,
+    "shotState": {
+      "states": [
+        "meeting",
+        "meeting"
+      ],
+      "m": {
+        "kind": "meeting",
+        "phase": "sit",
+        "text": "밸런스 논의"
+      }
+    }
+  },
+  "bank": {
+    "info": {
+      "bank": {
+        "policy": 50,
+        "deposit": 0,
+        "loans": 0,
+        "reserve": 0,
+        "feeNet": 0,
+        "interestNet": 0,
+        "lastGross": 0,
+        "lastFunding": 0,
+        "lastRisk": 0,
+        "lastNet": 0,
+        "settlements": 0
+      },
+      "rooms": [
+        "window",
+        "invest"
+      ],
+      "corridors": 7
+    },
+    "sheetHasLoanRule": true,
+    "sheetSnippet": "🏦 고객 자금 · 금융 수익 (게임)\n예금 원금 0원 / 1,200,000원\n대출 0원 · 준비금 0원 · ✅ 가진 돈(예금 원금) 범위 내 대출 가능\n대출 가능 여유 0원 (예금 원금 − 대출 − 준비금)\n최근 순이자 +0원 · 이자 0 − 예금비 0 − 충당금 0\n순이자 누적 +0원\n서비스 수수료 순수익 0원 · 원금은 회사 잔액과 별개\n30%\n50% ✓\n70%\n대출 목표 비중 (다음 정산부터) · 높이면 준비금 감소 및 충당금 증가\n거래 대기량\n0 / 20칸\n확정 전 수익\n+0원\n진행 상태\n처리할 거래 대기 중\n수용 레벨\nLv"
+  },
+  "consoleErrors": [],
+  "diagErrors": [],
+  "done": "2027-01-02 14:56:00"
+}

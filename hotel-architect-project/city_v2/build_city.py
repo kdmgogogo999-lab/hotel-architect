@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent                    # hotel-architect-project
 SRC = HERE / 'src'
 DIST = HERE / 'dist'
-BUILD = 'M6.9.15'
+BUILD = 'M6.9.16'
 
 HTML_TMPL = r'''<!doctype html>
 <html lang="ko">
@@ -173,6 +173,12 @@ def main():
     js = js.replace('/*__M695_MATERIALS__*/null',json.dumps(materials,separators=(',',':')))
     humans=json.loads((SRC/'city_m6915_workers.json').read_text());humans['uri']='data:image/webp;base64,'+base64.b64encode((SRC/'city_m6915_workers.webp').read_bytes()).decode('ascii')
     js=js.replace('/*__M698_HUMANS__*/null',json.dumps(humans,separators=(',',':')))
+    # M6.9.16 — 실내(사무실·회의실·탕비실·휴게실·은행) 셀 아틀라스
+    rmeta=json.loads((SRC/'city_m6916_rooms_meta.json').read_text())
+    rmeta['uri']='data:image/webp;base64,'+base64.b64encode((SRC/'city_m6916_rooms_atlas.webp').read_bytes()).decode('ascii')
+    if '/*__M6916_ROOMS__*/null' not in js:
+        raise SystemExit('[build_city] rooms placeholder missing')
+    js=js.replace('/*__M6916_ROOMS__*/null',json.dumps(rmeta,ensure_ascii=False,separators=(',',':')))
     html = (HTML_TMPL.replace('/*__CSS__*/', css)
                       .replace('/*__JS__*/', js)
                       .replace('__BUILD__', BUILD))
