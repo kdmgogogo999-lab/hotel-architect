@@ -34,7 +34,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m6710_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.10'
+BUILD = 'M6.7.11'
 SPOILER = ('도시 키우기', '도시')
 
 sys.path.insert(0, str(PROJ / 'tests'))
@@ -146,9 +146,9 @@ def scenario_s0_static(report):
         'm6710_no_storage': all(t not in m6710 for t in ['localStorage', 'sessionStorage']),
         'm6710_expand_override': 'expandLand = function (dir)' in m6710 and 'm6710ShiftAll' in m6710 and 'm6710NormalizeFloors' in m6710,
         'm64_no_shrink': ('corZ.x1 = nl; corZ.x2 = nr;' in m64) and ('corZ.x1 = nl; corZ.y1 = 7; corZ.x2 = nr; corZ.y2 = 8;' not in m64) and ('복도가 없는 빈 층' in m64),
-        'notes_v6710': all(t in v6710 for t in ["v: 'v6.7.10', latest: true", '한또니 님 제보 반영 감사', '땅 확장 시 복도', '경고 표시를 누르면', '날짜·코인·투숙객']),
+        'notes_v6710': all(t in v6710 for t in ["v: 'v6.7.10', latest: false", '한또니 님 제보 반영 감사', '땅 확장 시 복도', '경고 표시를 누르면', '날짜·코인·투숙객']),
         'notes_old_latest_false': ("v: 'v6.7.9', latest: false" in m673) and ("v: 'v6.7.8', latest: false" in m673) and ('카피바라 온천' in m673),
-        'notes_order': m673.index("v: 'v6.7.10'") < m673.index("v: 'v6.7.9'") < m673.index("v: 'v6.7.8'") < m673.index("v: 'v6.7.6'"),
+        'notes_order': m673.index("v: 'v6.7.11'") < m673.index("v: 'v6.7.10'") < m673.index("v: 'v6.7.9'") < m673.index("v: 'v6.7.8'") < m673.index("v: 'v6.7.6'"),
         'notes_no_spoiler': all(s not in v6710 for s in SPOILER),
         'm664_capture_kept': all(t in m664 for t in ['var M664_CAPTURE_BTN_ENABLED = true;', 'm664-capture-btn', "btn.setAttribute('tabindex', '-1')", "btn.setAttribute('aria-hidden', 'true')"]) and 'm664PreviewBtn' in html,
         'promo_untouched': promo.exists() and promo.read_bytes() == (DATA / 'store_promo_screens.json').read_bytes(),

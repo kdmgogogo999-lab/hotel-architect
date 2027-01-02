@@ -21,7 +21,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.10';
+  var B = 'M6.7.11';
   var KEY = 'ha_m678_review';
   var CARD_ID = 'm678ReviewCard';
   var TOAST_ID = 'm678Toast';

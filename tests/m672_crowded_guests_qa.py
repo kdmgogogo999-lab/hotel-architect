@@ -29,7 +29,7 @@ ROOT = Path('/workspace/mini-apps/hotel-tycoon')
 DATA = PROJ / 'data'
 SHOTS = PROJ / 'screenshots'
 PARTS = PROJ / 'm2_parts'
-BUILD = 'M6.7.3'
+BUILD = 'M6.7.11'
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 

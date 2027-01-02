@@ -1,0 +1,350 @@
+{
+ "build": "M6.7.11",
+ "at": "2027-01-02T09:29:44",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m6711_injected": true,
+   "m6711_tokens": true,
+   "m6711_no_storage": true,
+   "no_new_save_key": true,
+   "m66_accurate": true,
+   "m6710_p2_money": true,
+   "m6710_p2_att": true,
+   "notes_v6711": true,
+   "notes_old_latest_false": true,
+   "notes_order": true,
+   "notes_no_spoiler": true,
+   "m664_capture_kept": true,
+   "promo_untouched": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "fixture_exists": true,
+   "before_index_exists": true,
+   "notes_file": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "clean_scan_pass": true
+  },
+  "index_bytes": 3732181,
+  "clean_scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "table": {
+   "avgWaitServe": {
+    "before": 3.68,
+    "after": 2.66
+   },
+   "maxWaitServe": {
+    "before": 6,
+    "after": 5
+   },
+   "avgWaitFront": {
+    "before": 0.01,
+    "after": 0
+   },
+   "maxWaitFront": {
+    "before": 1,
+    "after": 0
+   },
+   "maxCheckinConcurrent": {
+    "before": 1,
+    "after": 1
+   },
+   "maxBusyServers": {
+    "before": 6,
+    "after": 9
+   },
+   "maxBusyBartenders": {
+    "before": 0,
+    "after": 3
+   },
+   "maxParallelServeStaff": {
+    "before": 7,
+    "after": 11
+   },
+   "avgBlockedServeJobs": {
+    "before": 5.63,
+    "after": 0.05
+   },
+   "maxBlockedServeJobs": {
+    "before": 13,
+    "after": 3
+   },
+   "checkinsDone": {
+    "before": 8,
+    "after": 8
+   },
+   "restaurantServed": {
+    "before": 0,
+    "after": 1
+   },
+   "barServed": {
+    "before": 0,
+    "after": 14
+   },
+   "revenueDelta": {
+    "before": 1555,
+    "after": 2318
+   }
+  },
+  "before": {
+   "samples": 120,
+   "avgWaitServe": 3.68,
+   "maxWaitServe": 6,
+   "avgWaitFront": 0.01,
+   "maxWaitFront": 1,
+   "maxCheckinConcurrent": 1,
+   "maxBusyServers": 6,
+   "maxBusyBartenders": 0,
+   "maxParallelServeStaff": 7,
+   "avgBlockedServeJobs": 5.63,
+   "maxBlockedServeJobs": 13,
+   "checkinsDone": 8,
+   "restaurantServed": 0,
+   "barServed": 0,
+   "revenueDelta": 1555,
+   "m6711": null,
+   "errs": []
+  },
+  "after": {
+   "samples": 120,
+   "avgWaitServe": 2.66,
+   "maxWaitServe": 5,
+   "avgWaitFront": 0,
+   "maxWaitFront": 0,
+   "maxCheckinConcurrent": 1,
+   "maxBusyServers": 9,
+   "maxBusyBartenders": 3,
+   "maxParallelServeStaff": 11,
+   "avgBlockedServeJobs": 0.05,
+   "maxBlockedServeJobs": 3,
+   "checkinsDone": 8,
+   "restaurantServed": 1,
+   "barServed": 14,
+   "revenueDelta": 2318,
+   "m6711": {
+    "promoted": 3,
+    "maxConcurrent": 2,
+    "assist": 5,
+    "rescued": 3,
+    "blockedMarks": 5,
+    "spread": 16,
+    "lastRescue": {
+     "id": "s_258",
+     "role": "server",
+     "at": 2307.7,
+     "from": {
+      "x": 26,
+      "y": 13,
+      "floor": 1
+     },
+     "to": {
+      "x": 13,
+      "y": 27
+     },
+     "floor": 0
+    },
+    "errors": 0
+   },
+   "errs": []
+  }
+ },
+ "S2": {
+  "before": {
+   "maxCheckinConcurrent": 1,
+   "maxDeskReserved": 1,
+   "maxQueue": 6,
+   "standCells": 0,
+   "stands": [],
+   "cap": null,
+   "m6711": null,
+   "errs": [],
+   "shot_state": null
+  },
+  "after": {
+   "maxCheckinConcurrent": 2,
+   "maxDeskReserved": 2,
+   "maxQueue": 2,
+   "standCells": 3,
+   "stands": [
+    "8,12",
+    "9,12",
+    "9,10"
+   ],
+   "cap": 4,
+   "m6711": {
+    "promoted": 3,
+    "maxConcurrent": 2,
+    "assist": 5,
+    "rescued": 3,
+    "blockedMarks": 5,
+    "spread": 10,
+    "lastRescue": {
+     "id": "s_258",
+     "role": "server",
+     "at": 2307.7,
+     "from": {
+      "x": 26,
+      "y": 13,
+      "floor": 1
+     },
+     "to": {
+      "x": 13,
+      "y": 27
+     },
+     "floor": 0
+    },
+    "errors": 0
+   },
+   "errs": [],
+   "shot_state": {
+    "checkin": 4,
+    "waitFront": 0,
+    "toFront": 2,
+    "cap": 4,
+    "reception": 9,
+    "desk": {
+     "uid": "i_2",
+     "reserved": 4
+    }
+   }
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m6711_checkin_parallel.png"
+ },
+ "S3": {
+  "diag_after": {
+   "d": [
+    {
+     "key": "serve",
+     "msg": "서빙 동선이 막혀 주문이 못 나가고 있어요",
+     "sub": "막힌 서빙 작업 3개 · 서빙 대기 5명",
+     "acts": []
+    },
+    {
+     "key": "clean",
+     "msg": "청소가 늦어 평판이 내려가고 있어요",
+     "sub": "더러운 객실 3개 · 청소 직원 9명",
+     "acts": [
+      "청소 직원 고용"
+     ]
+    }
+   ],
+   "coach": {
+    "key": "serve",
+    "shown": true,
+    "text": "✕ | 🍽️ | 서빙 동선이 막혀 주문이 못 나가고 있어요 | 막힌 서빙 작업 3개 · 서빙 대기 5명",
+    "cause": "serve",
+    "lastShown": {
+     "serve": 2303.7500000000023
+    },
+    "dismissed": {}
+   }
+  },
+  "serving_shot_state": {
+   "work": 1,
+   "ws": 2,
+   "barServed": 128,
+   "show": false,
+   "mod": false,
+   "cut": false,
+   "fx": 0,
+   "m": {
+    "promoted": 3,
+    "maxConcurrent": 2,
+    "assist": 4,
+    "rescued": 3,
+    "blockedMarks": 5,
+    "spread": 8,
+    "lastRescue": {
+     "id": "s_258",
+     "role": "server",
+     "at": 2307.7,
+     "from": {
+      "x": 26,
+      "y": 13,
+      "floor": 1
+     },
+     "to": {
+      "x": 13,
+      "y": 27
+     },
+     "floor": 0
+    },
+    "errors": 0
+   }
+  },
+  "serving_after": {
+   "barServed": 128,
+   "m": {
+    "promoted": 3,
+    "maxConcurrent": 2,
+    "assist": 4,
+    "rescued": 3,
+    "blockedMarks": 5,
+    "spread": 8,
+    "lastRescue": {
+     "id": "s_258",
+     "role": "server",
+     "at": 2307.7,
+     "from": {
+      "x": 26,
+      "y": 13,
+      "floor": 1
+     },
+     "to": {
+      "x": 13,
+      "y": 27
+     },
+     "floor": 0
+    },
+    "errors": 0
+   }
+  },
+  "money_card": {
+   "line": "지금 <b>3,558원</b> — 오늘 매출 <b>1,631원</b> (객실 750 · 식당 0 · 바 135 · 스파 0 · 헬스 21 · 기타 시설/보너스 725).",
+   "total": 1631,
+   "sum": 1631
+  },
+  "diag_short": [
+   {
+    "key": "serve",
+    "msg": "서빙이 밀려 평판이 내려가고 있어요",
+    "sub": "서빙 대기 1명 · 서빙 직원 0명",
+    "acts": [
+     "서빙 직원 고용"
+    ]
+   },
+   {
+    "key": "clean",
+    "msg": "청소가 늦어 평판이 내려가고 있어요",
+    "sub": "더러운 객실 3개 · 청소 직원 9명",
+    "acts": [
+     "청소 직원 고용"
+    ]
+   }
+  ],
+  "reload": {
+   "day": 20,
+   "guests": 43,
+   "staff": 42,
+   "audit": {
+    "corrupt": false
+   }
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m6711_serving_no_bottleneck.png",
+  "att2": {
+   "title": "2일차 · 내일 열려요",
+   "lines": [
+    "하루에 한 칸씩 열려요 — 지금은 0/7일. 내일 열려요.",
+    "보상: +1,000원 · 매일 자정 갱신."
+   ]
+  }
+ }
+}

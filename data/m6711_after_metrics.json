@@ -1,0 +1,42 @@
+{
+ "samples": 120,
+ "avgWaitServe": 2.66,
+ "maxWaitServe": 5,
+ "avgWaitFront": 0,
+ "maxWaitFront": 0,
+ "maxCheckinConcurrent": 1,
+ "maxBusyServers": 9,
+ "maxBusyBartenders": 3,
+ "maxParallelServeStaff": 11,
+ "avgBlockedServeJobs": 0.05,
+ "maxBlockedServeJobs": 3,
+ "checkinsDone": 8,
+ "restaurantServed": 1,
+ "barServed": 14,
+ "revenueDelta": 2318,
+ "m6711": {
+  "promoted": 3,
+  "maxConcurrent": 2,
+  "assist": 5,
+  "rescued": 3,
+  "blockedMarks": 5,
+  "spread": 16,
+  "lastRescue": {
+   "id": "s_258",
+   "role": "server",
+   "at": 2307.7,
+   "from": {
+    "x": 26,
+    "y": 13,
+    "floor": 1
+   },
+   "to": {
+    "x": 13,
+    "y": 27
+   },
+   "floor": 0
+  },
+  "errors": 0
+ },
+ "errs": []
+}

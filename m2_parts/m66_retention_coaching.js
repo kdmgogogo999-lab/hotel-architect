@@ -169,10 +169,29 @@
   }
   function m66Counts() {
     var g = G66();
-    var out = { dirty: 0, broken: 0, waitServe: 0, waitFront: 0, cleaners: 0, servers: 0, chefs: 0, receptions: 0, repairers: 0, guests: 0 };
+    var out = { dirty: 0, broken: 0, waitServe: 0, waitFront: 0, toFront: 0, cleaners: 0, servers: 0, chefs: 0, receptions: 0, repairers: 0, guests: 0,
+      bartenders: 0, idleServers: 0, idleBartenders: 0, blockedServe: 0, checkinNow: 0, frontCap: 1 };
     if (!g) return out;
     out.cleaners = m66StaffN('cleaner'); out.servers = m66StaffN('server'); out.chefs = m66StaffN('chef');
     out.receptions = m66StaffN('reception'); out.repairers = m66StaffN('repair');
+    /* M6.7.11 — 실제 병목 안내용: 직군별 인원·유휴(일감 없는) 인원·막힌 서빙 작업·체크인 동시 응대 슬롯 */
+    try {
+      out.bartenders = m66StaffN('bartender');
+      var sts = g.staff || [];
+      for (var si = 0; si < sts.length; si++) {
+        var ss = sts[si]; if (!ss || ss.jobId) continue;
+        if (ss.role === 'server') out.idleServers++;
+        else if (ss.role === 'bartender') out.idleBartenders++;
+      }
+      var jbs = g.jobs || [];
+      for (var ji = 0; ji < jbs.length; ji++) { var jj = jbs[ji]; if (jj && jj.kind === 'serve' && jj.state === 'blocked' && !jj.m51) out.blockedServe++; }
+      var capFn = (window.__HA_M6711__ && typeof window.__HA_M6711__.checkinCap === 'function') ? window.__HA_M6711__.checkinCap : null;
+      out.frontCap = capFn ? (capFn() | 0) : 1;
+    } catch (eC) {}
+    try {
+      var gs0 = g.guests || [];
+      for (var ci = 0; ci < gs0.length; ci++) if (gs0[ci] && gs0[ci].state === 'checkin') out.checkinNow++;
+    } catch (eCk) {}
     var insts = m66AllInstances();
     for (var i = 0; i < insts.length; i++) {
       var it = insts[i]; if (!it) continue;
@@ -184,7 +203,8 @@
     for (var j = 0; j < gs.length; j++) {
       var ge = gs[j]; if (!ge) continue;
       if (ge.state === 'waitServe') out.waitServe++;
-      else if (ge.state === 'waitFront' || ge.state === 'toFront') out.waitFront++;
+      else if (ge.state === 'waitFront') out.waitFront++;   /* M6.7.11 — 실제로 프런트 앞에서 기다리는 손님만 (걸어오는 toFront 는 제외) */
+      else if (ge.state === 'toFront') out.toFront++;
     }
     /* toFront 는 이동 중 포함 — 체크인 대기열은 waitFront 우선 */
     return out;
@@ -199,11 +219,33 @@
     if (c.dirty >= 1 && (c.cleaners === 0 || c.dirty >= 2)) {
       out.push({ key: 'clean', sev: 30 + c.dirty * 5 + (c.cleaners === 0 ? 18 : 0), icon: '🧹', msg: '청소가 늦어 평판이 내려가고 있어요', sub: '더러운 객실 ' + c.dirty + '개 · 청소 직원 ' + c.cleaners + '명', actions: [{ act: 'clean', label: '청소 직원 고용' }] });
     }
+    /* M6.7.11 — 서빙: 직원이 충분한데도 고용을 부추기지 않는다. 부족할 때만 고용 CTA,
+       충분하면 실제 원인(동선 막힘 / 순간 몰림 / 처리 중)만 안내 */
     if (c.waitServe >= 1 && (c.servers === 0 || c.chefs === 0 || c.waitServe >= 2)) {
-      out.push({ key: 'serve', sev: 34 + c.waitServe * 6 + (c.servers === 0 ? 12 : 0), icon: '🍽️', msg: '서빙이 밀려 평판이 내려가고 있어요', sub: '서빙 대기 ' + c.waitServe + '명 · 서빙 직원 ' + c.servers + '명', actions: [{ act: 'serve', label: '서빙 직원 고용' }] });
+      var serveCap = c.servers + c.bartenders;
+      var shortServe = (c.servers === 0) || (c.chefs === 0) || (c.waitServe > serveCap);
+      if (shortServe) {
+        out.push({ key: 'serve', sev: 34 + c.waitServe * 6 + (c.servers === 0 ? 12 : 0), icon: '🍽️', msg: '서빙이 밀려 평판이 내려가고 있어요', sub: '서빙 대기 ' + c.waitServe + '명 · 서빙 직원 ' + c.servers + '명', actions: [{ act: 'serve', label: '서빙 직원 고용' }] });
+      } else if (c.waitServe >= 3 || c.blockedServe >= 2) {
+        var idleServe = c.idleServers + c.idleBartenders;
+        if (c.blockedServe >= 2) {
+          out.push({ key: 'serve', sev: 30 + c.waitServe * 5, icon: '🍽️', msg: '서빙 동선이 막혀 주문이 못 나가고 있어요', sub: '막힌 서빙 작업 ' + c.blockedServe + '개 · 서빙 대기 ' + c.waitServe + '명', actions: [] });
+        } else if (idleServe > 0) {
+          out.push({ key: 'serve', sev: 30 + c.waitServe * 5, icon: '🍽️', msg: '서빙 주문이 잠시 몰렸어요', sub: '서빙 대기 ' + c.waitServe + '명 · 일할 수 있는 직원 ' + idleServe + '명', actions: [] });
+        } else {
+          out.push({ key: 'serve', sev: 30 + c.waitServe * 5, icon: '🍽️', msg: '서빙 직원이 주문을 처리하고 있어요', sub: '서빙 대기 ' + c.waitServe + '명 · 서빙 직원 ' + c.servers + '명 모두 일하는 중', actions: [] });
+        }
+      }
     }
+    /* M6.7.11 — 프런트: 동시 체크인 슬롯(리셉션 수)보다 대기가 많을 때만 고용 CTA */
     if (c.waitFront >= 2 || (c.waitFront >= 1 && c.receptions === 0 && c.waitFront >= 2)) {
-      out.push({ key: 'front', sev: 28 + c.waitFront * 5, icon: '🛎️', msg: '프런트가 밀리고 있어요', sub: '체크인 대기 ' + c.waitFront + '명 · 리셉션 ' + c.receptions + '명', actions: [{ act: 'front', label: '리셉션 고용' }] });
+      var fcap = c.frontCap || 1;
+      var shortFront = (c.receptions === 0) || (c.waitFront > fcap);
+      if (shortFront) {
+        out.push({ key: 'front', sev: 28 + c.waitFront * 5, icon: '🛎️', msg: '프런트가 밀리고 있어요', sub: '체크인 대기 ' + c.waitFront + '명 · 리셉션 ' + c.receptions + '명', actions: [{ act: 'front', label: '리셉션 고용' }] });
+      } else if (c.waitFront >= 3) {
+        out.push({ key: 'front', sev: 24 + c.waitFront * 4, icon: '🛎️', msg: '체크인을 여러 팀이 함께 받고 있어요', sub: '체크인 대기 ' + c.waitFront + '명 · 리셉션 ' + c.receptions + '명 동시 응대', actions: [] });
+      }
     }
     out.sort(function (a, b) { return b.sev - a.sev; });
     return out;

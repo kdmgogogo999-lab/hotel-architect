@@ -16,7 +16,7 @@
   (function () {
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    var B = 'M6.7.10';
+    var B = 'M6.7.11';
     var M = window.__HA_M6710__ = window.__HA_M6710__ || {};
     M.build = B;
     M.stats = M.stats || { expands: 0, shiftAll: 0, normFix: 0, cards: 0, closedX: 0, closedDim: 0, closedAuto: 0, taps: { day: 0, money: 0, guest: 0, att: 0, warn: 0, grass: 0, slot: 0, logo: 0 }, errors: 0 };
@@ -280,8 +280,13 @@
       ST.taps.money++;
       var d = G.daily || {}; var rev = d.rev || {};
       var revToday = 0; for (var k in rev) revToday += (rev[k] || 0);
+      /* M6.7.11 [뮤즈 #676 P2] — 오늘 매출 합계와 세부 항목 합이 딱 맞도록 차액을 '기타 시설/보너스'로 표기 */
+      var totalShown = Math.round(revToday);
+      var pRoom = Math.round(rev.room || 0), pRest = Math.round(rev.restaurant || 0), pBar = Math.round(rev.bar || 0), pSpa = Math.round(rev.spa || 0), pGym = Math.round(rev.gym || 0);
+      var pEtc = totalShown - (pRoom + pRest + pBar + pSpa + pGym);
+      var revParts = '객실 ' + num(pRoom) + ' · 식당 ' + num(pRest) + ' · 바 ' + num(pBar) + ' · 스파 ' + num(pSpa) + ' · 헬스 ' + num(pGym) + (pEtc !== 0 ? ' · 기타 시설/보너스 ' + num(pEtc) : '');
       var lines = [];
-      lines.push('지금 <b>' + num(G.cash) + '원</b> — 오늘 매출 <b>' + num(revToday) + '원</b> (객실 ' + num(rev.room) + ' · 식당 ' + num(rev.restaurant) + ' · 바 ' + num(rev.bar) + ' · 스파 ' + num(rev.spa) + ' · 헬스 ' + num(rev.gym) + ').');
+      lines.push('지금 <b>' + num(G.cash) + '원</b> — 오늘 매출 <b>' + num(totalShown) + '원</b> (' + revParts + ').');
       lines.push('오늘 공사·확장 지출 <b>' + num(d.capex) + '원</b>' + (d.refunds ? (' · 환급 ' + num(d.refunds) + '원') : '') + '.');
       var lr = G.lastReport;
       if (lr && lr.day) lines.push('어제(' + lr.day + '일차) 정산: 매출 ' + num(lr.revTotal) + '원 − 인건비·유지비 ' + num(lr.expTotal) + '원 = <b>순이익 ' + num(lr.net) + '원</b>.');
@@ -348,8 +353,11 @@
           lines.push('오늘 도장은 이미 찍었어요. <b>내일</b>부터 ' + d + '일차 도장을 찍을 수 있어요.');
           lines.push('보상: ' + (d === 7 ? '🎰 랜덤 직원 1명 (7일 완주)' : '+1,000원') + '.');
         } else {
-          title = d + '일차 · 아직이에요';
-          lines.push('하루에 한 칸씩 열려요 — 지금은 ' + st.day + '/7일. ' + (d - st.day) + '일 뒤에 열려요.');
+          /* M6.7.11 [뮤즈 #676 P2] — 0/7일에서 2일차 칸이 '2일 뒤'로 표시되던 off-by-one 수정 */
+          var daysLeft = d - st.day - 1;
+          if (daysLeft < 1) daysLeft = 1;
+          title = d + '일차 · ' + (daysLeft === 1 ? '내일 열려요' : daysLeft + '일 뒤에 열려요');
+          lines.push('하루에 한 칸씩 열려요 — 지금은 ' + st.day + '/7일. ' + (daysLeft === 1 ? '내일' : daysLeft + '일 뒤') + ' 열려요.');
           lines.push('보상: ' + (d === 7 ? '🎰 랜덤 직원 1명 (7일 완주)' : '+1,000원') + ' · 매일 자정 갱신.');
         }
         showInfo('att' + d, { icon: '🎁', title: title, lines: lines });

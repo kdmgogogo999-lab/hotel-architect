@@ -36,7 +36,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m679_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.10'
+BUILD = 'M6.7.11'
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 VP_MAIN = [(384, 640), (360, 640), (384, 720), (384, 824)]
@@ -192,7 +192,7 @@ def scenario_s0_static(report):
         'part_build': all(f"var B = '{BUILD}';" in x for x in (m664_p, rank_p, att_p, m673_p, p678)),
         'notes_v679': all(t in v679 for t in ["v: 'v6.7.9', latest: false", '작은 화면에서도', '타이틀 카드 여백', '잘리지 않고']),
         'notes_old_latest_false': ("v: 'v6.7.8', latest: false" in m673_p) and ("v: 'v6.7.6', latest: false" in m673_p) and ('카피바라 온천' in m673_p),
-        'notes_order': m673_p.index("v: 'v6.7.10'") < m673_p.index("v: 'v6.7.9'") < m673_p.index("v: 'v6.7.8'") < m673_p.index("v: 'v6.7.6'") < m673_p.index("v: 'v6.7.5'"),
+        'notes_order': m673_p.index("v: 'v6.7.11'") < m673_p.index("v: 'v6.7.10'") < m673_p.index("v: 'v6.7.9'") < m673_p.index("v: 'v6.7.8'") < m673_p.index("v: 'v6.7.6'") < m673_p.index("v: 'v6.7.5'"),
         'notes_no_spoiler': all(s not in v679 for s in SPOILER),
         # --- 타이틀 압축 토큰 (m3_style_extra.css) ---
         'css_card_compact': all(t in css3 for t in ['gap: 5px;\n  padding: 10px 12px 8px; border-radius: 24px;', 'max-height: 94vh; overflow-y: auto; overflow-x: hidden;', '-webkit-overflow-scrolling: touch; scrollbar-width: none;', 'font-size: 24px; line-height: 1.08;', 'font-size: 11.5px; line-height: 1.32;', 'max-height: 88px;', 'min-height: 42px; border-radius: 14px;', 'font-size: 9px; letter-spacing: 1.2px;']),
