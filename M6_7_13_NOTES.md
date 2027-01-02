@@ -57,4 +57,7 @@
 
 - 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update` 완료 (page + 22 files) · pull 재확인 **md5 `1a1d42bcaff521a4a3074eac34d52a30`** (로컬 빌드와 동일, 3,790,082B · `data-build-end="M6.7.13"`)
 - **저장값 174/174키 100% 보존** (`data/m6713_state_before_keys.json` = `data/m6713_state_after_keys.json` · 추가 0 · 삭제 0) · 새 저장 키 0
-- GitHub `main` · 태그 `v6.7.13` · Release `v6.7.13`: (작성 중)
+- GitHub `main` **`6872059`** 커밋·푸시 · 태그 **`v6.7.13`** 푸시(커밋 `6872059`) · Release **`v6.7.13`** (id 507168851) — https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.13
+  - 자산 `hotel-architect-m6713-runnable.zip` (4,443,824B · 23파일 zip · zip 내 `index.html` md5 `1a1d42bcaff521a4a3074eac34d52a30` · 3,790,082B) — 다운로드 URL https://github.com/kdmgogogo999-lab/hotel-architect/releases/download/v6.7.13/hotel-architect-m6713-runnable.zip
+  - **SHA256 `c8c66654016ea4e2608b66bca7c9540177e47cb6a59f0e8211811bbc6363efca`** (재다운로드 sha256 일치 · GitHub asset digest 일치 · **HTTP 200**)
+- `mini-app store-draft start` 는 메인이 스크린샷 검수 후 직접 실행(서브에이전트 미호출).
