@@ -45,3 +45,25 @@
 - S7 `?` 버튼 vs 코칭 카드 겹침 0 (360×640·384×640·384×824 · 깜빡임 60ms 대응)
 - S8 산출물(스크린샷 2장 · 아틀라스)
 - 회귀: `tests/verify_m1.py` 18/18 · `tests/qa_m6714.py` ALL PASS
+
+## 7. 검증 결과 (`tests/qa_m6715.py` S0~S8 ALL PASS · `data/m6715_report.json`)
+- S0 정적: BUILD=M6.7.15 · m6715 토큰/역할/잠김 카드/뷰 훅 · 문 복구 토큰(m41/m63/m61) · m6713 동적 카드 토큰 · m673 v6.7.15(최신) · 아틀라스 72프레임·bounds·프레임 픽셀 변화(걷기 2 · 케어 6 모두 상이) · 초상화 11종 · 홍보 JSON 무변경 · 클린 스캔 24파일 0건 · index 3,555,724B · 문서
+- S1 새 스파/바 프리셋 → 복도 쪽 출입문 자동 생성 · valid
+- S2 스파 미보유 잠김 카드 → 완공 후 노출 → 고용 140원 차감 → 4F 스파 안 walkable 배치 → 3D 로드(1024×682) · 블릿 miss 0
+- S3 +20%(100→20) · 최소 1원 · 만족도 +4 · 케어 c0..c5 6프레임 + 걷기 w0/w1 · 스팀/하트 이펙트 · 제자리 복귀
+- S4 미고용/다른 층 보너스 0 · 같은 층 +20%
+- S5 reload 후 테라피스트·문·valid·hireCounts 유지 · 잔여 케어 0 · 불필요 복구 0
+- S6 문 제거 → ⚠ 경고 칩 · 경고 카드 `[🚪 문 자동 달기]` 원클릭 복구 · 다시 문 제거 후 reload → 부팅 자동 복구(added 1) · valid
+- S7 `?` 버튼 vs 코칭 카드 360×640·384×640·384×824 겹침 0 (숨김→표시 60ms에도 0 · `lastLayout.blockers`에 m66Coach 반영)
+- S8 스크린샷 2장(768×1648) · 아틀라스 88,346B / 메타 4,605B
+- 회귀: `verify_m1.py` 18/18 · `qa_m6714`(S0~S9) · `qa_m6713` · `qa_m6712` · `qa_m6710` · `m673_patch_notes` ALL PASS
+
+## 8. 배포 · GitHub Release
+- **미니앱 배포**: `mini-app update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4Ierbz…` 성공 — 페이지 + 폴더 23파일(`m6715_spa_therapist.webp` 포함) 업로드 · 로컬/원격 `index.html` md5 **`807c07d4f6e9632384170275dd50f9a9`** (SHA256 `42dea69e3df774c031e2da127d3be01e3515eb4c73046564f4a44c22aa640264`, 3,555,724B) · `mini-app pull` md5 일치
+- **저장값**: 배포 전/후 `mini-app state get` **170/170키 100% 보존** (키 순서·kb 3,349KB 동일 · seen 마커 불변 = 쓰기 0) — 참고: M6.7.14 시점 스냅샷은 174키였으나 `ha_v4_slot_3366b31e…_A/B`·`ha_v4_slot_4cecd64c…_A/B` 4개 키가 이번 작업 전(외부에서) 이미 정리되어 배포 직전 기준 170키
+- **GitHub**: `main` `1f575c2` 푸시 · 태그 `v6.7.15` → `1f575c2`
+- **Release**: https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.15 (release id 507432702)
+  - 자산 `hotel-architect-m6715-runnable.zip` (24파일 · 4,520,480B · zip 내 `index.html` md5 `807c07d4…` 일치 · `m6715_spa_therapist.webp` 포함)
+  - SHA256 `7270bf472187534f7db2a5143631882c0b9152852a7b9bf0cc4311edb5ea67b7` (`data/m6715_release_sha256.txt`) · 다운로드 HTTP **200** · sha256 재검증 일치
+  - 릴리스 노트 `data/m6715_release_body.md`
+- `mini-app store-draft start` 는 메인이 스크린샷 검수 후 직접 실행 (열린 드래프트는 새 업로드로 제출 거부 상태 → `mini-app store-draft start` 로 최신화 필요)
