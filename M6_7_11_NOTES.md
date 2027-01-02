@@ -71,5 +71,7 @@
 
 - 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update` 완료 (page + 22 files) · pull 재확인 **md5 `35acc289b2f90ea5a285470306d59b42`** (로컬 빌드와 동일, 3,732,181B)
 - **저장값 171/171키 100% 보존** (`data/m6711_state_before_keys.json` = `data/m6711_state_after_keys.json`, 추가 0 · 삭제 0) · 새 저장 키 0
-- GitHub `main` 커밋 · 태그 `v6.7.11` · Release `v6.7.11` 자산 `hotel-architect-m6711-runnable.zip` — 커밋/Release 상세 URL·SHA256은 커밋 후 `M6_7_11_NOTES.md` 말미 갱신 및 최종 보고 참조.
+- GitHub `main` **`466ff31`** 커밋·푸시 · 태그 **`v6.7.11`** 푸시 · Release **`v6.7.11`** (id 507082663) — https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.11
+  - 자산 `hotel-architect-m6711-runnable.zip` (4,422,509B · 23파일 평면 zip · zip 내 index.html md5 `35acc289b2f90ea5a285470306d59b42`) — 다운로드 URL https://github.com/kdmgogogo999-lab/hotel-architect/releases/download/v6.7.11/hotel-architect-m6711-runnable.zip
+  - **SHA256 `c00663c7f0a7be944aed97255a4b36f953da026bd7fc2ab211625f1f63a160a7`** (재다운로드 sha256 일치 · **HTTP 200** · Release 페이지 HTTP 200)
 - `mini-app store-draft start` 는 메인이 스크린샷 검수 후 직접 실행(서브에이전트 미호출).
