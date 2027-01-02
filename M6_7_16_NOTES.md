@@ -58,7 +58,8 @@
 - **회귀**: `verify_m1` 18/18 · `qa_m6715` · `qa_m6714` · `qa_m6713` · `qa_m6712` · `qa_m6710` · `m673_patch_notes` ALL PASS (구 QA BUILD 상수 'M6.7.16' 동기화 · qa_m6715 latest 토큰 · m673 버전 목록 갱신)
 
 ## 7. 배포 · GitHub
-- 미니앱 `update` → 페이지+23파일(24) · pull-back md5 `d90433ac51aa7280bd8e7b974651ba43` 일치
-- 저장값 **168/168 키 100% 보존**(배포 전/후 키 집합 동일 · `data/m6716_state_diff.json`) · 새 저장 키 0
-- GitHub `main` 푸시 + Release **v6.7.16** (`hotel-architect-m6716-runnable.zip`, HTTP 200 · sha256 검증)
+- 미니앱 `update e087ab6f-3c6d-45a4-9a25-108b85a9c105 --file mini-apps/hotel-tycoon/index.html --seen p4Ier…Gs0` → `code: updated` · 페이지+23파일(24) · pull-back md5 `d90433ac51aa7280bd8e7b974651ba43` = 빌드본 일치 · index **3,607,519B** (< 3,800,000B · 전작 3,555,724B 대비 +51,795B)
+- 저장값 **168/168 키 100% 보존**(배포 전/후 `mini-app state get` 키 집합 동일 · 누락 0 · 추가 0 · `data/m6716_state_diff.json`) · 새 저장 키 0
+- GitHub `main` 푸시 `a871957..2d0cec8` · Release **v6.7.16** https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.16
+  - 자산 `hotel-architect-m6716-runnable.zip` (4,536,238B · 24파일) · HTTP **200** · SHA256 `0185afc236110c17b47ec57424f17e721ab6b823f7d7df0f6e7c2242ae677c95` (다운로드본 재계산 일치 · `data/m6716_release_sha256.txt`)
 - 스토어 소개글·홍보 사진 3장 무변경 (`mini-app store-draft start` 는 메인이 스크린샷 검수 후 실행)
