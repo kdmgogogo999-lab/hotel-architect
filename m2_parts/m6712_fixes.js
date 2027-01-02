@@ -14,7 +14,7 @@
   (function () {
     'use strict';
     if (typeof window === 'undefined') return;
-    var B = 'M6.7.12';
+    var B = 'M6.7.13';
     var M = window.__HA_M6712__ = window.__HA_M6712__ || {};
     M.build = B;
     M.stats = M.stats || {
@@ -392,8 +392,13 @@
         var parts = [];
         for (var k = 0; k < gp.items.length; k++) {
           var it = gp.items[k]; if (!it) continue;
-          var lab = String(it.label || '').replace(' (×10)', '').replace(/^객실 3실 완성$/, '객실 3실').replace(/^로비 완성$/, '로비').replace(/^전 존 운영 \(7종\)$/, '전 시설 운영');
-          parts.push((it.ok ? '✅ ' : '▫️ ') + lab + ' ' + it.cur + '/' + it.need);
+          var rawLab = String(it.label || '');
+          var isX10 = rawLab.indexOf('×10') !== -1;
+          var lab = rawLab.replace(' (×10)', '').replace(/^객실 3실 완성$/, '객실 3실').replace(/^로비 완성$/, '로비').replace(/^전 존 운영 \(7종\)$/, '전 시설 운영');
+          /* M6.7.13 [뮤즈 #693 P2] — 평판(×10) 진행도는 '평판 44/40' 대신 '평판 4.4/4.0' 소수점 표기 */
+          var curTxt = isX10 ? (Number(it.cur) / 10).toFixed(1) : String(it.cur);
+          var needTxt = isX10 ? (Number(it.need) / 10).toFixed(1) : String(it.need);
+          parts.push((it.ok ? '✅ ' : '▫️ ') + lab + ' ' + curTxt + '/' + needTxt);
         }
         return parts.join(' · ');
       } catch (e) { return ''; }
@@ -418,14 +423,15 @@
       var s4 = m6712AnyStar4Hotel();
       var cash = Math.max(0, Math.floor(Number((typeof G !== 'undefined' && G) ? G.cash : 0) || 0));
       var short = Math.max(0, M38_STAR4_COST - cash);
-      var st6 = s4.ok ? 'done' : (short > 0 ? 'now' : 'now');
-      html += '<div class="m6712-rm-row ' + (s4.ok ? 'done' : 'now') + '" data-m6712stage="6">' +
+      /* M6.7.13 [뮤즈 #693 P2] — 잔액 ≥ 50,000원이고 아직 미오픈이면 '✨ 준비 완료' 배지 (5단계 🔒 예정과 헷갈리지 않게) */
+      var ready6 = !s4.ok && short <= 0;
+      html += '<div class="m6712-rm-row ' + (s4.ok ? 'done' : (ready6 ? 'ready' : 'now')) + '" data-m6712stage="6">' +
         '<span class="m6712-rm-n">6</span>' +
         '<div class="m6712-rm-main"><div class="m6712-rm-title">6단계 🏨 호텔 2호점 내기</div>' +
         '<div class="m6712-rm-cond">50,000원을 모아 [지점 이적]으로 ★★★★ 4성급 호텔 2호점 오픈</div>' +
         (s4.ok ? '<div class="m6712-rm-star4">★★★★ 4성급 호텔 오픈 완료 — 「' + esc(s4.name) + '」</div>'
                : '<div class="m6712-rm-prog" id="m6712Rm6Prog">보유 ' + cash.toLocaleString() + '원 / 50,000원' + (short > 0 ? (' · ▫️ ' + short.toLocaleString() + '원 부족') : ' · ✅ 준비 완료') + '</div>') +
-        '</div>' + (s4.ok ? '<span class="m6712-rm-badge done">✅ 완료</span>' : '<span class="m6712-rm-badge now">🔥 진행 중</span>') + '</div>';
+        '</div>' + (s4.ok ? '<span class="m6712-rm-badge done">✅ 완료</span>' : (ready6 ? '<span class="m6712-rm-badge ready">✨ 준비 완료</span>' : '<span class="m6712-rm-badge now">🔥 진행 중</span>')) + '</div>';
       html += '<button type="button" class="m6712-rm-btn" id="m6712RoadmapGo">✈️ 지점 이적 열기</button>';
       if (!s4.ok && short > 0) html += '<div class="m6712-rm-short" id="m6712Rm6Short">💰 4성급 호텔 2호점까지 ' + short.toLocaleString() + '원 더 모으면 돼요</div>';
       html += '</div>';

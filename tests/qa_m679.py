@@ -36,7 +36,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m679_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.12'
+BUILD = 'M6.7.13'
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 VP_MAIN = [(384, 640), (360, 640), (384, 720), (384, 824)]
@@ -211,7 +211,7 @@ def scenario_s0_static(report):
         'notes_chip_compact': ('#m673NotesBtn{position:absolute;top:9px;right:12px;' in m673_p) and ('gap:3px;height:22px;padding:0 8px;' in m673_p) and ('max-height:520px){#m673NotesBtn{top:6px;right:8px;height:22px;' in m673_p),
         'save_note_compact': ('.m671-save-note{margin:1px auto 0;' in city_p) and ('font-size:9.5px;' in city_p) and (NOTE_TXT in html),
         # --- 안전 스크롤: M3.3 터치 가드 허용 목록 ---
-        'touch_guard_allow': all(t in tb_p for t in ['.m34-intro-card', '.m34-slot-list', '.m34-monthly-body', '.m673-list', '.m674a-body', '.m674-body']) and ('const scrollable = (tg && tg.closest) ? tg.closest(\'.sheet-grid, .modal-body, .inspect-panel, .ha-diag-card, #haDiagText, .m34-intro-card, .m34-slot-list, .m34-monthly-body, .m673-list, .m674a-body, .m674-body\') : null;' in tb_p) and ('.m34-intro-card, .m34-slot-list, .m34-monthly-body' in html),
+        'touch_guard_allow': all(t in tb_p for t in ['.m34-intro-card', '.m34-slot-list', '.m34-monthly-body', '.m673-list', '.m674a-body', '.m674-body', '.m6713-body']) and ('const scrollable = (tg && tg.closest) ? tg.closest(\'.sheet-grid, .modal-body, .inspect-panel, .ha-diag-card, #haDiagText, .m34-intro-card, .m34-slot-list, .m34-monthly-body, .m673-list, .m674a-body, .m674-body, .m6713-body\') : null;' in tb_p) and ('.m34-intro-card, .m34-slot-list, .m34-monthly-body' in html),
         'touch_guard_keeps_block': ('if (e.touches && e.touches.length > 1) { if (e.cancelable) e.preventDefault(); return; }' in tb_p) and ('if (!scrollable) { if (e.cancelable) e.preventDefault(); return; }' in tb_p),
         # --- 불변 조건 ---
         'm664_capture_kept': all(t in m664_p for t in ['var M664_CAPTURE_BTN_ENABLED = true;', 'm664-capture-btn', "btn.setAttribute('tabindex', '-1')", "btn.setAttribute('aria-hidden', 'true')"]) and 'M664_CAPTURE_BTN_ENABLED' in html and 'm664PreviewBtn' in html,

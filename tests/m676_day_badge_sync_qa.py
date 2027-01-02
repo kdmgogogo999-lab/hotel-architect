@@ -38,7 +38,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m676_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.12'  # M6.7.10에서 최신 빌드 태그 동기화
+BUILD = 'M6.7.13'  # M6.7.10에서 최신 빌드 태그 동기화
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 CAL = '📅'
@@ -185,7 +185,7 @@ def scenario_s0_static(report):
                    and '__HA_M34__.refreshIntro' in att_p and 'refreshIntro:' in m34_p and 'function () { try { return m34RenderIntro(); }' in m34_p,
         'banner_kept': all(t in att_p for t in ['m674EventBanner', '🎉 EVENT', '출석 도장 찍고 매일 +1,000원!', '7일 완주하면 🎰 랜덤 직원!', '오늘 가능']),
         'rank_kept': 'window.__HA_M674__ = {' in html and 'm674TitleBtn' in html and '🏆 랭킹/인증' in html,
-        'notes_676': all(t in v676_block for t in ['v6.7.6', '1일차', '잔액']) and ('v6.7.6' in html) and ("v: 'v6.7.6', latest: false" in m673_p) and ("v: 'v6.7.11', latest: false" in m673_p) and ("v: 'v6.7.12', latest: true" in m673_p) and ("v: 'v6.7.10', latest: false" in m673_p),
+        'notes_676': all(t in v676_block for t in ['v6.7.6', '1일차', '잔액']) and ('v6.7.6' in html) and ("v: 'v6.7.6', latest: false" in m673_p) and ("v: 'v6.7.11', latest: false" in m673_p) and ("v: 'v6.7.12', latest: false" in m673_p) and ("v: 'v6.7.13', latest: true" in m673_p) and ("v: 'v6.7.10', latest: false" in m673_p),
         'notes_676_no_cal': CAL not in v676_block,
         'notes_order': m673_p.index("v: 'v6.7.6'") < m673_p.index("v: 'v6.7.5'") < m673_p.index("v: 'v6.7.4'") < m673_p.index("v: 'v6.7.3'"),
         'notes_675_not_latest': "v: 'v6.7.5', latest: false" in m673_p,

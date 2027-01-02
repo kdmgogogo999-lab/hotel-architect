@@ -16,7 +16,7 @@
   (function () {
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    var B = 'M6.7.12';
+    var B = 'M6.7.13';
     var M = window.__HA_M6710__ = window.__HA_M6710__ || {};
     M.build = B;
     M.stats = M.stats || { expands: 0, shiftAll: 0, normFix: 0, cards: 0, closedX: 0, closedDim: 0, closedAuto: 0, taps: { day: 0, money: 0, guest: 0, att: 0, warn: 0, grass: 0, slot: 0, logo: 0 }, errors: 0 };

@@ -12,7 +12,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.12';
+  var B = 'M6.7.13';
   var BTN_ID = 'm673NotesBtn';
   var MODAL_ID = 'm673NotesModal';
   var LIST_ID = 'm673NotesList';
@@ -20,7 +20,11 @@
 
   /* 최신 버전이 맨 위 — 짧고 쉬운 핵심만 */
   var NOTES = [
-    { v: 'v6.7.12', latest: true, items: [
+    { v: 'v6.7.13', latest: true, items: [
+      '❓ 왼쪽 위 ? 도움말 버튼 추가 — 게임 화면의 모든 아이콘과 버튼을 한눈에 보는 「아이콘 · 화면 설명서」',
+      '📖 상단 상태 바 · 오른쪽 툴바 · 하단 버튼 · 특수 표시까지 아이콘마다 이름과 한 줄 설명을 볼 수 있어요'
+    ] },
+    { v: 'v6.7.12', latest: false, items: [
       '✈️ 지점 이적 화면을 깔끔하게 정리했어요 — 다른 호텔로 직원을 옮기는 기능만 남겼어요',
       '★★★★ 이적하면 4성급 호텔 업그레이드! 입구 회전문 · 2배로 큰 프런트 데스크 · 2층부터 스카이라운지 분위기 (처음 4성급으로 열 때 50,000원 · 나머지는 유저가 직접 꾸며요)',
       '🗺️ 상단 단계 배지를 누르면 1~6단계 미션 로드맵이 열려요 — 6단계는 🏨 호텔 2호점 내기!',

@@ -27,7 +27,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.12';
+  var B = 'M6.7.13';
   var KEY = 'ha_m674_att';
   var STYLE_ID = 'm674AttStyle';
   var INLINE_ID = 'm674AttInline';
@@ -1050,7 +1050,7 @@
     var sels = ['#modalBg.show', '#itemSheetBg:not([hidden])', '#m34Monthly:not([hidden])', '#m34Idea:not([hidden])',
       '#haDiagModal:not([hidden])', '#m34Intro:not([hidden])', '#m49Opening:not([hidden])', '.sheet-bg:not([hidden])',
       '#viewport.m50-cutting', '#m62ReviewCard:not([hidden])', '#m673NotesModal:not([hidden])', '#m664PreviewModal:not([hidden])',
-      '#m674RankModal:not([hidden])', '#m674AttModal:not([hidden])', '#m674AttConfirm:not([hidden])'];
+      '#m674RankModal:not([hidden])', '#m674AttModal:not([hidden])', '#m674AttConfirm:not([hidden])', '#m6713HelpModal:not([hidden])'];
     for (var i = 0; i < sels.length; i++) { try { if (document.querySelector(sels[i])) return true; } catch (e) {} }
     return false;
   }

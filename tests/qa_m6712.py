@@ -39,7 +39,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m6712_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.12'
+BUILD = 'M6.7.13'
 SPOILER = ('도시 키우기',)
 SRC_SLOT = 'f1f1f1f1-2222-3333-4444-555555555555'
 
@@ -185,7 +185,7 @@ def scenario_s0_static(report):
         'm6711_star4_bonus': ('m6711Star4DeskBonus' in m6711) and ('5 + s4' in m6711),
         'm661_sky_hook': ('__HA_M6712_SKY_FLOOR__' in m661) and ('glassWall: m661DrawGlassWall' in m661) and ('glassRail: m661DrawGlassRail' in m661),
         'loop_storm_guard': ('if (saveDirty && ts - lastSaveAt > 4000) { lastSaveAt = ts; saveState(false); }' in html) and ('autosave storm guard' in bld),
-        'notes_v6712': all(t in v6712 for t in ["v: 'v6.7.12', latest: true", '지점 이적', '4성급 호텔 업그레이드', '회전문', '프런트 데스크', '스카이라운지', '1~6단계 미션 로드맵', '호텔 2호점 내기', '저장되지 않았어요']),
+        'notes_v6712': all(t in v6712 for t in ["v: 'v6.7.12', latest: false", '지점 이적', '4성급 호텔 업그레이드', '회전문', '프런트 데스크', '스카이라운지', '1~6단계 미션 로드맵', '호텔 2호점 내기', '저장되지 않았어요']),
         'notes_v6711_latest_false': "v: 'v6.7.11', latest: false" in v6711 and "v: 'v6.7.11', latest: false" in m673,
         'notes_order': m673.index("v: 'v6.7.12'") < m673.index("v: 'v6.7.11'") < m673.index("v: 'v6.7.10'") < m673.index("v: 'v6.7.9'") < m673.index("v: 'v6.7.8'"),
         'notes_no_spoiler': all(s not in v6712 for s in SPOILER),

@@ -21,7 +21,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var B = 'M6.7.12';
+  var B = 'M6.7.13';
   var KEY = 'ha_m678_review';
   var CARD_ID = 'm678ReviewCard';
   var TOAST_ID = 'm678Toast';
@@ -42,7 +42,7 @@
   /* 화면을 덮는(딤이 있는) 다른 모달들 — 이 중 하나라도 열려 있으면 슬림 카드를 띄우지 않는다 */
   var MODAL_SELS = ['#m61FloorModal', '#m673NotesModal', '#m674RankModal', '#m674AttModal', '#m674AttConfirm',
     '#m664PreviewModal', '#m678VoteModal', '#modalBg', '#itemSheetBg', '#m34Monthly', '#m34Idea',
-    '#m49Opening', '#m49Reaction', '#haDiagModal', '#m602SwapBar'];
+    '#m49Opening', '#m49Reaction', '#haDiagModal', '#m602SwapBar', '#m6713HelpModal'];
 
   var M678 = {
     build: B,

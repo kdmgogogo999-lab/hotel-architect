@@ -667,6 +667,8 @@ html, body {
 .m6712-rm-row { display: flex; align-items: flex-start; gap: 7px; padding: 8px 9px; border-radius: 12px; border: 1.5px solid #eadcc4; background: #fffdf8; }
 .m6712-rm-row.done { background: #f1faf3; border-color: #bfe0c8; }
 .m6712-rm-row.now { background: #fff6e0; border-color: #e9b45c; box-shadow: 0 0 0 2px rgba(233, 180, 92, 0.18); }
+.m6712-rm-row.ready { background: #eef6ff; border-color: #9fc6e8; box-shadow: 0 0 0 2px rgba(110, 170, 225, 0.16); }
+.m6712-rm-row.ready .m6712-rm-n { background: #5c9fd8; color: #fff; }
 .m6712-rm-row.locked { opacity: 0.72; }
 .m6712-rm-n { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; background: #f1e6d2; color: #7a5a2a; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .m6712-rm-row.done .m6712-rm-n { background: #bfe6c9; color: #1d6a44; }
@@ -678,6 +680,7 @@ html, body {
 .m6712-rm-badge { flex: 0 0 auto; font-size: 9px; font-weight: 800; border-radius: 999px; padding: 2px 6px; white-space: nowrap; background: #f1ece2; color: #7a6a5a; }
 .m6712-rm-badge.done { background: #dff3e6; color: #1d6a44; }
 .m6712-rm-badge.now { background: #ffe0a8; color: #7a4500; }
+.m6712-rm-badge.ready { background: #d7ebfb; color: #1c4a70; }
 .m6712-rm-star4 { font-size: 10px; color: #7a5200; font-weight: 800; margin-top: 2px; }
 .m6712-rm-btn { width: 100%; min-height: 38px; margin-top: 4px; border-radius: 12px; border: none; background: linear-gradient(180deg, #e9a13c, #d2841f); color: #fff; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 0 #a86813; }
 .m6712-rm-btn:disabled { opacity: 0.5; box-shadow: none; }

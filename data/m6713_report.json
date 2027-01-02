@@ -1,0 +1,222 @@
+{
+ "build": "M6.7.13",
+ "at": "2027-01-02T11:48:00",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m6713_injected": true,
+   "m6713_tokens": true,
+   "m6713_button_style": true,
+   "m6713_no_storage": true,
+   "m6713_no_dialog_apis": true,
+   "no_new_save_key": true,
+   "no_spoiler_part": true,
+   "no_spoiler_notes": true,
+   "notes_v6713": true,
+   "notes_v6712_latest_false": true,
+   "notes_order": true,
+   "roadmap_p2_ready": true,
+   "m674_modal_guard": true,
+   "m678_modal_guard": true,
+   "toolbar_scroll_allow": true,
+   "m664_capture_kept": true,
+   "promo_untouched": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "before_index_exists": true,
+   "notes_file": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "clean_scan_pass": true
+  },
+  "index_bytes": 3790082,
+  "clean_scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "360x640": {
+   "rect": [
+    8,
+    110,
+    44,
+    44
+   ],
+   "hits": 0,
+   "wrappedRect": [
+    8,
+    160,
+    44,
+    44
+   ],
+   "stripH": 71
+  },
+  "384x640": {
+   "rect": [
+    8,
+    112,
+    44,
+    44
+   ],
+   "hits": 0,
+   "wrappedRect": [
+    8,
+    138,
+    44,
+    44
+   ],
+   "stripH": 47
+  },
+  "384x824": {
+   "rect": [
+    8,
+    112,
+    44,
+    44
+   ],
+   "hits": 0,
+   "wrappedRect": [
+    8,
+    138,
+    44,
+    44
+   ],
+   "stripH": 47
+  }
+ },
+ "S2": {
+  "title": "❓ 아이콘 · 화면 설명서",
+  "sections": [
+   "top",
+   "side",
+   "bottom",
+   "special"
+  ],
+  "items": 30,
+  "bodyScroll": 2123,
+  "bodyClient": 427,
+  "scroll": {
+   "scrollTop": 1696,
+   "max": 1696,
+   "lastVisible": true
+  },
+  "gameTime0": 2304.8500000000063,
+  "gameTime1": 2307.200000000015,
+  "screenshot": "/workspace/hotel-architect-project/screenshots/m6713_help_modal_open.png"
+ },
+ "S3": {
+  "closes": {
+   "x": {
+    "open": false,
+    "by": "x"
+   },
+   "button": {
+    "open": false,
+    "by": "button"
+   },
+   "backdrop": {
+    "open": false,
+    "by": "backdrop"
+   },
+   "escape": {
+    "open": false,
+    "by": "escape"
+   }
+  },
+  "stats": {
+   "opens": 4,
+   "closes": 4,
+   "xCloses": 1,
+   "backdropCloses": 1,
+   "buttonCloses": 1,
+   "escCloses": 1,
+   "btnClicks": 4,
+   "errors": 0
+  }
+ },
+ "S4": {
+  "keys": 14,
+  "reload": {
+   "day": 20,
+   "cash": 2698,
+   "staff": 51,
+   "btn": true,
+   "open": false,
+   "keys": 14
+  },
+  "alertPop": {
+   "rect": [
+    8,
+    162,
+    318,
+    92
+   ],
+   "overlapBtn": false,
+   "text": "⚠ 확인할 일 2개\n🚫 막힌 작업 3개 ›\n🧹 청소 대기 2개 ›"
+  },
+  "moneyCard": {
+   "open": true,
+   "text": "💰\n보유 코인 2,698원\n✕\n·\n지금 2,698원 — 오늘 매출 771원 (객실 150 · 식당 0 · "
+  }
+ },
+ "S5": {
+  "low": {
+   "badge6": "🔥 진행 중",
+   "row4": "44단계 「쉬어가는 호텔」스파·헬스장 해금·운영, 평판 4.0, 재방문 손님 10명▫️ 스파 운영 0/1 · ✅ 헬스장 운영 1/1 · ▫️ 평판 3.7/4.0 · ✅ 재방문 손님 158/10🔥 진행 중"
+  },
+  "ready": {
+   "badge6": "✨ 준비 완료",
+   "cls6": "m6712-rm-row ready",
+   "row6": "66단계 🏨 호텔 2호점 내기50,000원을 모아 [지점 이적]으로 ★★★★ 4성급 호텔 2호점 오픈보유 50,000원 / 50,000원 · ✅ 준비 완료✨ 준비 완료"
+  },
+  "more": "✨ 준비 완료",
+  "short": "🔥 진행 중",
+  "live": {
+   "open": true,
+   "title": "🗺️ 1~6단계 미션 로드맵",
+   "badge6": "✨ 준비 완료",
+   "row6": "6 6단계 🏨 호텔 2호점 내기 50,000원을 모아 [지점 이적]으로 ★★★★ 4성급 호텔 2호점 오픈 보유 60,000원 / 50,000원 · ✅ 준비 완료 ✨ 준비 완료",
+   "row4": "4 4단계 「쉬어가는 호텔」 스파·헬스장 해금·운영, 평판 4.0, 재방문 손님 10명 ▫️ 스파 운영 0/1 · ✅ 헬스장 운영 1/1 · ▫️ 평판 3.7/4.0 · ✅ 재방문 손님 158/10 🔥 진행 중",
+   "bg6": "rgb(238, 246, 255)"
+  }
+ },
+ "S6": {
+  "pre": {
+   "cash": 60000,
+   "staff": 51,
+   "day": 20
+  },
+  "afterPay": {
+   "cash": 10000,
+   "staff": 50,
+   "cost": 50000,
+   "upgraded": true
+  },
+  "afterReload": {
+   "day": 20,
+   "cash": 10000,
+   "staff": 50,
+   "srcStar4": false,
+   "activeId": "f1f1f1f1-2222-3333-4444-555555555555",
+   "tgtSnapStar4": true,
+   "tgtSnapStaff": 3,
+   "tgtStar4": true,
+   "tgtStaff": 3
+  },
+  "targetHotel": {
+   "star4": true,
+   "staff": 3,
+   "cash": 3000,
+   "cap": 3
+  },
+  "reTransfer": {
+   "ok": true,
+   "cost": 0,
+   "cash": 10000
+  }
+ }
+}
