@@ -87,6 +87,11 @@
     var cx = w0 / 2, cz = h0 / 2;
     var fac = (def && def.m37Facility) ? def.m37Facility : '';
     if (def && def.zoneTags && def.zoneTags.indexOf('bed') !== -1) return null; /* 침대는 m52SpecBed */
+    /* M6.7.16 — 4F 댄스홀 전용 가구(DH01 별빛 무대→BAR08 · DH02 네온 플로어→GYM04)는 댄스 포즈로 (DH02가 요가로 그려지던 것 수정) */
+    if (def && def.m64fac === 'dancehall') {
+      if (base === 'BAR08') return { kind: 'dance', variant: 'stage', wy: 0.0, seats: [{ lx: 1.0, lz: 1.0, fx: 0, fz: 1 }, { lx: 0.68, lz: 1.26, fx: 0, fz: 1 }, { lx: 1.32, lz: 1.26, fx: 0, fz: 1 }], stand: true };
+      if (base === 'GYM04') return { kind: 'dance', variant: 'floor', wy: 0.0, seats: [{ lx: 0.5, lz: 1.02, fx: 0, fz: 1 }, { lx: 0.5, lz: 0.72, fx: 0, fz: 1 }], stand: true };
+    }
 
     /* 소파/라운지 */
     if (base === 'LOB03') return { kind: 'sofa', variant: 'sofa', wy: 0.43, seats: [{ lx: cx - 0.42, lz: cz + 0.06, fx: 0, fz: 1 }, { lx: cx + 0.42, lz: cz + 0.06, fx: 0, fz: 1 }] };
@@ -1689,6 +1694,8 @@
    * ================================================================ */
   window.__HA_M52__ = {
     build: 'M5.2',
+    /* M6.7.16 — m6716 시설 라이프 레이어가 이번 프레임 포즈 목록(byInst·byCat·groups)을 그대로 읽는다 (JSON 복제 없음) */
+    _frame: function (t) { return m52BuildFrame(t); },
     prices: function () { return JSON.parse(JSON.stringify({ sets: M52_PRICES, roomRate: M52_ROOM_RATE, bedUp: M52_BED_UP, startCash: 3000 })); },
     econ: m52IsEcon,
     roomSets: function () { return JSON.parse(JSON.stringify(M52_ROOM_SETS)); },

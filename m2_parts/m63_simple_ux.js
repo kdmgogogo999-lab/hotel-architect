@@ -753,7 +753,8 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
       try {
         var vp = document.getElementById('viewport'); if (!vp) return out;
         var vr = vp.getBoundingClientRect();
-        var ids = ['m62Hud', 'm66Coach', 'm66MissionChip', 'm62ReviewCard', 'toast', 'm61FloorRail', 'alertStrip', 'm63SlotBar', 'm34CtxBar', 'm66TalentToast'];
+        /* M6.7.16 [뮤즈 #701 P2] — ? 도움말 버튼(#m6713HelpBtn)과 정보 카드(#m6710InfoCard)도 장애물로: 알림·코칭 카드가 ? 를 아래로 밀었을 때 '방 5·400원' 칩이 ? 를 덮던 겹침 제거 */
+        var ids = ['m62Hud', 'm66Coach', 'm66MissionChip', 'm62ReviewCard', 'toast', 'm61FloorRail', 'alertStrip', 'm63SlotBar', 'm34CtxBar', 'm66TalentToast', 'm6713HelpBtn', 'm6710InfoCard'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]); if (!el) continue;
           if (el.hidden) continue;

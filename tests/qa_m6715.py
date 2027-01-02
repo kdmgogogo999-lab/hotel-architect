@@ -40,7 +40,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m6715_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.15'
+BUILD = 'M6.7.16'
 
 sys.path.insert(0, str(PROJ / 'tests'))
 import m663_store_rc_qa as m663qa
@@ -173,7 +173,7 @@ def scenario_s0_static(report):
         'atlas_frames_in_bounds': in_bounds,
         'atlas_pixel_motion': pixel_ok,
         'portrait_embedded': ('spatherapist:' in m661) and ("spatherapist: 'spatherapist'" in m661) and ('카피바라' in m661),
-        'notes_v6715': all(t in v6715 for t in ["v: 'v6.7.15', latest: true", '스파 테라피스트', '카피바라', '케어', '+20%', '문', '❓']),
+        'notes_v6715': all(t in v6715 for t in ["v: 'v6.7.15', latest: false", '스파 테라피스트', '카피바라', '케어', '+20%', '문', '❓']),
         'notes_v6714_latest_false': "v: 'v6.7.14', latest: false" in v6714,
         'notes_order': m673.index("v: 'v6.7.15'") < m673.index("v: 'v6.7.14'") < m673.index("v: 'v6.7.13'"),
         'm664_capture_kept': all(t in m664 for t in ['var M664_CAPTURE_BTN_ENABLED = true;', 'm664-capture-btn', 'm664PreviewBtn', "btn.setAttribute('aria-hidden', 'true')"]) and ('m664TabSky' in m664),

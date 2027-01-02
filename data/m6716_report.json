@@ -1,0 +1,986 @@
+{
+ "build": "M6.7.16",
+ "at": "2027-01-02T19:42:30",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m6716_injected": true,
+   "m6716_tokens": true,
+   "m6716_cats": true,
+   "m6716_no_storage": true,
+   "m6716_no_debug": true,
+   "m52_frame_export": true,
+   "m52_dancehall_map": true,
+   "m63_pill_obstacle": true,
+   "m6713_chips_margin": true,
+   "m6713_build": true,
+   "view_gauge_icons": true,
+   "notes_v6716": true,
+   "notes_v6715_latest_false": true,
+   "notes_order": true,
+   "notes_no_spoiler": true,
+   "m664_capture_kept": true,
+   "promo_untouched": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "no_new_save_key": true,
+   "before_index_exists": true,
+   "notes_file": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "clean_scan_pass": true
+  },
+  "index_bytes": 3607519,
+  "clean_scan": {
+   "file_count": 24,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "zone": "z_254",
+  "rect": [
+   23,
+   10,
+   28,
+   12
+  ],
+  "staged": [
+   {
+    "gid": "g_2981",
+    "table": "i_249",
+    "x": 28,
+    "y": 12,
+    "zid": "z_254",
+    "seat": 1,
+    "dish": "d15"
+   },
+   {
+    "gid": "g_3019",
+    "table": "i_249",
+    "x": 28,
+    "y": 12,
+    "zid": "z_254",
+    "seat": 0,
+    "dish": "d21"
+   },
+   {
+    "gid": "g_3032",
+    "table": "i_250",
+    "x": 23,
+    "y": 10,
+    "zid": "z_254",
+    "seat": 0,
+    "dish": "d32"
+   }
+  ],
+  "stagedN": 3,
+  "changed_px": 7396,
+  "snap": {
+   "draws": {
+    "rest": 83,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0,
+    "virtual": 0
+   },
+   "bubblesShown": {
+    "rest": 1,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   },
+   "bubbleMaxScreen": 1,
+   "bubbleMaxFac": 1,
+   "partMaxScreen": 9,
+   "partMaxFac": 9,
+   "vdraw": 0,
+   "emitters": {
+    "rest": 3,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  },
+  "bubbles": [],
+  "after": {
+   "lifeCount": 0,
+   "bubbleNow": 0,
+   "cats": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  }
+ },
+ "S2": {
+  "zone": "z_917",
+  "rect": [
+   3,
+   3,
+   7,
+   5
+  ],
+  "staged": [
+   {
+    "gid": "g_2918",
+    "inst": "i_913",
+    "item": "BAR02"
+   },
+   {
+    "gid": "g_2926",
+    "inst": "i_914",
+    "item": "BAR02"
+   }
+  ],
+  "stagedN": 2,
+  "changed_px": 1003,
+  "snap": {
+   "draws": {
+    "rest": 0,
+    "bar": 51,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0,
+    "virtual": 0
+   },
+   "bubblesShown": {
+    "rest": 0,
+    "bar": 2,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   },
+   "bubbleMaxScreen": 1,
+   "bubbleMaxFac": 1,
+   "partMaxScreen": 4,
+   "partMaxFac": 4,
+   "vdraw": 0,
+   "emitters": {
+    "rest": 0,
+    "bar": 2,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  },
+  "bubbles": [
+   {
+    "cat": "bar",
+    "text": "🥂 기분 좋은 한 잔",
+    "x0": 231,
+    "y0": 340,
+    "x1": 332,
+    "y1": 361
+   }
+  ],
+  "after": {
+   "lifeCount": 0,
+   "bubbleNow": 0,
+   "cats": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  }
+ },
+ "S3": {
+  "zone": "z_3089",
+  "rect": [
+   32,
+   10,
+   35,
+   12
+  ],
+  "staged": [
+   {
+    "gid": "g_2918",
+    "inst": "i_3084",
+    "item": "SPA02"
+   },
+   {
+    "gid": "g_2926",
+    "inst": "i_3084",
+    "item": "SPA02"
+   }
+  ],
+  "stagedN": 2,
+  "changed_px": 14546,
+  "snap": {
+   "draws": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 153,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0,
+    "virtual": 0
+   },
+   "bubblesShown": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 1,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   },
+   "bubbleMaxScreen": 1,
+   "bubbleMaxFac": 1,
+   "partMaxScreen": 12,
+   "partMaxFac": 12,
+   "vdraw": 0,
+   "emitters": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 2,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  },
+  "bubbles": [
+   {
+    "cat": "spa",
+    "text": "♨️ 아~ 좋다",
+    "x0": 128,
+    "y0": 212,
+    "x1": 199,
+    "y1": 233
+   }
+  ],
+  "after": {
+   "lifeCount": 0,
+   "bubbleNow": 0,
+   "cats": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  }
+ },
+ "S4": {
+  "zone": "z_2008",
+  "rect": [
+   20,
+   16,
+   23,
+   18
+  ],
+  "staged": [
+   {
+    "gid": "g_2943",
+    "inst": "i_2003",
+    "item": "GYM02"
+   },
+   {
+    "gid": "g_2881",
+    "inst": "i_2004",
+    "item": "GYM04"
+   }
+  ],
+  "stagedN": 2,
+  "changed_px": 5880,
+  "snap": {
+   "draws": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 55,
+    "dance": 0,
+    "sky": 0,
+    "virtual": 0
+   },
+   "bubblesShown": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 1,
+    "dance": 0,
+    "sky": 0
+   },
+   "bubbleMaxScreen": 1,
+   "bubbleMaxFac": 1,
+   "partMaxScreen": 4,
+   "partMaxFac": 4,
+   "vdraw": 0,
+   "emitters": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 2,
+    "dance": 0,
+    "sky": 0
+   }
+  },
+  "bubbles": [],
+  "after": {
+   "lifeCount": 0,
+   "bubbleNow": 0,
+   "cats": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  }
+ },
+ "S5": {
+  "zone": "z_3094",
+  "rect": [
+   21,
+   9,
+   26,
+   11
+  ],
+  "staged": [
+   {
+    "gid": "g_2943",
+    "inst": "i_3092",
+    "item": "DH02"
+   },
+   {
+    "gid": "g_2881",
+    "inst": "i_3092",
+    "item": "DH02"
+   },
+   {
+    "gid": "g_2926",
+    "inst": "i_3093",
+    "item": "DH01"
+   },
+   {
+    "gid": "g_2958",
+    "inst": "i_3093",
+    "item": "DH01"
+   },
+   {
+    "gid": "g_2961",
+    "inst": "i_3093",
+    "item": "DH01"
+   }
+  ],
+  "stagedN": 5,
+  "changed_px": 7351,
+  "snap": {
+   "draws": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 108,
+    "sky": 0,
+    "virtual": 0
+   },
+   "bubblesShown": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 2,
+    "sky": 0
+   },
+   "bubbleMaxScreen": 2,
+   "bubbleMaxFac": 2,
+   "partMaxScreen": 11,
+   "partMaxFac": 11,
+   "vdraw": 0,
+   "emitters": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 3,
+    "sky": 0
+   }
+  },
+  "bubbles": [
+   {
+    "cat": "dance",
+    "text": "🕺 춤신춤왕!",
+    "x0": 94,
+    "y0": 307,
+    "x1": 171,
+    "y1": 328
+   }
+  ],
+  "after": {
+   "lifeCount": 0,
+   "bubbleNow": 0,
+   "cats": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  }
+ },
+ "S6": {
+  "zone": "z_1708",
+  "rect": [
+   2,
+   3,
+   7,
+   5
+  ],
+  "staged": [
+   {
+    "gid": "g_2978",
+    "inst": "i_1703",
+    "item": "SK01"
+   },
+   {
+    "gid": "g_2980",
+    "inst": "i_1704",
+    "item": "SK03"
+   },
+   {
+    "gid": "g_3027",
+    "inst": "i_1704",
+    "item": "SK03"
+   },
+   {
+    "gid": "g_3053",
+    "inst": "i_1705",
+    "item": "SK02"
+   },
+   {
+    "gid": "g_2881",
+    "inst": "i_1705",
+    "item": "SK02"
+   },
+   {
+    "gid": "g_2926",
+    "inst": "i_1706",
+    "item": "SK02"
+   }
+  ],
+  "stagedN": 8,
+  "changed_px": 3016,
+  "snap": {
+   "draws": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 164,
+    "virtual": 80
+   },
+   "bubblesShown": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 2
+   },
+   "bubbleMaxScreen": 1,
+   "bubbleMaxFac": 1,
+   "partMaxScreen": 8,
+   "partMaxFac": 8,
+   "vdraw": 80,
+   "emitters": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 3
+   }
+  },
+  "bubbles": [],
+  "after": {
+   "lifeCount": 0,
+   "bubbleNow": 0,
+   "cats": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  },
+  "full": {
+   "staged": {
+    "gym": 2,
+    "dancehall": 5,
+    "skylounge": 8
+   },
+   "bubbleMaxScreen": 1,
+   "bubbleMaxFac": 1,
+   "partMaxScreen": 23,
+   "partMaxFac": 11,
+   "emitters": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 2,
+    "dance": 3,
+    "sky": 3
+   },
+   "bubblesShown": {
+    "rest": 0,
+    "bar": 0,
+    "spa": 0,
+    "gym": 2,
+    "dance": 2,
+    "sky": 4
+   },
+   "bubbleIcons": 0,
+   "skips": null
+  },
+  "floorSwitch": {
+   "bubsCleared": {
+    "bubKeys": [],
+    "trKeys": [],
+    "bubbleNow": 0,
+    "bubblesShown": {
+     "rest": 0,
+     "bar": 0,
+     "spa": 0,
+     "gym": 2,
+     "dance": 2,
+     "sky": 4
+    }
+   },
+   "cleanups": 19,
+   "cleanedBubbles": 2,
+   "activeAfter": {
+    "rest": 2,
+    "bar": 0,
+    "spa": 0,
+    "gym": 0,
+    "dance": 0,
+    "sky": 0
+   }
+  },
+  "reload": {
+   "frames_1s": 44,
+   "raf_1s": 43,
+   "draws_total": 1765,
+   "draws_per_frame": 20.1,
+   "bubbleNow": 0,
+   "bubKeys": [
+    "dance|z_3094",
+    "gym|z_2008",
+    "sky|z_3101"
+   ],
+   "vdraw": 352,
+   "lifeCount": 15,
+   "bubbleMaxScreen": 0,
+   "bubbleMaxFac": 0
+  }
+ },
+ "S7": {
+  "360x640": {
+   "forced": true,
+   "stable": {
+    "btn": [
+     8,
+     205,
+     52,
+     249
+    ],
+    "btnTop": "126px",
+    "hits": [],
+    "pills": 2,
+    "pillHits": [
+     {
+      "text": "✨ 복도 연장 · 450원",
+      "box": [
+       255,
+       374,
+       360,
+       408
+      ]
+     },
+     {
+      "text": "✨ 방 11 · 400원",
+      "box": [
+       220,
+       312,
+       308,
+       346
+      ]
+     }
+    ]
+   },
+   "toggle": [
+    {
+     "hits": [],
+     "btnTop": "122px",
+     "pills": 2,
+     "coachVisible": true
+    },
+    {
+     "hits": [],
+     "btnTop": "122px",
+     "pills": 2,
+     "coachVisible": true
+    },
+    {
+     "hits": [],
+     "btnTop": "122px",
+     "pills": 2,
+     "coachVisible": true
+    }
+   ],
+   "sweep": [
+    {
+     "cam": [
+      12,
+      14,
+      120
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "122px"
+    },
+    {
+     "cam": [
+      20,
+      14,
+      120
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "126px"
+    },
+    {
+     "cam": [
+      28,
+      14,
+      120
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "126px"
+    },
+    {
+     "cam": [
+      30,
+      10,
+      90
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "126px"
+    },
+    {
+     "cam": [
+      16,
+      10,
+      160
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "126px"
+    }
+   ]
+  },
+  "384x640": {
+   "forced": true,
+   "stable": {
+    "btn": [
+     8,
+     198,
+     52,
+     242
+    ],
+    "btnTop": "117px",
+    "hits": [],
+    "pills": 2,
+    "pillHits": [
+     {
+      "text": "✨ 복도 연장 · 450원",
+      "box": [
+       279,
+       373,
+       384,
+       407
+      ]
+     },
+     {
+      "text": "✨ 방 11 · 400원",
+      "box": [
+       244,
+       311,
+       332,
+       345
+      ]
+     }
+    ]
+   },
+   "toggle": [
+    {
+     "hits": [],
+     "btnTop": "110px",
+     "pills": 2,
+     "coachVisible": true
+    },
+    {
+     "hits": [],
+     "btnTop": "113px",
+     "pills": 2,
+     "coachVisible": true
+    },
+    {
+     "hits": [],
+     "btnTop": "113px",
+     "pills": 2,
+     "coachVisible": true
+    }
+   ],
+   "sweep": [
+    {
+     "cam": [
+      12,
+      14,
+      120
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "114px"
+    },
+    {
+     "cam": [
+      20,
+      14,
+      120
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      28,
+      14,
+      120
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      30,
+      10,
+      90
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      16,
+      10,
+      160
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    }
+   ]
+  },
+  "384x824": {
+   "forced": true,
+   "stable": {
+    "btn": [
+     8,
+     198,
+     52,
+     242
+    ],
+    "btnTop": "117px",
+    "hits": [],
+    "pills": 2,
+    "pillHits": [
+     {
+      "text": "✨ 복도 연장 · 450원",
+      "box": [
+       227,
+       465,
+       332,
+       499
+      ]
+     },
+     {
+      "text": "✨ 방 11 · 400원",
+      "box": [
+       244,
+       403,
+       332,
+       437
+      ]
+     }
+    ]
+   },
+   "toggle": [
+    {
+     "hits": [],
+     "btnTop": "112px",
+     "pills": 2,
+     "coachVisible": true
+    },
+    {
+     "hits": [],
+     "btnTop": "112px",
+     "pills": 2,
+     "coachVisible": true
+    },
+    {
+     "hits": [],
+     "btnTop": "112px",
+     "pills": 2,
+     "coachVisible": true
+    }
+   ],
+   "sweep": [
+    {
+     "cam": [
+      12,
+      14,
+      120
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "114px"
+    },
+    {
+     "cam": [
+      20,
+      14,
+      120
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      28,
+      14,
+      120
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      30,
+      10,
+      90
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      16,
+      10,
+      160
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      24,
+      16,
+      100
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      8,
+      10,
+      100
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      34,
+      16,
+      80
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      18,
+      12,
+      140
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    },
+    {
+     "cam": [
+      26,
+      12,
+      140
+     ],
+     "hits": [],
+     "pills": 2,
+     "btnTop": "117px"
+    }
+   ]
+  }
+ },
+ "S8": {
+  "m6716_restaurant_bar_life.png": [
+   768,
+   1648,
+   946259
+  ],
+  "m6716_spa_gym_life.png": [
+   768,
+   1648,
+   1065578
+  ],
+  "m6716_dance_skylounge_life.png": [
+   768,
+   1648,
+   1335718
+  ]
+ }
+}

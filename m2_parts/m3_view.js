@@ -1110,6 +1110,9 @@
       if (g.state === 'using') {
         if (g.serviceType === 'spa') return { frac: fracOf(8), color: '#3fa8c9', icon: '♨️' };
         if (g.serviceType === 'gym') return { frac: fracOf(6), color: '#3f9a6c', icon: '🏋️' };
+        /* M6.7.16 — 댄스홀·스카이라운지도 제 시설 아이콘 게이지로 (🍽️ 로 보이던 것) */
+        if (g.serviceType === 'dancehall') return { frac: fracOf(6), color: '#a05ad0', icon: '🪩' };
+        if (g.serviceType === 'skylounge') return { frac: fracOf(6), color: '#e08a5a', icon: '🌇' };
         return { frac: fracOf(6), color: '#f08a2e', icon: '🍽️' };
       }
       return null;
@@ -2255,7 +2258,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.7.15', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.7.16', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

@@ -13,7 +13,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var B = 'M6.7.15';
+    var B = 'M6.7.16';
     var BTN_ID = 'm6713HelpBtn';
     var MODAL_ID = 'm6713HelpModal';
     var BODY_ID = 'm6713HelpBody';
@@ -193,6 +193,9 @@
         consider(document.getElementById('m62ReviewCard'));
         consider(document.getElementById('m6710InfoCard'));
         consider(document.getElementById('m66TalentToast'));
+        /* M6.7.16 [뮤즈 #701 P2] — 좌측으로 올라오는 하단 칩(추천 방 자리 바·컨텍스트 바)과도 최소 여백 확보 */
+        consider(document.getElementById('m63SlotBar'), 4);
+        consider(document.getElementById('m34CtxBar'), 4);
         top = Math.round(top);
         var cur = btn.style.top;
         if (cur !== (top + 'px')) btn.style.top = top + 'px';

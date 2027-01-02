@@ -38,7 +38,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m676_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.15'  # M6.7.10에서 최신 빌드 태그 동기화
+BUILD = 'M6.7.16'  # M6.7.10에서 최신 빌드 태그 동기화
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 CAL = '📅'
