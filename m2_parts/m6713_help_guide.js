@@ -13,7 +13,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var B = 'M6.7.13';
+    var B = 'M6.7.14';
     var BTN_ID = 'm6713HelpBtn';
     var MODAL_ID = 'm6713HelpModal';
     var BODY_ID = 'm6713HelpBody';
@@ -22,10 +22,10 @@
     /* 아이콘 + 이름 + 한 줄 쉬운 설명 (섹션 4개) */
     var SECTIONS = [
       { id: 'top', icon: '📱', title: '상단 상태 바', items: [
-        { ico: '📅', name: '날짜 · 시간', desc: '게임 안 날짜와 시각이에요. 탭하면 하루 120초와 다음 정산까지 남은 시간을 알려줘요.' },
+        { icoTxt: '1일', badge: 'date', name: '날짜 · 시간', desc: '게임 안 날짜와 시각이에요. 탭하면 하루 120초와 다음 정산까지 남은 시간을 알려줘요.' },
         { ico: '💰', name: '보유 코인', desc: '지금 가진 돈이에요. 탭하면 오늘 매출과 지출을 한눈에 볼 수 있어요.' },
         { ico: '⭐', name: '평판', desc: '호텔 별점(5점 만점)과 리뷰 수예요. 별점이 높을수록 더 높은 등급의 손님이 찾아와요.' },
-        { ico: '🏨', name: '객실 · 투숙객 · 대기 팀', desc: '객실 사용/전체 · 호텔에 있는 손님 수 · 입구에서 기다리는 팀 수를 차례로 보여줘요.' },
+        { ico: '🏨', name: '객실 · 투숙객 · 대기 팀', desc: '객실 사용/전체 · 손님 현재/누적(🏨4/10 · 👥26/312명) · 기다리는 팀 수 순서예요. 👥 앞은 지금 있는 손님, 뒤는 누적 체크인 수예요.' },
         { ico: '⏸', icoTxt: '⏸ 1x', name: '일시정지 · 1배속', desc: '⏸를 누르면 게임이 멈추고, 1x를 누르면 다시 1배속으로 움직여요.' },
         { ico: '🍁', name: '계절', desc: '봄·여름·가을·겨울이 7일씩 돌아가요. 탭하면 계절별 손님 수요와 전기료를 볼 수 있어요.' },
         { ico: '🎯', name: '단계 로드맵 배지', desc: '지금 몇 단계인지 보여줘요. 탭하면 1~6단계 미션 로드맵이 열려요.' },
@@ -117,6 +117,8 @@
           'justify-content:center;border-radius:9px;background:linear-gradient(180deg,#fff8ea,#f9ead0);border:1px solid #e8d2ab;' +
           'font-size:16px;line-height:1;white-space:nowrap;}' +
           '#m6713HelpModal .m6713-ico.txt{font-family:Pretendard,"Noto Sans KR",sans-serif;font-size:10px;font-weight:900;color:#6b4a22;letter-spacing:-.3px;}' +
+          '#m6713HelpModal .m6713-ico.date{font-family:Jua,Pretendard,sans-serif;font-size:11.5px;font-weight:900;color:#8a4b12;letter-spacing:-.3px;' +
+          'background:linear-gradient(180deg,#fff3cf,#ffd98f);border:1px solid #e0ae5a;}' +
           '#m6713HelpModal .m6713-ico.star{font-size:9px;color:#c98a1a;letter-spacing:-.5px;}' +
           '#m6713HelpModal .m6713-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px;}' +
           '#m6713HelpModal .m6713-name{font-size:12.5px;font-weight:800;color:#3a2a20;line-height:1.3;}' +
@@ -141,7 +143,7 @@
           '<div class="m6713-sec-h"><span aria-hidden="true">' + s.icon + '</span>' + esc(s.title) + '</div>';
         for (j = 0; j < s.items.length; j++) {
           var it = s.items[j];
-          var icoCls = 'm6713-ico' + (it.icoTxt ? ' txt' : '') + (it.ico === '★★★★' ? ' star' : '');
+          var icoCls = 'm6713-ico' + (it.icoTxt ? ' txt' : '') + (it.ico === '★★★★' ? ' star' : '') + (it.badge === 'date' ? ' date' : '');
           var ico = it.icoTxt ? it.icoTxt : it.ico;
           h += '<div class="m6713-item" data-m6713item="' + s.id + '-' + (j + 1) + '">' +
             '<span class="' + icoCls + '" aria-hidden="true">' + esc(ico) + '</span>' +
@@ -153,22 +155,39 @@
       return h;
     }
 
-    /* ---------- ? 도움말 버튼 (게임 화면 왼쪽 위 · 경고 알림 줄 아래) ---------- */
+    /* ---------- ? 도움말 버튼 (게임 화면 왼쪽 위 · ⚠ 알림 + 몽글 칩 줄 + 목표 알약 아래) ---------- */
     function layoutHelpBtn() {
       try {
         var vp = document.getElementById('viewport'); var btn = document.getElementById(BTN_ID);
         if (!vp || !btn) return;
         var vr = vp.getBoundingClientRect();
         var top = 30;
-        var strip = document.getElementById('alertStrip');
-        if (strip) {
-          var sr = strip.getBoundingClientRect();
-          if (sr.height > 2) {
-            var bottomRel = Math.round(sr.bottom - vr.top);
-            /* 경고 알림이 2줄로 넘치면 그 아래로 내려 겹침 0 */
-            top = Math.max(30, bottomRel + 6);
-          }
+        var COL_L = 6, COL_R = 56;    /* ? 버튼이 쓰는 왼쪽 열(뷰포트 기준 x 8..52) */
+        function consider(el, pad) {
+          try {
+            if (!el || el === btn || el === vp) return;
+            var cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity || '1') < 0.05) return;
+            var r = el.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2) return;
+            if (r.bottom <= vr.top + 2 || r.top >= vr.top + vr.height - 2) return;
+            /* 왼쪽 열과 가로로 겹치는 요소만 (오른쪽 툴바·중앙 카드 등은 제외) */
+            if (r.right <= vr.left + COL_L || r.left >= vr.left + COL_R) return;
+            var bottomRel = r.bottom - vr.top;
+            if (bottomRel > 4 && bottomRel < vr.height * 0.62) {
+              var want = bottomRel + (pad === undefined ? 6 : pad);
+              if (want > top) top = want;
+            }
+          } catch (eC) {}
         }
+        /* 왼쪽 위에 쌓이는 실제 UI 높이를 순서대로 계산한다 (M6.7.14 — 몽글 칩 줄·목표 알약을 덮던 P2 수정) */
+        consider(document.getElementById('alertStrip'));      /* ⚠ 경고 칩 줄 */
+        consider(document.getElementById('m62Hud'));          /* ✨ 몽글 칩 줄 + 🎯 목표 알약 */
+        consider(document.getElementById('m62GoalChip'));
+        consider(document.getElementById('m59SeasonBanner'));
+        consider(document.getElementById('m46ZoneToggle'));
+        consider(document.getElementById('m66Coach'));        /* 코칭 카드가 떠 있으면 그 아래로 */
+        top = Math.round(top);
         var cur = btn.style.top;
         if (cur !== (top + 'px')) btn.style.top = top + 'px';
         /* ⚠ 목록 팝업도 ? 버튼 아래에서 열리게 (겹침 0) */

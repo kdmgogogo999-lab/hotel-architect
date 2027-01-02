@@ -2821,10 +2821,14 @@
       var stats = document.querySelector('.toprow .stats');
       var toprow = document.querySelector('.toprow');
       if (!stats || !toprow) return;
-      var need = stats.scrollWidth > stats.clientWidth + 1;
-      if (!need && eb) { var pr = pill.getBoundingClientRect(); var er = eb.getBoundingClientRect(); if (pr.right > er.left - 1) need = true; }
-      var changed = false;
-      if (need && !toprow.classList.contains('m61-hud1c')) { toprow.classList.add('m61-hud1c'); changed = true; }
+      /* M6.7.14 [#20616/#20649] — 한 줄에 모자라면 단계별 컴팩트(hud1c → hud1d → hud1e)로 잘림 0px 유지 */
+      var changed = false, tiers = ['m61-hud1c', 'm61-hud1d', 'm61-hud1e'];
+      for (var ti = 0; ti < tiers.length; ti++) {
+        var nx = stats.scrollWidth > stats.clientWidth + 1;
+        if (!nx && eb) { var prT = pill.getBoundingClientRect(), erT = eb.getBoundingClientRect(); if (prT.right > erT.left - 1) nx = true; }
+        if (!nx) break;
+        if (!toprow.classList.contains(tiers[ti])) { toprow.classList.add(tiers[ti]); changed = true; }
+      }
       if (changed) { try { if (window.__HA_M42__ && typeof __HA_M42__.layout === 'function') __HA_M42__.layout(); } catch (eL) {} }
     } catch (e) {}
   }

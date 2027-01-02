@@ -37,7 +37,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m6713_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.13'
+BUILD = 'M6.7.14'
 SPOILER = ('도시 키우기', '도시')
 
 sys.path.insert(0, str(PROJ / 'tests'))
@@ -98,9 +98,9 @@ def scenario_s0_static(report):
         'no_new_save_key': ('ha_m6713' not in html) and ('ha_m6713' not in part) and ('ha_m6713' not in m673),
         'no_spoiler_part': all(s not in part for s in SPOILER),
         'no_spoiler_notes': all(s not in v6713 for s in SPOILER),
-        'notes_v6713': all(t in v6713 for t in ["v: 'v6.7.13', latest: true", '? 도움말', '아이콘 · 화면 설명서', '상단 상태 바', '오른쪽 툴바', '하단 버튼']),
+        'notes_v6713': all(t in v6713 for t in ["v: 'v6.7.13', latest: false", '? 도움말', '아이콘 · 화면 설명서', '상단 상태 바', '오른쪽 툴바', '하단 버튼']),
         'notes_v6712_latest_false': "v: 'v6.7.12', latest: false" in v6712 and "v: 'v6.7.12', latest: false" in m673,
-        'notes_order': m673.index("v: 'v6.7.13'") < m673.index("v: 'v6.7.12'") < m673.index("v: 'v6.7.11'") < m673.index("v: 'v6.7.10'") < m673.index("v: 'v6.7.9'"),
+        'notes_order': m673.index("v: 'v6.7.14'") < m673.index("v: 'v6.7.13'") < m673.index("v: 'v6.7.12'") < m673.index("v: 'v6.7.11'") < m673.index("v: 'v6.7.10'") < m673.index("v: 'v6.7.9'"),
         'roadmap_p2_ready': all(t in m6712 for t in ['✨ 준비 완료', 'ready6', 'toFixed(1)', '평판']) and ('.m6712-rm-badge.ready' in cssx) and ('.m6712-rm-row.ready' in cssx),
         'm674_modal_guard': '#m6713HelpModal:not([hidden])' in m674,
         'm678_modal_guard': "'#m6713HelpModal'" in m678,

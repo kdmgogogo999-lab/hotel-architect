@@ -16,7 +16,7 @@
   (function () {
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    var B = 'M6.7.13';
+    var B = 'M6.7.14';
     var M = window.__HA_M6710__ = window.__HA_M6710__ || {};
     M.build = B;
     M.stats = M.stats || { expands: 0, shiftAll: 0, normFix: 0, cards: 0, closedX: 0, closedDim: 0, closedAuto: 0, taps: { day: 0, money: 0, guest: 0, att: 0, warn: 0, grass: 0, slot: 0, logo: 0 }, errors: 0 };
@@ -308,11 +308,18 @@
         }
       } catch (e) {}
       var pill = document.getElementById('guestPill');
-      showInfo('guest', { icon: '🏨', title: '이 층 객실 ' + validRooms + '개 중 ' + Math.min(validRooms, inRoom + toRoom) + '개 사용 중',
+      var hh = null;
+      try { if (window.__HA_M65__ && typeof __HA_M65__.hud === 'function') hh = __HA_M65__.hud(); } catch (eH1) {}
+      try { if (!hh && window.__HA_M60__ && typeof __HA_M60__.hud === 'function') hh = __HA_M60__.hud(); } catch (eH2) {}
+      var roomsN = hh ? (hh.rooms || 0) : 0, opN = hh ? (hh.op || 0) : validRooms;
+      var curN = hh ? (typeof hh.totalGuests === 'number' ? hh.totalGuests : (hh.pax || 0)) : inRoom;
+      var teamsN = hh ? (hh.teams || 0) : 0;
+      var chk = 0; try { chk = Math.max(0, Math.round(Number((G.stats && G.stats.checkins) || 0))); } catch (eCk) {}
+      showInfo('guest', { icon: '🏨', title: '객실 ' + roomsN + '/' + opN + ' · 현재 투숙 ' + curN + '명',
         lines: [
-          '투숙 ' + inRoom + '명 · 방으로 가는 중 ' + toRoom + '명 · 시설 이용 ' + svc + '명 · 프런트 대기 ' + wait + '명.',
-          '오늘까지 총 체크인 <b>' + num((G.stats && G.stats.checkins) || 0) + '명</b> · 누적 리뷰 ' + num((G.stats && G.stats.reviewsTotal) || 0) + '개.',
-          (validRooms === 0 ? '아직 객실이 없어요 — [＋ 방]으로 첫 방을 지어 보세요.' : '빈 방이 없으면 손님이 그냥 돌아가요 — 방을 하나 더 지어 보세요.')
+          '객실 <b>' + roomsN + '/' + opN + '</b> · 현재 투숙 <b>' + curN + '명</b> / 누적 <b>' + num(chk) + '명</b> · 대기 <b>' + teamsN + '팀</b>.',
+          '방으로 가는 중 ' + toRoom + '명 · 시설 이용 ' + svc + '명 · 프런트 대기 ' + wait + '명 · 누적 리뷰 ' + num((G.stats && G.stats.reviewsTotal) || 0) + '개.',
+          (opN === 0 ? '아직 객실이 없어요 — [＋ 방]으로 첫 방을 지어 보세요.' : '빈 방이 없으면 손님이 그냥 돌아가요 — 방을 하나 더 지어 보세요.')
         ] });
     }
     document.addEventListener('click', function (ev) {

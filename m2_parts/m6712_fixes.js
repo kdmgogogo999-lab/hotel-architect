@@ -14,7 +14,7 @@
   (function () {
     'use strict';
     if (typeof window === 'undefined') return;
-    var B = 'M6.7.13';
+    var B = 'M6.7.14';
     var M = window.__HA_M6712__ = window.__HA_M6712__ || {};
     M.build = B;
     M.stats = M.stats || {
@@ -176,105 +176,172 @@
       } catch (eW) {}
     })();
 
-    /* ======================================================================
-     * 3) 4성급 호텔 — 1F 입구 회전문 (기존 입구 아치 위에 유리·골드 회전문)
-     *    m3_view 의 __HA_M59_DRAW__.decor('arch') 훅을 감싼다.
-     * ==================================================================== */
-    function m6712Ell(cx, cy, rx, ry, ang) { return { x: cx + Math.cos(ang) * rx, y: cy + Math.sin(ang) * ry }; }
+    /* 3) 4성급 1F 정문 회전문 (M6.7.14) — 로비와 바깥을 잇는 실제 정문 타일을 찾아 문 정중앙에(벽 방향 골드 문틀 · 깊이 정렬 · 확장 추종) */
+    var M6714_DOOR_CACHE = { key: '', door: null };
+    function m6714FindEntranceDoor() {
+      try {
+        if (!G || !G.tiles || !G.zones) return null;
+        var cols = G.cols | 0, rows = G.rows | 0, NB = [[0, -1], [0, 1], [-1, 0], [1, 0]], i, k, x, y;
+        var ex = (G.entry && typeof G.entry.x === 'number') ? G.entry.x : (cols >> 1);
+        var ey = (G.entry && typeof G.entry.y === 'number') ? G.entry.y : (rows - 1);
+        function outCell(x0, y0) {
+          if (x0 < 0 || y0 < 0 || x0 >= cols || y0 >= rows) return false;
+          var t = G.tiles[y0][x0]; if (!t || t.wall || t.door) return false;
+          var zn = null; try { zn = (typeof zoneAt === 'function') ? zoneAt(x0, y0) : null; } catch (e0) {}
+          return !zn;
+        }
+        function sc(x0, y0, ox, oy) { var vx = ex - x0, vy = ey - y0; return (Math.abs(vx) + Math.abs(vy)) + ((ox * vx + oy * vy) > 0 ? 0 : 1000); }
+        var key = cols + 'x' + rows + '|e' + ex + ',' + ey, lobbies = [];
+        for (i = 0; i < G.zones.length; i++) { var z0 = G.zones[i]; if (z0 && z0.type === 'lobby') { lobbies.push(z0); key += '|L' + z0.x1 + ',' + z0.y1 + ',' + z0.x2 + ',' + z0.y2; } }
+        for (i = 0; i < lobbies.length; i++) { var lz = lobbies[i];
+          for (y = lz.y1 - 1; y <= lz.y2 + 1; y++) for (x = lz.x1 - 1; x <= lz.x2 + 1; x++) {
+            if (x >= 0 && y >= 0 && x < cols && y < rows && G.tiles[y][x] && G.tiles[y][x].door) key += 'D' + x + ',' + y;
+          }
+        }
+        if (M6714_DOOR_CACHE.key === key) return M6714_DOOR_CACHE.door;
+        var best = null, bestScore = 1e9;
+        for (i = 0; i < lobbies.length; i++) {
+          var lz2 = lobbies[i];
+          for (y = lz2.y1 - 1; y <= lz2.y2 + 1; y++) for (x = lz2.x1 - 1; x <= lz2.x2 + 1; x++) {
+            if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
+            var t = G.tiles[y][x]; if (!t || !t.door) continue;
+            for (k = 0; k < 4; k++) {
+              var ix = x + NB[k][0], iy = y + NB[k][1];
+              if (ix < lz2.x1 || ix > lz2.x2 || iy < lz2.y1 || iy > lz2.y2) continue;
+              var ox = -NB[k][0], oy = -NB[k][1];
+              if (!outCell(x + ox, y + oy)) continue;
+              var s = sc(x, y, ox, oy);
+              if (s < bestScore) { bestScore = s; best = { x: x, y: y, horiz: (NB[k][1] !== 0), outX: x + ox, outY: y + oy, outDx: ox, outDy: oy, zoneId: lz2.id || null, source: 'lobby' }; }
+            }
+          }
+        }
+        if (!best) {
+          for (y = 0; y < rows; y++) for (x = 0; x < cols; x++) {
+            var t2 = G.tiles[y][x]; if (!t2 || !t2.door) continue;
+            for (k = 0; k < 4; k++) {
+              var ox2 = -NB[k][0], oy2 = -NB[k][1];
+              if (!outCell(x + ox2, y + oy2)) continue;
+              var s2 = sc(x, y, ox2, oy2) + 0.5;
+              if (s2 < bestScore) { bestScore = s2; best = { x: x, y: y, horiz: (NB[k][1] !== 0), outX: x + ox2, outY: y + oy2, outDx: ox2, outDy: oy2, zoneId: null, source: 'fallback' }; }
+            }
+          }
+        }
+        M6714_DOOR_CACHE = { key: key, door: best };
+        return best;
+      } catch (e) { return null; }
+    }
+    M.entranceDoor = m6714FindEntranceDoor;
     function m6712DrawStar4Entrance(a) {
-      var ctx = a.ctx, sx = a.o.sx, sy = a.o.sy, sc = a.sc || 1, t = a.t || 0;
-      var V = window.__HA_VIEW3D__;
-      var fr = (V && typeof V.frame === 'function') ? V.frame('arch') : null;
-      if (fr) { try { var f = fr.f; ctx.drawImage(fr.im, f[1], f[2], f[3], f[4], sx - f[5] * sc, sy - f[6] * sc, f[3] * sc, f[4] * sc); } catch (eA) {} }
-      var T = 96 * sc;
-      var cx = sx, base = sy + T * 0.04;
-      var rx = T * 0.44, ry = T * 0.20, hh = T * 0.80;
-      var topY = base - hh;
+      var ctx = a.ctx, proj = a.project, T = 96 * (a.sc || 1), t = a.t || 0, sx = a.sx, sy = a.sy, horiz = !!a.horiz;
+      var syScale = (typeof a.syScale === 'number' && a.syScale > 0) ? a.syScale : 1;
+      var wx = a.x + 0.5, wz = a.y + 0.5, ux = horiz ? 1 : 0, uz = horiz ? 0 : 1, nx = horiz ? 0 : 1, nz = horiz ? 1 : 0;
+      function WQ(du, dn, wy) { return proj(wx + du * ux + dn * nx, wy, wz + du * uz + dn * nz); }
+      function path(pts) { ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.closePath(); }
+      function quad(pts, fill, stroke, lw) { path(pts); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+      function ln(x1, y1, x2, y2, col, lw) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+      function arcs(x1, y1, qx, qy, x2, y2, col, lw) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(qx, qy, x2, y2); ctx.stroke(); }
+      function ell(x, y, rx0, ry0, fill, col, lw) { ctx.beginPath(); ctx.ellipse(x, y, rx0, ry0, 0, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (col) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); } }
+      var cx = sx, base = sy + T * 0.03, rx = T * 0.275, ry = rx * 0.62, hh = T * 0.62, topY = base - hh;
+      var hp = T * 0.79, pL = WQ(-0.44, 0, 0), pR = WQ(0.44, 0, 0), topM = ((pL.y + pR.y) / 2) - hp;
       ctx.save();
       try {
-        /* 회전문 드럼(통유리 원통) */
+        if (syScale !== 1) { ctx.translate(cx, sy); ctx.scale(1, syScale); ctx.translate(-cx, -sy); }
+        quad([WQ(-0.44, -0.21, 0.03), WQ(0.44, -0.21, 0.03), WQ(0.44, 0.21, 0.03), WQ(-0.44, 0.21, 0.03)], 'rgba(56,46,38,0.55)', 'rgba(228,184,98,0.92)', Math.max(1.2, 0.022 * T));
+        quad([WQ(-0.34, -0.14, 0.03), WQ(0.34, -0.14, 0.03), WQ(0.34, 0.14, 0.03), WQ(-0.34, 0.14, 0.03)], null, 'rgba(255,234,172,0.55)', Math.max(0.8, 0.012 * T));
+        ctx.lineCap = 'round';
+        var posts = [pL, pR], lwPost = Math.max(2.4, 0.075 * T), lwHi = Math.max(1, 0.024 * T);
+        for (var pi = 0; pi < 2; pi++) {
+          var p = posts[pi];
+          ln(p.x, p.y, p.x, p.y - hp, '#c9953a', lwPost);
+          ell(p.x, p.y - hp - 0.035 * T, Math.max(1.6, 0.042 * T), Math.max(1.6, 0.042 * T), 'rgba(255,238,180,0.98)');
+        }
+        ln(pL.x, pL.y - hp, pR.x, pR.y - hp, '#d9a441', Math.max(2.6, 0.07 * T));
+        ln(pL.x, pL.y - hp - 0.022 * T, pR.x, pR.y - hp - 0.022 * T, 'rgba(255,236,170,0.95)', lwHi);
+        var apexY = topM - 0.17 * T;
+        arcs(pL.x, pL.y - hp, cx, apexY, pR.x, pR.y - hp, '#d9a441', Math.max(2.2, 0.055 * T));
+        arcs(pL.x, pL.y - hp - 0.02 * T, cx, apexY - 0.02 * T, pR.x, pR.y - hp - 0.02 * T, 'rgba(255,236,170,0.9)', Math.max(0.9, 0.02 * T));
+        ell(cx, base, rx, ry, null, 'rgba(255,226,150,0.7)', Math.max(1, 0.03 * T));
         var g = ctx.createLinearGradient(cx, topY, cx, base);
-        g.addColorStop(0, 'rgba(222,246,255,0.78)');
-        g.addColorStop(0.5, 'rgba(150,210,244,0.42)');
-        g.addColorStop(1, 'rgba(108,170,226,0.58)');
-        ctx.beginPath();
-        ctx.moveTo(cx - rx, topY);
-        ctx.lineTo(cx - rx, base);
-        for (var k = 0; k <= 14; k++) { var p = m6712Ell(cx, base, rx, ry, Math.PI - (k / 14) * Math.PI); ctx.lineTo(p.x, p.y); }
-        ctx.lineTo(cx + rx, topY);
-        ctx.closePath();
+        g.addColorStop(0, 'rgba(222,246,255,0.80)'); g.addColorStop(0.5, 'rgba(150,210,244,0.44)'); g.addColorStop(1, 'rgba(108,170,226,0.60)');
+        ctx.beginPath(); ctx.moveTo(cx - rx, topY); ctx.lineTo(cx - rx, base);
+        for (var k = 0; k <= 14; k++) { var pba = Math.PI - (k / 14) * Math.PI; ctx.lineTo(cx + Math.cos(pba) * rx, base + Math.sin(pba) * ry); }
+        ctx.lineTo(cx + rx, topY); ctx.closePath();
         ctx.fillStyle = g; ctx.fill();
-        ctx.strokeStyle = 'rgba(255,236,190,0.96)'; ctx.lineWidth = Math.max(1.3, 0.045 * T); ctx.stroke();
-        /* 상단 유리 캡 */
-        ctx.beginPath(); ctx.ellipse(cx, topY, rx, ry, 0, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(232,248,255,0.58)'; ctx.fill();
-        ctx.strokeStyle = 'rgba(255,240,205,0.95)'; ctx.lineWidth = Math.max(1.1, 0.035 * T); ctx.stroke();
-        /* 회전 날개 4장 — 시간에 따라 계속 회전 */
-        var a0 = t * 1.9;
-        var wings = [];
-        for (var w = 0; w < 4; w++) {
-          var wa = a0 + w * Math.PI / 2;
-          var ex = cx + Math.cos(wa) * rx * 0.94;
-          var ey = Math.sin(wa) * ry * 0.94;
-          wings.push({ wa: wa, ex: ex, eyT: topY + ey, eyB: base + ey, s: Math.sin(wa) });
-        }
+        ctx.strokeStyle = 'rgba(255,236,190,0.96)'; ctx.lineWidth = Math.max(1.2, 0.038 * T); ctx.stroke();
+        ell(cx, topY, rx, ry, 'rgba(232,248,255,0.62)', 'rgba(255,240,205,0.95)', Math.max(1, 0.032 * T));
+        var a0 = t * 1.9, wings = [];
+        for (var w = 0; w < 4; w++) { var wa = a0 + w * Math.PI / 2; wings.push({ ex: cx + Math.cos(wa) * rx * 0.94, eyT: topY + Math.sin(wa) * ry * 0.94, eyB: base + Math.sin(wa) * ry * 0.94, s: Math.sin(wa) }); }
         wings.sort(function (u, v) { return u.s - v.s; });
-        for (var wi = 0; wi < wings.length; wi++) {
-          var wg = wings[wi];
-          var front = wg.s > 0;
-          ctx.beginPath();
-          ctx.moveTo(cx, topY + ry * 0.06);
-          ctx.lineTo(wg.ex, wg.eyT + ry * 0.06);
-          ctx.lineTo(wg.ex, wg.eyB + ry * 0.06);
-          ctx.lineTo(cx, base);
-          ctx.closePath();
-          ctx.fillStyle = front ? 'rgba(214,244,255,0.50)' : 'rgba(170,220,250,0.26)';
-          ctx.fill();
-          ctx.strokeStyle = front ? 'rgba(255,250,232,0.95)' : 'rgba(255,246,220,0.55)';
-          ctx.lineWidth = Math.max(1, 0.028 * T); ctx.stroke();
+        for (var wi = 0; wi < 4; wi++) {
+          var wg = wings[wi], front = wg.s > 0;
+          quad([{ x: cx, y: topY + ry * 0.06 }, { x: wg.ex, y: wg.eyT + ry * 0.06 }, { x: wg.ex, y: wg.eyB + ry * 0.06 }, { x: cx, y: base }],
+            front ? 'rgba(214,244,255,0.52)' : 'rgba(170,220,250,0.28)', front ? 'rgba(255,250,232,0.95)' : 'rgba(255,246,220,0.55)', Math.max(1, 0.026 * T));
         }
-        /* 중앙 축 골드 기둥 */
-        ctx.strokeStyle = 'rgba(226,176,74,0.95)'; ctx.lineWidth = Math.max(1.6, 0.055 * T); ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(cx, topY + ry * 0.06); ctx.lineTo(cx, base); ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,236,170,0.9)'; ctx.lineWidth = Math.max(0.8, 0.022 * T);
-        ctx.beginPath(); ctx.moveTo(cx - 0.01 * T, topY + ry * 0.06); ctx.lineTo(cx - 0.01 * T, base); ctx.stroke();
-        /* 골드 아치 캐노피 */
-        ctx.strokeStyle = '#d9a441'; ctx.lineWidth = Math.max(2.2, 0.075 * T);
-        ctx.beginPath(); ctx.ellipse(cx, topY - ry * 0.18, rx * 1.1, ry * 1.05, 0, Math.PI, 0); ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,232,160,0.95)'; ctx.lineWidth = Math.max(1, 0.03 * T);
-        ctx.beginPath(); ctx.ellipse(cx, topY - ry * 0.18 - 0.02 * T, rx * 1.1, ry * 1.05, 0, Math.PI, 0); ctx.stroke();
-        /* 상단 ★★★★ 4성급 골드 사인 */
-        var fs = Math.max(9, Math.round(0.24 * T));
-        ctx.font = '800 ' + fs + 'px Pretendard, sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        var ly = topY - ry * 1.55;
-        ctx.lineWidth = Math.max(2, fs * 0.24); ctx.strokeStyle = 'rgba(122,74,8,0.9)'; ctx.strokeText('★★★★', cx, ly);
-        ctx.fillStyle = '#ffe27a'; ctx.fillText('★★★★', cx, ly);
-        /* 좌우 골드 포스트 */
-        ctx.strokeStyle = '#c9953a'; ctx.lineWidth = Math.max(2, 0.06 * T); ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(cx - rx * 1.08, base - T * 0.02); ctx.lineTo(cx - rx * 1.08, topY - ry * 0.05); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(cx + rx * 1.08, base - T * 0.02); ctx.lineTo(cx + rx * 1.08, topY - ry * 0.05); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,238,180,0.95)';
-        ctx.beginPath(); ctx.arc(cx - rx * 1.08, topY - ry * 0.05 - 0.06 * T, Math.max(1.6, 0.05 * T), 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(cx + rx * 1.08, topY - ry * 0.05 - 0.06 * T, Math.max(1.6, 0.05 * T), 0, Math.PI * 2); ctx.fill();
+        ln(cx, topY + ry * 0.06, cx, base, 'rgba(226,176,74,0.95)', Math.max(1.4, 0.046 * T));
+        ln(cx - 0.008 * T, topY + ry * 0.06, cx - 0.008 * T, base, 'rgba(255,236,170,0.9)', Math.max(0.7, 0.018 * T));
+        ell(cx, topY, Math.max(1.4, 0.05 * T), Math.max(0.9, 0.03 * T), 'rgba(255,232,160,0.96)');
         ST.rotateFrames++;
+        M.lastRevolving = { doorX: a.x, doorY: a.y, horiz: horiz, cx: Math.round(cx * 100) / 100, cy: Math.round(base * 100) / 100,
+          anchorY: Math.round(sy * 100) / 100, rx: Math.round(rx * 100) / 100, ry: Math.round(ry * 100) / 100, topY: Math.round(topY * 100) / 100,
+          frames: ST.rotateFrames | 0, at: Date.now() };
       } catch (eD) { ST.errorCount++; }
       ctx.restore();
       return true;
     }
-    (function m6712WrapArch() {
+    window.__HA_M6712_DOOR_DRAW__ = function (a) {
       try {
-        var D59 = window.__HA_M59_DRAW__;
-        if (!D59 || typeof D59.decor !== 'function') return;
-        var oDec = D59.decor;
-        D59.decor = function (a) {
-          try {
-            if (a && a.o && a.o.key === 'arch' && M.star4On() && M.floorIdx() === 0) return m6712DrawStar4Entrance(a);
-          } catch (e0) { ST.errorCount++; }
-          try { return oDec(a); } catch (e1) { return false; }
-        };
-      } catch (eW) {}
-    })();
+        if (!a || !M.star4On() || M.floorIdx() !== 0) return false;
+        var d = M.entranceDoor();
+        if (!d || a.x !== d.x || a.y !== d.y) return false;
+        a.horiz = d.horiz;
+        return m6712DrawStar4Entrance(a);
+      } catch (e) { ST.errorCount++; return false; }
+    };
+    M.revolvingState = function () {
+      var d = null; try { d = M.entranceDoor(); } catch (e) {}
+      return { frames: ST.rotateFrames | 0, last: M.lastRevolving || null, door: d ? JSON.parse(JSON.stringify(d)) : null };
+    };
+
+    /* 3b) 4성급 입장 환영 토스트 (M6.7.14 #20584) — 상시 라벨 0 · 들어올 때 한 번만 3.5초 */
+    var M6714_WELCOME_MS = 3500, WEL = { inGame: false, welcomedSlot: null, show: false, until: 0, lastText: '' };
+    ST.welcomes = ST.welcomes | 0; M.welcomeMs = M6714_WELCOME_MS;
+    function m6714ShowStar4Welcome(name) {
+      try {
+        var nm = String(name || '').trim();
+        var txt = '★★★★ 4성급 호텔' + (nm ? (' 「' + nm + '」') : '') + ' — 어서 오세요!';
+        if (typeof showToast === 'function') {
+          showToast(txt);
+          /* m612 토스트 스택은 줄당 2초라 1.65초 뒤 같은 문구를 한 번 더 띄워 합쳐(=같은 줄 유지) 약 3.6초 보이게 */
+          try { if (WEL.t2) clearTimeout(WEL.t2); WEL.t2 = setTimeout(function () { try { showToast(txt); } catch (e0) {} }, 1650); } catch (e1) {}
+        }
+        WEL.show = true; WEL.until = Date.now() + M6714_WELCOME_MS; WEL.lastText = txt; ST.welcomes++;
+        M.lastWelcome = { at: Date.now(), slotId: WEL.welcomedSlot || null, text: txt, ms: M6714_WELCOME_MS };
+        return true;
+      } catch (e) { return false; }
+    }
+    function m6714WelcomeTick() {
+      try {
+        if (document.hidden) return;
+        var intro = false;
+        try { intro = (window.__HA_M34__ && typeof __HA_M34__.isIntroOpen === 'function') ? !!__HA_M34__.isIntroOpen() : false; } catch (eI) {}
+        if (intro) { WEL.inGame = false; WEL.welcomedSlot = null; return; }
+        var sid = null, nm = '';
+        try { var sl = (window.__HA_M34__ && typeof __HA_M34__.activeSlot === 'function') ? __HA_M34__.activeSlot() : null; if (sl) { sid = sl.id || null; nm = sl.name || ''; } } catch (eS) {}
+        var star4 = false; try { star4 = M.star4On(); } catch (eT) {}
+        if (!star4) { WEL.inGame = true; WEL.welcomedSlot = sid; return; }
+        if (!WEL.inGame) { WEL.inGame = true; WEL.welcomedSlot = null; }
+        if (WEL.welcomedSlot === sid) return;
+        WEL.welcomedSlot = sid; m6714ShowStar4Welcome(nm);
+      } catch (e) {}
+    }
+    try { setInterval(m6714WelcomeTick, 320); } catch (eWT) {}
+    try { setTimeout(m6714WelcomeTick, 620); } catch (eWT2) {}
+    M.showWelcome = m6714ShowStar4Welcome;
+    M.welcomeState = function () {
+      var el = document.getElementById('toast'), vis = false, tx = '';
+      try { tx = el ? (el.textContent || '') : ''; vis = !!(el && el.classList.contains('show') && tx.indexOf('4성급') !== -1); } catch (e) {}
+      return { visible: vis, toastText: tx, welcomes: ST.welcomes | 0, last: M.lastWelcome || null, welcomedSlot: WEL.welcomedSlot || null, ms: M6714_WELCOME_MS };
+    };
 
     /* ======================================================================
      * 4) 4성급 호텔 — 1F 프런트 데스크 2배 폭 (시각)
@@ -328,16 +395,7 @@
           }
           ST.deskExtended++;
         }
-        /* ★★★★ 4성급 골드 사인 (2배 폭 중앙 상단) */
-        var midX = chosen ? project(ax + chosen.dx * len / 2, 0, az + chosen.dz * len / 2) : { x: sx, y: sy };
-        var fs = Math.max(8, Math.round(0.17 * T));
-        ctx.save();
-        ctx.font = '800 ' + fs + 'px Pretendard, sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        var tx = midX.x, ty = midX.y - T * 1.32;
-        ctx.lineWidth = Math.max(2, fs * 0.26); ctx.strokeStyle = 'rgba(122,74,8,0.92)'; ctx.strokeText('★★★★ 4성급', tx, ty);
-        ctx.fillStyle = '#ffe27a'; ctx.fillText('★★★★ 4성급', tx, ty);
-        ctx.restore();
+        /* M6.7.14 [#20584] — 프런트 위 '★★★★ 4성급' 상시 텍스트 사인 제거 (2배 폭 상판 연출만 유지) */
         ST.deskFrames++;
       } catch (e) { ST.errorCount++; }
     }
@@ -430,7 +488,7 @@
         '<div class="m6712-rm-main"><div class="m6712-rm-title">6단계 🏨 호텔 2호점 내기</div>' +
         '<div class="m6712-rm-cond">50,000원을 모아 [지점 이적]으로 ★★★★ 4성급 호텔 2호점 오픈</div>' +
         (s4.ok ? '<div class="m6712-rm-star4">★★★★ 4성급 호텔 오픈 완료 — 「' + esc(s4.name) + '」</div>'
-               : '<div class="m6712-rm-prog" id="m6712Rm6Prog">보유 ' + cash.toLocaleString() + '원 / 50,000원' + (short > 0 ? (' · ▫️ ' + short.toLocaleString() + '원 부족') : ' · ✅ 준비 완료') + '</div>') +
+               : '<div class="m6712-rm-prog" id="m6712Rm6Prog">보유 ' + cash.toLocaleString() + '원 / 50,000원' + (short > 0 ? (' · ▫️ ' + short.toLocaleString() + '원 부족') : '') + '</div>') +
         '</div>' + (s4.ok ? '<span class="m6712-rm-badge done">✅ 완료</span>' : (ready6 ? '<span class="m6712-rm-badge ready">✨ 준비 완료</span>' : '<span class="m6712-rm-badge now">🔥 진행 중</span>')) + '</div>';
       html += '<button type="button" class="m6712-rm-btn" id="m6712RoadmapGo">✈️ 지점 이적 열기</button>';
       if (!s4.ok && short > 0) html += '<div class="m6712-rm-short" id="m6712Rm6Short">💰 4성급 호텔 2호점까지 ' + short.toLocaleString() + '원 더 모으면 돼요</div>';

@@ -43,7 +43,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m678_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.13'
+BUILD = 'M6.7.14'
 NOTE_TXT = '💾 원활한 게임 저장을 위해 미니앱에 받아서 플레이하세요'
 SPOILER = ('도시 키우기', '도시')
 KEY = 'ha_m678_review'
@@ -234,7 +234,7 @@ def scenario_s0_static(report):
         'rank_copy_done': (COPY_DONE in rank_p) and ('📋 문구를 복사했어요' not in rank_p) and (COPY_DONE in html),
         'rank_vote_btn': ('m674VoteBtn' in rank_p and '다음 업데이트 투표하기' in rank_p and '__HA_M678__.openVote' in rank_p and 'm674VoteBtn' in html),
         'rank_sentence_kept': ("'🏆 [나홀로 호텔 키우기] \\''" in rank_p and "#' + rec.code" in rank_p),
-        'notes_v678': ("v: 'v6.7.8', latest: false" in m673_p) and ("v: 'v6.7.6', latest: false" in m673_p) and ('카피바라 온천' in m673_p) and ("v: 'v6.7.11', latest: false" in m673_p) and ("v: 'v6.7.12', latest: false" in m673_p) and ("v: 'v6.7.13', latest: true" in m673_p) and ("v: 'v6.7.10', latest: false" in m673_p),
+        'notes_v678': ("v: 'v6.7.8', latest: false" in m673_p) and ("v: 'v6.7.6', latest: false" in m673_p) and ('카피바라 온천' in m673_p) and ("v: 'v6.7.11', latest: false" in m673_p) and ("v: 'v6.7.12', latest: false" in m673_p) and ("v: 'v6.7.14', latest: true" in m673_p) and ("v: 'v6.7.13', latest: false" in m673_p) and ("v: 'v6.7.10', latest: false" in m673_p),
         'm664_capture_kept': all(t in m664_p for t in ['var M664_CAPTURE_BTN_ENABLED = true;', 'm664-capture-btn', "btn.setAttribute('tabindex', '-1')", "btn.setAttribute('aria-hidden', 'true')"]) and 'M664_CAPTURE_BTN_ENABLED' in html,
         'title_tokens_kept': all(t in html for t in ['m674EventBanner', 'm674AttInline', 'm671SaveNote', 'm674TitleBtn', 'm673NotesBtn', NOTE_TXT, 'm664PreviewBtn']),
         'flag_false': 'CITY_PUBLIC_ENABLED = false' in html,

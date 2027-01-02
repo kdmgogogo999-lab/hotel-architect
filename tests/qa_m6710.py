@@ -34,7 +34,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m6710_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.13'
+BUILD = 'M6.7.14'
 SPOILER = ('도시 키우기', '도시')
 
 sys.path.insert(0, str(PROJ / 'tests'))

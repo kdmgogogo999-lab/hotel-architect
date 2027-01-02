@@ -39,7 +39,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m6712_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.13'
+BUILD = 'M6.7.14'
 SPOILER = ('도시 키우기',)
 SRC_SLOT = 'f1f1f1f1-2222-3333-4444-555555555555'
 
@@ -454,7 +454,7 @@ def scenario_s4_visuals(b, URL_NEW, report):
     # 비주얼 통계 + 스크린샷 (입구 회전문 클로즈업 + 2배 프런트 클로즈업 → 한 장 합성)
     from PIL import Image
     pg.evaluate("() => { __HA_M6712__.resetStats(); }")
-    pg.evaluate("() => { try { __HA_VIEW3D__.setCam({gx: 7.55, gz: 20.5, ppuT: 95, snap:true}); } catch(e){} }")
+    pg.evaluate("() => { try { __HA_VIEW3D__.setCam({gx: 7.5, gz: 13.9, ppuT: 95, snap:true}); } catch(e){} }")
     pg.wait_for_timeout(900)
     st_ent = pg.evaluate("() => __HA_M6712__.stats")
     shot_ent = TMP / 's4_entrance.png'

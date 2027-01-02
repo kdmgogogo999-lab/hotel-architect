@@ -566,14 +566,14 @@ def scenario_s3_total_guests_hud(b, URL, report):
     print('[S3 hud]', json.dumps(r, ensure_ascii=False)[:500])
     # 포함: waitFront, toRoom, inRoom, toService, waitServe, using, m51, checkin, waitClean = 9 (toExit·resume·컷신 제외)
     assert_true(r['total'] == 9, ('S3: 호텔 안 전체 손님 9명(퇴장·전환·컷신 제외)', r))
-    assert_true('👥9명' in (r['pillText'] or r['text']) or '👥9명' in r['hud2'], ('S3: 상단 👥 N명 = 전체 손님 수', r['pillText'], r['text'], r['hud2']))
-    assert_true('호텔 안 손님 9명' in (r['pillTitle'] or r['title']), ('S3: 툴팁에 전체 손님', r['title']))
+    assert_true(re.search(r'👥9/\d+명', (r['pillText'] or r['text'])) is not None or re.search(r'👥9/\d+명', r['hud2']) is not None, ('S3: 상단 👥 현재/누적명 = 전체 손님 수', r['pillText'], r['text'], r['hud2']))
+    assert_true('현재 투숙 9명' in (r['pillTitle'] or r['title']), ('S3: 툴팁에 현재 투숙', r['title']))
     # 실시간성: 손님 한 명 퇴장 처리 → 즉시 8명
     r2 = pg.evaluate("""() => { const G = __HA.G; G.guests = G.guests.filter(x => x.id !== 'g_t1'); try { __HA_M60__.applyHud(); } catch(e){} const h = __HA_M65__.hud(); const pill = document.getElementById('guestPill'); return { total: h.totalGuests, text: h.text, pill: pill ? pill.textContent : '' }; }""")
-    assert_true(r2['total'] == 8 and '👥8명' in r2['text'], ('S3: 실시간 집계(손님 변동 즉시 반영)', r2))
+    assert_true(r2['total'] == 8 and re.search(r'👥8/\d+명', r2['text']) is not None, ('S3: 실시간 집계(손님 변동 즉시 반영)', r2))
     pg.wait_for_timeout(300)
     pill_txt = pg.evaluate("() => (document.getElementById('guestPill') || {}).textContent || ''")
-    assert_true('👥8명' in pill_txt, ('S3: DOM HUD 표시 갱신', pill_txt))
+    assert_true(re.search(r'👥8/\d+명', pill_txt) is not None, ('S3: DOM HUD 표시 갱신', pill_txt))
     shot = SHOTS / '_m65_s3_hud.png'
     pg.screenshot(path=str(shot))
     report['S3'] = {'total': r['total'], 'pill': pill_txt}

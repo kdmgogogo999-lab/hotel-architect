@@ -686,32 +686,8 @@
     } catch (e) {}
   })();
 
-  /* ---------------- 9) 인트로 호텔 목록에 2스테이지 뱃지 ---------------- */
-  (function m38WrapIntro() {
-    try {
-      const origRenderIntro = m34RenderIntro;
-      m34RenderIntro = function () {
-        origRenderIntro();
-        try {
-          const list = document.getElementById('m34SlotList');
-          if (!list || !list.querySelectorAll) return;
-          const rows = list.querySelectorAll('.m34-slot[data-slot]');
-          for (let i = 0; i < rows.length; i++) {
-            const sid = rows[i].dataset ? rows[i].dataset.slot : rows[i].getAttribute('data-slot');
-            const snap = m38ReadSlotSnap(sid);
-            const sl = m34SlotById(sid);
-            if (m38Star4Snap(snap) || m38Star4Slot(sl)) {
-              const badge = document.createElement('span');
-              badge.className = 'm38-slot-star4';
-              badge.textContent = '★★★★ 4성급';
-              const main = rows[i].querySelector('.m34-slot-main');
-              if (main) main.appendChild(badge);
-            }
-          }
-        } catch (e1) {}
-      };
-    } catch (e) {}
-  })();
+  /* ---------------- 9) 인트로 호텔 목록 — M6.7.14 [동명님 #20584] 4성급 상시 배지 제거 (입장 때 한 번만 환영 안내) ---------------- */
+  /* (M6.7.12 의 슬롯 목록 '★★★★ 4성급' 상시 배지는 M6.7.14 에서 제거 — 평소 화면에 4성급 라벨을 계속 보여주지 않는다) */
   (function m38BindIntroBranch() {
     try {
       const btn = document.getElementById('m38IntroBranchBtn');

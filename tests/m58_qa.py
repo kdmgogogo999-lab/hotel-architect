@@ -232,7 +232,7 @@ def scenario_C_starter_hud(b, URL, report):
     pg.wait_for_timeout(300)
     hud_dom = pg.evaluate("() => ({ text: document.getElementById('guestPill').textContent, title: document.getElementById('guestPill').title, data: document.getElementById('guestPill').getAttribute('data-m58') })")
     print('[C hud]', json.dumps({'hud': hud, 'dom': hud_dom}, ensure_ascii=False))
-    assert_true('객실' not in hud_dom['text'] and (re.search(r'^\U0001F3E8\d+/\d+(·\U0001F465\d+명)?(·\u23F3\d+팀)?$', hud_dom['text']) is not None or re.search(r'^\U0001F9F3 \d+/\d+( \u23F3\d+)?$', hud_dom['text']) is not None), ('C: HUD 표기 형식(M6.0 🏨X/Y·👥Z명·⏳W팀)', hud_dom))
+    assert_true('객실' not in hud_dom['text'] and (re.search(r'^\U0001F3E8\d+/\d+(·\U0001F465\d+(?:/\d+)?명)?(·\u23F3\d+팀)?$', hud_dom['text']) is not None or re.search(r'^\U0001F9F3 \d+/\d+( \u23F3\d+)?$', hud_dom['text']) is not None), ('C: HUD 표기 형식(M6.0 🏨X/Y·👥Z명·⏳W팀)', hud_dom))
     h = pg.evaluate("() => __HA_M58__.hud()")
     assert_true(h['inRoom'] <= h['op'], ('C: 입실 <= 운영객실', h))
     assert_true(('\u23F3' in hud_dom['text']) and h['wait'] >= 1, ('C: 대기 구분 표시', h, hud_dom))

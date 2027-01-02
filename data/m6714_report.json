@@ -1,0 +1,536 @@
+{
+ "build": "M6.7.14",
+ "at": "2027-01-02T14:52:12",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m6712_door_tokens": true,
+   "m6712_door_arch_removed": true,
+   "m3_view_door_hook": true,
+   "no_debug_guide_ring": true,
+   "roadmap_dup_removed": true,
+   "m6713_layout_avoid": true,
+   "m6713_date_badge": true,
+   "m6713_no_storage": true,
+   "m6712_no_storage_writes": true,
+   "no_new_save_key": true,
+   "notes_v6714": true,
+   "no_star4_signs": true,
+   "no_star4_slot_badge": true,
+   "welcome_tokens": true,
+   "hud1d_fit": true,
+   "guest_card_wording": true,
+   "guest_pill_current_total": true,
+   "help_pill_example": true,
+   "notes_v6713_latest_false": true,
+   "notes_order": true,
+   "notes_no_spoiler": true,
+   "m664_capture_kept": true,
+   "promo_untouched": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "before_index_exists": true,
+   "notes_file": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "clean_scan_pass": true
+  },
+  "index_bytes": 3799197,
+  "clean_scan": {
+   "file_count": 23,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "base": {
+   "door": {
+    "x": 7,
+    "y": 13,
+    "horiz": true,
+    "outX": 7,
+    "outY": 14,
+    "outDx": -0.0,
+    "outDy": 1,
+    "zoneId": "z_1",
+    "source": "lobby"
+   },
+   "dx": 0,
+   "dy": 0,
+   "cyOff": 2.85,
+   "ppu": 95,
+   "distEntry": 646.6,
+   "frames": 4,
+   "doors": [
+    [
+     7,
+     13
+    ]
+   ]
+  },
+  "reload": {
+   "star4": true,
+   "dx": 0,
+   "dy": 0,
+   "frames": 4
+  }
+ },
+ "S2": {
+  "guest": "g_6",
+  "trace": {
+   "x": 7,
+   "y": 14.364999999999998,
+   "state": "toFront"
+  },
+  "now": {
+   "y": 14.134999999999998,
+   "di": 12,
+   "ci": 15,
+   "len": 20
+  },
+  "staffBehind": [
+   {
+    "id": "s_3",
+    "x": 8,
+    "y": 10,
+    "ci": 10,
+    "behind": true
+   },
+   {
+    "id": "s_4",
+    "x": 7,
+    "y": 12,
+    "ci": 9,
+    "behind": true
+   }
+  ],
+  "screenshot": "/workspace/hotel-architect-project/screenshots/m6714_revolving_door_entrance.png"
+ },
+ "S3": {
+  "base": {
+   "door": {
+    "x": 7,
+    "y": 13,
+    "horiz": true,
+    "outX": 7,
+    "outY": 14,
+    "outDx": -0.0,
+    "outDy": 1,
+    "zoneId": "z_1",
+    "source": "lobby"
+   },
+   "dx": 0,
+   "dy": 0
+  },
+  "expands": {
+   "east": {
+    "door": {
+     "x": 7,
+     "y": 13,
+     "horiz": true,
+     "outX": 7,
+     "outY": 14,
+     "outDx": -0.0,
+     "outDy": 1,
+     "zoneId": "z_1",
+     "source": "lobby"
+    },
+    "dx": 0,
+    "dy": 0,
+    "entry": {
+     "x": 7,
+     "y": 21
+    },
+    "frames": 15,
+    "cols": 42,
+    "rows": 22
+   },
+   "west": {
+    "door": {
+     "x": 13,
+     "y": 13,
+     "horiz": true,
+     "outX": 13,
+     "outY": 14,
+     "outDx": -0.0,
+     "outDy": 1,
+     "zoneId": "z_1",
+     "source": "lobby"
+    },
+    "dx": 0,
+    "dy": 0,
+    "entry": {
+     "x": 13,
+     "y": 21
+    },
+    "frames": 35,
+    "cols": 48,
+    "rows": 22
+   },
+   "north": {
+    "door": {
+     "x": 13,
+     "y": 19,
+     "horiz": true,
+     "outX": 13,
+     "outY": 20,
+     "outDx": -0.0,
+     "outDy": 1,
+     "zoneId": "z_1",
+     "source": "lobby"
+    },
+    "dx": 0,
+    "dy": 0,
+    "entry": {
+     "x": 13,
+     "y": 27
+    },
+    "frames": 56,
+    "cols": 48,
+    "rows": 28
+   }
+  }
+ },
+ "S4": {
+  "360x640": {
+   "rect": [
+    8,
+    203,
+    44,
+    44
+   ],
+   "hits": 0,
+   "hudRect": [
+    6,
+    109,
+    246,
+    49,
+    158
+   ],
+   "goalRect": [
+    6,
+    139,
+    246,
+    19,
+    158
+   ],
+   "alertRect": [
+    8,
+    83,
+    244,
+    21,
+    104
+   ],
+   "coachRect": [
+    6,
+    141,
+    238,
+    56,
+    197
+   ],
+   "coachRectAfter": [
+    8,
+    203,
+    44,
+    44
+   ],
+   "cleanRect": [
+    8,
+    164,
+    44,
+    44
+   ],
+   "cleanHudRect": [
+    6,
+    109,
+    246,
+    49,
+    158
+   ],
+   "feverRect": [
+    8,
+    194,
+    44,
+    44
+   ],
+   "feverHudRect": [
+    6,
+    109,
+    246,
+    79,
+    188
+   ],
+   "wrappedRect": [
+    8,
+    184,
+    44,
+    44
+   ],
+   "stripH": 95
+  },
+  "384x640": {
+   "rect": [
+    8,
+    196,
+    44,
+    44
+   ],
+   "hits": 0,
+   "hudRect": [
+    6,
+    111,
+    246,
+    49,
+    160
+   ],
+   "goalRect": [
+    6,
+    141,
+    246,
+    19,
+    160
+   ],
+   "alertRect": [
+    8,
+    85,
+    268,
+    21,
+    106
+   ],
+   "coachRect": [
+    6,
+    143,
+    262,
+    47,
+    190
+   ],
+   "coachRectAfter": [
+    8,
+    196,
+    44,
+    44
+   ],
+   "cleanRect": [
+    8,
+    166,
+    44,
+    44
+   ],
+   "cleanHudRect": [
+    6,
+    111,
+    246,
+    49,
+    160
+   ],
+   "feverRect": [
+    8,
+    196,
+    44,
+    44
+   ],
+   "feverHudRect": [
+    6,
+    111,
+    246,
+    79,
+    190
+   ],
+   "wrappedRect": [
+    8,
+    162,
+    44,
+    44
+   ],
+   "stripH": 71
+  },
+  "384x824": {
+   "rect": [
+    8,
+    217,
+    44,
+    44
+   ],
+   "hits": 0,
+   "hudRect": [
+    6,
+    111,
+    246,
+    49,
+    160
+   ],
+   "goalRect": [
+    6,
+    141,
+    246,
+    19,
+    160
+   ],
+   "alertRect": [
+    8,
+    85,
+    268,
+    21,
+    106
+   ],
+   "coachRect": [
+    6,
+    164,
+    262,
+    47,
+    211
+   ],
+   "coachRectAfter": [
+    8,
+    217,
+    44,
+    44
+   ],
+   "cleanRect": [
+    8,
+    166,
+    44,
+    44
+   ],
+   "cleanHudRect": [
+    6,
+    111,
+    246,
+    49,
+    160
+   ],
+   "feverRect": [
+    8,
+    196,
+    44,
+    44
+   ],
+   "feverHudRect": [
+    6,
+    111,
+    246,
+    79,
+    190
+   ],
+   "wrappedRect": [
+    8,
+    162,
+    44,
+    44
+   ],
+   "stripH": 71
+  }
+ },
+ "S5": {
+  "badge": "1일",
+  "badgeCls": "m6713-ico txt date",
+  "road50": {
+   "cls": "m6712-rm-row ready",
+   "badge": "✨ 준비 완료",
+   "prog": "보유 50,000원 / 50,000원",
+   "text": "66단계 🏨 호텔 2호점 내기50,000원을 모아 [지점 이적]으로 ★★★★ 4성급 호텔 2호점 오픈보유 50,000원 / 50,000원✨ 준비 완료",
+   "readyCount": 1
+  },
+  "road49": {
+   "cls": "m6712-rm-row now",
+   "badge": "🔥 진행 중",
+   "prog": "보유 49,999원 / 50,000원 · ▫️ 1원 부족",
+   "text": "66단계 🏨 호텔 2호점 내기50,000원을 모아 [지점 이적]으로 ★★★★ 4성급 호텔 2호점 오픈보유 49,999원 / 50,000원 · ▫️ 1원 부족🔥 진행 중",
+   "readyCount": 0
+  },
+  "live": {
+   "open": true,
+   "title": "🗺️ 1~6단계 미션 로드맵",
+   "text": "6 6단계 🏨 호텔 2호점 내기 50,000원을 모아 [지점 이적]으로 ★★★★ 4성급 호텔 2호점 오픈 보유 50,000원 / 50,000원 ✨ 준비 완료",
+   "badge": "✨ 준비 완료"
+  }
+ },
+ "S6": {
+  "star4": false,
+  "frames": 0,
+  "last": null,
+  "door": {
+   "x": 7,
+   "y": 13,
+   "horiz": true,
+   "outX": 7,
+   "outY": 14,
+   "outDx": -0.0,
+   "outDy": 1,
+   "zoneId": "z_1",
+   "source": "lobby"
+  },
+  "rotate": 0,
+  "errors": 0
+ },
+ "S7": {
+  "welcomeText": "★★★★ 4성급 호텔 「새 호텔 2」 — 어서 오세요!🏨 나홀로 호텔에 오신 걸 환영해요!",
+  "welcomes": 1,
+  "durationMs": 4078,
+  "reEnter": 2,
+  "afterReload": 1,
+  "visibleLabels": 0
+ },
+ "S8": {
+  "360x640": {
+   "cls": "toprow m61-hud1c m61-hud1d m61-hud1e",
+   "statsSwCw": [
+    276,
+    276
+   ],
+   "guestRight": 269.9,
+   "expandL": 288,
+   "statsR": 284,
+   "money7": {
+    "statsSwCw": [
+     276,
+     276
+    ],
+    "guestRight": 279.5
+   },
+   "cardLine": "· 객실 2/10 · 현재 투숙 37명 / 누적 223명 · 대기 12팀."
+  },
+  "384x640": {
+   "cls": "toprow m61-hud1c m61-hud1d",
+   "statsSwCw": [
+    294,
+    294
+   ],
+   "guestRight": 287.8,
+   "expandL": 307,
+   "statsR": 302,
+   "money7": {
+    "statsSwCw": [
+     294,
+     294
+    ],
+    "guestRight": 298.4
+   },
+   "cardLine": "· 객실 2/10 · 현재 투숙 37명 / 누적 223명 · 대기 12팀."
+  },
+  "384x824": {
+   "cls": "toprow m61-hud1c m61-hud1d",
+   "statsSwCw": [
+    294,
+    294
+   ],
+   "guestRight": 287.8,
+   "expandL": 307,
+   "statsR": 302,
+   "money7": {
+    "statsSwCw": [
+     294,
+     294
+    ],
+    "guestRight": 298.4
+   },
+   "cardLine": "· 객실 2/10 · 현재 투숙 37명 / 누적 223명 · 대기 12팀."
+  }
+ },
+ "S9": {
+  "row": "🏨 객실 · 투숙객 · 대기 팀 객실 사용/전체 · 손님 현재/누적(🏨4/10 · 👥26/312명) · 기다리는 팀 수 순서예요. 👥 앞은 지금 있는 손님, 뒤는 누적 체크인 수예요.",
+  "total": 30
+ }
+}

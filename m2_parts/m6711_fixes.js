@@ -19,7 +19,7 @@
   (function () {
     'use strict';
     if (typeof window === 'undefined') return;
-    var B = 'M6.7.13';
+    var B = 'M6.7.14';
     var M = window.__HA_M6711__ = window.__HA_M6711__ || {};
     M.build = B;
     M.stats = M.stats || {

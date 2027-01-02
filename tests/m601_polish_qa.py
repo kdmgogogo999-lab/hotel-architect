@@ -359,7 +359,7 @@ def scenario_A_ui(b, URL, report):
         hud: __HA_M60__.hud(), goalInfo, guideContrast };
     }""")
     print('[A2 HUD/goal]', json.dumps(a2, ensure_ascii=False)[:1100])
-    assert_true(a2['hudText'] == '🏨2/2·👥3명' and a2['hasWrap'] and a2['hasIco'], ('A2: HUD 3명 표기 + span 렌더', a2))
+    assert_true(re.match(r'^🏨2/2·👥3/\d+명$', a2['hudText']) is not None and a2['hasWrap'] and a2['hasIco'], ('A2: HUD 3명/누적 표기 + span 렌더', a2))
     assert_true(a2['icoMargin'] >= 2 and a2['textGap'] >= 1.5, ('A2: 👥 아이콘-글자 간격 보정', a2))
     assert_true(a2['statsOverflow'] <= 0 and a2['topbarOverflow'] <= 0 and a2['pillOverflow'] <= 0 and a2['pillInsideStats'], ('A2: 384px 상단바 넘침·3명 잘림 0', a2))
     assert_true(a2['goalInfo']['textCutX'] <= 0 and a2['goalInfo']['textCutY'] <= 0, ('A2: 목표 알약 글자 잘림 0', a2['goalInfo']))
@@ -1331,7 +1331,7 @@ def scenario_P1_misc(b, URL, report):
         title: pill.title };
     }""")
     print('[P1 hud 3]', json.dumps(h3, ensure_ascii=False)[:500])
-    assert_true(h3['text'] == '🏨2/2·👥3명' and h3['fits'] is True and h3['cut'] <= 0, ('P1: HUD 3명 잘림 0', h3))
+    assert_true(re.match(r'^🏨2/2·👥3/\d+명$', h3['text']) is not None and h3['fits'] is True and h3['cut'] <= 0, ('P1: HUD 3명/누적 잘림 0', h3))
     out['hud3'] = h3
 
     # ---- 스크린샷: 콩이 3D 턴어라운드 (4방향 + 돔 열림) ----

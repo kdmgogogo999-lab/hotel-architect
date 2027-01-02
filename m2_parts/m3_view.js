@@ -735,7 +735,12 @@
         if (o.k === 'wall') {
           let _m661w = false;
           if (_sky) { try { _m661w = !!(window.__HA_M661__.drawWall && window.__HA_M661__.drawWall({ ctx: ctx, project: project, cam: cam, t: t, sc: sc, W: W, H: H, x: o.wx, y: o.wy, door: !!o.wdoor, sx: o.sx, sy: o.sy, syScale: wallScaleY })); } catch (eM661w) {} }
-          if (!_m661w) blitKey(o.key, o.sx, o.sy, sc, { syScale: wallScaleY });
+          /* M6.7.14 4성급 1F 회전문 훅(문 타일 depth 자리) */
+          let _m6714d = false;
+          if (!_sky && o.wdoor === 1 && typeof window !== 'undefined' && window.__HA_M6712_DOOR_DRAW__) {
+            try { _m6714d = !!window.__HA_M6712_DOOR_DRAW__({ ctx: ctx, project: project, cam: cam, t: t, sc: sc, W: W, H: H, x: o.wx, y: o.wy, sx: o.sx, sy: o.sy, syScale: wallScaleY }); } catch (eM6714d) {}
+          }
+          if (!_m661w && !_m6714d) blitKey(o.key, o.sx, o.sy, sc, { syScale: wallScaleY });
         } else if (o.k === 'decor') {
           let _m59dec = false;
           try { if (typeof window !== 'undefined' && window.__HA_M59_DRAW__ && window.__HA_M59_DRAW__.decor) _m59dec = !!window.__HA_M59_DRAW__.decor({ ctx: ctx, o: o, sc: sc, t: t }); } catch (eM59d) {}
@@ -2246,7 +2251,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.7.13', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.7.14', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,

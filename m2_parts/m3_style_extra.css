@@ -2245,6 +2245,15 @@ body.m601-first5 .goal-chip { display: none !important; }
 .toprow.m61-hud1c .pill small { font-size: 8.5px; }
 .toprow.m61-hud1c .m601-hico { margin-right: 0 !important; }
 .toprow.m61-hud1c .m601-hdot { margin: 0 -0.5px; }
+/* M6.7.14 #20616 HUD 1행 더 컴팩트(잘림 0px) */
+.toprow.m61-hud1d .stats { gap: 1px; }
+.toprow.m61-hud1d .pill { padding: 2px 3px; font-size: 9.6px; letter-spacing: -0.05em; }
+.toprow.m61-hud1d .pill small { font-size: 8.2px; }
+.toprow.m61-hud1d .m601-hico { margin-right: 0 !important; }
+.toprow.m61-hud1d .m601-hdot { margin: 0 -1px; }
+.toprow.m61-hud1e .stats { gap: 1px; }
+.toprow.m61-hud1e .pill { padding: 2px 2px; font-size: 9px; letter-spacing: -0.06em; }
+.toprow.m61-hud1e .pill small { font-size: 7.8px; }
 
 /* H. 층 선택 목록 (축소 레일 c3) */
 .m61-fl-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }

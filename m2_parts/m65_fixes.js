@@ -84,8 +84,10 @@
           }
           h.totalGuests = total;
           h.roomPax = h.pax || 0;
-          h.text = '🏨' + h.rooms + '/' + h.op + (total > 0 ? ('·👥' + total + '명') : '') + (h.teams > 0 ? ('·⏳' + h.teams + '팀') : '');
-          h.title = '호텔 안 손님 ' + total + '명 · 객실 ' + h.rooms + '/' + h.op + ' · 투숙 ' + (h.roomPax || 0) + '명 · 대기 ' + (h.waitGuests || 0) + '명';
+          var chk = Math.max(0, Math.round(Number((G.stats && G.stats.checkins) || 0)));
+          h.checkins = chk;
+          h.text = '🏨' + h.rooms + '/' + h.op + ((total > 0 || chk > 0) ? ('·👥' + total + '/' + chk + '명') : '') + (h.teams > 0 ? ('·⏳' + h.teams + '팀') : '');
+          h.title = '객실 ' + h.rooms + '/' + h.op + ' · 현재 투숙 ' + total + '명 / 누적 ' + chk + '명 · 대기 ' + (h.waitGuests || 0) + '명';
           M65._lastHud = { total: total, rooms: h.rooms, op: h.op, inRoom: h.roomPax, teams: h.teams, text: h.text };
           M65.stats.hudTicks++;
         }
