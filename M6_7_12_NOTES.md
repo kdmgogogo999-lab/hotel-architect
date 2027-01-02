@@ -41,7 +41,7 @@
   1. `build_m3.py` 루프 패치: `{ lastSaveAt = ts; saveState(false); }` — 4초에 한 번만 시도.
   2. `m40_extras.js`: `saveState` 가 **실제 저장 성공(`r === true`)일 때만 · 최소 5초 간격**으로 lastSeenAt 기록.
   3. `m2_parts/m6712_fixes.js`: 큰 세이브(슬롯 값 > 150KB)는 자동저장 간격 6초(강제 저장은 즉시) · 저장 통계 `__HA_M6712__.saveStats()`.
-- **결과(QA S1 · 20일차 51명 픽스처 · 8초 × 1x)**: 쓰기 **322회(거부 306 · m40 307)** → **15회(거부 0 · m40 1)** · 저장 diag `ok` · reload 후 20일차 · 잔액 유지.
+- **결과(QA S1 · 20일차 51명 픽스처 · 8초 × 1x)**: 쓰기 **321회(거부 305 · m40 306)** → **15회(거부 0 · m40 1)** · 저장 diag `ok` · reload 후 20일차 · 잔액 유지.
 
 ## 4) 🗺️ 1~6단계 미션 로드맵 (`#20355`)
 
@@ -52,13 +52,19 @@
 ## 5) QA — `tests/qa_m6712.py` S0~S5 ALL PASS (`data/m6712_report.json`)
 
 - S0 정적: BUILD=M6.7.12 · m6712 주입 · m38 모달 정리 토큰 · m40/루프 스톰 가드 · m661 스카이 훅 · m673 v6.7.12(최신)·v6.7.11 `latest:false` · 새 저장 키 0 · `CITY_PUBLIC_ENABLED=false` · `#m664PreviewBtn` 유지 · 홍보 JSON 동일 · 클린 스캔 23파일 0건 · index 3,765,908B(<3.8MB) · 문서(README/ROADMAP/NOTES)
-- S1 저장 폭주 전/후: 위 §3 (before 322/306 → after 15/0) · reload 유지
+- S1 저장 폭주 전/후: 위 §3 (before 321/305 → after 15/0) · reload 유지
 - S2 이적 모달: 제목 `✈️ 지점 이적` · 금지 문구 0건 · 50,000원/부족액 · 잔액 부족 비활성 · 스크린샷 `screenshots/m6712_transfer_modal_clean.png`
 - S3 4성급 업그레이드: <50,000 차단(차감 0) · 60,000 → 10,000(−50,000 · star4 스냅샷+슬롯 메타) · 대상 건설물 무변경 · reload 유지 · 재이적 추가 차감 0
-- S4 4성급 비주얼: 1F 회전문/2배 프런트 렌더 · 1F 구역·벽·문·가구·동선 무변경 · 체크인 cap +1 · 2F 스카이라운지(스카이 모드 · 라운지 바닥/유리벽) · reload 유지 · 일반 호텔 0건 · 스크린샷 `screenshots/m6712_star4_entrance_2x_front.png`(회전문+2배 프런트 합성) · `screenshots/m6712_star4_2f_skylounge.png`
+- S4 4성급 비주얼: 1F 회전문 65프레임/2배 프런트 10(10) 렌더 · 1F 구역·벽·문·가구·동선 무변경 · 체크인 cap +1 · 2F 스카이라운지(스카이 모드 · 라운지 바닥/유리벽 63프레임/1,764) · reload 유지 · 일반 호텔 0건 · 스크린샷 `screenshots/m6712_star4_entrance_2x_front.png`(회전문+2배 프런트 합성) · `screenshots/m6712_star4_2f_skylounge.png`
 - S5 로드맵: 1~6단계 6행 · 상태 배지 · 6단계 호텔 2호점 내기 50,000원/부족액 · `[지점 이적 열기]` 연동 · 4성급 오픈 후 6단계 ✅ 완료 · 스크린샷 `screenshots/m6712_roadmap_6stages.png`
 - 회귀: `verify_m1.py` 18/18 · `qa_m6711.py` · `qa_m6710.py` · `m673_patch_notes_qa.py` · `m672` · `m674` · `m675` · `m676` · `m677` · `m678` · `qa_m679` ALL PASS (BUILD·최신 소식 기대값 동기화)
 
 ## 6) 배포 · GitHub Release
 
-(배포 후 기록)
+- 미니앱 `e087ab6f-3c6d-45a4-9a25-108b85a9c105` `mini-app update` 완료 (page + 22 files) · pull 재확인 **md5 `b2b2d038ad5f4a3b0c561440b5036bac`** (로컬 빌드와 동일, 3,765,908B · `data-build-end="M6.7.12"`)
+- **저장값 174/174키 100% 보존** (`data/m6712_state_before_keys.json` = `data/m6712_state_after_keys.json`, 총 3,367KB · 추가 0 · 삭제 0) · 새 저장 키 0
+- GitHub `main` **`61ea8f5`** 커밋·푸시 · 태그 **`v6.7.12`** 푸시(커밋 `61ea8f5`) · Release **`v6.7.12`** (id 507138881) — https://github.com/kdmgogogo999-lab/hotel-architect/releases/tag/v6.7.12
+  - 자산 `hotel-architect-m6712-runnable.zip` (4,436,714B · 23파일 평면 zip · zip 내 `index.html` md5 `b2b2d038ad5f4a3b0c561440b5036bac` · 3,765,908B) — 다운로드 URL https://github.com/kdmgogogo999-lab/hotel-architect/releases/download/v6.7.12/hotel-architect-m6712-runnable.zip
+  - **SHA256 `2805e91ff0f5035c1e5e2459f346d82394c2e8112a1ac48be2f7f1b01239aad7`** (재다운로드 sha256 일치 · GitHub asset digest 일치 · **HTTP 200**)
+- `mini-app store-draft start` 는 메인이 스크린샷 검수 후 직접 실행(서브에이전트 미호출).
+- 회귀 테스트 동기화: BUILD 상수 → `M6.7.12`(m672·m673·m674·m675·m676·m677·m678·qa_m6710·qa_m6711·qa_m679) · m673/m674/m675 최신 소식 기대값 `v6.7.12` · m676/m678 `v6.7.11 latest:false` + `v6.7.12 latest:true` · m674 S5 회전 연출 스크린샷 타이머 연장(flaky 방지).
