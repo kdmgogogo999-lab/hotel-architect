@@ -2353,6 +2353,8 @@
     for (var ry = by - 1; ry <= by + 2; ry++) for (var rx = bx - 3; rx <= bx + 3; rx++) {
       if (ry >= by && ry <= by + 1 && rx >= bx - 2 && rx <= bx + 2) continue;
       var rt = fl.tiles[ry][rx];
+      /* M6.7.15 — 랜딩 둘레에 이미 있는 문/구역 경계는 덮지 않는다 */
+      if (rt.door && !(rx === bx && ry === by + 2)) continue;
       if (rx === bx && ry === by + 2) { rt.wall = false; rt.door = true; rt.pw = false; rt.pd = false; continue; }
       rt.wall = true; rt.door = false; rt.pw = false; rt.pd = false;
     }

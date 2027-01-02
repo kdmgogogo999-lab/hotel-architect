@@ -1,0 +1,732 @@
+{
+ "build": "M6.7.15",
+ "at": "2027-01-02T17:59:51",
+ "S0": {
+  "chk": {
+   "build_tag": true,
+   "diag_build": true,
+   "m3_boot_build": true,
+   "m6715_role_tokens": true,
+   "m6715_order": true,
+   "m6715_lock_card": true,
+   "m6715_view_hooks": true,
+   "m6715_tokens": true,
+   "m6715_no_storage": true,
+   "m6715_no_debug": true,
+   "m41_boot_doorless_not_locked": true,
+   "m63_autodoor_fallback": true,
+   "m61_landing_keeps_door": true,
+   "m6713_dynamic_cards": true,
+   "m6713_no_opacity_skip": true,
+   "m6713_no_storage": true,
+   "no_new_save_key": true,
+   "atlas_frame_meta": true,
+   "atlas_file_webp": true,
+   "atlas_72_frames": true,
+   "atlas_frames_in_bounds": true,
+   "atlas_pixel_motion": true,
+   "portrait_embedded": true,
+   "notes_v6715": true,
+   "notes_v6714_latest_false": true,
+   "notes_order": true,
+   "m664_capture_kept": true,
+   "promo_untouched": true,
+   "flag_false": true,
+   "index_under_3_8m": true,
+   "build_meta_merge": true,
+   "notes_file": true,
+   "docs_readme": true,
+   "docs_roadmap": true,
+   "clean_scan_pass": true
+  },
+  "index_bytes": 3553959,
+  "atlas_bytes": 88346,
+  "pixel_hashes": {
+   "idle": "80a7cae1d7",
+   "w0": "52ec1dff9f",
+   "w1": "7e4c057a81",
+   "c0": "254b6c9c66",
+   "c1": "374b690e69",
+   "c2": "a9883352dd",
+   "c3": "a15a199eeb",
+   "c4": "20dcdbfb3c",
+   "c5": "25c8930d39"
+  },
+  "clean_scan": {
+   "file_count": 24,
+   "hit_count": 0,
+   "pass": true
+  }
+ },
+ "S1": {
+  "spa": {
+   "id": "z_20",
+   "status": "valid",
+   "rc": [],
+   "rect": [
+    10,
+    3,
+    13,
+    5
+   ]
+  },
+  "doors4": [
+   [
+    11,
+    6
+   ],
+   [
+    12,
+    9
+   ]
+  ],
+  "bar": {
+   "id": "z_27",
+   "status": "valid",
+   "rc": [],
+   "rect": [
+    9,
+    3,
+    13,
+    5
+   ]
+  },
+  "doors2f": [
+   [
+    11,
+    6
+   ],
+   [
+    12,
+    9
+   ]
+  ],
+  "floor": 3
+ },
+ "S2": {
+  "locked": {
+   "locked": true,
+   "lockedText": "🔒 스파 테라피스트 스파 완공 시 열림",
+   "hireBtn": false,
+   "hireText": "",
+   "rows": [
+    "reception",
+    "cleaner",
+    "builder",
+    "repair",
+    "server",
+    "chef"
+   ]
+  },
+  "hire": {
+   "locked": false,
+   "lockedText": "",
+   "hireBtn": true,
+   "hireText": "♨️ 스파 테라피스트 0명 · 스파 손님 곁에서 따뜻한 수건·아로마 케어 (이용 수익 +20% · 만족도 보너스) 140원",
+   "rows": [
+    "reception",
+    "cleaner",
+    "builder",
+    "repair",
+    "server",
+    "chef",
+    "bartender",
+    "spatherapist"
+   ]
+  },
+  "staff": {
+   "th": [
+    {
+     "id": "s_30",
+     "x": 10.5,
+     "y": 4.5,
+     "floor": 3,
+     "name": "은결",
+     "wage": 21
+    }
+   ],
+   "inZone": true,
+   "walk": true,
+   "cash": 951859,
+   "hireCount": 1,
+   "modalOpen": true
+  },
+  "draw": {
+   "draw": {
+    "spatherapist": 50
+   },
+   "ok": {
+    "spatherapist": 50
+   },
+   "miss": {}
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m6715_staff_hire_spa.png"
+ },
+ "S3": {
+  "bonus": {
+   "at": 1798880412411,
+   "type": "spa",
+   "role": "spatherapist",
+   "fee": 100,
+   "bonus": 20,
+   "sat": 4,
+   "gid": "g_qa_m6715",
+   "sid": "s_30"
+  },
+  "careIdx": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "walk": [
+   "spt:3:w0",
+   "spt:7:w1",
+   "spt:5:w0",
+   "spt:0:w0",
+   "spt:6:w1",
+   "spt:0:w1",
+   "spt:6:w0",
+   "spt:4:w0"
+  ],
+  "fx": [
+   112,
+   569
+  ],
+  "final": {
+   "careStarts": 2,
+   "careDone": 2,
+   "bonusPays": 2,
+   "bonusTotal": 40,
+   "repairs": 0,
+   "repairRuns": 0,
+   "errors": 0
+  },
+  "shot": "/workspace/hotel-architect-project/screenshots/m6715_spa_therapist_in_spa.png",
+  "shotBytes": 967768
+ },
+ "S4": {
+  "none": {
+   "ok": false,
+   "dCash": 0,
+   "dRev": 0,
+   "sat": 0,
+   "stats": {
+    "careStarts": 0,
+    "careDone": 0,
+    "bonusPays": 0,
+    "bonusTotal": 0,
+    "repairs": 0,
+    "repairRuns": 0,
+    "errors": 0
+   },
+   "care": {}
+  },
+  "otherFloor": {
+   "ok": false,
+   "dCash": 0,
+   "sat": 0,
+   "stats": {
+    "careStarts": 0,
+    "careDone": 0,
+    "bonusPays": 0,
+    "bonusTotal": 0,
+    "repairs": 0,
+    "repairRuns": 0,
+    "errors": 0
+   }
+  },
+  "sameFloor": {
+   "d": 20,
+   "stats": {
+    "careStarts": 1,
+    "careDone": 0,
+    "bonusPays": 1,
+    "bonusTotal": 20,
+    "repairs": 0,
+    "repairRuns": 0,
+    "errors": 0
+   }
+  }
+ },
+ "S5": {
+  "before": {
+   "zid": "z_20",
+   "doors4": [
+    [
+     11,
+     6
+    ],
+    [
+     12,
+     9
+    ]
+   ],
+   "th": [
+    {
+     "id": "s_30",
+     "x": 10.5,
+     "y": 4.5,
+     "floor": 3,
+     "name": "은결"
+    }
+   ],
+   "hireCount": 1,
+   "repairs0": 0
+  },
+  "after": {
+   "floor": 3,
+   "zid": "z_20",
+   "status": "valid",
+   "rc": [],
+   "doors": [
+    [
+     11,
+     6
+    ],
+    [
+     12,
+     9
+    ]
+   ],
+   "th": [
+    {
+     "id": "s_30",
+     "x": 10.5,
+     "y": 4.5,
+     "floor": 3,
+     "name": "은결"
+    }
+   ],
+   "hireCount": 1,
+   "care": {},
+   "framesLoaded": true,
+   "stats": {
+    "careStarts": 0,
+    "careDone": 0,
+    "bonusPays": 0,
+    "bonusTotal": 0,
+    "repairs": 0,
+    "repairRuns": 1,
+    "errors": 0
+   },
+   "m6715": true
+  }
+ },
+ "S6": {
+  "sabotage": {
+   "removed": [
+    [
+     11,
+     6
+    ]
+   ],
+   "zid": "z_20",
+   "status": "invalid",
+   "rc": [
+    "no_door"
+   ],
+   "chipText": "⚠ 1",
+   "chipVis": true
+  },
+  "card": {
+   "wrapVis": true,
+   "title": "⚠️\n「스파 1」 — 왜 경고가 떴나요?\n✕\n·\n복도와 이어지는 문이 없어요.\n·\n고치면: [🚪 문 자동 달기]를 누르면 복도와 이어지는 문을",
+   "autodoorBtn": true,
+   "btnText": "🚪 문 자동 달기",
+   "info": {
+    "open": true,
+    "id": "warn",
+    "title": "「스파 1」 — 왜 경고가 떴나요?",
+    "lines": [
+     "복도와 이어지는 <b>문</b>이 없어요.",
+     "고치면: [🚪 문 자동 달기]를 누르면 복도와 이어지는 문을 바로 연결해요."
+    ],
+    "acts": [
+     "🚪 문 자동 달기",
+     "📋 점검 패널"
+    ],
+    "rect": [
+     10,
+     570,
+     374,
+     736
+    ],
+    "vw": 384,
+    "vh": 824
+   }
+  },
+  "fixed": {
+   "status": "valid",
+   "rc": [],
+   "doors": [
+    [
+     10,
+     6
+    ]
+   ],
+   "lastRepair": {
+    "at": 1798880447932,
+    "added": 0,
+    "left": 0,
+    "floors": [
+     {
+      "f": 0,
+      "doorless": 0
+     },
+     {
+      "f": 1,
+      "doorless": 0
+     },
+     {
+      "f": 3,
+      "doorless": 0
+     }
+    ],
+    "total": 0,
+    "silent": true
+   }
+  },
+  "boot": {
+   "floor": 3,
+   "status": "valid",
+   "rc": [],
+   "doors": [
+    [
+     11,
+     6
+    ]
+   ],
+   "lastRepair": {
+    "at": 1798880450175,
+    "added": 1,
+    "left": 0,
+    "floors": [
+     {
+      "f": 0,
+      "doorless": 0
+     },
+     {
+      "f": 1,
+      "doorless": 0
+     },
+     {
+      "f": 3,
+      "doorless": 0
+     }
+    ],
+    "total": 1,
+    "silent": false
+   },
+   "stats": {
+    "careStarts": 0,
+    "careDone": 0,
+    "bonusPays": 0,
+    "bonusTotal": 0,
+    "repairs": 1,
+    "repairRuns": 1,
+    "errors": 0
+   }
+  }
+ },
+ "S7": {
+  "360x640": {
+   "stable": {
+    "btn": [
+     8,
+     205,
+     52,
+     249
+    ],
+    "vp": [
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "btnTop": "126px",
+    "last": {
+     "at": 5113.20000000298,
+     "top": 126,
+     "blockers": [
+      "alertStrip:25",
+      "m62Hud:79",
+      "m66Coach:118"
+     ],
+     "vpH": 479
+    },
+    "alertStrip": [
+     8,
+     83,
+     252,
+     104
+    ],
+    "m62Hud": [
+     6,
+     109,
+     252,
+     158
+    ],
+    "m62GoalChip": [
+     6,
+     139,
+     252,
+     158
+    ],
+    "m66Coach": [
+     6,
+     141,
+     244,
+     197
+    ],
+    "m66MissionChip": [
+     236,
+     85,
+     306,
+     111
+    ],
+    "hits": [],
+    "coachVisible": true,
+    "coachText": "✕ 🍽️ 서빙 동선이 막혀 주문이 못 나가고 있어요 막힌 서빙 작업 3개 · 서빙 대기 "
+   },
+   "toggle": [
+    {
+     "hits": [],
+     "btnTop": "122px",
+     "coach": [
+      9,
+      138,
+      241,
+      193
+     ]
+    },
+    {
+     "hits": [],
+     "btnTop": "122px",
+     "coach": [
+      9,
+      138,
+      241,
+      193
+     ]
+    },
+    {
+     "hits": [],
+     "btnTop": "121px",
+     "coach": [
+      10,
+      137,
+      240,
+      192
+     ]
+    }
+   ]
+  },
+  "384x640": {
+   "stable": {
+    "btn": [
+     8,
+     198,
+     52,
+     242
+    ],
+    "vp": [
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "btnTop": "117px",
+    "last": {
+     "at": 5213.89999999851,
+     "top": 117,
+     "blockers": [
+      "alertStrip:25",
+      "m62Hud:79",
+      "m66Coach:109"
+     ],
+     "vpH": 477
+    },
+    "alertStrip": [
+     8,
+     85,
+     276,
+     106
+    ],
+    "m62Hud": [
+     6,
+     111,
+     252,
+     160
+    ],
+    "m62GoalChip": [
+     6,
+     141,
+     252,
+     160
+    ],
+    "m66Coach": [
+     6,
+     143,
+     268,
+     190
+    ],
+    "m66MissionChip": [
+     260,
+     87,
+     330,
+     113
+    ],
+    "hits": [],
+    "coachVisible": true,
+    "coachText": "✕ 🍽️ 서빙 동선이 막혀 주문이 못 나가고 있어요 막힌 서빙 작업 3개 · 서빙 대기 "
+   },
+   "toggle": [
+    {
+     "hits": [],
+     "btnTop": "113px",
+     "coach": [
+      9,
+      140,
+      265,
+      186
+     ]
+    },
+    {
+     "hits": [],
+     "btnTop": "110px",
+     "coach": [
+      9,
+      140,
+      265,
+      186
+     ]
+    },
+    {
+     "hits": [],
+     "btnTop": "112px",
+     "coach": [
+      10,
+      139,
+      264,
+      185
+     ]
+    }
+   ]
+  },
+  "384x824": {
+   "stable": {
+    "btn": [
+     8,
+     219,
+     52,
+     263
+    ],
+    "vp": [
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "btnTop": "138px",
+    "last": {
+     "at": 5588,
+     "top": 138,
+     "blockers": [
+      "alertStrip:25",
+      "m62Hud:79",
+      "m66Coach:130"
+     ],
+     "vpH": 661
+    },
+    "alertStrip": [
+     8,
+     85,
+     276,
+     106
+    ],
+    "m62Hud": [
+     6,
+     111,
+     252,
+     160
+    ],
+    "m62GoalChip": [
+     6,
+     141,
+     252,
+     160
+    ],
+    "m66Coach": [
+     6,
+     164,
+     268,
+     211
+    ],
+    "m66MissionChip": [
+     260,
+     87,
+     330,
+     113
+    ],
+    "hits": [],
+    "coachVisible": true,
+    "coachText": "✕ 🍽️ 서빙 동선이 막혀 주문이 못 나가고 있어요 막힌 서빙 작업 3개 · 서빙 대기 "
+   },
+   "toggle": [
+    {
+     "hits": [],
+     "btnTop": "112px",
+     "coach": [
+      9,
+      140,
+      265,
+      185
+     ]
+    },
+    {
+     "hits": [],
+     "btnTop": "113px",
+     "coach": [
+      9,
+      140,
+      265,
+      186
+     ]
+    },
+    {
+     "hits": [],
+     "btnTop": "134px",
+     "coach": [
+      9,
+      161,
+      265,
+      207
+     ]
+    }
+   ]
+  }
+ },
+ "S8": {
+  "shots": {
+   "m6715_spa_therapist_in_spa.png": 967768,
+   "m6715_staff_hire_spa.png": 439053
+  },
+  "dims": {
+   "m6715_spa_therapist_in_spa.png": [
+    768,
+    1648
+   ],
+   "m6715_staff_hire_spa.png": [
+    768,
+    1648
+   ]
+  },
+  "atlas": {
+   "bytes": 88346,
+   "meta_bytes": 4605
+  }
+ }
+}

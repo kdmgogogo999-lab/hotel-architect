@@ -201,13 +201,18 @@
       if (!ROLE_INFO.gymkeeper) ROLE_INFO.gymkeeper = { name: '헬스장 관리 직원', emoji: '🧹', hire: 100, wage: 20, desc: '헬스장을 상주하며 기구 정리·청결 유지 · 이용 손님 만족도/팁 보너스' };
       if (!ROLE_INFO.dj) ROLE_INFO.dj = { name: 'DJ 호스트', emoji: '🎧', hire: 150, wage: 24, desc: '몽글 댄스홀 무대를 이끌며 분위기·만족도/결제 보너스' };
       if (!ROLE_INFO.loungemgr) ROLE_INFO.loungemgr = { name: '라운지 매니저', emoji: '🥂', hire: 180, wage: 26, desc: '구름 위 스카이라운지 응대 · 만족도/결제 보너스' };
+      /* M6.7.15 [기획 #20808·#20824] — 귀여운 3D 스파 테라피스트 (스파 전담 · 크림 카피바라) */
+      if (!ROLE_INFO.spatherapist) ROLE_INFO.spatherapist = { name: '스파 테라피스트', emoji: '♨️', hire: 140, wage: 22, desc: '스파 손님 곁에서 따뜻한 수건·아로마 케어 (이용 수익 +20% · 만족도 보너스)' };
     }
     if (typeof STAFF_TRAITS !== 'undefined' && STAFF_TRAITS) {
       if (!STAFF_TRAITS.bartender) STAFF_TRAITS.bartender = ['유쾌함', '손놀림', '기억력'];
       if (!STAFF_TRAITS.gymkeeper) STAFF_TRAITS.gymkeeper = ['부지런함', '정리정돈', '친절'];
       if (!STAFF_TRAITS.dj) STAFF_TRAITS.dj = ['흥폭발', '박자감', '센스'];
       if (!STAFF_TRAITS.loungemgr) STAFF_TRAITS.loungemgr = ['우아함', '배려심', '눈썰미'];
+      if (!STAFF_TRAITS.spatherapist) STAFF_TRAITS.spatherapist = ['다정함', '손길', '향기'];
     }
+    if (typeof UNIFORM_INFO !== 'undefined' && UNIFORM_INFO && !UNIFORM_INFO.spatherapist) UNIFORM_INFO.spatherapist = '세이지 스파 가운 · 흰 수건 · 나무 대야';
+    if (typeof M33_STAFF_SHORT !== 'undefined' && M33_STAFF_SHORT && !M33_STAFF_SHORT.spatherapist) M33_STAFF_SHORT.spatherapist = '스파 테라피스트';
   } catch (eRI) { M64.stats.errors++; }
 
   /* ======================================================================
@@ -217,11 +222,11 @@
    *   계약비: 바텐더 120 · 헬스장 관리 100 · DJ 호스트 150 · 라운지 매니저 180원 (일당 기존 유지)
    *   시설 퀘스트 첫 1명 무료 합류는 createStaff 직접 지급이라 계약비 0원 그대로.
    * ====================================================================== */
-  var M655_FAC_ROLE_ZONE = { bartender: 'bar', gymkeeper: 'gym', dj: 'dancehall', loungemgr: 'skylounge' };
-  var M655_FAC_ROLE_ORDER = ['bartender', 'gymkeeper', 'dj', 'loungemgr'];
+  var M655_FAC_ROLE_ZONE = { bartender: 'bar', gymkeeper: 'gym', dj: 'dancehall', loungemgr: 'skylounge', spatherapist: 'spa' };
+  var M655_FAC_ROLE_ORDER = ['bartender', 'gymkeeper', 'spatherapist', 'dj', 'loungemgr'];
   /* M6.6 [동명님 #14678] — 시설 미보유 시 보여 줄 잠김 카드 문구 */
-  var M655_FAC_ROLE_LABEL = { bartender: '바텐더', gymkeeper: '헬스장 관리', dj: 'DJ 호스트', loungemgr: '라운지 매니저' };
-  var M655_FAC_ROLE_FACNAME = { bartender: '바', gymkeeper: '헬스장', dj: '댄스홀', loungemgr: '스카이라운지' };
+  var M655_FAC_ROLE_LABEL = { bartender: '바텐더', gymkeeper: '헬스장 관리', dj: 'DJ 호스트', loungemgr: '라운지 매니저', spatherapist: '스파 테라피스트' };
+  var M655_FAC_ROLE_FACNAME = { bartender: '바', gymkeeper: '헬스장', dj: '댄스홀', loungemgr: '스카이라운지', spatherapist: '스파' };
   function m655FacilityRoleVisible(role) {
     try {
       var zone = M655_FAC_ROLE_ZONE[role];

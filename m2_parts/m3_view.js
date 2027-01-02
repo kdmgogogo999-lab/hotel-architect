@@ -708,7 +708,7 @@
         let kongBase = 'kong';
         try { if (isKong && typeof window !== 'undefined' && window.__HA_M60__ && window.__HA_M60__.kongBase) kongBase = window.__HA_M60__.kongBase(s) || 'kong'; } catch (eKBase) {}
         const anthroRole = staffAnthroRole(s.role);
-        const baseKey = isKong ? kongBase : ('anthro:' + anthroRole);
+        const baseKey = isKong ? kongBase : staffBaseKey(s.role);
         cdraw.push({ d: (dOver !== null ? dOver : (ax + az + 0.32)), t: 2, u: 'c:' + s.id, k: 'char', sx: p.x, sy: p.y, key: charFrameKey(baseKey, st.dir), baseKey: baseKey, dir: st.dir, bob: st.bob, tilt: st.tilt, moving: st.moving, speed: st.speed, working: s.state === 'working', kind: 'staff', id: s.id, role: s.role, kong: isKong, anthro: !isKong, m58chefSlot: m58chefSlot, m54inside: (dOver !== null && !m58chefSlot), yLift: (dOver !== null ? (m58chefSlot ? 0.58 : 0.26) : 0), phase: st.phase, amp: st.amp });
       }
       for (let i = 0; i < cdraw.length; i++) {
@@ -780,6 +780,8 @@
           const _walkSq = _wAmp ? (1 - Math.abs(_sw2) * 0.05 * _wAmp) : 1;
           const _walkTilt = o.tilt + (_wAmp ? _sw * 0.045 * _wAmp : 0);
           /* M6.0 — 콩이도 다른 손님·직원과 같은 3D 베이크 아틀라스 스프라이트(kong:<dir> / kongs:<dir>)를 그대로 블릿 */
+          /* M6.7.15 — 스파 테라피스트 전용 프레임(걷기 w0/w1 · 케어 c0..c5) 선택 훅 */
+          if (o.kind === 'staff' && o.role === 'spatherapist' && typeof window !== 'undefined' && window.__HA_M6715_FRAME__) { try { var _m6715k = window.__HA_M6715_FRAME__(o, t); if (_m6715k) o.key = _m6715k; } catch (eM6715f) {} }
           const _blitOk = blitKey(o.key, o.sx + _swayPx, o.sy - bobPx + yOff - (o.yLift || 0) * CEL * cam.ppu, sc, { rot: _walkTilt, syScale: _walkSq });
           try {
             const _who = (o.kind === 'staff') ? String(o.role || 'staff') : 'guest';
@@ -847,6 +849,8 @@
     /* M6.6.2 [동명님 #15339] — 게임 직종(role) → 수인 3D 아틀라스 키. 10직종 매핑 누락 0(투명인간 0) */
     const STAFF_ANTHRO_ROLE = { reception: 'front', cleaner: 'clean', chef: 'chef', repair: 'repair', builder: 'build', bartender: 'bartender', gymkeeper: 'gymkeeper', dj: 'dj', loungemgr: 'loungemgr', server: 'serve' };
     function staffAnthroRole(role) { return STAFF_ANTHRO_ROLE[role] || 'front'; }
+    /* M6.7.15 — 스파 테라피스트는 전용 아틀라스(spt:<dir> · 걷기/케어 포즈)를 쓴다 */
+    function staffBaseKey(role) { return role === 'spatherapist' ? 'spt' : ('anthro:' + staffAnthroRole(role)); }
     function charFrameKey(baseKey, dir) {
       const k = baseKey + ':' + (dir | 0);
       if (FR[k]) return k;
@@ -2251,7 +2255,7 @@
           aInfo.push({ file: meta.atlases[i].file, w: aw, h: ah, bytes: aw * ah * 4 });
         }
         return {
-          mode: '3d-iso', build: 'M6.7.14', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
+          mode: '3d-iso', build: 'M6.7.15', engine: 'M3-ISO', frames: Object.keys(FR).length, atlases: meta.atlases.length, m50: { labelsOn: m50Lbl(), thoughtCap: m50Lbl() ? 2 : 1, bubbleCap: 2, bubbleTotalCap: m50Lbl() ? 2 : 1, bubbleMinPx: 11 }, floorDecor: lastFloorDecor.slice(0, 16),
           imgLoaded: imgLoaded, imgFailed: imgFailed, ppu: Math.round(cam.ppu * 10) / 10, tx: Math.round(cam.tx * 10) / 10, tz: Math.round(cam.tz * 10) / 10,
           viewW: W, viewH: H, dpr: dpr, hour: Math.round(lastHour * 100) / 100, fps: Math.round(lastFps), frameCount: frameCount,
           instances: G.instances.length, zones: G.zones.length, guests: G.guests.length, staff: G.staff.length,
@@ -2265,7 +2269,7 @@
           charDirs: (function () {
             const out = [];
             for (let i = 0; i < G.guests.length; i++) { const g = G.guests[i]; const st = charStates[g.id]; if (st) out.push({ kind: 'guest', id: g.id, dir: st.dir, tile: [Math.round(g.x * 100) / 100, Math.round(g.y * 100) / 100], vis: [Math.round(st.vx * 100) / 100, Math.round(st.vz * 100) / 100], moving: st.moving, speed: Math.round(st.speed * 100) / 100, key: charFrameKey('guest:' + g.kindId, st.dir) }); }
-            for (let i = 0; i < G.staff.length; i++) { const s = G.staff[i]; const st = charStates[s.id]; if (st && m61ViewSameFloor(s)) out.push({ kind: 'staff', id: s.id, role: s.role, dir: st.dir, tile: [Math.round(s.x * 100) / 100, Math.round(s.y * 100) / 100], vis: [Math.round(st.vx * 100) / 100, Math.round(st.vz * 100) / 100], moving: st.moving, speed: Math.round(st.speed * 100) / 100, key: charFrameKey(s.role === 'server' ? 'kong' : ('anthro:' + staffAnthroRole(s.role)), st.dir) }); }
+            for (let i = 0; i < G.staff.length; i++) { const s = G.staff[i]; const st = charStates[s.id]; if (st && m61ViewSameFloor(s)) out.push({ kind: 'staff', id: s.id, role: s.role, dir: st.dir, tile: [Math.round(s.x * 100) / 100, Math.round(s.y * 100) / 100], vis: [Math.round(st.vx * 100) / 100, Math.round(st.vz * 100) / 100], moving: st.moving, speed: Math.round(st.speed * 100) / 100, key: charFrameKey(s.role === 'server' ? 'kong' : staffBaseKey(s.role), st.dir) }); }
             return out;
           })(),
           charDirVec: CHAR_DIR_VEC.map(function (v) { return [Math.round(v.x * 1000) / 1000, Math.round(v.y * 1000) / 1000]; }),

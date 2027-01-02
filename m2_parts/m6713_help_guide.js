@@ -13,7 +13,7 @@
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    var B = 'M6.7.14';
+    var B = 'M6.7.15';
     var BTN_ID = 'm6713HelpBtn';
     var MODAL_ID = 'm6713HelpModal';
     var BODY_ID = 'm6713HelpBody';
@@ -155,19 +155,20 @@
       return h;
     }
 
-    /* ---------- ? 도움말 버튼 (게임 화면 왼쪽 위 · ⚠ 알림 + 몽글 칩 줄 + 목표 알약 아래) ---------- */
+    /* ---------- ? 도움말 버튼 (게임 화면 왼쪽 위 · ⚠ 알림 + 몽글 칩 줄 + 목표 알약 + 동적 카드 아래) ---------- */
     function layoutHelpBtn() {
       try {
         var vp = document.getElementById('viewport'); var btn = document.getElementById(BTN_ID);
         if (!vp || !btn) return;
         var vr = vp.getBoundingClientRect();
-        var top = 30;
+        var top = 30, blockers = [];
         var COL_L = 6, COL_R = 56;    /* ? 버튼이 쓰는 왼쪽 열(뷰포트 기준 x 8..52) */
         function consider(el, pad) {
           try {
             if (!el || el === btn || el === vp) return;
+            if (el.hidden === true) return;
             var cs = getComputedStyle(el);
-            if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity || '1') < 0.05) return;
+            if (cs.display === 'none' || cs.visibility === 'hidden') return;
             var r = el.getBoundingClientRect();
             if (r.width < 2 || r.height < 2) return;
             if (r.bottom <= vr.top + 2 || r.top >= vr.top + vr.height - 2) return;
@@ -176,7 +177,7 @@
             var bottomRel = r.bottom - vr.top;
             if (bottomRel > 4 && bottomRel < vr.height * 0.62) {
               var want = bottomRel + (pad === undefined ? 6 : pad);
-              if (want > top) top = want;
+              if (want > top) { top = want; blockers.push((el.id || el.className || 'card') + ':' + Math.round(bottomRel)); }
             }
           } catch (eC) {}
         }
@@ -186,14 +187,39 @@
         consider(document.getElementById('m62GoalChip'));
         consider(document.getElementById('m59SeasonBanner'));
         consider(document.getElementById('m46ZoneToggle'));
-        consider(document.getElementById('m66Coach'));        /* 코칭 카드가 떠 있으면 그 아래로 */
+        /* M6.7.15 [기획 #20836] — 동적 코칭/알림 카드를 실제로 감지해 절대 덮지 않는다 (표시·닫힘·이동 즉시 재계산) */
+        consider(document.getElementById('m66Coach'), 8);
+        consider(document.querySelector('.m66-coach'), 8);
+        consider(document.getElementById('m62ReviewCard'));
+        consider(document.getElementById('m6710InfoCard'));
+        consider(document.getElementById('m66TalentToast'));
         top = Math.round(top);
         var cur = btn.style.top;
         if (cur !== (top + 'px')) btn.style.top = top + 'px';
+        M.lastLayout = { at: nowMs(), top: top, blockers: blockers, vpH: Math.round(vr.height) };
         /* ⚠ 목록 팝업도 ? 버튼 아래에서 열리게 (겹침 0) */
         var pop = document.getElementById('m50AlertPop');
         if (pop) pop.style.top = (top + 50) + 'px';
       } catch (e) { ST.errors++; }
+    }
+    /* M6.7.15 — 코칭 카드가 뜨거나 닫힐 때(또는 위치가 바뀔 때) 즉시 재계산: MutationObserver + rAF + 250ms */
+    var _m6713RafPend = false;
+    function _m6713Schedule() {
+      if (_m6713RafPend) return; _m6713RafPend = true;
+      var run = function () { _m6713RafPend = false; try { layoutHelpBtn(); } catch (e) {} };
+      try { if (window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 16); } catch (e) { try { setTimeout(run, 16); } catch (e2) {} }
+    }
+    function _m6713Observe() {
+      try {
+        if (_m6713Observe._done || typeof MutationObserver === 'undefined') return;
+        var vp = document.getElementById('viewport'); if (!vp) return;
+        _m6713Observe._done = true;
+        var mo = new MutationObserver(function () { try { layoutHelpBtn(); } catch (e0) {} _m6713Schedule(); });
+        mo.observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+        var m2 = new MutationObserver(function () { _m6713Schedule(); });
+        m2.observe(document.body, { childList: true });
+        try { window.addEventListener('resize', _m6713Schedule); } catch (e1) {}
+      } catch (e) {}
     }
     function ensureBtn() {
       try {
@@ -318,7 +344,8 @@
       try { injectStyle713(); } catch (e0) {}
       try { ensureBtn(); } catch (e1) {}
       try { ensureModal(); } catch (e2) {}
-      try { setInterval(tick713, 350); } catch (e3) {}
+      try { _m6713Observe(); } catch (e4) {}
+      try { setInterval(tick713, 250); } catch (e3) {}
     }
     try {
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot713);
@@ -332,6 +359,8 @@
     M.sections = function () { return JSON.parse(JSON.stringify(SECTIONS)); };
     M.html = function () { return buildBodyHtml(); };
     M.layoutBtn = layoutHelpBtn;
+    M.lastLayout = null;
+    M.scheduleLayout = _m6713Schedule;
     M.btnState = function () {
       var b = document.getElementById(BTN_ID); var r = b ? b.getBoundingClientRect() : null;
       var vp = document.getElementById('viewport'); var vr = vp ? vp.getBoundingClientRect() : null;

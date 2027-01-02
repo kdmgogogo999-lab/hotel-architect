@@ -1640,6 +1640,8 @@ body.m63-simple #m62ReviewCard.m63-rc-off { display: none !important; }
               if (dq && dq.spots && dq.spots.length && G.cash >= dq.cost) { var r = __HA_M39__.autoDoors(G.zones[c].id); if (r && r.ok) fixed += r.added; }
             } catch (eD) {}
           }
+          /* M6.7.15 — 복도 옆이 아닌 문 없는 구역도 모든 층에서 자동 복구 (닫힌 구역 m41 + 복도 인접 m39) */
+          try { if (window.__HA_M6715__ && typeof __HA_M6715__.repairDoorlessAll === 'function') fixed += __HA_M6715__.repairDoorlessAll({ silent: true }) || 0; } catch (eM6715d) {}
           try { bumpTopology(); } catch (eB) {}
           try { retryBlockedJobs(); } catch (eRB) {}
           try { refreshZones(); } catch (eR) {}

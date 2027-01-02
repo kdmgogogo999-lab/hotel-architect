@@ -472,6 +472,7 @@
         const lockDefs = [
           { role: 'bartender', name: '바텐더', fac: '바' },
           { role: 'gymkeeper', name: '헬스장 관리', fac: '헬스장' },
+          { role: 'spatherapist', name: '스파 테라피스트', fac: '스파' },
           { role: 'dj', name: 'DJ 호스트', fac: '댄스홀' },
           { role: 'loungemgr', name: '라운지 매니저', fac: '스카이라운지' }
         ];

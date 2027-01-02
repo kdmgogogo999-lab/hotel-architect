@@ -6,9 +6,15 @@
 
 ---
 
-## 0. 현재 상태 (2027-01-02 · `BUILD=M6.7.14`)
+## 0. 현재 상태 (2027-01-02 · `BUILD=M6.7.15`)
 
-- 현재 빌드: **M6.7.14 「나홀로 호텔 키우기」 🚪 4성급 회전문 정문 안착 · ❓ 버튼 겹침 수정** (`data-build-end="M6.7.14"`)
+- 현재 빌드: **M6.7.15 「나홀로 호텔 키우기」 ♨️ 귀여운 3D 스파 테라피스트 + 스파 문 자동 복구 + `?` 버튼 겹침 수정** (`data-build-end="M6.7.15"`)
+  - [M6.7.15 · 동명님 #20808·#20824] *"근데 스파는 직원없어?" / "응 넣어줘 귀여운애로3d로 모션자연스러운애로 해줘"* — 크림색 아기 카피바라 「스파 테라피스트」: `m6715_spa_therapist.webp`(1024×682 · 86KB · 72프레임 외부 아틀라스 · base64 인라인 0) · 8방향 × 서기 1 + 걷기 w0/w1(2) + 스파 케어 c0~c5(6) · 별도 빌더/러너/베이크(`m6715_spa_therapist_3d.js`·`m6715_spa_therapist_runner.js`·`bake_m6715_spa_therapist.py`) · 11번째 초상화 `embed_m6715_portrait.py`
+  - [M6.7.15] 역할·고용·보너스: `m2_parts/m6715_spa_therapist.js`(신규) + `m64`(ROLE_INFO/STAFF_TRAITS/M655_* spatherapist='spa' · '스파 테라피스트') + `m40`(잠김 카드) · 스파 이용 완료 시 +20% 수익(최소 1원)·만족도 +4·케어 모션(걸어가서 6프레임 + 스팀/하트 이펙트 → 복귀) · 같은 층 근무 시만 · 미고용/다른 층/스파 없음 영향 0 · 새 저장 키 0
+  - [M6.7.15] 문 없는 구역 자동 복구: `m41BootInit` 도어리스 잠금 해제 · `repairDoorlessAll`(5개 층 · m41+m39 · 부팅/층 전환) · `m63` `[🚪 문 자동 달기]` 폴백 · `m61` 랜딩 링 문 보존 · 새 스파/바 프리셋 항상 복도 쪽 문 자동 생성
+  - [M6.7.15 · 기획 #20836] `?` 버튼 겹침: `m6713_help_guide.js` `layoutHelpBtn`이 `#m66Coach`·`.m66-coach`·`#m62ReviewCard`·`#m6710InfoCard`·`#m66TalentToast` 실하단 반영 + MutationObserver·rAF·250ms 즉시 재계산(코칭 카드 깜빡임에도 겹침 0) · 360×640·384×640·384×824 겹침 0건 · `tests/qa_m6715.py` S7 단언
+  - [M6.7.15] `m673_patch_notes.js` 최신 `v6.7.15`(v6.7.14 `latest:false`) · `build_m3.py` m6715 주입·메타 병합·공백 슬림(index.html 3.55MB < 3.8MB) · 검증 `tests/qa_m6715.py`(S0~S8) · 스크린샷 `screenshots/m6715_spa_therapist_in_spa.png`·`screenshots/m6715_staff_hire_spa.png` · 회귀 `verify_m1` 18/18 · `qa_m6714` ALL PASS · 저장값 174/174키 보존 · city_v2 무접촉
+- 이전 빌드: **M6.7.14 「나홀로 호텔 키우기」 🚪 4성급 회전문 정문 안착 · ❓ 버튼 겹침 수정** (`data-build-end="M6.7.14"`)
   - [M6.7.14 · 동명님 #20549] *"회전문을 누가거기에 넣은거여 호텔입구에 넣어야지"* — 원인: M6.7.12 회전문이 `arch`(입구 도로 G.entry) 자리에 그려져 로비 정문 문 타일(7,13)과 어긋남 → `m2_parts/m6712_fixes.js` `m6714FindEntranceDoor`(1F 로비 구역 벽의 문 중 바깥과 통한 정문을 동적 탐지 · 캐시 키에 로비 경계·입구·문 타일 포함) · `m3_view.js` 문 타일 렌더 훅 `__HA_M6712_DOOR_DRAW__`(depth x+y+1, 문 스프라이트 대체) · `m6712DrawStar4Entrance`를 정문 타일 정중앙(벽 방향 골드 문틀·아치 캐노피·석재/골드 매트·회전 드럼·★★★★)에 그림 · 중심 오차 dx 0.00px/dy 0.00px · 동/서/북 확장 후에도 (7,13)→(7,13)→(13,13)→(13,19) 추종 · 문 앞 손님·뒤 직원 depth 정렬 · 입구 아치 가로채기 제거
   - [M6.7.14 · 뮤즈 #696 P2] `m2_parts/m6713_help_guide.js` `layoutHelpBtn`: `⚠ 경고 + ✨ 몽글 칩 줄 + 🎯 목표 알약`(+코칭 카드) 하단을 계산해 `?` 버튼을 그 아래(목표 알약 +6px)로 — 360×640·384×640·384×824 겹침 0건(384×640 [8,166,44,44] · 코칭 카드 표시 중 [8,196]/[8,203]/[8,217] · 경고 칩 2줄이면 그 아래로 이동)
   - [M6.7.14] `?` 설명서 날짜 항목 `📅` → 커스텀 `1일` 배지(`.m6713-ico.date`) · 로드맵 6단계 `· ✅ 준비 완료` 중복 제거(배지 `✨ 준비 완료` 1회) · `m673_patch_notes.js` 최신 `v6.7.14`(v6.7.13 `latest:false`) · `build_m3.py`/`m3_ui_extra.js`/`m3_view.js`/`m664_preview_gallery.js`/`m6710_fixes.js`/`m6711_fixes.js`/`m6712_fixes.js`/`m6713_help_guide.js`/`m673_patch_notes.js`/`m674_ranking.js`/`m674_attendance.js`/`m678_review_prompt.js` BUILD=M6.7.14 · 검증 `tests/qa_m6714.py`(S0~S6: 정문 중심 오차 ≤ 0.5px · 땅 확장 추종 · z-order · 버튼 겹침 0 · 날짜 배지 · 로드맵) · 스크린샷 `screenshots/m6714_revolving_door_entrance.png`·`m6714_help_btn_no_overlap.png` · 회귀 `verify_m1` 18/18 · `qa_m6713` · `qa_m6712` · `m673` ALL PASS · 저장값 174/174키 보존 · 새 저장 키 0

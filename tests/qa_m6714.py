@@ -34,7 +34,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m6714_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.14'
+BUILD = 'M6.7.15'
 SPOILER = ('도시 키우기', '도시')
 
 sys.path.insert(0, str(PROJ / 'tests'))
@@ -117,7 +117,7 @@ def scenario_s0_static(report):
         'm6713_no_storage': all(t not in m6713 for t in ['localStorage', 'sessionStorage', 'saveState', 'newGame', 'restoreSnap']),
         'm6712_no_storage_writes': all(t not in m6712 for t in ['localStorage.setItem', 'sessionStorage']),
         'no_new_save_key': ('ha_m6714' not in html) and ('ha_m6714' not in m6712) and ('ha_m6714' not in m6713) and ('ha_m6714' not in m673),
-        'notes_v6714': all(t in v6714 for t in ["v: 'v6.7.14', latest: true", '회전문', '정문', '? 도움말', '몽글', '환영']),
+        'notes_v6714': all(t in v6714 for t in ["v: 'v6.7.14', latest: false", '회전문', '정문', '? 도움말', '몽글', '환영']),
         'no_star4_signs': ('ctx.font' not in m6712) and all(t not in m6712 for t in ["fillText('★★★★", "strokeText('★★★★", '4성급 골드 사인']),
         'no_star4_slot_badge': ('m38-slot-star4' not in m38) and ('m38WrapIntro' not in m38) and ('badge.textContent' not in m38),
         'welcome_tokens': all(t in m6712 for t in ['M6714_WELCOME_MS = 3500', 'm6714ShowStar4Welcome', 'm6714WelcomeTick', 'M.showWelcome', 'M.welcomeState', "tx.indexOf('4성급')", '어서 오세요']),

@@ -293,7 +293,8 @@
       for (let i = 0; i < G.zones.length; i++) {
         const z = G.zones[i];
         const info = m41ZoneInfo(z, z.id);
-        z._m41c = info.closed ? 1 : 0;
+        /* M6.7.15 — 문이 없이 닫혀 있는 구역(문 누락 세이브)은 '처리됨'으로 표시하지 않는다 → 부팅 후 자동 문 복구 대상 */
+        z._m41c = (info.closed && info.doors > 0) ? 1 : 0;
       }
     } catch (e) {}
   }

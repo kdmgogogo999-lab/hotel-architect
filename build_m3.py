@@ -23,10 +23,10 @@ M3_ATLAS_DIR = ROOT / 'mini-apps' / 'hotel-tycoon'
 
 HA_BOOT_SCRIPT = r'''<script id="ha-boot">
 (function () {
-  var D = window.__HA_DIAG__ = { build: 'M6.7.14', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
+  var D = window.__HA_DIAG__ = { build: 'M6.7.15', s0: 'HTML', s1: 'PENDING', iso: 'PENDING', render: 'PENDING', rect: 'PENDING', mode: 'PENDING', errors: [] };
   function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
   function lineText() {
-    return 'BUILD=M6.7.14 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
+    return 'BUILD=M6.7.15 | ' + (D.s1 === 'JS_OK' ? 'S1 JS_OK' : 'S0 HTML') + ' | JS=' + (D.s1 === 'JS_OK' ? 'OK' : 'PENDING') + ' | ISO=' + D.iso + ' | RENDER=' + D.render + ' | MODE=' + D.mode;
   }
   function extraText() {
     var parts = [];
@@ -57,7 +57,7 @@ HA_BOOT_SCRIPT = r'''<script id="ha-boot">
     var hasErr = !!(D.errors && D.errors.length);
     if ((D.mode === 'iso-baked' || D.mode === '3D') && !hasErr) {
       b.setAttribute('data-state', 'ok');
-      if (line) line.textContent = 'M6.7.14 · 3D ISO';
+      if (line) line.textContent = 'M6.7.15 · 3D ISO';
       if (extra) extra.textContent = '';
       try {
         var vpEl = document.getElementById('viewport');
@@ -479,9 +479,9 @@ def main():
     # ---------- 3. M3 diagnostic badge + bootstrap (no Three.js runtime at all) ----------
     diag_badge = (
         '<div id="haDiagBadge" data-state="boot" role="button" tabindex="0" title="탭하면 상세 진단">'
-        '<span id="haDiagLine">BUILD=M6.7.14 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
+        '<span id="haDiagLine">BUILD=M6.7.15 | S0 HTML | JS=PENDING | ISO=PENDING | RENDER=PENDING | MODE=PENDING</span>'
         '<span id="haDiagExtra" class="ha-diag-extra"></span></div>\n'
-        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.7.14 진단 정보</h3>'
+        '<div id="haDiagModal" hidden><div class="ha-diag-card"><h3>M6.7.15 진단 정보</h3>'
         '<pre id="haDiagText"></pre>'
         '<div class="ha-diag-hint">텍스트를 길게 눌러 복사할 수 있어요 · 복사 버튼은 지원되는 화면에서 동작해요</div>'
         '<div class="ha-diag-btns">'
@@ -494,7 +494,7 @@ def main():
                        label='M3 diag badge + ha-boot')
 
     src = must_replace(src, '</body>\n</html>',
-                       '<span id="haBuildEnd" data-build-end="M6.7.14" hidden></span>\n</body>\n</html>',
+                       '<span id="haBuildEnd" data-build-end="M6.7.15" hidden></span>\n</body>\n</html>',
                        label='M3 end sentinel')
 
     # ---------- 4a. view3d branches ----------
@@ -566,6 +566,19 @@ def main():
         meta['count'] = len(meta['frames'])
         meta['anthro'] = {'anchors': a_meta.get('anchors', {}), 'metrics': a_meta.get('metrics', {}), 'S': a_meta.get('S', 96)}
         print('[build] M6.6.2 anthro atlas merged:', a_atlas_idx, 'frames', len(a_meta.get('frames', {})), 'roles', len(a_meta.get('metrics', {}).get('roles', {})))
+    # M6.7.15 — 스파 테라피스트 3D 아틀라스(m6715_spa_therapist_meta.json)를 M3_META 에 병합 (spt:<dir>[:pose] 72프레임)
+    s_meta = None
+    s_meta_path = PROJ / 'm6715_spa_therapist_meta.json'
+    if s_meta_path.exists():
+        s_meta = json.loads(s_meta_path.read_text(encoding='utf-8'))
+        s_atlas_idx = len(meta['atlases'])
+        for sa in s_meta.get('atlases', []):
+            meta['atlases'].append({'file': sa['file'], 'w': sa['w'], 'h': sa['h']})
+        for sname, sf in s_meta.get('frames', {}).items():
+            meta['frames'][sname] = [s_atlas_idx + sf[0], sf[1], sf[2], sf[3], sf[4], sf[5], sf[6]]
+        meta['count'] = len(meta['frames'])
+        meta['spt'] = {'S': s_meta.get('S', 96)}
+        print('[build] M6.7.15 spa therapist atlas merged:', s_atlas_idx, 'frames', len(s_meta.get('frames', {})))
     view = read(PARTS / 'm3_view.js')
     if '/*__M3_META__*/' not in view:
         raise SystemExit('[build] M3_META placeholder missing in m3_view.js')
@@ -625,6 +638,7 @@ def main():
     m6711fixes = read(PARTS / 'm6711_fixes.js')
     m6712fixes = read(PARTS / 'm6712_fixes.js')
     m6713help = read(PARTS / 'm6713_help_guide.js')
+    m6715spa = read(PARTS / 'm6715_spa_therapist.js')
     # M6.7.2 — OpenAssets CC0 3D 스프라이트 아틀라스(WebP)를 data URI 로 주입 (런타임 GLB 로드 0 · WebGL 미사용)
     __m67_atlas_meta = json.loads((PROJ / 'm671_city_meta.json').read_text(encoding='utf-8'))
     __m67_atlas_b64 = base64.b64encode((PROJ / 'm671_city_atlas.webp').read_bytes()).decode('ascii')
@@ -642,7 +656,13 @@ def main():
     marker = '  // ---------- 입력 ----------\n'
     if src.count(marker) != 1:
         raise SystemExit('[build] input marker count ' + str(src.count(marker)))
-    src = src.replace(marker, audio + '\n' + view + '\n' + extra + '\n' + toolbar33 + '\n' + m34extras + '\n' + m38extras + '\n' + m39extras + '\n' + m40extras + '\n' + m41extras + '\n' + m42extras + '\n' + m43extras + '\n' + m44extras + '\n' + m45extras + '\n' + m46extras + '\n' + m48extras + '\n' + m49extras + '\n' + m50extras + '\n' + m51extras + '\n' + m52extras + '\n' + m53extras + '\n' + m54extras + '\n' + m55extras + '\n' + m56extras + '\n' + m58extras + '\n' + m59extras + '\n' + m60extras + '\n' + m601extras + '\n' + m602extras + '\n' + m61extras + '\n' + m611extras + '\n' + m612extras + '\n' + m613extras + '\n' + m62extras + '\n' + m63extras + '\n' + m632extras + '\n' + m633extras + '\n' + m64extras + '\n' + m65extras + '\n' + m651extras + '\n' + m66extras + '\n' + m661extras + '\n' + m662fixes + '\n' + m663extras + '\n' + m664extras + '\n' + m665fixes + '\n' + m67extras + '\n' + m672extras + '\n' + m673notes + '\n' + m674ranking + '\n' + m674attendance + '\n' + m678review + '\n' + m6710fixes + '\n' + m6711fixes + '\n' + m6712fixes + '\n' + m6713help + '\n' + marker)
+    def __m6715_slim(t):
+        # M6.7.15 — 대용량 index.html 3.8MB 한도: 백틱 템플릿이 없는 파트는 줄 앞뒤 공백만 제거(의미 동일)
+        if '`' in t or 'window.__HA_M673__ = {' in t:
+            return t
+        return '\n'.join(ln.strip() for ln in t.split('\n'))
+    __m6715_parts = [audio, view, extra, toolbar33, m34extras, m38extras, m39extras, m40extras, m41extras, m42extras, m43extras, m44extras, m45extras, m46extras, m48extras, m49extras, m50extras, m51extras, m52extras, m53extras, m54extras, m55extras, m56extras, m58extras, m59extras, m60extras, m601extras, m602extras, m61extras, m611extras, m612extras, m613extras, m62extras, m63extras, m632extras, m633extras, m64extras, m65extras, m651extras, m66extras, m661extras, m662fixes, m663extras, m664extras, m665fixes, m67extras, m672extras, m673notes, m674ranking, m674attendance, m678review, m6710fixes, m6711fixes, m6712fixes, m6713help, m6715spa]
+    src = src.replace(marker, '\n'.join(__m6715_slim(x) for x in __m6715_parts) + '\n' + marker)
 
     # ---------- 4e. rename 2D render and add dispatcher ----------
     src = must_replace(src, '\n  function render() {\n    const w = viewport.clientWidth, h = viewport.clientHeight;\n    ctx.clearRect(0, 0, w, h);',

@@ -39,7 +39,7 @@ PARTS = PROJ / 'm2_parts'
 TMP = SHOTS / '_m6712_tmp'
 TMP.mkdir(parents=True, exist_ok=True)
 WEBGL_OFF = ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']
-BUILD = 'M6.7.14'
+BUILD = 'M6.7.15'
 SPOILER = ('도시 키우기',)
 SRC_SLOT = 'f1f1f1f1-2222-3333-4444-555555555555'
 
